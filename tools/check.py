@@ -30,6 +30,7 @@ the original's code it also compares what their calls and data references point 
 
 Exit code 0 = identical (or nothing to build), 1 = differences or units/units.csv out of step (tools/units.py), 2 = a unit failed to compile, 3 = setup error.
 With --match: 0 = no function stopped being like the original, 1 = at least one did, or units/units.csv is out of step.
+It also lists variables that are read before they are set (the compiler's warning C4700) where the base has no such warning.
 A change only to comments / whitespace still builds (cheap); `--list` shows the scope first.
 The toolset: `cl` 19.16 on PATH, or vcvars64.bat found through vswhere (or SKYRE_VCVARS=<path to vcvars64.bat>).
 Visual C++ 2015 is the optional component "MSVC v140 - VS 2015 C++ build tools" of the Visual Studio installer (or
@@ -47,6 +48,7 @@ DATA_RE = re.compile(r"^(?:DAT|str|off|unk|byte|dword|qword|flt|dbl|PTR)_(14[0-9
 CALL_RE = re.compile(rb'"/alternatename:(\w+(?:@@\d+)?)=(sub_14[0-9a-f]{7}(?:@@\d+)?)"')      # src/names/function_names.cpp
 FLAGS_RE = re.compile(r"^FLAGS = \[(.*?)\]", re.M | re.S)
 VC2015_RE = re.compile(rb"^// compiler: Visual C\+\+ 2015\b", re.M)         # a source that the original compiled with it
+UNSET_RE = re.compile(r"\((\d+)\)\s*: warning C4700:[^'\n]*'([^'\n]+)'")
 ANON_RE = re.compile(r"(?<=\?A0x)[0-9a-f]{8}|(?<=<lambda_)[0-9a-f]{32}")   # the compiler makes these from the path or the text of the source
 
 
@@ -652,7 +654,7 @@ def main():
                     dst = os.path.join(scratch, os.path.relpath(os.path.join(dp, f), ROOT))
                     os.makedirs(os.path.dirname(dst), exist_ok=True)
                     shutil.copyfile(os.path.join(dp, f), dst)
-        results, code, built, aliases = {}, {}, {}, {}
+        results, code, built, aliases, unset = {}, {}, {}, {}, {"head": {}, "base": {}}
         for side, read in (("head", head_read), ("base", base.read)):
             for rel in changed:
                 dst = os.path.join(scratch, rel)
@@ -686,6 +688,8 @@ def main():
             fns, failed, objs = {}, [], []
             with cf.ThreadPoolExecutor(a.jobs) as ex:
                 for rel, obj, log in ex.map(build, units):
+                    for line, name in UNSET_RE.findall(log):
+                        unset[side].setdefault(rel, {})[name] = line
                     if obj is False:
                         failed.append((rel, log))
                     elif obj:
@@ -708,6 +712,13 @@ def main():
             results[side] = {k: sorted(v) for k, v in fns.items()}
             if original:
                 code[side] = original.functions(objs)
+        for rel in sorted(unset["head"]):
+            for name, line in sorted(unset["head"][rel].items()):
+                if name not in unset["base"].get(rel, {}):
+                    text = "`%s` is read before it is set" % name
+                    if os.environ.get("GITHUB_ACTIONS"):
+                        print("::warning file=%s,line=%s::%s" % (rel, line, text))
+                    print("TO LOOK AT: %s:%s: %s" % (rel, line, text))
         if shard:
             write_part(a.out, shard, units, built, aliases, code)
             return 0

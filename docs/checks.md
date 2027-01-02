@@ -67,6 +67,11 @@ Every pull request is checked on GitHub's machines (`.github/workflows/checks.ym
   may, if the pull request says why the function still does the same. The check **fails** when a unit does not compile,
   or when a function that was identical to the original no longer is, or no longer refers to the same things.
 
+- **Mistakes that compile:** `tools/source_checks.py` reads the changed files and points at a pointer that is always null
+  but used, at a lookup whose result nobody reads, and at functions that other files cannot call. `check.py` adds
+  variables that are read before they are set. Except for the unreachable functions these are hints, shown next to the
+  line in the pull request: some are right as they are.
+
 A change that rebuilds many units is split over several machines (`--shard`, then `--combine` puts the parts together).
 The checks run with the tools of the base branch, not those of the pull request.
 
