@@ -129,7 +129,7 @@ void BGSProcedureLockUnlockExecState::LoadGame(BGSLoadGameBuffer* stream /* src:
         IAIWorldLocation* factoryObj = nullptr;  // src: GUESS (medium) (result of factory lookup)
         FixedStrGuard keyName;  // src: GUESS (medium) (string read from stream, freed by guard)
         stream->LoadStringA_140637c30(&keyName.data);
-        factoryObj = creator_managers::MakeFrom<IAIWorldLocation, 256>(BSTSingletonImplicit_QInstance(), *(const hash_map::StringKey*)&keyName.data);
+        factoryObj = creator_managers::MakeFrom<IAIWorldLocation, 16>(BSTSingletonImplicit_QInstance(), *(const hash_map::StringKey*)&keyName.data);
         // key not found in chain: factoryObj keeps its nullptr initialiser
         ((void (*)(void*, char*))(*(IAIWorldLocation_vtbl**)factoryObj)->LoadGame)(factoryObj, (char*)stream);
         this->location = factoryObj;

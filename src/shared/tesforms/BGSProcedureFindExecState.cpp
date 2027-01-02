@@ -143,7 +143,7 @@ void BGSProcedureFindExecState::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: G
         found = 0;
         keyArr[0] = 0;
         loadBuffer->LoadStringA_140637c30(keyArr);
-        found = creator_managers::MakeFrom<BGSAIWorldLocationRefRadius, 256>(BSTSingletonImplicit_QInstance(), *(const hash_map::StringKey*)&keyArr[0]);
+        found = creator_managers::MakeFrom<BGSAIWorldLocationRefRadius, 16>(BSTSingletonImplicit_QInstance(), *(const hash_map::StringKey*)&keyArr[0]);
         ((void (*)(void*, char*))(*(BGSAIWorldLocationRefRadius_vtbl**)found)->vf15)(found, (char*)loadBuffer);
         this->location = found;  // run-time type is BGSAIWorldLocationRefRadius
         BSFixedString_Release((clib::BSFixedString*)keyArr);

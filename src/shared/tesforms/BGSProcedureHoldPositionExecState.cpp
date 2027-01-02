@@ -117,7 +117,7 @@ void BGSProcedureHoldPositionExecState::LoadGame(BGSLoadGameBuffer* buffer /* sr
         IAIWorldLocation* handler = 0;  // src: GUESS (medium) result stored into this->holdLocation
         guard.key = 0;
         buffer->LoadStringA_140637c30(&guard.key);
-        handler = creator_managers::MakeFrom<IAIWorldLocation, 256>(BSTSingletonImplicit_QInstance(), *(const hash_map::StringKey*)&guard.key);
+        handler = creator_managers::MakeFrom<IAIWorldLocation, 16>(BSTSingletonImplicit_QInstance(), *(const hash_map::StringKey*)&guard.key);
         ((void (*)(void*, void*))(*(IAIWorldLocation_vtbl**)handler)->LoadGame)(handler, buffer);
         this->holdLocation = handler;
     }

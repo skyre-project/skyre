@@ -171,7 +171,7 @@ void BGSProcedureOrbitExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
         keyBuf[0] = 0;
         stream->LoadStringA_140637c30(keyBuf);
         resolved = 0;
-        resolved = creator_managers::MakeFrom<void, 256>(BSTSingletonImplicit_QInstance(), *(const hash_map::StringKey*)&keyBuf[0]);
+        resolved = creator_managers::MakeFrom<void, 16>(BSTSingletonImplicit_QInstance(), *(const hash_map::StringKey*)&keyBuf[0]);
         (*(void (**)(void*, void*))(*(char**)resolved + 0xA8))(resolved, stream);
         this->targetLocation = resolved;
         BSFixedString_Release((clib::BSFixedString*)keyBuf);
