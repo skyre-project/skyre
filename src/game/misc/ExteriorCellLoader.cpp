@@ -188,18 +188,6 @@ struct Struct_1402a1b90_task {
 };
 static_assert(sizeof(Struct_1402a1b90_task) == 0x13, "Struct_1402a1b90_task layout");
 }
-namespace {
-struct Struct_1402a1b90_node;
-}
-namespace {
-// Struct_1402a1b90_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a1b90_node {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0xC];
-    Struct_1402a1b90_node* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402a1b90_node) == 0x18, "Struct_1402a1b90_node layout");
-}
 extern "C" __declspec(thread) char tls_exteriorCellIteration;
 // 140ce3520
 namespace {
@@ -527,7 +515,6 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
     }
     BSReadWriteLock_LockForWrite(this);
     unsigned cellKey = cell->formID;  // src: GUESS (medium)
-    Struct_1402a1b90_node* node = 0;  // src: GUESS (medium)
     uint64_t value;
     const bool found = hash_map::TableOf<uint32_t, uint64_t>(this->queuedCellMap).Find(cellKey, value);
     if (!found) {

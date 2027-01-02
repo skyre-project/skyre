@@ -1434,15 +1434,6 @@ struct Struct_140692c20_out {
 static_assert(sizeof(Struct_140692c20_out) == 0x10, "Struct_140692c20_out layout");
 }
 
-namespace {
-// Struct_1406b0180_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406b0180_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    CountedObject* response;                        // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406b0180_node) == 0x18, "Struct_1406b0180_node layout");
-}
 
 namespace {
 // Struct_140671930_procData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -11820,14 +11811,8 @@ void Actor::PostCreateAnimationGraphManager(void** animGraphMgr /* src: GUESS (h
       Struct_1406b0180_table* table = (Struct_1406b0180_table*)g_pBSTObjectDictionary;  // src: GUESS (medium) lookup table owner
       u64* key = (u64*)self->GetResponseString();  // src: GUESS (medium) key object id
       BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&table->lock);
-      Struct_1406b0180_node* node = 0;  // src: GUESS (medium) matching chain node
-      int found = 0;  // src: GUESS (medium) set when the key is found in the chain
-      uint64_t value;
-      if (hash_map::TableOf<uint64_t, uint64_t>(table->hashMap).Find(*key, value)) {
-          found = 1;
-      }
-      if (found) {
-        CountedObject* entry = node->response;  // src: GUESS (medium) refcounted entry for the key
+      CountedObject* entry;  // src: GUESS (medium) refcounted entry for the key
+      if (hash_map::TableOf<uint64_t, CountedObject*>(table->hashMap).Find(*key, entry)) {
         CountedObject* oldRef = heldRef;  // src: GUESS (medium) previously held ref
         if ((char*)entry != (char*)oldRef) {
           if (entry)
