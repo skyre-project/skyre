@@ -673,9 +673,9 @@ long long CombatBehaviorTreeCreateContextNodeBase::Exit_CombatBehaviorContextAcq
         unsigned offset;  // src: GUESS (medium) (storage offset of slot)
         Struct_140879330_node* node = nullptr;  // src: GUESS (medium) (bucket chain cursor)
         bool found = false;  // src: GUESS (high) (lookup hit flag)
-        long long buckets = (long long)slotMap->mapEntries;  // src: GUESS (medium) (bucket array)
+        long long buckets = (long long)slotMap->map.entries;  // src: GUESS (medium) (bucket array)
         if (buckets) {
-            node = &((Struct_140879330_node*)buckets)[(unsigned long long)(hash & (slotMap->mapCapacity - 1))];
+            node = &((Struct_140879330_node*)buckets)[(unsigned long long)(hash & (slotMap->map.capacity - 1))];
             while (node->next != nullptr) {
                 if ((char*)node->key == g_CombatBlackboardKey_AITimer) {
                     offset = node->offset;
@@ -683,7 +683,7 @@ long long CombatBehaviorTreeCreateContextNodeBase::Exit_CombatBehaviorContextAcq
                     break;
                 }
                 node = (Struct_140879330_node*)node->next;
-                if ((long long)node == (long long)slotMap->mapSentinel) break;
+                if ((long long)node == (long long)slotMap->map.sentinel) break;
             }
         }
         if (!found) {

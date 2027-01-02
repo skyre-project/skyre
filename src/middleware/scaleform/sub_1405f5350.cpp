@@ -54,6 +54,7 @@ extern "C" void* DAT_1431e0138;
 extern "C" unsigned long long sub_1405f5350(BNETRequester* self, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, unsigned kind /* src: GUESS (medium) */, void* reportReason /* src: GUESS (medium) */) {
     if (((char*)BSWin32SystemUtility_func())[0x11f]) {
         Guard21 g;
+        BSPlatform_ContentId_SetFromPath(&g.t, srcName);
         Rec30 r;
         r.a = g.t.a;
         r.b = g.t.b;

@@ -106,16 +106,9 @@ extern "C" uint64_t sub_14066c6a0(Table* table /* src: GUESS (medium) */, char**
                         BSJobs__JobList* queue = (BSJobs__JobList*)*ctxInner;  // src: GUESS (low)
                         if (child) {
                             BSFadeNode* childInfo = ((NiObject*)child)->AsFadeNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
-                            if (!childInfo ||
-                                ((childInfo->flags >> 15) & 1) == 0 &&
-                                    BSFadeNode_bFadeEnabled != 0 &&
-                                    childInfo->currentFade <= 0.0f &&
-                                    (childInfo->flags02 & 4) != 0) {
-                                if (!childInfo || (childInfo->flags02 & 4) != 0) {
-                                    _InterlockedIncrement(refCountPtr);
-                                    BSJobs_JobList_AddJob(queue, (void*)sub_14066c180, child, 0);
-                                }
-                            } else {
+                            // A completely faded out child is left out, unless bit 2 of its flags asks for it.
+                            if (!childInfo || ((childInfo->flags >> 15) & 1) != 0 || !BSFadeNode_bFadeEnabled ||
+                                !(childInfo->currentFade <= 0.0f) || (childInfo->flags02 & 4) != 0) {
                                 _InterlockedIncrement(refCountPtr);
                                 BSJobs_JobList_AddJob(queue, (void*)sub_14066c180, child, 0);
                             }

@@ -277,13 +277,13 @@ const unsigned int kStateLoading = 0x20000000;  // src: GUESS (confidence: low) 
 
 // sub_1401524f0  name: BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,2>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@$01@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@$01)
 // sub_1401524f0: calls 4 sub-inits on this, then conditionally frees this (size 0x88) when flag bit 0 set; returns this.
-BSQueuedResourceCollection* BSQueuedResourceCollection::ScalarDeletingDtor(bool freeFlag /* src: GUESS (medium) */) {
+BSQueuedResourceCollection* BSQueuedResourceCollection::ScalarDeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401524f0);
     sub_140152970(&this->entryCapacity, true);
     BSTArrayBase_dtor_e0ca0();
     BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);
     QueuedFile_dtor_c79a0((QueuedFile*)this);
-    if (freeFlag) {
+    if (flags & 1) {
         operator_delete_sized(this, 0x88);
     }
     return this;

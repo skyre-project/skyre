@@ -228,9 +228,9 @@ MovementPathManagerAgentStaticAvoider* MovementPathManagerAgentStaticAvoider::Co
     SKD_FN(14121c470);
     this->Construct();
     (*(void**)this) = MovementPathManagerAgentStaticAvoider_vftable;
-    this->__vftable_IMovementPathManagerAgent_ = MovementPathManagerAgentStaticAvoider_vftable;
-    (*(void**)&static_cast<IMovementQueryStaticAvoider&>(*this)) = MovementPathManagerAgentStaticAvoider_vftable;
-    (*(void**)&static_cast<IMovementSetStaticAvoider&>(*this)) = MovementPathManagerAgentStaticAvoider_vftable;
+    this->__vftable_IMovementPathManagerAgent_ = MovementPathManagerAgentStaticAvoider_vftable_IMovementPathManagerAgent;
+    (*(void**)&static_cast<IMovementQueryStaticAvoider&>(*this)) = MovementPathManagerAgentStaticAvoider_vftable_IMovementQueryStaticAvoider;
+    (*(void**)&static_cast<IMovementSetStaticAvoider&>(*this)) = MovementPathManagerAgentStaticAvoider_vftable_IMovementSetStaticAvoider;
     this->myID = 0;
     this->registerInterface = nullptr;
     MovementSampleTrail_ctor(&this->sampleTrail[0]);

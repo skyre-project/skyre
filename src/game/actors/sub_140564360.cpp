@@ -40,11 +40,11 @@ extern "C" unsigned int sub_140564360(CombatBlackboard* table /* src: GUESS (med
 
     // Hash the key, then walk the bucket chain looking for an exact key match.
     BSCRC32_CRC_8Bytes(&hash, key);
-    buckets = (unsigned long long)table->mapEntries;
+    buckets = (unsigned long long)table->map.entries;
     if (buckets) {
-        bucket = &((Struct_140564360_bucket*)buckets)[(hash & (unsigned)(table->mapCapacity - 1))];
+        bucket = &((Struct_140564360_bucket*)buckets)[(hash & (unsigned)(table->map.capacity - 1))];
         for (atEnd = bucket->next == 0; !atEnd;
-             atEnd = (unsigned long long)bucket == (unsigned long long)table->mapSentinel) {
+             atEnd = (unsigned long long)bucket == (unsigned long long)table->map.sentinel) {
             if (bucket->key == key) {
                 slotIdx = bucket->slotIndex;
                 goto LABEL_17;  // key already present: reuse its slot

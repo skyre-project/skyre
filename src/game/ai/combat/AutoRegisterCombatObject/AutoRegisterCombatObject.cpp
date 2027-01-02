@@ -1760,10 +1760,10 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathReque
 
 // sub_1408e9e70  name: AutoRegisterCombatObject<CombatPathT<CombatPathRequestOrbit,CombatPathDestinationLocation> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // Scalar deleting destructor for IBSTCreator<CombatObject>: sets vtable, optionally frees (size 8).
-AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathRequestOrbit(bool flag) {
+AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathRequestOrbit(unsigned int flags) {
     SKD_FN(1408e9e70);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
-    if (flag) {
+    if (flags & 1) {
         operator_delete_sized(this, 8u);
     }
     return this;

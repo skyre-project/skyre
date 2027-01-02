@@ -23,11 +23,11 @@ extern "C" void** bhkShape_dtor_82e30(bhkShape* self);  // 141082e30
 extern "C" bool bhkShape_CanShare(bhkShape* self /* src: GUESS (medium) */, void* query /* src: GUESS (low) */);  // 141082ee0
 
 // sub_141069b10  name: bhkShapeCollection::~bhkShapeCollection  // src: COMMONLIB (vtable slot 0x0: ~bhkShapeCollection() override)
-bhkShapeCollection* bhkShapeCollection::DeletingDtor_141069b10(bool flag /* src: GUESS (medium) */) {
+bhkShapeCollection* bhkShapeCollection::DeletingDtor_141069b10(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141069b10);
     bhkShapeCollection_dtor_c9b50(this);
     // deleting-destructor variant: free the 0x28-byte object after the base teardown
-    if (flag) {
+    if (flags & 1) {
         operator_delete_sized(this, 0x28);
     }
     return this;

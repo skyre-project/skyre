@@ -73,10 +73,10 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_BGSProcedureTreeStacked(u
 }
 
 // sub_1407a28a0  name: AutoRegisterCreator<MovementHandlerAgentDirectControl,BSTCreateFactoryManager<BSFixedString,MovementAgent,32> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<MovementAgent>; the LE vtable of the class has the same number of slots and this function there; 51 of 51 other sourced functions in this slot have the name)
-AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_MovementHandlerAgentDirectControl(bool freeSelf /* src: GUESS (low) */) {
+AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_MovementHandlerAgentDirectControl(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1407a28a0);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
-    if (freeSelf) {
+    if (flags & 1) {
         operator_delete_sized(this, 8);
     }
     return this;  // src: GUESS (low)

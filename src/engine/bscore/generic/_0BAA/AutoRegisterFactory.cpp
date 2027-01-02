@@ -134,10 +134,10 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureAcquire(unsig
 
 // sub_1404617e0  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureActivate,IProcedure>,BSTCreateFactoryManager<BSFixedString,IProcedure,256> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureActivate,IProcedure>,BSTCreateFactoryManager<BSFixedString,IProcedure,256> >::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404617e0: IBSTCreator<IProcedure> scalar deleting dtor (vtbl store; if (flags&1) free(this,8); return this)
-AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureActivate(bool freeSelf /* src: GUESS (medium) */) {
+AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureActivate(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404617e0);
     *(void**)this = IBSTCreator_IProcedure_vftable;
-    if (freeSelf)
+    if (flags & 1)
         operator_delete_sized(this, 8u);
     return this;  // src: GUESS (low)
 }

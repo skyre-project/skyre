@@ -298,7 +298,7 @@ struct AutoRegisterCreator : public AutoRegisterFactory {
     SKD_METHOD AutoRegisterCreator* DeletingDtor_BGSProcedureTreeSequence(unsigned int flags /* src: GUESS (medium) */); // sub_140457720
     SKD_METHOD AutoRegisterCreator* DeletingDtor_BGSProcedureTreeSimultaneous(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140457780
     SKD_METHOD AutoRegisterCreator* DeletingDtor_BGSProcedureTreeStacked(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1404577e0
-    SKD_METHOD AutoRegisterCreator* DeletingDtor_MovementHandlerAgentDirectControl(bool freeSelf /* src: GUESS (low) */); // sub_1407a28a0
+    SKD_METHOD AutoRegisterCreator* DeletingDtor_MovementHandlerAgentDirectControl(unsigned int flags /* src: GUESS (low) */); // sub_1407a28a0
     SKD_METHOD AutoRegisterCreator* DeletingDtor_MovementHandlerAgentPlayerControls(unsigned int flags /* src: GUESS (medium) */); // sub_1407a3b10
     SKD_METHOD AutoRegisterCreator* DeletingDtor_MovementHandlerAgentPlayerControlsActionTrigger(unsigned int flags /* src: GUESS (medium) */); // sub_1407a5620
     SKD_METHOD AutoRegisterCreator* DeletingDtor_MovementHandlerAgentSprintActionTrigger(unsigned int flags /* src: GUESS (medium) */); // sub_1407a5a10

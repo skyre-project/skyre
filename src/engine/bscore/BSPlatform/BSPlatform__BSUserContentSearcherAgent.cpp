@@ -996,9 +996,9 @@ long long BSPlatform__BSUserContentSearcherAgent::GetContent(char* urlSrc /* src
     return pending;  // src: GUESS (low)
 }
 
-// sub_14132d840  name: bnet::Mods::GetContent  // src: GUESS (confidence: medium) (debug string "bnet::Mods::GetContent" at the dispatch site)
-// builds an HTTP "GetContent" request, dispatches it, stores a pending-request object, releases callbacks
-long long BSPlatform__BSUserContentSearcherAgent::GetContent_14132d840(char* req /* src: GUESS (low) */, char* owner /* src: GUESS (low) */, bool flag /* src: GUESS (medium) */) {
+// sub_14132d840  name: bnet::Mods::GetBundle  // src: GUESS (confidence: medium) (debug string "bnet::Mods::GetBundle" at the dispatch site)
+// builds an HTTP "GetBundle" request, dispatches it, stores a pending-request object, releases callbacks
+long long BSPlatform__BSUserContentSearcherAgent::GetBundle(char* req /* src: GUESS (low) */, char* owner /* src: GUESS (low) */, bool flag /* src: GUESS (medium) */) {
     SKD_FN(14132d840);
     long long ret = -1;  // src: GUESS (medium) (returned handle, -1 = no request)
     if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)this->bethesdaPlatform)) {
@@ -1045,7 +1045,7 @@ long long BSPlatform__BSUserContentSearcherAgent::GetContent_14132d840(char* req
             else
                 handle = 0;  // src: GUESS (low)
             BSPlatform_BSAsyncRequestMap_Add(ret, handle);  // src: GUESS (low)
-            ((void (*)(void*, const char*))BSPlatform_BSAsyncRequestMap_SetRequestName)((void*)ret, "bnet::Mods::GetContent");
+            ((void (*)(void*, const char*))BSPlatform_BSAsyncRequestMap_SetRequestName)((void*)ret, "bnet::Mods::GetBundle");
         }
     }
     BSPlatform_ContentId_dtor(req);

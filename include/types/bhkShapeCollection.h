@@ -111,7 +111,7 @@ struct bhkShapeCollection : public bhkShape {
     // flat union member was: const bhkShapeCollection_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkShapeCollection* DeletingDtor_141069b10(bool flag /* src: GUESS (medium) */); // sub_141069b10
+    SKD_METHOD bhkShapeCollection* DeletingDtor_141069b10(unsigned int flags /* src: GUESS (medium) */); // sub_141069b10
     __declspec(noinline) void** DeletingDtor_1410c9b50(long long unused /* src: GUESS (low) */) noexcept; // sub_1410c9b50
 };
 

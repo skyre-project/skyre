@@ -134,7 +134,7 @@ extern "C" void* sub_141366b00(Struct_141366b00_a1_2* request /* src: GUESS (med
     {
         StrBuf buf("/ugcmods/v2/content/");
         bnet_Url_AppendPath((char*)&buf, (const char*)reportInfo->contentId);
-        bnet_Url_AppendPath((char*)&buf, "/reports");
+        bnet_Url_AppendPath((char*)&buf, "reports");
 
         StrBuf* p = &buf;
         void* url = p->ptr;

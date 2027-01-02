@@ -460,7 +460,7 @@ extern "C" BSTriShape* TESObjectLAND_CreateGeometry(void* data, unsigned int qua
 void TESObjectLAND::Destruct() {
     SKD_FN(1402a9070);
     (*(void**)this) = TESObjectLAND_vftable;
-    (*(void**)((char*)(this) + 0x20)) = TESObjectLAND_vftable;
+    (*(void**)((char*)(this) + 0x20)) = TESObjectLAND_vftable_TESChildCell;
     {
         AutoMemContext tagScope(MC_GAME_TERRAIN);  // scoped TLS tag while base teardown runs (src: GUESS (low))
         this->UnLoadVertices();
@@ -470,7 +470,6 @@ void TESObjectLAND::Destruct() {
     QueuedFile* queued = this->queuedTextures;  // src: GUESS (medium)
     if (queued && _InterlockedExchangeAdd((volatile long*)&queued->refCount, -1) == 1)
         queued->__vecDelDtor(1);
-    (*(void**)((char*)(this) + 0x20)) = TESObjectLAND_vftable_TESChildCell;
     (*(void**)((char*)(this) + 0x20)) = TESChildCell_vftable;
     TESForm_dtor_e3350(this);
 }

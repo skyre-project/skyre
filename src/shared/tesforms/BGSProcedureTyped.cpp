@@ -127,10 +127,10 @@ BGSProcedureTyped* BGSProcedureTyped::DeletingDtor_BGSProcedureBase_kProcedureFo
 
 // sub_1404730f0  name: BGSProcedureTyped<BGSProcedureBase,&kProcedureForceGreetParamTypes>::`scalar deleting destructor'  // src: FO4_PDB (BGSProcedureTyped<BGSProcedureBase,&kProcedureForceGreetParamTypes>::`scalar deleting destructor', tufill sim 0.74)
 // sub_1404730f0: deleting-dtor shape; runs dtor sub_14045cc90, frees 0x38-byte object if flag bit 0 set, returns self.
-BGSProcedureTyped* BGSProcedureTyped::DeletingDtor_BGSProcedureBase_kProcedureForceGreetParamTypes(bool flag) {
+BGSProcedureTyped* BGSProcedureTyped::DeletingDtor_BGSProcedureBase_kProcedureForceGreetParamTypes(unsigned int flags) {
     SKD_FN(1404730f0);
     this->Destruct();
-    if (flag)
+    if (flags & 1)
         operator_delete_sized(this, 0x38);
     return this;
 }

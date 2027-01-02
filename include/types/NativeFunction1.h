@@ -252,7 +252,7 @@ struct NativeFunction1 {
     SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_Bool(unsigned int flags /* src: GUESS (medium) */); // sub_140a554d0
     SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_String_ToBool(unsigned int flag); // sub_140a55510
     SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_Float_ToBool(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140a55550
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_TESObjectREFR_ToBool(bool flag); // sub_140a55590
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_TESObjectREFR_ToBool(unsigned int flags); // sub_140a55590
     SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_BGSKeyword_ToBool(unsigned int flags); // sub_140a555d0
     SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_BGSLocationRefType_ToBool(unsigned int flag); // sub_140a55610
     SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_Bool_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a55650

@@ -3552,9 +3552,9 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSHeadPart() {
 
 // sub_14038fe40  name: ConcreteFormFactory<BGSHeadPart,12>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteFormFactory@VBGSHeadPart@@$0M@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteFormFactory@VBGSHeadPart@@$0M@)
 // Scalar deleting dtor for ConcreteFormFactory<BGSHeadPart,12>: reset vtables, base cleanup(12), optional free(this,16).
-ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSHeadPart(bool freeSelf /* src: GUESS (medium) */) noexcept {
+ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSHeadPart(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14038fe40);
-    return (ConcreteFormFactory*)((form_factory::Factory<12, ConcreteFormFactory_BGSHeadPart_12_vftable>*)this)->DeletingDestructor(freeSelf);
+    return (ConcreteFormFactory*)((form_factory::Factory<12, ConcreteFormFactory_BGSHeadPart_12_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_140390d70  name: ConcreteFormFactory<BGSHeadPart,12>::~ConcreteFormFactory  // src: EXE (stores the vtables ConcreteFormFactory<BGSHeadPart,12> -> IFormFactory into its object in this order (RTTI))

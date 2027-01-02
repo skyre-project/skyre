@@ -55,7 +55,7 @@ extern "C" char* sub_14134c8b0(Struct_14134b2f0* self, unsigned long long* pair 
     Struct_14134c8b0_v7* url = (Struct_14134c8b0_v7*)bnet_Url_ctor((char*)urlBuffer, "/ugcmods/v2/content");
     st = 1;
     bnet_Url_AppendPath((char*)urlBuffer, s0);
-    bnet_Url_AppendPath((char*)urlBuffer, "/ugcmods/v2/content/");
+    bnet_Url_AppendPath((char*)urlBuffer, "media");
     bnet_Url_AppendPath((char*)urlBuffer, s1);
 
     unsigned long long* urlBegin = (unsigned long long*)url;

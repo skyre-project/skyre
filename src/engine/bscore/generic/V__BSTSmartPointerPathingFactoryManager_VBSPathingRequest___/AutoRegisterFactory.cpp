@@ -335,11 +335,11 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_CombatPathingRequestMulti
 
 // sub_1408ec6b0  name: AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>,BSPathingRequest>,BSTSmartPointerPathingFactoryManager<BSPathingRequest,64> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<BSPathingRequest>; the LE vtable of the class has the same number of slots and this function there; 120 of 120 other sourced functions in this slot have the name)
 // sub_1408ec6b0: IBSTCreator<BSPathingRequest> scalar deleting dtor (vtbl store, optional free of 8 bytes)
-AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_1408ec6b0(bool freeSelf /* src: GUESS (high) */) {
+AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_1408ec6b0(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408ec6b0);
     // Reset the vtable pointer to the base IBSTCreator vtable before any optional free.
     *(void**)this = IBSTCreator_BSPathingRequest_vftable;
-    if (freeSelf) {
+    if (flags & 1) {
         operator_delete_sized(this, 8);
     }
     return this;  // src: GUESS (low)

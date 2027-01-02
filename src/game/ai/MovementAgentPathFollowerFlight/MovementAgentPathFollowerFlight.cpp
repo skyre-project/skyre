@@ -538,10 +538,10 @@ void** MovementAgentPathFollowerFlight::Destruct_141227d80() {
     MovementAgentPathFollowerFlight* const self_ = (MovementAgentPathFollowerFlight*)obj;  // src: GUESS (low)
     // primary and interface vtables are reset before members are released
     (*(void**)self_) = MovementAgentPathFollowerFlight_vftable;
-    self_->__vftable_IMovementPlannerAgent_ = MovementAgentPathFollowerFlight_vftable;
-    self_->__vftable_IMovementPathManagerAgent_ = MovementAgentPathFollowerFlight_vftable;
-    self_->__vftable_IMovementQueryPathFollowing_ = MovementAgentPathFollowerFlight_vftable;
-    self_->__vftable_IMovementQueryFlight_ = MovementAgentPathFollowerFlight_vftable;
+    self_->__vftable_IMovementPlannerAgent_ = MovementAgentPathFollowerFlight_vftable_IMovementPlannerAgent;
+    self_->__vftable_IMovementPathManagerAgent_ = MovementAgentPathFollowerFlight_vftable_IMovementPathManagerAgent;
+    self_->__vftable_IMovementQueryPathFollowing_ = MovementAgentPathFollowerFlight_vftable_IMovementQueryPathFollowing;
+    self_->__vftable_IMovementQueryFlight_ = MovementAgentPathFollowerFlight_vftable_IMovementQueryFlight;
     IMovementControllerRegisterInterface* unk98Obj = self_->registerInterface;  // src: GUESS (low)
     if (unk98Obj) {
         // virtual slot 4 on the unk98 object, called twice with different tables

@@ -785,7 +785,7 @@ void BGSGrassManager::RemoveCellGrass(TESObjectCELL* arCell /* name src: FO4_PDB
         if (Entry* e = Bucket((char*)this, rec->vtable)) {  // src: GUESS (medium) hash bucket hit
             while (e->key != (u64)rec->vtable) {
                 e = e->next;
-                if (e == (void *)this->unk20) goto done;
+                if (e == this->shapeTable.sentinel) goto done;
             }
             BSMultiStreamInstanceTriShape* obj = (BSMultiStreamInstanceTriShape*)*(char**)e->value;  // src: GUESS (medium) live object from map value
             if (!obj) goto done;
@@ -817,10 +817,10 @@ void BGSGrassManager::RemoveCellGrass(TESObjectCELL* arCell /* name src: FO4_PDB
                     if (b->key == key) {
                         val = (Struct_1402085e0_val*)b->value;
                         Entry* nx = b->next;  // src: GUESS (low) successor entry
-                        if (nx == (void *)this->unk20) {
+                        if (nx == this->shapeTable.sentinel) {
                             if (prev) prev->next = nx;
                             b->next = 0;
-                            ++(*(unsigned int*)&this->unk18);
+                            ++this->shapeTable.free;
                         } else {
                             b->next = 0;
                             if (nx) {
@@ -833,13 +833,13 @@ void BGSGrassManager::RemoveCellGrass(TESObjectCELL* arCell /* name src: FO4_PDB
                                 _invalid_parameter_noinfo();
                             }
                             nx->next = 0;
-                            ++(*(unsigned int*)&this->unk18);
+                            ++this->shapeTable.free;
                         }
                         break;
                     }
                     prev = b;
                     b = b->next;
-                } while (b != (void *)this->unk20);
+                } while (b != this->shapeTable.sentinel);
             }
             if (val) {
                 BSModelDB_ReleaseEntry(val->modelEntry);

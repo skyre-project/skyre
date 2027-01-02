@@ -258,7 +258,7 @@ void BGSCameraShot::SetCameraLocation(NiNode* apLocation /* name src: FO4_PDB */
     } else if (apLocation) {
         char buf[0x118];
         const char* nm = apLocation->name.data;
-        crt_sprintf_s_18990(buf, 0x104, "Don't follow location, '%s'", nm ? nm : "");
+        crt_sprintf_s_18990(buf, 0x104, "Don't follow location, '%s'", nm ? nm : "NO NAME");
         Node* n = new Node();
         assign((void**)&this->locationNode, n);
         {

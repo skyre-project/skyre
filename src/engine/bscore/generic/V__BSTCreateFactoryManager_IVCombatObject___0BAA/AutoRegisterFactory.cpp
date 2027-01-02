@@ -1163,10 +1163,10 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_CombatTargetLocationSearc
 
 // sub_14085e540  name: AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation,CombatPathingSearchPolicyStandard>,CombatPathDestinationRef>,CombatObject>,BSTCreateFactoryManager<unsigned int,CombatObject,256> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // IBSTCreator<CombatObject> scalar deleting dtor: set vptr, optional sized free, return this.
-AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_14085e540(bool flag) {
+AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_14085e540(unsigned int flags) {
     SKD_FN(14085e540);
     *(char**)this = IBSTCreator_CombatObject_vftable;
-    if (flag)
+    if (flags & 1)
         operator_delete_sized(this, 8);
     return this;
 }

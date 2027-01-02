@@ -1337,10 +1337,10 @@ NativeFunction1* NativeFunction1::DeletingDtor_TESObjectREFR_Float_ToBool(unsign
 
 // sub_140a55590  name: BSScript::NativeFunction1<TESObjectREFR,bool,TESObjectREFR * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction1<TESObjectREFR,bool,TESObjectREFR * __ptr64>::`scalar deleting destructor', vtable sim 0.74)
 // sub_140a55590: calls sub_1414aa340(self); if flag, sub_1415a743c(self, 0x58); returns self.
-NativeFunction1* NativeFunction1::DeletingDtor_TESObjectREFR_TESObjectREFR_ToBool(bool flag) {
+NativeFunction1* NativeFunction1::DeletingDtor_TESObjectREFR_TESObjectREFR_ToBool(unsigned int flags) {
     SKD_FN(140a55590);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
-    if (flag)
+    if (flags & 1)
         operator_delete_sized(this, 0x58);
     return this;
 }

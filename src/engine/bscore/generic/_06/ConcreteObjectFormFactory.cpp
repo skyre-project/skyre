@@ -59,9 +59,9 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSShaderPart
 
 // sub_1402a58a0  name: ConcreteFormFactory<TESClimate,55>::~ConcreteFormFactory  // src: EXE (stores the vtables ConcreteFormFactory<TESClimate,55> -> IFormFactory into its object in this order (RTTI))
 // sub_1402a58a0: ConcreteFormFactory<TESClimate,55> ctor/deleting-dtor body (flag bit0 -> free 0x10)
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::ConcreteFormFactory_1402a58a0(bool del /* src: GUESS (medium) (flag bit0 selects free) */) noexcept {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::ConcreteFormFactory_1402a58a0(unsigned int flags /* src: GUESS (medium) (flag bit0 selects free) */) noexcept {
     SKD_FN(1402a58a0);
-    return (ConcreteObjectFormFactory*)((form_factory::Factory<55, ConcreteFormFactory_TESClimate_55_vftable>*)this)->DeletingDestructor(del);
+    return (ConcreteObjectFormFactory*)((form_factory::Factory<55, ConcreteFormFactory_TESClimate_55_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_140305ec0  name: ConcreteObjectFormFactory<TESWaterForm,84,29,7>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)

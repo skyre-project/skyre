@@ -2530,10 +2530,10 @@ IPackageData* BSTDerivedCreator::Create_BGSPackageDataLocationWrapper() {
 
 // sub_140450140  name: BSTDerivedCreator<BGSPackageDataLocationWrapper,IPackageData>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSPackageDataLocationWrapper,IPackageData>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IPackageData> scalar deleting dtor: set vtable, optionally sized-delete (8 bytes), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataLocationWrapper(bool del) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataLocationWrapper(unsigned int flags) {
     SKD_FN(140450140);
     *(void**)this = IBSTCreator_IPackageData_vftable;
-    if (del) operator_delete_sized(this, 8);
+    if (flags & 1) operator_delete_sized(this, 8);
     return this;
 }
 
@@ -4396,10 +4396,10 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFlyLand(unsigne
 
 // sub_1404f7170  name: BSTDerivedCreator<PathingRequestFlyOrbit,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestFlyOrbit,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404f7170: IBSTCreator<BSPathingRequest> ctor/scalar deleting dtor (sets vtable, frees if bit0 of flags)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFlyOrbit(bool freeSelf /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFlyOrbit(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f7170);
     *(void**)this = IBSTCreator_BSPathingRequest_vftable;  // install IBSTCreator<BSPathingRequest> vtable
-    if (freeSelf)
+    if (flags & 1)
         operator_delete_sized(this, 8);  // deleting dtor: free 8-byte-aligned block
     return this;  // src: GUESS (low)
 }

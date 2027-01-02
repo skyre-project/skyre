@@ -487,7 +487,7 @@ void BGSCameraShot::SetCameraTarget(NiNode* target__p) {
             // Target is not followed: build a fresh node named after the target.
             char msg[0x128];  // src: GUESS (medium)
             const char* name = target->name.data;  // src: GUESS (medium)
-            crt_sprintf_s_18990(msg, 0x104, "Don't follow target, '%s'", name ? name : "");
+            crt_sprintf_s_18990(msg, 0x104, "Don't follow target, '%s'", name ? name : "NO NAME");
             Node* newNode = new Node();  // src: GUESS (medium)
             prev = this->targetNode;
             if (prev != newNode) {

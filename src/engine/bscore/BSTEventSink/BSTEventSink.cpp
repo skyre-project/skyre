@@ -1427,11 +1427,11 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066df70(unsigned int flags /* src: GU
 
 // sub_14066e040  name: BSTEventSink<DisarmedEvent::Event>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UEvent@DisarmedEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UEvent@DisarmedEvent@@)
 // Scalar deleting dtor for BSTEventSink<DisarmedEvent::Event>: set vtable, optionally free (size 8).
-BSTEventSink* BSTEventSink::DeletingDtor_14066e040(bool freeSelf /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066e040(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14066e040);
     *(char**)this = BSTEventSink_DisarmedEvent_Event_vftable;
     // Scalar deleting dtor: free the 8-byte object only when requested.
-    if (freeSelf)
+    if (flags & 1)
         operator_delete_sized(this, 8);
     return this;  // src: GUESS (low)
 }

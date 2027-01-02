@@ -865,7 +865,7 @@ void ActorMagicCaster::CheckAttachCastingArt() {
 
 // sub_1405c28e0  name: ActorMagicCaster::~ActorMagicCaster  // src: COMMONLIB (vtable slot 0x0: ~ActorMagicCaster() override)
 // ActorMagicCaster teardown: resets vtables, releases refcounted members, returns self.
-ActorMagicCaster* ActorMagicCaster::DeletingDtor_1405c28e0(bool freeSelf /* src: GUESS (medium) */) {
+ActorMagicCaster* ActorMagicCaster::DeletingDtor_1405c28e0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405c28e0);
     (*(void**)this) = ActorMagicCaster_vftable;
     *(void**)&static_cast<SimpleAnimationGraphManagerHolder&>(*this) = ActorMagicCaster_vftable_SimpleAnimationGraphManagerHolder;
@@ -888,7 +888,7 @@ ActorMagicCaster* ActorMagicCaster::DeletingDtor_1405c28e0(bool freeSelf /* src:
     this->__vftable_BSTEventSink_ = BSTEventSink_BSAnimationGraphEvent_vftable;
     SimpleAnimationGraphManagerHolder_dtor_56240((char*)&static_cast<SimpleAnimationGraphManagerHolder&>(*this));
     this->MagicCaster::Destruct();
-    if (freeSelf)
+    if (flags & 1)
         operator_delete_sized(this, 0x100);
     return this;
 }

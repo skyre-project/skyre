@@ -106,7 +106,7 @@ struct ConcreteObjectFormFactory : public ConcreteFormFactory {
     __declspec(noinline) ConcreteObjectFormFactory* ConcreteFormFactory_14029e590(unsigned char flags /* src: GUESS (high) */) noexcept; // sub_14029e590
     __declspec(noinline) ConcreteObjectFormFactory* DeletingDtor_BGSReferenceEffect(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_14029e890
     __declspec(noinline) ConcreteObjectFormFactory* DeletingDtor_BGSShaderParticleGeometryData(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_14029eee0
-    __declspec(noinline) ConcreteObjectFormFactory* ConcreteFormFactory_1402a58a0(bool del /* src: GUESS (medium) (flag bit0 selects free) */) noexcept; // sub_1402a58a0
+    __declspec(noinline) ConcreteObjectFormFactory* ConcreteFormFactory_1402a58a0(unsigned int flags /* src: GUESS (medium) (flag bit0 selects free) */) noexcept; // sub_1402a58a0
     __declspec(noinline) ConcreteObjectFormFactory* DeletingDtor_TESWaterForm(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140305ec0
     __declspec(noinline) ConcreteObjectFormFactory* DeletingDtor_TESWeather(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140307ca0
     __declspec(noinline) ConcreteObjectFormFactory* DeletingDtor_BGSConstructibleObject(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_14025dd20

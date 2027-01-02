@@ -53,10 +53,10 @@ extern "C" char* sub_14134b2f0(Struct_14134b2f0* self, unsigned long long* sessi
 
     const char* s0 = (const char*)parameter[0];
     const char* s1 = (const char*)parameter[1];
-    Struct_14134b2f0_v7* url = (Struct_14134b2f0_v7*)bnet_Url_ctor((char*)urlBuf, "/ugcmods/v2/content");
+    Struct_14134b2f0_v7* url = (Struct_14134b2f0_v7*)bnet_Url_ctor((char*)urlBuf, "/ugcmods/v2/collection");
     st = 1;
     bnet_Url_AppendPath((char*)urlBuf, s0);
-    bnet_Url_AppendPath((char*)urlBuf, "/ugcmods/v2/content/");
+    bnet_Url_AppendPath((char*)urlBuf, "media");
     bnet_Url_AppendPath((char*)urlBuf, s1);
 
     unsigned long long* urlStorage = (unsigned long long*)url;
