@@ -53,7 +53,7 @@ __forceinline void hkTimerBegin(const char* tag) {
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140b6de30(hkpSimulation* simulation /* src: GUESS (high) */, hkStepInfo* timing /* src: GUESS (high) */) {
-    hkTimerBegin(":TtCollide");
+    hkTimerBegin("TtCollide");
 
     int32_t i = 0;
     *(__m128i*)&simulation->world->dynamicsStepInfo.stepInfo.startTime = _mm_load_si128((const __m128i*)timing);
@@ -97,7 +97,7 @@ extern "C" void sub_140b6de30(hkpSimulation* simulation /* src: GUESS (high) */,
             do {
                 char* island = *(char**)((char*)w3->activeSimulationIslands.data + off);
                 hkpProcessCollisionInput* colInput = (hkpProcessCollisionInput*)*(char**)&simulation->world->collisionInput;
-                hkTimerBegin(":TtNarrowPhase");
+                hkTimerBegin("TtNarrowPhase");
 
                 uint64_t disp = (uint64_t)colInput->dispatcher + 0x2790;
                 colInput->createPredictiveAgents = 0;
@@ -110,7 +110,7 @@ extern "C" void sub_140b6de30(hkpSimulation* simulation /* src: GUESS (high) */,
                     break;
 
                 if (simulation->world->islandPostCollideListeners.size) {
-                    hkTimerBegin(":TtIslandPostCollideCb");
+                    hkTimerBegin("TtIslandPostCollideCb");
                     hkpWorldCallbackUtil_fireIslandPostCollideCallback(simulation->world, island, timing);
                     hkTimerBegin(str_Et);
                 }

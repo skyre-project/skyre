@@ -44,9 +44,9 @@ extern "C" void sub_140d58690(GASFnCall* fnCall /* src: GUESS (high) */) {
 
         Obj* o2 = (Obj*)s2;
         const char* str = o2->str;
-        if (strcmp(str, "GET") == 0) {
+        if (strcmp(str, "get") == 0) {
             method = 1;
-        } else if (strcmp(str, "POST") == 0) {
+        } else if (strcmp(str, "post") == 0) {
             method = 2;
         }
         if (--o2->refCount == 0)

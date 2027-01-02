@@ -125,17 +125,17 @@ float UI_Button3::GetLayoutHeight() {
 }
 
 // sub_1415f16a0  name: GetDuration  // src: GUESS (confidence: low) (returns end minus start floats of a sub-object at +0x70, after an optional virtual refresh call)
-// sub_1415f16a0: calls virtual +0x58 on self->+0x68 if set, then returns 0.0f + (self->+0x70 ->+0x14 - ->+0xC), or 0.0f when +0x70 is null
+// sub_1415f16a0: the width of the label (+0x68) plus the width of the image (+0x70).
 float UI_Button3::sub_1415f16a0() {
     SKD_FN(1415f16a0);
-    float fallback = 0.0f;  // src: GUESS (high) returned when +0x70 is null
+    float width = 0.0f;  // src: GUESS (high)
     UI_Text3* target = (UI_Text3*)*(void**)(&this->label);  // src: GUESS (medium) object whose virtual +0x58 is called
     if (target)
-        target->vfB();
+        width = target->vfB();
     UI_element* range = (UI_element*)*(char**)(&this->image3);  // src: GUESS (low) sub-object holding two floats
     if (range)
-        return (range->right - range->left) + 0.0f;
-    return fallback;  // src: GUESS (low)
+        width += range->right - range->left;
+    return width;
 }
 
 // sub_1415f16e0  name: SetEnabledStateAndForward  // src: GUESS (confidence: low) (stores enable flag at +9, sets state dword 0/1/2, forwards updates to sub-objects at +0x68/+0x70)

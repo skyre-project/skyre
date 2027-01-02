@@ -93,7 +93,7 @@ extern "C" __int64 sub_1410f1410(Opaque_1410f1410_a1* hull /* src: GUESS (medium
     Struct_1410f1410_tls* tls = (Struct_1410f1410_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410f1410_cur* cur = (Struct_1410f1410_cur*)tls->streamCursor;
     if ((uint64_t)cur < tls->streamEnd) {
-        cur->timerName = ":TtVertexEnumeration";
+        cur->timerName = "TtVertexEnumeration";
         uint64_t tsc = __rdtsc();
         cur->tsc = tsc;
         tls->streamCursor = (uint64_t)&cur->nextCommand;

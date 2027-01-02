@@ -38,7 +38,7 @@ struct Likes : public UI_element {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~Likes();                            // slot 000
     virtual void vf8(void* a2) override;                // slot 008  retail: sub_1415c3260
-    virtual void vfB() override;                        // slot 00B  retail: sub_1415c32a0
+    virtual float vfB() override;                       // slot 00B  retail: sub_1415c32a0
     virtual void vfC() override;                        // slot 00C  retail: sub_1415c3290
 
     // flat union member was: const Likes_vtbl* vtbl;                       // classhdr: vtable access

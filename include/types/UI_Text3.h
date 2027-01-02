@@ -41,7 +41,7 @@ struct UI_Text3 : public UI_Text {
     virtual void vf3(float a2) override;                    // slot 003  retail: sub_1415e8840
     virtual uint8_t vf4(void* a2, void* a3) override;   // slot 004  retail: sub_1415e87e0
     virtual void vf8(void* a2) override;                // slot 008  retail: sub_1415e8a00
-    virtual void vfB() override;                        // slot 00B  retail: sub_1415e8680
+    virtual float vfB() override;                       // slot 00B  retail: sub_1415e8680
     virtual void vfC() override;                        // slot 00C  retail: sub_1415e85f0
     virtual int64_t vfE() override;                     // slot 00E  retail: sub_1415e8b20
 

@@ -688,7 +688,7 @@ extern "C" void AIProcess_SetTargetActivated(Actor* a, bool b);  // 1406ea920
 extern "C" float AIProcess_GetAwarePlayerTimer(void* a);  // 1406f35b0
 extern "C" char* AIProcess_GetSubtitleItem(void* a);  // 1406f4030
 extern "C" void AIProcess_SetHigh_TalkingToPC(char* a, bool b);  // 1406f51a0
-extern "C" unsigned long long AIProcess_EnterCombat(long long self, long long actor, long long target, long long p4);  // 1406f5520
+extern "C" bool AIProcess_EnterCombat(long long self, long long actor, long long target, long long p4);  // 1406f5520
 extern "C" int* AIProcess_GetLastExtDoorActivated(void* a, void* b);  // 1406f6de0
 extern "C" void sub_140702600(char* a, char* b, char* c);
 extern "C" unsigned char AIProcess_GetPickpocketed(char* a);  // 140720400

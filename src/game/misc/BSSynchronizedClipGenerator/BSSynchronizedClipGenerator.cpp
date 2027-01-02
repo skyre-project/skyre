@@ -353,7 +353,7 @@ void BSSynchronizedClipGenerator::Activate(void** ctxRef /* src: GUESS (low) */)
     }
 
     AnimationFileManagerSingleton* filterCb = (AnimationFileManagerSingleton*)IAnimationClipLoaderSingleton_pInstance;  // src: GUESS (low)
-    if (!filterCb || ((unsigned char (*)(void*, char**, char*, char*))(*(AnimationFileManagerSingleton_vtbl**)(filterCb))->Queue)(filterCb, (char**)ctxRef, (char*)clip, (char*)this)) {
+    if (!filterCb || ((int (*)(void*, char**, char*, char*))(*(AnimationFileManagerSingleton_vtbl**)(filterCb))->Queue)(filterCb, (char**)ctxRef, (char*)clip, (char*)this)) {
         BSSynchronizedClipGenerator_activateClipGenerator(this, (BSSynchronizedClipGeneratorContext*)ctxRef, clip);  // src: GUESS (low)
     }
 

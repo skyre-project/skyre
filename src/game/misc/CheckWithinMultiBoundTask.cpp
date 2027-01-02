@@ -262,7 +262,7 @@ void CheckWithinMultiBoundTask::Run() {
         BSFadeNode* refObj = unk20Obj->AsFadeNode();  // src: GUESS (low) virtual lookup result
         BSPointerHandleManagerInterface_GetSmartPointer(&this->refHandle, &resolvedRef);
         if (refObj) {
-            if ((*(bool (**)(char*))(*(char**)resolvedRef + 0x380))(resolvedRef)) {
+            if ((*(NiAVObject* (**)(char*))(*(char**)resolvedRef + 0x380))(resolvedRef)) {
                 TESObjectREFR* notifyTarget = refObj->userData;  // src: GUESS (low) refcounted target at refObj+0xF8
                 if (notifyTarget) {
                     _InterlockedIncrement((long volatile*)&notifyTarget->_refCount);  // pin target while notify runs

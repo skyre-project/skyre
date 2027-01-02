@@ -83,7 +83,6 @@ void SlowTimeEffect::Start() {
     Actor* targetActor = MagicTarget_GetTargetAsActor((MagicTarget*)targetObj);  // src: GUESS (medium) actor resolved from target ref
     BGSEntryPoint_HandleEntryPoint(0x46, targetActor, spell, &fplayerSlowdown);
     VATS* vatsState = (VATS*)(*(void**)&VATS_pInstance);  // src: GUESS (low) VATS state object
-    this->GetMagnitude();
     vatsState->SetMagicTimeSlowdown(this->GetMagnitude(), fplayerSlowdown);
     float duration = this->duration;  // src: GUESS (medium) effect duration, scaled below
     this->duration = VATS_GetPlayerUpdateMult(VATS_pInstance) * duration;

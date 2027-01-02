@@ -232,7 +232,7 @@ char TESRegionDataObjects::LoadRegionDataObjects(TESFile* file /* src: GUESS (me
         TESRegionObject* recMem = (TESRegionObject*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
         TESRegionObject* rec = recMem ? recMem->Construct_140257960((char*)parent, (char*)entries + 0x34 * i) : 0;  // src: GUESS (medium)
         *slot = rec;
-        if (rec && ((char (*)(void*))(*(TESRegionObject_vtbl**)rec)->GetObjectA)(rec)) {
+        if (rec && ((void* (*)(void*))(*(TESRegionObject_vtbl**)rec)->GetObjectA)(rec)) {
             if (parent) {
                 TESRegionObjectList_Add((TESRegionObjectList*)(parent->children), *slot);
             } else {

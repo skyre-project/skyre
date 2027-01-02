@@ -52,7 +52,7 @@ struct Sizing__mpBoxSizer : public Sizing__mpSizer {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~Sizing__mpBoxSizer();               // slot 000
     virtual int64_t vf2() override;                     // slot 002  retail: sub_1415fa700
-    virtual void vfB() override;                        // slot 00B  retail: sub_1415fa660
+    virtual float vfB() override;                       // slot 00B  retail: sub_1415fa660
     virtual void vfC() override;                        // slot 00C  retail: sub_1415fa5c0
     virtual void vf12() override;                       // slot 012  retail: sub_1415fac50
     virtual void vf14() override;                       // slot 014  retail: sub_1415fac00

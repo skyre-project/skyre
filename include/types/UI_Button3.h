@@ -42,7 +42,7 @@ struct UI_Button3 : public UI_element {
     virtual void vf6(bool a2) override;                 // slot 006  retail: sub_1415f16e0
     virtual void vf7() override;                        // slot 007  retail: sub_1415f1880
     virtual void vf8(void* a2) override;                // slot 008  retail: sub_1415f1800
-    virtual void vfB() override;                        // slot 00B  retail: sub_1415f16a0
+    virtual float vfB() override;                       // slot 00B  retail: sub_1415f16a0
     virtual void vfC() override;                        // slot 00C  retail: sub_1415f15c0
 
     // flat union member was: const UI_Button3_vtbl* vtbl;                  // classhdr: vtable access

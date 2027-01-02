@@ -1,5 +1,6 @@
 // name: ForceActorValue_Execute  // src: EXE (script command table entry 142083ef0 "ForceActorValue": its execute function)
 // Actor-value script modify check: parse via sub_140344ca0, dyn-cast to Actor, apply or report locked AV.
+#include "types/ActorValueOwner.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"
@@ -41,32 +42,22 @@ extern "C" void* DAT_14219dec8;
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431dfb70;
 
-extern "C" char sub_14034fd70(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* actor /* src: GUESS (medium) */, TESObjectREFR* sourceRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
-    int avInfoPair[2];  // src: GUESS (medium) [0]=AV index, [1]=new value bits
-    avInfoPair[0] = 0;
-    avInfoPair[1] = 0;
-    char result = Script_ParseParameters((char*)self, (char*)data, offset, actor, (long long)sourceRef, script, (long long)ctx, &avInfoPair[0], &avInfoPair[1]);  // src: GUESS (medium)
-    if (result) {
-        Opaque_14034fd70_actorObj* actorObj = (Opaque_14034fd70_actorObj*)RTDynamicCast_a97da(actor, 0, TESObjectREFR_TypeDescriptor, Actor_TypeDescriptor, 0);  // dyn-cast to Actor (src: GUESS (low))
-        if (actorObj) {
-            char** avInfoTable = (char**)g_ActorValueList_ctor_pTable;  // src: GUESS (medium)
-            Struct_14034fd70_avInfo* avInfo = (Struct_14034fd70_avInfo*)avInfoTable[avInfoPair[0] + 1];  // src: GUESS (medium)
-            unsigned flags = avInfo->flags;  // src: GUESS (low)
-            if (!((unsigned char)(flags >> 14) & 1)) {
-                char* avMod = (char*)((Struct_14034fd70_actorObj*)actorObj)->actorValueOwner;  // src: GUESS (medium)
-                (*(void (**)(void*))(*(char**)avMod + 8))(avMod);
-                float zero = 0.0f;  // src: GUESS (low)
-                (*(void (**)(void*, int, int, float))(*(char**)avMod + 0x30))(avMod, 0, avInfoPair[0], *(float*)&avInfoPair[1] - zero);
-                return 1;
-            }
+extern "C" bool sub_14034fd70(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* actor /* src: GUESS (medium) */, TESObjectREFR* sourceRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
+    int index = 0;  // src: GUESS (high)
+    float value = 0.0f;  // src: GUESS (high)
+    if (!((bool (*)(char*, char*, unsigned*, TESObjectREFR*, long long, Script*, long long, ...))Script_ParseParameters)((char*)self, (char*)data, offset, actor, (long long)sourceRef, script, (long long)ctx, &index, &value))
+        return false;
+    Opaque_14034fd70_actorObj* actorObj = (Opaque_14034fd70_actorObj*)RTDynamicCast_a97da(actor, 0, TESObjectREFR_TypeDescriptor, Actor_TypeDescriptor, 0);  // dyn-cast to Actor (src: GUESS (low))
+    if (actorObj) {
+        char** avInfoTable = (char**)g_ActorValueList_ctor_pTable;  // src: GUESS (medium)
+        Struct_14034fd70_avInfo* avInfo = (Struct_14034fd70_avInfo*)avInfoTable[index + 1];  // src: GUESS (medium)
+        if (!(avInfo->flags >> 14 & 1)) {
+            ActorValueOwner* owner = (ActorValueOwner*)((Struct_14034fd70_actorObj*)actorObj)->actorValueOwner;  // src: GUESS (medium)
+            owner->ModActorValue(0, index, value - owner->GetActorValue(index));
+        } else if (*(char*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x600)) {
             // AV is locked: report to the console when the debug flag is set
-            if (*(char*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x600)) {
-                ConsoleLog* logStream = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)
-                char* avName = (char*)ActorValueList_GetActorValueEditorName((char*)(unsigned)avInfoPair[0]);  // src: GUESS (medium)
-                logStream->PrintLine(str_ActorValueSCannotBeModifiedInScriptsOrThe, avName);
-            }
+            ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_ActorValueSCannotBeModifiedInScriptsOrThe, (char*)ActorValueList_GetActorValueEditorName((void*)(unsigned long long)(unsigned)index));
         }
-        return 1;
     }
-    return result;
+    return true;
 }
