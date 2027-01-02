@@ -1,6 +1,7 @@
 // CombatBehaviorBlock: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorBlock.h
 #include "types/CombatBehaviorBlock.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -35,14 +36,6 @@ struct Struct_140880070_subState {
     char canBlock;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140880070_subState) == 0x9, "Struct_140880070_subState layout");
-}
-namespace {
-// Struct_140880070_combatCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140880070_combatCtx {
-    unsigned char _pad_0[0x158];
-    Struct_140880070_unk158* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140880070_combatCtx) == 0x160, "Struct_140880070_combatCtx layout");
 }
 namespace {
 // Struct_140880070_combatState3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -111,24 +104,8 @@ struct Struct_140880320_unk158 {
 };
 static_assert(sizeof(Struct_140880320_unk158) == 0x28, "Struct_140880320_unk158 layout");
 }
-namespace {
-// Struct_140880320_ctxAfter: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140880320_ctxAfter {
-    unsigned char _pad_0[0x128];
-    unsigned char contextStack[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140880320_ctxAfter) == 0x130, "Struct_140880320_ctxAfter layout");
-}
 // Opaque_140880320_elem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140880320_elem;
-namespace {
-// Struct_140880320_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140880320_ctx {
-    unsigned char _pad_0[0x158];
-    Struct_140880320_unk158* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140880320_ctx) == 0x160, "Struct_140880320_ctx layout");
-}
 namespace {
 // Struct_140880320_subA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140880320_subA {
@@ -198,8 +175,8 @@ void CombatBehaviorBlock::Enter() {
     SKD_FN(140880070);
     float* outPos /* src: GUESS (medium) */ = (float*)this;
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) thread-local block
-    Struct_140880070_combatCtx* combatCtx = (Struct_140880070_combatCtx*)tlsBlock->currentThread;  // src: GUESS (medium)
-    Struct_140880070_combatState3* combatState = (combatCtx->behaviorController)->unk20;  // src: GUESS (medium)
+    CombatBehaviorThread* combatCtx = (CombatBehaviorThread*)tlsBlock->currentThread;  // src: GUESS (medium)
+    Struct_140880070_combatState3* combatState = (((Struct_140880070_unk158 *)combatCtx->controller))->unk20;  // src: GUESS (medium)
 
     Struct_140880070_targetRef* targetRef;  // src: GUESS (medium)
     unsigned int targetHandle;  // src: GUESS (medium)
@@ -221,12 +198,12 @@ void CombatBehaviorBlock::Enter() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&ref1.handle, &holder1.sp);
         targetRef = (Struct_140880070_targetRef*)holder1.sp;
         holder1.ptr = holder1.sp;
-        combatCtx = (Struct_140880070_combatCtx*)tlsBlock->currentThread;
+        combatCtx = (CombatBehaviorThread*)tlsBlock->currentThread;
     } else {
         holder1.ptr = (char*)targetRef;
     }
 
-    Struct_140880070_combatState3* combatState2 = (combatCtx->behaviorController)->unk20;  // src: GUESS (medium)
+    Struct_140880070_combatState3* combatState2 = (((Struct_140880070_unk158 *)combatCtx->controller))->unk20;  // src: GUESS (medium)
     char* actorRef;  // src: GUESS (medium)
     unsigned int actorHandle;  // src: GUESS (medium)
     if (combatState2->cacheCount != 0) {
@@ -246,11 +223,11 @@ void CombatBehaviorBlock::Enter() {
     if (actorHandle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&ref2.handle, &holder2.sp);
         actorRef = holder2.sp;
-        combatCtx = (Struct_140880070_combatCtx*)tlsBlock->currentThread;
+        combatCtx = (CombatBehaviorThread*)tlsBlock->currentThread;
     }
     holder2.ptr = actorRef;
 
-    Struct_140880070_combatState3* combatState3 = (combatCtx->behaviorController)->unk20;  // src: GUESS (medium)
+    Struct_140880070_combatState3* combatState3 = (((Struct_140880070_unk158 *)combatCtx->controller))->unk20;  // src: GUESS (medium)
     Struct_140880070_subState* subState = combatState3->subState;  // src: GUESS (low)
 
     float negThresh = fCombatBlockMaxTargetRetreatVelocity;  // src: GUESS (low) negated range threshold
@@ -283,7 +260,7 @@ void CombatBehaviorBlock::Enter() {
         outPos[4] = AITimer_fTimer;
         outPos[5] = 1.0f;
     } else {
-        Struct_140880070_combatCtx* curCtx = (Struct_140880070_combatCtx*)tlsBlock->currentThread;  // src: GUESS (medium)
+        CombatBehaviorThread* curCtx = (CombatBehaviorThread*)tlsBlock->currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus((char*)curCtx, (char*)1);
         CombatBehaviorThread_Ascend((char*)curCtx);
     }
@@ -295,8 +272,8 @@ void CombatBehaviorBlock::Update() {
     SKD_FN(140880320);
     TimerData* timer /* src: GUESS (medium) */ = (TimerData*)this;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (low)
-    Struct_140880320_ctx* ctx = (Struct_140880320_ctx*)tlsBase->currentThread;  // src: GUESS (low)
-    Struct_140880320_subA* subA = (ctx->controller)->unk20;  // src: GUESS (low)
+    CombatBehaviorThread* ctx = (CombatBehaviorThread*)tlsBase->currentThread;  // src: GUESS (low)
+    Struct_140880320_subA* subA = (((Struct_140880320_unk158 *)ctx->controller))->unk20;  // src: GUESS (low)
 
     char* refA;  // src: GUESS (low)
     unsigned int handleA;  // src: GUESS (low)
@@ -317,12 +294,12 @@ void CombatBehaviorBlock::Update() {
         ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&hpA.handle, &guardA.ref);  // src: GUESS (low)
         refA = guardA.ref;
         guardA.ptr = guardA.ref;
-        ctx = (Struct_140880320_ctx*)tlsBase->currentThread;
+        ctx = (CombatBehaviorThread*)tlsBase->currentThread;
     } else {
         guardA.ptr = refA;
     }
 
-    Struct_140880320_subA* subB = (ctx->controller)->unk20;  // src: GUESS (low)
+    Struct_140880320_subA* subB = (((Struct_140880320_unk158 *)ctx->controller))->unk20;  // src: GUESS (low)
     Actor* refB;  // src: GUESS (low) [retyped refB -> Actor: GUESS (confidence: medium), read off the code]
     unsigned int handleB;  // src: GUESS (low)
     if (subB->useActorPointers != 0) {
@@ -369,8 +346,8 @@ void CombatBehaviorBlock::Update() {
         timer->f14 = 1.0f;
     }
 
-    Struct_140880320_ctxAfter* ctxAfter = (Struct_140880320_ctxAfter*)tlsBase->currentThread;  // src: GUESS (low)
-    ScrapBuf sb = *(ScrapBuf*)ctxAfter->contextStack;  // src: GUESS (low)
+    CombatBehaviorThread* ctxAfter = (CombatBehaviorThread*)tlsBase->currentThread;  // src: GUESS (low)
+    ScrapBuf sb = *(ScrapBuf*)&ctxAfter->currentContextPtr;  // src: GUESS (low)
     Opaque_140880320_elem* elem = nullptr;  // src: GUESS (low)
     if (sb.base != nullptr) {
         elem = (Opaque_140880320_elem*)(*sb.base + sb.offset);

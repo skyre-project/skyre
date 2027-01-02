@@ -3,6 +3,7 @@
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with MovementAgentPathFollowerStandard.cpp.
 #include "array_element.h"
 #include "types/_nested.h"
+#include "types/BSPathingFaceTarget.h"
 #include "types/IMovementQueryPathFollowing.h"
 #include "ni_math.h"
 #include "types/IMovementQueryState.h"
@@ -84,9 +85,6 @@ struct Struct_1411d1ff0_pathNode {
 };
 static_assert(sizeof(Struct_1411d1ff0_pathNode) == 0x40, "Struct_1411d1ff0_pathNode layout");
 }
-
-// Opaque_1411d1240_r: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1411d1240_r;
 
 namespace {
 // Struct_1411d1ff0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -393,7 +391,7 @@ bool MovementAgentPathFollowerStandard::ShouldRotateTowardsPath() {
 
     if (blocked || absErr <= fBackPedalAngle_Pathfinding * deg2rad || !query)
         return keepGoing;  // src: GUESS (low)
-    Opaque_1411d1240_r* r = (Opaque_1411d1240_r*)query->QFaceTarget();
+    BSPathingFaceTarget* r = (BSPathingFaceTarget*)query->QFaceTarget();
     if (BSPathingFaceTarget_HasFaceTarget((char*)r))
         return false;
     return keepGoing;  // src: GUESS (low)

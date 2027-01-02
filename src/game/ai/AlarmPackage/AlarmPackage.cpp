@@ -1,6 +1,7 @@
 // AlarmPackage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AlarmPackage.h
 #include "types/Crime.h"
+#include "types/_nested.h"
 #include "types/AlarmEntryNode.h"
 #include "types/BGSLoadFormBuffer.h"  // sigunify retype: slot parameter type
 #include "types/BGSSaveFormBuffer.h"  // sigunify retype: slot parameter type
@@ -33,23 +34,6 @@ struct Struct_1407b7fa0_newNode {
 static_assert(sizeof(Struct_1407b7fa0_newNode) == 0x10, "Struct_1407b7fa0_newNode layout");
 }
 
-namespace {
-// Struct_1407b7fa0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407b7fa0_node {
-    long long crime;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b7fa0_node) == 0x10, "Struct_1407b7fa0_node layout");
-}
-
-namespace {
-// Struct_1407b8300_link: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407b8300_link {
-    void* crime;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b8300_link) == 0x10, "Struct_1407b8300_link layout");
-}
 extern "C" char vtbl_141935a20[];
 extern "C" void* FreeIntrusiveNodeList(void** a1) throw(...);  // 14017b7e0
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
@@ -195,10 +179,10 @@ long long AlarmPackage::Copy(void* other /* src: GUESS (medium) */) {
     long long result = 0;
     AlarmPackage* castResult = (AlarmPackage*)RTDynamicCast_a97da(other, 0, TESForm_TypeDescriptor, AlarmPackage_TypeDescriptor, 0);  // src: GUESS (medium)
     if (castResult) {
-        Struct_1407b7fa0_node* node = (Struct_1407b7fa0_node*)&castResult->crimes;  // src: GUESS (medium)
-        if (node && node->crime) {
+        clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)&castResult->crimes;  // src: GUESS (medium)
+        if (node && node->item) {
             do {
-                result = node->crime;
+                result = (long long)node->item;
                 if (!result)
                     break;
                 if (this->crimes) {
@@ -212,10 +196,10 @@ long long AlarmPackage::Copy(void* other /* src: GUESS (medium) */) {
                     }
                     newNode->crimesNext = (unsigned long long)this->crimesNext;
                     *(void**)&this->crimesNext = newNode;
-                    result = node->crime;
+                    result = (long long)node->item;
                 }
                 this->crimes = result;
-                node = (Struct_1407b7fa0_node*)node->next;
+                node = node->next;
             } while (node);
         }
     }
@@ -227,16 +211,16 @@ long long AlarmPackage::Copy(void* other /* src: GUESS (medium) */) {
 void AlarmPackage::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(1407b8300);
     unsigned count = 0;  // src: GUESS (medium) number of records written
-    Struct_1407b8300_link* link;  // src: GUESS (medium) list cursor
+    clib::BSSimpleList<void *>* link;  // src: GUESS (medium) list cursor
     unsigned countOffset;  // src: GUESS (medium) buffer offset of the count field
     this->TESPackage::SaveGame(buf);
     count = 0;
     // list head lives in the crimes field of AlarmPackage
-    link = (Struct_1407b8300_link*)&this->crimes;
+    link = (clib::BSSimpleList<void *>*)&this->crimes;
     countOffset = buf->StartVariableSizedValue();
     if (link) {
         do {
-            Struct_1407b8300_node* node = (Struct_1407b8300_node*)link->crime;  // src: GUESS (medium) list entry payload
+            Struct_1407b8300_node* node = (Struct_1407b8300_node*)link->item;  // src: GUESS (medium) list entry payload
             if (node) {
                 char tag = node->crimeType;  // src: GUESS (medium) record tag at +4
                 short word = ProcessLists_GetCrimeIndex(ProcessLists_pInstance, tag, node);  // src: GUESS (low) per-node value
@@ -244,7 +228,7 @@ void AlarmPackage::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (high) */) {
                 buf->SaveDataEndian(&word, 2u);
                 ++count;
             }
-            link = (Struct_1407b8300_link*)link->next;
+            link = link->next;
         } while (link);
     }
     buf->WriteVariableSizedInt(count, countOffset);

@@ -2,6 +2,7 @@
 // Layout: types/BGSSaveLoadStatsMap.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSSaveLoadStatsMap.cpp.
 #include "types/TESDataHandler.h"
+#include "engine_views.h"
 #include "types/BSFile.h"
 #include "crt_bounded_copy.h"
 #include "scatter_table_erase.h"
@@ -212,22 +213,6 @@ __forceinline void MeasureGlobalData(BGSSaveLoadStatsMap* self, SaveBuffer& buff
             BGSSaveLoadStatsMap_AddMiscSaveStat(self, GlobalDataName(type), buffer.position, 0);
     }
 }
-}
-namespace {
-// Struct_1406339a0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406339a0_obj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406339a0_obj) == 0x10, "Struct_1406339a0_obj layout");
-}
-namespace {
-// Struct_1406339a0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406339a0_ptr {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406339a0_ptr) == 0xC, "Struct_1406339a0_ptr layout");
 }
 struct BGSSaveLoadManager;
 struct Container;
@@ -629,8 +614,8 @@ void BGSSaveLoadStatsMap::AddUnloadedForm(TESForm* form, unsigned int* saveFlags
             if (_bittest((const long*)&ecx, 26) && (ecx & 0x3F00000u) == tag) {
                 _bittestandreset((long*)&ecx, 26);
                 entry->bits = ecx;
-                ((Struct_1406339a0_ptr*)entry->ptr)->refCount &= 0x3FFu;
-                Struct_1406339a0_obj* obj = (Struct_1406339a0_obj*)entry->ptr;
+                (*(unsigned int*)&((CountedObject*)entry->ptr)->refCount) &= 0x3FFu;
+                CountedObject* obj = (CountedObject*)entry->ptr;
                 if (obj) {
                     entry->ptr = nullptr;
                     if (((_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1) & 0x3FF) == 0) {

@@ -1,6 +1,7 @@
 // name: GHashSetBase<GStringLH_HashNode<GASMovieClipLoader::ProgressDesc>>::Add  // src: GUESS (confidence: medium) (makes the table larger when needed and puts an entry into its chained place; NotifyOnLoadProgress uses it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Hash-table insert/emplace with chained buckets (0x20-byte slots); resizes via sub_140d86680 when load is high.
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140d84fb0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -9,15 +10,6 @@ struct Struct_140d84fb0_a3 {
     unsigned long long valueRef;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d84fb0_a3) == 0x10, "Struct_140d84fb0_a3 layout");
-}
-
-namespace {
-// Struct_140d84fb0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d84fb0_base {
-    unsigned long long entryCount;           // 00  src: GUESS (medium)
-    unsigned long long sizeMask;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d84fb0_base) == 0x10, "Struct_140d84fb0_base layout");
 }
 
 namespace {
@@ -56,9 +48,9 @@ __forceinline unsigned long long* E(unsigned long long* base, unsigned long long
 
 extern "C" unsigned long long* sub_140d84fb0(unsigned long long* self, unsigned long long heapOwner /* src: GUESS (medium) */, Struct_140d84fb0_a3* pmemAddr /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
     unsigned long long* result;
-    Struct_140d84fb0_base* t = (Struct_140d84fb0_base*)self[0];
-    if (!t || 5ULL * t->entryCount > 4ULL * t->sizeMask + 4ULL) {
-        unsigned long long cap = t ? 2ULL * t->sizeMask + 2ULL : 8ULL;
+    GHashSetBase__TableType* t = (GHashSetBase__TableType*)self[0];
+    if (!t || 5ULL * ((unsigned long long)t->EntryCount) > 4ULL * t->SizeMask + 4ULL) {
+        unsigned long long cap = t ? 2ULL * t->SizeMask + 2ULL : 8ULL;
         GHashSetBase_setRawCapacity_86680(self, heapOwner, cap, heapOwner);
     }
     unsigned long long* base = (unsigned long long*)self[0];

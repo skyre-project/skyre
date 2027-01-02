@@ -1,6 +1,7 @@
 // BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor.h
 #include "types/BSScript__ByteCode__Argument.h"
+#include "types/_nested.h"
 #include "types/ScrapHeap.h"
 #include "types/Struct_1414d8fc0.h"
 #include "types/BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor.h"

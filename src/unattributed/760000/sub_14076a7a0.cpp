@@ -1,6 +1,7 @@
 // name: PlayerCharacter::ShowActivateChoiceMenu  // src: GUESS (confidence: medium) (called from ActivatePickRef; resolves handle, builds label list, creates menu callback via MessageBo)
 // Loads an object from a handle, rebuilds a name table, and dispatches an activate-choice menu callback.
 #include "types/TESBoundObject.h"
+#include "types/TESObjectREFR.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include "types/MemoryManager.h"
@@ -26,15 +27,6 @@ struct Struct_14076a7a0_entry {
     unsigned int length;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14076a7a0_entry) == 0xC, "Struct_14076a7a0_entry layout");
-}
-
-namespace {
-// Struct_14076a7a0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14076a7a0_p {
-    unsigned char _pad_0[0x40];
-    char* baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14076a7a0_p) == 0x48, "Struct_14076a7a0_p layout");
 }
 
 namespace {
@@ -160,7 +152,7 @@ extern "C" bool sub_14076a7a0(int* handle /* src: GUESS (medium) */) {
                 char*& nameStr = nameStr_s.a;  // src: GUESS (medium) menu label text
                 int& nameLen = nameStr_s.b;  // src: GUESS (low) label length, unused here
                 BSString_Set_0d710((BSStr*)&nameStr_s, sActivate, 0);
-                char* owner = ((Struct_14076a7a0_p*)guard.p)->baseObject;  // src: GUESS (medium) menu owner
+                char* owner = (char *)((TESObjectREFR*)guard.p)->data.objectReference;  // src: GUESS (medium) menu owner
                 ((void (*)(void*, void*, void*, bool))(*(const TESBoundObject_vtbl**)owner)->GetActivateText)(owner, guard.p, &nameStr, true);  // class: GUESS (confidence: medium) (read, not recorded)
                 void* arrArgs[2];  // src: GUESS (low) allocator args for the append
                 arrArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;

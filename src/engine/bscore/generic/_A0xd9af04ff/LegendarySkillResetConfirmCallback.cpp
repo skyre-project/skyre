@@ -2,6 +2,7 @@
 // Layout: types/LegendarySkillResetConfirmCallback.h
 #include "polymorphic_object.h"
 #include "types/ActorValueOwner.h"
+#include "types/Actor.h"
 #include "types/StatsMenu.h"
 #include "types/MemoryManager.h"
 #include "types/BSAudioManager.h"
@@ -18,14 +19,6 @@ struct BGSSkillPerkTreeNode;
 struct MessageBoxMenu;
 struct StatsMenu;
 
-namespace {
-// Struct_140982160_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140982160_DAT_143230778 {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140982160_DAT_143230778) == 0xC0, "Struct_140982160_DAT_143230778 layout");
-}
 struct BSStr {
     char* data;
     uint16_t len;
@@ -165,12 +158,12 @@ void LegendarySkillResetConfirmCallback::Run(char choice /* src: GUESS (low) */)
     audioMgr->GetSoundHandleByName(&snd.id, "UILevelUp", 0x1A);
     BSSoundHandle_Play(&snd.id);
 
-    ActorValueOwner* playerAV = (ActorValueOwner*)((Struct_140982160_DAT_143230778*)g_pPlayer)->actorValueOwner;  // src: GUESS (low)
+    ActorValueOwner* playerAV = &static_cast<ActorValueOwner&>(*((Actor*)g_pPlayer));  // src: GUESS (low)
     float currentValue = playerAV->GetBaseActorValue(this->skill);  // src: GUESS (medium)
     if (currentValue < kFloat_100)
         return;
 
-    playerAV = (ActorValueOwner*)((Struct_140982160_DAT_143230778*)g_pPlayer)->actorValueOwner;
+    playerAV = &static_cast<ActorValueOwner&>(*((Actor*)g_pPlayer));
     playerAV->SetBaseActorValue(this->skill, fLegendarySkillResetValue);
 
     sub_14078e200(g_pPlayer->skills, this->skill);

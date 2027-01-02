@@ -2,6 +2,7 @@
 // Layout: types/NiMultiTargetTransformController.h
 #include "mem_context.h"
 #include "types/NiInterpolator.h"
+#include "engine_views.h"
 #include "types/NiAVObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -25,14 +26,6 @@
 #include "global_names.h"  // global names
 #include "free_global_block.h"
 #include "new_object.h"
-
-namespace {
-// Struct_140f5e550_blendInterps: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140f5e550_blendInterps {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140f5db00_blendInterps_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -535,7 +528,7 @@ void NiMultiTargetTransformController::AllocateStorage(unsigned short numInterps
         this->blendInterps = entries;
         u64 remaining = count;  // src: GUESS (medium)
         do {
-            _InterlockedIncrement((volatile long*)&((Struct_140f5e550_blendInterps*)((char*)this->blendInterps + byteOffset))->refCount[0]);
+            _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)((char*)this->blendInterps + byteOffset))->refCount)[0]);
             byteOffset += 0x48;
             --remaining;
         } while (remaining);

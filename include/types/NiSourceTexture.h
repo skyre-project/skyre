@@ -9,6 +9,7 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
+#include "types/BSGraphics__Texture.h"
 #include "types/_nested.h"
 #include "skd.h"
 #include "types/NiTexture.h"
@@ -99,7 +100,7 @@ struct NiSourceTexture : public NiTexture {
     // flat union member was: const NiSourceTexture_vtbl* vtbl;             // classhdr: vtable access
 
     BSResource__Stream* resourceStream;       // 40  BSResource::Stream*  // type src: COMMONLIB
-    void* rendererTexture;                    // 48  BSGraphics::Texture*
+    BSGraphics__Texture* rendererTexture;     // 48  BSGraphics::Texture*  // type src: COMMONLIB
     uint8_t flags;                            // 50  std::uint8_t
     uint8_t pad51;                            // 51  std::uint8_t
     uint16_t pad52;                           // 52  std::uint16_t

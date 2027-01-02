@@ -1,6 +1,7 @@
 // name: TESForm::CollectMatchingRefsToArray  // src: GUESS (confidence: low) (walks 16-byte ref table at owner+0x20, filters by ref+0x40 against a global, appends mapped uint to )
 // sub_1402ce040: scan 16-byte entry table at a1+0x20 for live entries matching DAT_1431df280, append mapped unsigned into BST array; returns 1
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stddef.h>
@@ -19,15 +20,6 @@ struct Struct_1402ce040_arrState {
     unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ce040_arrState) == 0x18, "Struct_1402ce040_arrState layout");
-}
-
-namespace {
-// Struct_1402ce040_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402ce040_ref {
-    unsigned char _pad_0[0x40];
-    long long baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402ce040_ref) == 0x48, "Struct_1402ce040_ref layout");
 }
 
 namespace {
@@ -111,10 +103,10 @@ extern "C" __int64 sub_1402ce040(Struct_1402ce040_owner* owner /* src: GUESS (me
     if (entry == tableEnd)
         return 1;
     do {
-        Struct_1402ce040_ref* ref = (Struct_1402ce040_ref*)*entry;  // src: GUESS (medium)
+        TESObjectREFR* ref = (TESObjectREFR*)*entry;  // src: GUESS (medium)
         RefHold holder(((__int64)ref));  // src: GUESS (medium)
         s64* arrObj = arrPtr->arrObj;  // src: GUESS (medium)
-        if (ref && ref->baseObject == pMapMarker) {
+        if (ref && (long long)ref->data.objectReference == pMapMarker) {
             if (((long long (*)(char*))&TESObjectREFR_GetMapMarkerData)((char*)ref)) {
                 unsigned mapped;  // src: GUESS (medium)
                 unsigned* mappedPtr = TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)holder.p, &mapped);  // src: GUESS (medium)

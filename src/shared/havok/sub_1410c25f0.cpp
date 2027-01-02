@@ -1,19 +1,10 @@
 // name: BSTArray_NiPointer_Resize  // src: GUESS (confidence: medium) (resizes an array of NiPointer {data, cap +8, size +0x10}: 0 releases every element, shrinking releases the tail (sub_1410c2580), growing reallocates (sub_140ce0d50 / sub_140ce0cd0) and zero-fills; false only when the allocation fails)
 // Retail 0x1410c25f0 (259 B), the NiPointer twin of sub_140582620.
 #include "types/_nested.h"
+#include "engine_views.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include <string.h>
-
-namespace {
-// Struct_1410c25f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410c25f0_entry {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1410c25f0_entry) == 0x10, "Struct_1410c25f0_entry layout");
-}
 
 extern "C" void BSTArray_NiPointer_ReleaseRange_c2580(void* arr, unsigned int start, unsigned int n);  // 1410c2580
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
@@ -31,7 +22,7 @@ extern "C" bool sub_1410c25f0(clib::BSTArray<void>* arr /* src: GUESS (high) */,
         if (elems) {
             unsigned n = *sizeField;  // src: GUESS (medium) (old element count)
             for (unsigned long long i = n; i != 0; --i) {  // src: GUESS (medium) (loop counter over old elements)
-                Struct_1410c25f0_entry* entry = (Struct_1410c25f0_entry*)*elems;  // src: GUESS (medium) (NiPointer target)
+                CountedObject* entry = (CountedObject*)*elems;  // src: GUESS (medium) (NiPointer target)
                 // drop one reference; free the object when the count reaches zero
                 if (entry && _InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) - 1 == 0) ((ReleaseFn)(*(const NiRefObject_vtbl**)((char*)entry))->DeleteThis)((char*)entry);
                 ++elems;

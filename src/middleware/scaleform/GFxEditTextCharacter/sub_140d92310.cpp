@@ -39,24 +39,6 @@ struct Struct_140d4fb80_unk18 {
 }
 
 namespace {
-// Struct_140d92310_record: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d92310_record {
-    unsigned char _pad_0[0x20];
-    int scale;                          // 20  src: GUESS (low)
-    unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140d92310_record) == 0x28, "Struct_140d92310_record layout");
-}
-
-namespace {
-// Struct_140d92310_textField: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d92310_textField {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_140d92310_textField) == 0x8, "Struct_140d92310_textField layout");
-}
-
-namespace {
 // Struct_140d92310_fontDef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d92310_fontDef {
     unsigned char _pad_0[0x20];
@@ -162,7 +144,7 @@ extern "C" long long sub_140d92310(GFxEditTextCharacter* textField /* src: GUESS
                             if (parentObj)
                                 GFxResource_AddRef_077d0(parentObj);
                             (*(uint64_t*)&record->pSourceMovieDef) = parentObj;
-                            *(long long*)((Struct_140d92310_record*)record)->unk24 = 0;
+                            *(long long*)&record->GlyphOffsetX = 0;
                         } else {
                             record = 0;
                         }
@@ -172,7 +154,7 @@ extern "C" long long sub_140d92310(GFxEditTextCharacter* textField /* src: GUESS
                     }
                 }
             } else {
-                long long logMsg = (*(VFn0*)((char*)(((Struct_140d92310_textField*)textField)->unk00) + 0x150))(textField);  // src: GUESS (low)
+                long long logMsg = (*(VFn0*)((char*)(textField->vtbl) + 0x150))(textField);  // src: GUESS (low)
                 if (logMsg) {
                     RefCountImpl_AddRef(logMsg);
                     GFxLogBase_LogError_FromSubobject(logMsg + 0x18,
@@ -184,7 +166,7 @@ extern "C" long long sub_140d92310(GFxEditTextCharacter* textField /* src: GUESS
                 }
             }
         } else {
-            long long logMsgMissing = (*(VFn0*)((char*)(((Struct_140d92310_textField*)textField)->unk00) + 0x150))(textField);  // src: GUESS (low)
+            long long logMsgMissing = (*(VFn0*)((char*)(textField->vtbl) + 0x150))(textField);  // src: GUESS (low)
             if (logMsgMissing) {
                 RefCountImpl_AddRef(logMsgMissing);
                 GFxLogBase_LogError_FromSubobject(logMsgMissing + 0x18,

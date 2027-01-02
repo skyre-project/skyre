@@ -8,15 +8,6 @@
 struct AIProcess;
 
 namespace {
-// Struct_14077eeb0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14077eeb0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14077eeb0_unk20) == 0x10, "Struct_14077eeb0_unk20 layout");
-}
-
-namespace {
 // Struct_14077eeb0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14077eeb0_owner {
     unsigned char _pad_0[0x30];
@@ -32,7 +23,7 @@ namespace {
 // Struct_14077eeb0_refr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14077eeb0_refr {
     unsigned char _pad_0[0x20];
-    Struct_14077eeb0_unk20* refBase;      // 20  src: GUESS (medium)
+    NiRefObject* refBase;      // 20  src: GUESS (medium)
     long refCount;                         // 28  src: GUESS (medium)
     unsigned char _pad_2C[0xCC];
     void* proc;  // F8  src: GUESS (low)

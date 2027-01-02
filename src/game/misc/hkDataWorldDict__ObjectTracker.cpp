@@ -1,6 +1,7 @@
 // hkDataWorldDict__ObjectTracker: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkDataWorldDict__ObjectTracker.h
 #include "types/hkDataWorldDict__ObjectTracker.h"
+#include "types/hkOstream.h"
 #include <stdint.h>
 #include "types/hkMemoryRouter.h"
 #include <windows.h>
@@ -11,8 +12,6 @@
 #include "global_names.h"  // global names
 // Opaque_140c60fb0_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c60fb0_a2;
-namespace {
-}
 namespace {
 struct Node {
     void* val;
@@ -64,14 +63,6 @@ static_assert(sizeof(Struct_140c61d60_obj) == 0xC, "Struct_140c61d60_obj layout"
 struct Opaque_140c61d60_data;
 // Opaque_140c61d60_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c61d60_key;
-// Opaque_140c61d60_s1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140c61d60_s1;
-// Opaque_140c61d60_s2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140c61d60_s2;
-// Opaque_140c61d60_s3: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140c61d60_s3;
-// Opaque_140c61d60_s4: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140c61d60_s4;
 // Opaque_140c61d60_v4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c61d60_v4;
 namespace {
@@ -82,8 +73,6 @@ struct Struct_140c61d60_item2 {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c61d60_item2) == 0x10, "Struct_140c61d60_item2 layout");
-}
-namespace {
 }
 namespace {
 struct Lifo {
@@ -133,8 +122,6 @@ extern "C" unsigned __int64 hkSerializeMultiMap_insert_61600(char* a, unsigned l
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c627c0: conditional table insert/replace of a2 and a3 with cross-linked record update, tail-calls sub_140ab5b10.
 namespace {
-}
-namespace {
 // Struct_140c627c0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c627c0_v8 {
     unsigned char _pad_0[0x10];
@@ -146,8 +133,6 @@ struct Tab140ab5b10;
 extern "C" void* hkString_strDup_a5e80(void* self);  // 140aa5e80
 extern "C" void hkCachedHashMap_insert_b5b10(void* t, const char* key, void* val);  // 140ab5b10
 extern "C" int hkCachedHashMap_remove_b5d60(void* a, const char* b);  // 140ab5d60
-namespace {
-}
 // Opaque_140c628b0_v9: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c628b0_v9;
 extern "C" int hkSerializeMultiMap_removeByIndex_61c00(void* a, unsigned long long b, int c);  // 140c61c00
@@ -262,10 +247,10 @@ void hkDataWorldDict__ObjectTracker::removeClassContent(char* classRef /* src: G
                     Struct_140c61d60_item2* item2 = (Struct_140c61d60_item2*)*(char**)((char*)arr.data + off);
                     unsigned int refCnt = (unsigned int)(int)(int16_t)item2->refCount;
                     const char* clsName = (*(const char*(__fastcall**)(void*))(*(void***)cls + 2))(cls);
-                    Opaque_140c61d60_s1* messageStart = (Opaque_140c61d60_s1*)hkOstream_write_char_const((char*)stream, "The object of class ");
-                    Opaque_140c61d60_s2* messageClass = (Opaque_140c61d60_s2*)hkOstream_write_char_const((char*)messageStart, clsName);
-                    Opaque_140c61d60_s3* messageTail = (Opaque_140c61d60_s3*)hkOstream_write_char_const((char*)messageClass, " is about to be removed and all references to it will be invalid.\nHowever, the object is referenced (");
-                    Opaque_140c61d60_s4* messageCount = (Opaque_140c61d60_s4*)hkOstream_write_int((char*)messageTail, refCnt);
+                    hkOstream* messageStart = (hkOstream*)hkOstream_write_char_const((char*)stream, "The object of class ");
+                    hkOstream* messageClass = (hkOstream*)hkOstream_write_char_const((char*)messageStart, clsName);
+                    hkOstream* messageTail = (hkOstream*)hkOstream_write_char_const((char*)messageClass, " is about to be removed and all references to it will be invalid.\nHowever, the object is referenced (");
+                    hkOstream* messageCount = (hkOstream*)hkOstream_write_int((char*)messageTail, refCnt);
                     hkOstream_write_char_const((char*)messageCount, ") from outside the world and it will lead to unexpected behavior or crash.");
                     (*(void(__fastcall**)(void*, int, unsigned int, char*, const char*, int))(*(void***)hkSingleton_hkError_s_instance + 3))(
                         hkSingleton_hkError_s_instance,

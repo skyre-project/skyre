@@ -14,15 +14,6 @@ static_assert(sizeof(Struct_140bf86f0_v2) == 0x2B8, "Struct_140bf86f0_v2 layout"
 }
 
 namespace {
-// Struct_140bf86f0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140bf86f0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140bf86f0_DAT_1420bce08) == 0x28, "Struct_140bf86f0_DAT_1420bce08 layout");
-}
-
-namespace {
 // Struct_140bf86f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf86f0_a1 {
     unsigned char _pad_0[0x28];
@@ -84,7 +75,7 @@ extern "C" void sub_140bf86f0(Struct_140bf86f0_a1* self) {
     int unk41C = self->jobCapacityAndFlags;
     self->jobEntryCount = 0;
     if (unk41C >= 0) {
-        (*(void (**)(void*, void*, unsigned int))((Struct_140bf86f0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void (**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc,
             self->jobEntries,
             12u * ((unsigned int)unk41C & 0x3fffffffu));

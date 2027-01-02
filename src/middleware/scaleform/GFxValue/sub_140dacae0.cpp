@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Calls vtable slot 0x50 on a sub-object for an object of type 0x78, resolves it via sub_140dac1e0, then drops a refcount at +0x10 and releases it.
 #include <windows.h>
+#include "types/GASEnvironment.h"
 
 namespace {
 // Struct_140dacae0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -23,21 +24,12 @@ static_assert(sizeof(Struct_140dacae0_v4) == 0x18, "Struct_140dacae0_v4 layout")
 }
 
 namespace {
-// Struct_140dacae0_a1_unk30: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140dacae0_a1::unk30; class not known)
-struct Struct_140dacae0_a1_unk30 {
-    unsigned char _pad_0[0xF0];
-    Struct_140dacae0_unkF0* unkF0;  // F0
-};
-static_assert(sizeof(Struct_140dacae0_a1_unk30) == 0xF8, "Struct_140dacae0_a1_unk30 layout");
-}
-
-namespace {
 // Struct_140dacae0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dacae0_a1 {
     unsigned char _pad_0[0x8];
     void* result;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x20];
-    Struct_140dacae0_a1_unk30* environment;  // 30  src: GUESS (medium)
+    GASEnvironment* environment;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dacae0_a1) == 0x38, "Struct_140dacae0_a1 layout");
 }
@@ -48,7 +40,7 @@ extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dacae0(Struct_140dacae0_a1* object /* src: GUESS (low) */) {
-    char* unk520 = object->environment->unkF0->unk520;
+    char* unk520 = ((Struct_140dacae0_unkF0 *)object->environment->StringContext_pContext)->unk520;
     void* bitmapMemory = (*(void* (**)(void*, int))(*(char**)unk520 + 0x50))(unk520, 0x78);
     Struct_140dacae0_v4* bitmapData;
     if (bitmapMemory)

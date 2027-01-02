@@ -1,6 +1,8 @@
 // name: hkaSkeletonMapper::checkMappingLocalSpace  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.905, 5 matched callees agree; declared static void hkaSkeletonMapper::checkMappingLocalSpace(hkaSkeletonMapperData const &))
 // sub_140beead0: validates hkaSkeletonMapper simple and chain bone mappings
 #include "types/hkaSkeleton.h"
+#include "types/hkMemoryRouter.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/hkaSkeletonMapperData.h"
 #include <windows.h>
 #include <stdint.h>
@@ -30,28 +32,6 @@ struct Struct_140beead0_data_el_2 {
     unsigned char _pad_8[0x68];
 };
 static_assert(sizeof(Struct_140beead0_data_el_2) == 0x70, "Struct_140beead0_data_el_2 layout");
-}
-
-namespace {
-// Struct_140beead0_tls: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkLifoAllocator, field names from there)
-struct Struct_140beead0_tls {
-    unsigned char _pad_0[0x10];
-    int slabSize;  // 10
-    unsigned char _pad_14[0x4];
-    char* cur;                        // 18
-    unsigned char end[0x8];           // 20  src: SHAPE (embedded object: address only)
-    void* firstNonLifoEnd;                        // 28
-};
-static_assert(sizeof(Struct_140beead0_tls) == 0x30, "Struct_140beead0_tls layout");
-}
-
-namespace {
-// Struct_140beead0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140beead0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140beead0_DAT_1420bce08) == 0x28, "Struct_140beead0_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -128,14 +108,14 @@ extern "C" void sub_140beead0(hkaSkeletonMapperData* m_mapping /* name src: FO4_
 
     int* mappedCount;
     if (numBonesB) {
-        Struct_140beead0_tls* tls = (Struct_140beead0_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int allocSize = (4 * numBonesB + 0x7F) & ~0x7F;
-        char* cur = tls->cur;
+        char* cur = (char *)tls->stack.cur;
         char* next = cur + allocSize;
-        if (allocSize > tls->slabSize || (uintptr_t)next > *(uintptr_t*)tls->end) {
+        if (allocSize > tls->stack.slabSize || (uintptr_t)next > *(uintptr_t*)&tls->stack.end) {
             mappedCount = (int*)hkLifoAllocator_allocateFromNewSlab((Lifo*)tls, allocSize);
         } else {
-            tls->cur = next;
+            tls->stack.cur = (void *)next;
             mappedCount = (int*)cur;
         }
     } else {
@@ -278,18 +258,18 @@ extern "C" void sub_140beead0(hkaSkeletonMapperData* m_mapping /* name src: FO4_
     }
 
     int releaseSize = (4 * savedNumBonesB + 0x7F) & ~0x7F;
-    Struct_140beead0_tls* tls = (Struct_140beead0_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int alignedSize = (releaseSize + 0xF) & ~0xF;
-    if (releaseSize > tls->slabSize ||
-        (char*)mappedCount + alignedSize != tls->cur ||
-        tls->firstNonLifoEnd == mappedCount) {
+    if (releaseSize > tls->stack.slabSize ||
+        (char*)mappedCount + alignedSize != (char *)tls->stack.cur ||
+        tls->stack.firstNonLifoEnd == mappedCount) {
         hkLifoAllocator_slowBlockFree(tls, mappedCount, alignedSize);
     } else {
-        *(void**)&tls->cur = mappedCount;
+        *(void**)&tls->stack.cur = mappedCount;
     }
 
     if (capFlags >= 0) {
         typedef void(__fastcall * DeallocFn)(void*, void*, unsigned int);
-        (*(DeallocFn*)((Struct_140beead0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(&hkContainerHeapAllocator_s_alloc, mappedCount, (capFlags & 0x3FFFFFFF) << 2);
+        (*(DeallocFn*)&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(&hkContainerHeapAllocator_s_alloc, mappedCount, (capFlags & 0x3FFFFFFF) << 2);
     }
 }

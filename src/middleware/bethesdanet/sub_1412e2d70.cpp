@@ -2,15 +2,7 @@
 // Dispatches on sub_1412fce70; fills release-guarded out-params via vtable+0x18, then calls the helper chain and returns a1.
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412e2d70_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412e2d70_p {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412e2d70_p) == 0x1A78, "Struct_1412e2d70_p layout");
-}
+#include "types/bnet__GlobalContext.h"
 
 extern "C" bool bnet_Library_IsRunning(void* self);  // 1412fce70
 extern "C" void bnet_MakeOperation_AndQueueCallback_da970(void* self, unsigned long long k, void* p);  // 1412da970
@@ -58,8 +50,8 @@ extern "C" void* sub_1412e2d70(char* self /* src: GUESS (medium) */, void* relea
             g1.fn = bnet_DeleteObject_d72c0;
             g2.x = 0;
             g2.y = 0;
-            Struct_1412e2d70_p* p = (Struct_1412e2d70_p*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(p->network, self, &g1);
+            bnet__GlobalContext* p = (bnet__GlobalContext*)bnet_GetGlobalContext();
+            bnet_Network_StartRequest((char *)p->network, self, &g1);
         }
         return self;
     }

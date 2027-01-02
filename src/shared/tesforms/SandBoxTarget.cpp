@@ -1,28 +1,13 @@
 // SandBoxTarget: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SandBoxTarget.h
 #include "types/SandBoxTarget.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/BGSLoadGameBuffer.h"
 struct TESForm;
-namespace {
-// Struct_14047d4c0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14047d4c0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14047d4c0_unk20) == 0x10, "Struct_14047d4c0_unk20 layout");
-}
-namespace {
-// Struct_14047d4c0_fetched: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14047d4c0_fetched {
-    unsigned char _pad_0[0x20];
-    Struct_14047d4c0_unk20* handleRef;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14047d4c0_fetched) == 0x30, "Struct_14047d4c0_fetched layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);
 extern "C" void TESObjectREFR_SetTargeted(TESForm* p, bool b);
 extern "C" long long BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* a, void* b);
@@ -36,16 +21,16 @@ int* SandBoxTarget::Construct_14047d4c0(int* src /* src: GUESS (medium) */, int 
     record[1] = procedure;
     record[2] = a4;
     record[3] = 0;
-    Struct_14047d4c0_fetched* fetched = 0;  // src: GUESS (medium) out-param of sub_14017ebe0
+    TESObjectREFR* fetched = 0;  // src: GUESS (medium) out-param of sub_14017ebe0
     BSPointerHandleManagerInterface_GetSmartPointer(record, &fetched);  // src: GUESS (low)
-    Struct_14047d4c0_fetched* obj = fetched;  // src: GUESS (medium) same object as fetched
+    TESObjectREFR* obj = fetched;  // src: GUESS (medium) same object as fetched
     if (fetched)
         TESObjectREFR_SetTargeted((TESForm*)fetched, true);
     if (obj) {
         // drop one reference at obj+0x28; when the count reaches a 0x3ff boundary, call the release slot at obj+0x20
-        long old = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);
+        long old = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);
         if (((old - 1) & 0x3ff) == 0)
-            ((NiRefObject*)&obj->handleRef)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*obj))->DeleteThis();
     }
     return record;  // src: GUESS (low)
 }

@@ -2,6 +2,7 @@
 // sub_140dd5790: fetch +0x30 ptr, lookup/fill into local, drop refcount at +0x10 and free if zero.
 #include "gfx_fn_call.h"
 #include "types/GASFnCall.h"
+#include "types/GASStringNode.h"
 #include "types/GASEnvironment.h"
 
 extern "C" void GASValue_ToStringImpl(const gfx::Value* value, gfx::ActionStringNode** text, void* environment, int precision,

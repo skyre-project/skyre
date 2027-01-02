@@ -6,6 +6,7 @@
 #include "slot_call.h"
 #include "ref_release.h"
 #include "types/Actor.h"
+#include "engine_views.h"
 #include "types/BSParticleShaderObjectEmitter.h"
 #include "types/BSHandleRefObject.h"
 #include "types/BGSSoundDescriptorForm.h"
@@ -111,15 +112,6 @@ struct Struct_1405e07b0_f8_2 {
     float rotationRowY;                        // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e07b0_f8_2) == 0x5C, "Struct_1405e07b0_f8_2 layout");
-}
-
-namespace {
-// Struct_1405e07b0_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e07b0_v23 {
-    unsigned char _pad_0[0x8];
-    int refCount;                          // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e07b0_v23) == 0xC, "Struct_1405e07b0_v23 layout");
 }
 
 namespace {
@@ -262,15 +254,6 @@ struct Struct_1405de900_root {
     unsigned char _pad_134[0x4];
 };
 static_assert(sizeof(Struct_1405de900_root) == 0x138, "Struct_1405de900_root layout");
-}
-
-namespace {
-// Struct_1405e07b0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405e07b0_cur {
-    void* slotShader;                        // 00  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e07b0_cur) == 0x10, "Struct_1405e07b0_cur layout");
 }
 
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -1636,12 +1619,12 @@ void ShaderReferenceEffect::StartParticleShaders() {
                         idx = BSTArrayBase_AddUninitialized(&self->particleShaders.size, &af, self->particleShaders.capacity, 0x10);
                     }
                     if (idx != 0xFFFFFFFF) {
-                        Struct_1405e07b0_v23* slotShader = (Struct_1405e07b0_v23*)pendingShader;
+                        CountedObject* slotShader = (CountedObject*)pendingShader;
                         if (slotShader) {
                             _InterlockedIncrement((volatile long*)&slotShader->refCount);
                         }
-                        Struct_1405e07b0_cur* slot = &((Struct_1405e07b0_cur*)self->particleShaders.data)[idx];
-                        slot->slotShader = slotShader;
+                        clib::BSSimpleList<void *>* slot = &((clib::BSSimpleList<void *>*)self->particleShaders.data)[idx];
+                        slot->item = slotShader;
                         if (slotShader) {
                             _InterlockedIncrement((volatile long*)&slotShader->refCount);
                         }
@@ -1723,7 +1706,7 @@ void ShaderReferenceEffect::StartParticleShaders() {
             char* debrisTargets = ((Struct_1405de900_data*)self->particleShaders.data)->emitter;
             if (debrisTargets && ((unsigned int (*)(char *))(*(ParticleShaderTargets_vtbl**)debrisTargets)->GetCount)(debrisTargets)) {  // class: GUESS (confidence: low) (read, not recorded)
                 DebrisTable table;
-                Struct_1405e07b0_cur* cur = (Struct_1405e07b0_cur*)((Struct_1405e07b0_addonModels*)self->effectData->data.addonModels)->modelList;
+                clib::BSSimpleList<void *>* cur = (clib::BSSimpleList<void *>*)((Struct_1405e07b0_addonModels*)self->effectData->data.addonModels)->modelList;
                 char** handleCursor = (char**)self->modelHandles.data;
                 if (handleCursor) {
                     uint32_t n = self->modelHandles.size;
@@ -1737,16 +1720,16 @@ void ShaderReferenceEffect::StartParticleShaders() {
                 }
 
                 while (cur) {
-                    if (!cur->next && !cur->slotShader) {
+                    if (!cur->next && !cur->item) {
                         break;
                     }
                     char* loaded = nullptr;
                     uint32_t loadArgs[3] = { 0, 3, 0x01010001 };
-                    Struct_1405def30_effectShaderData* entry = (Struct_1405def30_effectShaderData*)cur->slotShader;
+                    Struct_1405def30_effectShaderData* entry = (Struct_1405def30_effectShaderData*)cur->item;
                     if (BSModelDB_Demand_c8fe0((char*)entry->unk08, &loaded, loadArgs) == 0) {
                         char* held = loaded;
                         loaded = nullptr;
-                        int w = *(signed char*)cur->slotShader;
+                        int w = *(signed char*)cur->item;
                         if (table.count < 20) {
                             table.totalWeight += w;
                             table.weights[table.count] = w;
@@ -1773,7 +1756,7 @@ void ShaderReferenceEffect::StartParticleShaders() {
                         }
                     }
                     BSResourceEntry* toFree = (BSResourceEntry*)loaded;
-                    cur = (Struct_1405e07b0_cur*)cur->next;
+                    cur = cur->next;
                     BSModelDB_ReleaseEntry((char*)toFree);
                 }
 

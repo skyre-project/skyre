@@ -85,8 +85,6 @@ struct Struct_1401df4c0_unk00 {
 static_assert(sizeof(Struct_1401df4c0_unk00) == 0x20, "Struct_1401df4c0_unk00 layout");
 }
 
-// Opaque_1401df4c0_castResult: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401df4c0_castResult;
 extern "C" char DAT_1417f90c0[];
 extern "C" char DAT_1417df548[];
 extern "C" void TESTexture_dtor_46420() throw(...);  // 140146420
@@ -212,9 +210,9 @@ void TESBipedModelForm::ClearDataComponent() {
 // sub_1401df4c0  name: TESBipedModelForm::CopyComponent  // src: COMMONLIB (vtable slot 0x3: void CopyComponent(BaseFormComponent* a_rhs) override)
 void TESBipedModelForm::CopyComponent(BaseFormComponent* rhs) {
     SKD_FN(1401df4c0);
-    Opaque_1401df4c0_castResult* castResult = (Opaque_1401df4c0_castResult*)RTDynamicCast_a97da(rhs, 0, BaseFormComponent_TypeDescriptor, TESBipedModelForm_TypeDescriptor, 0);  // src: GUESS (medium) RTDynamicCast result
+    TESBipedModelForm* castResult = (TESBipedModelForm*)RTDynamicCast_a97da(rhs, 0, BaseFormComponent_TypeDescriptor, TESBipedModelForm_TypeDescriptor, 0);  // src: GUESS (medium) RTDynamicCast result
     if (castResult) {
-        TESBipedModelForm* otherForm = (TESBipedModelForm*)castResult;  // cast target; its slots pair with self's (src: GUESS (low))
+        TESBipedModelForm* otherForm = castResult;  // cast target; its slots pair with self's (src: GUESS (low))
         ((BaseFormComponent*)this->worldModels)->CopyComponent((BaseFormComponent*)&otherForm->worldModels);
         ((BaseFormComponent*)&this->worldModels[1])->CopyComponent((BaseFormComponent*)&otherForm->worldModels[1].__vftable);
         ((BaseFormComponent*)&this->inventoryIcons)->CopyComponent((BaseFormComponent*)&otherForm->inventoryIcons);

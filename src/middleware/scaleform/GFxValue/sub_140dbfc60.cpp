@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dbfc60: init object (vtables, zeroed fields), run helper chain, release two temp refs.
 #include "types/GASMouseCtorFunction.h"
+#include "types/GRefCountBaseGC_323.h"
 #include <string.h>
 #include "types/GASCFunctionObject.h"
 
@@ -14,25 +15,6 @@ struct Struct_140dbfc60_a3 {
 static_assert(sizeof(Struct_140dbfc60_a3) == 0xA80, "Struct_140dbfc60_a3 layout");
 }
 
-namespace {
-// Struct_140dbfc60_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dbfc60_v11 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140dbfc60_v11) == 0x18, "Struct_140dbfc60_v11 layout");
-}
-
-namespace {
-// Struct_140dbfc60_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dbfc60_v9 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140dbfc60_v9) == 0x18, "Struct_140dbfc60_v9 layout");
-}
 extern "C" char DAT_141a35eb0[];
 extern "C" char DAT_141a35f38[];
 extern "C" char DAT_141a35fe0[];
@@ -78,11 +60,11 @@ extern "C" GASMouseCtorFunction* sub_140dbfc60(GASMouseCtorFunction* self, long 
     GASFunctionRefBase_Assign((long long*)&self->SetCursorTypeFunc_Function, orig);
     unsigned char f = L.v16;
     if ((f & 2) == 0) {
-        Struct_140dbfc60_v9* firstHeld = (Struct_140dbfc60_v9*)L.v14;
+        GRefCountBaseGC_323* firstHeld = (GRefCountBaseGC_323*)L.v14;
         if (firstHeld) {
-            int c = firstHeld->refCount;
+            int c = firstHeld->RefCount;
             if (c & 0x3ffffff) {
-                firstHeld->refCount = c - 1;
+                firstHeld->RefCount = c - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)firstHeld);
                 f = L.v16;
             }
@@ -90,11 +72,11 @@ extern "C" GASMouseCtorFunction* sub_140dbfc60(GASMouseCtorFunction* self, long 
     }
     L.v14 = 0;
     if ((f & 1) == 0) {
-        Struct_140dbfc60_v11* secondHeld = (Struct_140dbfc60_v11*)L.v15;
+        GRefCountBaseGC_323* secondHeld = (GRefCountBaseGC_323*)L.v15;
         if (secondHeld) {
-            int c = secondHeld->refCount;
+            int c = secondHeld->RefCount;
             if (c & 0x3ffffff) {
-                secondHeld->refCount = c - 1;
+                secondHeld->RefCount = c - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)secondHeld);
             }
         }

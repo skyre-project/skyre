@@ -87,15 +87,6 @@ static_assert(sizeof(Struct_140f5be50_interpArray_el) == 0x20, "Struct_140f5be50
 struct Opaque_140f5c190_otherObj;
 
 namespace {
-// Struct_140f5c9f0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f5c9f0_found {
-    unsigned char _pad_0[0x28];
-    long long singleInterpolator;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f5c9f0_found) == 0x30, "Struct_140f5c9f0_found layout");
-}
-
-namespace {
 // Struct_140f5c550_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f5c550_entry {
     void* slotObj;  // 00  src: GUESS (low)
@@ -634,7 +625,7 @@ long long NiBlendInterpolator::PostProcessCloning(long long hashMap__p /* src: G
     clib::BSTScatterTable* hashMap = (clib::BSTScatterTable*)hashMap__p;
     SKD_FN(140f5c9f0);
     unsigned hash;  // src: GUESS (medium) bucket hash of this
-    Struct_140f5c9f0_found* found;  // src: GUESS (medium) value found in hashMap's chain for this, default 0
+    NiBlendInterpolator* found;  // src: GUESS (medium) value found in hashMap's chain for this, default 0
     long long result;  // src: GUESS (low) scratch / return value
     long long buckets;  // src: GUESS (medium) bucket table at hashMap+0x28
     HEnt* entry;  // src: GUESS (low) chain walker for this
@@ -656,7 +647,7 @@ long long NiBlendInterpolator::PostProcessCloning(long long hashMap__p /* src: G
                 if (entry == hashMap->sentinel)
                     goto LABEL_7;
             }
-            found = (Struct_140f5c9f0_found*)entry->val;
+            found = (NiBlendInterpolator*)entry->val;
         }
     }
 LABEL_7:
@@ -684,7 +675,7 @@ LABEL_7:
         LABEL_16:
             result = (long long)this->singleInterpolator;
         }
-        found->singleInterpolator = result;
+        found->singleInterpolator = (NiKeyBasedInterpolator *)result;
     }
     return result;
 }

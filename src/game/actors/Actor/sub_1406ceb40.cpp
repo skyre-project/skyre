@@ -2,6 +2,7 @@
 // Resolves two handles, calls sub_1406cecb0 with the a2 float block, then releases both refs.
 // sub_1402676c0 = BSPointerHandle::get; sub_14017ed00 = BSPointerHandleManagerInterface::GetSmartPointer
 #include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
 #include "types/Character.h"
@@ -14,24 +15,6 @@ struct Struct_release_ref_a0_3 {
     unsigned char _pad_0[0x28];
     unsigned char unk28[0x8];  // 28
 };
-}
-
-namespace {
-// Struct_1406ceb40_objB_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406ceb40_objB_2 {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406ceb40_objB_2) == 0x28, "Struct_1406ceb40_objB_2 layout");
-}
-
-namespace {
-// Struct_1406ceb40_objB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406ceb40_objB {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406ceb40_objB) == 0x28, "Struct_1406ceb40_objB layout");
 }
 
 namespace {
@@ -75,9 +58,9 @@ extern "C" void sub_1406ceb40(Character* ctx /* src: GUESS (low) */, Struct_1406
         char* resolvedB[2];  // src: GUESS (medium)
         resolvedB[0] = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleB, resolvedB);
-        Struct_1406ceb40_objB* objB = (Struct_1406ceb40_objB*)resolvedB[0];  // src: GUESS (medium)
+        TESObjectREFR* objB = (TESObjectREFR*)resolvedB[0];  // src: GUESS (medium)
         // Second object's virtual at +0x478 decides the flag; forceFlag is the fallback.
-        bool useFlag = (objB != 0 && ((TESObjectREFR*)objB)->AsProjectile() != nullptr) || forceFlag;  // src: GUESS (low)
+        bool useFlag = (objB != 0 && objB->AsProjectile() != nullptr) || forceFlag;  // src: GUESS (low)
         float posBlock[3];  // src: GUESS (low)
         float rotBlock[3];  // src: GUESS (low)
         posBlock[0] = self->posX;
@@ -88,7 +71,7 @@ extern "C" void sub_1406ceb40(Character* ctx /* src: GUESS (low) */, Struct_1406
         rotBlock[2] = self->rotZ;
         objA->DoWeaponKillForce(ctx, self->force, kFloat_1_copy10, rotBlock, posBlock, useFlag, (Struct_1404048e0*)self);
         if (objB) {
-            release_ref((char*)((Struct_1406ceb40_objB_2*)objB)->handleRefObject - 0x20, (char*)&objB->handleRefObject);
+            release_ref((char*)&static_cast<BSHandleRefObject&>(*(objB)) - 0x20, (char*)&static_cast<BSHandleRefObject&>(*objB));
             objA = resolvedA;
         }
     }

@@ -1,6 +1,8 @@
 // name: hkaSkeletonMapper::initializeBindingMaps  // src: LE_MAP (?initializeBindingMaps@hkaSkeletonMapper@@QBEXPBVhkaAnimationBinding@@AAV?$hkArray@FUhkContainerHeapAllocator@@@@11@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
 // sub_140bedfe0: builds bone/node index remap arrays and mirrored index lists across two graphs
 #include "types/hkaSkeleton.h"
+#include "types/hkaSkeletonMapperData__ChainMapping.h"
+#include "types/hkaAnimationBinding.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -9,27 +11,6 @@ namespace {
 struct Struct_140bedfe0_unk20_el {
     unsigned char unk00[0x40];  // 00
 };
-}
-
-namespace {
-// Struct_140bedfe0_base: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_140bedfe0_base {
-    unsigned char _pad_0[0x2];
-    short endBoneA;                        // 02  src: GUESS (medium)
-    short startBoneB;                        // 04  src: GUESS (medium)
-    short endBoneB;                        // 06  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140bedfe0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bedfe0_a2 {
-    unsigned char _pad_0[0x20];
-    void* boneIndices;                        // 20  src: GUESS (medium)
-    int boneCount;                          // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_140bedfe0_a2) == 0x30, "Struct_140bedfe0_a2 layout");
 }
 
 namespace {
@@ -112,15 +93,15 @@ extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" bool* hkaSkeletonUtils_getBoneChain(bool* ok, hkaSkeleton* graph, short to, short from, ShortArr* out);  // 140bf2560
 
-extern "C" void sub_140bedfe0(Struct_140bedfe0_a1* mapper /* src: GUESS (medium) */, Struct_140bedfe0_a2* boneList /* src: GUESS (medium) */, ShortArr* remapA /* src: GUESS (medium) */, ShortArr* remapB /* src: GUESS (medium) */, ShortArr* outBones /* src: GUESS (medium) */) {
+extern "C" void sub_140bedfe0(Struct_140bedfe0_a1* mapper /* src: GUESS (medium) */, hkaAnimationBinding* boneList /* src: GUESS (medium) */, ShortArr* remapA /* src: GUESS (medium) */, ShortArr* remapB /* src: GUESS (medium) */, ShortArr* outBones /* src: GUESS (medium) */) {
     hkaSkeleton* g1 = (hkaSkeleton*)mapper->mapping_skeletonA;
     hkaSkeleton* g2 = (hkaSkeleton*)mapper->mapping_skeletonB;
 
     remapA->size = 0;
     resizeFillMinusOne(remapA, g1->bones.size);
 
-    for (short j = 0; j < boneList->boneCount; ++j) {
-        short idx = ((short*)boneList->boneIndices)[j];
+    for (short j = 0; j < boneList->transformTrackToBoneIndices.size; ++j) {
+        short idx = ((short*)boneList->transformTrackToBoneIndices.data)[j];
         remapA->data[idx] = j;
     }
 
@@ -150,9 +131,9 @@ extern "C" void sub_140bedfe0(Struct_140bedfe0_a1* mapper /* src: GUESS (medium)
         bool ok1;
         bool ok2;
         char* base = (char*)mapper->mapping_chainMappings;
-        if (*hkaSkeletonUtils_getBoneChain(&ok1, g1, *(short*)(base + off), ((Struct_140bedfe0_base*)((char*)base + off))->endBoneA, &arr1)) {
+        if (*hkaSkeletonUtils_getBoneChain(&ok1, g1, *(short*)(base + off), ((hkaSkeletonMapperData__ChainMapping*)((char*)base + off))->endBoneA, &arr1)) {
             base = (char*)mapper->mapping_chainMappings;
-            if (*hkaSkeletonUtils_getBoneChain(&ok2, g2, ((Struct_140bedfe0_base*)((char*)base + off))->startBoneB, ((Struct_140bedfe0_base*)((char*)base + off))->endBoneB, &arr2)) {
+            if (*hkaSkeletonUtils_getBoneChain(&ok2, g2, ((hkaSkeletonMapperData__ChainMapping*)((char*)base + off))->startBoneB, ((hkaSkeletonMapperData__ChainMapping*)((char*)base + off))->endBoneB, &arr2)) {
                 int k = 0;
                 if (arr1.size > 0) {
                     short* p = arr1.data;

@@ -2,17 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140bd8f20: TLS-cached bump allocation fast path; falls back to sub_140aa3430 when the block cannot be extended.
 #include "types/hkMemoryRouter.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140bd8f20_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bd8f20_a1 {
-    void* buffer;                        // 00  src: GUESS (medium)
-    unsigned int count;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140bd8f20_a1) == 0x10, "Struct_140bd8f20_a1 layout");
-}
 
 namespace {
 // Struct_140bd8f20_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -31,9 +22,9 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkLifoAllocator_slowBlockFree(void* p, void* v, int n);  // 140aa3430
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_140bd8f20(Struct_140bd8f20_a1* self) throw(...) {
-    char* unk00 = (char*)self->buffer;
-    int alignedSize = (self->count * 6u + 0x7Fu) & 0xFFFFFF80u;
+extern "C" void* sub_140bd8f20(clib::hkArray* self) throw(...) {
+    char* unk00 = (char*)self->data;
+    int alignedSize = (((unsigned int)self->size) * 6u + 0x7Fu) & 0xFFFFFF80u;
     hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int size = (alignedSize + 0xF) & (int)0xFFFFFFF0;
     if (alignedSize > result->stack.slabSize ||

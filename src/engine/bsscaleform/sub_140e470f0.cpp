@@ -1,5 +1,6 @@
 // name: GFxHashTable::Insert  // src: GUESS (confidence: low) (open-addressed table with 0x18-byte slots, grow on load factor)
 #include "types/Struct_140e503e0.h"
+#include "types/BSTScatterTableEntry_64_64.h"
 #include "types/GFxHashTableRef.h"
 #include "skd_ints.h"
 struct GFxHashTableRef;
@@ -11,15 +12,6 @@ struct Struct_140e470f0_buckets_el {
     unsigned long long chainNext;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e470f0_buckets_el) == 0x18, "Struct_140e470f0_buckets_el layout");
-}
-
-namespace {
-// Struct_140e470f0_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e470f0_pair {
-    void* key;                        // 00  src: GUESS (medium)
-    void* valueSlot;                        // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e470f0_pair) == 0x10, "Struct_140e470f0_pair layout");
 }
 
 namespace {
@@ -35,7 +27,7 @@ static_assert(sizeof(Struct_140e470f0_newSlot) == 0x28, "Struct_140e470f0_newSlo
 extern "C" unsigned long long* GFxHashTable_Resize(GFxHashTableRef* self, void* heap /* src: GUESS (low) */, unsigned long long cap);  // 140e503e0
 extern "C" void GFxFontHandle_Release(void* self);  // 140d4fb80
 
-extern "C" int* sub_140e470f0(GFxHashTableRef* table /* src: GUESS (medium) */, void* heap /* src: GUESS (low) */, Struct_140e470f0_pair* pair /* src: GUESS (medium) */, u64 hash /* src: GUESS (medium) */) {
+extern "C" int* sub_140e470f0(GFxHashTableRef* table /* src: GUESS (medium) */, void* heap /* src: GUESS (low) */, BSTScatterTableEntry_64_64* pair /* src: GUESS (medium) */, u64 hash /* src: GUESS (medium) */) {
     Struct_140e503e0* hdr = table->buckets;  // src: GUESS (medium) header: [0]=count, [1]=bucket mask
     unsigned long long newBucketCount;  // src: GUESS (low)
     if (hdr) {
@@ -59,7 +51,7 @@ L6:;
         // empty slot: fill it directly
         slot->chainNext = 0xFFFFFFFFFFFFFFFFULL;
         slot->key = *(unsigned long long*)pair->key;
-        int** valueSlot = (int**)pair->valueSlot;  // src: GUESS (medium)
+        int** valueSlot = (int**)pair->value;  // src: GUESS (medium)
         result = *valueSlot;
         if (result) {
             ++*result;
@@ -85,7 +77,7 @@ L6:;
             }
             newSlot->fontHandle = (unsigned long long)value;
             slot->key = *(unsigned long long*)pair->key;
-            int** valueSlot2 = (int**)pair->valueSlot;  // src: GUESS (medium)
+            int** valueSlot2 = (int**)pair->value;  // src: GUESS (medium)
             if (*valueSlot2)
                 ++**valueSlot2;
             unsigned long long oldValue = slot->fontHandle;  // src: GUESS (medium)
@@ -112,7 +104,7 @@ L6:;
             newSlot->fontHandle = (unsigned long long)value;
             *link = probe;
             slot->key = *(unsigned long long*)pair->key;
-            int** valueSlot3 = (int**)pair->valueSlot;  // src: GUESS (medium)
+            int** valueSlot3 = (int**)pair->value;  // src: GUESS (medium)
             if (*valueSlot3)
                 ++**valueSlot3;
             unsigned long long oldValue = slot->fontHandle;  // src: GUESS (medium)

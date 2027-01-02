@@ -3,6 +3,7 @@
 // comparing the five 16-bit fields and the extended compare (sub_140e00ab0); on hit add-ref and return the
 // cached object; on miss allocate via the allocator at +0x30 (vfn 0x50), construct (sub_140dfd600) and insert.
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GFxTextParagraphFormat.h"
 #include "types/GFxTextAllocator.h"
 #include "global_names.h"  // global names
@@ -27,15 +28,6 @@ struct Struct_140dfe0d0_a1 {
 }
 struct GFxTextParagraphFormat;
 
-namespace {
-// Struct_140dfe0d0_tbl0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dfe0d0_tbl0 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dfe0d0_tbl0) == 0x10, "Struct_140dfe0d0_tbl0 layout");
-}
-
 typedef unsigned long long u64;
 extern "C" char*** DAT_143275ae0;
 extern "C" unsigned long long GFxTextFormatPtrWrapper_HashFunctor_operator(void*, void*);  // 140dfda60
@@ -47,15 +39,15 @@ extern "C" u64 sub_140dfe0d0(GFxTextAllocator* self /* src: GUESS (medium) */, G
     u64* buckets = (u64*)self->ParagraphFormatStorage;  // src: GUESS (medium) (hash table pointer at +0x18)
     u64 result;  // src: GUESS (medium)
     if (buckets != 0) {
-        Struct_140dfe0d0_tbl0* tbl0 = (Struct_140dfe0d0_tbl0*)buckets;  // src: GUESS (low)
+        GHashSetBase__TableType* tbl0 = (GHashSetBase__TableType*)buckets;  // src: GUESS (low)
         if (key != 0) {
             *(int*)key = *(int*)key + 1;
-            tbl0 = (Struct_140dfe0d0_tbl0*)self->ParagraphFormatStorage;
+            tbl0 = (GHashSetBase__TableType*)self->ParagraphFormatStorage;
         }
         int* keyPtr = (int*)key;  // src: GUESS (low)
         u64 tmpOut;  // src: GUESS (low)
         u64 hash = GFxTextFormatPtrWrapper_HashFunctor_operator(&tmpOut, &keyPtr);  // src: GUESS (medium) (hashes the key object)
-        hash = hash & (u64)tbl0->sizeMask;
+        hash = hash & (u64)tbl0->SizeMask;
         if (key != 0) {
             *(int*)key = *(int*)key - 1;
             if (*(int*)key == 0) {

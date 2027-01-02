@@ -2,6 +2,8 @@
 #include "gfx_action_object.h"
 #include "gfx_hash.h"
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
+#include "types/GASStringNode.h"
 #include "global_names.h"  // global names
 
 namespace {

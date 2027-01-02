@@ -3,15 +3,6 @@
 #include "types/GHeapAllocEngine.h"
 
 namespace {
-// Struct_141193f40_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141193f40_self {
-    unsigned char _pad_0[0x658];
-    unsigned char segmentList[0x8];  // 658  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141193f40_self) == 0x660, "Struct_141193f40_self layout");
-}
-
-namespace {
 // Struct_141193f40_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141193f40_r {
     unsigned char _pad_0[0x8];
@@ -40,7 +31,7 @@ extern "C" long long sub_141193f40(GHeapAllocEngine* self, Struct_141193f40_out*
     out->dynaSize = GHeapAllocEngine_calcDynaSize(self);
     out->unk18 = self->SysDirectSpace;
     Struct_141193f40_r* r = (Struct_141193f40_r*)self->firstSegment;
-    long long end = (long long)((Struct_141193f40_self*)self)->segmentList;
+    long long end = (long long)&self->SegmentList;
     for (; (long long)r != end; r = (Struct_141193f40_r*)r->next) {
         ++out->segmentCount;
         sum += r->segmentSize;

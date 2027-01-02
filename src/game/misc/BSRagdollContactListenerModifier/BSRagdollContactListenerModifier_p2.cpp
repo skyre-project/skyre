@@ -2,6 +2,7 @@
 // Layout: types/BSRagdollContactListenerModifier.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSRagdollContactListenerModifier.cpp.
 #include "types/hkReferencedObject.h"
+#include "types/hkaRagdollInstance.h"
 #include "types/hkbVariableBindingSet.h"
 #include "types/hkpEntity.h"
 #include "types/RagdollContactModifierHolder.h"
@@ -20,24 +21,6 @@
 
 // hkbBoneIndexArray in sub_140bb2790: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
-namespace {
-// Struct_140bb2790_tlsSlots: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb2790_tlsSlots {
-    unsigned char _pad_0[0x58];
-    void* memMgr;  // 58  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140bb2790_tlsSlots) == 0x60, "Struct_140bb2790_tlsSlots layout");
-}
-namespace {
-// Struct_140bb2500_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bb2500_owner {
-    unsigned char _pad_0[0x10];
-    long long rigidBodies;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x18];
-    long long boneMap;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bb2500_owner) == 0x38, "Struct_140bb2500_owner layout");
-}
 extern "C" long long hkbRagdollDriver_getRagdoll(long long);  // 140ac6cb0
 extern "C" long long hkbContext_getWorld(void* p);  // 140acae70
 extern "C" void hkArrayUtil_reserve(void* tag, void* arr, int n, int elem);  // 140aa36f0
@@ -141,14 +124,14 @@ void BSRagdollContactListenerModifier::attachListener(RagdollContactModifierHold
             long long byteOff = 0;  // src: GUESS (medium)
             do {
                 list = (hkbBoneIndexArray*)list->boneIndices.data;
-                Struct_140bb2500_owner* owner;  // src: GUESS (medium)
+                hkaRagdollInstance* owner;  // src: GUESS (medium)
                 if (*(long long*)((long long)holder->character + 0x30) == 0)
                     owner = 0;
                 else
-                    owner = (Struct_140bb2500_owner*)hkbRagdollDriver_getRagdoll(*(long long*)((long long)holder->character + 0x30));  // retail 0x140bb25c7: rcx = (*holder)+0x30 (src: GUESS (low))
-                int childIdx = *(int*)(owner->boneMap + (long long)*(short*)((long long)list + byteOff) * 4);  // src: GUESS (medium)
+                    owner = (hkaRagdollInstance*)hkbRagdollDriver_getRagdoll(*(long long*)((long long)holder->character + 0x30));  // retail 0x140bb25c7: rcx = (*holder)+0x30 (src: GUESS (low))
+                int childIdx = *(int*)((long long)owner->boneToRigidBodyMap.data + (long long)*(short*)((long long)list + byteOff) * 4);  // src: GUESS (medium)
                 hkpEntity* child;  // src: GUESS (medium)
-                if (-1 < childIdx && (child = (hkpEntity*)*(char**)(owner->rigidBodies + (long long)childIdx * 8)) != 0 && (child->memSizeAndFlags & 0x7fff) != 0) {
+                if (-1 < childIdx && (child = (hkpEntity*)*(char**)((long long)owner->rigidBodies.data + (long long)childIdx * 8)) != 0 && (child->memSizeAndFlags & 0x7fff) != 0) {
                     if ((char)child->motion.type == 4) {
                         child->collidable.broadPhaseHandle.objectQualityType = 9;
                         if (child->world != nullptr) hkpWorld_updateCollisionFilterOnEntity(child->world, child, 0, 1);
@@ -239,8 +222,8 @@ BSRagdollContactListenerModifier* BSRagdollContactListenerModifier::Construct_14
     if (srcShape) {
         hkbVariableBindingSet* shapeData = srcShape->variableBindingSet;  // src: GUESS (low)
         if (shapeData && shapeData->bindings.size > 0) {
-            Struct_140bb2790_tlsSlots* tlsSlots = (Struct_140bb2790_tlsSlots*)TlsGetValue((hkMemoryRouter_s_memoryRouter));  // src: GUESS (low)
-            void* memMgr = tlsSlots->memMgr;  // src: GUESS (low)
+            hkMemoryRouter* tlsSlots = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));  // src: GUESS (low)
+            void* memMgr = tlsSlots->heap;  // src: GUESS (low)
             hkbBoneIndexArray* newBlock = (hkbBoneIndexArray*)(*(void* (**)(void*, unsigned int))(*(char**)memMgr + 8))(memMgr, 0x40);  // src: GUESS (low)
             newBlock->memSizeAndFlags = 0x40;
             void* newShape = hkbBoneIndexArray_ctor(newBlock, src->bones);  // src: GUESS (low)

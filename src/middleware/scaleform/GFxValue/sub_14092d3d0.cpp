@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "types/FavoritesMenu.h"
 
 namespace {
 // Struct_14092d3d0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -33,15 +34,6 @@ static_assert(sizeof(Struct_14092d3d0_arr) == 0x18, "Struct_14092d3d0_arr layout
 namespace {
 // Struct_14092d3d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of FavoritesMenu at the same offsets
-struct Struct_14092d3d0_a1 {
-    unsigned char _pad_0[0x10];
-    void* movieView;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x40];
-    unsigned char favorites[0x10];          // 58  src: SHAPE (embedded object: address only)
-    int favoriteCount;                          // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_14092d3d0_a1) == 0x70, "Struct_14092d3d0_a1 layout");
 }
 
 namespace {
@@ -134,7 +126,7 @@ struct IAllocatorFunctor {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" ll* sub_14092d3d0(Struct_14092d3d0_a1* favoritesMenu /* src: GUESS (medium) */, Struct_14092d3d0_a2* entryList /* src: GUESS (low) */) {
+extern "C" ll* sub_14092d3d0(FavoritesMenu* favoritesMenu /* src: GUESS (medium) */, Struct_14092d3d0_a2* entryList /* src: GUESS (low) */) {
     void** inv = TESObjectREFR_GetInventoryChanges(g_pPlayer);
     ll* entry = InventoryChanges_GetInventoryItemAt(inv, 0);
     unsigned int i = 1;
@@ -152,7 +144,7 @@ extern "C" ll* sub_14092d3d0(Struct_14092d3d0_a1* favoritesMenu /* src: GUESS (m
             GFxValue itemValue;
             GFxValue scratchValue;
 
-            void* view = favoritesMenu->movieView;
+            void* view = favoritesMenu->uiMovie;
             (*(void(__fastcall**)(void*, GFxValue*, void*, void*, unsigned int))(*(char**)view + 0x68))(
                 view, &itemValue, nullptr, nullptr, 0);
 
@@ -164,10 +156,10 @@ extern "C" ll* sub_14092d3d0(Struct_14092d3d0_a1* favoritesMenu /* src: GUESS (m
                 labelText = ItemChange_GetDisplayFullName((void**)entry);
             }
 
-            GFxMovieView_CreateString(favoritesMenu->movieView, &scratchValue, labelText);
+            GFxMovieView_CreateString(favoritesMenu->uiMovie, &scratchValue, labelText);
             itemValue.SetMember("text", &scratchValue);
 
-            scratchValue.SetNumber(favoritesMenu->favoriteCount);
+            scratchValue.SetNumber((int)favoritesMenu->favorites.size);
             itemValue.SetMember("index", &scratchValue);
 
             char* form = *(char**)entry;

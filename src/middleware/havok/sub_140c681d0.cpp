@@ -1,6 +1,7 @@
 // name: Copier::toObject  // src: HAVOK_SDK (between matched neighbours of the same object 0.690, 6 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkObjectResource * Copier::toObject(hkDataObject const &,hkTypeInfoRegistry const *))
 // sub_140c681d0: TLS-manager alloc of 0x98/0x30 objects, swap cached ptr at a1+0x70, init or fail path.
 #include "types/hkMemoryAllocator.h"
+#include "types/hkPackfileData.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkTypeInfoRegistry.h"
 #include "types/hkDataObject.h"
@@ -8,19 +9,6 @@
 #include "types/hkObjectResource.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140c681d0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c681d0_p {
-    unsigned char _pad_0[0x50];
-    unsigned int unk50;  // 50
-    unsigned char _pad_54[0xC];
-    unsigned int memoryBlockCount;  // 60  src: GUESS (low) (field of hkPackfileData)
-    unsigned char _pad_64[0xC];
-    unsigned int chunkCount;  // 70  src: GUESS (low) (field of hkPackfileData)
-};
-static_assert(sizeof(Struct_140c681d0_p) == 0x74, "Struct_140c681d0_p layout");
-}
 
 struct RefObj;
 
@@ -58,7 +46,7 @@ extern "C" hkObjectResource* sub_140c681d0(Struct_140c67780* self /* src: GUESS 
         hkObjectResource* resultObj = hkObjectResource_ctor(obj, outHandle);
         hkObjectResource_setClassNameRegistry(resultObj, (hkClassNameRegistry*)self->unk68);
         hkObjectResource_setTypeInfoRegistry(resultObj, typeReg);
-        Struct_140c681d0_p* p = (Struct_140c681d0_p*)self->trackedData;
+        hkPackfileData* p = (hkPackfileData*)self->trackedData;
         p->unk50 = 0;
         p->memoryBlockCount = 0;
         p->chunkCount = 0;
@@ -68,7 +56,7 @@ extern "C" hkObjectResource* sub_140c681d0(Struct_140c67780* self /* src: GUESS 
         self->trackedData = 0;
         return resultObj;
     } else {
-        Struct_140c681d0_p* p = (Struct_140c681d0_p*)self->trackedData;
+        hkPackfileData* p = (hkPackfileData*)self->trackedData;
         p->unk50 = 0;
         void* prevData = self->trackedData;
         if (prevData)

@@ -3,6 +3,7 @@
 // per entry, release the refcounted payload at +0x20 (when it hits zero: sub_140d403b0 + free
 // via the global allocator vtbl slot 12) and mark the slot -2 (empty); then free the table.
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -13,15 +14,6 @@ struct Struct_140d3f3c0_tbl {
     unsigned char _pad_18[0x8];
     int* textFormat;  // 20  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140d3f3c0_hdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d3f3c0_hdr {
-    unsigned char _pad_0[0x8];
-    unsigned long long hashMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d3f3c0_hdr) == 0x10, "Struct_140d3f3c0_hdr layout");
 }
 
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -35,8 +27,8 @@ inline void mm_free(void* p) {
 
 extern "C" void sub_140d3f3c0(void** self) {
     if (*self == 0) return;
-    Struct_140d3f3c0_hdr* hdr = (Struct_140d3f3c0_hdr*)*self;
-    unsigned long long cnt = hdr->hashMask + 1;
+    GHashSetBase__TableType* hdr = (GHashSetBase__TableType*)*self;
+    unsigned long long cnt = hdr->SizeMask + 1;
     unsigned long long off = 0;
     do {
         char* tbl = (char*)*self;

@@ -7,15 +7,6 @@
 #include <stdint.h>
 
 namespace {
-// Struct_140e551b0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e551b0_v5 {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e551b0_v5) == 0x28, "Struct_140e551b0_v5 layout");
-}
-
-namespace {
 // Struct_140e551b0_r8_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e551b0_r8_base {
     unsigned char _pad_0[0x110];
@@ -57,7 +48,7 @@ extern "C" void sub_140e551b0(GASFnCall* fnCall /* src: GUESS (medium) */) {
     char* sheetBase = thisRaw ? (thisRaw - 0x20) : nullptr;
     if (sheetBase && fnCall->NArgs >= 1) {
         char* argValue = GASFnCall_Arg((void**)fnCall, 0);
-        Struct_140e551b0_v5* childObject = (Struct_140e551b0_v5*)GASValue_ToObject(argValue, (char*)fnCall->Env);
+        GASObject* childObject = (GASObject*)GASValue_ToObject(argValue, (char*)fnCall->Env);
         if (childObject) {
             GASEnvironment* ctx = fnCall->Env;
             Struct_140e551b0_r8_base* r8_base = (Struct_140e551b0_r8_base*)ctx->StringContext_pContext;
@@ -73,7 +64,7 @@ extern "C" void sub_140e551b0(GASFnCall* fnCall /* src: GUESS (medium) */) {
             so.obj = (char*)newObject;
             so.vtbl = &off_141A3FA08;
 
-            char* target = (char*)&childObject->objectInterface;
+            char* target = (char*)&childObject->objectInterfaceVtable;
             (*(void (**)(char*, char*, StackObj*, uint64_t, uint64_t))(*(uint64_t*)target + 0x40))(
                 target,
                 so.ctx + 0xF0,

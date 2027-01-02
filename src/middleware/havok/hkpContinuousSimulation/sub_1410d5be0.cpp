@@ -1,6 +1,7 @@
 // name: hkpContinuousSimulation::addToiEvent  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.625, 3 matched callees agree; declared void hkpContinuousSimulation::addToiEvent(hkpProcessCollisionOutput const &,hkpAgentNnEntry const &))
 // Appends a TOI event record to the continuous-simulation queue (aborts with a log message when full).
 #include "types/hkpAgentNnEntry.h"
+#include "types/hkpCollidable.h"
 #include "types/hkError.h"
 #include <windows.h>
 #include <intrin.h>
@@ -62,15 +63,6 @@ struct Struct_1410d5be0_unk18 {
     long long unkD8;  // D8
 };
 static_assert(sizeof(Struct_1410d5be0_unk18) == 0xE0, "Struct_1410d5be0_unk18 layout");
-}
-
-namespace {
-// Struct_1410d5be0_r: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410d5be0_r {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d5be0_r) == 0x21, "Struct_1410d5be0_r layout");
 }
 
 namespace {
@@ -151,11 +143,11 @@ extern "C" void sub_1410d5be0(Struct_1410d5be0_a1* queue /* src: GUESS (medium) 
         (*(__m128*)&dst->contactPosition) = *(__m128*)toiInput->contactPosition;
         *(__m128*)&dst->contactNormal = *(__m128*)toiInput->contactNormal;
         {
-            Struct_1410d5be0_r* r = (Struct_1410d5be0_r*)(void*)agentEntry->collidable[0];
+            hkpCollidable* r = (hkpCollidable*)(void*)agentEntry->collidable[0];
             dst->entityA = (long long)r + r->ownerOffset;
         }
         {
-            Struct_1410d5be0_r* r = (Struct_1410d5be0_r*)(void*)agentEntry->collidable[1];
+            hkpCollidable* r = (hkpCollidable*)(void*)agentEntry->collidable[1];
             dst->entityB = (long long)r + r->ownerOffset;
         }
         (*(__m128*)&dst->unk28) = *(__m128*)toiInput->unk3050;

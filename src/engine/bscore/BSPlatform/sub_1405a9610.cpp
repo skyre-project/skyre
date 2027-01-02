@@ -4,6 +4,7 @@
 
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/std__Ref_count_base.h"
 
 namespace {
 
@@ -16,18 +17,11 @@ struct Struct_1405a9610_event {
 };
 static_assert(sizeof(Struct_1405a9610_event) == 0x20, "Struct_1405a9610_event layout");
 
-// Struct_1405a9610_control: the control block of the shared pointer; src: SHAPE (class not known)
-struct Struct_1405a9610_control {
-    void** vtbl;                        // 00  vtbl[0] = dispose, vtbl[1] = destroy
-    volatile long strong;               // 08
-    volatile long weak;                 // 0C
-};
-static_assert(sizeof(Struct_1405a9610_control) == 0x10, "Struct_1405a9610_control layout");
 
 // Struct_1405a9610_shared: the shared pointer the function receives (object, control block); src: SHAPE (class not known)
 struct Struct_1405a9610_shared {
     Struct_1405a9610_event* object;     // 00
-    Struct_1405a9610_control* control;  // 08
+    std__Ref_count_base* control;  // 08
 };
 static_assert(sizeof(Struct_1405a9610_shared) == 0x10, "Struct_1405a9610_shared layout");
 
@@ -101,13 +95,13 @@ __forceinline void FreeListBuffer(Struct_1405a9610_list* list) {
 }
 
 // Drops one strong reference; the last strong reference disposes the object, the last weak one destroys the block.
-__forceinline void ReleaseSharedControl(Struct_1405a9610_control* control) {
+__forceinline void ReleaseSharedControl(std__Ref_count_base* control) {
     if (!control)
         return;
-    if (_InterlockedExchangeAdd(&control->strong, -1) == 1) {
-        ((void (*)(void*))control->vtbl[0])(control);
-        if (_InterlockedExchangeAdd(&control->weak, -1) == 1)
-            ((void (*)(void*))control->vtbl[1])(control);
+    if (_InterlockedExchangeAdd((long*)&control->useCount, -1) == 1) {
+        ((void (*)(void*))((void **)control->vtbl)[0])(control);
+        if (_InterlockedExchangeAdd((long*)&control->weakCount, -1) == 1)
+            ((void (*)(void*))((void **)control->vtbl)[1])(control);
     }
 }
 

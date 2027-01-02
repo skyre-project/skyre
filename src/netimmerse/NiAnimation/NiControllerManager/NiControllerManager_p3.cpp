@@ -2,6 +2,7 @@
 // Layout: types/NiControllerManager.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NiControllerManager.cpp.
 #include "types/NiAVObject.h"
+#include "types/BSTScatterTableEntry_64_64.h"
 #include "types/NiBlendAccumTransformInterpolator.h"
 #include "types/NiAVObjectPaletteEntry.h"
 #include "types/NiDefaultAVObjectPalette.h"
@@ -173,15 +174,6 @@ struct NArr {
 };
 }
 struct BSStringPool__Entry;
-namespace {
-// Struct_140f50310_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f50310_node {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f50310_node) == 0x18, "Struct_140f50310_node layout");
-}
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -753,7 +745,7 @@ char NiControllerManager::StopBlendFromSequence(void* const* nameA /* src: GUESS
     NiControllerSequence* sequenceA = 0;  // src: GUESS (medium) sequence found for nameA
     NiControllerSequence* sequenceB = 0;  // src: GUESS (medium) sequence found for nameB
     char* bucketB = 0;  // src: GUESS (medium) bucket array base for nameB lookup
-    Struct_140f50310_node* nodeB = 0;  // src: GUESS (medium) chain node walked for nameB
+    BSTScatterTableEntry_64_64* nodeB = 0;  // src: GUESS (medium) chain node walked for nameB
     char lookupState = 1;  // src: GUESS (low) 1 = first lookup pending, 3 = second lookup started
     char found = 0;  // src: GUESS (medium) both lookups succeeded
 
@@ -767,14 +759,14 @@ char NiControllerManager::StopBlendFromSequence(void* const* nameA /* src: GUESS
     BSCRC32_CRC_8Bytes((unsigned*)&hashB, keyB);
     bucketB = (char*)this->stringMap.entries;
     if (bucketB) {
-        nodeB = (Struct_140f50310_node*)(bucketB + 0x18ULL * ((unsigned)hashB & (unsigned)((int)this->stringMap.capacity - 1)));
+        nodeB = (BSTScatterTableEntry_64_64*)(bucketB + 0x18ULL * ((unsigned)hashB & (unsigned)((int)this->stringMap.capacity - 1)));
         if (nodeB->next) {
-            while (nodeB->unk00 != keyB) {
-                nodeB = (Struct_140f50310_node*)nodeB->next;
+            while (nodeB->key != keyB) {
+                nodeB = (BSTScatterTableEntry_64_64*)nodeB->next;
                 if (nodeB == this->stringMap.sentinel)
                     goto L5;
             }
-            sequenceB = (NiControllerSequence*)nodeB->unk08;
+            sequenceB = (NiControllerSequence*)nodeB->value;
             found = 1;
             goto Done;
         }
@@ -802,7 +794,7 @@ char NiControllerManager::StopMorph(void* const* firstName /* src: GUESS (medium
     NiControllerSequence* firstSeq = 0;  // src: GUESS (medium)
     NiControllerSequence* secondSeq = 0;  // src: GUESS (medium)
     char* secondEntries = 0;  // src: GUESS (low)
-    Struct_140f50310_node* secondNode = 0;  // src: GUESS (medium)
+    BSTScatterTableEntry_64_64* secondNode = 0;  // src: GUESS (medium)
     char lookupStage = 1;  // src: GUESS (low)
     char bothFound = 0;  // src: GUESS (medium)
 
@@ -816,14 +808,14 @@ char NiControllerManager::StopMorph(void* const* firstName /* src: GUESS (medium
     BSCRC32_CRC_8Bytes((unsigned*)&secondHash, secondKey);
     secondEntries = (char*)this->stringMap.entries;
     if (secondEntries) {
-        secondNode = (Struct_140f50310_node*)(secondEntries + 0x18ULL * ((unsigned)secondHash & (unsigned)((int)this->stringMap.capacity - 1)));
+        secondNode = (BSTScatterTableEntry_64_64*)(secondEntries + 0x18ULL * ((unsigned)secondHash & (unsigned)((int)this->stringMap.capacity - 1)));
         if (secondNode->next) {
-            while (secondNode->unk00 != secondKey) {
-                secondNode = (Struct_140f50310_node*)secondNode->next;
+            while (secondNode->key != secondKey) {
+                secondNode = (BSTScatterTableEntry_64_64*)secondNode->next;
                 if (secondNode == this->stringMap.sentinel)
                     goto NotFound;  // src: GUESS (low)
             }
-            secondSeq = (NiControllerSequence*)secondNode->unk08;
+            secondSeq = (NiControllerSequence*)secondNode->value;
             bothFound = 1;
             goto Done;
         }

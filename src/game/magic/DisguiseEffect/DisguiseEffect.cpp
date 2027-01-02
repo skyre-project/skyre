@@ -20,16 +20,6 @@
 #include <windows.h>
 
 namespace {
-// Struct_1405c5d70_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405c5d70_obj {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405c5d70_obj) == 0x2C, "Struct_1405c5d70_obj layout");
-}
-
-namespace {
 // Struct_1405c5d70_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c5d70_result {
     unsigned char _pad_0[0xA0];
@@ -70,8 +60,6 @@ struct MemoryManager;
 // 140cde250
 struct Actor;
 struct MagicTarget;
-// Opaque_1405c6070_srcObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405c6070_srcObj;
 namespace {
 // Struct_1405c6070_args: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405c6070_args {
@@ -171,13 +159,13 @@ long long DisguiseEffect::InitiateDetectionCheck() {
     ProcessLists* registry = ProcessLists_pInstance;  // src: GUESS (medium)
     for (unsigned idx = 0; idx < registry->highActorHandles.size; ++idx) {  // src: GUESS (medium)
         unsigned handle = ((unsigned*)registry->highActorHandles.data)[idx];  // src: GUESS (medium)
-        Struct_1405c5d70_obj* obj = 0;  // src: GUESS (medium)
+        Actor* obj = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, (char**)&obj);
         if (obj && !((TESObjectREFR*)obj)->IsDead(0))
             Actor_AddDetectionListener((char*)obj, g_pPlayer, rec, 3);
         if (obj) {
-            if (((_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1) & 0x3FF) == 0) {
-                BSHandleRefObject* subObj = (BSHandleRefObject*)&obj->handleRefObject;  // src: GUESS (low)
+            if (((_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) - 1) & 0x3FF) == 0) {
+                BSHandleRefObject* subObj = &static_cast<BSHandleRefObject&>(*obj);  // src: GUESS (low)
                 ((void (*)(void*))(*(const BSHandleRefObject_vtbl**)subObj)->DeleteThis)(subObj);
             }
         }
@@ -266,9 +254,9 @@ unsigned int DisguiseEffect::CheckTarget(void* arArgs__p) {
     SKD_FN(1405c6070);
     Struct_1405c6070_args* arArgs /* name src: FO4_PDB */ = (Struct_1405c6070_args*)arArgs__p;
     Actor* actor;  // src: GUESS (medium) (result of sub_1405d26e0)
-    Opaque_1405c6070_srcObj* srcObj = (Opaque_1405c6070_srcObj*)arArgs->target;  // src: GUESS (low)
+    MagicTarget* srcObj = (MagicTarget*)arArgs->target;  // src: GUESS (low)
     if (srcObj)
-        actor = ((Actor * (*)(MagicTarget * p)) MagicTarget_GetTargetAsActor)((MagicTarget*)srcObj);
+        actor = ((Actor * (*)(MagicTarget * p)) MagicTarget_GetTargetAsActor)(srcObj);
     else
         actor = 0;
     TESObjectREFR* altObj = (TESObjectREFR*)(arArgs->caster);  // src: GUESS (low)

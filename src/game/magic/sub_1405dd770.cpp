@@ -1,6 +1,7 @@
 // name: FindExplosionFunctor::operator()  // src: LE_MAP (??RFindExplosionFunctor@@QAE?AW4ForEachResult@BSContainer@@V?$BSPointerHandle@VExplosion@@V?$BSUntypedPointerHandle@$0BA@$09@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1405dd770: scan int array of a1, resolve each via sub_1405ddca0, match handle against a2[0]/a2[1], update a2[2] refcounted slot.
 #include "types/NiRefObject.h"
+#include "types/BSHandleRefObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/_nested.h"
 #include <windows.h>
@@ -13,15 +14,6 @@ struct Struct_1405dd770_obj {
     unsigned int linkedHandle;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405dd770_obj) == 0xFC, "Struct_1405dd770_obj layout");
-}
-
-namespace {
-// Struct_1405dd770_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405dd770_old {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRef[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405dd770_old) == 0x28, "Struct_1405dd770_old layout");
 }
 
 namespace {
@@ -86,7 +78,7 @@ extern "C" unsigned int sub_1405dd770(clib::BSTArray<void>* list /* src: GUESS (
             }
         }
         if (matched) {
-            Struct_1405dd770_old* old = (Struct_1405dd770_old*)match->foundRef;  // src: GUESS (medium) previously held ref
+            TESObjectREFR* old = (TESObjectREFR*)match->foundRef;  // src: GUESS (medium) previously held ref
             if ((long long)old != (long long)obj) {
                 if (obj) {
                     _InterlockedIncrement((volatile long*)&obj->_refCount);
@@ -94,7 +86,7 @@ extern "C" unsigned int sub_1405dd770(clib::BSTArray<void>* list /* src: GUESS (
                 }
                 match->foundRef = (long long)obj;
                 if (old) {
-                    relref((char*)&old->handleRef);
+                    relref((char*)&static_cast<BSHandleRefObject&>(*old));
                     obj = (TESObjectREFR*)ref;
                 }
             }

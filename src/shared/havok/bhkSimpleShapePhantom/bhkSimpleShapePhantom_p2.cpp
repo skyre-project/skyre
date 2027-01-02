@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkSimpleShapePhantom.cpp.
 #include "mem_context.h"
 #include "types/hkpPhantom.h"
+#include "types/hkpShape.h"
 #include "types/hkpSimpleShapePhantom.h"
 #include "types/hkpWorldObject.h"
 #include "types/hkpCollisionDispatcher.h"
@@ -12,14 +13,6 @@
 #include "types/ahkpWorld.h"
 #include <stdint.h>
 #include "types/bhkSimpleShapePhantom.h"
-namespace {
-// Struct_141087a50_refBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141087a50_refBase {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-}
-
 namespace {
 // Struct_141087a50_agentBase_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141087a50_agentBase_el {
@@ -92,7 +85,7 @@ void bhkSimpleShapePhantom::GetFixedClosestPoints(hkpFixedBufferCdPointCollector
             break;
         Struct_141087a50_obj* obj = (Struct_141087a50_obj*)((char**)refObj->collisionDetails.data)[i];  // src: GUESS (low)
         int64_t idxA = obj->shape->unk18;  // src: GUESS (low)
-        int64_t idxB = ((Struct_141087a50_refBase*)(*(char**)refBase))->shapeType;  // src: GUESS (low)
+        int64_t idxB = (*(int*)&((hkpShape*)(*(char**)refBase))->type);  // src: GUESS (low)
         uint8_t agentIdx = ((uint8_t(*)[32])((hkpCollisionDispatcher*)agentBase)->agent2Types)[idxB][idxA];  // src: GUESS (low)
         void (*dispatchFn)(char*, char*, char*, char*) = *(void (**)(char*, char*, char*, char*))((char*)&((Struct_141087a50_agentBase_el*)&((hkpCollisionDispatcher*)agentBase)->agent2Func[0].getClosestPointFunc)[(uintptr_t)agentIdx]);  // src: GUESS (low)
         dispatchFn(refBase, (char*)obj, (char*)agentTable, (char*)query);

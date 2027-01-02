@@ -1,6 +1,7 @@
 // name: BSPlatform::BSBethesdaPlatform::CallProvider_141255b10  // src: GUESS (confidence: medium) (when the platform is enabled, passes the call and a copy of the callback on to BSPlatform::BNet::UserContentManager::CallProvider; -1 otherwise)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Conditionally invokes sub_1412be910 on a1->+0xC8 using a temp from a3->+0x38's vtable, then releases a3->+0x38.
+#include "types/std__function.h"
 
 namespace {
 // Struct_141255b10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -11,18 +12,10 @@ struct Struct_141255b10_a1 {
 static_assert(sizeof(Struct_141255b10_a1) == 0xD0, "Struct_141255b10_a1 layout");
 }
 
-namespace {
-// Struct_141255b10_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141255b10_a3 {
-    unsigned char _pad_0[0x38];
-    void* function;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141255b10_a3) == 0x40, "Struct_141255b10_a3 layout");
-}
 extern "C" long long sub_1412be910(void*, unsigned int, void*);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_141255b10(Struct_141255b10_a1* bethesdaPlatform, unsigned int flags /* src: GUESS (low) */, Struct_141255b10_a3* copy) {
+extern "C" long long sub_141255b10(Struct_141255b10_a1* bethesdaPlatform, unsigned int flags /* src: GUESS (low) */, std__function* copy) {
     long long result = -1;
     if (((char*)bethesdaPlatform)[9]) {
         void* p = bethesdaPlatform->userContentManager;
@@ -33,7 +26,7 @@ extern "C" long long sub_141255b10(Struct_141255b10_a1* bethesdaPlatform, unsign
             typedef long long v12_ff_t;
             v12_ff_t& callbackResult = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
             callbackResult = 0;
-            void** unk38 = (void**)copy->function;
+            void** unk38 = (void**)copy->impl;
             if (unk38) {
                 callbackResult = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
                 p = bethesdaPlatform->userContentManager;
@@ -41,10 +34,10 @@ extern "C" long long sub_141255b10(Struct_141255b10_a1* bethesdaPlatform, unsign
             result = sub_1412be910(p, flags, buffer);
         }
     }
-    void* function = copy->function;
+    void* function = copy->impl;
     if (function) {
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (void*)copy);
-        copy->function = 0;
+        copy->impl = 0;
     }
     return result;
 }

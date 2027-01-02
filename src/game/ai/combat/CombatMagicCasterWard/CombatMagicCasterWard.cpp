@@ -2,6 +2,7 @@
 // Layout: types/CombatMagicCasterWard.h
 #include "static_name_hash.h"
 #include "types/CombatInventory.h"
+#include "types/CombatTarget.h"
 #include "types/TESObjectREFR.h"
 #include "types/CombatInventoryItemMagicT.h"
 #include "types/EffectSetting.h"
@@ -38,15 +39,6 @@ struct Struct_HandleHold_p {
 }
 
 // CombatState in sub_1408343c0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
-
-namespace {
-// Struct_140834660_items_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140834660_items_el {
-    unsigned int targetHandle;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0xA4];
-};
-static_assert(sizeof(Struct_140834660_items_el) == 0xA8, "Struct_140834660_items_el layout");
-}
 
 namespace {
 // Struct_140834b30_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -285,7 +277,7 @@ bool CombatMagicCasterWard::CheckForHostileTarget(char* owner__p /* src: GUESS (
         float degToRad /* src: GUESS (medium) */ = kFloat_0p01745329;
 
         while (true) {
-            unsigned handle /* src: GUESS (medium) */ = ((Struct_140834660_items_el*)targetList->items)[(uintptr_t)targetIndex].targetHandle;
+            unsigned handle /* src: GUESS (medium) */ = ((CombatTarget*)targetList->items)[(uintptr_t)targetIndex].targetHandle.value;
             RefGuard innerGuard;
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &innerGuard.p);
             Actor* candidate /* src: GUESS (medium) */ = (Actor*)(innerGuard.p);

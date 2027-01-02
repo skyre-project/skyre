@@ -1,5 +1,6 @@
 // name: hkpSymmetricAgentLinearCast<hkpMoppAgent>::staticLinearCast  // src: GUESS (confidence: medium) (turns the cast path round and calls the linear cast with the bodies swapped and a flipping collector)
 #include "types/hkpSymmetricAgentFlipCastCollector.h"
+#include "types/hkpCdBody.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -18,9 +19,7 @@ struct __declspec(align(16)) Collector {
 }
 
 // builds a negated-row copy of a 4x... transform and two collectors, forwards to sub_140c806c0
-struct Opaque_140c804e0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-struct Opaque_140c804e0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c804e0(Opaque_140c804e0_a1* bodyA /* src: GUESS (medium) */, Opaque_140c804e0_a2* bodyB /* src: GUESS (medium) */, const __m128* m, hkpSymmetricAgentFlipCastCollector* collector /* src: GUESS (medium) */, void* startCollector /* src: GUESS (medium) */) {
+extern "C" void* sub_140c804e0(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, const __m128* m, hkpSymmetricAgentFlipCastCollector* collector /* src: GUESS (medium) */, void* startCollector /* src: GUESS (medium) */) {
     __m128 t[8];
     t[0] = m[0];
     t[1] = m[1];

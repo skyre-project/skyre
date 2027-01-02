@@ -191,14 +191,6 @@ struct Struct_1401dd010_form {
 };
 static_assert(sizeof(Struct_1401dd010_form) == 0x68, "Struct_1401dd010_form layout");
 }
-namespace {
-// Struct_1401dd010_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401dd010_parent {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401dd010_parent) == 0x1B, "Struct_1401dd010_parent layout");
-}
 extern "C" void NiTMapBase_DFALL_TESForm_ptr64_bool_RemoveAll(void* self);  // 1401de690
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -701,7 +693,7 @@ char TESActorBaseData::HasCircularTemplateHierarchy(void* form__p) {
         }
     }
 
-    Struct_1401dd010_parent* parent = (Struct_1401dd010_parent*)form->templateForm;  // src: GUESS (medium)
+    TESForm* parent = (TESForm*)form->templateForm;  // src: GUESS (medium)
     if (!parent || parent->formType != 0x2B)
         return 0;
 

@@ -208,14 +208,6 @@ static_assert(sizeof(Struct_140400d80_self) == 0x78, "Struct_140400d80_self layo
 extern "C" void EmptyFunction_03550(void*, void*);
 struct Actor;
 struct LoadedAreaBound;
-namespace {
-// Struct_140402570_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140402570_ref {
-    unsigned char _pad_0[0x54];
-    unsigned char position[0x4];  // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140402570_ref) == 0x58, "Struct_140402570_ref layout");
-}
 extern "C" void LoadedAreaBound_FindWarpLocation(LoadedAreaBound* a, void* b, const void* c, void* d);
 extern "C" bhkCharacterController* Actor_GetCharController(Actor* a);
 struct TESObjectCELL;
@@ -521,7 +513,7 @@ long long LoadedAreaBound::WarpActor(TESForm* ref /* src: GUESS (medium) */) {
     static_assert(sizeof(slf_v5_t1) <= 0x4, "splitlocal_fix: component overruns its retail slot");
     warpPosition = 0;
     component = 0;
-    LoadedAreaBound_FindWarpLocation(this, ref, ((Struct_140402570_ref*)ref)->position, &warpPosition);
+    LoadedAreaBound_FindWarpLocation(this, ref, &((TESObjectREFR*)ref)->data.location, &warpPosition);
     ((Actor*)ref)->SetPosition((unsigned*)&warpPosition, true);  // notify ref via vtable slot 0x548
     bhkCharacterController* notifyTarget = Actor_GetCharController((Actor*)ref);  // object returned by sub_140675310, cleared below if non-null (src: GUESS (low))
     if (notifyTarget) {

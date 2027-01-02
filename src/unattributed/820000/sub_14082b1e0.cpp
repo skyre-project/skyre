@@ -54,24 +54,11 @@ struct Struct_14082b1e0_it {
 static_assert(sizeof(Struct_14082b1e0_it) == 0x18, "Struct_14082b1e0_it layout");
 }
 
-namespace {
-// Struct_14082b1e0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14082b1e0_table {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;                 // 04  src: GUESS (medium)
-    unsigned int freeCount;                 // 08  src: GUESS (medium)
-    unsigned int freeIndex;                 // 0C  src: GUESS (medium)
-    char* sentinel;                        // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    char* entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14082b1e0_table) == 0x28, "Struct_14082b1e0_table layout");
-}
 extern "C" void BSTScatterTable_Insert_2a650(char* table, void* key, void* value);  // 14082a650
 
 extern "C" char* sub_14082b1e0(Struct_14082b1e0_self* self /* src: GUESS (medium) */, clib::BSTScatterTable* src /* src: GUESS (medium) */) {
     unsigned used = src->capacity - src->free;  // src: GUESS (high) (capacity minus free = used count)
-    Struct_14082b1e0_table* table = (Struct_14082b1e0_table*)&self->table;  // src: GUESS (high) (embedded BSTScatterTable at +8)
+    clib::BSTScatterTableBody* table = (clib::BSTScatterTableBody*)&self->table;  // src: GUESS (high) (embedded BSTScatterTable at +8)
     unsigned cap;  // src: GUESS (high) (power-of-two capacity)
     if (used) {
         cap = 1;
@@ -85,16 +72,16 @@ extern "C" char* sub_14082b1e0(Struct_14082b1e0_self* self /* src: GUESS (medium
         cap = 0;
     }
     table->capacity = cap;
-    table->freeCount = cap;
-    table->freeIndex = cap;
-    table->sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_14;
+    table->free = cap;
+    table->good = cap;
+    table->sentinel = (void *)BSTScatterTableKernel_QTerminatorAddr_deadbeef_14;
     Struct_14082b1e0_data* data;  // src: GUESS (medium) (entry array of the new table)
     if (used) {
         data = (Struct_14082b1e0_data*)MemoryManager::Instance().Allocate(0x18ull * cap, 0, false);
     } else {
         data = 0;
     }
-    table->entries = (char*)data;
+    table->entries = (void *)(char*)data;
     if (used && data) {
         unsigned n = table->capacity;  // src: GUESS (medium) (slot count to clear)
         if (n) {

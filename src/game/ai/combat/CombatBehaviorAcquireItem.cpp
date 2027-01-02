@@ -1,6 +1,8 @@
 // CombatBehaviorAcquireItem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorAcquireItem.h
 #include "types/FixedStrings.h"
+#include "tls_block.h"
+#include "types/CombatBehaviorController.h"
 #include "types/CombatBehaviorAcquireItem.h"
 #include "types/CombatBehaviorThread.h"
 #include "types/CombatPath.h"
@@ -17,14 +19,6 @@
 #include "types/CombatProjectileAimController.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "singletons.h"
-namespace {
-// Struct_140877130_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140877130_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140877130_unk158) == 0x28, "Struct_140877130_unk158 layout");
-}
 namespace {
 // Struct_140877130_pathObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140877130_pathObj {
@@ -68,37 +62,6 @@ struct CachedHandlePair {
     char* ptr;  // src: GUESS (medium) (cached actor pointer)
 };
 
-}
-namespace {
-// Struct_140877320_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140877320_unk6A0 {
-    unsigned char _pad_0[0x158];
-    char* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140877320_unk6A0) == 0x160, "Struct_140877320_unk6A0 layout");
-}
-namespace {
-// Struct_140877320_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140877320_mgr {
-    unsigned char _pad_0[0x28];
-    unsigned int attackerHandle;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x9C];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    char* actor;  // D0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140877320_mgr) == 0xD8, "Struct_140877320_mgr layout");
-}
-namespace {
-// Struct_140877320_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140877320_tls {
-    unsigned char _pad_0[0x6A0];
-    char* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-    unsigned char _pad_6A8[0x2360];
-    int initEpoch;  // 2A08  src: GUESS (medium)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_140877320_tls) == 0x2A10, "Struct_140877320_tls layout");
 }
 // Opaque_140877320_behaviorThread: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140877320_behaviorThread;
@@ -224,7 +187,7 @@ void CombatBehaviorAcquireItem::Enter() {
     SKD_FN(140877130);
     CombatBehaviorAcquireItem* pathState /* src: GUESS (low) */ = this;
     CombatBehaviorThreadLocalData* threadCtx = (CombatBehaviorThreadLocalData*)tls_currentThread;  // src: GUESS (medium) (TLS context pointer)
-    CombatController* combatState = (CombatController*)((Struct_140877130_unk158*)threadCtx->unk158)->combatController;  // src: GUESS (low) (sub-context of thread ctx)
+    CombatController* combatState = ((CombatBehaviorController*)threadCtx->unk158)->combatController;  // src: GUESS (low) (sub-context of thread ctx)
 
     Actor* actor;  // src: GUESS (medium) (actor being driven) [retyped actor -> Actor: GUESS (confidence: medium), read off the code]
     unsigned handle;  // src: GUESS (medium) (actor handle)
@@ -318,12 +281,12 @@ void CombatBehaviorAcquireItem::Update() {
     }
 
     if (thread->waitTimer.targetTime == 0.0f) {
-        Struct_140877320_mgr* mgr = (Struct_140877320_mgr*)*(char**)(*(char**)(get_tls_6a0() + 0x158) + 0x20);  // src: GUESS (medium)
+        CombatController* mgr = (CombatController*)*(char**)(*(char**)(get_tls_6a0() + 0x158) + 0x20);  // src: GUESS (medium)
         HandleRef ref;
         Actor* actor;  // src: GUESS (medium)
         unsigned h;  // src: GUESS (medium)
         if (mgr->cacheCount) {
-            actor = (Actor*)mgr->actor;
+            actor = (Actor*)mgr->cachedAttacker;
             h = 0;
         } else {
             h = mgr->attackerHandle;
@@ -351,13 +314,13 @@ void CombatBehaviorAcquireItem::Update() {
 
     float now = AITimer_fTimer;  // src: GUESS (medium)
     if (thread->pickupTimer.targetTime != 0.0f && (now - thread->pickupTimer.startTime) > thread->pickupTimer.targetTime) {
-        Struct_140877320_tls* tls = (Struct_140877320_tls*)get_tls_base();  // src: GUESS (medium)
-        Struct_140877320_mgr* mgr = (Struct_140877320_mgr*)*(char**)(((Struct_140877320_unk6A0*)tls->currentThread)->behaviorController + 0x20);  // src: GUESS (medium)
+        ModuleTlsBlock* tls = (ModuleTlsBlock*)get_tls_base();  // src: GUESS (medium)
+        CombatController* mgr = (CombatController*)*(char**)((char *)((CombatBehaviorThread*)tls->currentThread)->controller + 0x20);  // src: GUESS (medium)
         HandleRef ref1;
         char* actor;  // src: GUESS (medium)
         unsigned h;  // src: GUESS (medium)
         if (mgr->cacheCount) {
-            actor = mgr->actor;
+            actor = (char *)mgr->cachedAttacker;
             h = 0;
         } else {
             h = mgr->attackerHandle;
@@ -397,7 +360,7 @@ void CombatBehaviorAcquireItem::Update() {
                 baseFormArg = (long long)thread->itemObject;
             }
             weaponRefPtr->ActivateRef(actor, 1, baseFormArg, itemCount, false);
-            Struct_140877320_mgr2* mgr2 = (Struct_140877320_mgr2*)*(char**)(((Struct_140877320_unk6A0*)tls->currentThread)->behaviorController + 0x20);  // src: GUESS (medium)
+            Struct_140877320_mgr2* mgr2 = (Struct_140877320_mgr2*)*(char**)((char *)((CombatBehaviorThread*)tls->currentThread)->controller + 0x20);  // src: GUESS (medium)
             CombatInventory_ForceEquipmentUpdate(mgr2->inventory);
         }
         *(unsigned int*)&thread->pickupTimer.targetTime = 0;
@@ -416,13 +379,13 @@ void CombatBehaviorAcquireItem::Update() {
             if (!weaponRefPtr || (weaponRefPtr->formFlags & 0x820) != 0) {
                 CombatBehaviorAccessors_Fail();
             } else {
-                Struct_140877320_tls* tls = (Struct_140877320_tls*)get_tls_base();  // src: GUESS (medium)
-                Struct_140877320_mgr* mgr = (Struct_140877320_mgr*)*(char**)(((Struct_140877320_unk6A0*)tls->currentThread)->behaviorController + 0x20);  // src: GUESS (medium)
+                ModuleTlsBlock* tls = (ModuleTlsBlock*)get_tls_base();  // src: GUESS (medium)
+                CombatController* mgr = (CombatController*)*(char**)((char *)((CombatBehaviorThread*)tls->currentThread)->controller + 0x20);  // src: GUESS (medium)
                 HandleRef ref_player;
                 Actor* actor;  // src: GUESS (medium)
                 unsigned hp;  // src: GUESS (medium)
                 if (mgr->cacheCount) {
-                    actor = (Actor*)mgr->actor;
+                    actor = (Actor*)mgr->cachedAttacker;
                     hp = 0;
                 } else {
                     hp = mgr->attackerHandle;

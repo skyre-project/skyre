@@ -4,6 +4,7 @@
 // (align, blockIndent, bold, ... url, [kerning, letterSpacing for version >= 8], [alpha for caps flag]) as `null`
 // through the object's SetMember vfunc (+0x50).  Returns a1.
 #include "types/GASEnvironment.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASTextFormatObject.h"
 
 namespace {
@@ -20,23 +21,6 @@ struct Struct_regProp_node {
     unsigned char _pad_0[0x10];
     int unk10;  // 10
 };
-}
-
-namespace {
-// Struct_140dc7db0_stringContext_pContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140dc7db0_stringContext_pContext {
-    unsigned char _pad_0[0x558];
-    unsigned char gfxExtensions;  // 558  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140dc7db0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dc7db0_unkF0 {
-    unsigned char _pad_0[0x520];
-    char* heap;  // 520  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dc7db0_unkF0) == 0x528, "Struct_140dc7db0_unkF0 layout");
 }
 
 namespace {
@@ -78,7 +62,7 @@ extern "C" GASTextFormatObject* sub_140dc7db0(GASTextFormatObject* self, GASEnvi
     *(char**)self = vtbl_141a37198;
     char* stringContext_pContext = (char*)&environment->StringContext_pContext;
     self->unk20 = vtbl_141a371e0;
-    char* unk520 = ((Struct_140dc7db0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->heap;
+    char* unk520 = (char *)environment->StringContext_pContext->pHeap;
     self->TextFormat_RefCount = 1;
     GFxValue_ctor_fcc30(((Struct_140dc7db0_a1*)self)->fontName, unk520);
     GFxValue_ctor_fcc30(&self->TextFormat_Url_pData, unk520);
@@ -114,7 +98,7 @@ extern "C" GASTextFormatObject* sub_140dc7db0(GASTextFormatObject* self, GASEnvi
         regProp((char*)self, stringContext_pContext, "kerning", 7);
         regProp((char*)self, stringContext_pContext, "letterSpacing", 0xd);
     }
-    if (((Struct_140dc7db0_stringContext_pContext*)(*(char**)stringContext_pContext))->gfxExtensions == 1)
+    if (((GASGlobalContext*)(*(char**)stringContext_pContext))->GFxExtensions[0] == 1)
         regProp((char*)self, stringContext_pContext, "alpha", 5);
     return self;
 }

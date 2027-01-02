@@ -2,16 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // BNet callback registration: lazy-register a no-alloc std::function at a1+0xC8, release functors at a1+0x40 and a2+0x38.
 #include "types/ContentUpdater.h"
+#include "types/std__function.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140648e40_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140648e40_a2 {
-    unsigned char _pad_0[0x38];
-    void* callbackImpl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140648e40_a2) == 0x40, "Struct_140648e40_a2 layout");
-}
 namespace {
 struct FnImpl {
     void* vt;
@@ -29,7 +22,7 @@ extern "C" void CancelContentUpdates(ContentUpdater* self);  // 14064a4f0
 extern "C" void CallableFunction_assign_const_CallableFunction(void* self, void* other);  // 14064ab40
 extern "C" long long BSPlatform_BSBethesdaPlatform_CallProvider_577a0(void* mgr, void* func);  // 1412577a0
 
-extern "C" unsigned int sub_140648e40(ContentUpdater* object /* src: GUESS (low) */, Struct_140648e40_a2* src /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_140648e40(ContentUpdater* object /* src: GUESS (low) */, std__function* src /* src: GUESS (medium) */) {
     unsigned int result = 1;
     if ((long long)object->queryHandle == -1) {
         CancelContentUpdates(object);
@@ -51,10 +44,10 @@ extern "C" unsigned int sub_140648e40(ContentUpdater* object /* src: GUESS (low)
             result = 0;
         }
     }
-    void* unk38 = src->callbackImpl;
+    void* unk38 = src->impl;
     if (unk38) {
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != src);
-        src->callbackImpl = 0;
+        src->impl = 0;
     }
     return result;
 }

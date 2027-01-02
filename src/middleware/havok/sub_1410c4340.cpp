@@ -4,31 +4,13 @@
 #include <cstddef>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "types/hkpConvexVerticesConnectivity.h"
+#include "types/_nested.h"
 
 namespace {
 // the connectivity of a convex vertices shape; src: SHAPE (unk<offset>)
-struct Struct_1410c4340_connectivity {
-    unsigned char _pad_0[0x10];
-    unsigned short* vertexIndices;      // 10  // src: GUESS (confidence: medium) (u16 indices, faces back to back)
-    int vertexIndicesSize;              // 18
-    int vertexIndicesCapacity;          // 1C
-    unsigned char* numVerticesPerFace;  // 20  // src: GUESS (confidence: medium) (u8 count per face)
-    int numFaces;                       // 28  // src: GUESS (confidence: medium)
-    int numFacesCapacity;               // 2C
-};
-static_assert(sizeof(Struct_1410c4340_connectivity) == 0x30, "Struct_1410c4340_connectivity layout");
-static_assert(offsetof(Struct_1410c4340_connectivity, vertexIndices) == 0x10, "vertexIndices");
-static_assert(offsetof(Struct_1410c4340_connectivity, numVerticesPerFace) == 0x20, "numVerticesPerFace");
-static_assert(offsetof(Struct_1410c4340_connectivity, numFaces) == 0x28, "numFaces");
 
 // hkArray<hkVector4>; src: SHAPE (data, size, capacity and flags)
-struct Struct_1410c4340_vectorArray {
-    __m128* data;                       // 00
-    int size;                           // 08
-    int capacityAndFlags;               // 0C
-};
-static_assert(sizeof(Struct_1410c4340_vectorArray) == 0x10, "Struct_1410c4340_vectorArray layout");
-static_assert(offsetof(Struct_1410c4340_vectorArray, capacityAndFlags) == 0xC, "capacityAndFlags");
 }
 
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemSize);  // 140aa36f0: hkArrayUtil::_reserve
@@ -49,22 +31,22 @@ static __forceinline __m128 NormalizeBy(__m128 v, __m128 lengthSq) {
 }
 }
 
-extern "C" void sub_1410c4340(Struct_1410c4340_connectivity* connectivity /* src: GUESS (high) */,
-                              Struct_1410c4340_vectorArray* vertices /* src: GUESS (high) */,
+extern "C" void sub_1410c4340(hkpConvexVerticesConnectivity* connectivity /* src: GUESS (high) */,
+                              clib::hkArray* vertices /* src: GUESS (high) */,
                               float radius /* src: GUESS (high) */,
-                              Struct_1410c4340_vectorArray* planes /* src: GUESS (high) */) {
-    if ((planes->capacityAndFlags & 0x3FFFFFFF) < connectivity->numFaces)
-        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, planes, connectivity->numFaces, 0x10);
+                              clib::hkArray* planes /* src: GUESS (high) */) {
+    if ((planes->capacityAndFlags & 0x3FFFFFFF) < connectivity->numVerticesPerFace.size)
+        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, planes, connectivity->numVerticesPerFace.size, 0x10);
 
     int startIndex = 0;
-    for (int face = 0; face < connectivity->numFaces; ++face) {
-        unsigned char* counts = connectivity->numVerticesPerFace;
+    for (int face = 0; face < connectivity->numVerticesPerFace.size; ++face) {
+        unsigned char* counts = (unsigned char *)connectivity->numVerticesPerFace.data;
         const int numVertices = counts[face];
         if (numVertices < 3) {
             // Degenerate face: remove its count and skip its indices.
-            --connectivity->numFaces;
+            --connectivity->numVerticesPerFace.size;
             unsigned char* dst = counts + face;
-            for (unsigned int remaining = (unsigned int)(connectivity->numFaces - face); (int)remaining > 0 && remaining != 0; --remaining, ++dst)
+            for (unsigned int remaining = (unsigned int)(connectivity->numVerticesPerFace.size - face); (int)remaining > 0 && remaining != 0; --remaining, ++dst)
                 dst[0] = dst[1];
             --face;
             startIndex += numVertices;
@@ -78,8 +60,8 @@ extern "C" void sub_1410c4340(Struct_1410c4340_connectivity* connectivity /* src
         for (long long a = 0; a < n && !found; ++a) {
             for (long long b = a + 1; b < n && !found; ++b) {
                 for (long long c = b + 1; c < n; ++c) {
-                    const unsigned short* indices = connectivity->vertexIndices + startIndex;
-                    const __m128* verts = vertices->data;
+                    const unsigned short* indices = (unsigned short *)connectivity->vertexIndices.data + startIndex;
+                    const __m128* verts = (const __m128 *)vertices->data;
                     origin = verts[indices[a]];
                     const __m128 e1 = _mm_sub_ps(verts[indices[b]], origin);
                     const __m128 e2 = _mm_sub_ps(verts[indices[c]], origin);
@@ -109,7 +91,7 @@ extern "C" void sub_1410c4340(Struct_1410c4340_connectivity* connectivity /* src
         const float w = _mm_cvtss_f32(_mm_xor_ps(_mm_add_ss(_mm_set_ss(dot), _mm_set_ss(radius)), _mm_load_ss(&kMask_AllS_copy3)));
         __m128 plane = normal;
         plane.m128_f32[3] = w;
-        planes->data[planes->size] = plane;
+        ((__m128 *)planes->data)[planes->size] = plane;
         ++planes->size;
     }
 }

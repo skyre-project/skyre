@@ -9,15 +9,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14160c020_textNode_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14160c020_textNode_2 {
-    unsigned char _pad_0[0xB9];
-    unsigned char dirtyFlags[0x7];  // B9  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14160c020_textNode_2) == 0xC0, "Struct_14160c020_textNode_2 layout");
-}
-
-namespace {
 // Struct_14160c020_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14160c020_container {
     unsigned char _pad_0[0x4];
@@ -31,23 +22,6 @@ static_assert(sizeof(Struct_14160c020_container) == 0x40, "Struct_14160c020_cont
 
 // Opaque_14160c020_remPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14160c020_remPtr;
-
-namespace {
-// Struct_14160c020_textNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14160c020_textNode {
-    unsigned long long unk00;  // 00
-    unsigned char _pad_8[0x50];
-    unsigned char text[0x20];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned long long upperText;           // 78  src: GUESS (medium)
-    unsigned char _pad_80[0x3A];
-    unsigned char isLayoutDirty;  // BA  src: GUESS (low)
-    unsigned char _pad_BB[0x1D];
-    void* cachedLayout;                        // D8  src: GUESS (medium)
-    unsigned char isUppercase;                // E0  src: GUESS (medium)
-    unsigned char _pad_E1[0x7];
-};
-static_assert(sizeof(Struct_14160c020_textNode) == 0xE8, "Struct_14160c020_textNode layout");
-}
 
 typedef unsigned long long u64;
 
@@ -204,35 +178,35 @@ extern "C" void sub_14160c020(Struct_14160c020_container* container /* src: GUES
     alignas(16) float rectBuf[4];
     char tmpTextBuf[0xE8];
 
-    Struct_14160c020_textNode* textNode;  // src: GUESS (medium) UIText node that receives the segments
+    UI_Text* textNode;  // src: GUESS (medium) UIText node that receives the segments
     if (mem) {
         tmpStr.size = 0;
         tmpStr.res = 0xF;
         tmpStr.buf[0] = 0;
         std_string_assign_0d1b0((long long*)&tmpStr, " ", 1);
         *(__m128*)rectBuf = _mm_load_ps(kVec4_0_0_1_1);
-        textNode = (Struct_14160c020_textNode*)UI_Text_ctor_f4e80((Text*)mem, 0, &tmpStr, 0, rectBuf);
+        textNode = (UI_Text*)UI_Text_ctor_f4e80((Text*)mem, 0, &tmpStr, 0, rectBuf);
     } else {
         textNode = 0;
     }
     nodePtr = (long long)textNode;
 
     _mm_storeu_ps(rectBuf, _mm_loadu_ps((const float*)&container->bounds));
-    (*(void (**)(char*, float*))((u64)textNode->unk00 + 0x40))((char*)textNode, rectBuf);
+    (*(void (**)(char*, float*))((u64)(*(unsigned long long*)textNode) + 0x40))((char*)textNode, rectBuf);
 
-    if (textNode->isUppercase) {
-        void* p = textNode->cachedLayout;
+    if (textNode->isUpperCase) {
+        void* p = textNode->debugText;
         if (p)
             GRefCountNTSImpl_Release(p);
-        textNode->cachedLayout = 0;
-        textNode->isUppercase = 0;
+        textNode->debugText = 0;
+        textNode->isUpperCase = 0;
     }
-    if (textNode->isLayoutDirty != 1) {
-        void* p = textNode->cachedLayout;
+    if (textNode->unkBA != 1) {
+        void* p = textNode->debugText;
         if (p)
             GRefCountNTSImpl_Release(p);
-        textNode->cachedLayout = 0;
-        *(uint16_t*)((Struct_14160c020_textNode_2*)textNode)->dirtyFlags = 0x101;
+        textNode->debugText = 0;
+        *(uint16_t*)&textNode->unkB9 = 0x101;
     }
 
     u64 markerPos = std_string_find_first_of_3a140((char*)&srcGuard.s, (const unsigned char*)"*_", 0);  // src: GUESS (medium) index of next "*" or "_"
@@ -392,17 +366,17 @@ extern "C" void sub_14160c020(Struct_14160c020_container* container /* src: GUES
         do {
             StdStr* elemStr = (StdStr*)(vec.first + off + 0x58);
             const char* cstr = str_data(*elemStr);
-            void* p = textNode->cachedLayout;
+            void* p = textNode->debugText;
             if (p)
                 GRefCountNTSImpl_Release(p);
-            textNode->cachedLayout = 0;
+            textNode->debugText = 0;
             u64 slen = ~0ULL;
             do {
                 ++slen;
             } while (cstr[slen] != 0);
-            std_string_append_14530((u64*)&textNode->text, cstr, slen);
-            if (textNode->isUppercase)
-                BSStringUtil_ToUpperUTF8((u64*)&textNode->text, &textNode->upperText);
+            std_string_append_14530((u64*)&textNode->plainText, cstr, slen);
+            if (textNode->isUpperCase)
+                BSStringUtil_ToUpperUTF8((u64*)&textNode->plainText, (unsigned long long*)&textNode->upperText);
             ++idx;
             off += 0xE8;
         } while (idx < (u64)((vec.last - vec.first) / 0xE8));

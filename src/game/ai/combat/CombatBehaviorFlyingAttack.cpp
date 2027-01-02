@@ -1,6 +1,8 @@
 // CombatBehaviorFlyingAttack: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFlyingAttack.h
 #include "types/CombatBehaviorFlyingAttack.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorController.h"
 #include "types/CombatPath.h"
 #include "types/CombatController.h"
 #include "types/Struct_140898650.h"
@@ -32,14 +34,6 @@ struct Struct_1408ac6e0_vt {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408ac6e0_vt) == 0x10, "Struct_1408ac6e0_vt layout");
-}
-namespace {
-// Struct_1408ac6e0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ac6e0_currentThread {
-    unsigned char _pad_0[0x158];
-    char* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ac6e0_currentThread) == 0x160, "Struct_1408ac6e0_currentThread layout");
 }
 namespace {
 // Struct_1408ac6e0_vt_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -144,22 +138,6 @@ __forceinline void AssignRef(RefObj_1408acd10** slot, RefObj_1408acd10* newRef) 
             ((NiRefObject*)oldRef)->DeleteThis();
     }
 }
-}
-namespace {
-// Struct_1408ac9f0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ac9f0_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ac9f0_unk158) == 0x28, "Struct_1408ac9f0_unk158 layout");
-}
-namespace {
-// Struct_1408ac9f0_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ac9f0_mgr {
-    unsigned char _pad_0[0x158];
-    char* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ac9f0_mgr) == 0x160, "Struct_1408ac9f0_mgr layout");
 }
 namespace {
 // Struct_1408ac9f0_raw: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -308,7 +286,7 @@ void CombatBehaviorFlyingAttack::Enter() {
 
         CombatPath_Start((long long*)ctrl->path);
 
-        RefObj* selectorObj = (RefObj*)new Helper28(*(void**)(((Struct_1408ac6e0_currentThread*)tls_currentThread)->controller + 0x20), (char*)secondActor, 3);  // src: GUESS (low) combat helper
+        RefObj* selectorObj = (RefObj*)new Helper28(*(void**)((char *)((CombatBehaviorThread*)tls_currentThread)->controller + 0x20), (char*)secondActor, 3);  // src: GUESS (low) combat helper
         SetSmartPtr((RefObj**)&ctrl->targetSelector, selectorObj);
 
         RefObj* cur1 = (RefObj*)ctrl->targetSelector;  // src: GUESS (low) current helper object
@@ -360,8 +338,8 @@ void CombatBehaviorFlyingAttack::Update() {
             CombatBehaviorThread_Ascend(mgr);
         } else if ((unsigned)(state - 1) <= 2) {
             if (AITimer_fTimer - self->checkTargetTimerStartTime > (*(float*)&self->checkTargetTimerTargetTime)) {
-                Struct_1408ac9f0_mgr* mgr = (Struct_1408ac9f0_mgr*)tls_currentThread;
-                CombatController* sub = (CombatController*)((Struct_1408ac9f0_unk158*)mgr->behaviorController)->combatController;
+                CombatBehaviorThread* mgr = (CombatBehaviorThread*)tls_currentThread;
+                CombatController* sub = (CombatController*)mgr->controller->combatController;
                 RefKey key;
                 if (sub->cacheCount) {
                     key.ptr = (char *)sub->cachedTarget;
@@ -397,8 +375,8 @@ void CombatBehaviorFlyingAttack::Update() {
             }
         }
     } else {
-        Struct_1408ac9f0_mgr* mgr = (Struct_1408ac9f0_mgr*)tls_currentThread;
-        CombatController* sub = (CombatController*)((Struct_1408ac9f0_unk158*)mgr->behaviorController)->combatController;
+        CombatBehaviorThread* mgr = (CombatBehaviorThread*)tls_currentThread;
+        CombatController* sub = (CombatController*)mgr->controller->combatController;
         RefKey key;
         if (sub->cacheCount) {
             key.ptr = (char *)sub->cachedAttacker;

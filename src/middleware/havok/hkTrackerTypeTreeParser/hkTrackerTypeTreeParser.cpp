@@ -1,9 +1,9 @@
 // hkTrackerTypeTreeParser: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkTrackerTypeTreeParser.h
 #include "types/hkTrackerTypeTreeParser.h"
+#include "types/hkTrackerTypeTreeNode.h"
 #include <stdint.h>
 struct Opaque_140ab9c00_a2;
-struct Opaque_140ab9c00_node;
 namespace {
 
 struct StrRange {
@@ -49,6 +49,6 @@ void* hkTrackerTypeTreeParser::parseNewType(void* a1__p, void* a2__p) {
     range.cur = &list.tokens[0];
     range.end = &list.tokens[list.count - 1];
 
-    Opaque_140ab9c00_node* node = (Opaque_140ab9c00_node*)(hkTrackerTypeTreeParser_parseType_ba580(&range, cache));
+    hkTrackerTypeTreeNode* node = (hkTrackerTypeTreeNode*)(hkTrackerTypeTreeParser_parseType_ba580(&range, cache));
     return (range.cur == range.end) ? node : 0;
 }

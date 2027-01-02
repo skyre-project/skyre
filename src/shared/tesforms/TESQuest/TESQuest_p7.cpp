@@ -1,6 +1,7 @@
 // TESQuest: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESQuest.h
 #include "types/BGSDialogueBranch.h"
+#include "types/_nested.h"
 #include "types/TESQuest.h"
 #include <windows.h>
 #include "types/Struct_14038ce30.h"
@@ -19,18 +20,6 @@ struct Struct_1403dacb0_this_el {
 static_assert(sizeof(Struct_1403dacb0_this_el) == 0x30, "Struct_1403dacb0_this_el layout");
 }
 extern "C" bool BSTScatterTable_u64_u64_InsertOrAssign_dd510(void* tbl, const void* key, const void* val, void* hash);  // 1403dd510
-namespace {
-// Struct_1403daea0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403daea0_bucket {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    void* sentinel;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    void* entries;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403daea0_bucket) == 0x28, "Struct_1403daea0_bucket layout");
-}
 namespace {
 struct Item {
     uint64_t pad0;
@@ -120,7 +109,7 @@ Struct_14038ce30* TESQuest::GetTopicArray(int index /* src: GUESS (medium) */, B
     SKD_FN(1403daea0);
     if (index >= 2)
         return (Struct_14038ce30*)(&((unsigned long long*)this)[(index - 2 + 2LL * (index - 2) + 0x2F)]);
-    Struct_1403daea0_bucket* bucket = (Struct_1403daea0_bucket*)((Struct_1403dacb0_this_el*)this)[index + 6LL].branchMap;  // src: GUESS (medium)
+    clib::BSTScatterTableBody* bucket = (clib::BSTScatterTableBody*)((Struct_1403dacb0_this_el*)this)[index + 6LL].branchMap;  // src: GUESS (medium)
     unsigned long long value;
     if (!hash_map::TableOf<uint64_t, uint64_t>(*bucket).Find((unsigned long long)key, value))
         return nullptr;

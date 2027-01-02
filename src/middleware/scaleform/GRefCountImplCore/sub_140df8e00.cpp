@@ -1,6 +1,7 @@
 // name: GFxImageFileResourceCreator::CreateResource  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.667, 9 matched callees agree; declared bool GFxImageFileResourceCreator::CreateResource(void *,GFxResourceBindData *,GFxLoadStates *,GMemoryHeap *)const)
 // sub_140df8e00: GFx image resource loader / creator
 #include "types/GFxResourceWeakLib.h"
+#include "engine_views.h"
 #include "types/GString__DataDesc.h"
 #include "types/GFxMovieDefBindStates.h"
 #include "types/GFxImageFileResourceCreator.h"
@@ -28,15 +29,6 @@ struct Struct_140df8e00_unk18 {
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140df8e00_unk18) == 0x20, "Struct_140df8e00_unk18 layout");
-}
-
-namespace {
-// Struct_140df8e00_img: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140df8e00_img {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140df8e00_img) == 0xC, "Struct_140df8e00_img layout");
 }
 
 namespace {
@@ -213,12 +205,12 @@ extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_14
             icInfo.threadedLoading = 1;
         }
         unsigned long long protoStr = src->unk38;
-        Struct_140df8e00_img* img = nullptr;
+        CountedObject* img = nullptr;
         icInfo.protocol = (protoStr & ~3ULL) + 0xC;
 
         void* imgCreator = (void*)s10->pImageCreator;
         if (imgCreator) {
-            img = (Struct_140df8e00_img*)(*(char* (**)(void*, void*))(*(char**)imgCreator + 0x8))(imgCreator, &icInfo);
+            img = (CountedObject*)(*(char* (**)(void*, void*))(*(char**)imgCreator + 0x8))(imgCreator, &icInfo);
             if (img) {
                 Struct_140df8e00_resObj* resObj = (Struct_140df8e00_resObj*)(*(char* (**)(void*, uintptr_t, uintptr_t))(*(char**)icInfo.heap + 0x50))(icInfo.heap, 0x38, 0);
                 if (resObj) {

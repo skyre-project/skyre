@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_1412a5bf0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -11,17 +12,6 @@ struct Struct_1412a5bf0_v3 {
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1412a5bf0_v3) == 0x20, "Struct_1412a5bf0_v3 layout");
-}
-
-namespace {
-// Struct_1412a5bf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412a5bf0_self {
-    char* entries;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    unsigned int entryCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1412a5bf0_self) == 0x18, "Struct_1412a5bf0_self layout");
 }
 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
@@ -42,11 +32,11 @@ struct CbFunctor {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_1412a5bf0(void* owner /* src: GUESS (medium) */, void* a2) {
-    Struct_1412a5bf0_self* self = (Struct_1412a5bf0_self*)a2;
+    clib::BSTArray<void>* self = (clib::BSTArray<void>*)a2;
     unsigned status = 2;
-    Struct_1412a5bf0_v3* entries = (Struct_1412a5bf0_v3*)self->entries;
+    Struct_1412a5bf0_v3* entries = (Struct_1412a5bf0_v3*)self->data;
     if (entries) {
-        unsigned long long n = self->entryCount;
+        unsigned long long n = self->size;
         if (n) {
             char* p = (char*)&entries->unk18;
             do {
@@ -57,7 +47,7 @@ extern "C" unsigned sub_1412a5bf0(void* owner /* src: GUESS (medium) */, void* a
             } while (n);
         }
         BSTArrayHeapAllocator_Deallocate((void**)self);
-        self->entryCount = 0;
+        self->size = 0;
     }
     char* ga = *(char**)owner;
     if (!ga || !ga[0xa] || !bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {

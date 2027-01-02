@@ -81,8 +81,6 @@ inline bool bitset_(unsigned v, int n) { return ((unsigned char)(v >> n) & 1) !=
 namespace {
 struct Struct_1402e57b0_listNode;
 }
-// Opaque_1402e57b0_child: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402e57b0_child;
 namespace {
 // Struct_1402e57b0_listNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e57b0_listNode {
@@ -90,17 +88,6 @@ struct Struct_1402e57b0_listNode {
     Struct_1402e57b0_listNode* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e57b0_listNode) == 0x10, "Struct_1402e57b0_listNode layout");
-}
-namespace {
-// Struct_1402e57b0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402e57b0_container {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short count;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1402e57b0_container) == 0x128, "Struct_1402e57b0_container layout");
 }
 extern "C" char DAT_143337888[];
 extern "C" char* hkpEntity_isActive(void* tagValue /* src: GUESS (low) */, void* out /* src: GUESS (low) */);  // 140b4b240
@@ -117,13 +104,6 @@ static_assert(sizeof(Struct_1402e5e10_iter) == 0x10, "Struct_1402e5e10_iter layo
 }
 struct BSParticleSystemManager;
 struct TESDataHandler;
-namespace {
-// Struct_1402e5e10_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402e5e10_child {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_1402e5e10_child) == 0x8, "Struct_1402e5e10_child layout");
-}
 extern "C" BGSAddonNode* TESDataHandler_GetAddonNode(TESDataHandler*, unsigned int);  // 1401ba9d0
 extern "C" void BSParticleSystemManager_AddEmitter(BSParticleSystemManager*, unsigned int, NiAVObject*);  // 140fef9d0
 extern "C" TESDataHandler* DAT_14219ded8;
@@ -501,14 +481,6 @@ static_assert(sizeof(Struct_140303b60_entry) == 0x10, "Struct_140303b60_entry la
 }
 extern "C" void ExtraDataList_SetPackageStartLocation(void*, TESWorldSpace*, TESObjectCELL*, void*, float);  // 140161610
 // sub_1406cf420: if (a1->+0xF8) { int v = *a2; sub_140727e90(that, &v); }
-namespace {
-// Struct_1406cf420_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406cf420_self {
-    unsigned char _pad_0[0xF8];
-    void* aiProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406cf420_self) == 0x100, "Struct_1406cf420_self layout");
-}
 extern "C" void sub_140727e90(void* a, void* b);
 extern "C" bool ExtraDataList_HasQuestObjectAlias(void*);  // 140172d30
 extern "C" bool ExtraDataList_GetAction(void*, unsigned int);  // 140170940
@@ -675,12 +647,12 @@ bool TESObjectREFR::IsHavokStillActive(void* node__p) {
     }
 
     // Child container returned by vtbl[3]; its +0x118 array holds the children.
-    Struct_1402e57b0_container* container = (Struct_1402e57b0_container*)((char* (*)(void*))((void**)(*(void **)node))[3])(node);  // src: GUESS (medium)
+    NiNode* container = (NiNode*)((char* (*)(void*))((void**)(*(void **)node))[3])(node);  // src: GUESS (medium)
     if (container) {
-        unsigned short cnt = container->count;  // src: GUESS (medium)
+        unsigned short cnt = container->children.freeIdx;  // src: GUESS (medium)
         for (unsigned int i = 0; i < cnt; i++) {  // src: GUESS (medium)
-            Opaque_1402e57b0_child* child = (Opaque_1402e57b0_child*)((char**)container->children)[(size_t)i];  // src: GUESS (medium)
-            if (TESObjectREFR_IsHavokStillActive((NiAVObject*)child))
+            NiAVObject* child = (NiAVObject*)((char**)container->children.data)[(size_t)i];  // src: GUESS (medium)
+            if (TESObjectREFR_IsHavokStillActive(child))
                 return true;
         }
     }
@@ -714,9 +686,9 @@ unsigned char TESObjectREFR::AddMasterParticleAddonNodes(NiNode* self /* src: GU
         unsigned int next;  // src: GUESS (medium)
         do {
             void** childArray = (void**)self->children.data;  // src: GUESS (medium)
-            Struct_1402e5e10_child* child = (Struct_1402e5e10_child*)childArray[idx];  // src: GUESS (medium)
+            NiObject* child = (NiObject*)childArray[idx];  // src: GUESS (medium)
             if (child != 0) {
-                NiNode* entry = ((NiObject*)child)->AsNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
+                NiNode* entry = child->AsNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
                 if (entry != 0) found |= TESObjectREFR_AddMasterParticleAddonNodes(entry);  // src: GUESS (low)
             }
             next = (unsigned int)idx + 1;
@@ -1356,8 +1328,8 @@ void TESObjectREFR::SetPackageStartLocation(TESWorldSpace* extraData /* src: GUE
 // Passes the value on to the actor's AI process, if there is one.
 void TESObjectREFR::SetItemOriginalReference(int* arg /* src: GUESS (low) */) {
     SKD_FN(1406cf420);
-    Struct_1406cf420_self* self /* src: GUESS (medium) */ = (Struct_1406cf420_self*)this;
-    char* target = (char*)self->aiProcess;  // src: GUESS (medium)
+    Actor* self /* src: GUESS (medium) */ = (Actor*)this;
+    char* target = (char*)self->currentProcess;  // src: GUESS (medium)
     if (target) {
         int value = *arg;  // src: GUESS (low)
         sub_140727e90(target, &value);

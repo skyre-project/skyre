@@ -1,6 +1,9 @@
 // name: Journal_QuestsTab::RequestObjectivesData  // src: EXE (FxDelegate callback "RequestObjectivesData" registered by sub_1409a1540, vtable slot of that class)
 // sub_1409a1e00: JournalMenu quest objectives and description Scaleform callback
 #include "types/GFxMovieView.h"
+#include "types/_nested.h"
+#include "types/TESQuest.h"
+#include "types/BGSQuestObjective.h"
 #include "types/TESForm.h"
 #include "types/PlayerCharacter.h"
 #include "types/MemoryManager.h"
@@ -12,61 +15,12 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1409a1e00_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409a1e00_unk08 {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (low) (field of TESQuest)
-};
-static_assert(sizeof(Struct_1409a1e00_unk08) == 0x18, "Struct_1409a1e00_unk08 layout");
-}
-
-namespace {
-// Struct_1409a1e00_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409a1e00_data_el {
-    unsigned char objective[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-};
-static_assert(sizeof(Struct_1409a1e00_data_el) == 0x10, "Struct_1409a1e00_data_el layout");
-}
-
-namespace {
 // Struct_1409a1e00_handler: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409a1e00_handler {
     unsigned char _pad_0[0x18];
     unsigned char rootObject[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a1e00_handler) == 0x20, "Struct_1409a1e00_handler layout");
-}
-
-namespace {
-// Struct_1409a1e00_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409a1e00_ptr {
-    unsigned char _pad_0[0x8];
-    char* unk08;  // 08
-    unsigned char _pad_10[0x10];
-    unsigned char unk20;  // 20
-    unsigned char _pad_21[0x7];
-};
-static_assert(sizeof(Struct_1409a1e00_ptr) == 0x28, "Struct_1409a1e00_ptr layout");
-}
-
-namespace {
-// Struct_1409a1e00_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409a1e00_q {
-    unsigned char _pad_0[0xDF];
-    unsigned char qType;  // DF  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1409a1e00_q) == 0xE0, "Struct_1409a1e00_q layout");
-}
-
-namespace {
-// Struct_1409a1e00_eq: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409a1e00_eq {
-    unsigned char _pad_0[0x50];
-    unsigned int currentInstanceID;  // 50  src: GUESS (low) (field of TESQuest)
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_1409a1e00_eq) == 0x58, "Struct_1409a1e00_eq layout");
 }
 
 struct VObj;
@@ -199,7 +153,7 @@ struct BSStr {
 };
 
 struct ObjEntry {
-    Struct_1409a1e00_ptr* ptr;
+    BGSQuestObjective* ptr;
     uint32_t instance;
     uint32_t state;
 };
@@ -251,7 +205,7 @@ extern "C" void sub_1409a1e00(FxDelegateArgs* self) {
 
         PlayerCharacter* mgr = (PlayerCharacter*)g_pPlayer;
         uint32_t count = mgr->objectives.size;
-        ObjEntry* cur = count ? (ObjEntry*)((Struct_1409a1e00_data_el*)mgr->objectives.data)[count - 1].objective : nullptr;
+        ObjEntry* cur = count ? (ObjEntry*)&((clib::BGSInstancedQuestObjective*)mgr->objectives.data)[count - 1].Objective : nullptr;
 
         while (true) {
             PlayerCharacter* mgrNow = (PlayerCharacter*)g_pPlayer;
@@ -262,13 +216,13 @@ extern "C" void sub_1409a1e00(FxDelegateArgs* self) {
             ObjEntry entry = *cur;
             uint32_t st = entry.state;
             if (((st - 1) & 0xFFFFFFF9) == 0 && st != 7) {
-                Struct_1409a1e00_q* q = (Struct_1409a1e00_q*)(entry.ptr)->unk08;
-                uint8_t qType = q->qType;
+                TESQuest* q = (entry.ptr)->ownerQuest;
+                uint8_t qType = q->data.questType;
                 if (qType != 6 || (uint32_t)(st - 2) > 3) {
                     if (((char*)q == (char*)quest && entry.instance == instance) || (isAll && qType == 6)) {
                         BSStr objText;
                         BGSInstancedQuestObjective_GetDisplayText(&entry, &objText);
-                        if ((entry.ptr->unk20 & 1) != 0) {
+                        if (((*(unsigned char*)&entry.ptr->flags) & 1) != 0) {
                             FormatString_27190(&prefixStr, " %s %s%s", sOr, objText.c_str(), prefixStr.c_str());
                         } else {
                             GFxVal objVal;
@@ -291,14 +245,14 @@ extern "C" void sub_1409a1e00(FxDelegateArgs* self) {
                             objVal.SetMember("failed", &propVal);
 
                             if (isAll) {
-                                Struct_1409a1e00_eq* eq = (Struct_1409a1e00_eq*)(entry.ptr)->unk08;
+                                TESQuest* eq = (entry.ptr)->ownerQuest;
                                 bool active = TESQuest_GetActive((char*)eq) && eq->currentInstanceID == entry.instance;
                                 propVal.SetBool(active);
                                 objVal.SetMember("active", &propVal);
 
                                 // FIX (UNVERIFIED): unsigned -> double. Retail 0x1409a237d: mov edi,[rcx+0x14];
                                 // 0x1409a23b3: cvtsi2sd xmm0,rdi (64-bit source, zero-extended).
-                                uint32_t qFormID = ((Struct_1409a1e00_unk08*)entry.ptr->unk08)->formID;
+                                uint32_t qFormID = entry.ptr->ownerQuest->formID;
                                 propVal.SetNumber(qFormID);
                                 objVal.SetMember("formID", &propVal);
 
@@ -313,7 +267,7 @@ extern "C" void sub_1409a1e00(FxDelegateArgs* self) {
 
                             if ((uint32_t)(entry.state - 2) > 3) {
                                 unsigned long long outTarget = 0;
-                                unsigned long long qKey = (unsigned long long)entry.ptr->unk08;
+                                unsigned long long qKey = (unsigned long long)entry.ptr->ownerQuest;
                                 PlayerCharacter_GetQuestTargetArray(g_pPlayer, &qKey, &outTarget);
                                 if (outTarget) {
                                     TargetQuery tq;

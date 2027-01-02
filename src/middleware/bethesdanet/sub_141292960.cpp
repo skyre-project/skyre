@@ -2,15 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141292960: conditional parse via guard object, then release of a3->+0x38 vtable object.
 #include <string.h>
-
-namespace {
-// Struct_141292960_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141292960_a3 {
-    unsigned char _pad_0[0x38];
-    char* function;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141292960_a3) == 0x40, "Struct_141292960_a3 layout");
-}
+#include "types/std__function.h"
 
 extern "C" unsigned char BSPlatform_IsSourceVersion2(void* src);  // 141295990
 extern "C" unsigned char BSPlatform_BSBNETFile_IsComplete(void* src);  // 141295800
@@ -28,7 +20,7 @@ struct Guard {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_141292960(char* Source, long long basePath /* src: GUESS (medium) */, Struct_141292960_a3* callback /* src: GUESS (medium) */) {
+extern "C" long long sub_141292960(char* Source, long long basePath /* src: GUESS (medium) */, std__function* callback /* src: GUESS (medium) */) {
     long long result = -1;
     if (BSPlatform_IsSourceVersion2(Source) && BSPlatform_BSBNETFile_IsComplete(Source)) {
         Guard g;
@@ -39,16 +31,16 @@ extern "C" long long sub_141292960(char* Source, long long basePath /* src: GUES
         typedef volatile long long v12_ff_t;
         v12_ff_t& copy = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
         copy = 0;
-        void** unk38 = (void**)callback->function;
+        void** unk38 = (void**)callback->impl;
         if (unk38) {
             copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, fileRecord);
         }
         result = BSBNETFile_DownloadFile(&g, basePath, fileRecord);
     }
-    char* function = callback->function;
+    char* function = (char *)callback->impl;
     if (function) {
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)callback);
-        callback->function = 0;
+        callback->impl = 0;
     }
     return result;
 }

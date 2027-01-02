@@ -2,6 +2,7 @@
 // Layout: types/BGSMessage.h
 #include "mem_context.h"
 #include "types/BSStringPool__Entry.h"
+#include "types/_nested.h"
 #include "types/TESFullName.h"
 #include "types/BGSMessageListNode.h"
 #include "types/MemoryManager.h"
@@ -35,9 +36,6 @@ static_assert(sizeof(Struct_140323d00_v3) == 0x10, "Struct_140323d00_v3 layout")
 
 // Opaque_1403237c0_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403237c0_p;
-
-// Opaque_140323d00_v3: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140323d00_v3;
 
 namespace {
 // Struct_140323b80_tlsp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -420,7 +418,7 @@ void BGSMessage::ClearData() {
         BGSMessageListNode* next = (BGSMessageListNode*)this->menuButtons.next;
         if (!next && !this->menuButtons.item)
             break;
-        Opaque_140323d00_v3* item = (Opaque_140323d00_v3*)this->menuButtons.item;
+        clib::BSFixedString* item = (clib::BSFixedString*)this->menuButtons.item;
         if (next) {
             *(void**)&this->menuButtons.next = next->next;
             this->menuButtons.item = next->data;
@@ -432,7 +430,7 @@ void BGSMessage::ClearData() {
         }
         if (item) {
             TESCondition_dtor(&((Struct_140323d00_v3*)item)->conditions);
-            BSFixedString_Release((clib::BSFixedString*)item);
+            BSFixedString_Release(item);
             operator_delete_sized(item, 0x10);
         }
     }

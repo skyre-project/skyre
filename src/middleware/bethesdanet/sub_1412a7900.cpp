@@ -2,15 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Allocates and initialises a 0x1E20-byte bnet callback object from a2; writes {obj, sub_1412a8ee0} to a1.
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412a7900_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412a7900_a2 {
-    unsigned char _pad_0[0x8];
-    char* callable;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412a7900_a2) == 0x10, "Struct_1412a7900_a2 layout");
-}
+#include "types/bnet__CallbackBase.h"
 
 namespace {
 // Struct_1412a7900_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -39,10 +31,10 @@ extern "C" char DAT_141ad8238[];
 extern "C" void bnet_CallbackParams_ctor(void*);  // 1412ab870
 extern "C" void* bnet_DeleteObject_a8ee0(void* holder);  // 1412a8ee0
 
-extern "C" void* sub_1412a7900(void** out /* src: GUESS (medium) */, Struct_1412a7900_a2* source /* src: GUESS (medium) */) {
+extern "C" void* sub_1412a7900(void** out /* src: GUESS (medium) */, bnet__CallbackBase* source /* src: GUESS (medium) */) {
     Struct_1412a7900_v4* newCallback = (Struct_1412a7900_v4*)g_bnet_ModDetails_dtor_pItem(0x1e20);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_DocumentResult_5_1_1_bnet_impl_StdA;
-    char* unk08 = source->callable;
+    char* unk08 = (char *)source->callable;
     Tmp7900 t10;
     Tmp7900 t12;
     Tmp7900* movedPair;

@@ -1,23 +1,10 @@
 // name: hkbHandIkDriver::updateHandTarget  // src: GUESS (confidence: low) (works out and smooths the target transform of a hand and its previous one; doHandIk calls it)
 // sub_140afbaa0: computes and interpolates transform/pose data for an animation node
 #include "types/Struct_140afbaa0.h"
+#include "types/hkbHandIkControlData.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140afbaa0_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140afbaa0_a5 {
-    unsigned char _pad_0[0x30];
-    char* handle;  // 30  src: GUESS (medium)
-    unsigned char _pad_38[0x10];
-    float extrapolationTime;                        // 48  src: GUESS (medium)
-    float maxFollowSpeed;                        // 4C  src: GUESS (medium)
-    unsigned char useSmoothing;                // 50  src: GUESS (low)
-    unsigned char _pad_51[0x7];
-};
-static_assert(sizeof(Struct_140afbaa0_a5) == 0x58, "Struct_140afbaa0_a5 layout");
-}
 
 namespace {
 // Struct_140afbaa0_a6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -79,7 +66,7 @@ extern "C" void sub_140afbaa0(
     uint64_t* ctxKey /* src: GUESS (low) */,
     char** nodeSlot /* src: GUESS (low) */,
     void* a4,
-    const Struct_140afbaa0_a5* a5,
+    const hkbHandIkControlData* a5,
     Struct_140afbaa0_a6* outState /* src: GUESS (low) */,
     float timeStep /* src: GUESS (low) */) {
     (void)a1;
@@ -90,9 +77,9 @@ extern "C" void sub_140afbaa0(
     __m128 qCurr;
     Transform64 localTransform;
 
-    Struct_140afbaa0* handle = (Struct_140afbaa0*)a5->handle;
-    if (handle->rigidBody != nullptr && a5->extrapolationTime > 0.0f) {
-        hkbHandle_getExtrapolatedWorldFromHandle(handle, (char*)&localTransform, a5->extrapolationTime);
+    Struct_140afbaa0* handle = (Struct_140afbaa0*)a5->targetHandle;
+    if (handle->rigidBody != nullptr && a5->extrapolationTimeStep > 0.0f) {
+        hkbHandle_getExtrapolatedWorldFromHandle(handle, (char*)&localTransform, a5->extrapolationTimeStep);
     } else {
         int boneCount;
         char* poseBase;
@@ -113,14 +100,14 @@ extern "C" void sub_140afbaa0(
         hkbHandle_getWorldFromHandleTransform((char*)handle, (char*)&localTransform, poseVecs, poseBase, boneCount);
     }
 
-    bool isZero = (a5->useSmoothing == 0);
+    bool isZero = (a5->handleChangeMode == 0);
     qOut = kVec4_0_0_0_1_copy3;
     __m128 newTrans;
 
     if (isZero) {
         newTrans = localTransform.trans;
         outState->isBlending = 0;
-        Struct_140afbaa0* paramRef = (Struct_140afbaa0*)a5->handle;
+        Struct_140afbaa0* paramRef = (Struct_140afbaa0*)a5->targetHandle;
         outState->previousFrame = (uint64_t)paramRef->localFrame;
         outState->previousRigidBody = (uint64_t)paramRef->rigidBody;
         outState->previousCharacter = (uint64_t)paramRef->character;
@@ -128,19 +115,19 @@ extern "C" void sub_140afbaa0(
         hkQuaternion_set((unsigned*)&qOut, localTransform.rot);
     } else {
         if (outState->previousRigidBody == 0 && outState->previousCharacter == 0) {
-            Struct_140afbaa0* targetRef = (Struct_140afbaa0*)a5->handle;
+            Struct_140afbaa0* targetRef = (Struct_140afbaa0*)a5->targetHandle;
             outState->previousFrame = (uint64_t)targetRef->localFrame;
             outState->previousRigidBody = (uint64_t)targetRef->rigidBody;
             outState->previousCharacter = (uint64_t)targetRef->character;
             outState->previousBoneIndex = targetRef->boneIndex;
         }
-        if (hkbHandle_areHandlesSame((char*)&outState->previousHandle, a5->handle) && outState->isBlending == 0) {
+        if (hkbHandle_areHandlesSame((char*)&outState->previousHandle, (char *const)a5->targetHandle) && outState->isBlending == 0) {
             newTrans = localTransform.trans;
             hkQuaternion_set((unsigned*)&qOut, localTransform.rot);
         } else {
             newTrans = localTransform.trans;
             __m128 diff = _mm_sub_ps(newTrans, *(__m128*)&outState->position);
-            float step = timeStep * a5->maxFollowSpeed;
+            float step = timeStep * a5->handleChangeSpeed;
             __m128 sq = _mm_mul_ps(diff, diff);
             __m128 sumXY = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq);
             __m128 sumXYZ = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0xAA), sumXY);
@@ -182,7 +169,7 @@ extern "C" void sub_140afbaa0(
                 outState->isBlending = 0;
             }
 
-            Struct_140afbaa0* srcRef = (Struct_140afbaa0*)a5->handle;
+            Struct_140afbaa0* srcRef = (Struct_140afbaa0*)a5->targetHandle;
             outState->previousFrame = (uint64_t)srcRef->localFrame;
             outState->previousRigidBody = (uint64_t)srcRef->rigidBody;
             outState->previousCharacter = (uint64_t)srcRef->character;

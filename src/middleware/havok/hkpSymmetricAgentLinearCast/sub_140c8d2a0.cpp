@@ -1,20 +1,12 @@
 // name: hkpSymmetricAgentLinearCast<hkpConvexListAgent>::processCollision  // src: LE_MAP (?processCollision@?$hkpSymmetricAgentLinearCast@VhkpConvexListAgent@@@@UAEXABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: hkpSymmetricAgentLinearCast<hkpConvexListAgent>::processCollision (src: FNV_XBOX_PDB))
 // sub_140c8d2a0: SSE accumulate pass over a5 array, then conditional nibble/word swap on a5 state block
 #include "types/hkpProcessCollisionInput.h"
+#include "types/hkpProcessCollisionData.h"
 #include "types/hkpCdBody.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140c8d2a0_a5: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c8d2a0_a5 {
-    unsigned char _pad_0[0x3020];
-    unsigned char separatingNormal[0x8];  // 3020  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140c8d2a0_a5) == 0x3028, "Struct_140c8d2a0_a5 layout");
-}
 
 namespace {
 // Struct_140c8d2a0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -49,8 +41,8 @@ extern "C" char sub_140c8d2a0(Opaque_140c8d2a0_a1* a1, hkpCdBody* bodyB /* src: 
         } while ((unsigned long long)(p - 1) < *(unsigned long long*)output);
     }
     if (v6 != output[0x303].m128_f32[0]) {
-        __m128 m = _mm_load_ps((float*)((Struct_140c8d2a0_a5*)output)->separatingNormal);
-        _mm_store_ps((float*)((Struct_140c8d2a0_a5*)output)->separatingNormal, _mm_xor_ps(m, *(__m128*)kMask_SSS0));
+        __m128 m = _mm_load_ps((float*)&((hkpProcessCollisionData*)output)->toi.contactPoint.separatingNormal);
+        _mm_store_ps((float*)&((hkpProcessCollisionData*)output)->toi.contactPoint.separatingNormal, _mm_xor_ps(m, *(__m128*)kMask_SSS0));
         Struct_140c8d2a0_b* b = (Struct_140c8d2a0_b*)output;
         unsigned char dl = ((unsigned char*)b)[0x3048];
         unsigned char cl = ((unsigned char*)b)[0x304a];

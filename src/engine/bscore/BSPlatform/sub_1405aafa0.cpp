@@ -5,10 +5,8 @@
 #include <cstddef>
 #include "global_names.h"  // global names
 #include "types/MarketplaceContent.h"
+#include "types/BSPlatform__ContentId.h"
 struct MarketplaceContent;
-
-// Opaque_1405aafa0_contentKey: the key the caller builds and only passes on here; src: SHAPE (opaque placeholder, class not known)
-struct Opaque_1405aafa0_contentKey;
 
 namespace {
 // Struct_1405aafa0_string: a BSString as this function uses it; src: SHAPE (data pointer + 32-bit length/capacity word)
@@ -90,7 +88,7 @@ static __forceinline void CopyEntry(Struct_1405aafa0_entry* dst, const Struct_14
 }
 }
 
-extern "C" void sub_1405aafa0(Opaque_1405aafa0_contentKey* key /* src: GUESS (high) */, bool enable /* src: GUESS (medium) */) {
+extern "C" void sub_1405aafa0(BSPlatform__ContentId* key /* src: GUESS (high) */, bool enable /* src: GUESS (medium) */) {
     const unsigned char wanted = (unsigned char)enable;
     Struct_1405aafa0_scrapArray entries;
     entries.allocator = nullptr;

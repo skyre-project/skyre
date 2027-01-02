@@ -1,16 +1,9 @@
 // name: InsertSortedNiPointerByScore  // src: GUESS (confidence: medium) (binary search on float at +0x34 then inserts refcounted pointer into scrap array)
 // sub_140865b70: sorted insert of a NiPointer into a BSScrapArray by float at +0x34
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <stdint.h>
 #include <intrin.h>
-
-namespace {
-// Struct_140865b70_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140865b70_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 struct Struct_140865b70_p;
@@ -92,7 +85,7 @@ extern "C" void sub_140865b70(clib::BSScrapArray<void>* scrapArray /* src: GUESS
             dst[insertIdx] = (char*)itemPtr->item;
             char* p = (char*)itemPtr->item;  // src: GUESS (medium)
             if (p)
-                _InterlockedIncrement((volatile long*)&((Struct_140865b70_unk00*)p)->refCount[0]);
+                _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)p)->refCount)[0]);
             dst[insertIdx] = p;
         }
     }

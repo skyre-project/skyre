@@ -2,27 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Ctor-style init: stores vtable + fields into a1, resolves a temp ref pair via sub_140d0df40, then releases both refs.
 #include "types/GASFnCall.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "global_names.h"
 
-namespace {
-// Struct_140d1c240_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1c240_v11 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d1c240_v11) == 0x18, "Struct_140d1c240_v11 layout");
-}
-
-namespace {
-// Struct_140d1c240_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1c240_v13 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d1c240_v13) == 0x18, "Struct_140d1c240_v13 layout");
-}
 extern "C" char DAT_141a23588[];
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, long long*);  // 140d0df40
@@ -54,11 +36,11 @@ extern "C" long long sub_140d1c240(GASFnCall* self, long long resIn /* src: GUES
         GASFunctionRefBase_Assign((long long*)&self->ThisFunctionRef_Function, orig);
         char heldFlags = t.c;
         if ((heldFlags & 2) == 0) {
-            Struct_140d1c240_v11* heldFunction = (Struct_140d1c240_v11*)t.a;
+            GRefCountBaseGC_323* heldFunction = (GRefCountBaseGC_323*)t.a;
             if (heldFunction) {
-                int unk10 = heldFunction->refCount;
+                int unk10 = heldFunction->RefCount;
                 if ((unk10 & 0x3FFFFFF) != 0) {
-                    heldFunction->refCount = unk10 - 1;
+                    heldFunction->RefCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)heldFunction);
                     heldFlags = t.c;
                 }
@@ -66,11 +48,11 @@ extern "C" long long sub_140d1c240(GASFnCall* self, long long resIn /* src: GUES
         }
         t.a = 0;
         if ((heldFlags & 1) == 0) {
-            Struct_140d1c240_v13* heldFrame = (Struct_140d1c240_v13*)t.b;
+            GRefCountBaseGC_323* heldFrame = (GRefCountBaseGC_323*)t.b;
             if (heldFrame) {
-                int unk10 = heldFrame->refCount;
+                int unk10 = heldFrame->RefCount;
                 if ((unk10 & 0x3FFFFFF) != 0) {
-                    heldFrame->refCount = unk10 - 1;
+                    heldFrame->RefCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)heldFrame);
                 }
             }

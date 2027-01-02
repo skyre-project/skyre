@@ -1,6 +1,7 @@
 // name: Say_Execute  // src: EXE (script command table entry 14207fa80 "Say": its execute function)
 // sub_1403560e0: Script command handler for equipping/adding items to an Actor or TESObjectREFR
 #include "types/TESTopic.h"
+#include "engine_views.h"
 #include "types/TESTopicInfo.h"
 #include "types/AIProcess.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
@@ -28,16 +29,6 @@ static_assert(sizeof(Struct_1403560e0_slotPtr) == 0x10, "Struct_1403560e0_slotPt
 
 // Opaque_1403560e0_obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403560e0_obj;
-
-namespace {
-// Struct_1403560e0_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403560e0_ptr {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1403560e0_ptr) == 0x10, "Struct_1403560e0_ptr layout");
-}
 
 extern "C" char desc_1420de278[];
 extern "C" char desc_1420df628[];
@@ -221,8 +212,8 @@ extern "C" bool sub_1403560e0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             unsigned int val = slotPtr->handleFlags;
             if ((val & 0x4000000) && ((val & 0x3F00000) == seq)) {
                 slotPtr->handleFlags = val & ~0x4000000u;
-                Struct_1403560e0_ptr* ptr = (Struct_1403560e0_ptr*)slotPtr->handleRefObject;
-                ptr->refCount &= 0x3FFu;
+                CountedObject* ptr = (CountedObject*)slotPtr->handleRefObject;
+                (*(unsigned int*)&ptr->refCount) &= 0x3FFu;
                 NiRefObject* ptr2 = (NiRefObject*)slotPtr->handleRefObject;
                 if (ptr2) {
                     slotPtr->handleRefObject = nullptr;

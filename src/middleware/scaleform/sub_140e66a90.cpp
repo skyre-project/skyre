@@ -6,6 +6,7 @@
 // (vtable +0x128 for multi-part, +0xe0 index upload, +0xf0 draw). a2 = render ctx, a3 = parts base (0x38 stride),
 // a8 = optional parallel array (0x18 stride), a9 = multi-part flag.
 #include "types/GFxDisplayContext.h"
+#include "types/GFxRenderConfig.h"
 #include "types/GFxFillStyle.h"
 #include "array_element.h"
 
@@ -22,15 +23,6 @@ namespace {
 struct Struct_140e66a90_imgAdjustMatrices_el {
     unsigned char matrices[0x18];  // 00  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_140e66a90_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e66a90_unk68 {
-    unsigned char _pad_0[0x18];
-    char* renderer;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e66a90_unk68) == 0x20, "Struct_140e66a90_unk68 layout");
 }
 
 namespace {
@@ -65,7 +57,7 @@ struct IdxRec {
 extern "C" long long sub_140e66a90(Struct_140e66a90_a1* self, GFxDisplayContext* object /* src: GUESS (low) */, char* pfills /* src: GUESS (medium) */, unsigned int fillsSize /* src: GUESS (medium) */, unsigned int vertexStartIndex /* src: GUESS (medium) */, unsigned int vertexCount /* src: GUESS (medium) */,
                                    float scaleMultiplier /* src: GUESS (medium) */, char* imgAdjustMatrices /* src: GUESS (medium) */, char useEdgeAA /* src: GUESS (medium) */) {
     long long result = (long long)(void*)object->pRenderConfig;
-    char* r15 = ((Struct_140e66a90_unk68*)(void*)object->pRenderConfig)->renderer;
+    char* r15 = (char *)object->pRenderConfig->pRenderer;
     if (self->indexCount == 0)
         return result;
     if (useEdgeAA) {

@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructed sub_140c806c0 (SkyrimSE.exe 1.7.104.0)
 #include "types/hkpCdPointCollector.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkpShape.h"
 #include "types/hkpCdBody.h"
 #include <windows.h>
@@ -19,28 +21,6 @@ static_assert(sizeof(Struct_140c806c0_a3) == 0x14, "Struct_140c806c0_a3 layout")
 }
 
 namespace {
-// Struct_140c806c0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c806c0_cur {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c806c0_cur) == 0x18, "Struct_140c806c0_cur layout");
-}
-
-namespace {
-// Struct_140c806c0_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c806c0_curEnd {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c806c0_curEnd) == 0x18, "Struct_140c806c0_curEnd layout");
-}
-
-namespace {
 // Struct_140c806c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c806c0_a1 {
     unsigned long long unk00;  // 00
@@ -48,28 +28,6 @@ struct Struct_140c806c0_a1 {
     unsigned long long unk10;  // 10
 };
 static_assert(sizeof(Struct_140c806c0_a1) == 0x18, "Struct_140c806c0_a1 layout");
-}
-
-namespace {
-// Struct_140c806c0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c806c0_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c806c0_tls) == 0x20, "Struct_140c806c0_tls layout");
-}
-
-namespace {
-// Struct_140c806c0_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c806c0_tlsEnd {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c806c0_tlsEnd) == 0x20, "Struct_140c806c0_tlsEnd layout");
 }
 
 extern "C" void hkTransform_setMulInverseMul_a4460(__m128* out, const __m128* A, const __m128* B);  // 140aa4460
@@ -94,12 +52,12 @@ struct MoppQueryInput {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c806c0(hkpCdBody* bodyA, hkpCdBody* bodyB, __m128* input, hkpCdPointCollector* collector, hkpCdPointCollector* startCollector) {
-    Struct_140c806c0_tls* tls = (Struct_140c806c0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c806c0_cur* cur = (Struct_140c806c0_cur*)tls->streamCursor;
-    if ((uint64_t)cur < tls->streamEnd) {
-        cur->timerName = "TtMopp";
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((uint64_t)cur < ((unsigned long long)tls->capacityMinusPadding)) {
+        cur->name = "TtMopp";
         cur->timeStamp = __rdtsc();
-        tls->streamCursor = (uint64_t)&cur->nextCommand;
+        tls->end = (char *)(uint64_t)&cur->next;
     }
 
     __m128 aabb[2];
@@ -149,14 +107,14 @@ extern "C" void* sub_140c806c0(hkpCdBody* bodyA, hkpCdBody* bodyB, __m128* input
 
     hkpMoppAabbCastVirtualMachine_aabbCast((__int64)moppOut, (__int64)&query, (__int64)collector, (__int64)startCollector);
 
-    Struct_140c806c0_tlsEnd* tlsEnd = (Struct_140c806c0_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c806c0_curEnd* curEnd = (Struct_140c806c0_curEnd*)tlsEnd->streamCursor;
+    hkMonitorStream* tlsEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* curEnd = (hkMonitorStream__TimerCommand*)tlsEnd->end;
     void* result = tlsEnd;
-    if ((uint64_t)curEnd < tlsEnd->streamEnd) {
-        curEnd->timerName = str_Et;
+    if ((uint64_t)curEnd < ((unsigned long long)tlsEnd->capacityMinusPadding)) {
+        curEnd->name = str_Et;
         uint64_t tsc = __rdtsc();
-        curEnd->tsc = tsc;
-        tlsEnd->streamCursor = (uint64_t)&curEnd->nextCommand;
+        curEnd->timeStamp = tsc;
+        tlsEnd->end = (char *)(uint64_t)&curEnd->next;
         result = (void*)tsc;
     }
     return result;

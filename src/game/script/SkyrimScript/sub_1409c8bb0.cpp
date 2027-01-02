@@ -1,17 +1,10 @@
 // name: RemoveEntryByValue  // src: GUESS (confidence: medium) (refcounted array removal, see comment below)
 #include "array_element.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include <intrin.h>
 // Remove entries matching key from a refcounted entry array at a1+8; release holder when emptied.
 #include <windows.h>
-
-namespace {
-// Struct_1409c8bb0_unk08: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1409c8bb0_unk08 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1409c8bb0_items_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -116,13 +109,13 @@ extern "C" long long sub_1409c8bb0(Struct_1409c8bb0_self* self /* src: GUESS (me
                     if (*(unsigned*)&cur->itemCount == 1) {
                         if (items) {
                             char* obj = items->callback;  // src: GUESS (low) refcounted payload
-                            if (obj && _InterlockedExchangeAdd((volatile long*)&((Struct_1409c8bb0_unk08*)obj)->refCount[0], decRef) == 1)
+                            if (obj && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)obj)->refCount)[0], decRef) == 1)
                                 ((PolymorphicObject*)obj)->DeletingDtor(1);
                             *(int*)&cur->itemCount = 0;
                         }
                     } else {
                         char* obj = ARRAY_ELEMENT(Struct_1409c8bb0_items_el, items, idx)->callback;  // src: GUESS (low) refcounted payload
-                        if (obj && _InterlockedExchangeAdd((volatile long*)&((Struct_1409c8bb0_unk08*)obj)->refCount[0], decRef) == 1)
+                        if (obj && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)obj)->refCount)[0], decRef) == 1)
                             ((PolymorphicObject*)obj)->DeletingDtor(1);
                         BSTArrayBase_MoveItems((char*)&cur->itemCount, cur->items, idx, idx + 1,
                                                *(unsigned*)&cur->itemCount - idx - 1, 0x10);

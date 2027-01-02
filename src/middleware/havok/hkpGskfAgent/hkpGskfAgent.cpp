@@ -8,15 +8,6 @@ struct hkpCollisionDispatcher;
 struct Rec;
 extern "C" void hkpCollisionDispatcher_registerCollisionAgent(hkpCollisionDispatcher* self, Rec* rec, unsigned typeA, unsigned typeB);
 extern "C" void sub_140cc33b0(void* p);
-namespace {
-// Struct_140cc36a0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cc36a0_self_2 {
-    unsigned char _pad_0[0x46];
-    unsigned short contactPointId;  // 46  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cc36a0_self_2) == 0x48, "Struct_140cc36a0_self_2 layout");
-}
-
 // sub_140cc33f0  name: hkpGskfAgent::registerAgent  // src: LE_MAP (?registerAgent@hkpGskfAgent@@SAXPAVhkpCollisionDispatcher@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.9, 5.4 above the next one)
 // sub_140cc33f0: zero a 16-bit slot, fill a 32-byte record via sub_140cc33b0, then forward it to sub_140b34770 with tag 0x13.
 // static
@@ -43,7 +34,7 @@ void hkpGskfAgent::commitPotential_140cc36a0(uint16_t val) {
     int i = 0;
     int64_t count = self->manifold.numContactPoints;
     if (count > 0) {
-        uint16_t* p = &((Struct_140cc36a0_self_2*)self)->contactPointId;
+        uint16_t* p = &self->manifold.contactPoints[0].id;
         for (s64 j = 0; j < count; ++j, ++i, p += 4) {
             if (*p == 0xFFFF) {
                 *(uint16_t*)((char*)self + 8LL * i + 0x46) = val;

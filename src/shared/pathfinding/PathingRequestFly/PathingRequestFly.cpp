@@ -13,17 +13,6 @@
 #include "types/TESForm.h"
 #include "global_names.h"  // global names
 
-// Opaque_1404f5440_unk108Ref: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404f5440_unk108Ref;
-
-namespace {
-// Struct_1404f5440_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404f5440_heldRef {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404f5440_heldRef) == 0x18, "Struct_1404f5440_heldRef layout");
-}
 extern "C" char vtbl_1418df418[];
 extern "C" char DAT_1418df418[];
 extern "C" int DAT_1431ee958;
@@ -106,11 +95,11 @@ long long PathingRequestFly::Write(char* visitor /* src: GUESS (medium) */) {
     // BSPointerHandleManagerInterface::GetSmartPointer on the handle at +0x100
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->refHandle, &smartRef);
     RefRelease releaseGuard(smartRef);  // src: GUESS (medium)
-    Struct_1404f5440_heldRef* heldRef = (Struct_1404f5440_heldRef*)smartRef;  // src: GUESS (medium)
+    TESForm* heldRef = (TESForm*)smartRef;  // src: GUESS (medium)
     (*(void (**)(void*, unsigned int))(*(char**)visitor + 0x50))(visitor, (unsigned char)(heldRef != 0));
     if (heldRef)
         (*(void (**)(void*, unsigned))(*(char**)visitor + 0x58))(visitor, heldRef->formID);
-    Opaque_1404f5440_unk108Ref* unk108Ref = (Opaque_1404f5440_unk108Ref*)this->idle;  // src: GUESS (medium)
+    TESIdleForm* unk108Ref = this->idle;  // src: GUESS (medium)
     (*(void (**)(void*, unsigned int))(*(char**)visitor + 0x50))(visitor, (unsigned char)(unk108Ref != 0));
     if (unk108Ref)
         (*(void (**)(void*, unsigned))(*(char**)visitor + 0x58))(visitor, this->idle->formID);

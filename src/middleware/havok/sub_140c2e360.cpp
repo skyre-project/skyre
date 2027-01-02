@@ -1,6 +1,7 @@
 // name: hkpBinaryAction::getEntities  // src: LE_MAP (matching code, 0x140c2e360 matched by vtable slot 0x4 of hkpBinaryAction, +3 more vtable slots; confidence 1)
 // sub_140c2e360: appends the two entities of a binary action (entity A, then entity B) to a Havok array of entity pointers, growing the array when it is full, and returns entity B.
 #include "types/hkpBinaryAction.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -13,12 +14,6 @@ struct Struct_140c2e360_action {
 static_assert(sizeof(Struct_140c2e360_action) == 0x40, "Struct_140c2e360_action layout");
 
 // A Havok array of pointers: data, size, and capacity with flag bits in the top two bits; src: SHAPE (hkArray layout, 16 bytes)
-struct Struct_140c2e360_array {
-    void** data;                        // 00
-    int size;                           // 08
-    unsigned int capacityAndFlags;      // 0C  // bits 0..29 = capacity, the top two bits are flags
-};
-static_assert(sizeof(Struct_140c2e360_array) == 0x10, "Struct_140c2e360_array layout");
 
 // The capacity bits of capacityAndFlags; src: SHAPE (mask 0x3FFFFFFF in retail)
 const unsigned int kArrayCapacityMask = 0x3FFFFFFF;
@@ -32,16 +27,16 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, void* d, int elemSize);  
 
 namespace {
 // Makes room for one more element when the array is full; src: GUESS (confidence: high) (the check that precedes each store)
-__forceinline void GrowIfFull(Struct_140c2e360_array* entities) {
+__forceinline void GrowIfFull(clib::hkArray* entities) {
     if (entities->size == (int)(entities->capacityAndFlags & kArrayCapacityMask))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, entities, 8);
 }
 }
 
 extern "C" void* sub_140c2e360(hkpBinaryAction* self /* src: GUESS (high) */,
-                               Struct_140c2e360_array* entities /* src: GUESS (high) */) {
+                               clib::hkArray* entities /* src: GUESS (high) */) {
     GrowIfFull(entities);
-    entities->data[entities->size] = (void*)self->entityA;
+    ((void **)entities->data)[entities->size] = (void*)self->entityA;
     ++entities->size;
 
     // The second store checks the capacity again after the count has gone up.
@@ -49,7 +44,7 @@ extern "C" void* sub_140c2e360(hkpBinaryAction* self /* src: GUESS (high) */,
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, entities, 8);
 
     void* entityB = (void*)self->entityB;
-    entities->data[entities->size] = entityB;
+    ((void **)entities->data)[entities->size] = entityB;
     ++entities->size;
     return entityB;
 }

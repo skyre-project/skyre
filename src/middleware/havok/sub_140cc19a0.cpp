@@ -2,19 +2,13 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Iterates a1's name list, appending " " + name + DAT_141a1ed80 to a2 via helper calls.
 #include <windows.h>
+#include "types/hkXmlStreamParser.h"
 #include <intrin.h>
 #include <emmintrin.h>
 
 namespace {
 // Struct_140cc19a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of hkXmlStreamParser at the same offsets
-struct Struct_140cc19a0_a1 {
-    unsigned char _pad_0[0x28];
-    void* keys;                        // 28
-    int keyCount;                          // 30  src: GUESS (medium)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_140cc19a0_a1) == 0x38, "Struct_140cc19a0_a1 layout");
 }
 
 extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf000
@@ -25,7 +19,7 @@ extern "C" char DAT_1419c04a8[];
 extern "C" char DAT_141a1ed80[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_140cc19a0(Struct_140cc19a0_a1* parser /* name src: FO4_PDB */, char* stream /* name src: FO4_PDB */) {
+extern "C" void* sub_140cc19a0(hkXmlStreamParser* parser /* name src: FO4_PDB */, char* stream /* name src: FO4_PDB */) {
     __m128i nameBuf;
     void* result;
     int index;
@@ -36,10 +30,10 @@ extern "C" void* sub_140cc19a0(Struct_140cc19a0_a1* parser /* name src: FO4_PDB 
     void* r = hkXmlStreamParser_getBlockName((char*)parser, &nameBuf);
     result = write_hkOstream_hkSubString_const(stream, r);
     index = 0;
-    if (parser->keyCount > 0) {
+    if (parser->keys.size > 0) {
         offset = 0;
         do {
-            key = *(void**)((char*)parser->keys + offset);
+            key = *(void**)((char*)parser->keys.data + offset);
             keyStream = hkOstream_write_char_const(stream, DAT_1419c04a8);
             equalsStream = ((void* (*)(void*, const void*))hkOstream_write_char_const)(keyStream, key);
             ((void* (*)(void*, const void*))hkOstream_write_char_const)(equalsStream, DAT_141a1ed80);
@@ -48,7 +42,7 @@ extern "C" void* sub_140cc19a0(Struct_140cc19a0_a1* parser /* name src: FO4_PDB 
             result = write_hkOstream_hkSubString_const(stream, 0);
             ++index;
             offset += 8;
-        } while (index < parser->keyCount);
+        } while (index < parser->keys.size);
     }
     return result;
 }

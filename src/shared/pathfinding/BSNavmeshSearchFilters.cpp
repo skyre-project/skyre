@@ -3,6 +3,7 @@
 #include <math.h>
 #include "polymorphic_object.h"
 #include "types/BSNavmesh.h"
+#include "engine_views.h"
 #include "types/_nested.h"
 #include "types/BSPathingLockData.h"
 #include "types/BSNavmeshSearchFilters.h"
@@ -12,14 +13,6 @@
 #include <windows.h>
 #include "types/RefCountedArray.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1411fee00_ref: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411fee00_ref {
-    unsigned char _pad_0[0x18];
-    unsigned char refCount[0x8];  // 18  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1411ff100_unk48: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -200,15 +193,6 @@ extern "C" void BSTSmallArray_Clear_e94a0(int* self);  // 1404e94a0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_141ac17d8[];
 struct BSPathingRequest;
-namespace {
-// Struct_1404ee600_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404ee600_item {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404ee600_item) == 0x10, "Struct_1404ee600_item layout");
-}
 extern "C" void INavmeshSearchFilterSet_dtor(void* a);
 
 // sub_1411fee00  name: BSNavmeshSearchFilters::BSNavmeshSearchFilters  // src: LE_MAP (??0BSNavmeshSearchFilters@@QAE@ABVBSPathingRequest@@ABV?$BSScrapArray@PBVBSNavmeshInfo@@@@ABV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -289,7 +273,7 @@ BSNavmeshSearchFilters* BSNavmeshSearchFilters::Construct(BSPathingRequest* requ
     *(unsigned long long*)&this->avoidNodeFilterAvoidNodes = (unsigned long long)(request->restrictions).avoidNodeArray;
     char* ref = (char*)(request->restrictions).avoidNodeArray;
     if (ref)
-        _InterlockedIncrement((volatile long*)&((Struct_1411fee00_ref*)ref)->refCount[0]);
+        _InterlockedIncrement((volatile long*)&((unsigned char*)&((RefCountedArray*)ref)->refCount)[0]);
     *(char**)&this->avoidNodeFilterAvoidNodes = ref;
     this->maxEdgeLength = fMaxEdgeLength_Pathfinding;
     return this;  // src: GUESS (low)
@@ -450,7 +434,7 @@ void BSNavmeshSearchFilters::Destruct_1404ee600() {
         if (count) {
             size_t remaining = count;  // src: GUESS (medium) (loop counter)
             do {
-                Struct_1404ee600_item* item = (Struct_1404ee600_item*)*arrData;  // src: GUESS (low) (ref-counted element)
+                CountedObject* item = (CountedObject*)*arrData;  // src: GUESS (low) (ref-counted element)
                 if (item && _InterlockedExchangeAdd((volatile long*)&item->refCount, 0xFFFFFFFF) == 1)
                     ((PolymorphicObject*)item)->DeletingDtor(1);
                 arrData++;

@@ -26,15 +26,6 @@
 #include "types/bhkShape.h"
 
 namespace {
-// Struct_141047890_data: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141047890_data {
-    unsigned char _pad_0[0x18];
-    unsigned int shapeType;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141047890_data) == 0x1C, "Struct_141047890_data layout");
-}
-
-namespace {
 // Struct_14105a190_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105a190_rtti {
     unsigned char _pad_0[0x8];
@@ -208,7 +199,7 @@ void bhkWorldObject::LinkObject(NiStream* stream /* src: GUESS (high) */) {
     if (node) {
         // Only notify attached objects for streams older than version 0x31 and non-matching node type.
         if (stream->header.version < 0x31u &&
-            ((Struct_141047890_data*)node->name.data)->shapeType != 0x17u) {
+            ((hkpShape*)node->name.data)->type != 0x17u) {
             bhkUtilFunctions_ShrinkConvexShape(node, true);
         }
         target->unk08 = node->name.data;

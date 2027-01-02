@@ -1,20 +1,9 @@
 // CollectionListRequestResponse: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CollectionListRequestResponse.h
 #include "types/CollectionListRequestResponse.h"
+#include "types/_nested.h"
 #include <stdint.h>
 #include <new>
-namespace {
-// Struct_1405f36e0_collection: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f36e0_collection {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char entryCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f36e0_collection) == 0x18, "Struct_1405f36e0_collection layout");
-}
-namespace {
-}
 namespace {
 struct BSStr {
     char* data;
@@ -75,13 +64,13 @@ char* CollectionListRequestResponse::Construct_1405f36e0(int requestType /* src:
     self->unk28 = 0;
     self->unk30 = 0;
 
-    Struct_1405f36e0_collection* collection = (Struct_1405f36e0_collection*)&self->collections;  // src: GUESS (medium)
+    clib::BSTArray<void>* collection = (clib::BSTArray<void>*)&self->collections;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor(collection);
-    BSTArrayBase_ctor(&collection->entryCount);
+    BSTArrayBase_ctor(&collection->size);
 
     {
         FunctorGuard guard(((char*)collection));  // src: GUESS (low)
-        BSTArrayBase_InitialReserve(&collection->entryCount, &guard.f, source->size, 0x198);  // src: GUESS (low)
+        BSTArrayBase_InitialReserve(&collection->size, &guard.f, source->size, 0x198);  // src: GUESS (low)
     }
 
     uint32_t arrCount = source->size;  // src: GUESS (medium)
@@ -93,7 +82,7 @@ char* CollectionListRequestResponse::Construct_1405f36e0(int requestType /* src:
                 unsigned index;  // src: GUESS (medium)
                 {
                     FunctorGuard idGuard(((char*)collection));  // src: GUESS (low)
-                    index = BSTArrayBase_AddUninitialized(&collection->entryCount, &idGuard.f,  // src: GUESS (low)
+                    index = BSTArrayBase_AddUninitialized(&collection->size, &idGuard.f,  // src: GUESS (low)
                                                           collection->capacity, 0x198);
                 }
                 // 0xFFFFFFFF means no slot was found

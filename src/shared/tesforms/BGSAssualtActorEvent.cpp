@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BGSAssualtActorEvent.h"
+#include "types/BGSStoryEventManager.h"
 #include "types/BGSLocation.h"
 #include "types/TESObjectREFR.h"
 #include <windows.h>
@@ -21,8 +22,6 @@ struct Struct_14052fe10_DAT_1432040b8_el {
 };
 static_assert(sizeof(Struct_14052fe10_DAT_1432040b8_el) == 0x18, "Struct_14052fe10_DAT_1432040b8_el layout");
 }
-// Opaque_14052fe10_eventMgr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14052fe10_eventMgr;
 // Opaque_14052fe10_outArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14052fe10_outArg;
 // Opaque_14052fe10_recordArg: an object the code only passes on; src: SHAPE (class not known)
@@ -117,7 +116,7 @@ void* BGSAssualtActorEvent::CreateMembers(void* outArg__p, void* recordArg__p, c
     if (slot != 0xFFFFFFFFu)
         BGSStoryEventMember_ctor(((Struct_14052fe10_DAT_1432040b8_el*)BSTArray_BGSAssualtActorEvent_MemberArray)[(size_t)slot].eventMember, 3, str_Crime, str_V1);
 
-    Opaque_14052fe10_eventMgr* eventMgr = (Opaque_14052fe10_eventMgr*)BGSStoryEventManager_func();  // src: GUESS (medium) (BGSStoryEventManager::func)
-    BGSAssualtActorEvent_uiIndex = BGSStoryEventManager_RegisterEvent((BGSStoryEventManager*)eventMgr, recordArg, name, &BSTArray_BGSAssualtActorEvent_MemberArray, flags);
+    BGSStoryEventManager* eventMgr = (BGSStoryEventManager*)BGSStoryEventManager_func();  // src: GUESS (medium) (BGSStoryEventManager::func)
+    BGSAssualtActorEvent_uiIndex = BGSStoryEventManager_RegisterEvent(eventMgr, recordArg, name, &BSTArray_BGSAssualtActorEvent_MemberArray, flags);
     return outArg;  // src: GUESS (low)
 }

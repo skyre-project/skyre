@@ -1,15 +1,8 @@
 // hkpShapeCollectionAgent: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpShapeCollectionAgent.h
 #include "types/hkpShapeCollectionAgent.h"
+#include "types/hkpShape.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140c8e460_a3: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c8e460_a3 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140c8e460_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -28,15 +21,6 @@ struct Struct_140c8e460_a4 {
     int useAlternateTable;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c8e460_a4) == 0x2C, "Struct_140c8e460_a4 layout");
-}
-
-namespace {
-// Struct_140c8e460_shape: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c8e460_shape {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c8e460_shape) == 0x1C, "Struct_140c8e460_shape layout");
 }
 
 namespace {
@@ -114,7 +98,7 @@ char* hkpShapeCollectionAgent::ctor(void** bodyInfo /* src: GUESS (medium) */, c
             char* e = (char*)&tbl->alternateAgentTypes;
             if (!((Struct_140c8e460_a4*)dispCtx)->useAlternateTable)
                 e = (char*)&tbl->agentTypes;
-            unsigned char ty = *(unsigned char*)(((Struct_140c8e460_a3*)(*(char**)stateCtx))->shapeType + e + 0x20 * (long long)((Struct_140c8e460_shape*)k.shape)->shapeType);
+            unsigned char ty = *(unsigned char*)((*(int*)&((hkpShape*)(*(char**)stateCtx))->type) + e + 0x20 * (long long)(*(int*)&((hkpShape*)k.shape)->type));
             entry->agent = (*(void* (**)(ChildKey*, char*, char**, char*))((char*)tbl + 0x28 * (unsigned)ty + 0xAB0))(&k, stateCtx, dispCtx, saved);
             entry->shapeKey = key;
         }

@@ -89,8 +89,6 @@ static_assert(sizeof(Struct_140683550_player) == 0xBED, "Struct_140683550_player
 struct Opaque_140683550_stats;
 struct PlayerCharacter;
 struct ProcessLists;
-// Opaque_140683550_victimRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140683550_victimRef;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_1431df300[];
 extern "C" ProcessLists* DAT_14219e570;
@@ -493,7 +491,7 @@ char Actor::MurderAlarm(TESForm* killer) {
         TESFaction* faction = (TESFaction*)Actor_GetCrimeTrackingFaction(this);  // src: GUESS (medium) [retyped faction -> TESFaction: GUESS (confidence: medium), read off the code]
         crime->crimeFaction = faction;
         unsigned victimHandle = crime->victimHandle;  // src: GUESS (medium)
-        Opaque_140683550_victimRef* victimRef = nullptr;  // src: GUESS (medium)
+        Actor* victimRef = nullptr;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&victimHandle, (char**)&victimRef);
         unsigned criminalHandle = crime->criminalHandle;  // src: GUESS (medium)
         TESObjectREFR* criminal = nullptr;  // src: GUESS (medium)

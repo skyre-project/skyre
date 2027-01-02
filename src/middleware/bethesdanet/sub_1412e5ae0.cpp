@@ -2,15 +2,7 @@
 // sub_1412e5ae0: dispatches platform request or wraps error result via vfunc +0x18
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412e5ae0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412e5ae0_mgr {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412e5ae0_mgr) == 0x1A78, "Struct_1412e5ae0_mgr layout");
-}
+#include "types/bnet__GlobalContext.h"
 
 extern "C" bool bnet_Library_IsRunning();  // 1412fce70
 extern "C" void bnet_DeleteObject_d77c0(void* p);  // 1412d77c0
@@ -60,8 +52,8 @@ extern "C" long long sub_1412e5ae0(long long self /* src: GUESS (medium) */, voi
         h1.dtor = &bnet_DeleteObject_d77c0;
         h1.pad0 = 0;
         h1.pad1 = 0;
-        Struct_1412e5ae0_mgr* mgr = (Struct_1412e5ae0_mgr*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(mgr->network, (void*)self, &h1);
+        bnet__GlobalContext* mgr = (bnet__GlobalContext*)bnet_GetGlobalContext();
+        bnet_Network_StartRequest((char *)mgr->network, (void*)self, &h1);
         if (h1.dtor)
             h1.dtor(h1.ptr);
         h1.ptr = nullptr;

@@ -35,9 +35,6 @@ static_assert(sizeof(Struct_1415df6a0_unkA0) == 0xE2, "Struct_1415df6a0_unkA0 la
 // Opaque_1415e0160_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415e0160_a3;
 
-// Opaque_1415e0160_listBox: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1415e0160_listBox;
-
 namespace {
 // Struct_1415df5d0_modState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415df5d0_modState {
@@ -177,11 +174,11 @@ void* OfflineLoadOrder::Init(MenuPageHost* owner /* src: GUESS (low) (stored at 
     }
     this->descriptionBox = headerEntry;
     LoadOrderBox* listMem = (LoadOrderBox*)MemoryManager::Instance().Allocate(0xB8, 0, false);  // src: GUESS (low) (0xB8 allocation)
-    Opaque_1415e0160_listBox* listBox;  // src: GUESS (low) (second subobject)
+    LoadOrderBox* listBox;  // src: GUESS (low) (second subobject)
     if (listMem) {
         V4 t = *(V4*)kVec4_150_230_1850_1600;
         Opaque_1415e0160_a3* a3;
-        listBox = (Opaque_1415e0160_listBox*)listMem->Construct(this, (Opaque_141603e80_unkArg3*)a3, (Opaque_141603e80_loadOrder__p*)&t);
+        listBox = (LoadOrderBox*)listMem->Construct(this, (Opaque_141603e80_unkArg3*)a3, (Opaque_141603e80_loadOrder__p*)&t);
     } else {
         listBox = 0;
     }

@@ -2,6 +2,7 @@
 // Layout: types/CombatMagicCasterInvisibility.h
 #include "static_name_hash.h"
 #include "types/CombatInventoryItemMagic.h"
+#include "engine_views.h"
 #include "types/CombatMagicCasterInvisibility.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
@@ -24,14 +25,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 struct Actor;
 struct CombatInventoryItemMagicT;
 struct MagicItem;
-namespace {
-// Struct_140836960_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140836960_oldRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140836960_oldRef) == 0xC, "Struct_140836960_oldRef layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" unsigned int CombatController_IsFleeing(void* a);  // 140561300
 extern "C" bool CombatController_IsTargetReachable(CombatController* a, float b);  // 140563540
@@ -95,7 +88,7 @@ CombatMagicCasterInvisibility* CombatMagicCasterInvisibility::DeletingDtor(unsig
 bool CombatMagicCasterInvisibility::CheckShouldEquip(CombatController* apCombatController /* name src: FO4_PDB */, CombatInventoryItemMagicT* apMagicItem /* name src: FO4_PDB */) {
     SKD_FN(140836960);
     bool result = false;  // src: GUESS (medium)
-    Struct_140836960_oldRef* oldRef = 0;  // src: GUESS (low)
+    CountedObject* oldRef = 0;  // src: GUESS (low)
     char* pendingRelease = 0;  // src: GUESS (low)
     NiRefObject* refHandle = 0;  // src: GUESS (low)
     int flags;  // src: GUESS (low)
@@ -138,7 +131,7 @@ bool CombatMagicCasterInvisibility::CheckShouldEquip(CombatController* apCombatC
                             _InterlockedIncrement(ref + 2);
                         refHandle = (NiRefObject*)ref;
                         flags = 1;
-                        oldRef = (Struct_140836960_oldRef*)pendingRelease;
+                        oldRef = (CountedObject*)pendingRelease;
                     } else {
                         pendingRelease = 0;
                         flags = 2;

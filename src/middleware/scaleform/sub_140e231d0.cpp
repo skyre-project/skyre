@@ -1,6 +1,7 @@
 // name: GFxShapeBase::PreTessellateImpl<GFxSwfPathData>  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.429, 3 matched callees agree; declared void GFxShapeBase::PreTessellateImpl<GFxSwfPathData>(float,GFxRenderConfig const &,float))
 // sub_140e231d0: builds and caches the tessellated mesh for a GFx shape data object
 #include "types/GFxShapeBase.h"
+#include "types/GFxRenderGen.h"
 #include "types/GFxRenderConfig.h"
 #include "types/GMemoryHeap.h"
 #include <stdint.h>
@@ -14,16 +15,6 @@ struct Struct_140e231d0_unk00 {
     unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e231d0_unk00) == 0x50, "Struct_140e231d0_unk00 layout");
-}
-
-namespace {
-// Struct_140e231d0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e231d0_v9 {
-    unsigned char _pad_0[0x10];
-    unsigned char compoundShape[0x68];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char unk78;                // 78
-};
-static_assert(sizeof(Struct_140e231d0_v9) == 0x79, "Struct_140e231d0_v9 layout");
 }
 
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -77,7 +68,7 @@ extern "C" void sub_140e231d0(GFxShapeBase* shapeBase /* src: GUESS (medium) */,
 
     GMemoryHeap* heap = GMemory_pGlobalHeap;
     void* mem1 = heap->vtbl->Alloc_A(heap, 0x680, 0);
-    Struct_140e231d0_v9* tessState = (Struct_140e231d0_v9*)(mem1 ? (char*)GFxRenderGen_ctor(mem1, GMemory_pGlobalHeap) : 0);
+    GFxRenderGen* tessState = (GFxRenderGen*)(mem1 ? (char*)GFxRenderGen_ctor(mem1, GMemory_pGlobalHeap) : 0);
 
     float scale = kFloat_20 / masterScale;
     int tag = 0x83;
@@ -87,9 +78,9 @@ extern "C" void sub_140e231d0(GFxShapeBase* shapeBase /* src: GUESS (medium) */,
     GFxMeshSet* meshSet = mem2 ? GFxMeshSet_ctor(mem2, scale, tol, edgeAADisabled, 0) : 0;
 
     shapeBase->pPreTessMesh = meshSet;
-    GCompoundShape_ctor((char*)&tessState->compoundShape);
-    GCompoundShape_SetCurveTolerance((char*)&tessState->compoundShape, tol);
-    tessState->unk78 = (shapeBase->Flags >> 3) & 1;
+    GCompoundShape_ctor((char*)&tessState->Shape1);
+    GCompoundShape_SetCurveTolerance((char*)&tessState->Shape1, tol);
+    tessState->Shape1.NonZeroFill = (shapeBase->Flags >> 3) & 1;
     if ((shapeBase->Flags & 0x10) != 0)
         ComputeQuantizationScale(shapeBase->pPreTessMesh, &shapeBase->Bound, maxStrokeExtent);
 
@@ -105,9 +96,9 @@ extern "C" void sub_140e231d0(GFxShapeBase* shapeBase /* src: GUESS (medium) */,
 
     while (cl != 1) {
         if (cl == 2) {
-            GCompoundShape_PerceiveCoherence((char*)&tessState->compoundShape, tol * factor);
-            GFxMeshSet_AddTessellatedShape((char*)shapeBase->pPreTessMesh, (char*)&tessState->compoundShape, styles, numStyles, 0, (char*)config);
-            GCompoundShape_ctor((char*)&tessState->compoundShape);
+            GCompoundShape_PerceiveCoherence((char*)&tessState->Shape1, tol * factor);
+            GFxMeshSet_AddTessellatedShape((char*)shapeBase->pPreTessMesh, (char*)&tessState->Shape1, styles, numStyles, 0, (char*)config);
+            GCompoundShape_ctor((char*)&tessState->Shape1);
             cl = iter.state;
             if (cl == 1)
                 break;
@@ -139,13 +130,13 @@ extern "C" void sub_140e231d0(GFxShapeBase* shapeBase /* src: GUESS (medium) */,
                 break;
             }
         } else {
-            GFxSwfPathData_PathsIterator_AddForTessellation((char*)&iter, (unsigned long long*)&tessState->compoundShape);
+            GFxSwfPathData_PathsIterator_AddForTessellation((char*)&iter, (unsigned long long*)&tessState->Shape1);
             cl = iter.state;
         }
     next_iter:;
     }
 
-    GCompoundShape_PerceiveCoherence((char*)&tessState->compoundShape, tol * factor);
-    GFxMeshSet_AddTessellatedShape((char*)shapeBase->pPreTessMesh, (char*)&tessState->compoundShape, styles, numStyles, 0, (char*)config);
+    GCompoundShape_PerceiveCoherence((char*)&tessState->Shape1, tol * factor);
+    GFxMeshSet_AddTessellatedShape((char*)shapeBase->pPreTessMesh, (char*)&tessState->Shape1, styles, numStyles, 0, (char*)config);
     GRefCountNTSImpl_Release(tessState);
 }

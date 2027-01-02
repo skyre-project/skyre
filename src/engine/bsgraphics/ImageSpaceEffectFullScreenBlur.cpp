@@ -74,9 +74,6 @@ static_assert(sizeof(Struct_1415849a0_data) == 0x20, "Struct_1415849a0_data layo
 // Opaque_1415849a0_prevLinkB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415849a0_prevLinkB;
 
-// Opaque_141584580_finalParam: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141584580_finalParam;
-
 struct PtrArr16;
 extern "C" char DAT_141b4ec08[];
 extern "C" float DAT_1420ced78;
@@ -336,8 +333,8 @@ void ImageSpaceEffectFullScreenBlur::Render(BSTriShape* shape /* src: GUESS (hig
     ImageSpaceEffect* finalEffect = (ImageSpaceEffect*)((Struct_141584580_data*)this->effects.data)->finalEffect;  // src: GUESS (medium)
     unsigned char finalSaved = *(unsigned char*)&finalEffect->usesDynamicResolution;  // src: GUESS (medium)
     finalEffect->usesDynamicResolution = this->usesDynamicResolution;
-    Opaque_141584580_finalParam* finalParam = (Opaque_141584580_finalParam*)((Struct_141584580_data_2*)this->effectParams.data)->finalParam;  // src: GUESS (medium)
-    finalEffect->Render(shape, (ImageSpaceEffectParam*)finalParam);
+    ImageSpaceEffectParam* finalParam = (ImageSpaceEffectParam*)((Struct_141584580_data_2*)this->effectParams.data)->finalParam;  // src: GUESS (medium)
+    finalEffect->Render(shape, finalParam);
     *(unsigned char*)&finalEffect->usesDynamicResolution = finalSaved;
 
     if (scale < kFloat_1_copy10 && g_BSGraphics_Renderer_Init_07b70_index_3 != 0) {

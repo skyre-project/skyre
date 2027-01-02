@@ -2,16 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140599410: copy-ref a shared-control pair, call helpers, release control block; returns true
 #include <windows.h>
+#include "engine_views.h"
 #include <intrin.h>
-
-namespace {
-// Struct_140599410_v2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140599410_v2 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140599410_v2) == 0x10, "Struct_140599410_v2 layout");
-}
 
 namespace {
 // Struct_140599410_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -33,7 +25,7 @@ extern "C" char sub_140599410(Struct_140599410_a1* object /* src: GUESS (low) */
     answer[1] = 0;
     unk08 = (void**)object->controlBlock;
     if (unk08) {
-        _InterlockedIncrement((volatile long*)((Struct_140599410_v2*)unk08)->refCount);
+        _InterlockedIncrement((volatile long*)&((CountedObject*)unk08)->refCount);
         unk08 = (void**)object->controlBlock;
     }
     answer[0] = object->content;

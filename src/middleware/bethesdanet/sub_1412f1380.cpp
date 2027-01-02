@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
 namespace {
 // Struct_1412f1380_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -11,15 +12,6 @@ struct Struct_1412f1380_p {
     unsigned long long userID;  // 4C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412f1380_p) == 0x4C8, "Struct_1412f1380_p layout");
-}
-
-namespace {
-// Struct_1412f1380_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412f1380_mgr {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412f1380_mgr) == 0x1A78, "Struct_1412f1380_mgr layout");
 }
 
 namespace {
@@ -101,8 +93,8 @@ extern "C" void* sub_1412f1380(void* outReq /* src: GUESS (low) */, unsigned lon
             TaskPtr task;
             task.p = bnet_Messages_ListRequest_ctor(mem, (void**)&copy, filter, &u.p);
             task.del = bnet_DeleteObject_ede90;
-            Struct_1412f1380_mgr* mgr = (Struct_1412f1380_mgr*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(mgr->network, outReq, &task);
+            bnet__GlobalContext* mgr = (bnet__GlobalContext*)bnet_GetGlobalContext();
+            bnet_Network_StartRequest((char *)mgr->network, outReq, &task);
             if (task.del) {
                 task.del(task.p);
             }

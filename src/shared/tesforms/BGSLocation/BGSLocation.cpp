@@ -119,24 +119,12 @@ static_assert(sizeof(Struct_1402984e0_e) == 0x18, "Struct_1402984e0_e layout");
 }
 
 namespace {
-struct Struct_1402984e0_o;
-}
-namespace {
 // Struct_1402984e0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402984e0_p {
     unsigned char _pad_0[0x10];
-    Struct_1402984e0_o* linkedForm;  // 10  src: GUESS (medium)
+    TESForm* linkedForm;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402984e0_p) == 0x18, "Struct_1402984e0_p layout");
-}
-
-namespace {
-// Struct_1402984e0_o: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402984e0_o {
-    unsigned char _pad_0[0x14];
-    unsigned int formId;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402984e0_o) == 0x18, "Struct_1402984e0_o layout");
 }
 
 namespace {
@@ -159,15 +147,6 @@ static_assert(sizeof(Struct_1402984e0_d) == 0x18, "Struct_1402984e0_d layout");
 }
 
 namespace {
-// Struct_14029a9c0_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14029a9c0_vt {
-    unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14029a9c0_vt) == 0x58, "Struct_14029a9c0_vt layout");
-}
-
-namespace {
 // Struct_1403dd210_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403dd210_unk08 {
     unsigned char _pad_0[0x40];
@@ -185,16 +164,6 @@ struct Struct_1403dd210_ctx {
 static_assert(sizeof(Struct_1403dd210_ctx) == 0x30, "Struct_1403dd210_ctx layout");
 }
 
-namespace {
-// Struct_1403dd210_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403dd210_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403dd210_arr) == 0x18, "Struct_1403dd210_arr layout");
-}
 struct BSMusicManager;
 struct TES;
 
@@ -674,19 +643,6 @@ struct LockGuard {
 // +4 capacity, +8 free count, +0x10 sentinel, +0x20 entry array) under alloc-tag 0x6b. With flag != 0 it only
 // forwards to sub_14029c530(table, key, &flag, &scratch); otherwise it hashes the key (sub_140ce2570), walks the
 // chain, unlinks the entry (pulling the next chain node into the head slot when needed) and bumps the free count.
-namespace {
-// Struct_14029b390_DAT_14207b690: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14029b390_DAT_14207b690 {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;                 // 04  src: GUESS (medium)
-    unsigned int freeCount;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* sentinel;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    void* entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14029b390_DAT_14207b690) == 0x28, "Struct_14029b390_DAT_14207b690 layout");
-}
 extern "C" char DAT_14207b690[];
 extern "C" bool BSScatterTable_Insert_9c530(void* table, void* key, void* a, void* b);  // 14029c530
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
@@ -783,9 +739,9 @@ bool BGSLocation::Load(TESFile* mod) {
             unsigned n = this->uniqueNPCs.size;
             for (unsigned i = 0; i < n; i++) {
                 Struct_1402984e0_p* p = (Struct_1402984e0_p*)&((clib::UniqueNPCData*)this->uniqueNPCs.data)[i].actor;
-                Struct_1402984e0_o* o = p->linkedForm;
+                TESForm* o = p->linkedForm;
                 if (o)
-                    *(unsigned long long*)&p->linkedForm = o->formId;
+                    *(unsigned long long*)&p->linkedForm = o->formID;
             }
         }
     }
@@ -1391,7 +1347,7 @@ unsigned char BGSLocation::CheckLocationCleared(unsigned int checkKey /* src: GU
             void* o = LocationCleared_QEventSource();
             BSTEventSource_LocationCleared_Event_Notify(o, &wasCleared);
         }
-        Struct_14029a9c0_vt* vt = (Struct_14029a9c0_vt*)*(void**)this;
+        BGSLocation_vtbl* vt = (BGSLocation_vtbl*)*(void**)this;
         *(unsigned char*)&this->everCleared = 1;
         this->AddChange(0x80000000u);
     }
@@ -1540,11 +1496,11 @@ void BGSLocation::AppendUniqueNPCRecords(Struct_1403dd210* ctx /* src: GUESS (lo
                             item.f8 = *(void**)(base + off);
                             item.f10 = ctx->unk18;
                             item.f18 = ((Struct_1403dd210_base*)((char*)base + off))->location;
-                            Struct_1403dd210_arr* arr = (Struct_1403dd210_arr*)ctx->unk00;  // src: GUESS (medium) (destination BSTArray)
+                            clib::BSTArray<void>* arr = (clib::BSTArray<void>*)ctx->unk00;  // src: GUESS (medium) (destination BSTArray)
                             unsigned idx;  // src: GUESS (medium) (index returned by ReserveSlot)
                             {
                                 AllocFunctor fn(((char*)arr));
-                                idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, &fn, arr->capacity, 0x20);
+                                idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, &fn, arr->capacity, 0x20);
                             }
                             if (idx != 0xFFFFFFFFu) {
                                 Elem32* dst = &((Elem32*)(*(char**)arr))[(uintptr_t)idx];  // src: GUESS (medium) (new slot in array)
@@ -1910,11 +1866,11 @@ void BGSLocation::SetPluginLocData(unsigned* key /* src: GUESS (medium) */, int 
     } else {
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_4Bytes(&hash, *key);
-        Entry* entries = (Entry*)((Struct_14029b390_DAT_14207b690*)g_BGSLocation_SetPluginLocData_data)->entries;  // src: GUESS (medium)
+        Entry* entries = (Entry*)((clib::BSTScatterTableBody*)g_BGSLocation_SetPluginLocData_data)->entries;  // src: GUESS (medium)
         if (entries != 0) {
-            Entry* cur = entries + (hash & (((Struct_14029b390_DAT_14207b690*)g_BGSLocation_SetPluginLocData_data)->capacity - 1));  // src: GUESS (medium)
+            Entry* cur = entries + (hash & (((clib::BSTScatterTableBody*)g_BGSLocation_SetPluginLocData_data)->capacity - 1));  // src: GUESS (medium)
             if (cur->next != 0) {
-                Entry* sentinel = (Entry*)((Struct_14029b390_DAT_14207b690*)g_BGSLocation_SetPluginLocData_data)->sentinel;  // src: GUESS (medium)
+                Entry* sentinel = (Entry*)((clib::BSTScatterTableBody*)g_BGSLocation_SetPluginLocData_data)->sentinel;  // src: GUESS (medium)
                 Entry* prev = 0;  // src: GUESS (medium)
                 while (cur->key != *key) {
                     prev = cur;
@@ -1938,7 +1894,7 @@ void BGSLocation::SetPluginLocData(unsigned* key /* src: GUESS (medium) */, int 
                     }
                     succ->next = 0;
                 }
-                ++((Struct_14029b390_DAT_14207b690*)g_BGSLocation_SetPluginLocData_data)->freeCount;  // free count
+                ++((clib::BSTScatterTableBody*)g_BGSLocation_SetPluginLocData_data)->free;  // free count
             }
         }
     }

@@ -2,6 +2,7 @@
 // Layout: types/NiMeshParticleSystem.h
 #include "mem_context.h"
 #include "types/NiTimeController.h"
+#include "types/BSLagBoneController.h"
 #include "types/NiAVObject.h"
 #include "types/NiUpdateData.h"
 #include "types/MemoryManager.h"
@@ -26,17 +27,6 @@ struct Struct_140f9e970_particleData {
     Struct_140f9e970_srcData* meshNode;  // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f9e970_particleData) == 0xB0, "Struct_140f9e970_particleData layout");
-}
-
-namespace {
-// Struct_140f9e8d0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f9e8d0_subObj {
-    unsigned char _pad_0[0x48];
-    unsigned char localRotation[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    unsigned int unk68;                 // 68
-};
-static_assert(sizeof(Struct_140f9e8d0_subObj) == 0x6C, "Struct_140f9e8d0_subObj layout");
 }
 
 namespace {
@@ -262,11 +252,11 @@ long long NiMeshParticleSystem::UpdateWorldData(NiUpdateData* apData /* name src
     SKD_FN(140f9e8d0);
     NiParticleSystem_UpdateWorldData();
     Struct_140f9e820_particleData* particleBlock = (Struct_140f9e820_particleData*)this->particleData;  // src: GUESS (medium) (particleData field, raw block for +0xa8 access)
-    Struct_140f9e8d0_subObj* subObj = (Struct_140f9e8d0_subObj*)particleBlock->subObject;  // src: GUESS (low) (sub-object at +0xa8, shape only)
+    BSLagBoneController* subObj = (BSLagBoneController*)particleBlock->subObject;  // src: GUESS (low) (sub-object at +0xa8, shape only)
     // Copy the world transform (rotation rows and translation) into the sub-object.
     _mm_storeu_ps((float*)&subObj->localRotation, _mm_loadu_ps((float*)((char*)this + 0x7c)));
-    _mm_storeu_ps((float*)&subObj->unk58, _mm_loadu_ps((float*)((char*)this + 0x8c)));
-    subObj->unk68 = *(unsigned*)((char*)this + 0x9c);
+    _mm_storeu_ps((float*)&subObj->localPosition, _mm_loadu_ps((float*)((char*)this + 0x8c)));
+    (*(unsigned int*)&subObj->rotVelocity) = *(unsigned*)((char*)this + 0x9c);
     Struct_140f9e8d0_target* target = (Struct_140f9e8d0_target*)particleBlock->subObject;  // src: GUESS (low) (same sub-object reloaded)
     target->translateX = *(unsigned*)((char*)this + 0xa0);
     target->translateY = *(unsigned*)((char*)this + 0xa4);

@@ -3,18 +3,10 @@
 // flags: -Ot
 // sub_140d271d0: DoInitActionLoader record builder (reads 2 bytecode bytes, logs, allocs 0x10 action, pushes to vector)
 #include "types/GFxDataAllocator.h"
+#include "types/GFxLoadProcess.h"
 #include "types/GFxStream.h"
 
 #include <intrin.h>
-
-namespace {
-// Struct_140d271d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d271d0_a1 {
-    unsigned char _pad_0[0x20];
-    unsigned char logBase[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d271d0_a1) == 0x28, "Struct_140d271d0_a1 layout");
-}
 
 namespace {
 // Struct_140d271d0_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -36,7 +28,7 @@ extern "C" bool GFxStream_PopulateBuffer(GFxStream* self, int need);  // 140d785
 extern "C" void* GFxDataAllocator_OverflowAlloc(GFxDataAllocator* self, unsigned long long bytes);  // 140d818b0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140d271d0(Struct_140d271d0_a1* loadProcess /* src: GUESS (medium) */, int* tagInfo /* src: GUESS (medium) */, void* unusedArg2 /* src: GUESS (low) */, void* unusedArg3 /* src: GUESS (low) */) {
+extern "C" void sub_140d271d0(GFxLoadProcess* loadProcess /* src: GUESS (medium) */, int* tagInfo /* src: GUESS (medium) */, void* unusedArg2 /* src: GUESS (low) */, void* unusedArg3 /* src: GUESS (low) */) {
     GFxStream* stream = (GFxStream*)((unsigned long long*)loadProcess)[0x7D];
     if (!stream)
         stream = (GFxStream*)((unsigned long long*)loadProcess + 9);
@@ -51,8 +43,8 @@ extern "C" void sub_140d271d0(Struct_140d271d0_a1* loadProcess /* src: GUESS (me
     int highByte = (unsigned char)unk60[unk4C + 1];
     int lowByte = (unsigned char)unk60[unk4C];
     stream->Pos = unk4C + 2;
-    GFxLogBase_LogParse_2b8b0(&loadProcess->logBase, "  tag %d: DoInitActionLoader\n", *tagInfo);
-    GFxLogBase_LogParseAction(&loadProcess->logBase, "  -- init actions for sprite %d\n", lowByte | (highByte << 8));
+    GFxLogBase_LogParse_2b8b0((unsigned char(*)[8])&loadProcess->unk20, "  tag %d: DoInitActionLoader\n", *tagInfo);
+    GFxLogBase_LogParseAction((unsigned char(*)[8])&loadProcess->unk20, "  -- init actions for sprite %d\n", lowByte | (highByte << 8));
     GFxDataAllocator* dataAllocator = (GFxDataAllocator*)((char*)((unsigned long long*)loadProcess)[7] + 0x10);
     unsigned long long bytesLeft = dataAllocator->BytesLeft;
     void** current;

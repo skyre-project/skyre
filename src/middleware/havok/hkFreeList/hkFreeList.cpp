@@ -2,6 +2,7 @@
 // Layout: types/hkFreeList.h
 #include <stdint.h>
 #include "types/hkFreeList.h"
+#include "types/hkFreeList__Element.h"
 #include "skd_ints.h"
 #include "types/hkFreeList.h"
 #include "types/hkMemoryAllocator.h"
@@ -14,9 +15,6 @@ struct Struct_140abbed0_a1 {
 static_assert(sizeof(Struct_140abbed0_a1) == 0x28, "Struct_140abbed0_a1 layout");
 }
 namespace {
-struct Struct_140abc130_node;
-}
-namespace {
 // Struct_140abc130_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140abc130_blk {
     unsigned long long next;  // 00  src: GUESS (medium)
@@ -24,13 +22,6 @@ struct Struct_140abc130_blk {
     unsigned long long freeCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140abc130_blk) == 0x20, "Struct_140abc130_blk layout");
-}
-namespace {
-// Struct_140abc130_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140abc130_node {
-    Struct_140abc130_node* next;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140abc130_node) == 0x8, "Struct_140abc130_node layout");
 }
 namespace {
 // Struct_140abc2a0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -51,18 +42,6 @@ struct Struct_140abc2a0_a1 {
 };
 static_assert(sizeof(Struct_140abc2a0_a1) == 0x60, "Struct_140abc2a0_a1 layout");
 }
-namespace {
-// Struct_140abc740_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140abc740_a1 {
-    unsigned long long freeHead;           // 00  src: GUESS (medium)
-    unsigned long long elementSize;           // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x30];
-    unsigned long long top;           // 40  src: GUESS (medium)
-    unsigned long long blockEnd;           // 48  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140abc740_a1) == 0x50, "Struct_140abc740_a1 layout");
-}
-
 // sub_140abbed0  name: hkFreeList::bestBlockSize  // src: FO4_PDB (hkFreeList::bestBlockSize, Diaphora best match (Same cleaned assembly, ratio 1.000), agrees with candidate rank 1)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140abbed0: computes offset pointer from base and size
@@ -81,7 +60,7 @@ char* hkFreeList::bestBlockSize(void* a1__p, uint64_t blockSize /* src: GUESS (m
 uint64_t hkFreeList::_calcNumFreeElements() {
     SKD_FN(140abc130);
     hkFreeList* self = this;
-    Struct_140abc130_node* node = (Struct_140abc130_node*)self->free;
+    hkFreeList__Element* node = self->free;
     u64 count = 0;
     while (node) {
         node = node->next;
@@ -133,15 +112,15 @@ int64_t hkFreeList::_calculateBlockAllocatedSize(void* a2__p) {
 // sub_140abc740: links free block range [this+0x40, this+0x48) into free list at [this+0x0]
 uint64_t hkFreeList::_moveTopToFree() {
     SKD_FN(140abc740);
-    Struct_140abc740_a1* self = (Struct_140abc740_a1*)this;
+    hkFreeList* self = this;
     uint64_t* cur = reinterpret_cast<uint64_t*>(self->top);
-    uint64_t* head = reinterpret_cast<uint64_t*>(self->freeHead);
-    while (reinterpret_cast<uintptr_t>(cur) < self->blockEnd) {
+    uint64_t* head = reinterpret_cast<uint64_t*>(self->free);
+    while (reinterpret_cast<uintptr_t>(cur) < ((unsigned long long)self->blockEnd)) {
         *cur = reinterpret_cast<uintptr_t>(head);
         head = cur;
         cur = reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(cur) + self->elementSize);
     }
-    self->freeHead = reinterpret_cast<uintptr_t>(head);
+    self->free = (hkFreeList__Element *)reinterpret_cast<uintptr_t>(head);
     self->blockEnd = 0;
     self->top = 0;
     return 0;

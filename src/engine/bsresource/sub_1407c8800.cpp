@@ -2,6 +2,7 @@
 // sub_1407c8800: lock-guarded cache lookup; swaps refcounted result into *a3 and returns success.
 #include "polymorphic_object.h"
 #include "types/AutoRegisterCreator.h"
+#include "engine_views.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/_nested.h"
 #include <windows.h>
@@ -10,22 +11,6 @@
 #include "creator_create.h"
 #include "global_names.h"  // global names
 #include "creator_managers.h"
-
-namespace {
-// Struct_1407c8800_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407c8800_a2 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1407c8800_out: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407c8800_out {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1407c8800_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -99,9 +84,9 @@ extern "C" __int64 sub_1407c8800(Struct_1407c8800_self* self /* src: GUESS (medi
             __int64 oldVal = *out;  // src: GUESS (medium) previously held result
             if (found != oldVal) {
                 if (found)
-                    _InterlockedIncrement((volatile long*)&((Struct_1407c8800_a2*)found)->refCount[0]);
+                    _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)found)->refCount)[0]);
                 *out = found;
-                if (oldVal && _InterlockedExchangeAdd((volatile long*)&((Struct_1407c8800_out*)oldVal)->refCount[0], -1) == 1)
+                if (oldVal && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)oldVal)->refCount)[0], -1) == 1)
                     ((PolymorphicObject*)oldVal)->DeletingDtor(1);
             }
             if (*out) {

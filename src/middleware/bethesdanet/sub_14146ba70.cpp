@@ -3,6 +3,7 @@
 // operation; if the socket is already gone it completes the request at once with error 0x2000000000013 and a message.
 #include <cstddef>
 #include "global_names.h"  // global names
+#include "polymorphic_object.h"
 
 namespace {
 // the receive buffer; src: SHAPE (16 bytes copied whole, +8 printed as %zu)
@@ -33,10 +34,6 @@ static_assert(offsetof(Struct_14146ba70_response, resultCode) == 0x108, "unk108"
 static_assert(offsetof(Struct_14146ba70_response, errorMessage) == 0x110, "unk110");
 
 // the factory of responses (the fifth argument); src: SHAPE
-struct Struct_14146ba70_factory {
-    void** vtbl;  // 00  slot 3 fills an owned response
-};
-static_assert(sizeof(Struct_14146ba70_factory) == 0x8, "Struct_14146ba70_factory layout");
 
 // an async operation proxy: two words and a link node; src: SHAPE (0x28 bytes, link at +0x10 destroyed by sub_141284e80)
 struct Struct_14146ba70_proxy {
@@ -84,10 +81,6 @@ struct Struct_14146ba70_task {
 static_assert(sizeof(Struct_14146ba70_task) == 0x10, "Struct_14146ba70_task layout");
 
 // the dispatcher interface in the outer object; src: SHAPE
-struct Struct_14146ba70_dispatcher {
-    void** vtbl;  // 00  slot 0 queues a task
-};
-static_assert(sizeof(Struct_14146ba70_dispatcher) == 0x8, "Struct_14146ba70_dispatcher layout");
 
 // the socket object as this function sees it (a subobject at +0x178 of its owner); src: SHAPE
 struct Struct_14146ba70_socket {
@@ -146,7 +139,7 @@ extern "C" Struct_14146ba70_proxy* sub_14146ba70(Struct_14146ba70_socket* self /
                                                  Struct_14146ba70_proxy* out /* src: GUESS (high) */,
                                                  Struct_14146ba70_buffer* buffer /* src: GUESS (high) */,
                                                  unsigned long long* completion /* src: GUESS (medium) */,
-                                                 Struct_14146ba70_factory* factory /* src: GUESS (medium) */) {
+                                                 PolymorphicObject* factory /* src: GUESS (medium) */) {
     void* lock = self->lock;
     if (lock)
         bnet_CriticalSection_Lock(lock);
@@ -156,7 +149,7 @@ extern "C" Struct_14146ba70_proxy* sub_14146ba70(Struct_14146ba70_socket* self /
         Struct_14146ba70_proxy proxy;
         bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(&proxy, kSocketTerminated);
         Struct_14146ba70_owned response;
-        ((Struct_14146ba70_makeFn)factory->vtbl[3])(factory, &response);
+        ((Struct_14146ba70_makeFn)(*(void ***)factory)[3])(factory, &response);
         ((Struct_14146ba70_response*)response.object)->operationId = proxy.unk8;
         ((Struct_14146ba70_response*)response.object)->resultCode = kSocketTerminated;
 
@@ -205,7 +198,7 @@ extern "C" Struct_14146ba70_proxy* sub_14146ba70(Struct_14146ba70_socket* self /
     op->owner = owner;
     op->buffer = *buffer;
     op->completion = *completion;
-    ((Struct_14146ba70_makeFn)factory->vtbl[3])(factory, &op->response);
+    ((Struct_14146ba70_makeFn)(*(void ***)factory)[3])(factory, &op->response);
     ((Struct_14146ba70_response*)op->response.object)->operationId = op->operationId;
 
     void* guard = op;  // deletes the operation if queuing fails; released once the task holds it
@@ -215,8 +208,8 @@ extern "C" Struct_14146ba70_proxy* sub_14146ba70(Struct_14146ba70_socket* self /
     Struct_14146ba70_task task;
     task.operation = op;
     task.run = bnet_DeleteObject_8be50;
-    Struct_14146ba70_dispatcher* dispatcher = (Struct_14146ba70_dispatcher*)(owner + kDispatcherOffset);
-    ((Struct_14146ba70_queueFn)dispatcher->vtbl[0])(dispatcher, &task);
+    PolymorphicObject* dispatcher = (PolymorphicObject*)(owner + kDispatcherOffset);
+    ((Struct_14146ba70_queueFn)(*(void ***)dispatcher)[0])(dispatcher, &task);
     bnet_AsyncOperationProxy_ctor_b3440(out, &proxy);
     std_shared_ptr_dtor_84e80(proxy.link);
     bnet_DeleteObject_5d080(guard);

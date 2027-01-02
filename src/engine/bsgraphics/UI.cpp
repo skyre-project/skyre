@@ -462,13 +462,6 @@ struct Struct_14116aa10_unk00 {
 };
 static_assert(sizeof(Struct_14116aa10_unk00) == 0x30, "Struct_14116aa10_unk00 layout");
 }
-namespace {
-// Struct_14116aa10_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14116aa10_obj {
-    Struct_14116aa10_unk00* unk00;                        // 00
-};
-static_assert(sizeof(Struct_14116aa10_obj) == 0x8, "Struct_14116aa10_obj layout");
-}
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
 extern "C" float DAT_1432755e0;
@@ -1093,8 +1086,8 @@ void UI::AdvanceMenus() {
     if (arr[0] && iter != data + arr[0]) more = true;
     if (!more) break;
     typedef void (*Fn)(void*, float, int);
-    Struct_14116aa10_obj* obj = (Struct_14116aa10_obj*)*iter;  // src: GUESS (medium)
-    ((IMenu*)obj)->AdvanceMovie(self->unk19C, self->unk1A0);
+    IMenu* obj = (IMenu*)*iter;  // src: GUESS (medium)
+    obj->AdvanceMovie(self->unk19C, self->unk1A0);
     ++iter;
     data = scrap.data;
   }

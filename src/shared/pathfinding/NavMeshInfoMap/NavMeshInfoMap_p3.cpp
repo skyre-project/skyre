@@ -3,6 +3,8 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NavMeshInfoMap.cpp.
 #include "mem_context.h"
 #include "types/BSNavmeshInfoMap.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/NavMesh.h"
 #include "types/Struct_1407b5a30.h"
 #include "types/BSNavmeshInfo.h"
@@ -14,14 +16,6 @@
 #include "types/_nested.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_1404c5d80_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404c5d80_ref {
-    unsigned char _pad_0[0x20];
-    unsigned char refObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404c5d80_ref) == 0x28, "Struct_1404c5d80_ref layout");
-}
 namespace {
 // Struct_1404c5d80_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404c5d80_it {
@@ -327,7 +321,7 @@ void NavMeshInfoMap::CheckMap() {
                     _InterlockedIncrement((volatile long*)&door->_refCount);
                 unsigned htmp;
                 unsigned* h = door->QDoor(&htmp);
-                Struct_1404c5d80_ref* ref = 0;
+                TESObjectREFR* ref = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, (char**)&ref);
                 if (!ref) {
                     dirty = true;
@@ -364,7 +358,7 @@ void NavMeshInfoMap::CheckMap() {
                     }
                 }
                 if (ref) {
-                    NiRefObject* s = (NiRefObject*)&ref->refObject;
+                    NiRefObject* s = (NiRefObject*)&static_cast<BSHandleRefObject&>(*ref);
                     if (((_InterlockedExchangeAdd((volatile long*)&s->_refCount, -1) - 1) & 0x3FF) == 0)
                         s->DeleteThis();
                 }

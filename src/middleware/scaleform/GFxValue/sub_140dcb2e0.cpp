@@ -4,6 +4,9 @@
 #include <cstdint>
 #include "global_names.h"
 #include "types/GASObject.h"
+#include "types/GASSharedObject.h"
+#include "types/GASFnCall.h"
+#include "types/GASEnvironment.h"
 
 namespace {
 // Struct_140dcb2e0_loader: the part of the loader the native reads; src: SHAPE (class not known)
@@ -14,20 +17,7 @@ struct Struct_140dcb2e0_loader {
 };
 static_assert(sizeof(Struct_140dcb2e0_loader) == 0x558, "Struct_140dcb2e0_loader layout");
 
-// Struct_140dcb2e0_env: the environment, as the native reads it; src: SHAPE (class not known)
-struct Struct_140dcb2e0_env {
-    unsigned char _pad_0[0xF0];
-    Struct_140dcb2e0_loader* loader;  // F0
-};
-static_assert(sizeof(Struct_140dcb2e0_env) == 0xF8, "Struct_140dcb2e0_env layout");
 
-// Struct_140dcb2e0_shared: the shared object the script called on, as the native reads it; src: SHAPE (passed to methods of GASSharedObject, field names from there)
-struct Struct_140dcb2e0_shared {
-    unsigned char _pad_0[0x68];
-    unsigned char Name[8];             // 68  passed on by address
-    unsigned char LocalPath[8];             // 70  passed on by address
-};
-static_assert(sizeof(Struct_140dcb2e0_shared) == 0x78, "Struct_140dcb2e0_shared layout");
 
 
 // Struct_140dcb2e0_manager: the manager the environment returns; src: SHAPE (class not known)
@@ -37,14 +27,6 @@ struct Struct_140dcb2e0_manager {
 };
 static_assert(sizeof(Struct_140dcb2e0_manager) == 0x18, "Struct_140dcb2e0_manager layout");
 
-// Struct_140dcb2e0_call: the call the script made, as the native reads it; src: SHAPE (class not known)
-struct Struct_140dcb2e0_call {
-    unsigned char _pad_0[0x10];
-    char* thisObject;  // 10  the GASObject base of the shared object, 0x20 past its start
-    unsigned char _pad_18[0x18];
-    Struct_140dcb2e0_env* env;  // 30
-};
-static_assert(sizeof(Struct_140dcb2e0_call) == 0x38, "Struct_140dcb2e0_call layout");
 }
 
 extern "C" bool GASFnCall_CheckThisPtr(void* self, int id);  // 140d0c840
@@ -75,20 +57,20 @@ __forceinline void* CreateById(void* manager, unsigned long long id) {
 }
 }
 
-extern "C" char sub_140dcb2e0(Struct_140dcb2e0_call* self /* src: GUESS (high) */) {
+extern "C" char sub_140dcb2e0(GASFnCall* self /* src: GUESS (high) */) {
     if (!GASFnCall_CheckThisPtr(self, 0x2C))
         return GASFnCall_ThisPtrError(self, &str_SharedObject, 0, nullptr);
 
     // Unless a later call changes it, the result is the low byte of the this value.
-    unsigned char result = LowByte(self->thisObject);
-    Struct_140dcb2e0_shared* shared = self->thisObject
-                                          ? reinterpret_cast<Struct_140dcb2e0_shared*>(self->thisObject - 0x20)
+    unsigned char result = LowByte(self->ThisPtr);
+    GASSharedObject* shared = self->ThisPtr
+                                          ? reinterpret_cast<GASSharedObject*>((char *)self->ThisPtr - 0x20)
                                           : nullptr;
     if (!shared)
         return result;
 
-    Struct_140dcb2e0_env* env = self->env;
-    Struct_140dcb2e0_loader* loader = env->loader;
+    GASEnvironment* env = self->Env;
+    Struct_140dcb2e0_loader* loader = (Struct_140dcb2e0_loader *)env->StringContext_pContext;
     GASObject* object = static_cast<GASObject*>(
         GASEnvironment_OperatorNew_2c5e0(env, loader->packageName, loader->className, 0, -1));
     GASSharedObject_SetDataObject(shared, env, object);
@@ -97,7 +79,7 @@ extern "C" char sub_140dcb2e0(Struct_140dcb2e0_call* self /* src: GUESS (high) *
     result = LowByte(key);
     if (key) {
         void* value = CreateById(GASEnvironment_GetMovieRoot(env), 0xA);
-        void* visitor = ((VisitFn)VTable(key)[2])(key, shared->Name, shared->LocalPath, value);
+        void* visitor = ((VisitFn)VTable(key)[2])(key, (unsigned char*)&shared->Name, (unsigned char*)&shared->LocalPath, value);
         if (value)
             RefCountImpl_Release(value);
         GASSharedObject_Flush(shared, env, visitor);

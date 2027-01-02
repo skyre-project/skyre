@@ -36,15 +36,6 @@ struct Struct_RefRelease_p {
 }
 
 namespace {
-// Struct_140419b30_nodeRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140419b30_nodeRef {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140419b30_nodeRef) == 0x78, "Struct_140419b30_nodeRef layout");
-}
-
-namespace {
 // Struct_140411970_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140411970_vtbl {
     unsigned char _pad_0[0x8];
@@ -307,7 +298,7 @@ BGSLightingTemplate* Sky::GetCurrentRoomLightingTemplate() {
     long long result = 0;  // src: GUESS (high) returned value from sub_14016bb70
     char* node = 0;  // src: GUESS (medium) node filled in by the handle lookup
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->currentRoom, &node);  // handle lives in Sky::currentRoom (+0x30)
-    Struct_140419b30_nodeRef* nodeRef = (Struct_140419b30_nodeRef*)node;  // src: GUESS (medium) same node, owned by RefRelease
+    TESObjectREFR* nodeRef = (TESObjectREFR*)node;  // src: GUESS (medium) same node, owned by RefRelease
     RefRelease g{(char*)nodeRef};
     if (nodeRef)
         result = ExtraDataList_GetRoomLightingTemplate(&nodeRef->extraList);

@@ -3,15 +3,7 @@
 // backout guard. Each element ends in an impl pointer (+0x38): if it points at the element's own inline
 // storage it is cloned into the destination (vtbl[1]) and the old impl destroyed (vtbl+0x20), otherwise the
 // pointer is just taken over; the source pointer is cleared.
-
-namespace {
-// Struct_140131df0_first: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140131df0_first {
-    unsigned char _pad_0[0x38];
-    void* impl;                        // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140131df0_first) == 0x40, "Struct_140131df0_first layout");
-}
+#include "types/std__function.h"
 
 namespace {
 // Struct_140131df0_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -38,7 +30,7 @@ struct Backout {
 };
 }  // namespace
 
-extern "C" char* sub_140131df0(void* al, Struct_140131df0_first* first, char* last, char* dest) {
+extern "C" char* sub_140131df0(void* al, std__function* first, char* last, char* dest) {
   Backout g;
   g.first = dest;
   g.last = dest;

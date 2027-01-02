@@ -4,6 +4,8 @@
 #include <cstdint>
 #include <cstddef>
 #include "global_names.h"  // global names
+#include "types/hkMemoryRouter.h"
+#include "types/_nested.h"
 
 namespace {
 // one 8-byte hull entry; only the leading vertex index is used here; src: SHAPE (unk<offset>)
@@ -30,23 +32,8 @@ struct alignas(16) Struct_14111aff0_vertex {
 static_assert(sizeof(Struct_14111aff0_vertex) == 0x10, "Struct_14111aff0_vertex layout");
 
 // hkArray<hkVector4>; src: SHAPE (hkArray layout: data, size, capacityAndFlags)
-struct Struct_14111aff0_vertexArray {
-    Struct_14111aff0_vertex* data;      // 00
-    int size;                           // 08
-    int capacityAndFlags;               // 0C
-};
-static_assert(sizeof(Struct_14111aff0_vertexArray) == 0x10, "Struct_14111aff0_vertexArray layout");
 
 // the thread's hkLifoAllocator as these inline paths use it; src: SHAPE (unk<offset>)
-struct Struct_14111aff0_lifo {
-    unsigned char _pad_0[0x10];
-    int slabSize;  // 10  // src: GUESS (confidence: medium)
-    unsigned char _pad_14[0x4];
-    char* cur;                          // 18  // src: GUESS (confidence: high)
-    char* slabEnd;                      // 20  // src: GUESS (confidence: high)
-    char* firstNonLifoEnd;              // 28  // src: GUESS (confidence: low)
-};
-static_assert(sizeof(Struct_14111aff0_lifo) == 0x30, "Struct_14111aff0_lifo layout");
 }
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -58,29 +45,29 @@ extern "C" unsigned long DAT_14325a844;  // TLS index of the LIFO allocator
 extern "C" void* DAT_1420bce08;  // heap allocator used by hkArray
 
 namespace {
-__forceinline Struct_14111aff0_lifo* ThreadLifo() {
-    return (Struct_14111aff0_lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+__forceinline hkMemoryRouter* ThreadLifo() {
+    return (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 }
 }
 
 extern "C" void sub_14111aff0(Struct_14111aff0_hull* hull /* src: GUESS (high) */,
-                              Struct_14111aff0_vertexArray* vertices /* src: GUESS (high) */) {
+                              clib::hkArray* vertices /* src: GUESS (high) */) {
     // Mark every vertex the hull uses.
     for (int i = 0; i < hull->entryCount; ++i)
-        vertices->data[hull->entries[i].vertexIndex].w = 2.0f;
+        ((Struct_14111aff0_vertex *)vertices->data)[hull->entries[i].vertexIndex].w = 2.0f;
 
     // Remap table on the LIFO allocator (hkLocalBuffer<int>).
     const int vertexCount = vertices->size;
     int* remap;
     if (vertexCount) {
-        Struct_14111aff0_lifo* lifo = ThreadLifo();
+        hkMemoryRouter* lifo = ThreadLifo();
         const int bytes = (vertexCount * 4 + 0x7F) & ~0x7F;
-        char* p = lifo->cur;
+        char* p = (char *)lifo->stack.cur;
         char* next = p + bytes;
-        if (bytes > lifo->slabSize || next > lifo->slabEnd)
+        if (bytes > lifo->stack.slabSize || next > ((char *)lifo->stack.end))
             p = (char*)hkLifoAllocator_allocateFromNewSlab(lifo, bytes);
         else
-            lifo->cur = next;
+            lifo->stack.cur = (void *)next;
         remap = (int*)p;
     } else {
         remap = nullptr;
@@ -89,8 +76,8 @@ extern "C" void sub_14111aff0(Struct_14111aff0_hull* hull /* src: GUESS (high) *
     // Pack the marked vertices to the front.
     int kept = 0;
     for (int i = 0; i < vertices->size; ++i) {
-        if (vertices->data[i].w == 2.0f) {
-            vertices->data[kept] = vertices->data[i];
+        if (((Struct_14111aff0_vertex *)vertices->data)[i].w == 2.0f) {
+            ((Struct_14111aff0_vertex *)vertices->data)[kept] = ((Struct_14111aff0_vertex *)vertices->data)[i];
             remap[i] = kept++;
         } else {
             remap[i] = -1;
@@ -111,16 +98,16 @@ extern "C" void sub_14111aff0(Struct_14111aff0_hull* hull /* src: GUESS (high) *
     // Give the remap table back to the LIFO allocator.
     {
         const int bytes = (vertexCount * 4 + 0x7F) & ~0x7F;
-        Struct_14111aff0_lifo* lifo = ThreadLifo();
+        hkMemoryRouter* lifo = ThreadLifo();
         const int aligned = (bytes + 0xF) & ~0xF;
         char* p = (char*)remap;
-        if (bytes > lifo->slabSize || p + aligned != lifo->cur || lifo->firstNonLifoEnd == p)
+        if (bytes > lifo->stack.slabSize || p + aligned != (char *)lifo->stack.cur || (char *)lifo->stack.firstNonLifoEnd == p)
             hkLifoAllocator_slowBlockFree(lifo, p, aligned);
         else
-            lifo->cur = p;
+            lifo->stack.cur = (void *)p;
     }
 
     // Clear the marks again.
     for (int i = 0; i < hull->entryCount; ++i)
-        vertices->data[hull->entries[i].vertexIndex].w = 0.0f;
+        ((Struct_14111aff0_vertex *)vertices->data)[hull->entries[i].vertexIndex].w = 0.0f;
 }

@@ -1,6 +1,7 @@
 // BSLimbIKModifierUtility: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLimbIKModifierUtility.h
 #include "types/hkMemoryRouter.h"
+#include "types/hkbCharacter.h"
 #include "types/hkpWorld.h"
 #include "types/Actor.h"
 #include "types/hkpBroadPhase.h"
@@ -15,14 +16,6 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1405527d0_actorHandle: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405527d0_actorHandle {
-    unsigned char _pad_0[0x58];
-    char* behaviorGraph;  // 58  src: GUESS (low)
-};
-}
 
 namespace {
 // Struct_1405527d0_handleSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -119,7 +112,7 @@ bool* BSLimbIKModifierUtility::ConstructPickCacheImpl(bool* outSuccess /* src: G
     } else {
         handle = 0;
     }
-    Struct_1405527d0_owner* owner = (Struct_1405527d0_owner*)((Struct_1405527d0_actorHandle*)(*actorHandle))->behaviorGraph;  // src: GUESS (low)
+    Struct_1405527d0_owner* owner = (Struct_1405527d0_owner*)((hkbCharacter*)(*actorHandle))->behaviorGraph;  // src: GUESS (low)
     if (owner) {
         Struct_1405527d0_ownerNode* ownerNode = owner->ownerNode;  // src: GUESS (low)
         if (ownerNode) {

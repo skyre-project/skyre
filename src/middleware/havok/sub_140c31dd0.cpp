@@ -3,6 +3,8 @@
 // of that side come from and forwards the call to the wrapped contact manager; if the vertices span several
 // children it flags the event as skipped and returns failure.
 #include "types/hkpMapPointsToSubShapeContactMgr.h"
+#include "types/hkpGskCache.h"
+#include "polymorphic_object.h"
 #include <cstddef>
 
 namespace {
@@ -36,25 +38,15 @@ struct Struct_140c31dd0_vertex {
 };
 
 // hkpGskCache; src: SHAPE (Havok hkpGskCache layout)
-struct Struct_140c31dd0_gskCache {
-    Struct_140c31dd0_vertex vertices[4];  // 00  // src: GUESS (confidence: high) (m_vertices)
-    unsigned char dimA;                   // 08  // src: GUESS (confidence: high) (m_dimA)
-    unsigned char dimB;                   // 09  // src: GUESS (confidence: high) (m_dimB)
-};
-static_assert(offsetof(Struct_140c31dd0_gskCache, dimA) == 0x8, "dimA");
-static_assert(offsetof(Struct_140c31dd0_gskCache, dimB) == 0x9, "dimB");
 
 // the wrapped contact manager (any hkpContactMgr); src: SHAPE
-struct Struct_140c31dd0_contactMgr {
-    void** vtbl;  // 00
-};
 
 const int kShapeTypeConvexList = 0x17;  // src: GUESS (confidence: medium) (hkpShapeType value of hkpConvexListShape)
 
 typedef Struct_140c31dd0_shape* (*GetChildShapeFn)(void* container, unsigned int key, void* buffer);
-typedef int (*AddToiFn)(Struct_140c31dd0_contactMgr* self, const Struct_140c31dd0_cdBody* a,
+typedef int (*AddToiFn)(PolymorphicObject* self, const Struct_140c31dd0_cdBody* a,
                         const Struct_140c31dd0_cdBody* b, void* input, void* output, float toi, void* cp,
-                        const Struct_140c31dd0_gskCache* gskCache, void* projectedVelocity, void* properties);
+                        const hkpGskCache* gskCache, void* projectedVelocity, void* properties);
 
 // builds a child body for the shape with the given key
 static __forceinline const Struct_140c31dd0_cdBody* ChildBody(Struct_140c31dd0_cdBody* child,
@@ -79,7 +71,7 @@ extern "C" int sub_140c31dd0(hkpMapPointsToSubShapeContactMgr* self /* src: GUES
                              void* output /* src: GUESS (high) */,
                              float toi /* src: GUESS (high) */,
                              void* contactPoint /* src: GUESS (high) */,
-                             const Struct_140c31dd0_gskCache* gskCache /* src: GUESS (high) */,
+                             const hkpGskCache* gskCache /* src: GUESS (high) */,
                              void* projectedVelocity /* src: GUESS (high) */,
                              void* properties /* src: GUESS (high) */) {
     alignas(16) unsigned char shapeBuffer[512];
@@ -87,9 +79,9 @@ extern "C" int sub_140c31dd0(hkpMapPointsToSubShapeContactMgr* self /* src: GUES
     Struct_140c31dd0_cdBody childB;
 
     if (bodyA->shape->type == kShapeTypeConvexList) {
-        unsigned int child = gskCache->vertices[0].childIndex;
+        unsigned int child = ((Struct_140c31dd0_vertex*)gskCache->vertices)[0].childIndex;
         for (long long i = 1; i < gskCache->dimA; ++i) {
-            if (gskCache->vertices[i].childIndex != child) {
+            if (((Struct_140c31dd0_vertex*)gskCache->vertices)[i].childIndex != child) {
                 self->hasMixedSubShapes = 1;
                 return 1;
             }
@@ -99,10 +91,10 @@ extern "C" int sub_140c31dd0(hkpMapPointsToSubShapeContactMgr* self /* src: GUES
 
     if (bodyB->shape->type == kShapeTypeConvexList) {
         unsigned int dimA = gskCache->dimA;
-        unsigned int child = gskCache->vertices[dimA].childIndex;
+        unsigned int child = ((Struct_140c31dd0_vertex*)gskCache->vertices)[dimA].childIndex;
         long long end = (int)(gskCache->dimB + dimA);
         for (long long i = (int)(dimA + 1); i < end; ++i) {
-            if (gskCache->vertices[i].childIndex != child) {
+            if (((Struct_140c31dd0_vertex*)gskCache->vertices)[i].childIndex != child) {
                 self->hasMixedSubShapes = 1;
                 return 1;
             }
@@ -110,7 +102,7 @@ extern "C" int sub_140c31dd0(hkpMapPointsToSubShapeContactMgr* self /* src: GUES
         bodyB = ChildBody(&childB, bodyB, child, shapeBuffer);
     }
 
-    Struct_140c31dd0_contactMgr* inner = (Struct_140c31dd0_contactMgr*)self->contactMgr;
-    return ((AddToiFn)inner->vtbl[0x38 / 8])(inner, bodyA, bodyB, input, output, toi, contactPoint, gskCache,
+    PolymorphicObject* inner = (PolymorphicObject*)self->contactMgr;
+    return ((AddToiFn)(*(void ***)inner)[0x38 / 8])(inner, bodyA, bodyB, input, output, toi, contactPoint, gskCache,
                                              projectedVelocity, properties);
 }

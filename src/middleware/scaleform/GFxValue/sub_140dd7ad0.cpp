@@ -7,15 +7,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140dd7ad0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd7ad0_v3 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dd7ad0_v3) == 0x10, "Struct_140dd7ad0_v3 layout");
-}
-
-namespace {
 // Struct_140dd7ad0_v1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd7ad0_v1 {
     int refCount;  // 00  src: GUESS (medium)
@@ -31,14 +22,14 @@ extern "C" GFxASCharacter* sub_140dd7ad0(GASButtonObject* self) {
     Struct_140dd7ad0_v1* object = (Struct_140dd7ad0_v1*)(*(char**)&self->pButton);
     if (!object)
         return nullptr;
-    Struct_140dd7ad0_v3* unk08 = (Struct_140dd7ad0_v3*)object->character;
+    GFxASCharacter* unk08 = (GFxASCharacter*)object->character;
     if (unk08) {
         void* character = unk08;
-        (*(volatile int*)&unk08->refCount)++;
-        (*(volatile int*)&unk08->refCount)++;
+        (*(volatile int*)&unk08->RefCount)++;
+        (*(volatile int*)&unk08->RefCount)++;
         GRefCountNTSImpl_Release(character);
         GRefCountNTSImpl_Release(unk08);
-        return (GFxASCharacter*)unk08;
+        return unk08;
     }
     if (--object->refCount == 0) {
         GMemoryHeap* obj = GMemory_pGlobalHeap;

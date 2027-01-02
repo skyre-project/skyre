@@ -1,6 +1,7 @@
 // CombatBehaviorTreeCreateContextNode2: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTreeCreateContextNode2.h
 #include "types/_nested.h"
+#include "types/CombatBehaviorContextMelee.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorTreeCreateContextNode2.h"
 #include <windows.h>
@@ -41,8 +42,6 @@ static_assert(sizeof(Struct_1408815f0_owner) == 0x140, "Struct_1408815f0_owner l
 // Opaque_1408815f0_dstAddr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408815f0_dstAddr;
 
-// Opaque_1408815f0_dstBase: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408815f0_dstBase;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void* ByteBuffer_ReserveAdvance(void* self, void* out, unsigned int n);  // 14055f110
 extern "C" void CombatBehaviorThread_Descend(void* a, void* b);  // 140872ff0
@@ -78,7 +77,7 @@ long long CombatBehaviorTreeCreateContextNode2::UpdateTargetHandle(char* owner /
     long long callArg = 0;  // src: GUESS (low) argument passed to sub_1408b7d50
     ByteBuffer_ReserveAdvance(owner, &refOut, 0x48);
     unsigned refOff = refOut.s.off;  // src: GUESS (low)
-    Opaque_1408815f0_dstBase* dstBase = (Opaque_1408815f0_dstBase*)((unsigned long long)refOff + *(unsigned long long*)owner);  // src: GUESS (low)
+    CombatBehaviorContextMelee* dstBase = (CombatBehaviorContextMelee*)((unsigned long long)refOff + *(unsigned long long*)owner);  // src: GUESS (low)
     char* teb = (char*)__readgsqword(0x58);  // src: GUESS (high) gs:[0x58] is the TLS array pointer
     unsigned tlsIndex = g_tls_index;  // src: GUESS (low)
     Struct_1408815f0_threadCtx* threadCtx = (Struct_1408815f0_threadCtx*)((Struct_1408815f0_teb*)(((char**)teb)[(unsigned long long)tlsIndex]))->combatThread;  // src: GUESS (medium) per-thread context

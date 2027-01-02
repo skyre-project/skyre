@@ -3,6 +3,7 @@
 // Dispatches a _Func_impl_no_alloc callback via sub_1412568c0 or reports failure; returns handle or -1.
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "types/BNETRequester.h"
 
 namespace {
 // Struct_140573d00_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -12,14 +13,6 @@ struct Struct_140573d00_ret {
 };
 }
 
-namespace {
-// Struct_1405f5c40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f5c40_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f5c40_a1) == 0x10, "Struct_1405f5c40_a1 layout");
-}
 extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned requestCode, unsigned char* srcName, unsigned p4);  // 1405f6f50
 extern "C" void BNETRequestList_AddWithText(char* self, unsigned a2, void* a3, void* a4, const char* src);  // 1405f72e0
 extern "C" long long BNETRequester_OnRequestDone_fa8a0(int requestKind, long long key, long long responseCtx);  // 1405fa8a0
@@ -37,7 +30,7 @@ struct Frame {
 };
 }
 
-extern "C" unsigned long long sub_1405f5c40(Struct_1405f5c40_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */) {
+extern "C" unsigned long long sub_1405f5c40(BNETRequester* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */) {
     Frame f;
     if (((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F == 0) {
         BNETRequester_QueueRequestResponse((long long)self, requestCode, 0, 0x30);
@@ -52,6 +45,6 @@ extern "C" unsigned long long sub_1405f5c40(Struct_1405f5c40_a1* self /* src: GU
     if (callProviderReleaseId == -1)
         BNETRequester_QueueRequestResponse((long long)self, requestCode, 0, 2);
     else
-        BNETRequestList_AddWithText((char*)&self->requestList, requestCode, 0, (void*)callProviderReleaseId, (const char*)src);
+        BNETRequestList_AddWithText((char*)&self->pendingRequests, requestCode, 0, (void*)callProviderReleaseId, (const char*)src);
     return result;
 }

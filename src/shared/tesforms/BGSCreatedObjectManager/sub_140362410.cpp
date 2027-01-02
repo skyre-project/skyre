@@ -1,6 +1,7 @@
 // name: PlayerCreatePotion_Execute  // src: EXE (script command table entry 142087370 "PlayerCreatePotion": its execute function)
 // Script command handler: collects up to 3 items into a temporary array and dispatches them to the player/UI manager.
 #include "types/ActorValueOwner.h"
+#include "types/AlchemyItem.h"
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"
@@ -12,15 +13,6 @@
 struct AlchemyItem;
 struct EffectSetting;
 struct TESForm;
-
-namespace {
-// Struct_140362410_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140362410_item {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140362410_item) == 0x1B, "Struct_140362410_item layout");
-}
 
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, char* ctx, ...);  // 140344ca0
 extern "C" void EffectItem_dtor(void* a1);  // 140148380
@@ -127,11 +119,11 @@ extern "C" bool sub_140362410(SCRIPT_PARAMETER* params /* src: GUESS (medium) */
         PlayerCharacter* player = (PlayerCharacter*)g_pPlayer;  // src: GUESS (medium)
         ((void (*)(char*, void**, int, int, long long))(*(const PlayerCharacter_vtbl**)(player))->AddObjectToContainer)((char*)player, outItem, 0, 1, 0);
         BGSCreatedObjectManager_IncrementRef(BGSCreatedObjectManager_pInstance, (AlchemyItem*)outItem);
-        Struct_140362410_item* item = (Struct_140362410_item*)outItem;  // src: GUESS (medium)
+        AlchemyItem* item = (AlchemyItem*)outItem;  // src: GUESS (medium)
         if (item) {
             typedef bool (*CheckFn)(char*);
             if (((CheckFn)TESForm_IsCreated)((char*)item) && item->formType == 0x2E)
-                BGSCreatedObjectManager_DecrementRef(BGSCreatedObjectManager_pInstance, (AlchemyItem*)item);
+                BGSCreatedObjectManager_DecrementRef(BGSCreatedObjectManager_pInstance, item);
         }
     }
 

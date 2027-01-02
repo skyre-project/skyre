@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140deac90: hashed-table find-or-insert keyed by (a2,a3), adds a4 to the entry count at +0x30
 #include <string.h>
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140deac90_unk60_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -44,24 +45,6 @@ struct Struct_140deac90_v4_2 {
     unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140deac90_v4_2) == 0x18, "Struct_140deac90_v4_2 layout");
-}
-
-namespace {
-// Struct_140deac90_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140deac90_v19 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140deac90_v19) == 0x10, "Struct_140deac90_v19 layout");
-}
-
-namespace {
-// Struct_140deac90_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140deac90_v4 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140deac90_v4) == 0x10, "Struct_140deac90_v4 layout");
 }
 
 namespace {
@@ -111,7 +94,7 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 
 extern "C" long long sub_140deac90(Struct_140deac90_a1* ampViewStats, unsigned long long nameHandle /* src: GUESS (medium) */, unsigned int lineNumber /* src: GUESS (medium) */, unsigned long long elapsedTime /* src: GUESS (medium) */) {
     void** unk60 = (void**)&ampViewStats->lineTimes;
-    Struct_140deac90_v4* tableData = (Struct_140deac90_v4*)*unk60;
+    GHashSetBase__TableType* tableData = (GHashSetBase__TableType*)*unk60;
     Key16 key;
     unsigned long long initialTime;
     void* keyValuePair[2];
@@ -119,14 +102,14 @@ extern "C" long long sub_140deac90(Struct_140deac90_a1* ampViewStats, unsigned l
     unsigned long long slotIndex, unk00, wordIndex, keyHash, insertIndex, searchIndex, entryOffset, foundIndex, foundOffset;
     Struct_140deac90_v13* entry;
     Struct_140deac90_v18* insertEntry;
-    Struct_140deac90_v19* reloadedTable;
+    GHashSetBase__TableType* reloadedTable;
     Struct_140deac90_v22* foundEntry;
     long long result;
 
     key.k = nameHandle;
     key.f = lineNumber;
     if (!tableData) goto L11;
-    slotIndex = tableData->sizeMask & ScaleformHashTable_HashKey(tmp, &key);
+    slotIndex = tableData->SizeMask & ScaleformHashTable_HashKey(tmp, &key);
     unk00 = slotIndex;
     wordIndex = slotIndex + 4 * slotIndex + 2;
     entry = (Struct_140deac90_v13*)(&((unsigned long long*)tableData)[wordIndex]);
@@ -136,7 +119,7 @@ extern "C" long long sub_140deac90(Struct_140deac90_a1* ampViewStats, unsigned l
         if (unk00 == 0xFFFFFFFFFFFFFFFFULL) goto L11;
         entry = (Struct_140deac90_v13*)(&((unsigned long long*)tableData)[unk00 + 4 * unk00 + 2]);
     }
-    if ((long long)unk00 >= 0 && (long long)unk00 <= (long long)tableData->sizeMask) goto L_result;
+    if ((long long)unk00 >= 0 && (long long)unk00 <= (long long)tableData->SizeMask) goto L_result;
 
 L11:
     initialTime = 0;
@@ -144,7 +127,7 @@ L11:
     keyValuePair[1] = &initialTime;
     keyHash = ScaleformHashTable_HashKey(tmp, &key);
     if (!tableData) goto L21;
-    insertIndex = keyHash & tableData->sizeMask;
+    insertIndex = keyHash & tableData->SizeMask;
     searchIndex = insertIndex;
     entryOffset = 0x28 * insertIndex;
     insertEntry = (Struct_140deac90_v18*)((char*)((Struct_140deac90_v4_2*)tableData)->entries + entryOffset);
@@ -163,9 +146,9 @@ L11:
         GHash_Add(unk60, unk60, keyValuePair, keyHash);
     }
 
-    reloadedTable = (Struct_140deac90_v19*)*unk60;
+    reloadedTable = (GHashSetBase__TableType*)*unk60;
     if (!reloadedTable) goto L31;
-    foundIndex = reloadedTable->sizeMask & ScaleformHashTable_HashKey(tmp, &key);
+    foundIndex = reloadedTable->SizeMask & ScaleformHashTable_HashKey(tmp, &key);
     unk00 = foundIndex;
     foundOffset = foundIndex + 4 * foundIndex + 2;
     foundEntry = (Struct_140deac90_v22*)(&((unsigned long long*)reloadedTable)[foundOffset]);

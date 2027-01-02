@@ -8,19 +8,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140c573e0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c573e0_a2 {
-    unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x50];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140c573e0_a2) == 0x98, "Struct_140c573e0_a2 layout");
-}
-
-namespace {
 // Struct_140c573e0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c573e0_a1 {
     unsigned char _pad_0[0x108];
@@ -73,8 +60,8 @@ extern "C" char DAT_1419ba490[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140c573e0(__m128* self, hkpExtendedMeshShape__TrianglesSubpart* part) {
     Struct_140c573e0_d* d = (Struct_140c573e0_d*)hkpExtendedMeshShape_expandTrianglesSubparts(self);
-    _mm_storeu_ps((float*)&d->unk0, _mm_loadu_ps((float*)((Struct_140c573e0_a2*)part)->unk00));
-    _mm_storeu_ps((float*)&d->unk10, _mm_loadu_ps((float*)((Struct_140c573e0_a2*)part)->unk10));
+    _mm_storeu_ps((float*)&d->unk0, _mm_loadu_ps((float*)&part->type));
+    _mm_storeu_ps((float*)&d->unk10, _mm_loadu_ps((float*)&part->materialIndexStriding));
     d->userData = *(double*)&part->userData;
     unsigned int unk28 = part->numTriangleShapes;
     d->numTriangleShapes = unk28;
@@ -86,10 +73,10 @@ extern "C" int sub_140c573e0(__m128* self, hkpExtendedMeshShape__TrianglesSubpar
     d->indexStriding = part->indexStriding;
     d->stridingType = *(uint8_t*)&part->stridingType;
     d->flipAlternateTriangles = *(uint8_t*)&part->flipAlternateTriangles;
-    *(__m128*)&d->unk60 = *(__m128*)((Struct_140c573e0_a2*)part)->unk60;
-    *(__m128*)&d->unk70 = *(__m128*)((Struct_140c573e0_a2*)part)->unk70;
-    *(__m128*)&d->unk80 = *(__m128*)((Struct_140c573e0_a2*)part)->unk80;
-    *(__m128*)&d->unk90 = *(__m128*)((Struct_140c573e0_a2*)part)->unk90;
+    *(__m128*)&d->unk60 = *(__m128*)&part->extrusion;
+    *(__m128*)&d->unk70 = *(__m128*)&part->transform;
+    *(__m128*)&d->unk80 = *(__m128*)&part->transform.rotation;
+    *(__m128*)&d->unk90 = *(__m128*)&part->transform.scale;
 
     __m128 partExtents[2];
     __m128 halfExtent = self[0xD];

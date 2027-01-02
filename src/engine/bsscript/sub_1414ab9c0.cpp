@@ -1,6 +1,7 @@
 // name: BSScript::Internal::ReadableTypeTable::Init  // src: LE_MAP (?Init@ReadableTypeTable@Internal@BSScript@@QAE_NABVBSStorage@@AAVIVMSaveLoadInterface@3@AAVIVirtualMachine@3@@Z, matched by unique string "Type of variable %s on script %s, which is %s, d...")
 // Loads script object type variable mappings from a save game stream.
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "types/BSMemStorage.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -9,16 +10,6 @@
 #include "skd_ints.h"
 #include "hash_map.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1414ab9c0_inner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414ab9c0_inner {
-    unsigned char _pad_0[0x4];
-    unsigned char capacity[0x8];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned int goodIndex;                 // 0C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414ab9c0_inner) == 0x10, "Struct_1414ab9c0_inner layout");
-}
 
 namespace {
 // Struct_1414ab9c0_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -212,8 +203,8 @@ extern "C" bool sub_1414ab9c0(u64** tableOut /* src: GUESS (medium) */, BSMemSto
         table = (u64*)AllocWithHeader(0x30, 8);
         if (table) {
             u64* inner = table + 1;
-            *(u64*)((Struct_1414ab9c0_inner*)inner)->capacity = 0;
-            ((Struct_1414ab9c0_inner*)inner)->goodIndex = 0;
+            *(u64*)&((clib::BSTScatterTableBody*)inner)->capacity = 0;
+            ((clib::BSTScatterTableBody*)inner)->good = 0;
             inner[2] = (u64)g_BSScript_Internal_ReadableTypeTable_data;
             inner[3] = (u64)GetScrapHeap();
             inner[4] = 0;

@@ -1,6 +1,7 @@
 // BSScript__Internal__StackIndexMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__StackIndexMap.h
 #include "types/BSScript__Internal__StackIndexMap.h"
+#include "tls_block.h"
 #include "types/MemoryManager.h"
 #include "types/ScrapHeap.h"
 #include <intrin.h>
@@ -16,17 +17,9 @@ struct Struct_1414dd270_unk00_el {
 static_assert(sizeof(Struct_1414dd270_unk00_el) == 0x10, "Struct_1414dd270_unk00_el layout");
 }
 namespace {
-// Struct_1414dd270_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414dd270_unk00 {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414dd270_unk00) == 0x2A0C, "Struct_1414dd270_unk00 layout");
-}
-namespace {
 // Struct_1414dd270_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414dd270_tls {
-    Struct_1414dd270_unk00* tlsBlock;  // 00  src: GUESS (low)
+    ModuleTlsBlock* tlsBlock;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414dd270_tls) == 0x8, "Struct_1414dd270_tls layout");
 }

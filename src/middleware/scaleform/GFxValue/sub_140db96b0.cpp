@@ -2,16 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140db96b0: resolve a Hex-Rays-style visitor via vtable at +0x520, dispatch through a2's vtable +0x50, then release a refcounted temp.
 #include "types/GASStringContext.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASAsBroadcaster.h"
 #include "types/GASArrayObject.h"
-
-namespace {
-// Struct_140db96b0_stringContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140db96b0_stringContext {
-    unsigned char _pad_0[0x520];
-    char* heap;  // 520  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140db96b0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -29,7 +22,7 @@ extern "C" GASArrayObject* GASArrayObject_ctor_6aba0(char* a, char* b);  // 140d
 extern "C" char sub_140db96b0(GASAsBroadcaster* stringContext, GASStringContext* pobj) {
     if (!pobj)
         return 0;
-    char* sub = ((Struct_140db96b0_stringContext*)(*(char**)stringContext))->heap;
+    char* sub = (char *)((GASGlobalContext*)(*(char**)stringContext))->pHeap;
     char* arrayMemory = (*(char* (**)(char*, int, int))(*(char**)sub + 0x50))(sub, 0x98, 0);
     GASArrayObject* arrayObject;
     if (arrayMemory)

@@ -1,6 +1,7 @@
 // name: hkbGetHandleOnBoneModifier::Activate  // src: COMMONLIB (vtable slot 0x4 of hkbGetHandleOnBoneModifier, declared by hkbGetHandleOnBoneModifier (CommonLib))
 // sub_140b0f910: resolves animation/bone target info into *(a1 + 0x50)
 #include "types/hkpRigidBody.h"
+#include "types/hkaRagdollInstance.h"
 #include "types/hkbHandle.h"
 #include "types/hkbGetHandleOnBoneModifier.h"
 #include <stdint.h>
@@ -24,19 +25,6 @@ struct Struct_140b0f910_x50 {
 }
 
 namespace {
-// Struct_140b0f910_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b0f910_dst {
-    unsigned char _pad_0[0x10];
-    unsigned long long frame;           // 10  src: GUESS (medium)
-    unsigned long long rigidBody;           // 18  src: GUESS (medium)
-    unsigned long long character;           // 20  src: GUESS (medium)
-    unsigned short animationBoneIndex;               // 28  src: GUESS (medium)
-    unsigned char _pad_2A[0x6];
-};
-static_assert(sizeof(Struct_140b0f910_dst) == 0x30, "Struct_140b0f910_dst layout");
-}
-
-namespace {
 // Struct_140b0f910_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b0f910_node {
     unsigned char _pad_0[0x2B0];
@@ -54,17 +42,6 @@ struct Struct_140b0f910_container {
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140b0f910_container) == 0x78, "Struct_140b0f910_container layout");
-}
-
-namespace {
-// Struct_140b0f910_tbl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b0f910_tbl {
-    unsigned char _pad_0[0x10];
-    void* rigidBodies;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x18];
-    void* boneToBodyMap;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b0f910_tbl) == 0x38, "Struct_140b0f910_tbl layout");
 }
 
 extern "C" unsigned long long hkString_strLen(const char* s);  // 140aa5a90
@@ -114,15 +91,15 @@ extern "C" void sub_140b0f910(hkbGetHandleOnBoneModifier* modifier /* src: GUESS
     out->character = nullptr;
 
     char* driverPtr = *(char**)&((hkbCharacter*)(*context))->ragdollDriver;
-    Struct_140b0f910_tbl* tbl = (Struct_140b0f910_tbl*)(driverPtr ? (char*)hkbRagdollDriver_getRagdoll(driverPtr) : nullptr);
+    hkaRagdollInstance* tbl = (hkaRagdollInstance*)(driverPtr ? (char*)hkbRagdollDriver_getRagdoll(driverPtr) : nullptr);
 
     int16_t idx = (unsigned short)modifier->ragdollBoneIndex;
     if (idx >= 0) {
         if (!tbl)
             return;
 
-        int32_t mapped = ((int32_t*)tbl->boneToBodyMap)[idx];
-        Struct_140b0f910_node* node = (Struct_140b0f910_node*)((mapped >= 0) ? ((char**)tbl->rigidBodies)[mapped] : nullptr);
+        int32_t mapped = ((int32_t*)tbl->boneToRigidBodyMap.data)[idx];
+        Struct_140b0f910_node* node = (Struct_140b0f910_node*)((mapped >= 0) ? ((char**)tbl->rigidBodies.data)[mapped] : nullptr);
 
         const char* str = (const char*)((uint64_t)modifier->localFrameName._data & ~1ULL);
         if (str && (int)hkString_strLen(str) > 0) {
@@ -134,10 +111,10 @@ extern "C" void sub_140b0f910(hkbGetHandleOnBoneModifier* modifier /* src: GUESS
                 (*(void (**)(void*, void*, float, FindCtx*))(*(char**)vobj + 0x30))(
                     vobj, kVec4_Zero_copy2, kFloat_3p40282e38, &ctx);
                 if (ctx.f28 || ctx.f30) {
-                    Struct_140b0f910_dst* dst = (Struct_140b0f910_dst*)modifier->handleOut;
-                    dst->frame = ctx.f20;
-                    dst->rigidBody = ctx.f28;
-                    dst->character = ctx.f30;
+                    hkbHandle* dst = modifier->handleOut;
+                    dst->frame = (hkLocalFrame *)ctx.f20;
+                    dst->rigidBody = (hkpRigidBody *)ctx.f28;
+                    dst->character = (hkbCharacter *)ctx.f30;
                     dst->animationBoneIndex = ctx.f38;
 
                     hkpWorld_lock((__int64)hkbContext_getWorld(context));
@@ -209,10 +186,10 @@ extern "C" void sub_140b0f910(hkbGetHandleOnBoneModifier* modifier /* src: GUESS
             (*(void (**)(void*, void*, float, FindCtx*))(*(char**)vobj + 0x30))(
                 vobj, kVec4_Zero_copy2, kFloat_3p40282e38, &ctx);
             if (ctx.f28 || ctx.f30) {
-                Struct_140b0f910_dst* dst = (Struct_140b0f910_dst*)modifier->handleOut;
-                dst->frame = ctx.f20;
-                dst->rigidBody = ctx.f28;
-                dst->character = ctx.f30;
+                hkbHandle* dst = modifier->handleOut;
+                dst->frame = (hkLocalFrame *)ctx.f20;
+                dst->rigidBody = (hkpRigidBody *)ctx.f28;
+                dst->character = (hkbCharacter *)ctx.f30;
                 dst->animationBoneIndex = ctx.f38;
             }
         } else {

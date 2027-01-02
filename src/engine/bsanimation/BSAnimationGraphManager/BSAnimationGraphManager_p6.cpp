@@ -2,6 +2,7 @@
 // Layout: types/BSAnimationGraphManager.h
 // Part 6: methods whose helper headers / declarations cannot share a translation unit with BSAnimationGraphManager.cpp.
 #include "types/BSAnimationGraphChannel.h"
+#include "types/BSFixedString.h"
 #include "types/BSAnimationGraphManager.h"
 #include "mem_tag_ref_rwlock_havok_alloc.h"
 // Opaque_140bc0b20_a: an object the code only passes on; src: SHAPE (class not known)
@@ -28,8 +29,6 @@ struct RecLock {
 struct BShkbAnimationGraph;
 // Opaque_140bc1860_b: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bc1860_b;
-// Opaque_140bc1860_dst: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140bc1860_dst;
 struct Struct_140bcfbf0_a2;
 extern "C" void* BSFixedString_assign_b11e0(void* dst, void* src);
 extern "C" unsigned char sub_140bcfbf0(BShkbAnimationGraph* e, void* a, void* b);
@@ -70,7 +69,7 @@ unsigned char BSAnimationGraphManager::RegisterChannels(void* a__p) {
 unsigned char BSAnimationGraphManager::ProcessIndexedEntry(void* a__p, unsigned idx /* src: GUESS (medium) */, void* dst__p, void* b__p) {
     SKD_FN(140bc1860);
     Struct_140bcfbf0_a2* a /* src: GUESS (low) */ = (Struct_140bcfbf0_a2*)a__p;
-    Opaque_140bc1860_dst* dst /* src: GUESS (medium) */ = (Opaque_140bc1860_dst*)dst__p;
+    BSFixedString* dst /* src: GUESS (medium) */ = (BSFixedString*)dst__p;
     Opaque_140bc1860_b* b /* src: GUESS (low) */ = (Opaque_140bc1860_b*)b__p;
     RecLock_140bc1860 recLock((char*)&this->updateLock);  // src: GUESS (medium) -- per-object recursive lock
     if ((int)idx < 0) idx = this->activeGraph;

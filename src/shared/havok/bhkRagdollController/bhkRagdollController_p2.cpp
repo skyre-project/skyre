@@ -3,6 +3,8 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkRagdollController.cpp.
 #include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
+#include "types/hkaPoseMatchingUtility.h"
+#include "types/BSTScatterTableEntry_64_64.h"
 #include "types/hkpLimitedHingeConstraintData.h"
 #include "types/_nested.h"
 #include "types/NiRefObject.h"
@@ -107,15 +109,6 @@ __forceinline hkpConstraintInstance* GetConstraintOfBone(const hkaRagdollInstanc
 }
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" __m128* NI2HK(__m128* out, const char* input);  // 14107b950
-namespace {
-// Struct_141076280_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141076280_entry {
-    void* key;                        // 00  src: GUESS (medium)
-    void* mappedValue;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141076280_entry) == 0x18, "Struct_141076280_entry layout");
-}
 namespace {
 struct Node1402fa190 {
     void** vtbl;
@@ -462,10 +455,6 @@ struct Struct_1410723d0_track {
 };
 static_assert(sizeof(Struct_1410723d0_track) == 0x8, "Struct_1410723d0_track layout");
 }
-// Opaque_1410723d0_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410723d0_mem;
-// Opaque_1410723d0_poseMatch: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410723d0_poseMatch;
 namespace {
 struct Lifo_1410723d0 {
     void* v0;
@@ -820,16 +809,16 @@ unsigned int bhkRagdollController::Init(NiNode* ownerNode /* src: GUESS (medium)
     BSCRC32_GenerateCRC_e2240(&hash, keyStr, 0);
 
     if (g_bhkRagdollController_ptr) {
-        Struct_141076280_entry* entry = (Struct_141076280_entry*)(g_bhkRagdollController_ptr + 0x18ULL * (hash & (g_bhkRagdollController_Init_int - 1)));
+        BSTScatterTableEntry_64_64* entry = (BSTScatterTableEntry_64_64*)(g_bhkRagdollController_ptr + 0x18ULL * (hash & (g_bhkRagdollController_Init_int - 1)));
         if (entry->next != nullptr) {
             void* sentinel = g_bhkRagdollController_Init_ptr;
-            while (entry->key != keyStr) {
-                entry = (Struct_141076280_entry*)entry->next;
+            while ((void *)entry->key != keyStr) {
+                entry = (BSTScatterTableEntry_64_64*)entry->next;
                 if (entry == sentinel)
                     goto not_found;
             }
             volatile long* oldObj = *shareDataPtr;
-            volatile long* newObj = (volatile long*)entry->mappedValue;
+            volatile long* newObj = (volatile long*)entry->value;
             if (oldObj != newObj) {
                 if (newObj)
                     _InterlockedIncrement(newObj + 2);
@@ -1538,9 +1527,9 @@ check_bones:
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue((*&hkMemoryRouter_s_memoryRouter));
         void** heap = (void**)tls->heap;
         typedef void* (__fastcall* AllocFn)(void*, int);
-        Opaque_1410723d0_mem* mem = (Opaque_1410723d0_mem*)(*(AllocFn*)((char*)*heap + 8))(heap, 0x30);
-        Opaque_1410723d0_poseMatch* poseMatch = (Opaque_1410723d0_poseMatch*)(mem ? hkaPoseMatchingUtility_ctor(mem, boneNonAccum, boneHead, upperArm, &identity) : nullptr);  // src: GUESS (medium) pose-matching object
-        this->poseMatching = (hkaPoseMatchingUtility*)poseMatch;
+        hkaPoseMatchingUtility* mem = (hkaPoseMatchingUtility*)(*(AllocFn*)((char*)*heap + 8))(heap, 0x30);
+        hkaPoseMatchingUtility* poseMatch = (hkaPoseMatchingUtility*)(mem ? hkaPoseMatchingUtility_ctor(mem, boneNonAccum, boneHead, upperArm, &identity) : nullptr);  // src: GUESS (medium) pose-matching object
+        this->poseMatching = poseMatch;
     }
 
     BSTHashMap_BSFixedString_NiPointer_Find(g_bhkRagdollController_InitPoseMatching_data, &name, &this->poseArray);

@@ -1,6 +1,7 @@
 // name: ScatterTable::ProcessMatchingRefs  // src: GUESS (confidence: low) (iterates table of refs, matches location and dispatches)
 // Iterates a scatter table of TESObjectREFR pointers and processes matching location references.
 #include "types/TESObjectREFR.h"
+#include "types/_nested.h"
 #include "types/TESWorldSpace.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectCELL.h"
@@ -11,17 +12,6 @@ struct TESWorldSpace;
 
 // Opaque_1402cf550_actor: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402cf550_actor;
-
-namespace {
-// Struct_1402cf550_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402cf550_self {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* table;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402cf550_self) == 0x28, "Struct_1402cf550_self layout");
-}
 
 namespace {
 // Struct_1402cf550_ctx_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1402cf550_ctx::unk18; class not known)
@@ -69,10 +59,10 @@ struct RefPtr {
 };
 }
 
-extern "C" int sub_1402cf550(Struct_1402cf550_self* self /* src: GUESS (medium) */, char*** matchCtx /* src: GUESS (low) */) {
+extern "C" int sub_1402cf550(clib::BSTScatterTableBody* self /* src: GUESS (medium) */, char*** matchCtx /* src: GUESS (low) */) {
     char** cur = 0;  // src: GUESS (medium) current table slot
     char** end = 0;  // src: GUESS (medium) end of table slots
-    char** table = (char**)self->table;  // src: GUESS (medium) scatter table slot array
+    char** table = (char**)self->entries;  // src: GUESS (medium) scatter table slot array
     if (table) {
         end = table + 2 * (unsigned long long)self->capacity;
         bool ok = false;  // src: GUESS (high) found a non-empty slot

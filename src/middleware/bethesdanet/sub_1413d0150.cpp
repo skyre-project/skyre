@@ -2,6 +2,7 @@
 // sub_1413d0150: if the message string of the object at this+0x23028 is still empty, clears it and appends the given
 // text to it; otherwise does nothing.
 #include <cstddef>
+#include "types/bnet__Request.h"
 
 // String: the engine's string class, only passed to its append routine; src: GUESS (confidence: high) (the messages name the class FixedString)
 struct String;
@@ -25,19 +26,12 @@ struct Struct_1413d0150_buffer {
 static_assert(sizeof(Struct_1413d0150_buffer) == 0x2C8, "Struct_1413d0150_buffer layout");
 static_assert(offsetof(Struct_1413d0150_buffer, message) == 0x2B0, "Struct_1413d0150_buffer::message offset");
 
-// Struct_1413d0150_owner: the part of the owning object this function reads; src: SHAPE (unk<offset>)
-struct Struct_1413d0150_owner {
-    unsigned char _pad_0[0x23028];
-    Struct_1413d0150_buffer* callback;  // 23028  // src: GUESS (confidence: low) (message buffer object); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413d0150_owner) == 0x23030, "Struct_1413d0150_owner layout");
-static_assert(offsetof(Struct_1413d0150_owner, callback) == 0x23028, "Struct_1413d0150_owner::unk23028 offset");
 }
 
 extern "C" void FixedString_Append_28a50(String* self, const char* text);  // 141328a50
 
-extern "C" void sub_1413d0150(Struct_1413d0150_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_1413d0150_buffer* buffer = owner->callback;
+extern "C" void sub_1413d0150(bnet__Request* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
+    Struct_1413d0150_buffer* buffer = (Struct_1413d0150_buffer *)owner->callback;
     if (buffer->message.length)
         return;
     Struct_1413d0150_string* message = &buffer->message;

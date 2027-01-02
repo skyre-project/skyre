@@ -2,6 +2,7 @@
 // sub_140c72500: serializes structured elements/tuples/arrays into formatted output stream
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/hkOstream.h"
 
 namespace {
 struct ArrData {
@@ -37,9 +38,8 @@ extern "C" int hkXmlTagfileWriter_IsMemberWritten(long long* a1);  // 140c6fe10
 extern "C" void Context_writeValue(ArrData* self, long long* value, void* stream);  // 140c70340
 extern "C" char* PadText(char* self);  // 140c71500
 
-struct Opaque_140c72500_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140c72500(ArrData* self /* src: GUESS (medium) */, char* dataObj /* src: GUESS (medium) */, Opaque_140c72500_a3* stream /* src: GUESS (medium) */) {
+extern "C" void sub_140c72500(ArrData* self /* src: GUESS (medium) */, char* dataObj /* src: GUESS (medium) */, hkOstream* stream /* src: GUESS (medium) */) {
     long long memberVal[2];
     long long arrayHandle;
 

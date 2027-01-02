@@ -9,15 +9,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1411f4410_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411f4410_newObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411f4410_newObj) == 0xC, "Struct_1411f4410_newObj layout");
-}
-
-namespace {
 // Struct_1411f4410_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f4410_oldRef {
     long refCount;  // 00  src: GUESS (medium)
@@ -40,12 +31,12 @@ extern "C" char DAT_1417efb40[];
 // sub_1411f4410: Replaces the two refcounted members of PathingTaskData with new references, releasing old ones and tearing down the last one.
 volatile long* PathingTaskData::SetSources(void** src /* src: GUESS (medium) */, volatile long** dst /* src: GUESS (medium) */) {
     SKD_FN(1411f4410);
-    Struct_1411f4410_newObj* newObj = (Struct_1411f4410_newObj*)*src;  // src: GUESS (medium)
+    BSPathingRequest* newObj = (BSPathingRequest*)*src;  // src: GUESS (medium)
     void* oldObj = this->request;  // src: GUESS (medium)
     if (newObj != oldObj) {
         if (newObj)
-            _InterlockedIncrement((volatile long*)&newObj->refCount);
-        this->request = (BSPathingRequest*)newObj;
+            _InterlockedIncrement((volatile long*)&newObj->_refCount);
+        this->request = newObj;
         // Last reference to the old object: release it through its vtable.
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&((BSPathingRequest*)oldObj)->_refCount, -1) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);

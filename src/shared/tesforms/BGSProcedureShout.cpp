@@ -24,14 +24,6 @@
 #include "types/Struct_14046f1f0.h"
 
 namespace {
-// Struct_140483950_args: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140483950_args {
-    unsigned char _pad_0[0xF8];
-    unsigned long long currentProcess;  // F8  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140483950_args_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140483950_args_b {
     unsigned char _pad_0[0x8];
@@ -49,15 +41,6 @@ struct Struct_140483b70_p {
 
 // Opaque_140483950_root: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140483950_root;
-
-namespace {
-// Struct_140483800_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140483800_owner {
-    unsigned char _pad_0[0xF8];
-    void* currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140483800_owner) == 0x100, "Struct_140483800_owner layout");
-}
 
 namespace {
 // Struct_140483950_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -332,7 +315,7 @@ typedef unsigned long long u64;
 void* BGSProcedureShout::InitExecState(char** args /* src: GUESS (low) */) {
     SKD_FN(140483800);
     char* ret = *args;  // src: GUESS (low)
-    Struct_140483800_owner* owner = (Struct_140483800_owner*)*(char**)ret;  // src: GUESS (low)
+    Actor* owner = (Actor*)*(char**)ret;  // src: GUESS (low)
     if (owner->currentProcess) {
         Struct_140483800_state* state = (Struct_140483800_state*)args[1];  // src: GUESS (medium)
         IAIWorldLocation* handler = (IAIWorldLocation*)state->handler;  // src: GUESS (low)
@@ -378,7 +361,7 @@ void BGSProcedureShout::InitActorLocation(Struct_1404838c0* context /* src: GUES
 char BGSProcedureShout::Process(void** args /* src: GUESS (low) */) {
     SKD_FN(140483950);
     unsigned long long state = (unsigned long long)args[0];  // src: GUESS (low)
-    if (((Struct_140483950_args*)(*(void**)args[0]))->currentProcess) {
+    if (((Actor*)(*(void**)args[0]))->currentProcess) {
         int guard = Actor_GetProcessLevel_af250(*(void**)args[0]);  // src: GUESS (low)
         if (!guard) {
             this->ProcessHigh(args);
@@ -388,7 +371,7 @@ char BGSProcedureShout::Process(void** args /* src: GUESS (low) */) {
         // Only process levels 1-3 take the dispatch path below.
         if ((unsigned)(guard - 1) <= 2) {
             BGSProcessParams* obj = (BGSProcessParams*)args[0];  // src: GUESS (low)
-            Actor* firstQword = (Actor*)obj->processingActor;  // src: GUESS (low)
+            Actor* firstQword = obj->processingActor;  // src: GUESS (low)
             state = (unsigned long long)obj;
             if (firstQword->currentProcess) {
                 Struct_140483950_ctx* ctx = (Struct_140483950_ctx*)((Struct_140483950_args_b*)args)->execState;  // src: GUESS (low)

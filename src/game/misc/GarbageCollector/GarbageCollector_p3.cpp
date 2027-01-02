@@ -2,17 +2,10 @@
 // Layout: types/GarbageCollector.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with GarbageCollector.cpp.
 #include "types/_nested.h"
+#include "engine_views.h"
 #include "types/GarbageCollection.h"
 #include "types/GarbageCollector.h"
 #include "task_msg_handle_lock_ref_helpers.h"
-
-namespace {
-// Struct_14064e660_refSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14064e660_refSlot {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_14064e780_pp: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -41,7 +34,7 @@ void GarbageCollector::QueueRefForDeferredRelease(char** refSlot /* src: GUESS (
             char** slot = (char**)(*(char**)bstArray) + idx;  // src: GUESS (medium)
             *slot = *refSlot;
             char* refObj = *refSlot;  // src: GUESS (medium) ref-counted object
-            if (refObj) _InterlockedIncrement((long*)&((Struct_14064e660_refSlot*)refObj)->refCount[0]);
+            if (refObj) _InterlockedIncrement((long*)&((unsigned char*)&((CountedObject*)refObj)->refCount)[0]);
             *slot = refObj;
         }
     }

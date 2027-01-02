@@ -6,6 +6,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_141442f70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -56,16 +57,6 @@ struct Struct_141442f70_c2 {
     int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141442f70_c2) == 0xC, "Struct_141442f70_c2 layout");
-}
-
-namespace {
-// Struct_141442f70_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141442f70_ctrl {
-    unsigned char _pad_0[0x8];
-    int useCount;                          // 08  src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141442f70_ctrl) == 0x10, "Struct_141442f70_ctrl layout");
 }
 
 namespace {
@@ -200,7 +191,7 @@ extern "C" void* sub_141442f70(Struct_141442f70_a1* self, void** pair /* src: GU
     sp2[1] = (long long)c2;
     AddLanguageHeader(self, sp2);
 
-    Struct_141442f70_ctrl* ctrl = (Struct_141442f70_ctrl*)pair[1];
+    std__Ref_count_base* ctrl = (std__Ref_count_base*)pair[1];
     if (ctrl) {
         if (_InterlockedExchangeAdd((volatile long*)&ctrl->useCount, -1) == 1) {
             (*(void (**)(void*))(*(char**)ctrl + 0))(ctrl);

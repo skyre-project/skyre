@@ -40,15 +40,6 @@ static_assert(sizeof(Struct_140dc0d70_posPtr) == 0x8, "Struct_140dc0d70_posPtr l
 }
 
 namespace {
-// Struct_140dc0d70_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dc0d70_sub {
-    unsigned char _pad_0[0x18];
-    void* namePath;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dc0d70_sub) == 0x20, "Struct_140dc0d70_sub layout");
-}
-
-namespace {
 struct Obj {
     char pad[0x10];
     int refCount;
@@ -102,11 +93,11 @@ extern "C" int sub_140dc0d70(int* mouseState /* src: GUESS (low) */, GASEnvironm
 
     EventPayload ev;
     if (targetCharacter) {
-        Struct_140dc0d70_sub* sub = (Struct_140dc0d70_sub*)targetCharacter->pNameHandle;
+        GFxCharacterHandle* sub = targetCharacter->pNameHandle;
         if (!sub) {
-            sub = (Struct_140dc0d70_sub*)GFxASCharacter_CreateCharacterHandle(targetCharacter);
+            sub = GFxASCharacter_CreateCharacterHandle(targetCharacter);
         }
-        Obj* obj = (Obj*)sub->namePath;
+        Obj* obj = (Obj*)sub->NamePath;
         ev.vtbl = GASMouseCtorFunction_LocalInvokeCallback_vftable;
         Obj* held = obj;
         ev.objPtr = &held;

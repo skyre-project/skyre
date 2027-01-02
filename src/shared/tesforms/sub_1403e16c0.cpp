@@ -1,6 +1,7 @@
 // name: TESQuest::LinkItemReferences  // src: GUESS (confidence: medium) (walks owner+8 list, resolves each node's key via LookupByID, RTTI-casts into node+8, called from Ini)
 // sub_1403e16c0: walks a linked list at a1+8, binds each node's form/quest RTTI cast into node+8.
 #include "types/TESQuest.h"
+#include "types/_nested.h"
 #include "types/TESFile.h"
 #include "types/TESForm.h"
 #include <windows.h>
@@ -30,15 +31,6 @@ struct Struct_1403e16c0_node {
 static_assert(sizeof(Struct_1403e16c0_node) == 0x28, "Struct_1403e16c0_node layout");
 }
 
-namespace {
-// Struct_1403e16c0_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403e16c0_cursor {
-    void* target;                        // 00  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403e16c0_cursor) == 0x10, "Struct_1403e16c0_cursor layout");
-}
-
 extern "C" long long TESCondition_InitItem(void* obj, TESForm* ctx);  // 1404a6940
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(TESForm* hdr, TESFile* ctx);  // 1401e6d00
@@ -48,10 +40,10 @@ extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420de418[];
 
 extern "C" void sub_1403e16c0(Struct_1403e16c0_owner* owner /* src: GUESS (medium) */, TESQuest* ctx /* src: GUESS (medium) */) {
-    Struct_1403e16c0_cursor* cursor = (Struct_1403e16c0_cursor*)&owner->targets;  // src: GUESS (medium) list head at owner+8
+    clib::BSSimpleList<void *>* cursor = (clib::BSSimpleList<void *>*)&owner->targets;  // src: GUESS (medium) list head at owner+8
     if (cursor) {
         do {
-            Struct_1403e16c0_node* node = (Struct_1403e16c0_node*)cursor->target;  // src: GUESS (medium) list node
+            Struct_1403e16c0_node* node = (Struct_1403e16c0_node*)cursor->item;  // src: GUESS (medium) list node
             if (node) {
                 TESCondition_InitItem(node, ctx);
                 uint32_t nodeKey = node->nodeKey;  // src: GUESS (medium) key stored at node+8
@@ -64,7 +56,7 @@ extern "C" void sub_1403e16c0(Struct_1403e16c0_owner* owner /* src: GUESS (mediu
                     *(void**)&node->nodeKey = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESQuest_TypeDescriptor, 0);
                 }
             }
-            cursor = (Struct_1403e16c0_cursor*)cursor->next;
+            cursor = cursor->next;
         } while (cursor);
     }
 }

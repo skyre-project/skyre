@@ -75,13 +75,6 @@ struct NiAVObject;
 #include "types/BGSDecalManager.h"
 
 namespace {
-// Struct_1407e6850_hitBody: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407e6850_hitBody {
-    unsigned char _pad_0[0x10];
-    void* shape;  // 10  src: GUESS (medium)
-};
-}
-namespace {
 // Struct_1407e6850_collector_points_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407e6850_collector_points_el {
     unsigned char contactPoint[0x40];  // 00  src: GUESS (medium)
@@ -1656,7 +1649,7 @@ void Explosion::ApplyImpactDecals() {
                                 if ((hitBody->pad2C & 0xFFFF0000) == 0x10000) {
                                     matId = g_tes->GetLandMaterialType(posGame);
                                 } else if (*(char**)hitBody) {
-                                    void* shape = ((Struct_1407e6850_hitBody*)(*(char**)hitBody))->shape;
+                                    void* shape = ((NiObjectNET_vtbl*)(*(char**)hitBody))->GetRTTI;
                                     if (shape)
                                         matId = bhkShape_func(shape, lastKey);
                                 }

@@ -2,18 +2,11 @@
 // Layout: types/UI_image.h
 #include "polymorphic_object.h"
 #include "types/UIImageTextureSlot.h"
+#include "engine_views.h"
 #include "types/UI_image.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1415f5af0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415f5af0_ref {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415f5af0_ref) == 0xC, "Struct_1415f5af0_ref layout");
-}
 extern "C" char* GRenderer_Cxform_ctor(void* a);  // 140d6dcf0
 extern "C" unsigned long long PushMenuViewport(void*);  // 1415d3280
 extern "C" void BeginMenuDisplay();  // 1415d3460
@@ -82,10 +75,10 @@ void UI_image::sub_1415f5af0() {
             blk.v[0] = _mm_loadu_ps(&this->left);
             blk.v[1] = _mm_load_ps((float*)kVec4_0_0_1_1);
             blk.v16 = 0xFFFFFFFFu;
-            Struct_1415f5af0_ref* ref = (Struct_1415f5af0_ref*)holder->texture;  // src: GUESS (medium) refcounted object
+            CountedObject* ref = (CountedObject*)holder->texture;  // src: GUESS (medium) refcounted object
             if (ref) {
                 _InterlockedExchangeAdd((volatile long*)&ref->refCount, 1);  // hold a ref for the call
-                ref = (Struct_1415f5af0_ref*)holder->texture;
+                ref = (CountedObject*)holder->texture;
             }
             {
                 RefHold guard = {(char*)ref};  // src: GUESS (medium) releases the extra ref on scope exit

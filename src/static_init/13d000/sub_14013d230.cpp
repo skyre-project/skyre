@@ -2,6 +2,7 @@
 // sub_14013d230 (SkyrimSE.exe 1.7.104.0): std::string reserve/assign core (structure from Ghidra)
 #include <stddef.h>
 #include "public_slots.h"
+#include "msvc_std.h"
 #include "polymorphic_object.h"
 
 namespace {
@@ -11,16 +12,6 @@ struct Struct_msvc_free_block_p {
 };
 }
 
-namespace {
-// Struct_14013d230_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14013d230_s {
-    char* chars;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned char length[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char capacity[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14013d230_s) == 0x20, "Struct_14013d230_s layout");
-}
 extern "C" {
 void* memcpy(void* d, const void* s, size_t n);
 void* memmove(void* d, const void* s, size_t n);
@@ -47,14 +38,14 @@ static inline void msvc_free_block(char* p, size_t n) {
 }
 
 extern "C" void ThrowStringLengthError(void);  // 14010f150
-extern "C" void sub_14013d230(Struct_14013d230_s* s, size_t n) {
-    size_t sz = *(size_t*)&s->length;
+extern "C" void sub_14013d230(msvc::String* s, size_t n) {
+    size_t sz = *(size_t*)&s->size;
     size_t cap = *(size_t*)&s->capacity;
     if (sz > n) return;
     if (cap == n) return;
     if (cap > n) {
         if (n < 0x10 && cap >= 0x10) {
-            char* p = s->chars;
+            char* p = s->heapChars;
             memcpy(s, p, sz + 1);
             msvc_free_block(p, cap + 1);
             *(size_t*)&s->capacity = 0xf;
@@ -70,15 +61,15 @@ extern "C" void sub_14013d230(Struct_14013d230_s* s, size_t n) {
         if (ncap < t) c2 = t;
     }
     char* d = (char*)MemoryManager_AllocAligned_0ec50(c2 + 1);
-    *(size_t*)&s->length = sz;
+    *(size_t*)&s->size = sz;
     *(size_t*)&s->capacity = c2;
     if (cap >= 0x10) {
-        char* old = s->chars;
+        char* old = s->heapChars;
         memcpy(d, old, sz + 1);
         msvc_free_block(old, cap + 1);
     } else {
         memcpy(d, s, sz + 1);
     }
-    *(void**)&s->chars = d;
-    *(size_t*)&s->length = sz;
+    *(void**)&s->heapChars = d;
+    *(size_t*)&s->size = sz;
 }

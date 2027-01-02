@@ -1,23 +1,9 @@
 // PathSmootherActorWidthCast: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathSmootherActorWidthCast.h
 #include "types/PathSmootherActorWidthCast.h"
+#include "types/NavmeshPathPoint.h"
 #include "types/Struct_14120aff0.h"
 #include "skd_ints.h"
-namespace {
-// Struct_14120aff0_d: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14120aff0_d {
-    long long navMesh;                    // 00  src: GUESS (medium)
-    unsigned short triangleIndex;               // 08  src: GUESS (low)
-    unsigned char _pad_A[0x6];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-    unsigned int x;                 // 18  src: GUESS (medium)
-    unsigned int y;                 // 1C  src: GUESS (medium)
-    unsigned int z;                 // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_14120aff0_d) == 0x28, "Struct_14120aff0_d layout");
-}
 namespace {
 // Struct_14120aff0_origin: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120aff0_origin {
@@ -27,21 +13,6 @@ struct Struct_14120aff0_origin {
     float originT;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14120aff0_origin) == 0x10, "Struct_14120aff0_origin layout");
-}
-namespace {
-}
-namespace {
-// Struct_14120aff0_start: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14120aff0_start {
-    long long navMesh;                    // 00  src: GUESS (medium)
-    unsigned short triangleIndex;               // 08  src: GUESS (low)
-    unsigned char _pad_A[0xE];
-    unsigned int x;                 // 18  src: GUESS (medium)
-    unsigned int y;                 // 1C  src: GUESS (medium)
-    unsigned int z;                 // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_14120aff0_start) == 0x28, "Struct_14120aff0_start layout");
 }
 extern "C" long long CombatNavmeshSearch_WalkStraightAcrossNavmesh(long long** way, long long unused, unsigned char* walker, long long* end);
 extern "C" long long CheckArcAgainstNavMesh_0d640(void* p, void* startLoc, void* startPos, void* dirVec, void* outLoc);
@@ -74,7 +45,7 @@ struct Opaque_14120afc0_a2;
 bool PathSmootherActorWidthCast::DoubleCheckArcAgainstNavMesh(void* start__p, void* origin__p, Struct_14120aff0* dir /* src: GUESS (high) */) {
     SKD_FN(14120aff0);
     PathSmootherActorWidthCast* walker /* src: GUESS (high) */ = this;
-    Struct_14120aff0_start* start /* src: GUESS (high) */ = (Struct_14120aff0_start*)start__p;
+    NavmeshPathPoint* start /* src: GUESS (high) */ = (NavmeshPathPoint*)start__p;
     Struct_14120aff0_origin* origin /* src: GUESS (high) */ = (Struct_14120aff0_origin*)origin__p;
     Loc loc;  // src: GUESS (medium) start location copy
     float probe[4];  // src: GUESS (medium) {x,y,z,t} query point
@@ -87,12 +58,12 @@ bool PathSmootherActorWidthCast::DoubleCheckArcAgainstNavMesh(void* start__p, vo
 
     float radius = walker->radius;  // src: GUESS (medium) walker radius
     float originT = origin->originT;  // src: GUESS (medium) origin time
-    ((Struct_14120aff0_d*)loc.d)->navMesh = start->navMesh;
-    ((Struct_14120aff0_d*)loc.d)->triangleIndex = start->triangleIndex;
-    ((Struct_14120aff0_d*)loc.d)->x = start->x;
-    ((Struct_14120aff0_d*)loc.d)->y = start->y;
-    ((Struct_14120aff0_d*)loc.d)->z = start->z;
-    ((Struct_14120aff0_d*)loc.d)->unk10 = 0xFFFFFFFFu;
+    ((NavmeshPathPoint*)loc.d)->navmesh = (BSNavmesh *)(long long)start->navmesh;
+    ((NavmeshPathPoint*)loc.d)->triangleIndex = start->triangleIndex;
+    (*(unsigned int*)&((NavmeshPathPoint*)loc.d)->pos.x) = (*(unsigned int*)&start->pos.x);
+    (*(unsigned int*)&((NavmeshPathPoint*)loc.d)->pos.y) = (*(unsigned int*)&start->pos.y);
+    (*(unsigned int*)&((NavmeshPathPoint*)loc.d)->pos.z) = (*(unsigned int*)&start->pos.z);
+    ((NavmeshPathPoint*)loc.d)->edgeIndex = 0xFFFFFFFFu;
     float reach1 = (dir->unk10 == 0) ? originT - radius : originT + radius;  // src: GUESS (medium) leg 1 reach
     float x = origin->x;  // src: GUESS (high) origin x
     float y = origin->y;  // src: GUESS (high) origin y

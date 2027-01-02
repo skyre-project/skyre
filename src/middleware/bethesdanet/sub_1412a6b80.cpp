@@ -1,6 +1,7 @@
 // name: BSPlatform::MakeSteamAuthInfo  // src: GUESS (confidence: medium) (Builds a shared_ptr<SteamExternalAuthInfo> out-pair from a1's getter, releasing the old control block)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/MemoryManager.h"
+#include "types/std__Ref_count_base.h"
 #include <intrin.h>
 // Builds a shared_ptr<SteamExternalAuthInfo> out-pair from a1's getter, releasing the old control block.
 #include <windows.h>
@@ -13,16 +14,6 @@ struct Struct_1412a6b80_v6 {
     unsigned char authInfo[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412a6b80_v6) == 0x18, "Struct_1412a6b80_v6 layout");
-}
-
-namespace {
-// Struct_1412a6b80_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412a6b80_v7 {
-    char* vtbl;                        // 00  src: GUESS (medium)
-    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412a6b80_v7) == 0x10, "Struct_1412a6b80_v7 layout");
 }
 
 namespace {
@@ -64,13 +55,13 @@ extern "C" void** sub_1412a6b80(char* object /* src: GUESS (low) */, void** auth
                 authInfo = 0;
             }
             authOut[0] = &authInfo->authInfo;
-            Struct_1412a6b80_v7* controlBlock = (Struct_1412a6b80_v7*)authOut[1];
+            std__Ref_count_base* controlBlock = (std__Ref_count_base*)authOut[1];
             authOut[1] = authInfo;
             if (controlBlock) {
-                if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&controlBlock->useCount, -1) == 1) {
                     (*(void (**)(char*))(controlBlock->vtbl))((char*)controlBlock);
                     if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
-                        (*(void (**)(char*))(controlBlock->vtbl + 8))((char*)controlBlock);
+                        (*(void (**)(char*))((char *)controlBlock->vtbl + 8))((char*)controlBlock);
                 }
             }
         }

@@ -57,17 +57,6 @@ struct Struct_141206750_DAT_1420d41f8 {
 static_assert(sizeof(Struct_141206750_DAT_1420d41f8) == 0x9, "Struct_141206750_DAT_1420d41f8 layout");
 }
 
-namespace {
-// Struct_141206750_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141206750_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141206750_arr) == 0x18, "Struct_141206750_arr layout");
-}
-
 // Opaque_141206750_lastNode: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141206750_lastNode;
 
@@ -413,7 +402,7 @@ int BSPathBuilder::AddNodesFromNavMesh(float* start, float* goal, unsigned int a
                 }
             } else if (done) {
                 if ((*(unsigned char*)&this->request->searchParameters.flags >> 2) & 1) {
-                    Struct_141206750_arr* arr = (Struct_141206750_arr*)&pr->pathNodes;  // src: GUESS (medium) (node array {data, capacity, size})
+                    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&pr->pathNodes;  // src: GUESS (medium) (node array {data, capacity, size})
                     for (unsigned i = 0; i < C.size; ++i) {  // src: GUESS (high) (loop counter)
                         Struct_141206750_rec* rec = (Struct_141206750_rec*)(C.data + ((unsigned long long)i << 5));  // src: GUESS (medium) (triangle record)
                         unsigned long long tri = BSNavmesh_QNavmeshInfo(rec->navmesh);  // src: GUESS (low) (triangle handle)
@@ -427,7 +416,7 @@ int BSPathBuilder::AddNodesFromNavMesh(float* start, float* goal, unsigned int a
                         Functor f;  // src: GUESS (medium) (node array allocator)
                         f.vtbl = vtbl_1417e16e8;
                         f.array = arr;
-                        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, &f, arr->capacity, 0x48);  // src: GUESS (medium) (new node index)
+                        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, &f, arr->capacity, 0x48);  // src: GUESS (medium) (new node index)
                         f.vtbl = vtbl_1417e1408;
                         if (idx != 0xffffffffu) {
                             Loc tmp2;  // src: GUESS (low) (scratch location)

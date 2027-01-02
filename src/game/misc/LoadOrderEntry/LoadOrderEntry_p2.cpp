@@ -2,6 +2,7 @@
 // Layout: types/LoadOrderEntry.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with LoadOrderEntry.cpp.
 #include "types/UIImageTextureSlot.h"
+#include "msvc_std.h"
 #include "types/Struct_1415fff20.h"
 #include "types/UIMenuListNode.h"
 #include "types/UI_image3.h"
@@ -15,15 +16,6 @@
 #include <stddef.h>
 #include "free_global_block.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141601360_nameSrc: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141601360_nameSrc {
-    unsigned char _pad_0[0x18];
-    unsigned long long capacity;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141601360_nameSrc) == 0x20, "Struct_141601360_nameSrc layout");
-}
 
 namespace {
 // Struct_141601360_data: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -119,7 +111,7 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
     this->ownsContent = 0;
 
     char* nameChars = (char*)nameSrc;  // src: GUESS (medium) inline or heap chars of name
-    if (((Struct_141601360_nameSrc*)nameSrc)->capacity >= 0x10)
+    if (((msvc::String*)nameSrc)->capacity >= 0x10)
         nameChars = *(char**)nameSrc;
     u64 nameLen = suffixLen;  // src: GUESS (medium) length counter
     do ++nameLen;

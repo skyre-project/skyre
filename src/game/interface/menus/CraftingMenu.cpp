@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BSVirtualKeyboardDevice.h"
+#include "types/BSHandleRefObject.h"
 #include "types/BSUIMessageData.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxMovieView.h"
@@ -45,14 +46,6 @@ struct Struct_RelGuard_ref {
 }
 
 namespace {
-// Struct_1409161c0_furnitureRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1409161c0_furnitureRef {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1409161c0_v8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409161c0_v8 {
     unsigned char _pad_0[0x10];
@@ -61,15 +54,6 @@ struct Struct_1409161c0_v8 {
     long long unk18;  // 18
 };
 static_assert(sizeof(Struct_1409161c0_v8) == 0x20, "Struct_1409161c0_v8 layout");
-}
-
-namespace {
-// Struct_1409161c0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409161c0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1409161c0_unk20) == 0x10, "Struct_1409161c0_unk20 layout");
 }
 
 namespace {
@@ -98,15 +82,6 @@ struct Struct_1409161c0_handler {
     unsigned char _pad_E1[0x7];
 };
 static_assert(sizeof(Struct_1409161c0_handler) == 0xE8, "Struct_1409161c0_handler layout");
-}
-
-namespace {
-// Struct_1409161c0_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409161c0_heldRef {
-    unsigned char _pad_0[0x20];
-    Struct_1409161c0_unk20* unk20;  // 20
-};
-static_assert(sizeof(Struct_1409161c0_heldRef) == 0x28, "Struct_1409161c0_heldRef layout");
 }
 
 namespace {
@@ -322,15 +297,15 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
         } else {
             result = 1;
             AIProcess* process = (AIProcess*)(*(char**)&g_pPlayer->currentProcess);  // src: GUESS (medium)
-            Struct_1409161c0_heldRef* heldRef = 0;  // src: GUESS (medium)
-            Struct_1409161c0_heldRef* savedRef = 0;  // src: GUESS (medium)
+            TESObjectREFR* heldRef = 0;  // src: GUESS (medium)
+            TESObjectREFR* savedRef = 0;  // src: GUESS (medium)
             if (process) {
                 int furnitureHandle;
-                Struct_1409161c0_heldRef* furnitureRef;
+                TESObjectREFR* furnitureRef;
                 Opaque_1409161c0_v13* occupiedFurniture = (Opaque_1409161c0_v13*)AIProcess_GetOccupiedFurniture(process, (unsigned*)&furnitureHandle);
                 furnitureRef = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)occupiedFurniture, (char**)&furnitureRef);
-                TESObjectREFR* refObj = (TESObjectREFR*)furnitureRef;  // src: GUESS (medium)
+                TESObjectREFR* refObj = furnitureRef;  // src: GUESS (medium)
                 if (refObj) {
                     if (TESObjectREFR_IsFurniture_ffa40((char*)refObj)) {
                         char** handlerSlot = (char**)&refObj->data;  // src: GUESS (medium)
@@ -338,7 +313,7 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                         if (handler) {
                             if (handler->benchType) {
                                 _InterlockedIncrement((volatile long*)&refObj->_refCount);
-                                refObj = (TESObjectREFR*)furnitureRef;
+                                refObj = furnitureRef;
                                 heldRef = furnitureRef;
                                 savedRef = furnitureRef;
                                 if (this->uiMovie) {
@@ -465,8 +440,8 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                     heldRef = savedRef;
                 }
             }
-            if (heldRef && (_InterlockedDecrement((volatile long*)&((Struct_1409161c0_furnitureRef*)heldRef)->refCount[0]) & 0x3ff) == 0)
-                ((NiRefObject*)&heldRef->unk20)->DeleteThis();
+            if (heldRef && (_InterlockedDecrement((volatile long*)&((unsigned char*)&heldRef->_refCount)[0]) & 0x3ff) == 0)
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*heldRef))->DeleteThis();
         }
     } else {
         Struct_1409161c0_msgData* msgData = (Struct_1409161c0_msgData*)*(char**)&msg->data;  // src: GUESS (medium)

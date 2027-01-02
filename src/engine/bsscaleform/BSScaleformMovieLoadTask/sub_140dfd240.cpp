@@ -1,13 +1,6 @@
 // name: BSTScatterTable::Insert  // src: GUESS (confidence: medium) (chained scatter table with grow-on-load, free-slot probe, refcounted value insert; folder class does)
 #include "skd_ints.h"
-
-namespace {
-// Struct_140dfd240_unk00: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
-struct Struct_140dfd240_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140dfd240_base_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -16,15 +9,6 @@ struct Struct_140dfd240_base_el {
     unsigned long long nextSlot;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dfd240_base_el) == 0x18, "Struct_140dfd240_base_el layout");
-}
-
-namespace {
-// Struct_140dfd240_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dfd240_base_2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dfd240_base_2) == 0x10, "Struct_140dfd240_base_2 layout");
 }
 
 namespace {
@@ -62,17 +46,17 @@ extern "C" int* sub_140dfd240(Struct_140dfd240_table* table /* src: GUESS (mediu
     u64 newcnt = 8;  // src: GUESS (medium) initial capacity
     bool grow = true;  // src: GUESS (medium) first insert always grows
     if (hdr) {
-        u64 mask = ((Struct_140dfd240_unk00*)hdr)->sizeMask;  // src: GUESS (medium) bucket mask
+        u64 mask = ((GHashSetBase__TableType*)hdr)->SizeMask;  // src: GUESS (medium) bucket mask
         grow = 5ULL * hdr[0] > 4 * mask + 4;  // src: GUESS (medium) load-factor check
         newcnt = 2 * mask + 2;
     }
     if (grow)
         BSTHashMap_Resize_00b00(table, ctx, newcnt);
 
-    Struct_140dfd240_base_2* base = (Struct_140dfd240_base_2*)table->hdr;  // src: GUESS (medium) bucket array base
-    u64 idx = base->sizeMask & hash;  // src: GUESS (medium) bucket index
+    GHashSetBase__TableType* base = (GHashSetBase__TableType*)table->hdr;  // src: GUESS (medium) bucket array base
+    u64 idx = base->SizeMask & hash;  // src: GUESS (medium) bucket index
     ++*(u64*)base;
-    base = (Struct_140dfd240_base_2*)table->hdr;
+    base = (GHashSetBase__TableType*)table->hdr;
     Struct_140dfd240_freeSlot* slot = (Struct_140dfd240_freeSlot*)((Struct_140dfd240_base_el*)base)[idx].unk00;  // src: GUESS (medium) slot for idx
     u64 cur = slot->probe;  // src: GUESS (medium) slot key/state
     void* inserted;  // src: GUESS (medium) returned value pointer
@@ -87,7 +71,7 @@ extern "C" int* sub_140dfd240(Struct_140dfd240_table* table /* src: GUESS (mediu
     } else {
         u64 probe = idx;  // src: GUESS (medium) free-slot search index
         do {
-            probe = base->sizeMask & (probe + 1);
+            probe = base->SizeMask & (probe + 1);
         } while (((Struct_140dfd240_base_el*)base)[probe].nextSlot != 0xFFFFFFFFFFFFFFFEULL);
         Struct_140dfd240_freeSlot* freeSlot = (Struct_140dfd240_freeSlot*)((Struct_140dfd240_base_el*)base)[probe].unk00;  // src: GUESS (medium) free slot
         u64 chain = slot->index;  // src: GUESS (medium) chain link of slot

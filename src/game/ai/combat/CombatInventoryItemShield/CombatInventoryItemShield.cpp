@@ -33,15 +33,6 @@ struct Struct_RelGuard_p {
 };
 }
 
-namespace {
-// Struct_14082dcd0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14082dcd0_obj {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14082dcd0_obj) == 0xC0, "Struct_14082dcd0_obj layout");
-}
-
 extern "C" char DAT_141947728[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 namespace {
@@ -132,16 +123,16 @@ float CombatInventoryItemShield::CalculateScore(void* apCombatController /* name
     char* out = 0;  // src: GUESS (medium) resolved object returned by the handle lookup
     RefGuard g;  // src: GUESS (medium) keeps the resolved object alive until return
     g.p = 0;
-    Struct_14082dcd0_obj* obj;  // src: GUESS (medium) target object for the getter call
+    Actor* obj;  // src: GUESS (medium) target object for the getter call
     if (h.id) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h.id, &out);
         g.p = out;
-        obj = (Struct_14082dcd0_obj*)out;
+        obj = (Actor*)out;
     } else {
-        obj = (Struct_14082dcd0_obj*)h.ptr;
+        obj = (Actor*)h.ptr;
     }
     float scale = (float)(*(unsigned short*)&base->armorRating) * 0.01f;  // src: GUESS (medium) u16 field scaled by 1%
-    ActorValueOwner* o = (ActorValueOwner*)&obj->actorValueOwner;  // src: GUESS (medium) embedded sub-object holding the getter vtable
+    ActorValueOwner* o = &static_cast<ActorValueOwner&>(*obj);  // src: GUESS (medium) embedded sub-object holding the getter vtable
     float r = o->GetActorValue(9);  // src: GUESS (low) raw getter result
     return r * scale * 0.01f;
 }
@@ -274,7 +265,7 @@ float CombatInventoryItemShield::CalculateScore(CombatController* self, TESObjec
     }
     RelGuard tempRelease = {tempRef};  // src: GUESS (medium) scope guard releasing the temp ref
     float scale = (float)*(unsigned short*)&controller->armorRating * 0.01f;  // src: GUESS (medium) scale percent from controller
-    ActorValueOwner* subObj = (ActorValueOwner*)&static_cast<ActorValueOwner&>(*target);  // src: GUESS (medium) sub-object at +0xB8
+    ActorValueOwner* subObj = &static_cast<ActorValueOwner&>(*target);  // src: GUESS (medium) sub-object at +0xB8
     float rawValue = subObj->GetActorValue(9);  // src: GUESS (medium) vfunc +8 result
     return (rawValue * scale) * 0.01f;
 }

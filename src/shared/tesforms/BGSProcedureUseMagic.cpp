@@ -1,6 +1,7 @@
 // BGSProcedureUseMagic: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureUseMagic.h
 #include "types/BGSAIWorldLocationRefRadius.h"
+#include "types/BGSProcedureUseMagicExecState.h"
 #include "types/BGSProcessContext.h"
 #include "types/BSRandom.h"
 #include "types/IAIWorldLocation.h"
@@ -14,14 +15,6 @@
 #include <stdint.h>
 #include "types/BGSPackageDataList.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14048edf0_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14048edf0_arContext {
-    unsigned char _pad_0[0xF8];
-    long long currentProcess;  // F8  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_14048efa0_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -42,15 +35,6 @@ struct Struct_14048edf0_statA {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14048edf0_statA) == 0x18, "Struct_14048edf0_statA layout");
-}
-
-namespace {
-// Struct_14048ef20_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14048ef20_inner {
-    unsigned char _pad_0[0x20];
-    void* location;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14048ef20_inner) == 0x28, "Struct_14048ef20_inner layout");
 }
 
 namespace {
@@ -91,7 +75,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 long long BGSProcedureUseMagic::InitExecState(long long** arContext /* name src: FO4_PDB */) {
     SKD_FN(14048edf0);
     long long returnValue = (long long)*arContext;  // src: GUESS (medium) holds the return value
-    if (((Struct_14048edf0_arContext*)(**arContext))->currentProcess) {
+    if (((Actor*)(**arContext))->currentProcess) {
         Struct_14048edf0_rec* rec = (Struct_14048edf0_rec*)arContext[1];  // src: GUESS (low) record slot pair at ctx+8
         IAIWorldLocation* proc = (IAIWorldLocation*)rec->proc;  // src: GUESS (low) cached dispatch object [retyped proc -> BGSAIWorldLocationPointRadius: GUESS (confidence: medium), read off the code]
         if (!proc || ((returnValue = proc->IsValid()), !(unsigned char)returnValue)) {
@@ -132,15 +116,15 @@ long long BGSProcedureUseMagic::InitExecState(long long** arContext /* name src:
 }
 
 // the child is there and its vtable slot 0x90 says yes
-static __forceinline bool HasReadyChild(Struct_14048ef20_inner* inner) {
-    return inner->location && (*(unsigned char (**)(void*))(*(char**)inner->location + 0x90))(inner->location);
+static __forceinline bool HasReadyChild(BGSProcedureUseMagicExecState* inner) {
+    return inner->location && (*(unsigned char (**)(void*))(*(char**)inner->location + 0x90))((void *)inner->location);
 }
 
 // sub_14048ef20  name: BGSProcedureUseMagic::InitActorLocation  // src: LE_MAP (?InitActorLocation@BGSProcedureUseMagic@@UBEXAAVBGSProcessContext@@AAVBGSVisitProceduresInitActorLocation@@@Z, matched by vtable slot 0xa of BGSProcedureUseMagic)
 // body: MUDCRAB (skyrim/ai/BGSProcedureUseMagic_48ef20.cpp)
 void BGSProcedureUseMagic::InitActorLocation(Struct_14048ef20* arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */) {
     SKD_FN(14048ef20);
-    Struct_14048ef20_inner* inner = (Struct_14048ef20_inner*)arContext->execState;  // src: GUESS (medium) (pointer read from source+8, used as holder of +0x20 child)
+    BGSProcedureUseMagicExecState* inner = (BGSProcedureUseMagicExecState*)arContext->execState;  // src: GUESS (medium) (pointer read from source+8, used as holder of +0x20 child)
     // run InitExecState once first if the child is missing or not ready
     if (!HasReadyChild(inner)) {
         ((void (*)(void*, void*))(*(const BGSProcedureUseMagic_vtbl**)this)->InitExecState)(this, arContext);

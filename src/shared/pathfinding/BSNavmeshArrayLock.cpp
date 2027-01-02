@@ -1,18 +1,11 @@
 // BSNavmeshArrayLock: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSNavmeshArrayLock.h
 #include "types/BSNavmeshArrayLock.h"
+#include "types/BSNavmeshInfo.h"
 #include "polymorphic_object.h"
 #include "field_vcall_ref_lock_dyn_cast.h"
 #include "skd_ints.h"
 #include "ref28_spin_guards.h"
-namespace {
-// Struct_1411ead60_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411ead60_obj {
-    unsigned char _pad_0[0x28];
-    void* navmesh;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411ead60_obj) == 0x30, "Struct_1411ead60_obj layout");
-}
 namespace {
 // Struct_1411ead60_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ead60_src {
@@ -55,11 +48,11 @@ int* BSNavmeshArrayLock::Construct_1411ead60(void* src__p) {
         long long off = 0;  // byte offset into src data / dest slots  // src: GUESS (medium)
         u64 cnt = n;  // src.count  // src: GUESS (high)
         do {
-            Struct_1411ead60_obj* obj = (Struct_1411ead60_obj*)*(char**)(off + src->infos);  // src.data[i]  // src: GUESS (medium)
+            BSNavmeshInfo* obj = (BSNavmeshInfo*)*(char**)(off + src->infos);  // src.data[i]  // src: GUESS (medium)
             if (obj != 0) {
                 char* slots = (char*)&self->navmeshes;  // inline storage  // src: GUESS (medium)
                 if (-1 < *(int*)self) slots = self->navmeshes;  // heap storage when capacity sign bit clear
-                long long* np = (long long*)obj->navmesh;  // refcounted pointer of source object  // src: GUESS (medium)
+                long long* np = (long long*)obj->navMesh;  // refcounted pointer of source object  // src: GUESS (medium)
                 if (np != 0) IncRef(np);
                 long long* old = *(long long**)(off + slots);  // existing slot value  // src: GUESS (medium)
                 if (np != old) {

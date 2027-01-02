@@ -1,19 +1,11 @@
 // name: HUDMenu::ShowHUD  // src: LE_MAP (matched by reading the code, confidence: high: sends the show message to the HUD menu; LE map order after PrepHudForHide's group, before ShowArrowCount)
 // TLS tag-scoped one-time init (sets TLS+0x768 = 0x46 for the call), then forwards to sub_1401b47f0.
 #include "types/UIMessageQueue.h"
+#include "tls_block.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140935710_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140935710_base {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-};
-static_assert(sizeof(Struct_140935710_base) == 0x76C, "Struct_140935710_base layout");
-}
 
 extern "C" char* BSTArrayBase_ctor(void* a /* src: GUESS (low) */);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a /* src: GUESS (low) */);  // 140ce0cb0
@@ -40,7 +32,7 @@ struct TagScope {
 }
 
 extern "C" void sub_140935710() {
-    Struct_140935710_base* base = (Struct_140935710_base*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
+    ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope tag((unsigned*)&base->memContext, 0x46);  // src: GUESS (medium) (TLS slot scoped to this call)
     if (g_UIMessageQueue_QueueLocationMessage_ptr == 0) {
         g_UIMessageQueue_QueueLocationMessage_ptr = &g_HelpMessageManager;

@@ -1,6 +1,8 @@
 // name: BShkbAnimationGraph::DestroyGeneratorOutputs  // src: GUESS (confidence: medium) (destroys the two generator outputs and sets them to null)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/hkbBehaviorGraph.h"
+#include "types/hkaSkeleton.h"
+#include "types/hkaRagdollInstance.h"
 #include "types/BShkbAnimationGraph.h"
 #include "global_names.h"  // global names
 #include "types/Struct_140bcab40.h"
@@ -10,14 +12,6 @@ namespace {
 struct Struct_140bcc4b0_unk50 {
     unsigned char _pad_0[0x20];
     long long characterData;  // 20  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140bcc4b0_unk30: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140bcc4b0_unk30 {
-    unsigned char _pad_0[0x40];
-    long long skeleton;  // 40  src: GUESS (medium)
 };
 }
 
@@ -62,14 +56,6 @@ struct Struct_140bcc4b0_x20 {
     int trackCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x2C];
     int handIkCount;  // 60  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140bcc4b0_x40: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140bcc4b0_x40 {
-    unsigned char _pad_0[0x30];
-    int poseCount;  // 30  src: GUESS (medium)
 };
 }
 
@@ -143,7 +129,7 @@ extern "C" void sub_140bcc4b0(BShkbAnimationGraph* self) {
     int numPoses;
     if (self->characterInstance.unk30 && hkbRagdollDriver_getRagdoll((long long)self->characterInstance.unk30)) {
         if (self->characterInstance.unk30)
-            numPoses = ((Struct_140bcc4b0_x40*)(((Struct_140bcc4b0_unk30*)(hkbRagdollDriver_getRagdoll((long long)self->characterInstance.unk30)))->skeleton))->poseCount;
+            numPoses = ((hkaRagdollInstance*)(hkbRagdollDriver_getRagdoll((long long)self->characterInstance.unk30)))->skeleton->bones.size;
         else
             numPoses = ((Struct_140bcc4b0_x40_b*)(*(long long*)0x40))->poseCount;
     } else {

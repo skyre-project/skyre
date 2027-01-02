@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureUseMagic.cpp.
 #include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
+#include "types/BSFixedString.h"
 #include "types/BGSProcessParams.h"
 #include "types/SpellItem.h"
 #include "slot_call.h"
@@ -44,15 +45,6 @@ struct Struct_14048f1d0_it {
     char* entryObject;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14048f1d0_it) == 0x10, "Struct_14048f1d0_it layout");
-}
-
-namespace {
-// Struct_14048f1d0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14048f1d0_ref {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14048f1d0_ref) == 0x1B, "Struct_14048f1d0_ref layout");
 }
 
 // Opaque_14048f1d0_fac: an object the code only passes on; src: SHAPE (class not known)
@@ -174,8 +166,6 @@ struct ActionDataBuf {
 }
 // Opaque_14048f0f0_creatorSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14048f0f0_creatorSlot;
-// Opaque_14048f0f0_useMagicKey: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14048f0f0_useMagicKey;
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s) throw(...);  // 140eb0f90
 extern "C" void BSFixedString_MoveAssign(void* dst, void* src) throw(...);  // 140eb1250
 extern "C" char DAT_1431ec9e8[];
@@ -500,7 +490,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext* ctx /* src: GUESS (hig
                         do
                             ++it;
                         while ((char*)it < end && !it->entryObject);
-                        Struct_14048f1d0_ref* ref = nullptr;
+                        TESForm* ref = nullptr;
                         BSPointerHandleManagerInterface_GetSmartPointer(&h, (char**)&ref);
                         Actor* other = (Actor*)(ref->formType == 0x3E ? (char*)ref : nullptr);
                         if (other && (char*)other != ((char*)actor) && (char*)other != tref && !((other->formFlags >> 0xB) & 1) &&
@@ -657,7 +647,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext* ctx /* src: GUESS (hig
                 actor->SetLookAtTarget(target + 0x54, fCombatAngleTolerance * kFloat_0p01745329, kFloat_1_copy10, kFloat_1_copy10);
                 proc->AimAtTarget(actor, (TESObjectREFR*)target, 0, ((Struct_14048f1d0_DAT_1420a0668*)Setting_fAIUseMagicToleranceDegrees)->settingValue * kFloat_0p01745329);
             }
-            if (((Struct_14048f1d0_ref*)target)->formType == 0x3E) {
+            if (((TESForm*)target)->formType == 0x3E) {
                 _InterlockedIncrement((volatile long*)(target + 0x28));
                 retTarget = target;
                 haveTarget = true;
@@ -685,7 +675,7 @@ void BGSProcedureUseMagic::InitSDM() {
     SKD_FN(14048f0f0);
     {
         FS tmp;  // src: GUESS (low)
-        Opaque_14048f0f0_useMagicKey* useMagicKey = (Opaque_14048f0f0_useMagicKey*)BSFixedString_ctor_b0f90(&tmp, "UseMagic");  // src: GUESS (medium)
+        BSFixedString* useMagicKey = (BSFixedString*)BSFixedString_ctor_b0f90(&tmp, "UseMagic");  // src: GUESS (medium)
         BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureUseMagicParamTypes_ProcedureTypeName, useMagicKey);
     }
     // per-thread slot lookup; guard is re-checked per thread before registering

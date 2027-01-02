@@ -2,17 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Acquires refcounted handles from a1 (+0x10, +0x30), calls sub_140d38650, releases the handles, then calls sub_140cf3270 on v3.
 #include "types/GASFnCall.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/GFxASCharacter.h"
 #include <windows.h>
-
-namespace {
-// Struct_140d5f9b0_a: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d5f9b0_a {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d5f9b0_a) == 0x14, "Struct_140d5f9b0_a layout");
-}
 
 // GFxASCharacter in sub_140d5f9b0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
@@ -25,7 +17,7 @@ extern "C" char GRefCountNTSImpl_Release(void* self);  // 140cf3270
 namespace {
 struct Hold {
     long long a;
-    Struct_140d5f9b0_a* b;
+    GRefCountBaseGC_323* b;
     unsigned char f;
 };
 }
@@ -44,9 +36,9 @@ extern "C" char sub_140d5f9b0(GASFnCall* fnCall) {
     char r = GFxASCharacter_SetProtoToPrototypeOf(targetSprite, psrcObj);
     if ((h.f & 2) == 0) {
         if (h.a) {
-            int unk10 = ((Struct_140d5f9b0_a*)h.a)->refCount;
+            int unk10 = ((GRefCountBaseGC_323*)h.a)->RefCount;
             if ((unk10 & 0x3FFFFFF) != 0) {
-                ((Struct_140d5f9b0_a*)h.a)->refCount = unk10 - 1;
+                ((GRefCountBaseGC_323*)h.a)->RefCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)h.a);
             }
         }
@@ -54,9 +46,9 @@ extern "C" char sub_140d5f9b0(GASFnCall* fnCall) {
     h.a = 0;
     if ((h.f & 1) == 0) {
         if (h.b) {
-            int unk10 = h.b->refCount;
+            int unk10 = h.b->RefCount;
             if ((unk10 & 0x3FFFFFF) != 0) {
-                h.b->refCount = unk10 - 1;
+                h.b->RefCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)h.b);
             }
         }

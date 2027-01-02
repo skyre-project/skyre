@@ -14,35 +14,28 @@ struct Struct_140258f80_child {
 static_assert(sizeof(Struct_140258f80_child) == 0x10, "Struct_140258f80_child layout");
 }
 
-namespace {
-// Struct_140258f80_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140258f80_list {
-    void* unk00;                        // 00
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140258f80_list) == 0x10, "Struct_140258f80_list layout");
-}
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
 #include "call_noexcept.h"
+#include "types/_nested.h"
 
-extern "C" void sub_140258f80(Struct_140258f80_list* list /* src: GUESS (medium) */) throw(...) {
-    Struct_140258f80_list* node = (Struct_140258f80_list*)list->next;  // src: GUESS (medium)
+extern "C" void sub_140258f80(clib::BSSimpleList<void *>* list /* src: GUESS (medium) */) throw(...) {
+    clib::BSSimpleList<void *>* node = list->next;  // src: GUESS (medium)
     void** nextLink = 0;  // src: GUESS (low)
     if (node) {
         do {
-            nextLink = &node->next;
-            node = (Struct_140258f80_list*)node->next;
+            nextLink = (void **)&node->next;
+            node = node->next;
             *nextLink = 0;
             Struct_140258f80_child* child = (Struct_140258f80_child*)list->next;  // src: GUESS (medium)
             if (child) {
-                CallNoexcept(sub_140258f80, (Struct_140258f80_list*)child);
+                CallNoexcept(sub_140258f80, (clib::BSSimpleList<void *>*)child);
                 CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
             list->next = node;
         } while (node);
-        list->unk00 = 0;
+        list->item = 0;
     } else {
-        list->unk00 = 0;
+        list->item = 0;
     }
 }

@@ -19,16 +19,6 @@ struct Struct_140ba9390_elem {
 static_assert(sizeof(Struct_140ba9390_elem) == 0xA0, "Struct_140ba9390_elem layout");
 }
 
-namespace {
-// Struct_140ba9390_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ba9390_vtbl {
-    unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ba9390_vtbl) == 0x28, "Struct_140ba9390_vtbl layout");
-}
-
 // hkpSerializedAgentNnEntry in sub_140ba9390: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 struct hkpSaveContactPointsUtil__SavePointsInput;  // src: HAVOK_SDK (no layout known, the code only passes it on)
@@ -70,8 +60,8 @@ extern "C" void sub_140ba9390(hkpSaveContactPointsUtil__SavePointsInput* saveIn 
     int allocBytes;
     if (count > 0) {
         allocBytes = count * 8;
-        Struct_140ba9390_vtbl* vtbl = (Struct_140ba9390_vtbl*)hkContainerHeapAllocator_s_alloc;
-        data = (*(uint64_t* (**)(void*, int*))vtbl->unk18)(&hkContainerHeapAllocator_s_alloc, &allocBytes);
+        hkMemoryAllocator_vtbl* vtbl = (hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc;
+        data = (*(uint64_t* (**)(void*, int*))&vtbl->bufAlloc)(&hkContainerHeapAllocator_s_alloc, &allocBytes);
         arr.data = data;
         arr.capacityAndFlags = allocBytes / 8;
     }
@@ -144,8 +134,8 @@ extern "C" void sub_140ba9390(hkpSaveContactPointsUtil__SavePointsInput* saveIn 
     int32_t capFlags = arr.capacityAndFlags;
     arr.size = 0;
     if (capFlags >= 0) {
-        Struct_140ba9390_vtbl* vtbl = (Struct_140ba9390_vtbl*)hkContainerHeapAllocator_s_alloc;
-        (*(void (**)(void*, uint64_t*, uint32_t))vtbl->unk20)(
+        hkMemoryAllocator_vtbl* vtbl = (hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc;
+        (*(void (**)(void*, uint64_t*, uint32_t))&vtbl->bufFree)(
             &hkContainerHeapAllocator_s_alloc, arr.data, (capFlags & 0x3FFFFFFF) << 3);
     }
 }

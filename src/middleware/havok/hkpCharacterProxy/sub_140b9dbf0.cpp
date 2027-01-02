@@ -12,17 +12,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140b9dbf0_v5_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b9dbf0_v5_2 {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b9dbf0_v5_2) == 0x58, "Struct_140b9dbf0_v5_2 layout");
-}
-
 extern "C" void* vtbl_141867190[];
 extern "C" float DAT_141867468;
 extern "C" void* DAT_1420bce08[];
@@ -66,8 +55,8 @@ extern "C" __int64 sub_140b9dbf0(hkpCharacterProxy* self, bhkCharacterPointColle
     input.f20 = (unsigned long long)collisionInput->convexListFilter;
     input.f28 = collisionInput->createPredictiveAgents;
     input.f30 = *(__m128*)&collisionInput->aabb32Info;
-    input.f40 = *(__m128*)((Struct_140b9dbf0_v5_2*)collisionInput)->unk40;
-    __m128 tolerance = *(__m128*)((Struct_140b9dbf0_v5_2*)collisionInput)->unk50;
+    input.f40 = *(__m128*)&collisionInput->aabb32Info.bitOffsetHigh;
+    __m128 tolerance = *(__m128*)&collisionInput->aabb32Info.bitScale;
     float tolerancePlus = self->keepContactTolerance + self->keepDistance;
     input.f50 = tolerance;
     input.f10 = input.f10 + tolerancePlus;

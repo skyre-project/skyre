@@ -7,10 +7,8 @@
 //   larger ones a 32-bit table (12-bit hash).  Hash = low bits of (u64 at ip * 0xCF1BBCDCBB) >> n.
 // Returns the compressed size, or 0 for oversized input / output overflow.
 #include <string.h>
+#include "types/Script.h"
 #include <intrin.h>
-
-// Opaque_1415aeea0_state: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1415aeea0_state;
 
 extern "C" unsigned long long CountMatchingBytes(const unsigned char* pIn, const unsigned char* pMatch,
                                                  const unsigned char* pInLimit);  // LZ4_count
@@ -221,7 +219,7 @@ last_literals: {
 
 }  // namespace
 
-extern "C" int sub_1415b0a70(Opaque_1415aeea0_state* state, const unsigned char* src, unsigned char* dst, int inputSize,
+extern "C" int sub_1415b0a70(Script* state, const unsigned char* src, unsigned char* dst, int inputSize,
                              int maxOutputSize, int acceleration) {
     memset(state, 0, 0x4020);
     if (acceleration < 1)

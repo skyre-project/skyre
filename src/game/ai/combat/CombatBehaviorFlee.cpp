@@ -1,6 +1,7 @@
 // CombatBehaviorFlee: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFlee.h
 #include "types/CombatBehaviorFlee.h"
+#include "engine_views.h"
 #include "types/TESObjectREFR.h"
 #include "types/CombatPath.h"
 #include "types/NiRefObject.h"
@@ -11,24 +12,6 @@
 #include <new>
 #include "types/BGSSaveGameBuffer.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_1408a08c0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408a08c0_ptr {
-    unsigned char _pad_0[0x54];
-    float posX;                        // 54  src: GUESS (medium)
-    float posY;                        // 58  src: GUESS (medium)
-    float posZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408a08c0_ptr) == 0x60, "Struct_1408a08c0_ptr layout");
-}
-namespace {
-// Struct_1408a08c0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408a08c0_obj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408a08c0_obj) == 0x10, "Struct_1408a08c0_obj layout");
-}
 namespace {
 // Struct_1408a08c0_node1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a08c0_node1 {
@@ -206,9 +189,9 @@ void CombatBehaviorFlee::Enter() {
         CombatBehaviorThread_Ascend(tls_currentThread);
     } else {
         float totalDist = baseRadius + sqrtf(distSq);
-        float x = ((Struct_1408a08c0_ptr*)ref2.ptr)->posX;
-        float y = ((Struct_1408a08c0_ptr*)ref2.ptr)->posY;
-        float z = ((Struct_1408a08c0_ptr*)ref2.ptr)->posZ;
+        float x = ((TESObjectREFR*)ref2.ptr)->data.location.x;
+        float y = ((TESObjectREFR*)ref2.ptr)->data.location.y;
+        float z = ((TESObjectREFR*)ref2.ptr)->data.location.z;
 
         union {
             __m128i vec;
@@ -231,7 +214,7 @@ void CombatBehaviorFlee::Enter() {
         NiRefObject* oldObj = (NiRefObject*)this->path;  // src: GUESS (confidence: low) (read off the code: oldObj -> NiRefObject)
         if (oldObj != (NiRefObject*)obj) {
             if (obj) {
-                _InterlockedIncrement((volatile long*)((Struct_1408a08c0_obj*)obj)->refCount);
+                _InterlockedIncrement((volatile long*)&((CountedObject*)obj)->refCount);
             }
             this->path = obj;
             if (oldObj) {

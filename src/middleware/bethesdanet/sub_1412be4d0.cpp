@@ -3,24 +3,9 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412be4d0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412be4d0_c {
-    unsigned char _pad_0[0xC];
-    int weakCount;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412be4d0_c) == 0x10, "Struct_1412be4d0_c layout");
-}
-
-namespace {
-// Struct_1412be4d0_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412be4d0_ctrl {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412be4d0_ctrl) == 0x10, "Struct_1412be4d0_ctrl layout");
-}
+#include "types/_nested.h"
+#include "types/std__Ref_count_base.h"
+#include "engine_views.h"
 
 namespace {
 // Struct_1412be4d0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -55,17 +40,6 @@ struct Struct_1412be4d0_obj {
     unsigned char requestIds[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412be4d0_obj) == 0x68, "Struct_1412be4d0_obj layout");
-}
-
-namespace {
-// Struct_1412be4d0_subArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412be4d0_subArr {
-    char* items;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412be4d0_subArr) == 0x18, "Struct_1412be4d0_subArr layout");
 }
 
 namespace {
@@ -142,7 +116,7 @@ extern "C" uint64_t sub_1412be4d0(Struct_1412be4d0_a1* owner /* src: GUESS (low)
         BSPlatform_BNet_ContentQuery_Make((uint64_t*)&sp, (long long)&fnCopy, 4, 0, query);
 
         unsigned int idx = 0;
-        Struct_1412be4d0_ctrl* ctrl = (Struct_1412be4d0_ctrl*)sp.ctrl;
+        CountedObject* ctrl = (CountedObject*)sp.ctrl;
         Struct_1412be4d0_obj* obj = sp.ptr;
         char* curA2 = query;
 
@@ -157,12 +131,12 @@ extern "C" uint64_t sub_1412be4d0(Struct_1412be4d0_a1* owner /* src: GUESS (low)
             unsigned int count = arr.size;
             if (count) {
                 unsigned int j = 0;
-                Struct_1412be4d0_subArr* subArr = (Struct_1412be4d0_subArr*)&obj->requestIds;
+                clib::BSTArray<void>* subArr = (clib::BSTArray<void>*)&obj->requestIds;
                 uint64_t* lastSlot = &obj->lastRequestId;
                 do {
                     if (ctrl) {
                         _InterlockedIncrement((volatile long*)&ctrl->refCount);
-                        ctrl = (Struct_1412be4d0_ctrl*)sp.ctrl;
+                        ctrl = (CountedObject*)sp.ctrl;
                         obj = sp.ptr;
                     }
 
@@ -183,10 +157,10 @@ extern "C" uint64_t sub_1412be4d0(Struct_1412be4d0_a1* owner /* src: GUESS (low)
                     IAllocatorFunctor functor;
                     functor.vtbl = vtbl_1417e16e8;
                     functor.data = subArr;
-                    unsigned int slot = BSTArrayBase_AddUninitialized((unsigned int*)&subArr->count, &functor, subArr->capacity, 8u);
+                    unsigned int slot = BSTArrayBase_AddUninitialized((unsigned int*)&subArr->size, &functor, subArr->capacity, 8u);
                     functor.vtbl = vtbl_1417e1408;
                     if (slot != 0xFFFFFFFFu) {
-                        ((uint64_t*)(subArr->items))[slot] = h;
+                        ((uint64_t*)(subArr->data))[slot] = h;
                     }
                     *lastSlot = h;
                     ++j;
@@ -217,7 +191,7 @@ extern "C" uint64_t sub_1412be4d0(Struct_1412be4d0_a1* owner /* src: GUESS (low)
         result = obj->lastRequestId;
         if (ctrl) {
             if (_InterlockedExchangeAdd((volatile long*)&ctrl->refCount, -1) == 1) {
-                Struct_1412be4d0_c* c = (Struct_1412be4d0_c*)sp.ctrl;
+                std__Ref_count_base* c = (std__Ref_count_base*)sp.ctrl;
                 (*(void (**)(char*))(*(char**)c + 0x0))((char*)c);
                 if (_InterlockedExchangeAdd((volatile long*)&c->weakCount, -1) == 1) {
                     (*(void (**)(char*))(*(char**)sp.ctrl + 0x8))(sp.ctrl);

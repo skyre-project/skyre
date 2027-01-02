@@ -2,15 +2,8 @@
 // sub_140de0620: object dtor (vtable fixups, base dtors, optional free via MM vtbl[0x60] or sized delete)
 #include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
+#include "polymorphic_object.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140de0620_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140de0620_sub {
-    void* vtbl;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140de0620_sub) == 0x8, "Struct_140de0620_sub layout");
-}
 
 namespace {
 // Struct_140de0620_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -37,8 +30,8 @@ extern "C" void* sub_140de0620(Struct_140de0620_self* objectBase /* src: GUESS (
     Struct_140de0620_self* self = objectBase;
     self->vtbl = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable_20;
-    Struct_140de0620_sub* sub = (Struct_140de0620_sub*)&self->prototypeBase;
-    sub->vtbl = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable_108;
+    PolymorphicObject* sub = (PolymorphicObject*)&self->prototypeBase;
+    (*(void **)sub) = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable_108;
     GASPrototypeBase_dtor((Rec*)sub);
     self->vtbl = GASGlowFilterObject_vftable;
     self->unk20 = GASGlowFilterObject_vftable_GASObjectInterface;

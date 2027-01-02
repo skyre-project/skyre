@@ -1,6 +1,8 @@
 // name: hkpCapsuleTriangleAgent::getPenetrations  // src: HAVOK_SDK (vtable slot 0x3 of hkpCapsuleTriangleAgent, declared by hkpCollisionAgent: void getPenetrations(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdBodyPairCollector* collector))
 // Captures a TtCapsTriangle profiling scope, transforms two row sets with SSE, calls sub_140c94b90, then closes the scope.
 #include "types/hkpCollisionInput.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkpCdBody.h"
 #include "types/hkpCapsuleTriangleAgent.h"
 #include <windows.h>
@@ -17,50 +19,6 @@ struct Struct_140c85500_base {
 static_assert(sizeof(Struct_140c85500_base) == 0x24, "Struct_140c85500_base layout");
 }
 
-namespace {
-// Struct_140c85500_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c85500_cur {
-    unsigned long long timerName;           // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c85500_cur) == 0x18, "Struct_140c85500_cur layout");
-}
-
-namespace {
-// Struct_140c85500_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c85500_cur2 {
-    unsigned long long timerName;           // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c85500_cur2) == 0x18, "Struct_140c85500_cur2 layout");
-}
-
-namespace {
-// Struct_140c85500_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c85500_v2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c85500_v2) == 0x20, "Struct_140c85500_v2 layout");
-}
-
-namespace {
-// Struct_140c85500_value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c85500_value {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c85500_value) == 0x20, "Struct_140c85500_value layout");
-}
-
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_141a1a6f0[];
 extern "C" char DAT_1419c09c0[];
@@ -69,12 +27,12 @@ extern "C" void hkCollideCapsuleUtilCapsVsTri(void*, float, void*, float, void*,
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c85500(hkpCapsuleTriangleAgent* agent /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, __m128** bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, long long output /* src: GUESS (medium) */) {
-    Struct_140c85500_value* value = (Struct_140c85500_value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c85500_cur* cur = (Struct_140c85500_cur*)value->streamCursor;
-    if ((unsigned long long)cur < value->streamEnd) {
-        cur->timerName = (unsigned long long)str_TtCapsTriangle;
+    hkMonitorStream* value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)value->end;
+    if ((unsigned long long)cur < ((unsigned long long)value->capacityMinusPadding)) {
+        cur->name = (const char *)(unsigned long long)str_TtCapsTriangle;
         cur->timeStamp = __rdtsc();
-        value->streamCursor = (unsigned long long)&cur->nextCommand;
+        value->end = (char *)(unsigned long long)&cur->next;
     }
 
     __m128* src = (__m128*)bodyA->motion;
@@ -119,14 +77,14 @@ extern "C" void* sub_140c85500(hkpCapsuleTriangleAgent* agent /* src: GUESS (med
         (*(void (**)(long long, long long*, __m128**))(*(long long*)output + 8))(output, (long long*)bodyA, bodyB);
     }
 
-    Struct_140c85500_v2* endTls = (Struct_140c85500_v2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c85500_cur2* cur2 = (Struct_140c85500_cur2*)endTls->streamCursor;
+    hkMonitorStream* endTls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur2 = (hkMonitorStream__TimerCommand*)endTls->end;
     void* result = endTls;
-    if ((unsigned long long)cur2 < endTls->streamEnd) {
-        cur2->timerName = (unsigned long long)str_Et;
+    if ((unsigned long long)cur2 < ((unsigned long long)endTls->capacityMinusPadding)) {
+        cur2->name = (const char *)(unsigned long long)str_Et;
         result = (void*)__rdtsc();
         cur2->timeStamp = (unsigned int)(unsigned long long)result;
-        endTls->streamCursor = (unsigned long long)&cur2->nextCommand;
+        endTls->end = (char *)(unsigned long long)&cur2->next;
     }
     return result;
 }

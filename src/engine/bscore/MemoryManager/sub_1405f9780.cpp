@@ -1,19 +1,11 @@
 // name: CreationListRequestResponse::Create  // src: GUESS (confidence: medium) (builds ref-counted response object, hands shared_ptr pair to sub_1405f7ea0)
 // Builds a CreationListRequestResponse ref-counted object and hands a shared_ptr pair to sub_1405f7ea0.
 #include "types/Struct_1405fbd30.h"
+#include "types/BNETRequester.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_1405f9780_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f9780_owner {
-    unsigned char _pad_0[0x48];
-    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f9780_owner) == 0x50, "Struct_1405f9780_owner layout");
-}
 
 namespace {
 // Struct_1405f9780_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -81,7 +73,7 @@ struct RefGuard {
 };
 }
 
-extern "C" void sub_1405f9780(Struct_1405f9780_owner* owner /* src: GUESS (low) */, int flags /* src: GUESS (low) */,
+extern "C" void sub_1405f9780(BNETRequester* owner /* src: GUESS (low) */, int flags /* src: GUESS (low) */,
                               Struct_1405f9780_srcDesc* srcDesc /* src: GUESS (medium) */, Struct_1405fbd30* srcData /* src: GUESS (low) */) {
     RefGuard g;
     const char* defaultName = str_Empty_19;  // src: GUESS (medium) (fallback name string)

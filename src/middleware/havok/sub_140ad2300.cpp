@@ -15,6 +15,8 @@
 // The pose is a stack hkaPose built on the thread's LIFO allocator: {skeleton, local[n], model[n], flags[n],
 // syncFlags, floats[f]}; flags bit0 = local dirty, bit1 = model dirty, bit2 = internal propagate mark.
 #include "types/hkLifoAllocator.h"
+#include "types/hkbFootIkDriverInfoLeg.h"
+#include "types/hkbCharacterSetup.h"
 #include "types/Struct_140bb8930.h"
 #include "types/RagdollContactModifierHolder.h"
 #include "types/Struct_140ad4560.h"
@@ -124,16 +126,6 @@ struct Struct_140ad2300_a3 {
 }
 
 namespace {
-// Struct_140ad2300_x50: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_140ad2300_x50 {
-    unsigned char _pad_0[0x20];
-    char* animationSkeleton;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x18];
-    char* characterData;  // 40  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140ad2300_out: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ad2300_out {
     unsigned char _pad_0[0x20];
@@ -215,16 +207,6 @@ struct Struct_140ad2300_unk10_el {
     unsigned char _pad_28[0x8];
 };
 static_assert(sizeof(Struct_140ad2300_unk10_el) == 0x30, "Struct_140ad2300_unk10_el layout");
-}
-
-namespace {
-// Struct_140ad2300_unk10_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ad2300_unk10_el_2 {
-    unsigned char unk00[0x50];          // 00  src: SHAPE (embedded object: address only)
-    short ankleBone;                        // 50  src: GUESS (medium)
-    unsigned char _pad_52[0xE];
-};
-static_assert(sizeof(Struct_140ad2300_unk10_el_2) == 0x60, "Struct_140ad2300_unk10_el_2 layout");
 }
 
 namespace {
@@ -614,7 +596,7 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
 
     void* holder;  // v343
     hkStringPtr_ctor_a76c0(&holder);
-    if (hkbFootIkDriverInfo_isValid(legs, ((Struct_140ad2300_x50*)(((Struct_140ad2300_unk00_b*)modifier->character)->setup))->animationSkeleton, &holder)) {
+    if (hkbFootIkDriverInfo_isValid(legs, ((hkbCharacterSetup*)(((Struct_140ad2300_unk00_b*)modifier->character)->setup))->animationSkeleton, &holder)) {
         if (((Struct_140ad2300_a3*)(*output))->trackCount > 0xb && !(0.0f >= ((Struct_140ad2300_a3*)(*output))->footIkWeight)) {
             void* ray = 0;
             char* rc = *(char**)BSIFootIkRaycastInterfaceDB_pInstanceS;
@@ -672,7 +654,7 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             }
 
             unsigned char keepLocal = self->unk48;  // v24 (bl)
-            Struct_140bb8930* skel = (Struct_140bb8930*)((Struct_140ad2300_x50*)(((Struct_140ad2300_unk00_b*)modifier->character)->setup))->animationSkeleton;  // v335
+            Struct_140bb8930* skel = (Struct_140bb8930*)((hkbCharacterSetup*)(((Struct_140ad2300_unk00_b*)modifier->character)->setup))->animationSkeleton;  // v335
             if (!keepLocal) {
                 int cap = self->unk1C & 0x3fffffff;
                 if (cap < (int)nLegs) {
@@ -771,7 +753,7 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             if ((int)nLegs > 0) {
                 __m128* dst = (__m128*)&ank->scale;
                 for (long long k = 0; k < nL; ++k) {
-                    short b = ((Struct_140ad2300_unk10_el_2*)legs->legs)[k].ankleBone;
+                    short b = ((hkbFootIkDriverInfoLeg*)legs->legs)[k].ankleIndex;
                     QsT* m = ModelBone(&pose, b);
                     dst[-2] = m->t;
                     dst[-1] = m->q;
@@ -807,7 +789,7 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             for (long long k = 0; k < nL; ++k) {
                 __m128* src = (__m128*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)ank)[k];
                 Struct_140ad2300_st* st = &((Struct_140ad2300_st*)self->legs)[k];  // per-leg state (v94)
-                Struct_140ad2300_leg* leg = (Struct_140ad2300_leg*)((Struct_140ad2300_unk10_el_2*)legs->legs)[k].unk00;  // leg setup (v96)
+                Struct_140ad2300_leg* leg = (Struct_140ad2300_leg*)&((hkbFootIkDriverInfoLeg*)legs->legs)[k].prevAnkleRotLS;  // leg setup (v96)
                 in.ankle[0] = src[0];
                 in.ankle[1] = src[1];
                 in.ankle[2] = src[2];

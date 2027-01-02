@@ -2,6 +2,7 @@
 // Layout: types/TaskQueueInterface.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TaskQueueInterface.cpp.
 #include "types/TaskQueueInterface.h"
+#include "types/BSHandleRefObject.h"
 #include "task_msg_ref28_spin_guard.h"
 #include "types/Actor.h"
 #include "types/TESObjectREFR.h"
@@ -36,14 +37,6 @@ struct Struct_140668b90_obj {
 static_assert(sizeof(Struct_140668b90_obj) == 0x2C, "Struct_140668b90_obj layout");
 }
 struct MemoryManager;
-namespace {
-// Struct_140669610_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140669610_obj {
-    unsigned char _pad_0[0x20];
-    unsigned char targetHandle[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140669610_obj) == 0x28, "Struct_140669610_obj layout");
-}
 extern "C" void* HitData_ctor(void*, const void*);  // 1407ef890
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, void*);  // 14017ed00
 // 14017ed00
@@ -118,11 +111,11 @@ void TaskQueueInterface::QueueRemoveDecal(int value /* src: GUESS (low) */, unsi
 void TaskQueueInterface::QueueWeaponKillForce(void* obj__p) {
     SKD_FN(140669610);
     void* queue /* src: GUESS (low) */ = this;
-    Struct_140669610_obj* obj /* src: GUESS (low) */ = (Struct_140669610_obj*)obj__p;
+    TESObjectREFR* obj /* src: GUESS (low) */ = (TESObjectREFR*)obj__p;
     Msg msg;  // src: GUESS (medium) message wrapper sent to the queue
     msg.type = 0x5c;
     *(Obj90**)&((Struct_140669610_msg*)(&msg))->hitData = new Obj90(obj);
-    unsigned formId = *(unsigned int*)&obj->targetHandle;  // src: GUESS (medium) id read from obj+0x20
+    unsigned formId = *(unsigned int*)&static_cast<BSHandleRefObject&>(*obj);  // src: GUESS (medium) id read from obj+0x20
     char* raw = 0;  // src: GUESS (low) pointer resolved from formId
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&formId, &raw);
     RefP28 rawGuard(raw);  // src: GUESS (low) RAII holder that keeps raw alive

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BSGeometry.h"
+#include "types/hkpMoppCachedShapeMediator.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkpShapeContainer.h"
 #include "types/hkReferencedObject.h"
@@ -48,15 +49,6 @@ struct Struct_ListShape_tlsSlot_b {
 }
 
 namespace {
-// Struct_1410b4e40_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410b4e40_shape {
-    unsigned char _pad_0[0x20];
-    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b4e40_shape) == 0x28, "Struct_1410b4e40_shape layout");
-}
-
-namespace {
 // Struct_1410b4580_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b4580_unk00 {
     unsigned char _pad_0[0x20];
@@ -88,15 +80,6 @@ struct Struct_1410b4e40_ctorArgs {
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1410b4e40_ctorArgs) == 0x28, "Struct_1410b4e40_ctorArgs layout");
-}
-
-namespace {
-// Struct_1410b5310_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410b5310_refObj {
-    unsigned char _pad_0[0x20];
-    char* shapeContainer;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b5310_refObj) == 0x28, "Struct_1410b5310_refObj layout");
 }
 
 namespace {
@@ -290,14 +273,6 @@ struct Struct_1410b5490_data_el {
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_1410b5490_data_el) == 0x20, "Struct_1410b5490_data_el layout");
-}
-namespace {
-// Struct_1410b5490_iter: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410b5490_iter {
-    unsigned char _pad_0[0x20];
-    void* shapeContainer;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b5490_iter) == 0x28, "Struct_1410b5490_iter layout");
 }
 namespace {
 struct ArrData_1410b5490 {
@@ -611,7 +586,7 @@ void bhkListShape::Init_1410b4e40(char* ctorArgs /* src: GUESS (low) */) {
     char* children = ((Struct_1410b4e40_ctorArgs*)ctorArgs)->children;  // src: GUESS (medium)
     int64_t count = ((Struct_1410b4e40_ctorArgs*)ctorArgs)->childCount;  // src: GUESS (medium)
 
-    Struct_1410b4e40_shape* shape = (Struct_1410b4e40_shape*)new ListShape(children, (int)count);  // src: GUESS (medium)
+    hkpMoppCachedShapeMediator* shape = (hkpMoppCachedShapeMediator*)new ListShape(children, (int)count);  // src: GUESS (medium)
     hkpShapeContainer* container = (hkpShapeContainer*)&shape->shapeContainer;  // src: GUESS (medium)
     unsigned int key = ((unsigned int (*)(char*))(*(const hkpShapeContainer_vtbl**)container)->getFirstKey)((char*)container);  // src: GUESS (low)
 
@@ -746,9 +721,9 @@ unsigned int bhkListShape::QSubMaterial(unsigned int index /* src: GUESS (medium
     SKD_FN(1410b5310);
     unsigned char buf[520];  // src: GUESS (low) scratch buffer passed to the lookup
     unsigned int fallback = this->materialID;  // src: GUESS (medium) returned when no sub-entry matches
-    Struct_1410b5310_refObj* refObj = (Struct_1410b5310_refObj*)this->referencedObject;  // src: GUESS (medium) referenced object used as lookup owner
-    if (index < ((hkpListShape*)refObj)->childInfo.size) {
-        hkpShape* entry = (hkpShape*)((void* (*)(void*, unsigned int, void*))(*(const hkpShapeContainer_vtbl**)&refObj->shapeContainer)->getChildShape)(&refObj->shapeContainer, index, buf);  // src: GUESS (medium) entry returned by indexed lookup; class: GUESS (confidence: medium) (read, not recorded)
+    hkpListShape* refObj = (hkpListShape*)this->referencedObject;  // src: GUESS (medium) referenced object used as lookup owner
+    if (index < refObj->childInfo.size) {
+        hkpShape* entry = (hkpShape*)((void* (*)(void*, unsigned int, void*))(*(const hkpShapeContainer_vtbl**)&static_cast<hkpShapeContainer&>(*refObj))->getChildShape)((char **)&static_cast<hkpShapeContainer&>(*refObj), index, buf);  // src: GUESS (medium) entry returned by indexed lookup; class: GUESS (confidence: medium) (read, not recorded)
         if (entry != 0) {
             bhkShape* child = (bhkShape*)entry->userData;  // src: GUESS (medium) sub-object held by entry
             if (child != 0) {
@@ -854,7 +829,7 @@ void bhkListShape::BuildChildArrays(Struct_1410b5490* out /* src: GUESS (medium)
     }
     out->unk20 = count;
 
-    Struct_1410b5490_iter* iter = (Struct_1410b5490_iter*)self->referencedObject;  // src: GUESS (medium)
+    hkpMoppCachedShapeMediator* iter = (hkpMoppCachedShapeMediator*)self->referencedObject;  // src: GUESS (medium)
     unsigned iterHandle;  // src: GUESS (medium)
     if (iter)
         iterHandle = ((unsigned int (*)(void*))(*(const hkpShapeContainer_vtbl**)&iter->shapeContainer)->getFirstKey)(&iter->shapeContainer);
@@ -866,12 +841,12 @@ void bhkListShape::BuildChildArrays(Struct_1410b5490* out /* src: GUESS (medium)
             hkpListShape* src = (hkpListShape*)self->referencedObject;  // src: GUESS (medium)
             long long srcEntry = src ? ((Struct_1410b5490_data_el*)src->childInfo.data)[(long long)(int)index].shape : 0;  // src: GUESS (medium)
             (*(long long**)data8)[(int)index] = srcEntry;
-            Struct_1410b5490_iter* src2 = (Struct_1410b5490_iter*)self->referencedObject;  // src: GUESS (medium)
+            hkpMoppCachedShapeMediator* src2 = (hkpMoppCachedShapeMediator*)self->referencedObject;  // src: GUESS (medium)
             unsigned iterValue = 0;  // src: GUESS (medium)
             if (src2)
                 iterValue = ((unsigned int (*)(void*, unsigned int))(*(const hkpShapeContainer_vtbl**)&src2->shapeContainer)->getCollisionFilterInfo)(&src2->shapeContainer, iterHandle);
             (*(unsigned**)data4)[(int)index] = iterValue;
-            Struct_1410b5490_iter* src3 = (Struct_1410b5490_iter*)self->referencedObject;  // src: GUESS (medium)
+            hkpMoppCachedShapeMediator* src3 = (hkpMoppCachedShapeMediator*)self->referencedObject;  // src: GUESS (medium)
             if (src3)
                 iterHandle = ((unsigned int (*)(void*, unsigned int))(*(const hkpShapeContainer_vtbl**)&src3->shapeContainer)->getNextKey)(&src3->shapeContainer, iterHandle);
             else

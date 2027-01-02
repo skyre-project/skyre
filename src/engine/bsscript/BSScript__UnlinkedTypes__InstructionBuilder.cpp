@@ -1,6 +1,7 @@
 // BSScript__UnlinkedTypes__InstructionBuilder: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__UnlinkedTypes__InstructionBuilder.h
 #include "types/BSScript__UnlinkedTypes__InstructionBuilder.h"
+#include "types/BSScript__ByteCode__Argument.h"
 #include "types/BSScript__UnlinkedTypes__InstructionStream.h"
 #include "types/Struct_1414d8fc0.h"
 #include "pex7_common.h"
@@ -30,8 +31,6 @@ struct Struct_1414d8fc0_pending {
 };
 static_assert(sizeof(Struct_1414d8fc0_pending) == 0x28, "Struct_1414d8fc0_pending layout");
 }
-// Opaque_1414d8fc0_pending: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414d8fc0_pending;
 extern "C" void BSScript_UnlinkedTypes_InstructionBuilder_RevertAllArguments(void* cursor);
 extern "C" void InstructionStream_AppendArg(void* cursor, void* value);
 extern "C" void BSTArray_Value_Destroy(void* arr);
@@ -100,7 +99,7 @@ void BSScript__UnlinkedTypes__InstructionBuilder::Destruct_1414d8fc0() {
     if (active) {
         if (self->mayBePropertyCall) {
             self->mayBePropertyCall = 0;
-            Opaque_1414d8fc0_pending* pendingHolder = (Opaque_1414d8fc0_pending*)*(void**)&self->pendingArguments;  // src: GUESS (medium) (+0x28 pending array)
+            BSScript__ByteCode__Argument* pendingHolder = (BSScript__ByteCode__Argument*)*(void**)&self->pendingArguments;  // src: GUESS (medium) (+0x28 pending array)
             FS fname;
             BSFixedString_ctor_b1040(&fname.h, InputEvent_QUserEvent_7eed0());
             BSScript_ByteCode_Argument_GetStringLiteral(pendingHolder, &fname.h);

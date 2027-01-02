@@ -44,15 +44,6 @@
 #include "singletons.h"
 
 namespace {
-// Struct_140a0b230_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a0b230_threadData {
-    unsigned char _pad_0[0x768];
-    unsigned int allocTag;  // 768  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a0b230_threadData) == 0x76C, "Struct_140a0b230_threadData layout");
-}
-
-namespace {
 // Struct_140a0b4c0_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a0b4c0_tlsData {
     unsigned int tlsValue;  // 00  src: GUESS (medium)
@@ -141,8 +132,8 @@ NativeFunction0* NativeFunction0::Construct_140a0b230(const char* name, const ch
     (*(void**)this) = BSScript_NativeFunction0_Actor_int_vftable_2;
     ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TEB->ThreadLocalStoragePointer)
     *(long long*)&this->stub = storedValue;
-    Struct_140a0b230_threadData* threadData = (Struct_140a0b230_threadData*)tlsBlocks[tlsIndex];  // src: GUESS (medium) (per-thread data block)
-    unsigned* flagWord = &threadData->allocTag;  // src: GUESS (medium) (flag word temporarily set to 3)
+    ModuleTlsBlock* threadData = tlsBlocks[tlsIndex];  // src: GUESS (medium) (per-thread data block)
+    unsigned* flagWord = &threadData->memContext;  // src: GUESS (medium) (flag word temporarily set to 3)
     unsigned savedFlag = *flagWord;  // src: GUESS (medium) (value restored after the write)
     volatile unsigned long long flagValue = 0;  // src: GUESS (low) (scratch holding the 3 written through volatile)
     *(volatile unsigned*)&flagValue = 3;

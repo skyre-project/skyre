@@ -2,6 +2,8 @@
 // Layout: types/RagdollStartHandler.h
 #include "polymorphic_object.h"
 #include "types/IAnimationGraphManagerHolder.h"
+#include "tls_block.h"
+#include "engine_views.h"
 #include "types/_nested.h"
 #include "types/bhkCharRigidBodyController.h"
 #include "types/Actor.h"
@@ -18,24 +20,7 @@ struct Struct_1407ce940_a1_el {
 };
 }
 
-namespace {
-// Struct_1407ce940_refHolder: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407ce940_refHolder {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 struct Actor;
-
-namespace {
-// Struct_1407ce940_threadState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407ce940_threadState {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-    unsigned char _pad_76C[0x4];
-};
-static_assert(sizeof(Struct_1407ce940_threadState) == 0x770, "Struct_1407ce940_threadState layout");
-}
 
 namespace {
 // Struct_1407ce940_entryList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -79,7 +64,7 @@ char RagdollStartHandler::executeHandler(Actor* actor /* src: GUESS (high) */) {
     if (static_cast<IAnimationGraphManagerHolder&>(*actor).GetAnimationGraphManagerImpl(&refHolder)) {
         Struct_1407ce940_entryList* entryList = (Struct_1407ce940_entryList*)refHolder;  // src: GUESS (low) object whose +0x48 array is walked
         char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium) TLS block base
-        Struct_1407ce940_threadState* threadState = (Struct_1407ce940_threadState*)*ARRAY_ELEMENT(char*, tlsBase, (unsigned long long)g_tls_index);  // src: GUESS (low) per-thread state block
+        ModuleTlsBlock* threadState = (ModuleTlsBlock*)*ARRAY_ELEMENT(char*, tlsBase, (unsigned long long)g_tls_index);  // src: GUESS (low) per-thread state block
         unsigned int savedTlsField = threadState->memContext;  // src: GUESS (low) saved value restored below
         threadState->memContext = 0x3A;  // marks current state while the walk runs
         BSAutoLock_BSSpinLock_ctor(guard, (void*)((long long)entryList + 0xA0));
@@ -109,7 +94,7 @@ char RagdollStartHandler::executeHandler(Actor* actor /* src: GUESS (high) */) {
         }
         threadState->memContext = savedTlsField;
     }
-    if (refHolder && _InterlockedExchangeAdd((volatile long*)&((Struct_1407ce940_refHolder*)refHolder)->refCount[0], -1) == 1)
+    if (refHolder && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)refHolder)->refCount)[0], -1) == 1)
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);
     actor->boolFlags &= ~0x20000000u;
     if (TaskQueueInterface_ShouldUseTaskQueue()) {

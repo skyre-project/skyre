@@ -3,6 +3,7 @@
 // "Possible causes" text, else an empty one) and returns that text when it is non-empty.
 // retail runs it before the main menu. From the bytes.
 #include "global_names.h"  // global names
+#include "types/bnet__Request.h"
 
 namespace {
 // Struct_141424bb0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -13,19 +14,11 @@ struct Struct_141424bb0_o {
 static_assert(sizeof(Struct_141424bb0_o) == 0x2C8, "Struct_141424bb0_o layout");
 }
 
-namespace {
-// Struct_141424bb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141424bb0_self {
-    unsigned char _pad_0[0x23028];
-    char* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141424bb0_self) == 0x23030, "Struct_141424bb0_self layout");
-}
 extern "C" char DAT_141b13a68[];
 extern "C" char DAT_141b58020[];
 extern "C" void* bnet_Request_GetDefaultErrorMessage();  // 1413d67b0
 
-extern "C" void* sub_141424bb0(Struct_141424bb0_self* self, int code) {
+extern "C" void* sub_141424bb0(bnet__Request* self, int code) {
     char* msg = code == 0x190 ? str_PossibleCausesMissingRequestParameters : str_Empty_19;
     if (*msg) return msg;
     Struct_141424bb0_o* o = (Struct_141424bb0_o*)self->callback;

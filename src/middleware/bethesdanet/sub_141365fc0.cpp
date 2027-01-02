@@ -2,19 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds the /ugcmods/v2/content/ request object (keep_binaries query, Accept header) and releases arg refcount.
 #include "types/Struct_14134b2f0.h"
+#include "types/std__Ref_count_base.h"
 #include <intrin.h>
 #include <string.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141365fc0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141365fc0_v12 {
-    char* vtbl;                        // 00  src: GUESS (medium)
-    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141365fc0_v12) == 0x10, "Struct_141365fc0_v12 layout");
-}
 
 namespace {
 // Struct_141365fc0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -55,7 +46,7 @@ extern "C" void* sub_141365fc0(Struct_14134b2f0* rbx, unsigned long long* shared
     unsigned long long copy[2];
     wchar_t* acceptType;
     volatile long* rc;
-    Struct_141365fc0_v12* controlBlock;
+    std__Ref_count_base* controlBlock;
 
     Struct_141365fc0_v8* url = (Struct_141365fc0_v8*)bnet_Url_ctor((char*)urlStorage, str_ugcmodsV2Content_7);
     bnet_Url_AppendPath((char*)urlStorage, (const char*)_mm_cvtsi128_si64(specCopy));
@@ -106,14 +97,14 @@ extern "C" void* sub_141365fc0(Struct_14134b2f0* rbx, unsigned long long* shared
     bnet_Request_AddSessionToken(rbx, copy, 0);
     bnet_Request_AddHeader_d4050(rbx, str_ApplicationJson);
 
-    controlBlock = (Struct_141365fc0_v12*)sharedSession[1];
+    controlBlock = (std__Ref_count_base*)sharedSession[1];
     if (controlBlock) {
-        rc = (volatile long*)&controlBlock->refCount;
+        rc = (volatile long*)&controlBlock->useCount;
         if (_InterlockedExchangeAdd(rc, -1) == 1) {
             (*(void (**)(char*))(controlBlock->vtbl))((char*)controlBlock);
             rc = (volatile long*)&controlBlock->weakCount;
             if (_InterlockedExchangeAdd(rc, -1) == 1)
-                (*(void (**)(char*))(controlBlock->vtbl + 8))((char*)controlBlock);
+                (*(void (**)(char*))((char *)controlBlock->vtbl + 8))((char*)controlBlock);
         }
     }
     return rbx;

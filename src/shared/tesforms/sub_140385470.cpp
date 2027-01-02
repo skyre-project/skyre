@@ -1,6 +1,7 @@
 // name: BSSimpleList<TESQuestStageItem *>::RemoveAll  // src: GUESS (confidence: medium) (unlinks and frees every node, optional callback, clears head; used on the quest log list)
 #include <windows.h>
 #include "skd_ints.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_140385470_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -27,21 +28,12 @@ struct Struct_140385470_child {
 static_assert(sizeof(Struct_140385470_child) == 0x10, "Struct_140385470_child layout");
 }
 
-namespace {
-// Struct_140385470_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140385470_list {
-    void* unk00;                        // 00
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140385470_list) == 0x10, "Struct_140385470_list layout");
-}
-
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 #include "call_noexcept.h"
 
-extern "C" void sub_140385470(Struct_140385470_list* list /* src: GUESS (medium) */, void* (*callback /* src: GUESS (medium) */)(void*, unsigned long long), unsigned long long arg /* src: GUESS (low) */) throw(...);
+extern "C" void sub_140385470(clib::BSSimpleList<void *>* list /* src: GUESS (medium) */, void* (*callback /* src: GUESS (medium) */)(void*, unsigned long long), unsigned long long arg /* src: GUESS (low) */) throw(...);
 
-extern "C" void sub_140385470(Struct_140385470_list* list /* src: GUESS (medium) */, void* (*callback /* src: GUESS (medium) */)(void*, unsigned long long), u64 arg /* src: GUESS (low) */) throw(...) {
+extern "C" void sub_140385470(clib::BSSimpleList<void *>* list /* src: GUESS (medium) */, void* (*callback /* src: GUESS (medium) */)(void*, unsigned long long), u64 arg /* src: GUESS (low) */) throw(...) {
     Struct_140385470_cur* cur = (Struct_140385470_cur*)list->next;  // src: GUESS (medium)
     if (cur) {
         do {
@@ -50,19 +42,19 @@ extern "C" void sub_140385470(Struct_140385470_list* list /* src: GUESS (medium)
             cur = (Struct_140385470_cur*)*node;
             *node = 0;
             if (callback) {
-                callback(list->next, arg);
+                callback((void *)list->next, arg);
             } else {
                 // no callback: recursively clear the child list and free it
                 Struct_140385470_child* child = (Struct_140385470_child*)list->next;  // src: GUESS (medium)
                 if (child) {
-                    CallNoexcept(sub_140385470, (Struct_140385470_list*)child, nullptr, 0);
+                    CallNoexcept(sub_140385470, (clib::BSSimpleList<void *>*)child, nullptr, 0);
                     operator_delete_sized(child, 0x10);
                 }
             }
-            list->next = cur;
+            list->next = (clib::BSSimpleList<void *> *)cur;
         } while (cur);
-        list->unk00 = 0;
+        list->item = 0;
     } else {
-        list->unk00 = 0;
+        list->item = 0;
     }
 }

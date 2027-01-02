@@ -1,19 +1,8 @@
 // name: BSTArray<BSTSmartPointer>::SetSize  // src: GUESS (confidence: high) (resize refcounted 16-byte-entry array to n (release on 0, grow/shrink otherwise))
 // sub_1412731c0: resize refcounted 16-byte-entry array to n (release on 0, grow/shrink otherwise)
 #include <windows.h>
+#include "types/_nested.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1412731c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412731c0_a1 {
-    char* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1412731c0_a1) == 0x18, "Struct_1412731c0_a1 layout");
-}
 
 namespace {
 // Struct_1412731c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -31,17 +20,17 @@ extern "C" void BSTArray_DestroyItems_72850(void* arr, unsigned newN, unsigned c
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1412731c0(Struct_1412731c0_self* self, unsigned n) {
-    Struct_1412731c0_a1* pointerArray = (Struct_1412731c0_a1*)self;
+    clib::BSTArray<void>* pointerArray = (clib::BSTArray<void>*)self;
     bool r = true;
     unsigned cnt;
     unsigned cap;
     volatile long** p;
     volatile long* o;
     if (n == 0) {
-        if (pointerArray->entries) {
-            cnt = pointerArray->count;
+        if (pointerArray->data) {
+            cnt = pointerArray->size;
             if (cnt) {
-                p = (volatile long**)(pointerArray->entries + 8);
+                p = (volatile long**)((char *)pointerArray->data + 8);
                 do {
                     o = *p;
                     if (o) {
@@ -57,7 +46,7 @@ extern "C" bool sub_1412731c0(Struct_1412731c0_self* self, unsigned n) {
         }
         goto store;
     }
-    cnt = pointerArray->count;
+    cnt = pointerArray->size;
     if (n == cnt) {
         r = true;
         goto store;
@@ -80,6 +69,6 @@ extern "C" bool sub_1412731c0(Struct_1412731c0_self* self, unsigned n) {
 grow_tail:
     ZeroFillPairRange(pointerArray, cnt, n - cnt);
 store:
-    pointerArray->count = n;
+    pointerArray->size = n;
     return r;
 }

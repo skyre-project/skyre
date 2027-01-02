@@ -3,6 +3,7 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESObjectCELL.cpp.
 #include "mem_context.h"
 #include "types/BGSSaveLoadGame.h"
+#include "types/BSHandleRefObject.h"
 #include "types/_nested.h"
 #include "types/TESRegionObjectList.h"
 #include "types/NiNode.h"
@@ -359,25 +360,6 @@ typedef uint64_t u64;
 extern "C" int sub_1402d24c0(u64** iterCtx /* src: GUESS (medium) */, u64* entry /* src: GUESS (medium) */);
 extern "C" float ExtraDataList_GetNorthRotation(void* self);  // 14016e440
 namespace {
-// Struct_1402cacc0_innerNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402cacc0_innerNode {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1402cacc0_innerNode) == 0x128, "Struct_1402cacc0_innerNode layout");
-}
-namespace {
-// Struct_1402cacc0_node3D: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402cacc0_node3D {
-    unsigned char _pad_0[0xF4];
-    unsigned int nodeFlags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402cacc0_node3D) == 0xF8, "Struct_1402cacc0_node3D layout");
-}
-namespace {
 // Struct_1402cacc0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cacc0_cur {
     unsigned char _pad_0[0x8];
@@ -460,15 +442,6 @@ struct LNode {
     int pad;
     LNode* next;
 };
-}
-namespace {
-// Struct_1402dae30_entryObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402dae30_entryObj {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRef[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402dae30_entryObj) == 0x2C, "Struct_1402dae30_entryObj layout");
 }
 extern "C" void TESObjectCELL_Lock(char* a);  // 1402cbed0
 extern "C" unsigned BSRecursiveLock_Unlock_cbef0(TESObjectCELL* self);  // 1402cbef0
@@ -1151,15 +1124,15 @@ long long TESObjectCELL::CullChildrenOfMultibounds(char enable /* src: GUESS (hi
         if (cur) {
             if (cur->childCount > 7) {
                 cur = (Struct_1402cacc0_cur*)cur->children;
-                Struct_1402cacc0_innerNode* childTable = (Struct_1402cacc0_innerNode*)cur->childTable;  // src: GUESS (low)
+                NiNode* childTable = (NiNode*)cur->childTable;  // src: GUESS (low)
                 if (childTable) {
                     unsigned outerIdx = 0;  // src: GUESS (low)
-                    if (childTable->childCount) {
+                    if (childTable->children.freeIdx) {
                         do {
-                            Struct_1402cacc0_innerNode* innerNode = (Struct_1402cacc0_innerNode*)*(char**)((char*)childTable->children + 8 * outerIdx);  // src: GUESS (low)
+                            NiNode* innerNode = (NiNode*)*(char**)((char*)childTable->children.data + 8 * outerIdx);  // src: GUESS (low)
                             if (innerNode) {
-                                for (unsigned i = 0; i < innerNode->childCount; ++i) {  // src: GUESS (low)
-                                    TESObjectREFR* leaf = (TESObjectREFR*)*(char**)((char*)innerNode->children + 8 * i);  // src: GUESS (low)
+                                for (unsigned i = 0; i < innerNode->children.freeIdx; ++i) {  // src: GUESS (low)
+                                    TESObjectREFR* leaf = (TESObjectREFR*)*(char**)((char*)innerNode->children.data + 8 * i);  // src: GUESS (low)
                                     if (leaf) {
                                         TESObjectREFR* refr = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(leaf);  // src: GUESS (medium)
                                         RefGuard_1402cacc0 guard((char*)refr);  // src: GUESS (medium)
@@ -1181,11 +1154,11 @@ long long TESObjectCELL::CullChildrenOfMultibounds(char enable /* src: GUESS (hi
                                                 if (refr->formType == FormType::kActorCharacter)
                                                     actor = refr;
                                                 if (actor) {
-                                                    Struct_1402cacc0_node3D* node3DVirt = (Struct_1402cacc0_node3D*)((void* (*)(void*))(*(const TESObjectREFR_vtbl**)refr)->Get3D2)(refr);  // src: GUESS (medium)
+                                                    NiAVObject* node3DVirt = (NiAVObject*)((void* (*)(void*))(*(const TESObjectREFR_vtbl**)refr)->Get3D2)(refr);  // src: GUESS (medium)
                                                     if (enable)
-                                                        node3DVirt->nodeFlags |= 1u;
+                                                        node3DVirt->flags |= 1u;
                                                     else
-                                                        node3DVirt->nodeFlags &= 0xfffffffeu;
+                                                        node3DVirt->flags &= 0xfffffffeu;
                                                 }
                                             }
                                         }
@@ -1193,7 +1166,7 @@ long long TESObjectCELL::CullChildrenOfMultibounds(char enable /* src: GUESS (hi
                                 }
                             }
                             ++outerIdx;
-                            cur = (Struct_1402cacc0_cur*)(uintptr_t)childTable->childCount;
+                            cur = (Struct_1402cacc0_cur*)(uintptr_t)childTable->children.freeIdx;
                         } while (outerIdx < (unsigned)(uintptr_t)cur);
                     }
                 }
@@ -1329,17 +1302,17 @@ unsigned TESObjectCELL::ProcessEntries() {
         char* held;  // src: GUESS (medium) entry object kept alive during the call
         RefGuard_1402dae30 guard{&held};  // src: GUESS (medium) releases held on scope exit
         do {
-            Struct_1402dae30_entryObj* entryObj = (Struct_1402dae30_entryObj*)cursor->val;  // src: GUESS (medium) object held by the current bucket
+            TESObjectREFR* entryObj = (TESObjectREFR*)cursor->val;  // src: GUESS (medium) object held by the current bucket
             held = (char*)entryObj;
             if (entryObj)
-                _InterlockedIncrement((volatile long*)&entryObj->refCount);
+                _InterlockedIncrement((volatile long*)&entryObj->_refCount);
             held = (char*)entryObj;
             if (entryObj) {
                 BGSLoadedReferenceCollection_AddReference(pLoadedReferenceCollection, (char*)entryObj);
-                entryObj = (Struct_1402dae30_entryObj*)held;
+                entryObj = (TESObjectREFR*)held;
             }
             if (entryObj) {
-                NiRefObject* base = (NiRefObject*)&entryObj->handleRef;  // src: GUESS (medium) refcount block inside the object
+                NiRefObject* base = (NiRefObject*)&static_cast<BSHandleRefObject&>(*entryObj);  // src: GUESS (medium) refcount block inside the object
                 if (((_InterlockedExchangeAdd(&base->_refCount, -1) - 1) & 0x3FF) == 0) {
                     base->DeleteThis();
                 }

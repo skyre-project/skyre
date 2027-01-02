@@ -1,6 +1,7 @@
 // MagicTarget__DispelFromBoundObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MagicTarget__DispelFromBoundObject.h
 #include "types/MagicTarget.h"
+#include "types/_nested.h"
 #include "types/MagicTarget__ForEachActiveEffectVisitor.h"
 #include "types/MagicTarget__DispelFromBoundObject.h"
 #include "types/ActiveEffect.h"
@@ -18,16 +19,6 @@ extern "C" bool EffectItem_Compare(Effect* filterObj /* src: GUESS (medium) */, 
 extern "C" int DAT_14219e55c;
 extern "C" char DAT_141840138[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-struct Struct_1405d0e30_head;
-}
-namespace {
-// Struct_1405d0e30_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405d0e30_head {
-    void* effect;                        // 00  src: GUESS (medium)
-    Struct_1405d0e30_head* next;       // 08  src: GUESS (medium)
-};
-}
 extern "C" char DAT_1418f8d30[];
 namespace {
 struct Ev {
@@ -93,14 +84,14 @@ int MagicTarget__DispelFromBoundObject::DispelFromBoundObject(SpellItem* ctx /* 
     rec.extra1 = extra1;
     rec.owner = self;
     rec.extra2 = extra2;
-    Struct_1405d0e30_head* head = (Struct_1405d0e30_head*)((void* (*)(void*))(*(const MagicTarget_vtbl**)self)->GetActiveEffectList)(self);  // src: GUESS (medium)
-    Struct_1405d0e30_head* node = head;  // src: GUESS (medium)
-    int result = (head != 0 && head->effect != nullptr) ? 1 : 0;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* head = (clib::BSSimpleList<void *>*)((void* (*)(void*))(*(const MagicTarget_vtbl**)self)->GetActiveEffectList)(self);  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node = head;  // src: GUESS (medium)
+    int result = (head != 0 && head->item != nullptr) ? 1 : 0;  // src: GUESS (medium)
     // walk the list; stop as soon as a handler returns non-1
     for (; node; node = node->next) {
         if (result != 1)
             break;
-        result = ((int (*)(void*, void*))(*(const MagicTarget__ForEachActiveEffectVisitor_vtbl**)&rec)->Accept)(&rec, node->effect);  // class: RECORDED (receiver seen in the original game)
+        result = ((int (*)(void*, void*))(*(const MagicTarget__ForEachActiveEffectVisitor_vtbl**)&rec)->Accept)(&rec, node->item);  // class: RECORDED (receiver seen in the original game)
     }
     return result;
 }

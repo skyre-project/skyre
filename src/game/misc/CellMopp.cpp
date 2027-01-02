@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/bhkRigidBodyCinfo.h"
+#include "types/ahkpWorld.h"
 #include "types/bhkSerializable.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/NiRefObject.h"
@@ -305,14 +306,6 @@ static_assert(sizeof(Struct_1403fadb0_slotPtr) == 0x8, "Struct_1403fadb0_slotPtr
 // Opaque_1403fadb0_notifyList: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403fadb0_notifyList;
 namespace {
-// Struct_1403fadb0_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403fadb0_manager {
-    unsigned char _pad_0[0x430];
-    void* havokWorld;  // 430  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403fadb0_manager) == 0x438, "Struct_1403fadb0_manager layout");
-}
-namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
@@ -495,8 +488,8 @@ unsigned int CellMopp::ClearRefArrays() {
         bhkSerializable* holder = (bhkSerializable*)*(char**)(this->rigidBodyEntries);  // src: GUESS (low)
         if (holder) {
             // Virtual slot 0x138 yields a manager; its +0x430 field is the list to notify.
-            Struct_1403fadb0_manager* manager = (Struct_1403fadb0_manager*)((void* (*)(void*))(*(bhkSerializable_vtbl**)holder)->GetWorld1)(holder);  // src: GUESS (low)
-            Opaque_1403fadb0_notifyList* notifyList = (Opaque_1403fadb0_notifyList*)(manager ? manager->havokWorld : (void*)0);  // src: GUESS (low)
+            ahkpWorld* manager = (ahkpWorld*)((void* (*)(void*))(*(bhkSerializable_vtbl**)holder)->GetWorld1)(holder);  // src: GUESS (low)
+            Opaque_1403fadb0_notifyList* notifyList = (Opaque_1403fadb0_notifyList*)(manager ? ((void *)manager->userData) : (void*)0);  // src: GUESS (low)
             if (notifyList) {
                 for (unsigned int i = 0; i < this->rigidBodyCount; ++i) {  // src: GUESS (medium)
                     char* item = *ARRAY_ELEMENT(char*, this->rigidBodyEntries, i);  // src: GUESS (medium)

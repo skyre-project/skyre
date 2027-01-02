@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds per-entry pointer table when count==0, calls helpers, then streams 0x30-stride entries into the target buffer.
 #include "types/hkpProcessCollisionInput.h"
+#include "types/hkpProcessCdPoint.h"
+#include "types/hkpCollidable.h"
 #include "types/hkpConstraintOwner.h"
 #include "types/hkpEntity.h"
 #include "types/hkpSimpleContactConstraintAtom.h"
@@ -19,38 +21,11 @@ struct Struct_140b7d840_atom {
 };
 }
 
-namespace {
-// Struct_140b7d840_v10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b7d840_v10 {
-    unsigned char _pad_0[0x20];
-    int contactPointId;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7d840_v10) == 0x24, "Struct_140b7d840_v10 layout");
-}
-
-namespace {
-// Struct_140b7d840_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7d840_a2 {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7d840_a2) == 0x21, "Struct_140b7d840_a2 layout");
-}
-
-namespace {
-// Struct_140b7d840_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7d840_a3 {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7d840_a3) == 0x21, "Struct_140b7d840_a3 layout");
-}
-
 extern "C" void hkpWorldCallbackUtil_fireContactProcess(hkpWorld* a, void* b);  // 140b6cb10
 extern "C" void hkpEntityCallbackUtil_fireContactProcessInternal(hkpEntity* a, void* b);  // 140b68db0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __m128* sub_140b7d840(hkpSimpleConstraintContactMgr* self, Struct_140b7d840_a2* collidableA /* src: GUESS (medium) */, Struct_140b7d840_a3* collidableB /* src: GUESS (medium) */, hkpProcessCollisionInput* processCollisionInput /* src: LE_MAP */, __m128* processResult /* src: GUESS (medium) */) {
+extern "C" __m128* sub_140b7d840(hkpSimpleConstraintContactMgr* self, hkpCollidable* collidableA /* src: GUESS (medium) */, hkpCollidable* collidableB /* src: GUESS (medium) */, hkpProcessCollisionInput* processCollisionInput /* src: LE_MAP */, __m128* processResult /* src: GUESS (medium) */) {
     unsigned short newDelay = (unsigned short)(self->contactPointCallbackDelay - 1);
     if (!self->contactPointCallbackDelay) {
         char storage[0x800];
@@ -71,7 +46,7 @@ extern "C" __m128* sub_140b7d840(hkpSimpleConstraintContactMgr* self, Struct_140
         if (position < firstPointEnd) {
             __int64 idMap = *(__int64*)&self->contactConstraintData.idMgrA.values.data;
             do {
-                unsigned int idx = *(unsigned char*)(((Struct_140b7d840_v10*)position)->contactPointId + idMap);
+                unsigned int idx = *(unsigned char*)((int)((hkpProcessCdPoint*)position)->contactPointId + idMap);
                 __int64 pointProperties;
                 if (idx == 0xFF) {
                     pointProperties = 0;
@@ -97,7 +72,7 @@ extern "C" __m128* sub_140b7d840(hkpSimpleConstraintContactMgr* self, Struct_140
     unsigned __int64 pointsEnd = *(unsigned __int64*)processResult;
     while ((unsigned __int64)result < pointsEnd) {
         hkpSimpleContactConstraintAtom* atom = self->contactConstraintData.atom;
-        unsigned __int64 pointOffset = (unsigned __int64)*(unsigned char*)(*(char**)&self->contactConstraintData.idMgrA.values.data + ((Struct_140b7d840_v10*)result)->contactPointId) << 5;
+        unsigned __int64 pointOffset = (unsigned __int64)*(unsigned char*)(*(char**)&self->contactConstraintData.idMgrA.values.data + (int)((hkpProcessCdPoint*)result)->contactPointId) << 5;
         _mm_stream_ps((float*)&((Struct_140b7d840_atom*)((char*)atom + pointOffset))->contactPosition[0], *result);
         __m128 normalVec = result[1];
         result += 3;

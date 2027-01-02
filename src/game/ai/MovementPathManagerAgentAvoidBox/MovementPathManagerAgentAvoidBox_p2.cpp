@@ -2,6 +2,7 @@
 // Layout: types/MovementPathManagerAgentAvoidBox.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MovementPathManagerAgentAvoidBox.cpp.
 #include "types/MovementMessage.h"
+#include "types/BSPathingLocation.h"
 #include "ref_release.h"
 #include "types/BSPathingCell.h"
 #include "types/IMovementMessageInterface.h"
@@ -24,9 +25,6 @@ struct Struct_14122fb60_follow {
 };
 static_assert(sizeof(Struct_14122fb60_follow) == 0xC, "Struct_14122fb60_follow layout");
 }
-
-// Opaque_1408e1ff0_startRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408e1ff0_startRef;
 
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void MovementUtils_ComputeTimeAndDistanceToStop(float a1, float a2, float* a3, float* a4);  // 14120ff20
@@ -153,7 +151,7 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
                 stopDistance = limitParameter;
             label68:
                 alignas(16) char rec57[0x50];
-                Opaque_1408e1ff0_startRef* nrec = (Opaque_1408e1ff0_startRef*)BSPathingLocation_ctor_b6950(rec57, pathPoint, rec56);
+                BSPathingLocation* nrec = (BSPathingLocation*)BSPathingLocation_ctor_b6950(rec57, pathPoint, rec56);
                 BSPathingLocation_assign(follow, nrec);
                 BSPathingLocation_dtor_b6ab0(rec57);
                 SkipJumpFunctor sj;

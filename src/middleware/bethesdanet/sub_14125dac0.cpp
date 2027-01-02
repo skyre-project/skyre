@@ -2,6 +2,7 @@
 // sub_14125dac0: case-insensitive name lookup in array at this+0x1F8; append if missing, then init entry.
 #include <string.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_14125dac0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -22,18 +23,6 @@ struct Struct_14125dac0_it {
 static_assert(sizeof(Struct_14125dac0_it) == 0x28, "Struct_14125dac0_it layout");
 }
 
-namespace {
-// Struct_14125dac0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14125dac0_arr {
-    char* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14125dac0_arr) == 0x18, "Struct_14125dac0_arr layout");
-}
-
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
@@ -42,11 +31,11 @@ extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, void* b);  
 
 extern "C" void sub_14125dac0(Struct_14125dac0_a1* self /* src: GUESS (medium) */, const char* entryName /* src: GUESS (medium) */) {
     if (!entryName || !*entryName) return;
-    Struct_14125dac0_arr* arr = (Struct_14125dac0_arr*)&self->contentIds;
-    Struct_14125dac0_it* it = (Struct_14125dac0_it*)((arr->count) ? arr->entries : 0);
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&self->contentIds;
+    Struct_14125dac0_it* it = (Struct_14125dac0_it*)((arr->size) ? ((char *)arr->data) : 0);
     for (;;) {
-        unsigned n = arr->count;
-        char* end = n ? arr->entries + 0x28 * (size_t)n : 0;
+        unsigned n = arr->size;
+        char* end = n ? (char *)arr->data + 0x28 * (size_t)n : 0;
         if ((char*)it == end) break;
         const char* nm = it->name;
         if (!nm) nm = str_Empty_19;
@@ -56,8 +45,8 @@ extern "C" void sub_14125dac0(Struct_14125dac0_a1* self /* src: GUESS (medium) *
     void* f[4];
     f[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f[1] = arr;
-    unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, f, arr->capacity, 0x28);
+    unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, f, arr->capacity, 0x28);
     f[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != 0xFFFFFFFFu)
-        BSPlatform_ContentId_ContentId_FromPath(arr->entries + 0x28 * (size_t)idx, (void*)entryName);
+        BSPlatform_ContentId_ContentId_FromPath((char *)arr->data + 0x28 * (size_t)idx, (void*)entryName);
 }

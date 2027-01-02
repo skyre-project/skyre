@@ -2,6 +2,7 @@
 // Layout: types/MagicTarget.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with MagicTarget.cpp.
 #include "types/MagicTarget__ForEachActiveEffectVisitor.h"
+#include "types/_nested.h"
 #include "types/UI.h"
 #include "types/MagicTarget__IPostCreationModification.h"
 #include "types/MagicTarget.h"
@@ -53,14 +54,6 @@ struct ListNode {
     ActiveEffect* item;  // src: GUESS (medium)
     ListNode* next;  // src: GUESS (medium)
 };
-}
-namespace {
-// Struct_1405d1230_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d1230_node {
-    ActiveEffect* activeEffect;      // 00  src: GUESS (low)
-    Struct_1405d1230_node* next;       // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d1230_node) == 0x10, "Struct_1405d1230_node layout");
 }
 extern "C" char* ActiveEffect_QEffectSetting(char* a);  // 1405bb090
 extern "C" long long TESObjectCELL_Get3D(TESObjectCELL* p);  // 1402be360
@@ -438,15 +431,15 @@ void MagicTarget::Dispel(int targetArchetype /* src: GUESS (medium) */) {
 // sub_1405d1230: walk node list from vfunc+0x38 root; for matching unflagged nodes call sub_1405bb3b0 and set flag bit 31
 long long MagicTarget::Dispel(char* locationKey /* src: GUESS (low) */, char* excludeSpell /* src: GUESS (low) */) {
     SKD_FN(1405d1230);
-    Struct_1405d1230_node* node = (Struct_1405d1230_node*)this->GetActiveEffectList();  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)this->GetActiveEffectList();  // src: GUESS (medium)
     long long result = (long long)node;
     if (result) {
         do {
-            if (!node->next && !node->activeEffect)
+            if (!node->next && !node->item)
                 break;
-            ActiveEffect* activeEffect = node->activeEffect;  // src: GUESS (medium)
+            ActiveEffect* activeEffect = (ActiveEffect *)node->item;  // src: GUESS (medium)
             // skip null entries, nodes already flagged (bit 18), and non-matching key/spell
-            if (!activeEffect || (((activeEffect->flags) >> 0x12) & 1) || (result = (long long)ActiveEffect_QEffectSetting((char*)node->activeEffect), (char*)result != locationKey) || (char*)activeEffect->spell == excludeSpell) {
+            if (!activeEffect || (((activeEffect->flags) >> 0x12) & 1) || (result = (long long)ActiveEffect_QEffectSetting((char*)node->item), (char*)result != locationKey) || (char*)activeEffect->spell == excludeSpell) {
                 node = node->next;
             } else {
                 activeEffect->Dispel(1);
@@ -483,20 +476,20 @@ long long MagicTarget::StartSpell(long long visitorArg /* src: GUESS (low) */) {
         Struct_1405d2490_effectList* effectList = (Struct_1405d2490_effectList*)this->GetActiveEffectList();  // src: GUESS (medium)
         int visitStateAlt = 1;  // src: GUESS (low)
         int visitState = (effectList && effectList->effect) ? 1 : 0;  // src: GUESS (low)
-        for (Struct_1405d1230_node* node = (Struct_1405d1230_node*)effectList; node; node = node->next) {  // src: GUESS (low)
+        for (clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)effectList; node; node = node->next) {  // src: GUESS (low)
             if (visitState != 1) break;
-            visitState = ((MagicTarget__ForEachActiveEffectVisitor*)&gather)->Accept(node->activeEffect);
+            visitState = ((MagicTarget__ForEachActiveEffectVisitor*)&gather)->Accept((ActiveEffect *)node->item);
         }
         for (unsigned idx = 0; idx < gather.size; ++idx) ActiveEffect_UpdateEffect(((long long*)gather.data)[idx], 0.0f);  // src: GUESS (low)
         if ((long long)magicItem == TESObjectREFR_pPlayerRefr && ((UI*)UI_pInstance)->numPausesGame) {
             Gather doneGather;  // src: GUESS (medium)
             doneGather.vt = vtbl_1418f8e40;
-            Struct_1405d1230_node* doneList = (Struct_1405d1230_node*)this->GetActiveEffectList();  // src: GUESS (medium)
-            if (!doneList || !doneList->activeEffect) visitStateAlt = 0;
+            clib::BSSimpleList<void *>* doneList = (clib::BSSimpleList<void *>*)this->GetActiveEffectList();  // src: GUESS (medium)
+            if (!doneList || !doneList->item) visitStateAlt = 0;
             if (doneList) {
                 do {
                     if (visitStateAlt != 1) break;
-                    visitStateAlt = ((MagicTarget__ForEachActiveEffectVisitor*)&doneGather)->Accept(doneList->activeEffect);
+                    visitStateAlt = ((MagicTarget__ForEachActiveEffectVisitor*)&doneGather)->Accept((ActiveEffect *)doneList->item);
                     doneList = doneList->next;
                 } while (doneList);
             }
@@ -512,16 +505,16 @@ long long MagicTarget::StartSpell(long long visitorArg /* src: GUESS (low) */) {
 long long MagicTarget::SetDisplacementSpell(long long value /* src: GUESS (medium) */, long long key /* src: GUESS (medium) */) {
     SKD_FN(1405d2b80);
     long long result;
-    Struct_1405d1230_node* node;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node;  // src: GUESS (medium)
     ActiveEffect* entry;  // src: GUESS (medium)
     result = (long long)this->GetActiveEffectList();
-    node = (Struct_1405d1230_node*)result;
+    node = (clib::BSSimpleList<void *>*)result;
     if (result) {
         do {
             result = (long long)node->next;
-            if (!result && !node->activeEffect)
+            if (!result && !node->item)
                 break;
-            entry = node->activeEffect;
+            entry = (ActiveEffect *)node->item;
             node = node->next;
             if (entry) {
                 // Nodes whose key matches get the value stored and are notified.
@@ -539,13 +532,13 @@ long long MagicTarget::SetDisplacementSpell(long long value /* src: GUESS (mediu
 int MagicTarget::HasActiveEffectOfArchetype(void* target /* src: GUESS (low) */, bool allowFlagged /* src: GUESS (medium) */) {
     SKD_FN(1405d2bf0);
     unsigned char matched = 0;  // src: GUESS (high)
-    Struct_1405d1230_node* node = (Struct_1405d1230_node*)this->GetActiveEffectList();  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)this->GetActiveEffectList();  // src: GUESS (medium)
     if (!node)
         return 0;
     do {
         if (matched)
             break;
-        ActiveEffect* entry = node->activeEffect;  // src: GUESS (low)
+        ActiveEffect* entry = (ActiveEffect *)node->item;  // src: GUESS (low)
         char* effect = entry ? (char*)entry->spell : 0;  // src: GUESS (low)
         // Match an entry whose effect reports archetype 0xA, optionally filtered by target and flag 0x8000.
         if (effect && (*(int (**)(void*))(*(char**)effect + 0x298))(effect) == 0xA && (!target || (void *)entry->displacementSpell == target) && (allowFlagged || (entry->flags & 0x8000) == 0)) {

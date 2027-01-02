@@ -169,14 +169,6 @@ struct Obj {
 };
 }
 struct TESObjectREFR;
-namespace {
-// Struct_14064f140_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14064f140_handle {
-    unsigned char _pad_0[0x28];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14064f140_handle) == 0x2C, "Struct_14064f140_handle layout");
-}
 // 1402e4ac0
 namespace {
 struct RefGuard {
@@ -650,10 +642,10 @@ char GarbageCollector::HasInvalidHandles() {
             if (bad)
                 break;
             char* handles = *(char**)(((char*)this->garbageCollection) + 0x38);  // src: GUESS (medium)
-            Struct_14064f140_handle* handle = 0;  // src: GUESS (medium)
+            TESObjectREFR* handle = 0;  // src: GUESS (medium)
             ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(handles + 4 * (size_t)i, &handle);
             char* ref = (char*)handle;  // src: GUESS (medium)
-            if (!handle || (handle->refCount & 0x3ff) <= 2 || ((bool (*)(TESObjectREFR* a))TESObjectREFR_GetRefPersists)((TESObjectREFR*)handle))
+            if (!handle || (handle->_refCount & 0x3ff) <= 2 || ((bool (*)(TESObjectREFR* a))TESObjectREFR_GetRefPersists)(handle))
                 bad = 1;
             RefGuard guard = {ref};  // src: GUESS (medium)
         }

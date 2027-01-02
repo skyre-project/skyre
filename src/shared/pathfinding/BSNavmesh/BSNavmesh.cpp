@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "array_element.h"
 #include "types/BSNavmeshInfoMap.h"
+#include "types/NiPoint3.h"
+#include "engine_views.h"
 #include "types/BSPathingDoor.h"
 #include "types/BSPathingStreamRead.h"
 #include "types/FindTriangleForLocationFilter.h"
@@ -87,13 +89,6 @@ struct Struct_1411e6bc0_unk08_el {
 }
 
 namespace {
-// Struct_1411e6ed0_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411e6ed0_entry {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-namespace {
 // Struct_1411dfdd0_nbRec_b: the fields this code uses; src: SHAPE (class not known)
 struct Struct_1411dfdd0_nbRec_b {
     unsigned char _pad_0[0xC];
@@ -159,16 +154,6 @@ static_assert(sizeof(Struct_1411dfdd0_nbRec) == 0x8, "Struct_1411dfdd0_nbRec lay
 }
 
 namespace {
-// Struct_1411e0480_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411e0480_r {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411e0480_r) == 0x10, "Struct_1411e0480_r layout");
-}
-
-namespace {
 // Struct_1411df610_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411df610_data_el {
     unsigned char _pad_0[0xC];
@@ -193,15 +178,6 @@ struct Struct_1411e31d0_DAT_1431ec8d8 {
     unsigned char deltaZFilter[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411e31d0_DAT_1431ec8d8) == 0x10, "Struct_1411e31d0_DAT_1431ec8d8 layout");
-}
-
-namespace {
-// Struct_1411e3bc0_pos: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411e3bc0_pos {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411e3bc0_pos) == 0xC, "Struct_1411e3bc0_pos layout");
 }
 
 namespace {
@@ -235,26 +211,6 @@ struct Struct_1411e75a0_entry {
     unsigned char _pad_1A[0x2];
 };
 static_assert(sizeof(Struct_1411e75a0_entry) == 0x1C, "Struct_1411e75a0_entry layout");
-}
-
-namespace {
-// Struct_1411dfcf0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411dfcf0_oldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411dfcf0_oldRef) == 0x10, "Struct_1411dfcf0_oldRef layout");
-}
-
-namespace {
-// Struct_1411e6ed0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411e6ed0_ref {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411e6ed0_ref) == 0x10, "Struct_1411e6ed0_ref layout");
 }
 
 // Opaque_1411dfdd0_resolver: an object the code only passes on; src: SHAPE (class not known)
@@ -892,7 +848,7 @@ bool BSNavmesh::ResolveAndSetRef(unsigned short key /* src: GUESS (low) */, unsi
     if (ref)
         _InterlockedIncrement(&((BSNavmesh*)ref)->_refCount);
     ref = newRef;
-    Struct_1411dfcf0_oldRef* oldRef = (Struct_1411dfcf0_oldRef*)*targetRef;  // src: GUESS (medium)
+    CountedObject* oldRef = (CountedObject*)*targetRef;  // src: GUESS (medium)
     if (ref != (long long)oldRef) {
         if (ref)
             _InterlockedIncrement(&((BSNavmesh*)ref)->_refCount);
@@ -1046,7 +1002,7 @@ verts_read:
         char** e = (char**)doors->data;  // src: GUESS (low) element cursor
         if (e) {
             for (unsigned long long k = doors->size; k; --k, e += 2) {
-                Struct_1411e0480_r* r = (Struct_1411e0480_r*)*e;  // src: GUESS (medium) refcounted object
+                CountedObject* r = (CountedObject*)*e;  // src: GUESS (medium) refcounted object
                 if (r && _InterlockedExchangeAdd((volatile long*)&r->refCount, -1) == 1)
                     ((PolymorphicObject*)r)->DeletingDtor(1);
             }
@@ -1415,7 +1371,7 @@ long long BSNavmesh::ComputeNavMeshZForLocation(unsigned int* pos /* src: GUESS 
                 unsigned short triIndex = *(unsigned short*)(offset + triArray->triangleIndices);  // src: GUESS (medium)
                 hit = this->IsPointInsideTriangle(triIndex, pos, (long long*)&ctx, &height);  // src: GUESS (low)
                 if (hit)
-                    *out = height + ((Struct_1411e3bc0_pos*)pos)->z;
+                    *out = height + ((NiPoint3*)pos)->z;
                 ++index;
                 offset += 2;
                 if (index >= count)
@@ -1901,7 +1857,7 @@ unsigned char BSNavmesh::GetClosedDoorInfoForTriangle(unsigned short key /* src:
                     if (*listSize) {
                         unsigned long long remaining = *listSize;  // src: GUESS (low)
                         do {
-                            Struct_1411e6ed0_ref* ref = (Struct_1411e6ed0_ref*)*refs;  // src: GUESS (low)
+                            CountedObject* ref = (CountedObject*)*refs;  // src: GUESS (low)
                             if (ref && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
                                 ((PolymorphicObject*)ref)->DeletingDtor(1);
                             ++refs;
@@ -1951,7 +1907,7 @@ unsigned char BSNavmesh::GetClosedDoorInfoForTriangle(unsigned short key /* src:
                 if (slot != 0xFFFFFFFF) {
                     ((long long*)(list->data))[slot] = *entry;
                     if (*entry)
-                        _InterlockedIncrement((volatile long*)&((Struct_1411e6ed0_entry*)(*entry))->refCount[0]);
+                        _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)(*entry))->refCount)[0]);
                 }
             }
         }

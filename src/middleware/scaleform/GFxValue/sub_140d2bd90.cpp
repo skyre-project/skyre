@@ -8,23 +8,11 @@
 #include <stddef.h>
 #include "global_names.h"
 #include "types/GASEnvironment.h"
+#include "types/GFxActionLogger.h"
 
 namespace {
 // GASEnvironment: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GASEnvironment at the same offsets
-}
-
-namespace {
-// Struct_140d2bd90_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d2bd90_v2 {
-    unsigned char _pad_0[0x8];
-    void* log;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x2];
-    char hasPrefix;  // 12  src: GUESS (low)
-    unsigned char _pad_13[0x5];
-    unsigned char prefix[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d2bd90_v2) == 0x20, "Struct_140d2bd90_v2 layout");
 }
 
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
@@ -47,11 +35,11 @@ extern "C" void sub_140d2bd90(GASEnvironment* self, const char* pfmt /* src: GUE
     static_assert(sizeof(slf_v10_t2) <= 0x8, "splitlocal_fix: v12 overruns its retail slot");
     char messageBuffer[256];
 
-    Struct_140d2bd90_v2* unk140 = (Struct_140d2bd90_v2*)self->pASLogger;
+    GFxActionLogger* unk140 = self->pASLogger;
     if (unk140) {
-        void* unk08 = unk140->log;
+        void* unk08 = unk140->pLog;
         if (unk08) {
-            if (unk140->hasPrefix) {
+            if (unk140->UseSuffix) {
                 unsigned long long position = ~0ULL;
                 do
                     ++position;
@@ -65,8 +53,8 @@ extern "C" void sub_140d2bd90(GASEnvironment* self, const char* pfmt /* src: GUE
                 formatContext = 2;
                 formatArgs[1] = curPosition;
                 bufferSize = 0x100;
-                G_Format(&formatContext, str_01, formatArgs, &unk140->prefix);
-                void* o = unk140->log;
+                G_Format(&formatContext, str_01, formatArgs, &unk140->LogSuffix);
+                void* o = unk140->pLog;
                 (*(void (**)(void*, int, const void*, void*))(*(char**)o + 8))(o, 0x21, messageBuffer, va);
             } else {
                 (*(void (**)(void*, int, const void*, void*))(*(char**)unk08 + 8))(unk08, 0x21, pfmt, va);

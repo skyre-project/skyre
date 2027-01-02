@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14136f390: builds a JSON request object (Accept: application/json) from a2's shared buffer, stores result in a3, returns a1.
 #include "types/Struct_14134b2f0.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -13,15 +14,6 @@ struct Struct_14136f390_a3 {
     void* contentId;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136f390_a3) == 0x28, "Struct_14136f390_a3 layout");
-}
-
-namespace {
-// Struct_14136f390_v10p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14136f390_v10p {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14136f390_v10p) == 0xC, "Struct_14136f390_v10p layout");
 }
 
 namespace {
@@ -70,7 +62,7 @@ extern "C" void* sub_14136f390(Struct_14134b2f0* self, unsigned long long* rec /
     Struct_14136f390_v8* url;
     void* arg;
     volatile long* controlBlock;
-    Struct_14136f390_v10p* sessionBlock;
+    CountedObject* sessionBlock;
 
     url = (Struct_14136f390_v8*)bnet_Url_ctor(urlBuffer, str_ugcmodsV2Content_8);
     bnet_Url_AppendPath(urlBuffer, preferenceQuery->contentId);
@@ -101,7 +93,7 @@ extern "C" void* sub_14136f390(Struct_14134b2f0* self, unsigned long long* rec /
     bnet_Request_AddStandardHeaders(self);
     tokenSession[0] = 0;
     tokenSession[1] = 0;
-    sessionBlock = (Struct_14136f390_v10p*)rec[1];
+    sessionBlock = (CountedObject*)rec[1];
     if (sessionBlock) {
         _InterlockedIncrement((volatile long*)&sessionBlock->refCount);
     }
@@ -112,7 +104,7 @@ extern "C" void* sub_14136f390(Struct_14134b2f0* self, unsigned long long* rec /
     bnet_Request_AddGameSessionHeader(self);
     userSession[0] = 0;
     userSession[1] = 0;
-    sessionBlock = (Struct_14136f390_v10p*)rec[1];
+    sessionBlock = (CountedObject*)rec[1];
     if (sessionBlock) {
         _InterlockedIncrement((volatile long*)&sessionBlock->refCount);
     }

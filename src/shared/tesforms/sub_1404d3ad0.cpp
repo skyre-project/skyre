@@ -1,17 +1,10 @@
 // name: BSTArrayBase::PushBackAddRef  // src: GUESS (confidence: medium) (grows array via ReserveSlot, stores item pointer, interlocked-increments its refcount, returns index)
 // sub_1404d3ad0: BSTArray insert of a refcounted pointer; returns slot index or -1.
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1404d3ad0_item: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404d3ad0_item {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
@@ -30,7 +23,7 @@ extern "C" long long sub_1404d3ad0(clib::BSTArray<void>* arr /* src: GUESS (low)
         *entry = *item;
         long long refPtr = *item;  // src: GUESS (medium) refcounted object
         if (refPtr)
-            _InterlockedIncrement((volatile long*)&((Struct_1404d3ad0_item*)refPtr)->refCount[0]);  // addref
+            _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)refPtr)->refCount)[0]);  // addref
         *entry = refPtr;
     }
     return slotIndex;  // src: GUESS (low)

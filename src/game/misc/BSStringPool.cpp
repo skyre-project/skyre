@@ -1,6 +1,8 @@
 // BSStringPool: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSStringPool.h
 #include "types/BSStringPool.h"
+#include "msvc_std.h"
+#include "types/_nested.h"
 #include "types/BucketTable.h"
 #include <windows.h>
 #include <intrin.h>
@@ -119,14 +121,6 @@ struct Struct_140eb2cd0_outEntry {
 };
 static_assert(sizeof(Struct_140eb2cd0_outEntry) == 0x8, "Struct_140eb2cd0_outEntry layout");
 }
-namespace {
-// Struct_140eb2cd0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140eb2cd0_owner {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140eb2cd0_owner) == 0x8, "Struct_140eb2cd0_owner layout");
-}
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const wchar_t*, const wchar_t*);
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);
 extern "C" void BSStringPool_CreateEntry_b27d0(void* out, const void* src, unsigned int bucket, int value, int len, unsigned char flag);
@@ -136,13 +130,6 @@ struct GuardSlot {
     void* v[5];  // v[0] = owner thread id, v[1] = recursion count (init -2)
     ~GuardSlot() {}
 };
-}
-namespace {
-// Struct_140f1abe0_stringPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f1abe0_stringPtr {
-    void* chars;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f1abe0_stringPtr) == 0x8, "Struct_140f1abe0_stringPtr layout");
 }
 namespace {
 // Struct_140f1abe0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -310,14 +297,14 @@ unsigned long BSStringPool::FindOrInsertEntry(void* outEntry__p, const wchar_t* 
     }
     DWORD ret = (DWORD)(unsigned long long)entry;  // src: GUESS (medium)
     outEntry->entry = entry;
-    Struct_140eb2cd0_owner* owner = (Struct_140eb2cd0_owner*)guard.v[0];  // src: GUESS (medium)
+    clib::BSSpinLock* owner = (clib::BSSpinLock*)guard.v[0];  // src: GUESS (medium)
     // release the bucket guard if this thread still owns it
     if (owner) {
         _mm_lfence();
         ret = GetCurrentThreadId();
-        if ((DWORD)owner->ownerThread == ret) {
+        if ((DWORD)owner->owningThread == ret) {
             if ((DWORD)owner->lockCount == 1) {
-                owner->ownerThread = 0;
+                owner->owningThread = 0;
                 _mm_mfence();
                 return _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
             } else {
@@ -333,8 +320,8 @@ unsigned long BSStringPool::FindOrInsertEntry(void* outEntry__p, const wchar_t* 
 // static
 void BSStringPool::RemoveUnreferencedString(char* stringTable /* src: GUESS (medium) */, void* stringPtr__p) {
     SKD_FN(140f1abe0);
-    Struct_140f1abe0_stringPtr* stringPtr /* src: GUESS (medium) */ = (Struct_140f1abe0_stringPtr*)stringPtr__p;
-    char* str = (char*)stringPtr->chars;  // src: GUESS (medium)
+    msvc::String* stringPtr /* src: GUESS (medium) */ = (msvc::String*)stringPtr__p;
+    char* str = (char*)stringPtr->heapChars;  // src: GUESS (medium)
     u64 len = str ? (u64) * (uint32_t*)(str - 8) : 0;  // src: GUESS (medium) (length prefix sits 8 bytes before string data)
     unsigned bucket = ComputeStringHashMod513(stringTable, str, len);  // src: GUESS (medium)
     LPCRITICAL_SECTION cs = (LPCRITICAL_SECTION)(stringTable + 0x3080);  // src: GUESS (medium)
@@ -349,7 +336,7 @@ void BSStringPool::RemoveUnreferencedString(char* stringTable /* src: GUESS (med
             if (++idx >= count)
                 goto dec_and_leave;
         }
-        char* cur = (char*)stringPtr->chars;  // src: GUESS (medium)
+        char* cur = (char*)stringPtr->heapChars;  // src: GUESS (medium)
         char* hdr = cur - 0x10;  // src: GUESS (medium)
         if (!cur || *(uint32_t*)hdr == 0) {
             crt_NiFree(hdr);

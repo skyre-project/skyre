@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/MovementAvoidBoxManager.h"
+#include "engine_views.h"
 #include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
@@ -11,16 +12,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/Struct_141210960_unk10_el.h"
-
-namespace {
-// Struct_141210960_ownedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141210960_ownedRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141210960_ownedRef) == 0x10, "Struct_141210960_ownedRef layout");
-}
 
 namespace {
 // Struct_141210960_slotArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -59,7 +50,7 @@ extern "C" long long sub_141210960(MovementAvoidBoxManager* self /* src: GUESS (
         Struct_141210960_slot* slot = (Struct_141210960_slot*)((Struct_141210960_unk10_el*)self->pendingOperations)[(unsigned long long)slotIndex].unk48;  // src: GUESS (medium)
         while (_InterlockedCompareExchange((volatile long*)&slot->spinLock, -1, 0));
         slot->unk00 = 0;
-        Struct_141210960_ownedRef* ownedRef = (Struct_141210960_ownedRef*)slot->refObject;  // src: GUESS (medium)
+        CountedObject* ownedRef = (CountedObject*)slot->refObject;  // src: GUESS (medium)
         if (ownedRef) {
             slot->refObject = 0;
             if (_InterlockedExchangeAdd((volatile long*)&ownedRef->refCount, -1) == 1)

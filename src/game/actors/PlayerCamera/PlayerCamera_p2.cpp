@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/bhkRigidBodyCinfo.h"
+#include "engine_views.h"
 #include "types/ThirdPersonState.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/_nested.h"
@@ -66,15 +67,6 @@ struct Struct_1408f89b0_focusRef {
     long long handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f89b0_focusRef) == 0x28, "Struct_1408f89b0_focusRef layout");
-}
-
-namespace {
-// Struct_1408fbbf0_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408fbbf0_state {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408fbbf0_state) == 0xC, "Struct_1408fbbf0_state layout");
 }
 
 namespace {
@@ -856,7 +848,7 @@ void PlayerCamera::LoadGame(BGSLoadGameBuffer* stream) {
                     arrData = (char**)smallArr->unk08;
                 }
                 arrData[slotIdx] = (char*)slotBase->state;
-                Struct_1408fbbf0_state* state = (Struct_1408fbbf0_state*)slotBase->state;  // src: GUESS (low) camera state being stored
+                CountedObject* state = (CountedObject*)slotBase->state;  // src: GUESS (low) camera state being stored
                 if (state) {
                     _InterlockedIncrement((volatile long*)&state->refCount);
                 }

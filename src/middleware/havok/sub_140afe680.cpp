@@ -3,6 +3,8 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/hkMonitorStream.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 
 namespace {
 // Struct_140afe680_unk00_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -19,28 +21,6 @@ struct Struct_140afe680_unk00_el {
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140afe680_unk00_el) == 0x10, "Struct_140afe680_unk00_el layout");
-}
-
-namespace {
-// Struct_140afe680_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140afe680_v20 {
-    void* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140afe680_v20) == 0x18, "Struct_140afe680_v20 layout");
-}
-
-namespace {
-// Struct_140afe680_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140afe680_v24 {
-    void* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140afe680_v24) == 0x18, "Struct_140afe680_v24 layout");
 }
 
 namespace {
@@ -74,39 +54,6 @@ struct Struct_140afe680_v14 {
 static_assert(sizeof(Struct_140afe680_v14) == 0x10, "Struct_140afe680_v14 layout");
 }
 
-namespace {
-// Struct_140afe680_v19: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140afe680_v19 {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCommand;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140afe680_v19) == 0x20, "Struct_140afe680_v19 layout");
-}
-
-namespace {
-// Struct_140afe680_v23: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140afe680_v23 {
-    unsigned char _pad_0[0x8];
-    unsigned long long endCommand;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140afe680_v23) == 0x20, "Struct_140afe680_v23 layout");
-}
-
-namespace {
-// Struct_140afe680_value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140afe680_value {
-    unsigned char _pad_0[0x8];
-    unsigned long long current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140afe680_value) == 0x20, "Struct_140afe680_value layout");
-}
-
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419e4008[];
 extern "C" char DAT_1419e4028[];
@@ -117,13 +64,13 @@ extern "C" void hkbBehaviorGraph_generate(void* a1, void* a2, void* a3, int a4, 
 
 struct Opaque_140afe680_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void* sub_140afe680(Struct_140afe680_a1* sceneCharacters, Opaque_140afe680_a2* sceneModifiers, unsigned numSceneModifier, float timestep) {
-    Struct_140afe680_value* value = (Struct_140afe680_value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140afe680_v7* unk08 = (Struct_140afe680_v7*)value->current;
-    if ((unsigned long long)unk08 < value->end) {
+    hkMonitorStream* value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140afe680_v7* unk08 = (Struct_140afe680_v7*)value->end;
+    if ((unsigned long long)unk08 < ((unsigned long long)value->capacityMinusPadding)) {
         unk08->name = str_LtgenerateWithSceneModifiers;
         unk08->sectionName = str_Stgenerate;
         unk08->timestamp = __rdtsc();
-        value->current = (unsigned long long)&unk08->next;
+        value->end = (char *)(unsigned long long)&unk08->next;
     }
     long long unk0C = sceneCharacters->hashMask;
     int index = 0;
@@ -156,22 +103,22 @@ extern "C" void* sub_140afe680(Struct_140afe680_a1* sceneCharacters, Opaque_140a
             curIndex = position;
         } while (curIndex <= (int)unk0C);
     }
-    Struct_140afe680_v19* monitorStream = (Struct_140afe680_v19*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140afe680_v20* timerCommand = (Struct_140afe680_v20*)monitorStream->timerCommand;
-    if ((unsigned long long)timerCommand < monitorStream->end) {
-        timerCommand->name = str_LtgenerateWithSceneModifiers;
-        timerCommand->timestamp = __rdtsc();
-        monitorStream->timerCommand = (unsigned long long)&timerCommand->next;
+    hkMonitorStream* monitorStream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* timerCommand = (hkMonitorStream__TimerCommand*)monitorStream->end;
+    if ((unsigned long long)timerCommand < ((unsigned long long)monitorStream->capacityMinusPadding)) {
+        timerCommand->name = (const char *)str_LtgenerateWithSceneModifiers;
+        timerCommand->timeStamp = __rdtsc();
+        monitorStream->end = (char *)(unsigned long long)&timerCommand->next;
     }
     hkbSceneModifierUtils_applySceneModifiers(sceneCharacters, sceneModifiers, numSceneModifier, timestep);
     void* result = TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140afe680_v23* endStream = (Struct_140afe680_v23*)result;
-    Struct_140afe680_v24* endCommand = (Struct_140afe680_v24*)endStream->endCommand;
-    if ((unsigned long long)endCommand < endStream->end) {
-        endCommand->name = str_lt;
+    hkMonitorStream* endStream = (hkMonitorStream*)result;
+    hkMonitorStream__TimerCommand* endCommand = (hkMonitorStream__TimerCommand*)endStream->end;
+    if ((unsigned long long)endCommand < ((unsigned long long)endStream->capacityMinusPadding)) {
+        endCommand->name = (const char *)str_lt;
         result = (void*)__rdtsc();
-        endCommand->timestamp = (unsigned)(unsigned long long)result;
-        endStream->endCommand = (unsigned long long)&endCommand->next;
+        endCommand->timeStamp = (unsigned)(unsigned long long)result;
+        endStream->end = (char *)(unsigned long long)&endCommand->next;
     }
     return result;
 }

@@ -2,6 +2,7 @@
 // Layout: types/ExtraDataList.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ExtraDataList.cpp.
 #include "types/BSOcclusionShape.h"
+#include "types/AlchemyItem.h"
 #include "types/ExtraOcclusionShape.h"
 #include "types/TESObjectREFR.h"
 #include "types/NiRefObject.h"
@@ -87,15 +88,6 @@ static_assert(sizeof(Struct_14015d650_n) == 0x28, "Struct_14015d650_n layout");
 }
 
 namespace {
-// Struct_14015d650_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14015d650_obj {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14015d650_obj) == 0x78, "Struct_14015d650_obj layout");
-}
-
-namespace {
 // Struct_14015d650_link: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14015d650_link {
     unsigned char _pad_0[0x70];
@@ -105,9 +97,6 @@ static_assert(sizeof(Struct_14015d650_link) == 0x78, "Struct_14015d650_link layo
 }
 // Opaque_14017f3f0_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14017f3f0_arg;
-
-// Opaque_14015d650_a: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14015d650_a;
 
 // Opaque_14015d650_v: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14015d650_v;
@@ -343,7 +332,7 @@ void ExtraDataList::InitItem(TESForm* ref) {
         case 0x3e: {
             unsigned id = (unsigned)(unsigned long long)ExtraPoison_QPoison(n);
             void* f = LookupId(id, ctx);
-            Opaque_14015d650_a* a = (Opaque_14015d650_a*)(DYNCAST(f, AlchemyItem_TypeDescriptor));
+            AlchemyItem* a = (AlchemyItem*)(DYNCAST(f, AlchemyItem_TypeDescriptor));
             ExtraPoison_SetPoison(n, a);
             removeIt = ExtraPoison_QPoison(n) == 0;
             break;
@@ -437,7 +426,7 @@ void ExtraDataList::InitItem(TESForm* ref) {
                     if (*(int*)&((Struct_VATS_target*)x)->unk10 >= 0) q = *(long long**)&((Struct_VATS_target*)x)->unk18;
                     long long* qe = q + (unsigned long long)*(unsigned*)&((Struct_VATS_target*)x)->unk28 * 2;
                     for (; q != qe; q += 2) {
-                        Struct_14015d650_obj* obj = (Struct_14015d650_obj*)*(long long*)&((TESObjectREFR*)q)->sourceFiles.array;
+                        TESObjectREFR* obj = (TESObjectREFR*)*(long long*)&((TESObjectREFR*)q)->sourceFiles.array;
                         if (obj != 0) {
                             char tmp[4];
                             void* w = TESObjectREFR_GetHandle_f60c0(ref, tmp);

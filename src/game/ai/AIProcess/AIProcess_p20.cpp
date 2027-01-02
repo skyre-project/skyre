@@ -3,6 +3,7 @@
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
 #include "mem_context.h"
 #include "types/ProcessLists.h"
+#include "types/BSHandleRefObject.h"
 #include "types/GuardActorPackageData.h"
 #include "types/DetectionState.h"
 #include "ref_handle.h"
@@ -73,15 +74,6 @@ struct Struct_1406ff780_arrData {
     unsigned char firstKnowledge[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406ff780_arrData) == 0x10, "Struct_1406ff780_arrData layout");
-}
-
-namespace {
-// Struct_14070a780_targetRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14070a780_targetRef {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14070a780_targetRef) == 0x28, "Struct_14070a780_targetRef layout");
 }
 
 namespace {
@@ -342,7 +334,7 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
     unsigned char result = 1;  // src: GUESS (high)
     if (clearState) this->high->isDoingSayTo = 1;
     unsigned actorTargetHandle = actor->dialogueItemTarget;  // src: GUESS (medium)
-    Struct_14070a780_targetRef* targetRef = 0;  // src: GUESS (low)
+    Actor* targetRef = 0;  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actorTargetHandle, (char**)&targetRef);
     if (clearState) this->high->processGreetSayTo = 1;
     DialogueItem* currentAction = 0;  // src: GUESS (medium)
@@ -408,7 +400,7 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
             char* action = 0;  // src: GUESS (medium)
             bool haveAction = false;  // src: GUESS (medium)
             if (package) {
-                action = (char*)package->CreateDialogueItem(actor, (Actor*)targetRef, targetData, 0, 0);
+                action = (char*)package->CreateDialogueItem(actor, targetRef, targetData, 0, 0);
                 if (action) {
                     _InterlockedIncrement((volatile long*)action);
                     _InterlockedIncrement((volatile long*)action);
@@ -428,7 +420,7 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
             if (haveAction && currentAction) {
                 DialogueItem* actionRef = currentAction;  // src: GUESS (low)
                 _InterlockedIncrement((volatile long*)currentAction);
-                this->ProcessResponse((Opaque_14070abf0_ptrArg__p*)&actionRef, actor, (Actor*)targetRef, forceFlag != 0);
+                this->ProcessResponse((Opaque_14070abf0_ptrArg__p*)&actionRef, actor, targetRef, forceFlag != 0);
             } else {
                 result = 0;
                 if (clearState) {
@@ -457,7 +449,7 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
     }
     if (currentAction) action_release((char*)currentAction);
     if (targetRef) {
-        NiRefObject* refCountBase = (NiRefObject*)&targetRef->handleRefObject;  // src: GUESS (low)
+        NiRefObject* refCountBase = (NiRefObject*)&static_cast<BSHandleRefObject&>(*targetRef);  // src: GUESS (low)
         if (((_InterlockedExchangeAdd((volatile long*)&refCountBase->_refCount, -1) - 1) & 0x3ff) == 0)
             refCountBase->DeleteThis();
     }

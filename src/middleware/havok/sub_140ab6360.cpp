@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "types/hkMemoryAllocator.h"
+#include "types/hkMemoryTrack.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
 
@@ -25,9 +26,8 @@ extern "C" void hkMemoryTrack_clear(void* a2);  // 140ab60b0
 extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_1420bce08[];
 
-struct Opaque_140ab6360_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" void sub_140ab6360(Opaque_140ab6360_a1* self, Struct_140ab6360_b* other /* name src: FO4_PDB */) {
+extern "C" void sub_140ab6360(hkMemoryTrack* self, Struct_140ab6360_b* other /* name src: FO4_PDB */) {
     Struct_140ab6360_b* b = other;
     int unk18 = b->sectorCount;
     long long lastSector = unk18 - 1;

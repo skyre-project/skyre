@@ -19,6 +19,8 @@ struct hkpConstraintData;
 struct hkpConstraintListener;
 struct hkpConstraintOwner;
 struct hkpEntity;
+struct hkpModifierConstraintAtom;
+
 struct hkpConstraintInstance;
 
 struct hkpConstraintInstance_vtbl {
@@ -44,7 +46,7 @@ struct hkpConstraintInstance : public hkReferencedObject {
 
     hkpConstraintOwner* owner;                // 10  // src: HAVOK_SDK (type)
     hkpConstraintData* data;                  // 18
-    void* constraintModifiers;                // 20
+    hkpModifierConstraintAtom* constraintModifiers; // 20  // type src: COMMONLIB
     hkpEntity* entities[2];                   // 28
     uint8_t priority;                         // 38
     bool wantRuntime;                         // 39

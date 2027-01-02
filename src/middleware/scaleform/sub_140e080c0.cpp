@@ -2,10 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e080c0: clear/release a pointer array (count at +8, data at +0, cap/flags at +0x10) via global manager vtable +0x60
 #include "types/ScaleformByteBuffer.h"
+#include "types/GFxResource.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
-// Opaque_140e080c0_v5: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e080c0_v5;
 
 namespace {
 // Struct_140e080c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -40,7 +39,7 @@ extern "C" long long sub_140e080c0(ScaleformByteBuffer* scaleformByteBuffer) {
             Struct_140e080c0_v4* object = (Struct_140e080c0_v4*)((void**)scaleformByteBuffer->data)[index];
             if (object) {
                 if (object->handleType == 0) {
-                    Opaque_140e080c0_v5** unk20 = (Opaque_140e080c0_v5**)object->resource;
+                    GFxResource** unk20 = (GFxResource**)object->resource;
                     if (unk20)
                         GFxResource_Release_07fb0((void**)unk20);
                 }

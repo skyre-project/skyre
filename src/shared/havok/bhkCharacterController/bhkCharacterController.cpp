@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkpConvexShape.h"
 #include "types/_nested.h"
 #include "types/bhkCharacterState.h"
@@ -69,17 +70,6 @@ struct Struct_1406c2bb0_hkTimer_p {
     unsigned char unk10[0x8];  // 10
 };
 static_assert(sizeof(Struct_1406c2bb0_hkTimer_p) == 0x18, "Struct_1406c2bb0_hkTimer_p layout");
-}
-
-namespace {
-// Struct_1406c2bb0_hkTimer_s: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1406c2bb0_hkTimer_s {
-    unsigned char _pad_0[0x8];
-    char* unk08;  // 08
-    unsigned char _pad_10[0x8];
-    char* unk18;  // 18
-};
-static_assert(sizeof(Struct_1406c2bb0_hkTimer_s) == 0x20, "Struct_1406c2bb0_hkTimer_s layout");
 }
 
 namespace {
@@ -269,16 +259,6 @@ static_assert(sizeof(Struct_141064d20_w2) == 0xC6F8, "Struct_141064d20_w2 layout
 }
 
 namespace {
-// Struct_141067e90_curShape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141067e90_curShape {
-    unsigned char _pad_0[0x18];
-    unsigned int shapeType;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_141067e90_curShape) == 0x20, "Struct_141067e90_curShape layout");
-}
-
-namespace {
 // Struct_141067e90_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141067e90_v16 {
     unsigned char _pad_0[0x18];
@@ -397,12 +377,12 @@ const char kTtUpdate[] = "Ttupdate character state";
 const char kTtMove[] = "TtCharacter movement";
 
 inline void hkTimer(const void* tag) {
-    Struct_1406c2bb0_hkTimer_s* s = (Struct_1406c2bb0_hkTimer_s*)TlsGetValue(*(unsigned*)hkMonitorStream_m_instance);
-    Struct_1406c2bb0_hkTimer_p* p = (Struct_1406c2bb0_hkTimer_p*)s->unk08;
-    if ((char*)p < s->unk18) {
+    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(*(unsigned*)hkMonitorStream_m_instance);
+    Struct_1406c2bb0_hkTimer_p* p = (Struct_1406c2bb0_hkTimer_p*)s->end;
+    if ((char*)p < s->capacityMinusPadding) {
         *(const void**)p = tag;
         p->unk08 = __rdtsc();
-        *(char**)&s->unk08 = (char*)p->unk10;
+        *(char**)&s->end = (char*)p->unk10;
     }
 }
 
@@ -663,16 +643,6 @@ struct Struct_1410663f0_owner {
     unsigned char _pad_161[0x7];
 };
 static_assert(sizeof(Struct_1410663f0_owner) == 0x168, "Struct_1410663f0_owner layout");
-}
-namespace {
-// Struct_1410663f0_rayCaster: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410663f0_rayCaster {
-    unsigned long long unk00;  // 00
-    unsigned char _pad_8[0x10];
-    int shapeType;  // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1410663f0_rayCaster) == 0x20, "Struct_1410663f0_rayCaster layout");
 }
 namespace {
 // Struct_1410663f0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1775,11 +1745,11 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
                 break;
             }
             void** dataPtr = arr.d.data;
-            Struct_141067e90_curShape* curShape;
-            if (!prevWasTag && (curShape = (Struct_141067e90_curShape*)*(void**)((char*)dataPtr + byteOffset), curShape->shapeType == 0xA)) {
+            hkpShape* curShape;
+            if (!prevWasTag && (curShape = (hkpShape*)*(void**)((char*)dataPtr + byteOffset), curShape->type == 0xA)) {
                 if (curSize == (arr.d.capAndFlags & 0x3FFFFFFF)) {
                     hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, &arr.d, 8);
-                    curShape = (Struct_141067e90_curShape*)*(void**)((char*)dataPtr + byteOffset);
+                    curShape = (hkpShape*)*(void**)((char*)dataPtr + byteOffset);
                     curSize = arr.d.size;
                     dataPtr = arr.d.data;
                 }
@@ -2087,8 +2057,8 @@ bool bhkCharacterController::CheckInsideOfObject() {
             continue;
         default:
         LABEL_12: {
-            Struct_1410663f0_rayCaster* rayCaster = (Struct_1410663f0_rayCaster*)shapeEntry->rayCaster;  // src: GUESS (medium) (object whose vtbl slot 0x40 casts rays)
-            int32_t shapeType = rayCaster->shapeType;  // src: GUESS (medium)
+            hkpShape* rayCaster = (hkpShape*)shapeEntry->rayCaster;  // src: GUESS (medium) (object whose vtbl slot 0x40 casts rays)
+            int32_t shapeType = rayCaster->type;  // src: GUESS (medium)
             if (((shapeType - 6) & 0xFFFFFFF9) == 0 && shapeType != 0xC) {
                 RayInput rayIn;
                 RayOutput rayOut;
@@ -2115,7 +2085,7 @@ bool bhkCharacterController::CheckInsideOfObject() {
                     rayOut.shapeKeys[0] = 0xFFFFFFFF;
                     rayIn.from.m128_f32[2] += zStep;
                     rayIn.to.m128_f32[2] += zStep;
-                    (*(void(__fastcall**)(int64_t, char*, RayInput*, RayOutput*))(rayCaster->unk00 + 0x40))(
+                    (*(void(__fastcall**)(int64_t, char*, RayInput*, RayOutput*))((*(unsigned long long*)rayCaster) + 0x40))(
                         (int64_t)rayCaster, &rayResultA, &rayIn, &rayOut);
                     hitA = !(rayOut.hitFraction >= one);
                 }
@@ -2133,7 +2103,7 @@ bool bhkCharacterController::CheckInsideOfObject() {
                         rayOut.shapeKeys[0] = 0xFFFFFFFF;
                         rayIn.from.m128_f32[2] += zStep;
                         rayIn.to.m128_f32[2] += zStep;
-                        (*(void(__fastcall**)(int64_t, char*, RayInput*, RayOutput*))(rayCaster->unk00 + 0x40))(
+                        (*(void(__fastcall**)(int64_t, char*, RayInput*, RayOutput*))((*(unsigned long long*)rayCaster) + 0x40))(
                             (int64_t)rayCaster, &rayResultB, &rayIn, &rayOut);
                         anyHit = !(rayOut.hitFraction >= one);
                     }

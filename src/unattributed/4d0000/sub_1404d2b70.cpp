@@ -1,5 +1,6 @@
 // name: ClearRefCountedArray  // src: GUESS (confidence: medium) (walks 0x20-byte entries releasing refcounts at +0x8, frees the buffer, zeroes count at +0x18)
 #include "polymorphic_object.h"
+#include "engine_views.h"
 #include <intrin.h>
 
 namespace {
@@ -9,16 +10,6 @@ struct Struct_1404d2b70_entries {
     unsigned char sharedRef[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d2b70_entries) == 0x20, "Struct_1404d2b70_entries layout");
-}
-
-namespace {
-// Struct_1404d2b70_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d2b70_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404d2b70_refObj) == 0x10, "Struct_1404d2b70_refObj layout");
 }
 
 namespace {
@@ -53,7 +44,7 @@ extern "C" void* sub_1404d2b70(Struct_1404d2b70_self* self /* src: GUESS (medium
             char* entry = (char*)&entries->sharedRef;  // src: GUESS (medium) each element is 0x20 bytes, ref at +0x18
             size_t remaining = *count;  // src: GUESS (high)
             do {
-                Struct_1404d2b70_refObj* refObj = (Struct_1404d2b70_refObj*)*(char**)entry;  // src: GUESS (medium)
+                CountedObject* refObj = (CountedObject*)*(char**)entry;  // src: GUESS (medium)
                 // drop one reference; destroy the object when it hits zero
                 if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
                     ((PolymorphicObject*)refObj)->DeletingDtor(1);

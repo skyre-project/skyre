@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiExtraData.h"
 #include "types/bhkExtraData.h"
@@ -12,15 +13,6 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1410c1ab0_clone: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410c1ab0_clone {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410c1ab0_clone) == 0x10, "Struct_1410c1ab0_clone layout");
-}
 
 namespace {
 // Struct_1410c21f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -158,7 +150,7 @@ __int64 bhkExtraData::CopyTo(NiExtraData* dst /* src: GUESS (low) */, NiCloningP
                     descr[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                     if (index != 0xFFFFFFFF) {
                         ((void**)*(void**)children)[index] = clone;
-                        _InterlockedIncrement((volatile long*)((Struct_1410c1ab0_clone*)clone)->refCount);
+                        _InterlockedIncrement((volatile long*)&((CountedObject*)clone)->refCount);
                     }
                 }
             }

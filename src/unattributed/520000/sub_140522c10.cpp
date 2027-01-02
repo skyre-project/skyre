@@ -1,6 +1,8 @@
 // name: TESWaterSystem::CreateWaterNode  // src: GUESS (confidence: medium) (creates a 0xA-child node, walks children matching "River", builds bounds and shaders, calls AddWater)
 // sub_140522c10: builds water/river scene node children, collision bounds, and shaders
 #include "types/TES.h"
+#include "types/NiUpdateData.h"
+#include "engine_views.h"
 #include "types/NiNode.h"
 #include "types/Struct_140522b00.h"
 #include "types/NiAlphaProperty.h"
@@ -51,15 +53,6 @@ static_assert(sizeof(Struct_140522c10_holder20) == 0x20, "Struct_140522c10_holde
 }
 
 namespace {
-// Struct_140522c10_oldBounds: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140522c10_oldBounds {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140522c10_oldBounds) == 0x10, "Struct_140522c10_oldBounds layout");
-}
-
-namespace {
 // Struct_140522c10_obj138: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140522c10_obj138 {
     unsigned char _pad_0[0x128];
@@ -68,21 +61,6 @@ struct Struct_140522c10_obj138 {
 static_assert(sizeof(Struct_140522c10_obj138) == 0x130, "Struct_140522c10_obj138 layout");
 }
 struct TES;
-
-// Opaque_140522c10_updateArg: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140522c10_updateArg;
-
-namespace {
-// Struct_140522c10_waterNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140522c10_waterNode {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (low)
-    unsigned char _pad_120[0x4];
-    unsigned short childCount;  // 124  src: GUESS (medium)
-    unsigned char _pad_126[0x2];
-};
-static_assert(sizeof(Struct_140522c10_waterNode) == 0x128, "Struct_140522c10_waterNode layout");
-}
 
 extern "C" void TESForm_SetTemporary(char* self);  // 1401e6260
 extern "C" void* TESObjectACTI_ctor(char* self);  // 140279580
@@ -171,20 +149,20 @@ extern "C" void sub_140522c10(Struct_140522b00* ctx /* src: GUESS (low) */) {
         ctx->waterNode = nullptr;
     }
 
-    Opaque_140522c10_updateArg* updateArg = nullptr;  // src: GUESS (medium)
+    NiUpdateData* updateArg = nullptr;  // src: GUESS (medium)
     typedef void* (*CreateNodeFn)(void*, unsigned int, float, void*, bool);
-    Struct_140522c10_waterNode* waterNode = (Struct_140522c10_waterNode*)((CreateNodeFn)&ReturnZero_f70e0)(ctx->waterGeometry, 0xA, kFloat_100, nullptr, true);  // src: GUESS (medium)
+    NiNode* waterNode = (NiNode*)((CreateNodeFn)&ReturnZero_f70e0)(ctx->waterGeometry, 0xA, kFloat_100, nullptr, true);  // src: GUESS (medium)
     ctx->waterNode = waterNode;
     if (!waterNode)
         return;
 
     unsigned int childIdx = 0;  // src: GUESS (high)
-    if (waterNode->childCount != 0) {
+    if (waterNode->children.size != 0) {
         __m128 absMask = _mm_load_ss(&kMask_AllA);  // src: GUESS (medium)
         float halfScale = kFloat_0p5_copy3;  // src: GUESS (medium)
         float one = kFloat_Max;  // src: GUESS (medium)
         do {
-            void** children = (void**)waterNode->children;  // src: GUESS (medium)
+            void** children = (void**)waterNode->children.data;  // src: GUESS (medium)
             BSGeometry* child = (BSGeometry*)(children[childIdx]);  // src: GUESS (medium)
             const char* name = (const char*)*(const char**)&child->name.data;  // src: GUESS (medium)
             if (name && _stricmp((const char*)name, "River") == 0) {
@@ -257,7 +235,7 @@ extern "C" void sub_140522c10(Struct_140522b00* ctx /* src: GUESS (low) */) {
                 if (oldBounds != boundsObj) {
                     _InterlockedIncrement((volatile long*)((Struct_140522c10_boundsObj*)boundsObj)->refCount);
                     ((Struct_140522c10_holder20*)holder20)->boundShape = boundsObj;
-                    if (oldBounds && _InterlockedExchangeAdd((volatile long*)((Struct_140522c10_oldBounds*)oldBounds)->refCount, -1) == 1)
+                    if (oldBounds && _InterlockedExchangeAdd((volatile long*)&((CountedObject*)oldBounds)->refCount, -1) == 1)
                         ((NiRefObject*)oldBounds)->DeleteThis();
                 }
 
@@ -277,8 +255,8 @@ extern "C" void sub_140522c10(Struct_140522b00* ctx /* src: GUESS (low) */) {
 
             NiAVObject_Update(child, &updateArg);
             ++childIdx;
-            waterNode = (Struct_140522c10_waterNode*)ctx->waterNode;
-        } while (childIdx < waterNode->childCount);
+            waterNode = (NiNode*)ctx->waterNode;
+        } while (childIdx < waterNode->children.size);
     }
 
     unsigned long long mgr = TESWaterSystem_GetWaterRoot(TESWaterSystem_pInstance);  // src: GUESS (medium)

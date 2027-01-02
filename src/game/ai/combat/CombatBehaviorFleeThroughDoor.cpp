@@ -1,6 +1,9 @@
 // CombatBehaviorFleeThroughDoor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFleeThroughDoor.h
 #include "types/CombatBehaviorFleeThroughDoor.h"
+#include "engine_views.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorController.h"
 #include "types/CombatPath.h"
 #include "types/TESWorldSpace.h"
 #include "types/TESRace.h"
@@ -20,29 +23,6 @@
 #include "global_names.h"  // global names
 #include "singletons.h"
 
-namespace {
-// Struct_14089fa20_unk158: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_14089fa20_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_14089fa20_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14089fa20_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14089fa20_obj) == 0xC, "Struct_14089fa20_obj layout");
-}
-namespace {
-// Struct_14089fa20_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14089fa20_currentThread {
-    unsigned char _pad_0[0x158];
-    char* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14089fa20_currentThread) == 0x160, "Struct_14089fa20_currentThread layout");
-}
 // TESObjectREFR in sub_14089fa20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_14089fa20_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -149,7 +129,7 @@ __forceinline void DefaultPos(Pos& p) {
 void CombatBehaviorFleeThroughDoor::Enter() {
     SKD_FN(14089fa20);
     s64* nodeData = (s64*)this;
-    CombatThreadContext* ctl = (CombatThreadContext*)((Struct_14089fa20_unk158*)(((Struct_14089fa20_currentThread*)tls_currentThread)->behaviorController))->combatController;  // src: GUESS (medium) combat controller
+    CombatThreadContext* ctl = (CombatThreadContext*)((CombatBehaviorThread*)tls_currentThread)->controller->combatController;  // src: GUESS (medium) combat controller
     Actor* attacker;  // src: GUESS (high) attacker reference
     unsigned h;
     if (ctl->useActorPointers) {
@@ -164,7 +144,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h, (char**)&attackerRef);
         attacker = attackerRef;
     }
-    ctl = (CombatThreadContext*)((Struct_14089fa20_unk158*)(((Struct_14089fa20_currentThread*)tls_currentThread)->behaviorController))->combatController;
+    ctl = (CombatThreadContext*)((CombatBehaviorThread*)tls_currentThread)->controller->combatController;
     TESObjectREFR* target;  // src: GUESS (high) target reference
     unsigned targetId;
     if (ctl->useActorPointers) {
@@ -188,7 +168,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
         if (!((float)(unsigned long long)r * *(float*)&kb > chance)) {
             TESWorldSpace* cellT = target->GetSpace();  // src: GUESS (confidence: medium) (read off the code: cellT -> TESWorldSpace)
             if ((char*)cellT == (char*)attacker->GetSpace()) {
-                CombatThreadContext* ctl2 = (CombatThreadContext*)((Struct_14089fa20_unk158*)(((Struct_14089fa20_currentThread*)tls_currentThread)->behaviorController))->combatController;  // src: GUESS (medium) combat controller
+                CombatThreadContext* ctl2 = (CombatThreadContext*)((CombatBehaviorThread*)tls_currentThread)->controller->combatController;  // src: GUESS (medium) combat controller
                 Struct_14089fa20_map* map = (Struct_14089fa20_map*)ctl2->blackboard;  // src: GUESS (medium) last-used reference map
                 struct {
                     uint64_t ref;
@@ -261,7 +241,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
                 }
                 if (best) {
                     unsigned minusOne = 0xbf800000u;  // -1.0f
-                    Struct_14089fa20_obj* obj = (Struct_14089fa20_obj*)CombatPathUtilities_CreatePath_ecad0((char*)attacker, (int*)&bestPos, *(float*)&minusOne, 3);  // src: GUESS (medium) new node data
+                    CountedObject* obj = (CountedObject*)CombatPathUtilities_CreatePath_ecad0((char*)attacker, (int*)&bestPos, *(float*)&minusOne, 3);  // src: GUESS (medium) new node data
                     NiRefObject* old = (NiRefObject*)(*nodeData);  // src: GUESS (medium) previous node data
                     if (((char*)old) != (char*)obj) {
                         if (obj) _InterlockedIncrement((volatile long*)&obj->refCount);

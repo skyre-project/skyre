@@ -1,6 +1,7 @@
 // name: hkIstream::operator>>(hkStringBuf &)  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.400, 2 matched callees agree; declared hkIstream & hkIstream::operator>>(hkStringBuf &))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/hkStreamReader.h"
+#include "types/hkStringBuf.h"
 #include "types/hkIstream.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -17,8 +18,7 @@ extern "C" void hkIstream_eatwhite(void* p);  // 140c5a560
 extern "C" unsigned hkStreamReader_ReadByte(void* p);  // 140aa6080
 extern "C" char DAT_1420bce00[];
 
-struct Opaque_140c5a290_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char* sub_140c5a290(hkIstream* self /* src: GUESS (medium) */, Opaque_140c5a290_a2* object /* src: GUESS (low) */) {
+extern "C" char* sub_140c5a290(hkIstream* self /* src: GUESS (medium) */, hkStringBuf* object /* src: GUESS (low) */) {
     hkStringBuf_clear(object);
     ArrData* arrData = (ArrData*)ReturnArgument_aebb0(object);
     hkIstream_eatwhite((void*)self->streamReader);

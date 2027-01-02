@@ -2,6 +2,8 @@
 // Layout: types/TESRace.h
 #include "mem_context.h"
 #include "types/_nested.h"
+#include "types/SlotBitmaskSet.h"
+#include "types/NiNode.h"
 #include "types/BSLightingShaderProperty.h"
 #include "types/TESRace__FaceRelatedData.h"
 #include "types/BGSKeywordForm.h"
@@ -62,14 +64,6 @@ namespace {
 struct Struct_1403e6280_dstWord {
     unsigned char _pad_0[0x4];
     unsigned int runSpeed;  // 04  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_1403e6fc0_this: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1403e6fc0_this {
-    unsigned char _pad_0[0x4A8];
-    void* faceRelatedData;  // 4A8  src: GUESS (medium)
 };
 }
 
@@ -172,18 +166,6 @@ struct Struct_1403e8a90_lookupResult {
     void* chars;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e8a90_lookupResult) == 0x8, "Struct_1403e8a90_lookupResult layout");
-}
-
-namespace {
-// Struct_1403e7bd0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403e7bd0_container {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1403e7bd0_container) == 0x128, "Struct_1403e7bd0_container layout");
 }
 
 namespace {
@@ -427,11 +409,6 @@ namespace {
 const unsigned int kNotFound = 0xFFFFFFFF;
 
 // src: SHAPE (TESRace::FaceRelatedData, name src: COMMONLIB)
-struct Struct_1403e6c80_faceRelatedData {
-    unsigned char unk00[0xC0];
-    clib::BSTArray<BGSHeadPart*>* headParts;  // C0  // src: GUESS (confidence: high) (compared with a head part)
-};
-static_assert(sizeof(Struct_1403e6c80_faceRelatedData) == 0xC8, "Struct_1403e6c80_faceRelatedData layout");
 
 __forceinline unsigned int IndexOf(const clib::BSTArray<BGSHeadPart*>& array, const BGSHeadPart* headPart) {
     for (unsigned int i = 0; i < array.size; ++i)
@@ -525,16 +502,6 @@ struct Struct_1403e7cb0_self_el {
 static_assert(sizeof(Struct_1403e7cb0_self_el) == 0x10, "Struct_1403e7cb0_self_el layout");
 }
 extern "C" void TESRace_PreloadDecapitateArmorFinish(TESRace* self, int slotIndex);  // 1403e7930
-namespace {
-// Struct_1403e8380_recordArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403e8380_recordArray {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1403e8380_recordArray) == 0x18, "Struct_1403e8380_recordArray layout");
-}
 namespace {
 // Struct_1403e89d0_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403e89d0_mgr {
@@ -825,8 +792,6 @@ struct Struct_1403e6980_newEntryArray {
 };
 static_assert(sizeof(Struct_1403e6980_newEntryArray) == 0x18, "Struct_1403e6980_newEntryArray layout");
 }
-// Opaque_1403e6980_allocated: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403e6980_allocated;
 // Opaque_1403e6980_value: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403e6980_value;
 namespace {
@@ -1054,16 +1019,6 @@ struct Struct_1403e6620_slot {
 static_assert(sizeof(Struct_1403e6620_slot) == 0xC8, "Struct_1403e6620_slot layout");
 }
 namespace {
-// Struct_1403e6620_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403e6620_arr {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1403e6620_arr) == 0x18, "Struct_1403e6620_arr layout");
-}
-namespace {
 // Struct_1403e6b80_retval: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e6b80_retval {
     unsigned char _pad_0[0xC0];
@@ -1080,14 +1035,6 @@ struct Struct_1403e6b80_slotList {
     void* entries;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e6b80_slotList) == 0xC8, "Struct_1403e6b80_slotList layout");
-}
-namespace {
-// Struct_1403e6b80_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403e6b80_slot {
-    unsigned char _pad_0[0x4A8];
-    void* faceRelatedData;  // 4A8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403e6b80_slot) == 0x4B0, "Struct_1403e6b80_slot layout");
 }
 extern "C" long long BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Remove(void* list, int idx, int flag);  // 140391110
 // sub_1401c50d0  name: `anonymous namespace'::SortRaceArray  // src: FO4_PDB (order: between 1401c0c10 and 1401c6fc0; same size, bytes alike, no other candidate close; FO4 size 92, here 92)
@@ -1650,12 +1597,12 @@ void TESRace::SetSlotData(int slot /* src: GUESS (high) */, Opaque_1403e6fc0_val
     s64 idx = slot;  // src: GUESS (high)
     if (value) {
         long long off = 8 * (long long)slot;  // byte offset of the slot pointer  // src: GUESS (medium)
-        if (((Struct_1403e6fc0_this*)((char*)this + off))->faceRelatedData == 0) {
+        if (((TESRace*)((char*)this + off))->faceRelatedData[0] == 0) {
             // one-time init of the memory manager's allocation state
             void* slotObj = MemoryManager::Instance().Allocate(0xC8, 0, 0);  // src: GUESS (medium)
             if (slotObj)
                 slotObj = TESRace_FaceRelatedData_ctor(slotObj);
-            ((Struct_1403e6fc0_this*)((char*)this + off))->faceRelatedData = slotObj;
+            ((TESRace*)((char*)this + off))->faceRelatedData[0] = slotObj;
         }
     }
     Struct_1403e6fc0_existing* existing = (Struct_1403e6fc0_existing*)((char**)this->faceRelatedData)[idx];  // src: GUESS (medium)
@@ -1743,14 +1690,14 @@ void TESRace::StripFacegenTextures(void* node /* src: GUESS (medium) */) {
     SKD_FN(1403e7bd0);
     if (!node)
         return;
-    Struct_1403e7bd0_container* container = (Struct_1403e7bd0_container*)(*(void* (**)(void*))(*(char**)node + 0x18))(node);  // src: GUESS (medium)
+    NiNode* container = (NiNode*)(*(void* (**)(void*))(*(char**)node + 0x18))(node);  // src: GUESS (medium)
     if (container) {
         unsigned index = 0;  // src: GUESS (high)
-        if (container->childCount) {
+        if (container->children.freeIdx) {
             do {
-                ((void (*)(TESRace*, void* node /* src: GUESS (medium) */))::TESRace_StripFacegenTextures)(this, *(void**)((char*)container->children + 8 * index));
+                ((void (*)(TESRace*, void* node /* src: GUESS (medium) */))::TESRace_StripFacegenTextures)(this, *(void**)((char*)container->children.data + 8 * index));
                 index = index + 1;
-            } while (index < container->childCount);
+            } while (index < container->children.freeIdx);
         }
     } else if ((*(void* (**)(void*))(*(char**)node + 0x38))(node)) {
         // vfunc+0x38 is called twice in the original; both calls are kept as-is
@@ -1836,10 +1783,10 @@ int TESRace::GetBipedObjectCount() {
 // sub_1403e6c80: tells whether a head part is one of those that every person of a race and sex has.
 bool TESRace::GetHasDefaultHeadPart(int sex /* src: GUESS (high) */, const BGSHeadPart* headPart /* src: GUESS (high) */) {
     SKD_FN(1403e6c80);
-    const auto* faceData = (const Struct_1403e6c80_faceRelatedData*)this->faceRelatedData[sex];  // src: GUESS (high)
+    const auto* faceData = (const TESRace__FaceRelatedData*)this->faceRelatedData[sex];  // src: GUESS (high)
     if (!faceData || !faceData->headParts)
         return false;
-    return IndexOf(*faceData->headParts, headPart) != kNotFound;
+    return IndexOf(*((clib::BSTArray<BGSHeadPart *> *const)faceData->headParts), headPart) != kNotFound;
 }
 
 // sub_1403e7cb0  name: TESRace::HasDecapitateArmor  // src: LE_MAP (?HasDecapitateArmor@TESRace@@QAE_NW4SEX@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 4.6)
@@ -1869,11 +1816,11 @@ unsigned short* TESRace::GetTintingTemplateEntryByID(unsigned short recordId /* 
         if (recordTable && recordTable->tintingTemplate) {
             unsigned recordIndex = 0;  // src: GUESS (high) (loop counter over the record array)
             while (!record) {
-                Struct_1403e8380_recordArray* recordArray = (Struct_1403e8380_recordArray*)((Struct_TESRace_faceRelatedData*)this->faceRelatedData[tableIndex])->unk90;  // src: GUESS (medium) (array header with count at +0x10)
+                clib::BSTArray<void>* recordArray = (clib::BSTArray<void>*)((Struct_TESRace_faceRelatedData*)this->faceRelatedData[tableIndex])->unk90;  // src: GUESS (medium) (array header with count at +0x10)
                 unsigned short* prevRecord = record;  // src: GUESS (medium) (value to restore when this entry does not match)
-                if (recordIndex >= recordArray->count)
+                if (recordIndex >= recordArray->size)
                     break;
-                record = ((unsigned short**)recordArray->entries)[(size_t)recordIndex];
+                record = ((unsigned short**)recordArray->data)[(size_t)recordIndex];
                 if (*record != recordId)
                     record = prevRecord;
                 recordIndex = recordIndex + 1;
@@ -1932,7 +1879,7 @@ void TESRace::SetDefaultHeadPart(int slotIndex /* src: GUESS (medium) */, unsign
     Struct_1403e6980_slotPtr* slotPtr = (Struct_1403e6980_slotPtr*)(self + 8LL * slotIndex);  // src: GUESS (medium)
     Struct_1403e6980_owner* owner = (Struct_1403e6980_owner*)slotPtr->faceData;  // src: GUESS (medium)
     if (!owner) {
-        Opaque_1403e6980_allocated* allocated = (Opaque_1403e6980_allocated*)MemoryManager::Instance().Allocate(0xC8, 0, false);  // src: GUESS (medium)
+        SlotBitmaskSet* allocated = (SlotBitmaskSet*)MemoryManager::Instance().Allocate(0xC8, 0, false);  // src: GUESS (medium)
         if (allocated)
             owner = (Struct_1403e6980_owner*)TESRace_FaceRelatedData_ctor(allocated);
         else
@@ -2217,14 +2164,14 @@ char* TESRace::FindEntryByIdInSlot(int slotIndex /* src: GUESS (medium) */, int 
     char* result = nullptr;  // src: GUESS (high) (returned match, nullptr if none)
     Struct_1403e6620_slot* slot = (Struct_1403e6620_slot*)*(char**)(((char*)self) + (long long)slotIndex * 8 + 0x4a8);  // src: GUESS (medium) (per-slot object)
     if (!slot) return result;
-    Struct_1403e6620_arr* arr = (Struct_1403e6620_arr*)slot->entryArray;  // src: GUESS (medium) (BSTArray at +0xc0)
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)slot->entryArray;  // src: GUESS (medium) (BSTArray at +0xc0)
     if (!arr) return result;
-    unsigned count = arr->count;  // src: GUESS (high) (array size at +0x10)
+    unsigned count = arr->size;  // src: GUESS (high) (array size at +0x10)
     unsigned i = 0;  // src: GUESS (high) (loop index)
     do {
         char* prev = result;  // src: GUESS (medium) (value kept when element does not match)
         if (i >= count) break;
-        result = ((char**)arr->entries)[i];
+        result = ((char**)arr->data)[i];
         if (((Struct_1403e6620_result*)result)->entryID != id) result = prev;
         ++i;
     } while (!result);
@@ -2238,8 +2185,8 @@ __int64 TESRace::RemoveDefaultHeadPart(int slotIndex /* src: GUESS (medium) */, 
     char* self /* src: GUESS (medium) */ = (char*)this;
     Opaque_1403e6b80_key* key /* src: GUESS (medium) */ = (Opaque_1403e6b80_key*)key__p;
     Struct_1403e6b80_retval* retval = (Struct_1403e6b80_retval*)slotIndex;  // src: GUESS (low)
-    Struct_1403e6b80_slot* slot = (Struct_1403e6b80_slot*)(self + 8LL * slotIndex);  // src: GUESS (medium)
-    Struct_1403e6b80_slotList* slotList = (Struct_1403e6b80_slotList*)slot->faceRelatedData;  // src: GUESS (medium)
+    TESRace* slot = (TESRace*)(self + 8LL * slotIndex);  // src: GUESS (medium)
+    Struct_1403e6b80_slotList* slotList = (Struct_1403e6b80_slotList*)slot->faceRelatedData[0];  // src: GUESS (medium)
     if (slotList) {
         Struct_140391110* entries = (Struct_140391110*)slotList->entries;  // src: GUESS (medium)
         if (entries) {
@@ -2256,7 +2203,7 @@ __int64 TESRace::RemoveDefaultHeadPart(int slotIndex /* src: GUESS (medium) */, 
                 if (foundIdx != -1)
                     BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Remove(entries, foundIdx, 1);
             }
-            retval = (Struct_1403e6b80_retval*)slot->faceRelatedData;
+            retval = (Struct_1403e6b80_retval*)slot->faceRelatedData[0];
             Struct_140391110* emptyList = (Struct_140391110*)retval->emptyList;  // src: GUESS (medium)
             if (!emptyList->count) {
                 if (emptyList) {
@@ -2268,7 +2215,7 @@ __int64 TESRace::RemoveDefaultHeadPart(int slotIndex /* src: GUESS (medium) */, 
                     BSTArrayHeapAllocator_dtor(emptyList);
                     ((void (*)(void* block, unsigned long long size))operator_delete_sized)(emptyList, 0x18);
                 }
-                retval = (Struct_1403e6b80_retval*)slot->faceRelatedData;
+                retval = (Struct_1403e6b80_retval*)slot->faceRelatedData[0];
                 retval->emptyList = 0;
             }
         }

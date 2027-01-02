@@ -2,6 +2,7 @@
 // Layout: types/BSShadowLight.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSShadowLight.cpp.
 #include "types/NiAVObject.h"
+#include "types/_nested.h"
 #include "types/BSCullingProcess.h"
 #include "ref_release.h"
 #include "ni_math.h"
@@ -20,14 +21,6 @@
 #include "global_names.h"  // global names
 #include "types/Struct_g_pElem_el.h"
 #include "types/NiAlphaAccumulator.h"
-
-namespace {
-// Struct_14155c750_base: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14155c750_base {
-    unsigned char _pad_0[0xE0];
-    void* cullingProcess;  // E0  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_14155ca00_this_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -359,14 +352,14 @@ void BSShadowLight::ClearShadowMapData(unsigned idx /* src: GUESS (medium) */) {
             if (_InterlockedExchangeAdd((long*)(refObj + 1), -1) == 1) ((NiRefObject*)refObj)->DeleteThis();
         }
         char* base = (char*)this->shadowMapDataList.data;  // src: GUESS (medium) (array base, reloaded after release call)
-        refObj = *(long long**)&((Struct_14155c750_base*)((char*)base + entryOffset))->cullingProcess;
+        refObj = *(long long**)&((clib::BSShadowLight__ShadowMapData*)((char*)base + entryOffset))->cullingProcess;
         if (refObj != (long long*)this->cullingProcess) {
             if (refObj != 0) {
                 // vtable slot 0x15 (offset 0xA8): deactivate the held object
                 ((BSCullingProcess*)refObj)->vecDelDtor_15(1);  // class: GUESS (confidence: medium) (read, not recorded)
                 base = (char*)this->shadowMapDataList.data;
             }
-            *(long long*)&((Struct_14155c750_base*)((char*)base + entryOffset))->cullingProcess = 0;
+            *(long long*)&((clib::BSShadowLight__ShadowMapData*)((char*)base + entryOffset))->cullingProcess = 0;
         }
     }
 }

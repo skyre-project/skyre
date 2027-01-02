@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "skd_ints.h"
+#include "types/bnet__Request.h"
 #include "bnet_request.h"
 
 namespace {
@@ -13,15 +14,6 @@ struct Struct_141361900_dst_2 {
     unsigned char details[0x8];          // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141361900_dst_2) == 0x2B8, "Struct_141361900_dst_2 layout");
-}
-
-namespace {
-// Struct_141361900_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141361900_a1 {
-    unsigned char _pad_0[0x23028];
-    char* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141361900_a1) == 0x23030, "Struct_141361900_a1 layout");
 }
 
 namespace {
@@ -110,7 +102,7 @@ struct TokenEntry {
 
 }  // namespace
 
-extern "C" int64_t sub_141361900(Struct_141361900_a1* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
+extern "C" int64_t sub_141361900(bnet__Request* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     long long span[3];
     Struct_141361900_r* r = (Struct_141361900_r*)bnet_HttpResponse_GetErrorMessage((char*)reply, span);
 

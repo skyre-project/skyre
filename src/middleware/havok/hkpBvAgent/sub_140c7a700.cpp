@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // TLS-traced hkp closest-contact collector dispatch (sub_140c7a700)
 #include "types/hkpCollisionDispatcher.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkpShape.h"
 #include "types/hkpCdPointCollector.h"
 #include "types/hkpCollisionAgent.h"
@@ -11,48 +13,6 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140c7a700_p19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c7a700_p19 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c7a700_p19) == 0x1C, "Struct_140c7a700_p19 layout");
-}
-
-namespace {
-// Struct_140c7a700_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c7a700_v16 {
-    char* label;                        // 00  src: GUESS (medium)
-    unsigned int childTimeStamp;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140c7a700_v16) == 0x18, "Struct_140c7a700_v16 layout");
-}
-
-namespace {
-// Struct_140c7a700_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c7a700_v24 {
-    char* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140c7a700_v24) == 0x18, "Struct_140c7a700_v24 layout");
-}
-
-namespace {
-// Struct_140c7a700_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c7a700_Value {
-    unsigned char _pad_0[0x8];
-    void* timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c7a700_Value) == 0x20, "Struct_140c7a700_Value layout");
-}
 
 namespace {
 // Struct_140c7a700_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -71,7 +31,7 @@ struct Struct_140c7a700_v13 {
     unsigned char _pad_0[0x20];
     void* hit;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    Struct_140c7a700_p19* childShape;  // 30  src: GUESS (low)
+    hkpShape* childShape;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c7a700_v13) == 0x38, "Struct_140c7a700_v13 layout");
 }
@@ -106,14 +66,14 @@ static_assert(sizeof(Coll) == 0x40, "hkpSimpleClosestContactCollector");
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c7a700(hkpBvAgent* self, hkpCdBody* bodyA, hkpCdBody* bodyB /* src: LE_MAP */, hkpLinearCastCollisionInput* input, hkpCdPointCollector* collector /* src: LE_MAP */, hkpCdPointCollector* startCollector /* src: LE_MAP */) {
-    Struct_140c7a700_Value* Value = (Struct_140c7a700_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c7a700_v11* unk08 = (Struct_140c7a700_v11*)Value->timerCursor;
-    if ((unsigned long long)unk08 < (unsigned long long)Value->timerEnd) {
+    hkMonitorStream* Value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c7a700_v11* unk08 = (Struct_140c7a700_v11*)Value->end;
+    if ((unsigned long long)unk08 < (unsigned long long)Value->capacityMinusPadding) {
         unk08->label = "LthkpBvAgent";
         unk08->splitName = "StcheckBvShape";
         unsigned long long timeStamp = __rdtsc();
         unk08->timeStamp = timeStamp;
-        Value->timerCursor = (void*)((unsigned long long)unk08 + 0x18);
+        Value->end = (char *)(void*)((unsigned long long)unk08 + 0x18);
     }
     Struct_140c7a700_v13* shape = (Struct_140c7a700_v13*)bodyA->shape;
     hkpCollisionAgent* boundingVolumeAgent = self->boundingVolumeAgent;
@@ -129,15 +89,15 @@ extern "C" void* sub_140c7a700(hkpBvAgent* self, hkpCdBody* bodyA, hkpCdBody* bo
     c.b = 0;
     boundingVolumeAgent->linearCast((hkpCdBody*)&ctx, bodyB, input, (hkpCdPointCollector*)&c, (hkpCdPointCollector*)&c);
     if (c.b) {
-        Struct_140c7a700_Value* monitorStream = (Struct_140c7a700_Value*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140c7a700_v16* timerCommand = (Struct_140c7a700_v16*)monitorStream->timerCursor;
-        if ((unsigned long long)timerCommand < (unsigned long long)monitorStream->timerEnd) {
-            timerCommand->label = "Stchild";
+        hkMonitorStream* monitorStream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+        hkMonitorStream__TimerCommand* timerCommand = (hkMonitorStream__TimerCommand*)monitorStream->end;
+        if ((unsigned long long)timerCommand < (unsigned long long)monitorStream->capacityMinusPadding) {
+            timerCommand->name = "Stchild";
             unsigned long long childTimeStamp = __rdtsc();
-            timerCommand->childTimeStamp = childTimeStamp;
-            monitorStream->timerCursor = &timerCommand->unk10;
+            timerCommand->timeStamp = childTimeStamp;
+            monitorStream->end = (char *)&timerCommand->next;
         }
-        Struct_140c7a700_p19* childShape = shape->childShape;
+        hkpShape* childShape = shape->childShape;
         ctx.hit = childShape;
         ctx.m8 = 0;
         if (self->childAgent == nullptr) {
@@ -145,21 +105,21 @@ extern "C" void* sub_140c7a700(hkpBvAgent* self, hkpCdBody* bodyA, hkpCdBody* bo
             char* unk6B0 = (char*)&dispatcher->agent2TypesPred;
             if (!input->createPredictiveAgents)
                 unk6B0 = (char*)&dispatcher->agent2Types;
-            unsigned char idx = *(unsigned char*)(unk6B0 + (long long)((int)bodyB->shape->type) + 0x20LL * childShape->shapeType);
+            unsigned char idx = *(unsigned char*)(unk6B0 + (long long)((int)bodyB->shape->type) + 0x20LL * ((int)childShape->type));
             *(void**)&self->childAgent = (*(void* (**)(void*, void*, void*, void*))((char*)dispatcher + 0x28LL * idx + 0xAB0))(&ctx, bodyB, input, self->contactMgr);
         }
         hkpCollisionAgent* obj4 = self->childAgent;
         obj4->linearCast((hkpCdBody*)&ctx, bodyB, input, collector, startCollector);
     }
-    Struct_140c7a700_Value* result = (Struct_140c7a700_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c7a700_Value* savedResult = result;
-    Struct_140c7a700_v24* endCommand = (Struct_140c7a700_v24*)result->timerCursor;
-    if ((unsigned long long)endCommand < (unsigned long long)result->timerEnd) {
-        endCommand->label = "lt";
+    hkMonitorStream* result = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream* savedResult = result;
+    hkMonitorStream__TimerCommand* endCommand = (hkMonitorStream__TimerCommand*)result->end;
+    if ((unsigned long long)endCommand < (unsigned long long)result->capacityMinusPadding) {
+        endCommand->name = "lt";
         unsigned long long t = __rdtsc();
         endCommand->timeStamp = t;
-        savedResult->timerCursor = &endCommand->unk10;
-        result = (Struct_140c7a700_Value*)t;
+        savedResult->end = (char *)&endCommand->next;
+        result = (hkMonitorStream*)t;
     }
     return result;
 }

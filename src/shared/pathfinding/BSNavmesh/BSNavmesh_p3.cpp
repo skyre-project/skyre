@@ -5,6 +5,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSNavmesh.h"
+#include "types/NavmeshPathPoint.h"
 #include <math.h>
 #include "mem_tag_scope_field64.h"
 #include "types/CombatNavmeshEdge.h"
@@ -86,15 +87,6 @@ struct Scratch {
     char out[8];  // sub_1411e38d0 out buffer
     unsigned short* tri;
 };
-}
-namespace {
-// Struct_1411e0100_arRetOtherEdge: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411e0100_arRetOtherEdge {
-    unsigned char _pad_0[0x8];
-    unsigned char triangleIndex[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char edgeIndex[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411e0100_arRetOtherEdge) == 0x18, "Struct_1411e0100_arRetOtherEdge layout");
 }
 extern "C" unsigned char BSNavmesh_GetMatchingEdge_dfdd0(void*, unsigned short, unsigned, void*, void*, void*);  // 1411dfdd0
 namespace {
@@ -401,7 +393,7 @@ void BSNavmesh::QueryTrianglesForObject(float** objectRef /* src: GUESS (medium)
 unsigned char BSNavmesh::GetMatchingEdge(void* arRetOtherEdge__p) {
     SKD_FN(1411e0100);
     BSNavmesh* arThisEdge /* name src: FO4_PDB */ = (BSNavmesh*)this;
-    Struct_1411e0100_arRetOtherEdge* arRetOtherEdge /* name src: FO4_PDB */ = (Struct_1411e0100_arRetOtherEdge*)arRetOtherEdge__p;
+    NavmeshPathPoint* arRetOtherEdge /* name src: FO4_PDB */ = (NavmeshPathPoint*)arRetOtherEdge__p;
     // descriptor: +0 ptr, +8 u16, +0x10 u32; outSlots: three consecutive 8-byte slots
     return BSNavmesh_GetMatchingEdge_dfdd0((*(void**)arThisEdge), (*(unsigned short*)&arThisEdge->_refCount), (*(unsigned int*)&arThisEdge->vertices.data), arRetOtherEdge, &arRetOtherEdge->triangleIndex, &arRetOtherEdge->edgeIndex);
 }

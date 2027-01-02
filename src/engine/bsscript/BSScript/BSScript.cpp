@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BSScript.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/SkyrimScript__Profiler.h"
 #include "types/BSScript__ISavePatcherInterface.h"
@@ -30,13 +31,6 @@
 #include "free_global_block.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_141496e70_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_141496e70_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 struct BSScript__Internal__VirtualMachine;
 struct MemoryManager;
 namespace {
@@ -342,7 +336,7 @@ unsigned char BSScript::CreateVirtualMachine(void* refHolder__p, s64* outA /* sr
             _InterlockedIncrement((volatile long*)&obj->_refCount);
             refHolder->ptr = obj;
             if (oldRef) {
-                if (_InterlockedExchangeAdd((volatile long*)&((Struct_141496e70_unk00*)oldRef)->refCount[0], -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)oldRef)->refCount)[0], -1) == 1)
                     ((PolymorphicObject*)oldRef)->DeletingDtor(1);
             }
         }
@@ -353,7 +347,7 @@ unsigned char BSScript::CreateVirtualMachine(void* refHolder__p, s64* outA /* sr
         __int64 oldRef = (long long)refHolder->ptr;  // src: GUESS (medium)
         if (oldRef) {
             refHolder->ptr = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&((Struct_141496e70_unk00*)oldRef)->refCount[0], -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)oldRef)->refCount)[0], -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
         }
         *outA = 0;

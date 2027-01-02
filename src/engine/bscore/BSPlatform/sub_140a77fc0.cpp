@@ -1,6 +1,7 @@
 // name: BSPlatform::FindOrCreateEntry  // src: GUESS (confidence: low) (linear search of a BSTArray by name and id, creates a 0x38-byte entry if absent)
 // Find-or-create lookup over a BSTArray of records keyed by (name, id); tail-calls release on exit.
 #include "types/MemoryManager.h"
+#include "types/BSPlatform__ContentId.h"
 #include <windows.h>
 #include <string.h>
 #include <stdint.h>
@@ -9,9 +10,6 @@ struct MemoryManager;
 
 // Opaque_140a77fc0_match: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a77fc0_match;
-
-// Opaque_140a77fc0_tmpCopy: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a77fc0_tmpCopy;
 
 namespace {
 // Struct_140a77fc0_keyCopy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -100,7 +98,7 @@ extern "C" void sub_140a77fc0(Struct_140a77fc0_self* self /* src: GUESS (medium)
     unsigned long long& aliasText = v22_s.a;
     int& aliasTail = v22_s.b;
     char keyCopyBuf[96];
-    Opaque_140a77fc0_tmpCopy* tmpCopy;  // src: GUESS (low)
+    BSPlatform__ContentId* tmpCopy;  // src: GUESS (low)
     void* allocArgs[2];  // src: GUESS (low)
     Struct_140a77fc0_keyCopy* keyCopy;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (medium)
@@ -154,7 +152,7 @@ extern "C" void sub_140a77fc0(Struct_140a77fc0_self* self /* src: GUESS (medium)
     tmpCopy = nullptr;
     Struct_140a77fc0_newEntry* newEntry = (Struct_140a77fc0_newEntry*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
     if (newEntry) {
-        tmpCopy = (Opaque_140a77fc0_tmpCopy*)BSPlatform_ContentId_ContentId_Copy(keyCopyBuf, key);
+        tmpCopy = (BSPlatform__ContentId*)BSPlatform_ContentId_ContentId_Copy(keyCopyBuf, key);
         newEntry->title = 0;
         newEntry->author = 0;
         BSPlatform_ContentId_ContentId_Copy(&newEntry->contentID, tmpCopy);

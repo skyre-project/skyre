@@ -1,19 +1,13 @@
 // GFxFontMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GFxFontMap.h
 #include "types/GMemoryHeap.h"
+#include "engine_views.h"
 #include "types/_nested.h"
 #include "types/GFxFontMap.h"
 #include "alloc_tag_vslot_path_helpers.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140e745b0_strBlock: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e745b0_strBlock {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 namespace {
 // Struct_140e745b0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e745b0_record {
@@ -40,7 +34,7 @@ bool GFxFontMap::GetFontMapping(clib::BSTArray<void>* out /* src: GUESS (medium)
         Struct_140e745b0_record* record = (Struct_140e745b0_record*)BSTCaseInsensitiveStringMap_GetValuePtr(this->pImpl, &keyStr);  // src: GUESS (medium) table lookup result
         char* strBlock = (char*)(keyStr & ~3ull);  // src: GUESS (medium) refcounted block with tag bits masked off
         // release our reference; free the block when the count drops to zero
-        if (_InterlockedExchangeAdd((long*)&((Struct_140e745b0_strBlock*)strBlock)->refCount[0], -1) == 1)
+        if (_InterlockedExchangeAdd((long*)&((unsigned char*)&((CountedObject*)strBlock)->refCount)[0], -1) == 1)
             ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, (void*)strBlock);
         if (record) {
             GString_assign_fd1f0(out, record);

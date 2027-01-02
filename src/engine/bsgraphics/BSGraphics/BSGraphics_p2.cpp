@@ -1005,7 +1005,7 @@ void BSGraphics::SetupBufferedScreenshot(void* slot__p, unsigned int mode /* src
     BSFixedString_Release(&s.p);
     NiSourceTexture* target = (NiSourceTexture*)slot->cached;  // src: GUESS (medium) (object whose 0x48 field is written)
     void* result = sub_14100ef50(renderer, mode, 3);  // src: GUESS (low) (value stored at +0x48)
-    target->rendererTexture = result;
+    target->rendererTexture = (BSGraphics__Texture*)result;
     BSGraphics_Renderer_Unlock(renderer);
 }
 

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Resize/rehash a 0x18-byte-entry table at *a1 to capacity a3 (a3==0: free and clear).
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
 #include "global_names.h"  // global names
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
@@ -29,14 +30,6 @@ struct Struct_140e066a0_self {
 };
 }
 
-namespace {
-// Struct_140e066a0_tbl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e066a0_tbl {
-    unsigned long long entryCount;           // 00  src: GUESS (medium)
-    unsigned long long sizeMask;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e066a0_tbl) == 0x10, "Struct_140e066a0_tbl layout");
-}
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" float crt_logf(float);  // 1415a993c
 extern "C" long long sub_140e03dd0(int* v, void* key);
@@ -63,9 +56,9 @@ extern "C" void* sub_140e066a0(unsigned long long* self, long long pheapAddr /* 
         int allocInfo = 2;
         void* mm = GMemory_pGlobalHeap;
         void* newTable = ((AllocFn)(*(void***)mm)[14])(mm, pheapAddr, 0x18 * remaining + 0x10, &allocInfo);
-        Struct_140e066a0_tbl* tbl = (Struct_140e066a0_tbl*)newTable;
-        tbl->entryCount = 0;
-        tbl->sizeMask = remaining - 1;
+        GHashSetBase__TableType* tbl = (GHashSetBase__TableType*)newTable;
+        tbl->EntryCount = 0;
+        tbl->SizeMask = remaining - 1;
         if (remaining) {
             unsigned long long idx = 0;
             do {

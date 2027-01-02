@@ -1,6 +1,7 @@
 // TESClass: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESClass.h
 #include "types/TESForm.h"
+#include "types/MemoryManager__AutoScrapBuffer.h"
 #include "types/TESClass.h"
 #include "types/TESFile.h"
 #include <intrin.h>
@@ -17,9 +18,6 @@ struct Struct_1403b28d0_unk00 {
 };
 static_assert(sizeof(Struct_1403b28d0_unk00) == 0x76C, "Struct_1403b28d0_unk00 layout");
 }
-
-// Opaque_1403b28d0_chunk: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403b28d0_chunk;
 
 namespace {
 // Struct_1403b28d0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -89,9 +87,9 @@ bool TESClass::Load(TESFile* mod) {
                     int* flagPtr = &tlsSlot->tlsBlock->unk768;  // src: GUESS (medium) thread flag
                     int savedFlag = *flagPtr;  // src: GUESS (medium) restored after the read
                     *flagPtr = 0x65;
-                    Opaque_1403b28d0_chunk* chunkHolder;  // src: GUESS (low) out-param of the allocator
+                    MemoryManager__AutoScrapBuffer* chunkHolder;  // src: GUESS (low) out-param of the allocator
                     MemoryManager_AutoScrapBuffer_ctor((unsigned long long*)&chunkHolder, mod->actualChunkSize, 8);
-                    Opaque_1403b28d0_chunk* chunk = chunkHolder;  // src: GUESS (medium) read target
+                    MemoryManager__AutoScrapBuffer* chunk = chunkHolder;  // src: GUESS (medium) read target
                     mod->ReadData(chunk, 0x200);
                     ((TESForm*)self)->SetFormEditorID((const char*)chunk);
                     MemoryManager_AutoScrapBuffer_dtor((unsigned long long*)&chunkHolder);

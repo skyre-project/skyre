@@ -77,15 +77,6 @@ extern "C" __declspec(dllimport) int _splitpath_s(const char*, char*, size_t, ch
 extern "C" __declspec(dllimport) int strncmp(const char*, const char*, size_t);
 extern "C" char FileFinder_SearchCWD(void*, unsigned, unsigned);  // 140ec3f70
 extern "C" char FileFinder_SearchAlternateSubdirectories(void*, unsigned, unsigned);  // 140ec3f90
-namespace {
-// Struct_140ec3fb0_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ec3fb0_listHead {
-    void* path;                        // 00  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ec3fb0_listHead) == 0x10, "Struct_140ec3fb0_listHead layout");
-}
-
 // sub_140eb2f00  name: FileFinder::~FileFinder  // src: FO4_PDB (??1FileFinder@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 14.0, gap 9.2)
 // sub_140eb2f00: drains a pointer array at a1 (count at +0x10) via sub_140ce0980, then clears global and tears down.
 void FileFinder::Destruct_140eb2f00() noexcept {
@@ -418,7 +409,7 @@ int FileFinder::LookForFile(char* filePath /* src: GUESS (high) */, unsigned fla
 // static
 unsigned int FileFinder::PlatformBuildFileList(const char* searchPattern /* src: GUESS (medium) */, const char* dirPath /* src: GUESS (medium) */, void* listHead__p) {
     SKD_FN(140ec3fb0);
-    Struct_140ec3fb0_listHead* listHead /* src: GUESS (medium) */ = (Struct_140ec3fb0_listHead*)listHead__p;
+    clib::BSSimpleList<void *>* listHead /* src: GUESS (medium) */ = (clib::BSSimpleList<void *>*)listHead__p;
     unsigned int fileCount = 0;  // src: GUESS (medium)
     WIN32_FIND_DATAA findData;  // src: GUESS (high)
     HANDLE findHandle = FindFirstFileA(searchPattern, &findData);  // src: GUESS (high)
@@ -445,10 +436,10 @@ unsigned int FileFinder::PlatformBuildFileList(const char* searchPattern /* src:
             if (fileNameStart) {
                 strcpy_s(&fileNameStart[1], (size_t)path + bufSize - (size_t)&fileNameStart[1], findData.cFileName);
                 if (path) {
-                    if (listHead->path) {
-                        Struct_140ec3fb0_listHead* node = (Struct_140ec3fb0_listHead*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
+                    if (listHead->item) {
+                        clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                         if (node) {
-                            node->path = listHead->path;
+                            node->item = listHead->item;
                             node->next = 0;
                         } else {
                             node = nullptr;  // allocation failed; kept as compiled
@@ -456,7 +447,7 @@ unsigned int FileFinder::PlatformBuildFileList(const char* searchPattern /* src:
                         node->next = listHead->next;
                         listHead->next = node;
                     }
-                    listHead->path = path;
+                    listHead->item = path;
                 }
                 ++fileCount;
             }

@@ -2,15 +2,7 @@
 // sub_140d18990: Scaleform ActionScript parseInt implementation
 #include <stdint.h>
 #include "types/GASFnCall.h"
-
-namespace {
-// Struct_140d18990_retVal: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d18990_retVal {
-    unsigned char _pad_0[0x8];
-    double number;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d18990_retVal) == 0x10, "Struct_140d18990_retVal layout");
-}
+#include "types/GASValue.h"
 
 // GASFnCall in sub_140d18990: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
@@ -60,10 +52,10 @@ extern "C" void sub_140d18990(GASFnCall* fnCall /* src: GUESS (high) */) {
         radix = GASValue_ToInt32(radixSlot, (char*)fnCall->Env);
         if (radix < 2 || (offset = 0, radix > 36)) {
             double nanVal = GASNumberUtil_NaN();
-            Struct_140d18990_retVal* retVal = (Struct_140d18990_retVal*)fnCall->Result;
+            GASValue* retVal = fnCall->Result;
             if (*(unsigned char*)retVal >= 5u)
                 GASValue_DropRefs((unsigned char*)retVal);
-            retVal->number = nanVal;
+            (*(double*)&retVal->payload) = nanVal;
             *(unsigned char*)retVal = 3;
             goto cleanup;
         }
@@ -88,11 +80,11 @@ extern "C" void sub_140d18990(GASFnCall* fnCall /* src: GUESS (high) */) {
             double nanVal = GASNumberUtil_NaN();
             GASValue_SetNumber((unsigned char*)fnCall->Result, nanVal);
         } else {
-            Struct_140d18990_retVal* retVal = (Struct_140d18990_retVal*)fnCall->Result;
+            GASValue* retVal = fnCall->Result;
             if (*(unsigned char*)retVal >= 5u)
                 GASValue_DropRefs((unsigned char*)retVal);
             *(unsigned char*)retVal = 4;
-            *(int32_t*)&retVal->number = parsed;
+            *(int32_t*)&retVal->payload = parsed;
         }
     }
 

@@ -3,6 +3,7 @@
 // whose bounds (sub_1411e22c0) overlap the actor's box (raised by 128 in z) and that is not flagged 0x20, append it
 // (with an added reference) to the scrap array a2. Always returns 1.
 #include "types/Struct_1404d3fc0.h"
+#include "types/NavMeshArray.h"
 #include "polymorphic_object.h"
 #include "types/TESForm.h"
 #include "types/Struct_1404cdfb0.h"
@@ -34,16 +35,6 @@ struct Pathing;
 
 // Opaque_1404d42d0_tmpRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404d42d0_tmpRef;
-
-namespace {
-// Struct_1404d42d0_navList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d42d0_navList {
-    unsigned char _pad_0[0x10];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1404d42d0_navList) == 0x18, "Struct_1404d42d0_navList layout");
-}
 
 struct IAllocatorFunctor;
 extern "C" unsigned long long TESObjectCELL_GetNavMeshArray(TESObjectCELL* a);  // 1402bcd60
@@ -92,9 +83,9 @@ extern "C" char sub_1404d42d0(Struct_1404cdfb0* actorHandle /* src: GUESS (mediu
         char** navEnd = navIt + navs.size;  // src: GUESS (medium)
         if (navIt != navEnd) {
             do {
-                Struct_1404d42d0_navList* navList = (Struct_1404d42d0_navList*)TESObjectCELL_GetNavMeshArray((TESObjectCELL*)*navIt);  // src: GUESS (medium)
+                NavMeshArray* navList = (NavMeshArray*)TESObjectCELL_GetNavMeshArray((TESObjectCELL*)*navIt);  // src: GUESS (medium)
                 if (navList) {
-                    for (unsigned i = 0; i < navList->count; ++i) {  // src: GUESS (high)
+                    for (unsigned i = 0; i < navList->navMeshes.size; ++i) {  // src: GUESS (high)
                         Opaque_1404d42d0_tmpRef* tmpRef;  // src: GUESS (medium)
                         Struct_1404d42d0_childRef* childRef = (Struct_1404d42d0_childRef*)*NavMeshArray_GetNavMeshByIndex((char*)navList, (void**)&tmpRef, i);  // src: GUESS (medium)
                         if (childRef)

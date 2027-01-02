@@ -3,6 +3,9 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESDataHandler.cpp.
 #include "mem_context.h"
 #include "types/BSSystemFile.h"
+#include "types/BSTScatterTableEntry_64_64.h"
+#include "types/_nested.h"
+#include "types/TESLoadScreen.h"
 #include "types/GridCellArray.h"
 #include "polymorphic_object.h"
 #include "types/TESQuest.h"
@@ -403,14 +406,6 @@ struct Struct_1403d9f50_item {
 };
 static_assert(sizeof(Struct_1403d9f50_item) == 0x1B, "Struct_1403d9f50_item layout");
 }
-namespace {
-// Struct_1403d9f50_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403d9f50_unk00 {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403d9f50_unk00) == 0x18, "Struct_1403d9f50_unk00 layout");
-}
 // Opaque_1403d9f50_first: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403d9f50_first;
 namespace {
@@ -537,14 +532,6 @@ static __forceinline void DestroyEntry(StreamEntry& entry) {
     if (entry.value && DropReference(entry.value))
         entry.value->Delete(1);
     BSFixedString_Release(&entry.key);
-}
-namespace {
-// Struct_1401c3030_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401c3030_val {
-    unsigned char _pad_0[0x10];
-    int flags;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401c3030_val) == 0x14, "Struct_1401c3030_val layout");
 }
 extern "C" void* BSFixedString_assign_b11e0(void* self, const void* other);  // 140eb11e0
 extern "C" unsigned int DAT_142077e44;
@@ -678,8 +665,6 @@ struct Struct_1401c3690_b {
 static_assert(sizeof(Struct_1401c3690_b) == 0x28, "Struct_1401c3690_b layout");
 }
 struct TES;
-// Opaque_1401c3690_e: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401c3690_e;
 namespace {
 // Struct_1401c3690_h: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401c3690_h {
@@ -785,30 +770,6 @@ struct BGSSaveLoadGame;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" bool BGSSaveLoadGame_IsFormIDInUse(BGSSaveLoadGame*, unsigned int);  // 140618130
 extern "C" BGSSaveLoadGame* DAT_143223e18;
-namespace {
-// Struct_14031edf0_bucketEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14031edf0_bucketEntry {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    long long entries;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14031edf0_bucketEntry) == 0x30, "Struct_14031edf0_bucketEntry layout");
-}
-namespace {
-// Struct_14031edf0_ctxHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14031edf0_ctxHead {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    long long entries;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14031edf0_ctxHead) == 0x30, "Struct_14031edf0_ctxHead layout");
-}
 // Walks the per-slot pointer list, hashes keys via sub_140ce25f0, and invokes sub_14031ef90 on matches.
 // Opaque_14031edf0_matchWalk: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14031edf0_matchWalk;
@@ -831,15 +792,6 @@ struct Struct_14031edf0_slot {
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14031edf0_slot) == 0x28, "Struct_14031edf0_slot layout");
-}
-namespace {
-// Struct_14031edf0_matchEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14031edf0_matchEntry {
-    long long key;                    // 00  src: GUESS (medium)
-    long long matchValue;                    // 08  src: GUESS (low)
-    long long next;                    // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14031edf0_matchEntry) == 0x18, "Struct_14031edf0_matchEntry layout");
 }
 extern "C" void BSTScatterTable_Insert_1ef90(void* a, long long* b, long long* c, char* d);  // 14031ef90
 enum SearchResult { kContinueSearch = 1 };
@@ -1112,26 +1064,6 @@ struct Struct_14094c5d0_scrapArr {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14094c5d0_scrapArr) == 0x18, "Struct_14094c5d0_scrapArr layout");
-}
-namespace {
-// Struct_14094c5d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14094c5d0_entry {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x14];
-    char* entryData;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14094c5d0_entry) == 0x30, "Struct_14094c5d0_entry layout");
-}
-namespace {
-// Struct_14094c5d0_heapArr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14094c5d0_heapArr {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned count;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14094c5d0_heapArr) == 0x18, "Struct_14094c5d0_heapArr layout");
 }
 namespace {
 // Struct_14094c5d0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -2299,7 +2231,7 @@ void TESDataHandler::DispatchSortedMatchingForms() {
             char** data = arr.data;  // src: GUESS (medium)
             Struct_1403d9f50_base* base = (Struct_1403d9f50_base*)data;  // src: GUESS (medium)
         partition_loop:
-            unsigned int pivot = ((Struct_1403d9f50_unk00*)base->form)->formID;  // src: GUESS (medium)
+            unsigned int pivot = ((TESForm*)base->form)->formID;  // src: GUESS (medium)
             do {
                 if (*(unsigned int*)(data[hi] + 0x14) <= pivot) {
                     while (*(unsigned int*)(data[lo] + 0x14) <= pivot) {
@@ -2477,10 +2409,10 @@ void TESDataHandler::CloseAllRegisteredArchives() {
             break;
 
         if (cursor) {
-            Struct_1401c3030_val* val = (Struct_1401c3030_val*)cursor->val;  // src: GUESS (medium) candidate value from the slot
+            BSResource__StreamBase* val = (BSResource__StreamBase*)cursor->val;  // src: GUESS (medium) candidate value from the slot
             if ((char*)val != (char*)curVal) {
                 char* prevVal = (char*)curVal;  // src: GUESS (medium) previously held value
-                curVal = (BSResource__StreamBase*)val;
+                curVal = val;
                 if (val) {
                     volatile long* rc = (volatile long*)&val->flags;
                     long old = *rc;
@@ -2717,7 +2649,7 @@ void TESDataHandler::InitAllForms() {
     if (entryCount) {
         unsigned long long i = 0;  // src: GUESS (medium) loop index
         do {
-            Opaque_1401c3690_e* e = (Opaque_1401c3690_e*)((char**)dataHandler->interiorCells.data)[i];  // src: GUESS (medium)
+            TESObjectCELL* e = (TESObjectCELL*)((char**)dataHandler->interiorCells.data)[i];  // src: GUESS (medium)
             if (e)
                 TESObjectCELL_InitItem((char*)e, buf.b);
             ++i;
@@ -2794,9 +2726,9 @@ long long TESDataHandler::ForEachMatch(unsigned char slotIndex /* src: GUESS (me
     long long nodeKey;  // src: GUESS (low)
     Struct_14031edf0_bucketWalk* bucketWalk;  // src: GUESS (low)
     Opaque_14031edf0_matchWalk* matchWalk;  // src: GUESS (low)
-    Struct_14031edf0_matchEntry* matchEntry;  // src: GUESS (low)
+    BSTScatterTableEntry_64_64* matchEntry;  // src: GUESS (low)
     long long bucketArr;  // src: GUESS (low)
-    Struct_14031edf0_ctxHead* ctxHead;  // src: GUESS (low)
+    clib::BSTScatterTable* ctxHead;  // src: GUESS (low)
     long long matchValue;  // src: GUESS (low)
     unsigned hashA;  // src: GUESS (low)
     unsigned hashB;  // src: GUESS (low)
@@ -2817,9 +2749,9 @@ LABEL_4:
         nodeKey = node;
         chainNode = (long long)((BGSMaterialType*)node)->parentType;
         if (chainNode) {
-            ctxHead = (Struct_14031edf0_ctxHead*)*ctx;
+            ctxHead = (clib::BSTScatterTable*)*ctx;
             BSCRC32_CRC_8Bytes(&hashA, node);
-            bucketArr = ctxHead->entries;
+            bucketArr = (long long)ctxHead->entries;
             if (bucketArr && (bucketWalk = &((Struct_14031edf0_bucketWalk*)bucketArr)[(hashA & (unsigned long long)(ctxHead->capacity - 1))], bucketWalk->next)) {
                 while (bucketWalk->key != node) {
                     bucketWalk = (Struct_14031edf0_bucketWalk*)bucketWalk->next;
@@ -2831,9 +2763,9 @@ LABEL_4:
                 for (;;) {
                     bucketEntry = *ctx;
                     BSCRC32_CRC_8Bytes(&hashB, chainNode);
-                    ctxHead = (Struct_14031edf0_ctxHead*)((Struct_14031edf0_bucketEntry*)bucketEntry)->entries;
+                    ctxHead = (clib::BSTScatterTable*)((clib::BSTScatterTable*)bucketEntry)->entries;
                     if (ctxHead) {
-                        matchEntry = &((Struct_14031edf0_matchEntry*)ctxHead)[(hashB & (unsigned long long)(((Struct_14031edf0_bucketEntry*)bucketEntry)->capacity - 1))];
+                        matchEntry = &((BSTScatterTableEntry_64_64*)ctxHead)[(hashB & (unsigned long long)(((clib::BSTScatterTable*)bucketEntry)->capacity - 1))];
                         if (matchEntry->next)
                             break;
                     }
@@ -2845,11 +2777,11 @@ LABEL_4:
                     }
                 }
                 while (matchEntry->key != chainNode) {
-                    matchEntry = (Struct_14031edf0_matchEntry*)matchEntry->next;
-                    if (matchEntry == ((Struct_14031edf0_bucketEntry*)bucketEntry)->sentinel)
+                    matchEntry = (BSTScatterTableEntry_64_64*)matchEntry->next;
+                    if (matchEntry == ((clib::BSTScatterTable*)bucketEntry)->sentinel)
                         goto LABEL_17;
                 }
-                matchValue = matchEntry->matchValue;
+                matchValue = matchEntry->value;
                 valTmp = matchValue;
                 if (matchValue) {
                     BSTScatterTable_Insert_1ef90((void*)(*ctx + 8), &nodeKey, &valTmp, &flag);
@@ -3070,7 +3002,7 @@ void TESDataHandler::CollectLiveRecords(unsigned char index /* src: GUESS (mediu
         char** end = n ? (char**)(&((unsigned long long*)rec->forms)[n]) : 0;  // src: GUESS (medium) end cursor
         if (it == end)
             break;
-        Struct_14094c5d0_entry* entry = (Struct_14094c5d0_entry*)*it;  // src: GUESS (medium) current record
+        TESLoadScreen* entry = (TESLoadScreen*)*it;  // src: GUESS (medium) current record
         bool live;  // src: GUESS (high)
         Main* gameMain = appMain;  // src: GUESS (medium) global Main instance
         if (*(char*)&gameMain->resetGame)
@@ -3079,7 +3011,7 @@ void TESDataHandler::CollectLiveRecords(unsigned char index /* src: GUESS (mediu
             live = TESLoadScreen_CanDisplay((char*)entry) != 0;
         if (live) {
             if (TESLoadScreen_IsDefaultLoadScreen((char*)entry)) {
-                char* entryData = entry->entryData;  // src: GUESS (low)
+                char* entryData = (char *)entry->loadNIFData;  // src: GUESS (low)
                 if (entryData && *(void**)entryData) {
                     Struct_14094c5d0_scrapArr* scrapArr = (Struct_14094c5d0_scrapArr*)sink->scrapArr;  // src: GUESS (medium) scrap array
                     Functor functor;  // src: GUESS (medium) allocator functor
@@ -3092,7 +3024,7 @@ void TESDataHandler::CollectLiveRecords(unsigned char index /* src: GUESS (mediu
                 }
             } else {
                 ++*(unsigned int*)sink->totalCount;
-                char* entryData = entry->entryData;  // src: GUESS (low)
+                char* entryData = (char *)entry->loadNIFData;  // src: GUESS (low)
                 if (entryData && *(void**)entryData) {
                     Struct_14094c5d0_scrapArr* scrapArr = (Struct_14094c5d0_scrapArr*)sink->scrapArr;  // src: GUESS (medium) scrap array
                     Functor functor;  // src: GUESS (medium) allocator functor
@@ -3105,14 +3037,14 @@ void TESDataHandler::CollectLiveRecords(unsigned char index /* src: GUESS (mediu
                     ++sink->listedCount;
                 }
             }
-            Struct_14094c5d0_heapArr* heapArr = (Struct_14094c5d0_heapArr*)sink->heapArr;  // src: GUESS (medium) heap array
+            clib::BSTArray<void>* heapArr = (clib::BSTArray<void>*)sink->heapArr;  // src: GUESS (medium) heap array
             Functor heapFunctor;  // src: GUESS (medium) allocator functor
             heapFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             heapFunctor.owner = heapArr;
-            unsigned heapIdx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&heapArr->count, &heapFunctor, heapArr->capacity, 8);  // src: GUESS (medium) slot index
+            unsigned heapIdx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&heapArr->size, &heapFunctor, heapArr->capacity, 8);  // src: GUESS (medium) slot index
             heapFunctor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
             if (heapIdx != 0xFFFFFFFFu)
-                ((char**)heapArr->entries)[heapIdx] = (char*)entry;
+                ((char**)heapArr->data)[heapIdx] = (char*)entry;
         }
         ++it;
     }

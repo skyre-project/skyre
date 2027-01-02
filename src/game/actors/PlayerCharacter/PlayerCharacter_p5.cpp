@@ -3,6 +3,9 @@
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with PlayerCharacter.cpp.
 #include "mem_context.h"
 #include "types/NiCamera.h"
+#include "types/BSTScatterTableEntry_64_64.h"
+#include "types/ArrowProjectile.h"
+#include "types/ActorValueOwner.h"
 #include "types/hkpLinkedCollidable.h"
 #include "types/ControlMap.h"
 #include "types/BSAnimationGraphManager.h"
@@ -174,15 +177,6 @@ static_assert(sizeof(Struct_1407514f0_entries) == 0x10, "Struct_1407514f0_entrie
 }
 
 namespace {
-// Struct_140752630_hitRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140752630_hitRef {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140752630_hitRef) == 0x2C, "Struct_140752630_hitRef layout");
-}
-
-namespace {
 // Struct_140756f90_playerActionObjects_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140756f90_playerActionObjects_el {
     unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
@@ -225,21 +219,6 @@ struct Struct_140751a50_DAT_1420a9af8 {
     float dropDistance;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140751a50_DAT_1420a9af8) == 0xC, "Struct_140751a50_DAT_1420a9af8 layout");
-}
-
-namespace {
-// Struct_140752630_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140752630_ref {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-    unsigned char _pad_1B[0xD];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x34];
-    void* parentCell;  // 60  src: GUESS (medium)
-    unsigned char _pad_68[0x16C];
-    unsigned int projectileFlags;  // 1D4  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140752630_ref) == 0x1D8, "Struct_140752630_ref layout");
 }
 
 namespace {
@@ -316,30 +295,12 @@ static_assert(sizeof(Struct_140758200_shout) == 0x70, "Struct_140758200_shout la
 }
 
 namespace {
-// Struct_140759b90_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140759b90_target {
-    unsigned char _pad_0[0xB8];
-    char* unkB8;  // B8
-};
-static_assert(sizeof(Struct_140759b90_target) == 0xC0, "Struct_140759b90_target layout");
-}
-
-namespace {
 // Struct_140759b90_DAT_1420ad650: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140759b90_DAT_1420ad650 {
     unsigned char _pad_0[0x8];
     char* message;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140759b90_DAT_1420ad650) == 0x10, "Struct_140759b90_DAT_1420ad650 layout");
-}
-
-namespace {
-// Struct_14075aa50_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14075aa50_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14075aa50_unk20) == 0x10, "Struct_14075aa50_unk20 layout");
 }
 
 namespace {
@@ -488,16 +449,6 @@ struct Struct_140758200_childObj {
     unsigned char _pad_13[0x5];
 };
 static_assert(sizeof(Struct_140758200_childObj) == 0x18, "Struct_140758200_childObj layout");
-}
-
-namespace {
-// Struct_14075aa50_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14075aa50_smartPtr {
-    unsigned char _pad_0[0x20];
-    Struct_14075aa50_unk20* handleRefObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14075aa50_smartPtr) == 0x30, "Struct_14075aa50_smartPtr layout");
 }
 
 namespace {
@@ -2097,7 +2048,7 @@ unsigned long long PlayerCharacter::PlaceTemporaryRef(unsigned* pos /* src: GUES
     Actor* rec;  // src: GUESS (medium)
     u64 placeRet;  // src: GUESS (medium)
     // Try the stored handle first; only allocate a new ref if it is empty.
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->playerMapMarker, (TESObjectREFR**)&handleOut);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->playerMapMarker, &handleOut);
     rec = (Actor*)handleOut;
     if (!rec) {
         Opaque_14074cc30_allocated* allocated = (Opaque_14074cc30_allocated*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium)
@@ -2593,10 +2544,10 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
     MouseSpringCinfo ci;  // src: GUESS (high)
     unsigned wflag;  // src: GUESS (low)
 
-    if (!ref || !((Struct_140752630_ref*)ref)->parentCell)
+    if (!ref || !((ArrowProjectile*)ref)->parentCell)
         goto set_flag;
 
-    actor = (Actor*)((((Struct_140752630_ref*)ref)->formType == 0x3e) ? ref : nullptr);
+    actor = (Actor*)((((ArrowProjectile*)ref)->formType == 0x3e) ? ref : nullptr);
     if (actor) {
         if (!((Struct_140752630_DAT_1420b71f8*)Setting_bAllowHavokGrabTheLiving_GamePlay)->settingValue && !((TESObjectREFR*)ref)->IsDead(true)) {
             if (!forceGrab)
@@ -2604,7 +2555,7 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
         }
     } else {
         if (((TESObjectREFR*)ref)->AsProjectile() && (*(bool (**)(char*))(*(char**)ref + 0x518))(ref) && (*(bool (**)(char*))(*(char**)ref + 0x570))(ref)) {
-            if (!((((Struct_140752630_ref*)ref)->projectileFlags >> 9) & 1))
+            if (!((((ArrowProjectile*)ref)->flags >> 9) & 1))
                 goto done;
         }
     }
@@ -2639,7 +2590,7 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
 
     if ((unsigned int)this->grabSpringsSize == 0) {
         unsigned handle;
-        if (((Struct_140752630_ref*)ref)->refCount & 0x3ff) {
+        if (((ArrowProjectile*)ref)->_refCount & 0x3ff) {
             unsigned tmp;
             CreateRefHandle(&tmp, (TESObjectREFR*)ref);
             handle = tmp;
@@ -2693,7 +2644,7 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
         (char*)this, &origin, &dir, (int)this->grabType == 1);
 
     rayHit = false;
-    world = ((TESObjectCELL*)((Struct_140752630_ref*)ref)->parentCell)->GetbhkWorld();
+    world = ((TESObjectCELL*)((ArrowProjectile*)ref)->parentCell)->GetbhkWorld();
     lenScale = kFloat_1_copy10;  // xmm10
     elScale = kFloat_1_copy10;
 
@@ -2750,9 +2701,9 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
         if (world->PickObject(pd)) {
             hkpWorldObject* hitBody = (hkpWorldObject*)sub_1410488e0((char*)pd);
             hkpLinkedCollidable* col = (hkpLinkedCollidable*)bhkNiCollisionObject_Getbhk((char*)hitBody);
-            Struct_140752630_hitRef* hitRef = (Struct_140752630_hitRef*)TESObjectREFR_FindReferenceFor3D(col ? ((char *)col->motion) : nullptr);
+            TESObjectREFR* hitRef = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(col ? ((char *)col->motion) : nullptr);
             if (hitRef)
-                _InterlockedIncrement((volatile long*)&hitRef->refCount);
+                _InterlockedIncrement((volatile long*)&hitRef->_refCount);
             if (hitBody && (char*)hitRef == ref) {
                 if (!flagged) {
                     char* o = (char*)hitBody->userData;
@@ -3738,11 +3689,11 @@ void PlayerCharacter::AdjustStolenItemValue(unsigned long long key /* src: GUESS
 // From the retail asm (2026-11-25); it was a trap stub (stealing from a person's pockets crashed).
 bool PlayerCharacter::AttemptPickpocket(TESObjectREFR* targetRef /* src: GUESS (high) */, ContainerItemEntry* entry /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */) {
     SKD_FN(140759b90);
-    Struct_140759b90_target* target = nullptr;  // src: GUESS (high) targetRef when it is an actor
+    Actor* target = nullptr;  // src: GUESS (high) targetRef when it is an actor
     if (targetRef) {
         TESObjectREFR* actor = (TESObjectREFR*)(((char*)targetRef)[0x1a] == 0x3e ? ((char*)targetRef) : nullptr);
         if (actor)
-            target = (Struct_140759b90_target*)targetRef;
+            target = (Actor*)targetRef;
     }
 
     unsigned int value = 1;  // src: GUESS (medium) value of the stolen items, at least 1
@@ -3766,7 +3717,7 @@ bool PlayerCharacter::AttemptPickpocket(TESObjectREFR* targetRef /* src: GUESS (
 
     PlayerCharacter* player = (PlayerCharacter*)(*(char**)&g_pPlayer);
     bool detected = Actor_RequestDetectionLevel(target, player, 3) > 0;  // src: GUESS (medium)
-    float targetSkill = (*(float (**)(void*, int))(target->unkB8 + 8))(&target->unkB8, 0xd);  // src: GUESS (medium)
+    float targetSkill = (*(float (**)(void*, int))((*(char **)&static_cast<ActorValueOwner&>(*target)) + 8))((char **)&static_cast<ActorValueOwner&>(*target), 0xd);  // src: GUESS (medium)
     float thiefSkill = ActorValueOwner_GetClampedActorValue(&static_cast<ActorValueOwner&>(*this), 0xd);  // src: GUESS (medium)
     int chance = AiFormulas_ComputePickpocketSuccess(thiefSkill, targetSkill, value, weight, player, target, detected, item);  // src: GUESS (high)
 
@@ -3808,9 +3759,9 @@ void PlayerCharacter::GoToOutsidePrisonMarker(char flag /* src: GUESS (low) */) 
             if (flag)
                 ProcessLists_MoveActorsToJailMarker(ProcessLists_pInstance, heldObj, heldObj, 0);
             unsigned handleKey = *(unsigned*)TESObjectREFR_GetTeleport((char*)heldObj);  // src: GUESS (low)
-            Struct_14075aa50_smartPtr* smartPtr = 0;  // src: GUESS (low)
+            TESObjectREFR* smartPtr = 0;  // src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleKey, &smartPtr);
-            Struct_14075aa50_smartPtr* smartRef = smartPtr;  // src: GUESS (low)
+            TESObjectREFR* smartRef = smartPtr;  // src: GUESS (low)
             DoorTeleportData* refData = (DoorTeleportData*)TESObjectREFR_GetTeleport((char*)smartPtr);  // src: GUESS (low)
             if (refData) {
                 sub_140772a10((char*)&this->queuedTargetLoc);
@@ -3828,10 +3779,10 @@ void PlayerCharacter::GoToOutsidePrisonMarker(char flag /* src: GUESS (low) */) 
                 this->queuedTargetLoc.isValid = 1;
             }
             if (smartRef) {
-                volatile long* rc = (volatile long*)&smartRef->refCount;  // src: GUESS (medium)
+                volatile long* rc = (volatile long*)&smartRef->_refCount;  // src: GUESS (medium)
                 long old = _InterlockedExchangeAdd(rc, -1);  // src: GUESS (low)
                 if (((old - 1) & 0x3ff) == 0)
-                    ((NiRefObject*)&smartRef->handleRefObject)->DeleteThis();
+                    ((NiRefObject*)&static_cast<BSHandleRefObject&>(*smartRef))->DeleteThis();
             }
             heldState = this->currentPrisonFaction;
         }
@@ -3988,7 +3939,7 @@ char PlayerCharacter::ClearAssumedIdentity(char* expectedRef /* src: GUESS (low)
         NiRefObject* releaseObj = (NiRefObject*)(handleTarget + 0x20);  // src: GUESS (medium)
         long prevRefCount = _InterlockedExchangeAdd((volatile long*)(handleTarget + 0x28), -1);  // src: GUESS (medium)
         if (((prevRefCount - 1) & 0x3ff) == 0)
-            ((NiRefObject*)releaseObj)->DeleteThis();
+            releaseObj->DeleteThis();
         target = handleTarget;
     }
     if (!target || (expectedRef && expectedRef != target))

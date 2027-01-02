@@ -2,16 +2,7 @@
 // sub_141609700: recalculates horizontal bounds from measured text width and notifies child (+0x70) via vfunc +0x40.
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141609700_strObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141609700_strObj {
-    void* text;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];
-    unsigned long long textCapacity;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141609700_strObj) == 0x20, "Struct_141609700_strObj layout");
-}
+#include "msvc_std.h"
 
 namespace {
 // Struct_141609700_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -66,8 +57,8 @@ extern "C" void sub_141609700(Struct_141609700_self* self) {
     Struct_141609700_child* child = (Struct_141609700_child*)self->textField;
     float childW = child->right - child->left;
 
-    Struct_141609700_strObj* strObj = (Struct_141609700_strObj*)((char*)child + (child->isAlternateText ? 0x78 : 0x58));
-    void* strPtr = (strObj->textCapacity >= 0x10) ? strObj->text : (void*)strObj;
+    msvc::String* strObj = (msvc::String*)((char*)child + (child->isAlternateText ? 0x78 : 0x58));
+    void* strPtr = (strObj->capacity >= 0x10) ? ((void *)strObj->heapChars) : (void*)strObj;
 
     float textDims[2];
     MeasureTextExtent(g_pGFxDrawTextManager, textDims, strPtr, childW, &child->textStyle);

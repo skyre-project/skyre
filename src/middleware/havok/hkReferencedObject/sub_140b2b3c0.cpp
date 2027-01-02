@@ -14,15 +14,6 @@ struct Struct_140b2b3c0_p {
 }
 
 namespace {
-// Struct_140b2b3c0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b2b3c0_v7 {
-    unsigned char _pad_0[0x12D];
-    unsigned char isLinked[0x3];  // 12D  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b2b3c0_v7) == 0x130, "Struct_140b2b3c0_v7 layout");
-}
-
-namespace {
 // Struct_140b2b3c0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b2b3c0_v9 {
     unsigned char _pad_0[0xA0];
@@ -87,14 +78,14 @@ extern "C" void sub_140b2b3c0(hkbBehaviorGraph* rootBehavior) {
             void* genClass = (*(void* (**)(void*, unsigned long long))(*(char**)classRegistry + 0x20))(
                 classRegistry, ((Struct_140b2b3c0_p*)((char*)arrHdr.p + off))->node);
             if (*hkClass_isSuperClass(hkbBehaviorGraphClass, &superOut, genClass)) {
-                Struct_140b2b3c0_v7* nestedGraph = (Struct_140b2b3c0_v7*)((Struct_140b2b3c0_p*)((char*)arrHdr.p + off))->node;
+                hkbBehaviorGraph* nestedGraph = (hkbBehaviorGraph*)((Struct_140b2b3c0_p*)((char*)arrHdr.p + off))->node;
                 if (nestedGraph) {
                     int index = hkMapBase_findKey((Map*)&arr, (unsigned long long)nestedGraph);
                     if (index > arr.c) {
                         *(char*)&nestedGraph->isLinked = 0;
-                        hkbBehaviorGraph_setEventIdMap((hkbBehaviorGraph*)nestedGraph, 0);
-                        hkbBehaviorGraph_setVariableIdMap((hkbBehaviorGraph*)nestedGraph, 0);
-                        hkbBehaviorGraph_setAttributeIdMap((hkbBehaviorGraph*)nestedGraph, 0);
+                        hkbBehaviorGraph_setEventIdMap(nestedGraph, 0);
+                        hkbBehaviorGraph_setVariableIdMap(nestedGraph, 0);
+                        hkbBehaviorGraph_setAttributeIdMap(nestedGraph, 0);
                         hkMapBase_insert_a6a60((Map*)&arr, hkContainerHeapAllocator_s_alloc, (unsigned long long)nestedGraph, 1);
                     }
                 }

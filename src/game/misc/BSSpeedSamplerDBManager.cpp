@@ -225,14 +225,6 @@ extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* self, long 
 extern "C" void BSResourceNiBinaryStream_dtor_014c0(long long* self);
 extern "C" unsigned int BSResourceNiBinaryStream_GetLine(char* self, char* dst, int maxLen, int terminator);
 struct BSResourceNiBinaryStream;
-namespace {
-// Struct_140bdd660_lockOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bdd660_lockOwner {
-    int ownerThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bdd660_lockOwner) == 0x8, "Struct_140bdd660_lockOwner layout");
-}
 struct Map_140bdd660;
 struct Holder_140bdd660;
 struct Rec_140bdd660;
@@ -501,12 +493,12 @@ unsigned char BSSpeedSamplerDBManager::LoadSampleData(clib::BSFixedString* key /
                     ((PolymorphicObject*)remainingObj)->DeletingDtor(1);
             }
         }
-        Struct_140bdd660_lockOwner* lockOwner = (Struct_140bdd660_lockOwner*)guard[0];  // src: GUESS (medium) lock owner record
+        clib::BSSpinLock* lockOwner = (clib::BSSpinLock*)guard[0];  // src: GUESS (medium) lock owner record
         if (lockOwner) {
             _mm_lfence();
-            if ((long)lockOwner->ownerThread == (long)GetCurrentThreadId()) {
+            if ((long)lockOwner->owningThread == (long)GetCurrentThreadId()) {
                 if ((long)lockOwner->lockCount == 1) {
-                    lockOwner->ownerThread = 0;
+                    lockOwner->owningThread = 0;
                     _mm_mfence();
                     _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
                 } else {

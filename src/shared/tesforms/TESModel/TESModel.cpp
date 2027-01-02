@@ -4,6 +4,7 @@
 struct BipedAnim;
 #include "mem_context.h"
 #include "types/NiNode.h"
+#include "engine_views.h"
 #include "slot_call.h"
 #include "types/NiObject.h"
 #include "types/MemoryManager.h"
@@ -99,14 +100,6 @@ namespace {
 struct Struct_1401ea8e0_a0 {
     unsigned char _pad_0[0x20];
     int unk20;  // 20
-};
-}
-
-namespace {
-// Struct_1401eb7e0_oldObj: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401eb7e0_oldObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -467,14 +460,6 @@ struct Struct_1401eb7e0_slot {
 };
 static_assert(sizeof(Struct_1401eb7e0_slot) == 0x20, "Struct_1401eb7e0_slot layout");
 }
-namespace {
-// Struct_1401eb7e0_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401eb7e0_newObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401eb7e0_newObj) == 0x10, "Struct_1401eb7e0_newObj layout");
-}
 // Opaque_1401eb7e0_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401eb7e0_mem;
 struct BSTextureDB__QueuedHandles;
@@ -772,10 +757,10 @@ unsigned long long TESModel::QueueTextures(BSAutoQueuedResourceCollection* slot 
                 char* oldObj = (char*)((slot->queuedHandles));  // src: GUESS (medium)
                 if (newObj != oldObj) {
                     if (newObj)
-                        _InterlockedIncrement((volatile long*)((Struct_1401eb7e0_newObj*)newObj)->refCount);
+                        _InterlockedIncrement((volatile long*)&((CountedObject*)newObj)->refCount);
                     (slot->queuedHandles) = newObj;
                     if (oldObj) {
-                        if (_InterlockedExchangeAdd((volatile long*)&((Struct_1401eb7e0_oldObj*)oldObj)->refCount[0], -1) == 1)
+                        if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)oldObj)->refCount)[0], -1) == 1)
                             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
                     }
                 }

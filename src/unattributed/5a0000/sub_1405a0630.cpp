@@ -2,15 +2,7 @@
 // sub_1405a0630: take a ref on this+0x40 (if set) and forward name/handle/ints to sub_14059e320.
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1405a0630_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405a0630_ref {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405a0630_ref) == 0x10, "Struct_1405a0630_ref layout");
-}
+#include "engine_views.h"
 
 // Opaque_1405a0630_ref: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405a0630_ref;
@@ -36,7 +28,7 @@ extern "C" int sub_1405a0630(Struct_1405a0630_base* self) {
     Opaque_1405a0630_ref* ref = (Opaque_1405a0630_ref*)base->ref;  // src: GUESS (medium) (object at +0x40, ref-counted when set)
     if (ref) {
         // bump the refcount at +8 so the callee holds its own reference
-        _InterlockedExchangeAdd((volatile long*)((Struct_1405a0630_ref*)ref)->refCount, 1);
+        _InterlockedExchangeAdd((volatile long*)&((CountedObject*)ref)->refCount, 1);
         ref = (Opaque_1405a0630_ref*)base->ref;
     }
     const char* name = str_Empty_19;  // src: GUESS (low) (default name string)

@@ -1,6 +1,7 @@
 // CraftingSubMenus__AlchemyMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CraftingSubMenus__AlchemyMenu.h
 #include "types/MemoryManager.h"
+#include "types/IngredientItem.h"
 #include "types/_nested.h"
 #include "types/CraftingSubMenus__AlchemyMenu__ModEffectivenessFunctor.h"
 #include "types/NiRefObject.h"
@@ -107,20 +108,6 @@ static_assert(sizeof(Struct_14091fab0_DAT_142076690) == 0xA, "Struct_14091fab0_D
 }
 
 namespace {
-// Struct_14091fab0_ingr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14091fab0_ingr {
-    unsigned char _pad_0[0x58];
-    char* effects;  // 58  src: GUESS (medium)
-    unsigned char _pad_60[0x8];
-    unsigned int effectCount;  // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0xCC];
-    unsigned short knownFlags;  // 138  src: GUESS (low)
-    unsigned char _pad_13A[0x6];
-};
-static_assert(sizeof(Struct_14091fab0_ingr) == 0x140, "Struct_14091fab0_ingr layout");
-}
-
-namespace {
 // Struct_14091fab0_DAT_1420ad548: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14091fab0_DAT_1420ad548 {
     unsigned char _pad_0[0x8];
@@ -150,7 +137,7 @@ static_assert(sizeof(Struct_14091fab0_effItem) == 0x18, "Struct_14091fab0_effIte
 namespace {
 // Struct_14091fab0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091fab0_entry {
-    Struct_14091fab0_ingr* ingr;  // 00  src: GUESS (low)
+    IngredientItem* ingr;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14091fab0_entry) == 0x8, "Struct_14091fab0_entry layout");
 }
@@ -440,10 +427,10 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
         char outHandle[4];
         g_pPlayer->RemoveItem((unsigned int*)outHandle, (TESForm*)(entry->ingr), 1, 0, (long long)nullptr, (long long)nullptr, (long long)nullptr, (long long)nullptr);
 
-        Struct_14091fab0_ingr* ingr = entry->ingr;
+        IngredientItem* ingr = entry->ingr;
         uint32_t learnedIdx = Setting_iIngredientUseEffectThreshold_Init_4efd0((void**)ingr, ((Struct_14091fab0_DAT_142076690*)Setting_iIngredientAlchemyUses)->alchemyUses);
         if (learnedIdx != 0xFFFFFFFF) {
-            Struct_14091fab0_effItem* effItem = (Struct_14091fab0_effItem*)((char**)ingr->effects)[learnedIdx];
+            Struct_14091fab0_effItem* effItem = (Struct_14091fab0_effItem*)((char**)ingr->effects.data)[learnedIdx];
             TESForm* mgef = (TESForm*)effItem->mgef;
             const char* fmt = ((Struct_14091fab0_DAT_1420ad548*)Setting_sDiscoveredIngredientEffectEating)->settingText;
             const char* ingrName = TESForm_GetFullName(ingr);
@@ -484,7 +471,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
                         do {
                             uint64_t off = 3ULL * nodeIdx;
                             uint32_t ingrListIdx = ((Struct_14091fab0_nodes*)(&((unsigned int*)nodes)[off]))->ingredientIndex;
-                            Struct_14091fab0_ingr* ingr;
+                            IngredientItem* ingr;
                             if (ingrListIdx < this->ingredientEntries.size) {
                                 Struct_14091fab0_entry* ptr = (Struct_14091fab0_entry*)*(void***)&((Struct_14091fab0_data_el*)this->ingredientEntries.data)[ingrListIdx].ingredientEntry;
                                 ingr = ptr->ingr;
@@ -493,7 +480,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
                             }
                             uint32_t effIdx = ((Struct_14091fab0_nodes*)(&((unsigned int*)nodes)[off]))->effectIndex;
                             if (ingr) {
-                                uint16_t knownFlags = ingr->knownFlags;
+                                uint16_t knownFlags = (*(unsigned short*)&ingr->gamedata);
                                 if (!((knownFlags >> (effIdx & 31)) & 1)) {
                                     IngredientItem_SetIngredientEffectLearned(ingr, effIdx);
                                     if (!anyDiscovered) {
@@ -508,8 +495,8 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
                                     crt_memset(bufLine, 0, 0x400);
 
                                     Struct_14091fab0_effItem* effPtr = nullptr;
-                                    if (effIdx < ingr->effectCount) {
-                                        effPtr = (Struct_14091fab0_effItem*)((char**)ingr->effects)[effIdx];
+                                    if (effIdx < ingr->effects.size) {
+                                        effPtr = (Struct_14091fab0_effItem*)((char**)ingr->effects.data)[effIdx];
                                     }
                                     const char* colorFmt = this->newRecipeFormatString.data;
                                     const char* effName = TESForm_GetFullName(effPtr->mgef);

@@ -3,21 +3,10 @@
 #include <intrin.h>
 #include "skd_ints.h"
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
 
 namespace {
 struct Struct_1403c9b90_nextNode;
-}
-
-namespace {
-// Struct_1403c9b90_map: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTHashMap (confidence: medium), field names from there)
-struct Struct_1403c9b90_map {
-    unsigned char _pad_0[0x4];
-    int capacity;                          // 04
-    int freeCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    Struct_1403c9b90_nextNode* sentinel;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403c9b90_map) == 0x18, "Struct_1403c9b90_map layout");
 }
 
 namespace {
@@ -41,10 +30,10 @@ static_assert(sizeof(Struct_1403c9b90_outSlot) == 0x8, "Struct_1403c9b90_outSlot
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
-extern "C" unsigned char sub_1403c9b90(Struct_1403c9b90_map* map /* src: GUESS (medium) */, char* buckets /* src: GUESS (medium) */, int hash /* src: GUESS (medium) */, s64* key /* src: GUESS (medium) */, void*** outPtr /* src: GUESS (medium) */) {
+extern "C" unsigned char sub_1403c9b90(clib::BSTScatterTableBody* map /* src: GUESS (medium) */, char* buckets /* src: GUESS (medium) */, int hash /* src: GUESS (medium) */, s64* key /* src: GUESS (medium) */, void*** outPtr /* src: GUESS (medium) */) {
     unsigned char found = 0;  // src: GUESS (medium)
     if (buckets) {
-        Struct_1403c9b90_nextNode* node = &((Struct_1403c9b90_nextNode*)buckets)[(unsigned int)(hash & (unsigned int)(map->capacity - 1))];  // src: GUESS (medium)
+        Struct_1403c9b90_nextNode* node = &((Struct_1403c9b90_nextNode*)buckets)[(unsigned int)(hash & (unsigned int)((int)map->capacity - 1))];  // src: GUESS (medium)
         if (node->next) {
             Struct_1403c9b90_nextNode* prev = 0;  // src: GUESS (medium)
             while (node->key != *key) {
@@ -90,7 +79,7 @@ extern "C" unsigned char sub_1403c9b90(Struct_1403c9b90_map* map /* src: GUESS (
                 }
                 nextNode->next = 0;
             }
-            ++map->freeCount;
+            ++map->free;
         }
     }
     return found;  // src: GUESS (low)

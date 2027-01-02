@@ -6,6 +6,7 @@
 #include <string.h>
 #include "game_memory.h"
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
@@ -136,19 +137,6 @@ struct Struct_1401cff50_registry {
     unsigned char fileMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401cff50_registry) == 0x10, "Struct_1401cff50_registry layout");
-}
-namespace {
-// Struct_1401cff50_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401cff50_table {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;                 // 04  src: GUESS (medium)
-    unsigned int freeCount;                 // 08  src: GUESS (low)
-    unsigned int freeIndex;                 // 0C  src: GUESS (low)
-    void* sentinel;                        // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    void* entries;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401cff50_table) == 0x28, "Struct_1401cff50_table layout");
 }
 extern "C" char* DAT_1421a3750;
 extern "C" int DAT_1421a3758;
@@ -307,7 +295,7 @@ void TESFile::SetTypeForTransientFormID(unsigned key /* src: GUESS (medium) */, 
         registry = (Struct_1401cff50_registry*)MemoryManager::Instance().Allocate(0x30, 0, false);
         extraOut = (Struct_1401d00f0*)registry;
         if (registry) {
-            Struct_1401cff50_table* table = (Struct_1401cff50_table*)&registry->fileMap;  // src: GUESS (medium) scatter table inside registry
+            clib::BSTScatterTableBody* table = (clib::BSTScatterTableBody*)&registry->fileMap;  // src: GUESS (medium) scatter table inside registry
             unsigned cap = 1;  // src: GUESS (medium) bucket count, power of two
             int bits = 0x1F;  // src: GUESS (low) loop guard
             do {
@@ -316,8 +304,8 @@ void TESFile::SetTypeForTransientFormID(unsigned key /* src: GUESS (medium) */, 
                 cap *= 2;
             } while (cap < 0x800);
             table->capacity = cap;
-            table->freeCount = cap;
-            table->freeIndex = cap;
+            table->free = cap;
+            table->good = cap;
             table->sentinel = g_TESFile_SetTypeForTransientFormID_data;
             unsigned long long* entries = (unsigned long long*)MemoryManager::Instance().Allocate(0x18ull * cap, 0, false);  // src: GUESS (medium) 24-byte entries
             table->entries = entries;

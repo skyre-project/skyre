@@ -10,6 +10,9 @@
 // straight step. Ends with sub_140501d90 (descent smoothing).
 #include <math.h>
 #include "types/ActorState.h"
+#include "types/TESObjectREFR.h"
+#include "engine_views.h"
+#include "types/BSHandleRefObject.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
 #include "types/IMovementState.h"
@@ -18,25 +21,6 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 #include "singletons.h"
-
-namespace {
-// Struct_140500470_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140500470_target_2 {
-    unsigned char _pad_0[0x20];
-    unsigned char refObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140500470_target_2) == 0x28, "Struct_140500470_target_2 layout");
-}
-
-namespace {
-// Struct_140500470_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140500470_h {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140500470_h) == 0x10, "Struct_140500470_h layout");
-}
 
 namespace {
 // Struct_140500470_b: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -522,7 +506,7 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
     }
     PathBuilderFlight_SmoothPositions((char**)builder, out);
     if (target) {
-        Struct_140500470_h* h = (Struct_140500470_h*)((Struct_140500470_target_2*)target)->refObject;
+        CountedObject* h = (CountedObject*)&static_cast<BSHandleRefObject&>(*((TESObjectREFR*)target));
         long old = _InterlockedExchangeAdd((volatile long*)&h->refCount, -1);
         if (((old - 1) & 0x3ff) == 0) ((ReleaseFn)(*(const NiRefObject_vtbl**)((char*)h))->DeleteThis)((char*)h);
     }

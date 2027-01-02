@@ -17,17 +17,6 @@ struct Struct_140313810_target {
 static_assert(sizeof(Struct_140313810_target) == 0x18, "Struct_140313810_target layout");
 }
 
-namespace {
-// Struct_140313810_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140313810_arr {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140313810_arr) == 0x18, "Struct_140313810_arr layout");
-}
-
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa60(TESObjectREFR* a);  // 1402ffa60
 
 namespace {
@@ -79,14 +68,14 @@ extern "C" unsigned int sub_140313810(clib::BSTScatterTableBody* scatterTable /*
         return 1;
 
     do {
-        Struct_140313810_arr* arr = (Struct_140313810_arr*)cur->list;  // src: GUESS (medium)
+        clib::BSTArray<void>* arr = (clib::BSTArray<void>*)cur->list;  // src: GUESS (medium)
         if (arr) {
-            uint32_t count = arr->count;  // src: GUESS (medium)
+            uint32_t count = arr->size;  // src: GUESS (medium)
             if (count) {
                 size_t offset = 0;  // src: GUESS (medium)
                 u64 rem = count;  // src: GUESS (medium)
                 do {
-                    TESObjectREFR* item = (TESObjectREFR*)*(char**)((char*)arr->entries + offset);  // src: GUESS (medium)
+                    TESObjectREFR* item = (TESObjectREFR*)*(char**)((char*)arr->data + offset);  // src: GUESS (medium)
                     RefGuard guard(((char*)item));  // src: GUESS (medium)
                     if (item && (item->formFlags & 0x820) == 0 && TESObjectREFR_IsFurniture_ffa60(item)) {
                         float* target = *query;  // src: GUESS (medium)

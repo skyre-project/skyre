@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Visits a1's owner chain, then runs a1's update/attach path and links two 16-byte records into the new node.
 #include "types/Struct_140d64010.h"
+#include "types/GFxMovieRoot__ActionEntry.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GFxSprite.h"
 #include <string.h>
@@ -31,26 +32,6 @@ struct Struct_140d64010_v10_2 {
     unsigned char eventId[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d64010_v10_2) == 0x28, "Struct_140d64010_v10_2 layout");
-}
-
-namespace {
-// Struct_140d64010_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d64010_v10 {
-    unsigned char _pad_0[0x10];
-    void* character;                        // 10  src: GUESS (medium)
-    void* actionBuffer;                        // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d64010_v10) == 0x20, "Struct_140d64010_v10 layout");
-}
-
-namespace {
-// Struct_140d64010_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d64010_v17 {
-    unsigned char _pad_0[0x10];
-    void* character;                        // 10  src: GUESS (medium)
-    void* actionBuffer;                        // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d64010_v17) == 0x20, "Struct_140d64010_v17 layout");
 }
 
 extern "C" void GFxASCharacter_RemoveFromPlaylist(void* a, GFxMovieRoot* b);  // 140d36b90
@@ -104,7 +85,7 @@ LABEL_9:
     if ((*(unsigned char*)&self->Flags & 0x20) != 0 && (self->stateFlags & 0x1000) == 0) {
         Struct_140d64010_v8* movieRoot = (Struct_140d64010_v8*)((char* (*)(void*))self->vtbl->vf15)(self);
         Struct_140d64010* newEntry = (Struct_140d64010*)GFxMovieRoot_ActionQueueType_InsertEntry(&movieRoot->actionQueue, 4);
-        Struct_140d64010_v10* unloadEntry = (Struct_140d64010_v10*)newEntry;
+        GFxMovieRoot__ActionEntry* unloadEntry = (GFxMovieRoot__ActionEntry*)newEntry;
         if (newEntry) {
             newEntry->unk08 = 2;
             unsigned int refCount = (unsigned int)self->RefCount + 1;
@@ -113,20 +94,20 @@ LABEL_9:
             r1.f = 0xFF000000u;
             r1.w = 0;
             self->RefCount = refCount;
-            void* unk10 = unloadEntry->character;
+            void* unk10 = unloadEntry->pCharacter;
             if (unk10)
                 GRefCountNTSImpl_Release(unk10);
-            unloadEntry->character = self;
-            void* unk18 = unloadEntry->actionBuffer;
+            unloadEntry->pCharacter = (GFxASCharacter *)self;
+            void* unk18 = unloadEntry->pActionBuffer;
             if (unk18)
                 GRefCountNTSImpl_Release(unk18);
-            unloadEntry->actionBuffer = 0;
+            unloadEntry->pActionBuffer = 0;
             *(Rec*)((Struct_140d64010_v10_2*)unloadEntry)->eventId = r1;
         }
     }
     Struct_140d64010_v15* reloadedMovieRoot = (Struct_140d64010_v15*)((char* (*)(void*))self->vtbl->vf15)(self);
     Struct_140d64010* secondEntry = (Struct_140d64010*)GFxMovieRoot_ActionQueueType_InsertEntry(&reloadedMovieRoot->actionQueue, 4);
-    Struct_140d64010_v17* removeEntry = (Struct_140d64010_v17*)secondEntry;
+    GFxMovieRoot__ActionEntry* removeEntry = (GFxMovieRoot__ActionEntry*)secondEntry;
     if (secondEntry) {
         secondEntry->unk08 = 2;
         unsigned int refCount = (unsigned int)self->RefCount + 1;
@@ -135,14 +116,14 @@ LABEL_9:
         r2.f = 0xFF000000u;
         r2.w = 0;
         self->RefCount = refCount;
-        void* unk10 = removeEntry->character;
+        void* unk10 = removeEntry->pCharacter;
         if (unk10)
             GRefCountNTSImpl_Release(unk10);
-        removeEntry->character = self;
-        void* unk18 = removeEntry->actionBuffer;
+        removeEntry->pCharacter = (GFxASCharacter *)self;
+        void* unk18 = removeEntry->pActionBuffer;
         if (unk18)
             GRefCountNTSImpl_Release(unk18);
-        removeEntry->actionBuffer = 0;
+        removeEntry->pActionBuffer = 0;
         *(Rec*)((Struct_140d64010_v10_2*)removeEntry)->eventId = r2;
     }
     return (unsigned int)(unsigned char)(result);

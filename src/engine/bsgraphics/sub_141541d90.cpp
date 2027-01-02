@@ -2,15 +2,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141541d90_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141541d90_ref {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141541d90_ref) == 0x10, "Struct_141541d90_ref layout");
-}
+#include "engine_views.h"
 
 namespace {
 // Struct_141541d90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -61,7 +53,7 @@ extern "C" void sub_141541d90(Struct_141541d90_self* self, Struct_141541d90_entr
             entry->ref = src->ref;
             Opaque_141541d90_ref* ref = (Opaque_141541d90_ref*)src->ref;  // src: GUESS (medium) (pointer being stored)
             if (ref)
-                _InterlockedIncrement((volatile long*)((Struct_141541d90_ref*)ref)->refCount);  // AddRef on the stored object
+                _InterlockedIncrement((volatile long*)&((CountedObject*)ref)->refCount);  // AddRef on the stored object
             entry->ref = ref;
         }
     }

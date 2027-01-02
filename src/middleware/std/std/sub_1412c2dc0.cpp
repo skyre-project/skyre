@@ -2,6 +2,7 @@
 #include <stddef.h>
 #include "msvc_shared_ptr.h"
 #include <intrin.h>
+#include "types/std__Ref_count_base.h"
 
 struct Callable {
     const void* vtbl;                   // 00

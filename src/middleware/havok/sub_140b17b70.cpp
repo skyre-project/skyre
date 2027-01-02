@@ -2,17 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b17b70: guarded state reset, pre-pass, dispatch on [self+0xd4], then finalize.
 #include "types/hkbContext.h"
+#include "types/hkbGeneratorOutput__Tracks.h"
 #include "types/hkbSenseHandleModifier.h"
 
-namespace {
-// Struct_140b17b70_output: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140b17b70_output {
-    unsigned char _pad_0[0x4];
-    int trackCount;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x2A];
-    short boneCount;  // 32  src: GUESS (medium)
-};
-}
 extern "C" void hkbSenseHandleModifier_computeSensorPosWS(hkbSenseHandleModifier* self, void* context, void** output, void* out);  // 140b17c60
 extern "C" void hkbSenseHandleModifier_getDistanceRange(char* self, int* f12, int* f11);  // 140b17e50
 extern "C" void hkbSenseHandleModifier_updateHandleIn(hkbSenseHandleModifier* self, void* out, float f3, float f4);  // 140b18700
@@ -37,10 +29,10 @@ extern "C" long long sub_140b17b70(hkbSenseHandleModifier* self, hkbContext* con
     self->handle.rigidBody = 0;
     self->handle.character = 0;
 
-    if (((Struct_140b17b70_output*)(*output))->trackCount <= 2)
+    if (((hkbGeneratorOutput__Tracks*)(*output))->trackCount <= 2)
         numHandles = 0;
     else
-        numHandles = ((Struct_140b17b70_output*)(*output))->boneCount;
+        numHandles = ((hkbGeneratorOutput__Tracks*)(*output))->boneCount;
 
     result = (unsigned int)(short)self->sensorAnimationBoneIndex;
     if ((int)result < numHandles) {

@@ -2,16 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d6c760: iterate a2 entries, build a ref via sub_140d0ead0, dispatch through a1->vtbl[+0x18], release ref, then finalize.
 #include "types/GASArrayObject.h"
+#include "types/GASStringNode.h"
 #include "types/GASArrayCtorFunction.h"
 
-namespace {
-// Struct_140d6c760_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d6c760_v9 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d6c760_v9) == 0x14, "Struct_140d6c760_v9 layout");
-}
 struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
@@ -46,8 +39,8 @@ extern "C" void sub_140d6c760(GASArrayObject* self, GASArrayCtorFunction* object
             long long element = GASFnCall_Arg((char*)object, innerIndex);
             (*(void (**)(char*, long long, long long*, long long, char*))(memberVtable + 0x18))(
                 r14, (long long)object->pProto, &keyName, element, &propertyFlags);
-            Struct_140d6c760_v9* keyNode = (Struct_140d6c760_v9*)keyName;
-            if (--keyNode->refCount == 0)
+            GASStringNode* keyNode = (GASStringNode*)keyName;
+            if (--keyNode->RefCount == 0)
                 GASStringNode_ReleaseNode((Obj*)keyNode);
             if (++innerIndex >= object->Members)
                 break;

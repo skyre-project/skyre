@@ -2,6 +2,8 @@
 // Reconstructs sub_14072dbf0 (FleePackage procedure evaluation and pathing setup)
 #include "polymorphic_object.h"
 #include "types/Struct_1407bb190.h"
+#include "types/MagicCaster.h"
+#include "engine_views.h"
 #include "types/TESRace.h"
 #include "types/TESObjectCELL.h"
 #include "types/NiRefObject.h"
@@ -21,14 +23,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14072dbf0_p_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14072dbf0_p_b {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_14072dbf0_HolderGuard_p: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14072dbf0_HolderGuard_p {
     unsigned char _pad_0[0x8];
@@ -38,15 +32,6 @@ struct Struct_14072dbf0_HolderGuard_p {
     unsigned char unk20[0x8];           // 20
 };
 static_assert(sizeof(Struct_14072dbf0_HolderGuard_p) == 0x28, "Struct_14072dbf0_HolderGuard_p layout");
-}
-
-namespace {
-// Struct_14072dbf0_oldF8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14072dbf0_oldF8 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14072dbf0_oldF8) == 0xC, "Struct_14072dbf0_oldF8 layout");
 }
 
 namespace {
@@ -63,9 +48,6 @@ struct Pathing;
 
 // Opaque_14072dbf0_chkPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14072dbf0_chkPtr;
-
-// Opaque_14072dbf0_magicCaster: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14072dbf0_magicCaster;
 
 namespace {
 // Struct_14072dbf0_p50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -224,7 +206,7 @@ extern "C" void sub_14072dbf0(AIProcess* self /* src: GUESS (medium) process bas
                 }
                 return;
             }
-            Opaque_14072dbf0_magicCaster* magicCaster = (Opaque_14072dbf0_magicCaster*)((long long* (*)(char*, unsigned int))(*(const Actor_vtbl**)(apActor))->GetMagicCaster)((char*)apActor, 4);  // src: GUESS (medium)
+            MagicCaster* magicCaster = (MagicCaster*)((long long* (*)(char*, unsigned int))(*(const Actor_vtbl**)(apActor))->GetMagicCaster)((char*)apActor, 4);  // src: GUESS (medium)
             if (magicCaster) {
                 MiddleHighProcessData* midHigh4 = self->middleHigh;  // src: GUESS (low)
                 MagicItem* spellPtr = (MagicItem*)(midHigh4 ? (void*)midHigh4->currentPackageSpell : nullptr);  // src: GUESS (low)
@@ -340,9 +322,9 @@ extern "C" void sub_14072dbf0(AIProcess* self /* src: GUESS (medium) process bas
 
                 RefObj actorProc;  // src: GUESS (medium)
                 apActor->MakeMovementParametersRun((Opaque_1406a6750_outParams__p*)&actorProc.p);
-                Struct_14072dbf0_oldF8* oldF8 = (Struct_14072dbf0_oldF8*)((Struct_14072dbf0_p*)newProc.p)->movementParameters;
+                CountedObject* oldF8 = (CountedObject*)((Struct_14072dbf0_p*)newProc.p)->movementParameters;
                 if (actorProc.p != (char*)oldF8) {
-                    if (actorProc.p) _InterlockedIncrement((volatile long*)&((Struct_14072dbf0_p_b*)actorProc.p)->refCount[0]);
+                    if (actorProc.p) _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)actorProc.p)->refCount)[0]);
                     ((Struct_14072dbf0_p*)newProc.p)->movementParameters = actorProc.p;
                     if (oldF8 && _InterlockedExchangeAdd((volatile long*)&oldF8->refCount, -1) == 1) {
                         ((PolymorphicObject*)oldF8)->DeletingDtor(1);

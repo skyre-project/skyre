@@ -2,19 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405f6ab0: locked lookup/unlink of a keyed node in a1's list (refcounted payload handoff), returns bool.
 #include "types/Struct_1405f3e70.h"
+#include "engine_views.h"
 #include "types/BNETRequester.h"
 #include <intrin.h>
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1405f6ab0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f6ab0_v9 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f6ab0_v9) == 0xC, "Struct_1405f6ab0_v9 layout");
-}
 
 namespace {
 // Struct_1405f6ab0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -64,7 +56,7 @@ extern "C" unsigned char sub_1405f6ab0(BNETRequester* self /* src: GUESS (medium
         if (unk08->unk38) {
             unsigned long long cancelledPair[2];
             _mm_storeu_si128((__m128i*)cancelledPair, _mm_setzero_si128());
-            Struct_1405f6ab0_v9* unk40 = (Struct_1405f6ab0_v9*)unk08->unk40;
+            CountedObject* unk40 = (CountedObject*)unk08->unk40;
             if (unk40) {
                 _InterlockedIncrement((volatile long*)&unk40->refCount);
                 g.p = (CRITICAL_SECTION*)((Struct_1405f6ab0_a1*)self)->lock;

@@ -1,6 +1,7 @@
 // GASRectangleObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GASRectangleObject.h
 #include "types/GASRectangleObject.h"
+#include "types/GASStringNode.h"
 #include "types/GASGlobalContext.h"
 #include "types/GASObjectInterface.h"
 #include "types/GASEnvironment.h"
@@ -20,14 +21,6 @@ struct Struct_140dac1e0_a0 {
 struct GASEnvironment;
 struct GASObject;
 namespace {
-// Struct_140dac1e0_str: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dac1e0_str {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dac1e0_str) == 0x14, "Struct_140dac1e0_str layout");
-}
-namespace {
 struct Obj;
 }
 extern "C" void* vtbl_141a32270[];
@@ -45,7 +38,7 @@ void** GASRectangleObject::GetProperties(GASEnvironment* ctx) {
     void** self = (void**)this;  // src: GUESS (confidence: low) (read off the code: ctx -> GASEnvironment)
     char val[32];
     char flags;
-    Struct_140dac1e0_str* str;
+    GASStringNode* str;
 
     GASObject_ctor_10f50((GASObject*)self, ctx);
     char** psc = (char**)&ctx->StringContext_pContext;
@@ -60,22 +53,22 @@ void** GASRectangleObject::GetProperties(GASEnvironment* ctx) {
     GASGlobalContext* env = (GASGlobalContext*)*psc;
     flags = 4;
     val[0] = 0xA;
-    str = (Struct_140dac1e0_str*)GASStringManager_CreateConstStringNode(env->StringManager, "width", 5, 0);
-    ++str->refCount;
+    str = (GASStringNode*)GASStringManager_CreateConstStringNode(env->StringManager, "width", 5, 0);
+    ++str->RefCount;
     ((void(__fastcall*)(void**, char**, unsigned long long**, char*, char*))((const GASObjectInterface_vtbl*)(((Struct_140dac1e0_a0*)self)->objectInterface))->GASObjectInterface_0A)(  // class: GUESS (confidence: medium) (read, not recorded)
         self + 4, psc, (unsigned long long**)&str, val, &flags);
-    if ((str->refCount += -1) == 0)
+    if ((str->RefCount += -1) == 0)
         GASStringNode_ReleaseNode(str);
     GASValue_dtor(val);
 
     GASGlobalContext* env2 = (GASGlobalContext*)*psc;
     flags = 4;
     val[0] = 0xA;
-    str = (Struct_140dac1e0_str*)GASStringManager_CreateConstStringNode(env2->StringManager, "height", 6, 0);
-    ++str->refCount;
+    str = (GASStringNode*)GASStringManager_CreateConstStringNode(env2->StringManager, "height", 6, 0);
+    ++str->RefCount;
     ((void(__fastcall*)(void**, char**, unsigned long long**, char*, char*))((const GASObjectInterface_vtbl*)(((Struct_140dac1e0_a0*)self)->objectInterface))->GASObjectInterface_0A)(  // class: GUESS (confidence: medium) (read, not recorded)
         self + 4, psc, (unsigned long long**)&str, val, &flags);
-    if ((str->refCount += -1) == 0)
+    if ((str->RefCount += -1) == 0)
         GASStringNode_ReleaseNode(str);
     GASValue_dtor(val);
 

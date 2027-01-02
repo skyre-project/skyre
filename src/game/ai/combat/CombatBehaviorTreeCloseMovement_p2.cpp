@@ -2,6 +2,7 @@
 // Layout: types/CombatBehaviorTreeCloseMovement.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatBehaviorTreeCloseMovement.cpp.
 #include "types/CombatController.h"
+#include "types/CombatBehaviorThread.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
@@ -20,15 +21,6 @@ static_assert(sizeof(Struct_140882350_GetEntryA_unk158) == 0x28, "Struct_1408823
 }
 
 namespace {
-// Struct_140882350_GetEntryA_ctx: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140882350_GetEntryA_ctx {
-    unsigned char _pad_0[0x158];
-    char* controller;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140882350_GetEntryA_ctx) == 0x160, "Struct_140882350_GetEntryA_ctx layout");
-}
-
-namespace {
 struct Struct_140882350_subCtx;
 }
 namespace {
@@ -38,15 +30,6 @@ struct Struct_140882350_unk158 {
     Struct_140882350_subCtx* unk20;  // 20
 };
 static_assert(sizeof(Struct_140882350_unk158) == 0x28, "Struct_140882350_unk158 layout");
-}
-
-namespace {
-// Struct_140882350_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140882350_ctx {
-    unsigned char _pad_0[0x158];
-    Struct_140882350_unk158* controller;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140882350_ctx) == 0x160, "Struct_140882350_ctx layout");
 }
 
 namespace {
@@ -65,14 +48,6 @@ struct Struct_140882350_subCtx {
     Struct_140882350_subCtx_unk10* combatStyle;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140882350_subCtx) == 0x18, "Struct_140882350_subCtx layout");
-}
-namespace {
-// Struct_140882350_tlsSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140882350_tlsSlot {
-    unsigned char _pad_0[0x6A0];
-    Struct_140882350_ctx* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_140882350_tlsSlot) == 0x6A8, "Struct_140882350_tlsSlot layout");
 }
 extern "C" unsigned int _tls_index;
 extern "C" const float DAT_141b5be28;
@@ -112,7 +87,7 @@ struct ResolvedRef {
     }
 };
 
-__forceinline HandleEntry GetEntryA(Struct_140882350_GetEntryA_ctx* ctx /* src: GUESS (medium) TLS context */) {
+__forceinline HandleEntry GetEntryA(CombatBehaviorThread* ctx /* src: GUESS (medium) TLS context */) {
     HandleEntry e;  // src: GUESS (low) return value
     CombatController* subCtx = (CombatController*)((Struct_140882350_GetEntryA_unk158*)ctx->controller)->unk20;  // src: GUESS (medium) sub-context
     if (subCtx->cacheCount) {
@@ -125,7 +100,7 @@ __forceinline HandleEntry GetEntryA(Struct_140882350_GetEntryA_ctx* ctx /* src: 
     return e;
 }
 
-__forceinline HandleEntry GetEntryB(Struct_140882350_GetEntryA_ctx* ctx /* src: GUESS (medium) TLS context */) {
+__forceinline HandleEntry GetEntryB(CombatBehaviorThread* ctx /* src: GUESS (medium) TLS context */) {
     HandleEntry e;  // src: GUESS (low) return value
     CombatController* subCtx = (CombatController*)((Struct_140882350_GetEntryA_unk158*)ctx->controller)->unk20;  // src: GUESS (medium) sub-context
     if (subCtx->cacheCount) {
@@ -145,13 +120,13 @@ __forceinline HandleEntry GetEntryB(Struct_140882350_GetEntryA_ctx* ctx /* src: 
 unsigned int CombatBehaviorTreeCloseMovement::IsTargetOutOfCloseRange() {
     SKD_FN(140882350);
     ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (high) TLS block from gs:[0x58]
-    Struct_140882350_tlsSlot* tlsSlot = (Struct_140882350_tlsSlot*)tlsBase[_tls_index];  // src: GUESS (high) this thread's TLS slot
+    ModuleTlsBlock* tlsSlot = tlsBase[_tls_index];  // src: GUESS (high) this thread's TLS slot
 
-    HandleEntry entryA = GetEntryA((Struct_140882350_GetEntryA_ctx*)tlsSlot->currentThread);  // src: GUESS (medium) first handle entry
+    HandleEntry entryA = GetEntryA((CombatBehaviorThread*)tlsSlot->currentThread);  // src: GUESS (medium) first handle entry
     ResolvedRef refA(entryA);
     Actor* ptrA = (Actor*)(refA.ptr);  // src: GUESS (medium) first actor pointer
 
-    HandleEntry entryB = GetEntryB((Struct_140882350_GetEntryA_ctx*)tlsSlot->currentThread);  // src: GUESS (medium) second handle entry
+    HandleEntry entryB = GetEntryB((CombatBehaviorThread*)tlsSlot->currentThread);  // src: GUESS (medium) second handle entry
     ResolvedRef refB(entryB);
     Actor* ptrB = (Actor*)(refB.ptr);  // src: GUESS (medium) second actor pointer
 
@@ -159,8 +134,8 @@ unsigned int CombatBehaviorTreeCloseMovement::IsTargetOutOfCloseRange() {
     float distB = 0.0f;  // src: GUESS (medium) out distance from sub_1408f1c90
     CombatAIFormulas_CalcAdvanceRanges(ptrA, ptrB, &distA, &distB);
 
-    Struct_140882350_ctx* ctx = tlsSlot->currentThread;  // src: GUESS (medium) TLS context
-    Struct_140882350_subCtx* subCtx = (ctx->controller)->unk20;  // src: GUESS (medium) sub-context
+    CombatBehaviorThread* ctx = (CombatBehaviorThread *)tlsSlot->currentThread;  // src: GUESS (medium) TLS context
+    Struct_140882350_subCtx* subCtx = (((Struct_140882350_unk158 *)ctx->controller))->unk20;  // src: GUESS (medium) sub-context
     float threshold = subCtx->combatStyle->unk19C + distA;  // src: GUESS (low) combined range limit
 
     bool result;  // src: GUESS (medium) true when the LOS check blocks the match

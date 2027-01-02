@@ -4,16 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14139d300_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14139d300_c2 {
-    unsigned char _pad_0[0x8];
-    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14139d300_c2) == 0x10, "Struct_14139d300_c2 layout");
-}
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_14139d300_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -99,7 +90,7 @@ extern "C" void* sub_14139d300(void** self /* src: GUESS (medium) */, void** pai
     sp[1] = ctrl;
     EH(bnet_Request_AddSessionToken(self, sp, 0));
     EH(sub_1413d4070(self));
-    Struct_14139d300_c2* c2 = (Struct_14139d300_c2*)pair[1];
+    std__Ref_count_base* c2 = (std__Ref_count_base*)pair[1];
     if (c2) {
         if (_InterlockedExchangeAdd((volatile long*)&c2->useCount, -1) == 1) {
             EH((**(void (***)(void*))c2)(c2));

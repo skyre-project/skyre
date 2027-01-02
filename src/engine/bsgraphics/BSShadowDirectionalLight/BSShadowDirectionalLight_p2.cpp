@@ -137,17 +137,6 @@ static_assert(sizeof(Struct_14157f080_this) == 0x5A8, "Struct_14157f080_this lay
 }
 
 namespace {
-// Struct_14157f080_c: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14157f080_c {
-    unsigned char _pad_0[0x6C];
-    float localX;                        // 6C  src: GUESS (medium)
-    float localY;                        // 70  src: GUESS (medium)
-    float localZ;                        // 74  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14157f080_c) == 0x78, "Struct_14157f080_c layout");
-}
-
-namespace {
 // Struct_14157f080_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157f080_e {
     unsigned char _pad_0[0x40];
@@ -677,12 +666,12 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
             center.y = cY;
             center.z = cZ;
             {
-                Struct_14157f080_c* c = (Struct_14157f080_c*)((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera;
-                c->localX = cX - axisXx * 15000.0f;
-                c->localY = cY - w10 * 15000.0f;
-                c->localZ = cZ - w20 * 15000.0f;
-                c = (Struct_14157f080_c*)((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera;
-                memcpy(&((NiCamera*)c)->local, rot, 0x24);
+                NiCamera* c = (NiCamera*)((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera;
+                c->local.translate.x = cX - axisXx * 15000.0f;
+                c->local.translate.y = cY - w10 * 15000.0f;
+                c->local.translate.z = cZ - w20 * 15000.0f;
+                c = (NiCamera*)((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera;
+                memcpy(&c->local, rot, 0x24);
             }
             NiFrustum_ctor_f89f0(frust2, 0.0f, 1.0f, 1.0f, 0.0f, 10.0f, 15000.0f, true);
             NiCamera_SetViewFrustum(((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera, frust2);

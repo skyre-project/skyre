@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/ActiveEffectFactory.h"
+#include "types/ActorValueOwner.h"
 #include "types/Struct_1405c0150.h"
 #include "types/SpellItem.h"
 #include "types/ActorMagicCaster.h"
@@ -20,14 +21,6 @@
 #include "types/Actor.h"
 #include "types/EffectSetting.h"
 #include "types/Effect.h"
-namespace {
-// Struct_1405d0be0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405d0be0_unk10 {
-    unsigned char _pad_0[0xC0];
-    int archetype;  // C0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d0be0_unk10) == 0xC4, "Struct_1405d0be0_unk10 layout");
-}
 extern "C" char DAT_1432115f0[];
 struct ActiveEffect;
 struct MemoryManager;
@@ -80,14 +73,6 @@ struct Actor;
 struct MagicItem;
 struct MagicTarget;
 namespace {
-// Struct_1405ba950_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405ba950_obj {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405ba950_obj) == 0xC0, "Struct_1405ba950_obj layout");
-}
-namespace {
 // Struct_1405ba950_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405ba950_unk18 {
     unsigned char _pad_0[0x68];
@@ -117,7 +102,7 @@ bool ActiveEffectFactory::CheckCast(ActorMagicCaster* self, SpellItem* spell /* 
     SKD_FN(1405d0be0);
     typedef unsigned char (*fn_t)(ActorMagicCaster*, SpellItem*, void*, int*);  // retail leaves all four arguments in place
     if (obj) {
-        int slotIndex = ((Struct_1405d0be0_unk10*)obj->unk10)->archetype;  // src: GUESS (medium) table index read from obj->+0x10
+        int slotIndex = ((EffectSetting*)obj->unk10)->data.archetype;  // src: GUESS (medium) table index read from obj->+0x10
         fn_t handler = ((fn_t*)CheckCastFunctionsA)[slotIndex];  // src: GUESS (medium) per-slot predicate
         if (!handler || handler(self, spell, obj, reason))
             return true;
@@ -211,11 +196,11 @@ bool ActiveEffectFactory::CheckTargetLevelMagnitude(int value /* src: GUESS (low
     float* threshold = (float*)&ctx->magnitude;  // src: GUESS (medium)
     BGSEntryPoint_HandleEntryPoint(0x1D, (Obj*)ctx->handle, ctx->magicItem, actor, threshold);
     if (ctx->isDualCasting) {
-        Struct_1405ba950_obj* obj = (Struct_1405ba950_obj*)ctx->handle;  // src: GUESS (medium)
+        Actor* obj = (Actor*)ctx->handle;  // src: GUESS (medium)
         if (obj) {
             if (ctx->baseEffect) {
-                float baseValue = MagicItem_CalculateTotalGoldValue((MagicItem*)ctx->magicItem, (Actor*)obj);  // src: GUESS (low)
-                float scaledValue = MagicFormulas_CalcDualCastingEffectivenessMult(obj ? (char*)&obj->actorValueOwner : 0, baseValue);  // src: GUESS (low)
+                float baseValue = MagicItem_CalculateTotalGoldValue((MagicItem*)ctx->magicItem, obj);  // src: GUESS (low)
+                float scaledValue = MagicFormulas_CalcDualCastingEffectivenessMult(obj ? (char*)&static_cast<ActorValueOwner&>(*obj) : 0, baseValue);  // src: GUESS (low)
                 // flag bit 21 on the object's flags selects whether the threshold is scaled
                 if (((((Struct_1405ba950_unk18*)ctx->baseEffect)->flags) >> 21) & 1)
                     *threshold = scaledValue * *threshold;

@@ -1,6 +1,7 @@
 // name: hkbProxyModifier::setProxyRotation  // src: GUESS (confidence: medium) (turns the proxy's phantom to the pose's rotation and takes that back when it then touches too steep a surface; modify calls it)
 // sub_140b157b0: updates rigid body rotation and reverts if contact normal slope exceeds limit
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpWorldObject.h"
 #include "types/hkpWorld.h"
 #include "types/hkbProxyModifier.h"
 #include <intrin.h>
@@ -23,15 +24,6 @@ struct Struct_140b157b0_a3 {
     float rotation;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b157b0_a3) == 0x14, "Struct_140b157b0_a3 layout");
-}
-
-namespace {
-// Struct_140b157b0_body2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b157b0_body2 {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b157b0_body2) == 0x28, "Struct_140b157b0_body2 layout");
 }
 
 namespace {
@@ -123,7 +115,7 @@ extern "C" void sub_140b157b0(hkbProxyModifier* proxy /* src: GUESS (medium) */,
         collector.capacityAndFlags = 0x80000008;
 
         hkpWorld* w1 = (hkpWorld*)hkbContext_getWorld(context);
-        Struct_140b157b0_body2* body2 = (Struct_140b157b0_body2*)proxy->phantom;
+        hkpWorldObject* body2 = (hkpWorldObject*)proxy->phantom;
         void* env = w1->collisionInput;
         char* w2 = hkbContext_getWorld(context);
         hkpWorld_getClosestPoints(w2, &body2->collidable, env, &collector);

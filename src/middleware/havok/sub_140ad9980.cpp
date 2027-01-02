@@ -1,6 +1,7 @@
 // name: hkbWorld::stepSingleThreaded  // src: LE_MAP (?stepSingleThreaded@hkbWorld@@QAEXM@Z, matched by unique string "TtpostGenCb")
 // sub_140ad9980: hkpWorld step and post-generation callback dispatch with hkMonitorStream timer markers
 #include "types/Struct_140ad9980.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -27,50 +28,6 @@ namespace {
 struct Struct_BShkbAnimationGraph_generatorOutputs_el {
     unsigned char unk00[0x10];  // 00
 };
-}
-
-namespace {
-// Struct_140ad9980_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ad9980_cur {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ad9980_cur) == 0x18, "Struct_140ad9980_cur layout");
-}
-
-namespace {
-// Struct_140ad9980_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ad9980_cur2 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ad9980_cur2) == 0x18, "Struct_140ad9980_cur2 layout");
-}
-
-namespace {
-// Struct_140ad9980_cur2End: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ad9980_cur2End {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ad9980_cur2End) == 0x18, "Struct_140ad9980_cur2End layout");
-}
-
-namespace {
-// Struct_140ad9980_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ad9980_curEnd {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ad9980_curEnd) == 0x18, "Struct_140ad9980_curEnd layout");
 }
 
 extern "C" unsigned int DAT_14325a8e0;
@@ -109,12 +66,12 @@ extern "C" void sub_140ad9980(Struct_140ad9980* world /* src: GUESS (medium) */,
     unsigned char state = world->simulationState;
     if (((state - 1) & 0xfd) != 0) {
         MonitorStream* mon = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140ad9980_cur* cur = (Struct_140ad9980_cur*)mon->cur;
+        hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)mon->cur;
         if ((char*)cur < mon->capacityEnd) {
-            cur->timerName = str_TtstepSt;
+            cur->name = str_TtstepSt;
             unsigned __int64 tsc = __rdtsc();
-            cur->tsc = tsc;
-            mon->cur = (char*)&cur->nextRecord;
+            cur->timeStamp = tsc;
+            mon->cur = (char*)&cur->next;
         }
 
         hkbWorld_allocateWorkingData(world, timestep);
@@ -150,22 +107,22 @@ extern "C" void sub_140ad9980(Struct_140ad9980* world /* src: GUESS (medium) */,
         }
 
         MonitorStream* monEnd = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140ad9980_curEnd* curEnd = (Struct_140ad9980_curEnd*)monEnd->cur;
+        hkMonitorStream__TimerCommand* curEnd = (hkMonitorStream__TimerCommand*)monEnd->cur;
         if ((char*)curEnd < monEnd->capacityEnd) {
-            curEnd->timerName = str_Et;
+            curEnd->name = str_Et;
             unsigned __int64 tsc = __rdtsc();
-            curEnd->tsc = tsc;
-            monEnd->cur = (char*)&curEnd->nextRecord;
+            curEnd->timeStamp = tsc;
+            monEnd->cur = (char*)&curEnd->next;
         }
     }
 
     MonitorStream* mon2 = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ad9980_cur2* cur2 = (Struct_140ad9980_cur2*)mon2->cur;
+    hkMonitorStream__TimerCommand* cur2 = (hkMonitorStream__TimerCommand*)mon2->cur;
     if ((char*)cur2 < mon2->capacityEnd) {
-        cur2->timerName = str_TtpostGenCb;
+        cur2->name = str_TtpostGenCb;
         unsigned __int64 tsc = __rdtsc();
-        cur2->tsc = tsc;
-        mon2->cur = (char*)&cur2->nextRecord;
+        cur2->timeStamp = tsc;
+        mon2->cur = (char*)&cur2->next;
     }
 
     int outer = 0;
@@ -189,11 +146,11 @@ extern "C" void sub_140ad9980(Struct_140ad9980* world /* src: GUESS (medium) */,
     }
 
     MonitorStream* mon2End = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ad9980_cur2End* cur2End = (Struct_140ad9980_cur2End*)mon2End->cur;
+    hkMonitorStream__TimerCommand* cur2End = (hkMonitorStream__TimerCommand*)mon2End->cur;
     if ((char*)cur2End < mon2End->capacityEnd) {
-        cur2End->timerName = str_Et;
+        cur2End->name = str_Et;
         unsigned __int64 tsc = __rdtsc();
-        cur2End->tsc = tsc;
-        mon2End->cur = (char*)&cur2End->nextRecord;
+        cur2End->timeStamp = tsc;
+        mon2End->cur = (char*)&cur2End->next;
     }
 }

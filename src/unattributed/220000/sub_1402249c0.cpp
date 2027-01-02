@@ -6,14 +6,6 @@
 #include "types/NiTimeController.h"
 
 namespace {
-// Struct_1402249c0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402249c0_child {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_1402249c0_child) == 0x8, "Struct_1402249c0_child layout");
-}
-
-namespace {
 struct Struct_1402249c0_chain;
 }
 
@@ -39,13 +31,13 @@ extern "C" void sub_1402249c0(NiNode* self /* src: GUESS (low) */, float value /
     unsigned int i /* src: GUESS (high) */ = 0;
     if (self->children.freeIdx != 0) {
         do {
-            Struct_1402249c0_child* child /* src: GUESS (medium) */ = (Struct_1402249c0_child*)((void***)self->children.data)[i];
+            NiNode* child /* src: GUESS (medium) */ = (NiNode*)((void***)self->children.data)[i];
             if (child != nullptr) {
-                Struct_1402249c0_chain* chain /* src: GUESS (low) */ = (Struct_1402249c0_chain*)((void* (*)(void*))((void**)child->unk00)[2])(child);
+                Struct_1402249c0_chain* chain /* src: GUESS (low) */ = (Struct_1402249c0_chain*)((void* (*)(void*))((void**)(*(void **)child))[2])(child);
                 // recurse into children whose chain includes DAT_14331c4c8
                 for (; chain != nullptr; chain = chain->baseRtti) {
                     if ((char*)chain == NiNode_ms_RTTI) {
-                        sub_1402249c0((NiNode*)child, value);
+                        sub_1402249c0(child, value);
                         break;
                     }
                 }

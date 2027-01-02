@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESRegionList.cpp.
 #include "polymorphic_object.h"
 #include "types/TESForm.h"
+#include "types/_nested.h"
 #include "types/TESRegion.h"
 #include "types/TESRegionList.h"
 #include "mem_scrap_buffer_array_functor.h"
@@ -19,14 +20,6 @@
 
 // Opaque_140255ed0_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140255ed0_context;
-namespace {
-// Struct_140255270_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140255270_head {
-    void* region;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140255270_head) == 0x10, "Struct_140255270_head layout");
-}
 namespace {
 struct Node;
 typedef void (*NodeCallback)(void*, void*);
@@ -66,14 +59,6 @@ struct Struct_1402556f0_unk00 {
     void* unk20;  // 20
 };
 static_assert(sizeof(Struct_1402556f0_unk00) == 0x28, "Struct_1402556f0_unk00 layout");
-}
-namespace {
-// Struct_1402556f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402556f0_node {
-    Struct_1402556f0_unk00* region;      // 00  src: GUESS (medium)
-    Struct_1402556f0_node* next;       // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402556f0_node) == 0x10, "Struct_1402556f0_node layout");
 }
 extern "C" TESRegionData* TESRegionDataList_Find(TESRegionDataList* a, int b);  // 140251400
 extern "C" char vtbl_14180a1b8[];
@@ -154,24 +139,24 @@ __forceinline void BlendRegionData(RegionData* dst, RegionData* src, unsigned in
 bool TESRegionList::Add(TESRegion* item /* src: GUESS (medium) */) {
     SKD_FN(140255270);
     if (!item) return false;
-    Struct_140255270_head* head = (Struct_140255270_head*)&this->_listHead;  // src: GUESS (high) list head slot at this+8
-    Struct_140255270_head* cur = head;  // src: GUESS (high) scan cursor over the list
+    clib::BSSimpleList<void *>* head = (clib::BSSimpleList<void *>*)&this->_listHead;  // src: GUESS (high) list head slot at this+8
+    clib::BSSimpleList<void *>* cur = head;  // src: GUESS (high) scan cursor over the list
     if (head) {
         do {
-            if (cur->region == (void*)item) return true;
-            cur = (Struct_140255270_head*)cur->next;
+            if (cur->item == (void*)item) return true;
+            cur = cur->next;
         } while (cur);
     }
-    if (head->region) {
-        Struct_140255270_head* newNode = (Struct_140255270_head*)G4_MMAlloc(0x10);  // src: GUESS (medium) node that takes over the old head
+    if (head->item) {
+        clib::BSSimpleList<void *>* newNode = (clib::BSSimpleList<void *>*)G4_MMAlloc(0x10);  // src: GUESS (medium) node that takes over the old head
         if (newNode) {
-            newNode->region = head->region;
+            newNode->item = head->item;
             newNode->next = 0;
         }
         newNode->next = head->next;
         head->next = newNode;
     }
-    head->region = item;
+    head->item = item;
     return true;
 }
 
@@ -331,12 +316,12 @@ TESRegion* TESRegionList::Find_1402555a0(int key /* src: GUESS (medium) */) {
 char TESRegionList::HasData(int key /* src: GUESS (low) */, char checkFlag /* src: GUESS (low) */) {
     SKD_FN(1402556f0);
     TESRegionList* self /* src: GUESS (medium) */ = this;
-    Struct_1402556f0_node* node = (Struct_1402556f0_node*)&self->_listHead;  // src: GUESS (medium) list cursor, Node at +8
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)&self->_listHead;  // src: GUESS (medium) list cursor, Node at +8
     if (!self)
         node = 0;
     if (node) {
-        while (node->region) {
-            TESRegionData* match = TESRegionDataList_Find((TESRegionDataList*)node->region->unk20, key);  // src: GUESS (low)
+        while (node->item) {
+            TESRegionData* match = TESRegionDataList_Find((TESRegionDataList*)((Struct_1402556f0_unk00 *)node->item)->unk20, key);  // src: GUESS (low)
             if (match && (!checkFlag || match->IsLoaded()))
                 return 1;
             node = node->next;

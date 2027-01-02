@@ -5,14 +5,6 @@
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140b329d0_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b329d0_v5 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b329d0_v5) == 0x28, "Struct_140b329d0_v5 layout");
-}
 extern "C" char* hkStringBuf_add(char* self, const char* str);  // 140aadff0
 extern "C" char DAT_1419bb100[];
 extern "C" char DAT_1420bce00[];
@@ -34,10 +26,10 @@ extern "C" char* sub_140b329d0(hkResourceContainer* node, hkStringBuf* out) {
     static_assert(sizeof(slf_v8_t1) <= 0x4, "splitlocal_fix: inFlag overruns its retail slot");
     char endFlag;
     endPtr = &endFlag;
-    Struct_140b329d0_v5* vtbl = (Struct_140b329d0_v5*)*(char**)node;
+    hkResourceContainer_vtbl* vtbl = (hkResourceContainer_vtbl*)*(char**)node;
     inFlag = 1;
     endFlag = 0;
-    char* str = (*(char* (**)(void*, char**))vtbl->unk20)(node, &endPtr);
+    char* str = (*(char* (**)(void*, char**))&vtbl->getName)(node, &endPtr);
     hkStringBuf_add((char*)out, str_Slash_2);
     char* result = hkStringBuf_add((char*)out, str);
     inFlag = 0;

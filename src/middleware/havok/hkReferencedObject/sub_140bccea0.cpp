@@ -2,17 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140bccea0: processes queued events on an object and appends entries to an output array.
 #include "types/BShkbHkxDB__ProjectDBData.h"
+#include "types/hkbCharacter.h"
 #include "types/Struct_140acfc70.h"
 #include "types/BShkbAnimationGraph.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140bccea0_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140bccea0_unk00 {
-    unsigned char _pad_0[0x80];
-    char* eventQueue;  // 80  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140bccea0_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -181,7 +174,7 @@ extern "C" void sub_140bccea0(Struct_140bccea0_a1* self /* src: GUESS (medium) *
     BShkbAnimationGraph* const self_ = (BShkbAnimationGraph*)self;
     Struct_140bccea0_v6* queue = (Struct_140bccea0_v6*)(long long)context->unk18;
     if (!queue) {
-        queue = (Struct_140bccea0_v6*)((Struct_140bccea0_unk00*)context->character)->eventQueue;
+        queue = (Struct_140bccea0_v6*)((hkbCharacter*)context->character)->eventQueue;
         if (!queue)
             return;
     }

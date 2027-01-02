@@ -2,6 +2,7 @@
 // Layout: types/BGSProcedureEscort.h
 #include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
+#include "engine_views.h"
 #include "types/BGSProcessContext.h"
 #include "types/BGSPackageDataList.h"
 #include "mem_context.h"
@@ -185,8 +186,6 @@ static_assert(sizeof(Struct_140465810_unk00) == 0x10, "Struct_140465810_unk00 la
 struct Opaque_140465810_v13;
 // Opaque_140465810_v15: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140465810_v15;
-// Opaque_140465810_v35: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140465810_v35;
 // Opaque_140465810_v84: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140465810_v84;
 // Opaque_140465810_v91: an object the code only passes on; src: SHAPE (class not known)
@@ -298,14 +297,6 @@ __forceinline void ReleaseHandleRef(char* p) {
         }
     }
 }
-}
-namespace {
-// Struct_1404662f0_v57: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404662f0_v57 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404662f0_v57) == 0xC, "Struct_1404662f0_v57 layout");
 }
 namespace {
 // Struct_1404662f0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -802,7 +793,7 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
                     if (((object->formFlags >> 11) & 1) == 0) {
                         if ((char*)object != TESObjectREFR_pPlayerRefr) {
                             AIProcess* unkF8 = object->currentProcess;
-                            Opaque_140465810_v35* followPackage = (Opaque_140465810_v35*)(unkF8 ? (char*)unkF8->currentPackage.package : nullptr);
+                            TESPackage* followPackage = (TESPackage*)(unkF8 ? (char*)unkF8->currentPackage.package : nullptr);
                             if (!unkF8 || !followPackage || !TESPackage_GetIsCreated((char*)followPackage) || !Actor_IsFollowing_9ff80((long long)object, actor)) {
                                 char* packageSlot = ((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 2u, (*targetCtx)[2]);
                                 BGSPackageDataLocation* packageDataLocation = (BGSPackageDataLocation*)(packageSlot ? (packageSlot - 8) : nullptr);
@@ -1212,7 +1203,7 @@ void BGSProcedureEscort::ProcessLow(char*** object /* src: GUESS (low) */) {
                     NiRefPtr currentHolder;
                     Actor_GetCurrentPathingRequest(actor, &currentHolder.p);
                     if ((char*)newRequest == currentHolder.p) {
-                        Struct_1404662f0_v57* unk28 = (Struct_1404662f0_v57*)state->request;
+                        CountedObject* unk28 = (CountedObject*)state->request;
                         if ((char*)newRequest != (char*)unk28) {
                             _InterlockedIncrement((volatile long*)&newRequest->refCount);
                             state->request = newRequest;

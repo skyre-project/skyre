@@ -2,15 +2,7 @@
 // sub_1405f5350: if subsystem enabled, builds two BSStr names + callback, dispatches; else reports 0x30 error and returns -1
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1405f5350_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f5350_self {
-    unsigned char _pad_0[0x8];
-    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f5350_self) == 0x10, "Struct_1405f5350_self layout");
-}
+#include "types/BNETRequester.h"
 
 struct BSStr {
     const char* p;
@@ -59,7 +51,7 @@ extern "C" char DAT_1418efac8[];
 extern "C" void* DAT_1431e0138;
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" unsigned long long sub_1405f5350(Struct_1405f5350_self* self, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, unsigned kind /* src: GUESS (medium) */, void* reportReason /* src: GUESS (medium) */) {
+extern "C" unsigned long long sub_1405f5350(BNETRequester* self, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, unsigned kind /* src: GUESS (medium) */, void* reportReason /* src: GUESS (medium) */) {
     if (((char*)BSWin32SystemUtility_func())[0x11f]) {
         Guard21 g;
         Rec30 r;
@@ -86,7 +78,7 @@ extern "C" unsigned long long sub_1405f5350(Struct_1405f5350_self* self, unsigne
         if (h == -1)
             BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 2);
         else
-            BNETRequestList_Add((char*)&self->requestList, requestCode, srcName, (void*)h);
+            BNETRequestList_Add((char*)&self->pendingRequests, requestCode, srcName, (void*)h);
         return resultHandle;
     } else {
         BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 0x30);

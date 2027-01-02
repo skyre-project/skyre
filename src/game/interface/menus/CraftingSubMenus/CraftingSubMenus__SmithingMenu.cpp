@@ -1,6 +1,7 @@
 // CraftingSubMenus__SmithingMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CraftingSubMenus__SmithingMenu.h
 #include "types/TESObjectREFR.h"
+#include "types/TESForm.h"
 #include "types/InventoryChanges.h"
 #include "types/BSHandleRefObject.h"
 #include "types/FxDelegateHandler__CallbackProcessor.h"
@@ -366,17 +367,6 @@ struct Arr {
     unsigned size;
 };
 
-}
-namespace {
-// Struct_1409217e0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409217e0_form {
-    unsigned char _pad_0[0x14];
-    unsigned int formId;  // 14  src: GUESS (low)
-    unsigned char _pad_18[0x2];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-    unsigned char _pad_1B[0x1];
-};
-static_assert(sizeof(Struct_1409217e0_form) == 0x1C, "Struct_1409217e0_form layout");
 }
 namespace {
 // Struct_1409217e0_f2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -873,12 +863,12 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
         if (!entry)
             continue;
 
-        Struct_1409217e0_form* form = (Struct_1409217e0_form*)*entry;
+        TESForm* form = (TESForm*)*entry;
         if ((unsigned int)form->formType != menu->smithingType)
             goto destroy_entry;
 
         char* found = nullptr;
-        unsigned int formId = form->formId;
+        unsigned int formId = form->formID;
         char* value;
         if (hash_map::TableOf<uint32_t, char*>(menu->recipesByItemFormID).GetAt(formId, value)) {
             found = value;

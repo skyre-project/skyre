@@ -2,6 +2,7 @@
 // Layout: types/CheckWithinMultiBoundTask.h
 #include "mem_context.h"
 #include "types/TESObjectREFR.h"
+#include "types/_nested.h"
 #include "types/BSFadeNode.h"
 #include "types/SynchronizedPriorityQueue.h"
 #include "types/NiAVObject.h"
@@ -37,15 +38,6 @@ struct Struct_1402f69f0_unk00 {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1402f69f0_unk00) == 0x10, "Struct_1402f69f0_unk00 layout");
-}
-
-namespace {
-// Struct_1402f69f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402f69f0_node {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402f69f0_node) == 0x8, "Struct_1402f69f0_node layout");
 }
 
 namespace {
@@ -287,7 +279,7 @@ long long CheckWithinMultiBoundTask::Finish_1402f69f0() {
     SynchronizedPriorityQueue* slotPool = ioManager->postProcessQueue;  // src: GUESS (medium)
     unsigned slotIndex = (((int)this->priority) >> 16) & 0xff;  // src: GUESS (low)
     Struct_1402f69f0_slot* slot = (Struct_1402f69f0_slot*)((void**)slotPool->queues)[slotIndex];  // src: GUESS (medium)
-    Struct_1402f69f0_node* guardNode;  // src: GUESS (low)
+    clib::BSSpinLock* guardNode;  // src: GUESS (low)
     BSAutoLock_BSSpinLock_ctor((void**)&guardNode, &slot->lock);
     Struct_1402f69f0_tlsCache* tlsCache = slot->tlsCache;  // src: GUESS (medium)
     void* threadSlot = TlsGetValue(tlsCache->tlsIndex);  // src: GUESS (medium)
@@ -303,12 +295,12 @@ long long CheckWithinMultiBoundTask::Finish_1402f69f0() {
         }
     }
     sub_14019d530(threadSlot, (void**)&selfRef);
-    Struct_1402f69f0_node* node = guardNode;  // src: GUESS (medium)
+    clib::BSSpinLock* node = guardNode;  // src: GUESS (medium)
     if (node) {
         _mm_lfence();
-        if (node->ownerThread == GetCurrentThreadId()) {
+        if (node->owningThread == GetCurrentThreadId()) {
             if (node->lockCount == 1) {
-                node->ownerThread = 0;
+                node->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&node->lockCount, 0, 1);
             } else {

@@ -1,16 +1,8 @@
 // name: BSScaleform::HashTable::Insert  // src: GUESS (confidence: medium) (chained 0x20-byte slots with 0xFFFE free marker, probes forward for a free slot, relocates foreign e)
 #include "types/GRefCountImplCore.h"
+#include "types/GHashSetBase__TableType.h"
 #include <windows.h>
 #include "skd_ints.h"
-
-namespace {
-// Struct_140de63a0_slots: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140de63a0_slots {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140de63a0_slots) == 0x10, "Struct_140de63a0_slots layout");
-}
 
 namespace {
 // Struct_140de63a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -72,7 +64,7 @@ extern "C" __int64 sub_140de63a0(s64* table /* src: GUESS (medium) */, __int64 i
         // Probe forward for a free slot.
         unsigned __int64 freeIdx = bucket;  // src: GUESS (medium)
         do {
-            freeIdx = ((Struct_140de63a0_slots*)slots)->sizeMask & (freeIdx + 1);
+            freeIdx = ((GHashSetBase__TableType*)slots)->SizeMask & (freeIdx + 1);
         } while (*(unsigned __int64*)(slots + 0x20 * freeIdx + 0x10) != 0xFFFFFFFFFFFFFFFEull);
         unsigned __int64 homeHash = homeSlot->homeBucket;  // src: GUESS (medium)
         Struct_140de63a0_freeSlot* freeSlot = (Struct_140de63a0_freeSlot*)(slots + 0x20 * freeIdx);  // src: GUESS (medium)

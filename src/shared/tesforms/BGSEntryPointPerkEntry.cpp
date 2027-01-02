@@ -22,14 +22,6 @@
 #include "types/TESCondition.h"
 #include "array_element.h"
 
-namespace {
-// Struct_1403960d0_created: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403960d0_created {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403960d0_created) == 0x2C, "Struct_1403960d0_created layout");
-}
 extern "C" char DAT_141857280[];
 extern "C" char DAT_141857148[];
 struct Node;
@@ -170,13 +162,13 @@ unsigned int BGSEntryPointPerkEntry::CheckConditionFilters(unsigned int numArgs 
             if (checkFn((char*)item)) {
                 TESObjectREFR* cur = (TESObjectREFR*)spTempConditionsRefG;  // src: GUESS (low)
                 if (!cur) {
-                    Struct_1403960d0_created* created = (Struct_1403960d0_created*)new HelperObj();  // src: GUESS (low)
+                    TESObjectREFR* created = (TESObjectREFR*)new HelperObj();  // src: GUESS (low)
                     TESObjectREFR* old = (TESObjectREFR*)spTempConditionsRefG;  // src: GUESS (low)
                     if (((char*)old) != (char*)created) {
                         if (created) {
-                            _InterlockedIncrement((volatile long*)&created->refCount);
+                            _InterlockedIncrement((volatile long*)&created->_refCount);
                         }
-                        cur = (TESObjectREFR*)created;
+                        cur = created;
                         spTempConditionsRefG = (char*)created;
                         if (old) {
                             BSHandleRefObject* refBase = &static_cast<BSHandleRefObject&>(*old);  // src: GUESS (low)
@@ -192,7 +184,7 @@ unsigned int BGSEntryPointPerkEntry::CheckConditionFilters(unsigned int numArgs 
                 cur->SetObjectReference(item);
                 target = (TESObjectREFR*)spTempConditionsRefG;
             } else {
-                target = (TESObjectREFR*)(char*)item->AsReference2();
+                target = item->AsReference2();
             }
         }
         Script_ClearCachedValues();

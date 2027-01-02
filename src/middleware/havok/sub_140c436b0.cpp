@@ -9,6 +9,7 @@
 // bytes. weight (a5): {float w, float w2; u16 flags, u16 extra}. Returns whether any visitor call
 // accepted (bool).
 #include "types/hkLifoAllocator.h"
+#include "types/hkbBlenderGeneratorChild.h"
 #include "types/hkbContext.h"
 #include <stdint.h>
 #include "types/hkMemoryAllocator.h"
@@ -21,14 +22,6 @@ namespace {
 struct Struct_Lookup_ctx {
     unsigned char _pad_0[0x58];
     char* unk58;  // 58
-};
-}
-
-namespace {
-// Struct_140c436b0_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c436b0_i {
-    unsigned char _pad_0[0x44];
-    float worldFromModelWeight;  // 44  src: GUESS (medium)
 };
 }
 
@@ -332,7 +325,7 @@ dispatch:
                     add = 0;
                 ws.flags |= add;
                 ws.w = ws.w * w;
-                ws.w2 = ws.w2 * (((Struct_140c436b0_i*)(((char**)node->children)[i]))->worldFromModelWeight * w);
+                ws.w2 = ws.w2 * (((hkbBlenderGeneratorChild*)(((char**)node->children)[i]))->worldFromModelWeight * w);
                 if (sub_140c436b0(ctx, flags, visitor, (Struct_140c436b0_node*)child, &ws, visited) || result) result = true;
             }
         }

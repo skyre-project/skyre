@@ -1,6 +1,7 @@
 // name: GetAliasedRef_Execute  // src: EXE (script command table entry 142089e40 "GetAliasedRef": its execute function)
 // GetAliasedRef-style lookup: resolves a ref via TLS handle, releases the handle, optionally logs.
 #include "types/NiRefObject.h"
+#include "tls_block.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/ScriptLocals.h"
@@ -18,17 +19,6 @@ struct Struct_14036bd10_ref {
     unsigned int aliasValue;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14036bd10_ref) == 0x18, "Struct_14036bd10_ref layout");
-}
-
-namespace {
-// Struct_14036bd10_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14036bd10_tls {
-    unsigned char _pad_0[0x600];
-    char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
-    unsigned char _pad_601[0x1F];
-    void* scopeQuest;  // 620  // src: LE_MAP (Script::pScopeQuest)
-};
-static_assert(sizeof(Struct_14036bd10_tls) == 0x628, "Struct_14036bd10_tls layout");
 }
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0: BSPointerHandle::GetAndInvalidate
@@ -61,7 +51,7 @@ extern "C" unsigned int sub_14036bd10(SCRIPT_PARAMETER* self /* src: GUESS (medi
     bool ok = Script_ParseParameters(self, (char*)data, offset, reference, secondRef, script, ctx, &uialiasID) != 0;  // src: GUESS (low)
     aliasValue = 0;
     if (ok) {
-        Struct_14036bd10_tls* tls = (Struct_14036bd10_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) -- thread-local block
+        ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) -- thread-local block
         TESQuest* quest = (TESQuest*)tls->scopeQuest;  // src: GUESS (medium) -- quest from TLS
         if (quest) {
             quest->GetAliasedRef(&handle, uialiasID);

@@ -6,6 +6,11 @@
 // orbit runs in the turn's direction. Always returns true.
 #include <math.h>
 #include "types/BSPathingLocation.h"
+#include "types/TESObjectREFR.h"
+#include "types/NiPoint3.h"
+#include "engine_views.h"
+#include "types/BSHandleRefObject.h"
+#include "types/Actor.h"
 #include "types/NiRefObject.h"
 #include "polymorphic_object.h"
 #include "types/BSPathingSolution.h"
@@ -31,56 +36,6 @@ struct Struct_1404fde60_pa_2 {
     unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404fde60_pa_2) == 0x18, "Struct_1404fde60_pa_2 layout");
-}
-
-namespace {
-// Struct_1404fde60_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404fde60_target_2 {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fde60_target_2) == 0x28, "Struct_1404fde60_target_2 layout");
-}
-
-namespace {
-// Struct_1404fde60_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fde60_h {
-    void* unk00;                        // 00
-    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fde60_h) == 0x10, "Struct_1404fde60_h layout");
-}
-
-namespace {
-// Struct_1404fde60_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404fde60_target {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-    unsigned char _pad_1B[0x2D];
-    float angleX;                        // 48  src: GUESS (medium)
-    float angleY;                        // 4C  src: GUESS (medium)
-    float angleZ;                        // 50  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fde60_target) == 0x54, "Struct_1404fde60_target layout");
-}
-
-namespace {
-// Struct_1404fde60_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404fde60_actor {
-    unsigned char _pad_0[0xF8];
-    char* currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fde60_actor) == 0x100, "Struct_1404fde60_actor layout");
-}
-
-namespace {
-// Struct_1404fde60_DAT_1420b32e8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404fde60_DAT_1420b32e8 {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fde60_DAT_1420b32e8) == 0xC, "Struct_1404fde60_DAT_1420b32e8 layout");
 }
 
 namespace {
@@ -275,11 +230,11 @@ __forceinline bool Probe(char* builder, float* pos, float radius, float* out) {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_1404fde60(Struct_1404fde60_self* self, BSPathingSolution** path) {
-    Struct_1404fde60_target* target = nullptr;  // src: GUESS (medium) entity the path is aimed at (handle at builder +0x100)
+    TESObjectREFR* target = nullptr;  // src: GUESS (medium) entity the path is aimed at (handle at builder +0x100)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&self->request->unk100, (char**)&target);
     int mode = 3;  // src: GUESS (medium) path mode; <= 1 enables the copy-and-fly pass
     if (target) {
-        Struct_1404fde60_actor* actor = (Struct_1404fde60_actor*)(target->formType == 0x3e ? (char*)target : nullptr);  // src: GUESS (medium) target as actor when type byte is 0x3e
+        Actor* actor = (Actor*)(target->formType == 0x3e ? (char*)target : nullptr);  // src: GUESS (medium) target as actor when type byte is 0x3e
         if (actor && actor->currentProcess) mode = Actor_GetProcessLevel_af250((char*)actor);
     }
     float rot[3];  // src: GUESS (medium) orbit rotation (euler angles)
@@ -290,18 +245,18 @@ extern "C" bool sub_1404fde60(Struct_1404fde60_self* self, BSPathingSolution** p
         if (actor) {
             IMovementState_GetDirectionAngles(actor + 0xc0, rot);
         } else {
-            rot[0] = target->angleX;
-            rot[1] = target->angleY;
-            rot[2] = target->angleZ;
+            rot[0] = target->data.angle.x;
+            rot[1] = target->data.angle.y;
+            rot[2] = target->data.angle.z;
         }
     }
     float step = self->request->unkC0;  // src: GUESS (medium) sample spacing / ground probe radius
     float fwd[3];  // src: GUESS (high) forward direction, defaults to (0,1,0)
-    fwd[0] = ((Struct_1404fde60_DAT_1420b32e8*)g_PathBuilderFlight_BuildFlightOrbitPath_float)->x;
-    fwd[1] = ((Struct_1404fde60_DAT_1420b32e8*)g_PathBuilderFlight_BuildFlightOrbitPath_float)->y;
-    fwd[2] = ((Struct_1404fde60_DAT_1420b32e8*)g_PathBuilderFlight_BuildFlightOrbitPath_float)->z;
+    fwd[0] = ((NiPoint3*)g_PathBuilderFlight_BuildFlightOrbitPath_float)->x;
+    fwd[1] = ((NiPoint3*)g_PathBuilderFlight_BuildFlightOrbitPath_float)->y;
+    fwd[2] = ((NiPoint3*)g_PathBuilderFlight_BuildFlightOrbitPath_float)->z;
     if (target) {
-        MovementUtils_ComputeDirectionFromEulerAngles(&target->angleX, fwd);
+        MovementUtils_ComputeDirectionFromEulerAngles(&target->data.angle.x, fwd);
         float fx = fwd[0], fy = fwd[1];
         float l = Sqrt(fx * fx + fy * fy);
         bool reset = true;
@@ -313,9 +268,9 @@ extern "C" bool sub_1404fde60(Struct_1404fde60_self* self, BSPathingSolution** p
             if (l >= 0.1f) reset = false;
         }
         if (reset) {
-            fwd[0] = ((Struct_1404fde60_DAT_1420b32e8*)g_PathBuilderFlight_BuildFlightOrbitPath_float)->x;
-            fwd[1] = ((Struct_1404fde60_DAT_1420b32e8*)g_PathBuilderFlight_BuildFlightOrbitPath_float)->y;
-            fwd[2] = ((Struct_1404fde60_DAT_1420b32e8*)g_PathBuilderFlight_BuildFlightOrbitPath_float)->z;
+            fwd[0] = ((NiPoint3*)g_PathBuilderFlight_BuildFlightOrbitPath_float)->x;
+            fwd[1] = ((NiPoint3*)g_PathBuilderFlight_BuildFlightOrbitPath_float)->y;
+            fwd[2] = ((NiPoint3*)g_PathBuilderFlight_BuildFlightOrbitPath_float)->z;
         }
     }
     float center[3];  // src: GUESS (high) orbit centre (builder +0x58)
@@ -528,7 +483,7 @@ extern "C" bool sub_1404fde60(Struct_1404fde60_self* self, BSPathingSolution** p
             char* p = (char*)*path;
             LocInfo copy;
             BSPathingLocation_ctor_b6600(&copy, loc);
-            float zx = ((Struct_1404fde60_DAT_1420b32e8*)NiPoint3_ZERO)->x, zy = ((Struct_1404fde60_DAT_1420b32e8*)NiPoint3_ZERO)->y, zz = ((Struct_1404fde60_DAT_1420b32e8*)NiPoint3_ZERO)->z;
+            float zx = ((NiPoint3*)NiPoint3_ZERO)->x, zy = ((NiPoint3*)NiPoint3_ZERO)->y, zz = ((NiPoint3*)NiPoint3_ZERO)->z;
             Struct_1404fde60_pa* pa = (Struct_1404fde60_pa*)(p + 0x90);  // src: GUESS (medium) second array in the path
             Functor fn;
             fn.vtbl = vtbl_1417e16e8;
@@ -561,7 +516,7 @@ extern "C" bool sub_1404fde60(Struct_1404fde60_self* self, BSPathingSolution** p
     FreeArray(&angles);
     FreeArray(&pts);
     if (target) {
-        Struct_1404fde60_h* h = (Struct_1404fde60_h*)((Struct_1404fde60_target_2*)target)->handleRefObject;  // src: GUESS (medium) refcounted handle inside target
+        CountedObject* h = (CountedObject*)&static_cast<BSHandleRefObject&>(*(target));  // src: GUESS (medium) refcounted handle inside target
         long old = _InterlockedExchangeAdd((volatile long*)&h->refCount, -1);
         if (((old - 1) & 0x3ff) == 0) ((ReleaseFn)(*(const NiRefObject_vtbl**)((char*)h))->DeleteThis)((char*)h);
     }

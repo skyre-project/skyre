@@ -3,6 +3,8 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSPathingSolution.cpp.
 #include "mem_context.h"
 #include "types/BSPathingSolution.h"
+#include "types/BSPathingNode.h"
+#include "types/BSPathingLocation.h"
 #include "types/MovementAgentPathFollowerStandard.h"
 #include "types/PathPolylineData.h"
 #include "field_vcall_array_lock_bit_helpers.h"
@@ -27,27 +29,6 @@ struct Struct_1411d9670_points_el {
 static_assert(sizeof(Struct_1411d9670_points_el) == 0x48, "Struct_1411d9670_points_el layout");
 }
 
-namespace {
-// Struct_1411d9670_curPt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d9670_curPt {
-    unsigned char _pad_0[0x38];
-    unsigned char tangent[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1411d9670_nextPt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d9670_nextPt {
-    unsigned char _pad_0[0x38];
-    unsigned char tangent[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1411d9670_prevPt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d9670_prevPt {
-    unsigned char _pad_0[0x38];
-    unsigned char tangent[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
 struct Seg {
     float v[5][3];
     float maxf;
@@ -201,14 +182,6 @@ struct Struct_1411d7a50_Data_base {
 static_assert(sizeof(Struct_1411d7a50_Data_base) == 0x18, "Struct_1411d7a50_Data_base layout");
 }
 namespace {
-// Struct_1411d7a50_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411d7a50_vtbl {
-    unsigned char _pad_0[0x50];
-    void* unk50;  // 50
-};
-static_assert(sizeof(Struct_1411d7a50_vtbl) == 0x58, "Struct_1411d7a50_vtbl layout");
-}
-namespace {
 // Struct_1411d7a50_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d7a50_holder {
     BSPathingCell* cell;  // 00  src: GUESS (medium)
@@ -287,8 +260,6 @@ struct Struct_1411d9b70_base2_el {
     unsigned char unk00[0x38];  // 00
 };
 }
-// Opaque_1411d9b70_outPoint: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1411d9b70_outPoint;
 // Opaque_1411d9b70_r2p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d9b70_r2p;
 namespace {
@@ -332,8 +303,8 @@ unsigned BSPathingSolution::ComputeApproxLocationForDistance(float afCurrentPara
     char* points = (char*)self->pathNodes;  // src: GUESS (medium)
     int segIdx = afCurrentParameter;  // src: GUESS (medium)
     unsigned ptIdx = segIdx + 1;  // src: GUESS (medium)
-    Struct_1411d9670_nextPt* nextPt = (Struct_1411d9670_nextPt*)&((Struct_1411d9670_points_el*)points)[ptIdx];  // src: GUESS (medium)
-    Struct_1411d9670_curPt* curPt = (Struct_1411d9670_curPt*)&((Struct_1411d9670_points_el*)points)[(unsigned)segIdx];  // src: GUESS (medium)
+    BSPathingNode* nextPt = (BSPathingNode*)&((Struct_1411d9670_points_el*)points)[ptIdx];  // src: GUESS (medium)
+    BSPathingNode* curPt = (BSPathingNode*)&((Struct_1411d9670_points_el*)points)[(unsigned)segIdx];  // src: GUESS (medium)
     Seg seg;  // src: GUESS (medium)
     for (int i = 0; i < 5; ++i) {
         seg.v[i][0] = NiPoint3_ZERO[0];
@@ -349,10 +320,10 @@ unsigned BSPathingSolution::ComputeApproxLocationForDistance(float afCurrentPara
         if (segLen >= afDistanceTraveled)
             break;
         afDistanceTraveled -= segLen;
-        Struct_1411d9670_prevPt* prevPt = (Struct_1411d9670_prevPt*)nextPt;  // src: GUESS (medium)
+        BSPathingNode* prevPt = nextPt;  // src: GUESS (medium)
         ++ptIdx;
         ++segIdx;
-        nextPt = (Struct_1411d9670_nextPt*)&((Struct_1411d9670_points_el*)self->pathNodes)[ptIdx];
+        nextPt = (BSPathingNode*)&((Struct_1411d9670_points_el*)self->pathNodes)[ptIdx];
         BSPathingSpline_SetKeys(&seg, prevPt, &prevPt->tangent, nextPt, &nextPt->tangent);
         frac = 0.0f;
         segLen = PathCurve_GetSegmentLength(&seg, 0.0f, kFloat_1_copy10, 2);
@@ -461,9 +432,9 @@ bool BSPathingSolution::IsValid() {
                 if (*BSPathingLocation_GetCell(Data((Struct_1411d7a50_Data_base*)self) + nextIdx * 0x38) != 0) {
                     Struct_1411d7a50_holder* holder = (Struct_1411d7a50_holder*)BSPathingLocation_GetCell(Data((Struct_1411d7a50_Data_base*)self) + idx * 0x38);  // src: GUESS (low)
                     BSPathingCell* obj = holder->cell;  // src: GUESS (low)
-                    Struct_1411d7a50_vtbl* vtbl = (Struct_1411d7a50_vtbl*)(*(void **)obj);  // src: GUESS (medium)
+                    BSPathingCell_vtbl* vtbl = (BSPathingCell_vtbl*)(*(void **)obj);  // src: GUESS (medium)
                     Opaque_1411d7a50_other* other = (Opaque_1411d7a50_other*)BSPathingLocation_GetCell(Data((Struct_1411d7a50_Data_base*)self) + nextIdx * 0x38);  // src: GUESS (low)
-                    if (((char (*)(void*, void*))((const BSPathingCell_vtbl*)vtbl)->IsInSameSpace)(obj, other) != 0) {  // class: GUESS (confidence: medium) (read, not recorded)
+                    if (((char (*)(void*, void*))vtbl->IsInSameSpace)(obj, other) != 0) {  // class: GUESS (confidence: medium) (read, not recorded)
                         ok = true;
                         goto next;
                     }
@@ -549,7 +520,7 @@ int BSPathingSolution::FindPointOnPath(float sampleParam /* src: GUESS (medium) 
 bool BSPathingSolution::FindPointOnVirtualPath(float segPos /* src: GUESS (medium) */, float budget /* src: GUESS (medium) */, unsigned char forward /* src: GUESS (medium) */, float* outParam /* src: GUESS (medium) */, void* outPoint__p) {
     SKD_FN(1411d9b70);
     BSPathingSolution* self /* src: GUESS (medium) */ = this;
-    Opaque_1411d9b70_outPoint* outPoint /* src: GUESS (medium) */ = (Opaque_1411d9b70_outPoint*)outPoint__p;
+    BSPathingLocation* outPoint /* src: GUESS (medium) */ = (BSPathingLocation*)outPoint__p;
     int count = self->virtualPathingNodesSize;  // src: GUESS (medium)
     unsigned int startIdx;  // index of the segment start (r14d) // src: GUESS (medium)
     int endIdx;  // index of the segment end (r15d) // src: GUESS (medium)

@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <new>
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
 namespace {
 // Struct_1412e0fd0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -13,15 +14,6 @@ struct Struct_1412e0fd0_ptr {
     unsigned long long userID;  // 4C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412e0fd0_ptr) == 0x4C8, "Struct_1412e0fd0_ptr layout");
-}
-
-namespace {
-// Struct_1412e0fd0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412e0fd0_ctx {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412e0fd0_ctx) == 0x1A78, "Struct_1412e0fd0_ctx layout");
 }
 
 namespace {
@@ -133,8 +125,8 @@ extern "C" void* sub_1412e0fd0(void* self /* src: GUESS (medium) */, unsigned lo
                 SP spCopy2(sp);
                 char* task = bnet_Mods_GetStatsTimeSeriesRequest_ctor(mem, &spCopy2, query, &req);
                 UniquePtr taskPtr(task, &bnet_DeleteObject_d70c0);
-                Struct_1412e0fd0_ctx* ctx = (Struct_1412e0fd0_ctx*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(ctx->network, self, &taskPtr);
+                bnet__GlobalContext* ctx = (bnet__GlobalContext*)bnet_GetGlobalContext();
+                bnet_Network_StartRequest((char *)ctx->network, self, &taskPtr);
                 taskPtr.reset();
             } else {
                 if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 4)) {

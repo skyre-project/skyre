@@ -1,6 +1,7 @@
 // name: ProcessObjectListWithSkipFlag  // src: GUESS (confidence: low) (iterates a count-prefixed entry array, calls a per-object visitor, skips type-2 objects while a glob)
 // sub_1405f18b0: iterate a1 entries, call sub_1405f1560 per object with the global gate flag; returns 1
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_1405f18b0_context: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -21,27 +22,17 @@ struct Struct_1405f18b0_object {
 static_assert(sizeof(Struct_1405f18b0_object) == 0x38, "Struct_1405f18b0_object layout");
 }
 
-namespace {
-// Struct_1405f18b0_entryList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405f18b0_entryList {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1405f18b0_entryList) == 0x18, "Struct_1405f18b0_entryList layout");
-}
 extern "C" long long MenuTopicManager_CreateMenuTopic(void*, void*, void*, int);  // 1405f1560
 struct MenuTopicManager;
 extern "C" MenuTopicManager* DAT_1431df408;
 
-extern "C" long long sub_1405f18b0(Struct_1405f18b0_entryList* container /* src: GUESS (low) */, Struct_1405f18b0_context* context /* src: GUESS (low) */) {
-    Struct_1405f18b0_entryList* entryList = container;  // src: GUESS (medium) list header; count at +0x10, items at +0
+extern "C" long long sub_1405f18b0(clib::BSTArray<void>* container /* src: GUESS (low) */, Struct_1405f18b0_context* context /* src: GUESS (low) */) {
+    clib::BSTArray<void>* entryList = container;  // src: GUESS (medium) list header; count at +0x10, items at +0
     Struct_1405f18b0_context* visitContext = context;  // src: GUESS (low) context; +0x18 passed to callee
-    unsigned int count = entryList->count;  // src: GUESS (medium) entry count
+    unsigned int count = entryList->size;  // src: GUESS (medium) entry count
     if (!count)
         return 1;
-    long long* entry = (long long*)entryList->entries;  // src: GUESS (medium) first entry
+    long long* entry = (long long*)entryList->data;  // src: GUESS (medium) first entry
     long long* end = entry + count;  // src: GUESS (medium) one past last entry
     if (entry == end)
         return 1;

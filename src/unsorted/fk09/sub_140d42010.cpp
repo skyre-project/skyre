@@ -1,6 +1,8 @@
 // name: GFxMovieRoot::AddMovieLoadQueueEntry  // src: GUESS (confidence: high) (resolves the target path to a character or level, builds a load entry for the URL and queues it)
 // sub_140d42010: resolves a Scaleform member/frame target and allocates/registers a 0xD0-byte entry
 #include "types/GASEnvironment.h"
+#include "types/GASObject.h"
+#include "types/GASGlobalContext.h"
 #include "types/GFxCharacterHandle.h"
 #include "types/GFxSprite.h"
 #include "types/Struct_140d3ddb0.h"
@@ -11,20 +13,8 @@
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140d42010_unk24A0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d42010_unk24A0 {
-    unsigned char _pad_0[0x4F8];
-    long long stringManager;  // 4F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d42010_unk24A0) == 0x500, "Struct_140d42010_unk24A0 layout");
-}
-
 // Opaque_140d42010_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d42010_a2;
-
-// Opaque_140d42010_a6: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d42010_a6;
 
 namespace {
 struct Obj {
@@ -53,7 +43,7 @@ extern "C" long long GFxMovieRoot_AddMovieLoadQueueEntry(Struct_140d3ddb0* self,
 extern "C" int GFxMovieRoot_ParseLevelName(char* textCursor, char** endOut, char isCaseSensitive);  // 140d4c9c0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium) */, Opaque_140d42010_a2* path /* src: GUESS (medium) */, const char* url /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (medium) */, int method /* src: GUESS (low) */, Opaque_140d42010_a6* listener /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: environment -> GASEnvironment)
+extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium) */, Opaque_140d42010_a2* path /* src: GUESS (medium) */, const char* url /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (medium) */, int method /* src: GUESS (low) */, GASObject* listener /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: environment -> GASEnvironment)
     unsigned long long str1;
     unsigned long long str2;
     Obj* targetName;
@@ -61,7 +51,7 @@ extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium)
     Obj* levelName;
 
     *(int*)&levelName = 0;
-    long long mgr = ((Struct_140d42010_unk24A0*)movieRoot->unk24A0)->stringManager;
+    long long mgr = (long long)((GASGlobalContext*)movieRoot->unk24A0)->StringManager;
     unsigned flags;
     GFxASCharacter* target;
 

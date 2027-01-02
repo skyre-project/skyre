@@ -1,18 +1,7 @@
 // name: BSTArray<0x10>::SetSize  // src: GUESS (confidence: high) (Resizes a 0x10-byte-element array to n elements (grow/shrink/clear); returns success)
 // Resizes a 0x10-byte-element array to n elements (grow/shrink/clear); returns success.
 #include <windows.h>
-
-namespace {
-// Struct_141272fb0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141272fb0_p {
-    void* elements;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_141272fb0_p) == 0x18, "Struct_141272fb0_p layout");
-}
+#include "types/_nested.h"
 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
@@ -21,16 +10,16 @@ extern "C" void DefaultConstructRange(void* self, unsigned oldCount, unsigned de
 extern "C" void sub_1401448c0(void* self, unsigned idx, unsigned delta);
 
 extern "C" bool sub_141272fb0(void* self, unsigned n) {
-    Struct_141272fb0_p* p = (Struct_141272fb0_p*)self;
+    clib::BSTArray<void>* p = (clib::BSTArray<void>*)self;
     bool r = true;
     void** data;
     unsigned cnt;
     unsigned cap;
     __int64 k;
     if (n == 0) {
-        data = (void**)p->elements;
+        data = (void**)p->data;
         if (data) {
-            cnt = p->count;
+            cnt = p->size;
             if (cnt) {
                 k = cnt;
                 do {
@@ -42,7 +31,7 @@ extern "C" bool sub_141272fb0(void* self, unsigned n) {
         }
         goto store;
     }
-    cnt = p->count;
+    cnt = p->size;
     if (n == cnt) {
         r = true;
         goto store;
@@ -55,7 +44,7 @@ extern "C" bool sub_141272fb0(void* self, unsigned n) {
             r = BSTArrayHeapAllocator_Allocate((void**)self, n, cap + 0x10);
         if (!r)
             return r;
-        cnt = p->count;
+        cnt = p->size;
         DefaultConstructRange(self, cnt, n - cnt);
         goto store;
     }
@@ -65,6 +54,6 @@ extern "C" bool sub_141272fb0(void* self, unsigned n) {
     }
     DefaultConstructRange(self, cnt, n - cnt);
 store:
-    p->count = n;
+    p->size = n;
     return r;
 }

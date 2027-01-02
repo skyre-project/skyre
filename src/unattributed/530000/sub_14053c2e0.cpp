@@ -1,14 +1,6 @@
 // name: FormIDMap::ContainsValidEntry  // src: GUESS (confidence: low) (hashes a FormID into bucket chains, walks to a match, then checks the value's field at +0x10 is nonz)
 #include "types/_nested.h"
-
-namespace {
-// Struct_14053c2e0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14053c2e0_request {
-    unsigned char _pad_0[0x14];
-    unsigned int formId;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14053c2e0_request) == 0x18, "Struct_14053c2e0_request layout");
-}
+#include "types/TESForm.h"
 
 namespace {
 // Struct_14053c2e0_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -41,8 +33,8 @@ static_assert(sizeof(Struct_14053c2e0_node) == 0x18, "Struct_14053c2e0_node layo
 }
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 
-extern "C" bool sub_14053c2e0(Struct_14053c2e0_self* self /* src: GUESS (medium) */, Struct_14053c2e0_request* request /* src: GUESS (low) */) {
-    unsigned int formId = request->formId;  // src: GUESS (medium)
+extern "C" bool sub_14053c2e0(Struct_14053c2e0_self* self /* src: GUESS (medium) */, TESForm* request /* src: GUESS (low) */) {
+    unsigned int formId = request->formID;  // src: GUESS (medium)
     unsigned int hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, formId);
     char* buckets = (char*)self->map.entries;  // src: GUESS (medium)

@@ -1,6 +1,7 @@
 // MagicTargetEffectContainer: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MagicTargetEffectContainer.h
 #include "types/ActiveEffect.h"
+#include "types/_nested.h"
 #include "types/Character.h"
 #include "types/MagicTargetList.h"
 #include "types/MagicTargetEffectContainer.h"
@@ -13,16 +14,6 @@ struct Struct_14072a370_scan2 {
     char* effect;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14072a370_scan2) == 0x10, "Struct_14072a370_scan2 layout");
-}
-namespace {
-// Struct_14072a370_recordArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14072a370_recordArray {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14072a370_recordArray) == 0x18, "Struct_14072a370_recordArray layout");
 }
 namespace {
 // Struct_14072a370_bestEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -89,7 +80,7 @@ void MagicTargetEffectContainer::AddTarget(void* entry__p, Character* target /* 
     char* end2;  // src: GUESS (medium)
     ActiveEffect* cand2;  // src: GUESS (medium)
     ActiveEffect* bestRef2;  // src: GUESS (medium)
-    Struct_14072a370_recordArray* recordArray;  // src: GUESS (medium)
+    clib::BSTArray<void>* recordArray;  // src: GUESS (medium)
     unsigned newIndex;  // src: GUESS (medium)
     Struct_14072a370_entry* newSlot;  // src: GUESS (medium)
     char* allocFunctor[4];  // src: GUESS (low)
@@ -137,10 +128,10 @@ void MagicTargetEffectContainer::AddTarget(void* entry__p, Character* target /* 
                 LABEL_34:;
                 }
             }
-            recordArray = (Struct_14072a370_recordArray*)&this->entries->data;
+            recordArray = (clib::BSTArray<void>*)&this->entries->data;
             allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             allocFunctor[1] = (char*)recordArray;
-            newIndex = BSTArrayBase_AddUninitialized((unsigned*)&recordArray->count, (IAllocatorFunctor*)allocFunctor, recordArray->capacity, 0x10);
+            newIndex = BSTArrayBase_AddUninitialized((unsigned*)&recordArray->size, (IAllocatorFunctor*)allocFunctor, recordArray->capacity, 0x10);
             if (newIndex != 0xFFFFFFFFu) {
                 newSlot = (Struct_14072a370_entry*)(*(char**)recordArray + ((unsigned long long)newIndex << 4));
                 newSlot->key = 0;

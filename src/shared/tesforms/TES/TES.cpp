@@ -2,6 +2,7 @@
 // Layout: types/TES.h
 #include "mem_context.h"
 #include "types/TES__SystemEventAdapter.h"
+#include "engine_views.h"
 #include "types/Sun.h"
 #include "types/TESWorldSpace.h"
 #include "types/Sky.h"
@@ -40,15 +41,6 @@
 #include "types/BSSystemUtility.h"
 #include "second_base.h"
 #include "round_down.h"
-
-namespace {
-// Struct_1401a9df0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401a9df0_entry_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401a9df0_entry_2) == 0x10, "Struct_1401a9df0_entry_2 layout");
-}
 
 namespace {
 // Struct_14019ef60_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -773,7 +765,7 @@ void TES::ResetAllMultiBoundNodes(BSCullingProcess* cullProcess /* src: GUESS (m
                 break;
             Struct_1401a9df0_entry* entry = (Struct_1401a9df0_entry*)((char**)portalGraphReload->rooms.data)[index];  // src: GUESS (medium)
             if (entry) {
-                _InterlockedIncrement((volatile long*)((Struct_1401a9df0_entry_2*)entry)->refCount);
+                _InterlockedIncrement((volatile long*)&((CountedObject*)entry)->refCount);
                 RefGuard_1401a9df0 guard{(char*)entry};  // src: GUESS (medium)
                 ((NiAVObject*)entry)->UpdateWorldBound();
                 Struct_1401a9df0_accumNode* accumNode = (Struct_1401a9df0_accumNode*)entry->accumNode;  // src: GUESS (medium)

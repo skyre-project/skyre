@@ -1,6 +1,7 @@
 // name: NiAVObject::UpdateControllersRecursive  // src: GUESS (confidence: low) (recurses over node children at +0x118/+0x122, applies controller vfunc +0x170 per node)
 // sub_14106b940: recursive node traversal invoking controller vfunc +0x170
 #include <stdint.h>
+#include "types/NiNode.h"
 
 namespace {
 // Struct_14106b940_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -21,18 +22,6 @@ struct Struct_14106b940_a1 {
 static_assert(sizeof(Struct_14106b940_a1) == 0x48, "Struct_14106b940_a1 layout");
 }
 
-namespace {
-// Struct_14106b940_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14106b940_node {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (low)
-    unsigned char _pad_120[0x2];
-    unsigned short count;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14106b940_node) == 0x128, "Struct_14106b940_node layout");
-}
-
 extern "C" uint32_t sub_14106b940(Struct_14106b940_a1* ownerObj /* src: GUESS (medium) */, const uint8_t* keyBytes /* src: GUESS (medium) */) {
     uint32_t res = 0;
     if (!ownerObj)
@@ -47,11 +36,11 @@ extern "C" uint32_t sub_14106b940(Struct_14106b940_a1* ownerObj /* src: GUESS (m
         }
     }
 
-    Struct_14106b940_node* node = (Struct_14106b940_node*)(*(char* (**)(char*))(ownerObj->vtbl)->unk18)((char*)ownerObj);
+    NiNode* node = (NiNode*)(*(char* (**)(char*))(ownerObj->vtbl)->unk18)((char*)ownerObj);
     if (!node)
         return 0;
 
-    uint32_t count = node->count;
+    uint32_t count = node->children.freeIdx;
     if (!count)
         return 0;
 
@@ -60,7 +49,7 @@ extern "C" uint32_t sub_14106b940(Struct_14106b940_a1* ownerObj /* src: GUESS (m
     do {
         if (res == 1)
             break;
-        char* children = (char*)node->children;
+        char* children = (char*)node->children.data;
         res = sub_14106b940((Struct_14106b940_a1*)(*(char**)(children + offset)), keyBytes);
         ++i;
         offset += 8;

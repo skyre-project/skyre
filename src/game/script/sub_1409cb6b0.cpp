@@ -3,6 +3,7 @@
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/_nested.h"
 #include "hash_map.h"
+#include "engine_views.h"
 #include <intrin.h>
 
 namespace {
@@ -12,16 +13,6 @@ struct Struct_1409cb6b0_slotEntries {
     unsigned char notifyTarget[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409cb6b0_slotEntries) == 0x10, "Struct_1409cb6b0_slotEntries layout");
-}
-
-namespace {
-// Struct_1409cb6b0_slotItem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409cb6b0_slotItem {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1409cb6b0_slotItem) == 0x10, "Struct_1409cb6b0_slotItem layout");
 }
 
 namespace {
@@ -105,7 +96,7 @@ extern "C" long long sub_1409cb6b0(Struct_1409cb6b0_self* self /* src: GUESS (me
                 char* slotCursor = (char*)&slotEntries->notifyTarget;  // src: GUESS (medium)
                 unsigned int slotsLeft = slotEntryCount;  // src: GUESS (medium)
                 do {
-                    Struct_1409cb6b0_slotItem* slotItem = (Struct_1409cb6b0_slotItem*)*(char**)slotCursor;  // src: GUESS (medium)
+                    CountedObject* slotItem = (CountedObject*)*(char**)slotCursor;  // src: GUESS (medium)
                     if (slotItem) {
                         if (_InterlockedExchangeAdd((volatile long*)&slotItem->refCount, -1) == 1)
                             ((PolymorphicObject*)slotItem)->DeletingDtor(1);

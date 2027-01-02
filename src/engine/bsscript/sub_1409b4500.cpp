@@ -1,6 +1,7 @@
 // name: VirtualMachine::FindFunctionInfo  // src: GUESS (confidence: low) (two chained hash lookups keyed by key1 then key2 under a spinlock; returns found flag and copies two)
 // sub_1409b4500: nested hash-table lookup under spinlock, populates two BSFixedString/Scaleform strings
 #include "types/Struct_1409b4500.h"
+#include "types/BSFixedString.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -22,12 +23,6 @@ struct Struct_1409b4500_value {
 };
 static_assert(sizeof(Struct_1409b4500_value) == 0x10, "Struct_1409b4500_value layout");
 }
-
-// Opaque_1409b4500_out1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409b4500_out1;
-
-// Opaque_1409b4500_out2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409b4500_out2;
 
 namespace {
 // Struct_1409b4500_record1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -94,7 +89,7 @@ struct Entry {
 
 }  // namespace
 
-extern "C" unsigned char sub_1409b4500(Struct_1409b4500* self /* src: GUESS (medium) */, unsigned int key1 /* src: GUESS (medium) */, unsigned int key2 /* src: GUESS (medium) */, Opaque_1409b4500_out1* out1 /* src: GUESS (medium) */, Opaque_1409b4500_out2* out2 /* src: GUESS (medium) */) {
+extern "C" unsigned char sub_1409b4500(Struct_1409b4500* self /* src: GUESS (medium) */, unsigned int key1 /* src: GUESS (medium) */, unsigned int key2 /* src: GUESS (medium) */, BSFixedString* out1 /* src: GUESS (medium) */, BSFixedString* out2 /* src: GUESS (medium) */) {
     // Hold the table lock for the whole two-stage lookup.
     SpinLockGuard lockGuard((unsigned*)&self->unkA0);  // src: GUESS (medium)
     Ref90e0 ref1;  // src: GUESS (medium)

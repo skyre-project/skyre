@@ -1,6 +1,7 @@
 // BSGeometryConstructor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSGeometryConstructor.h
 #include "types/BSGeometryConstructor.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <stdint.h>
 #include <intrin.h>
@@ -312,14 +313,6 @@ struct Arrow {
     int x, y, z;
     __forceinline ~Arrow() { ((void (*)(BSShapeConstructor_141572c60* a))BSShapeConstructor_dtor)((BSShapeConstructor_141572c60*)this); }
 };
-}
-namespace {
-// Struct_14158ed40_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14158ed40_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;                          // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14158ed40_newRef) == 0xC, "Struct_14158ed40_newRef layout");
 }
 namespace {
 // Struct_14158ed40_posOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -786,7 +779,7 @@ unsigned long long BSGeometryConstructor::AppendRecord(unsigned count /* src: GU
     Struct_14158ed40* node = (Struct_14158ed40*)BSNiTriShapeConstructor_CreateGeometry(buf);  // src: GUESS (medium)
     if (node) {
       BSShaderResourceManager* manager = (BSShaderResourceManager*)IRendererResourceManager_pInstance;  // src: GUESS (low)
-      Struct_14158ed40_newRef* newRef = (Struct_14158ed40_newRef*)((void* (*)(void*, bool))(*(BSShaderResourceManager_vtbl**)(manager))->vf20)(manager, true);  // src: GUESS (low)
+      CountedObject* newRef = (CountedObject*)((void* (*)(void*, bool))(*(BSShaderResourceManager_vtbl**)(manager))->vf20)(manager, true);  // src: GUESS (low)
       if (newRef)
         (*(void (**)(void*, void*))(*(char**)newRef + 0x138))(newRef, node);
       NiRefObject* oldRef = (NiRefObject*)node->shaderProperty;  // src: GUESS (medium)

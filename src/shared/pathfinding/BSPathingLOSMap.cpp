@@ -1,6 +1,9 @@
 // BSPathingLOSMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathingLOSMap.h
 #include "types/BSPathingLOSMap.h"
+#include "msvc_std.h"
+#include "types/_nested.h"
+#include "engine_views.h"
 #include <windows.h>
 #include "types/BSNavmesh.h"
 #include "types/NavMeshSearchLOSContext.h"
@@ -62,16 +65,6 @@ extern "C" void BSTArray_dtor_ebbf0(void* self);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);
 extern "C" long long BSTHashMap_dtor_93b10(void* self);
 namespace {
-// Struct_141202cb0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141202cb0_arr {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141202cb0_arr) == 0x18, "Struct_141202cb0_arr layout");
-}
-namespace {
 // Struct_141202cb0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141202cb0_list {
     unsigned char _pad_0[0x8];
@@ -109,55 +102,8 @@ struct Functor {
 };
 }
 namespace {
-// Struct_141202e40_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141202e40_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;                          // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141202e40_newRef) == 0xC, "Struct_141202e40_newRef layout");
-}
-namespace {
-// Struct_141202e40_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141202e40_oldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141202e40_oldRef) == 0x10, "Struct_141202e40_oldRef layout");
-}
-namespace {
-// Struct_141202e40_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141202e40_outRef {
-    void* ptr;                          // 00  // src: FO4_PDB (confidence: medium) (BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>::pPtr)
-};
-static_assert(sizeof(Struct_141202e40_outRef) == 0x8, "Struct_141202e40_outRef layout");
-}
-namespace {
 // BSPathingLOSMap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSPathingLOSMap at the same offsets
-}
-namespace {
-// Struct_141202f50_oldRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141202f50_oldRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141202f50_oldRef) == 0x10, "Struct_141202f50_oldRef layout");
-}
-namespace {
-// Struct_141202f50_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141202f50_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;                          // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141202f50_newRef) == 0xC, "Struct_141202f50_newRef layout");
-}
-namespace {
-// Struct_141202f50_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141202f50_outRef {
-    void* ptr;                          // 00  // src: FO4_PDB (confidence: medium) (BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>::pPtr)
-};
-static_assert(sizeof(Struct_141202f50_outRef) == 0x8, "Struct_141202f50_outRef layout");
 }
 namespace {
 // Struct_141203070_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -276,12 +222,12 @@ bool BSPathingLOSMap::Setup(void* list__p) {
         BSTScatterTable_int_int_InsertOrAssign(&self->unk08, &id, total, &inserted);
         *total += ((Struct_141202cb0_i*)(((char**)list->navmeshes)[i]))->triangleCount;
         Struct_141202cb0_slot* slot = (Struct_141202cb0_slot*)((char**)list->navmeshes + i);  // src: GUESS (medium) element slot
-        Struct_141202cb0_arr* arr = (Struct_141202cb0_arr*)&self->navmeshes;  // src: GUESS (medium) counted reference array
+        clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&self->navmeshes;  // src: GUESS (medium) counted reference array
         Functor f = { vtbl_1417e16e8, (char*)arr };  // src: GUESS (medium) allocator functor
         // BSTArrayBase::ReserveSlot
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 8);  // src: GUESS (low) array slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (low) array slot index
         if (idx != 0xffffffffu) {
-            ((char**)arr->entries)[idx] = (char*)slot->navmesh;
+            ((char**)arr->data)[idx] = (char*)slot->navmesh;
             if (slot->navmesh)
                 _InterlockedIncrement((volatile long*)&slot->navmesh->unk08);
         }
@@ -301,7 +247,7 @@ bool BSPathingLOSMap::Setup(void* list__p) {
 char BSPathingLOSMap::GetNavMeshAndTriangleForIndex(unsigned position /* src: GUESS (low) */, void* outRef__p, unsigned short* outRemainder /* src: GUESS (medium) */) {
     SKD_FN(141202e40);
     BSPathingLOSMap* self /* src: GUESS (medium) */ = (BSPathingLOSMap*)this;
-    Struct_141202e40_outRef* outRef /* src: GUESS (medium) */ = (Struct_141202e40_outRef*)outRef__p;
+    msvc::String* outRef /* src: GUESS (medium) */ = (msvc::String*)outRef__p;
   unsigned short accumLength = 0;  // src: GUESS (low)
   unsigned childIndex = 0;  // src: GUESS (low)
   if (self->navMeshesSize == 0) return 0;
@@ -319,12 +265,12 @@ char BSPathingLOSMap::GetNavMeshAndTriangleForIndex(unsigned position /* src: GU
     break;
   }
   *outRemainder = position - accumLength;
-  Struct_141202e40_newRef* newRef = (Struct_141202e40_newRef*)((char**)self->navMeshesBuffer)[(unsigned long long)(childIndex - 1)];  // src: GUESS (medium)
-  Struct_141202e40_oldRef* oldRef = (Struct_141202e40_oldRef*)outRef->ptr;  // src: GUESS (medium)
+  CountedObject* newRef = (CountedObject*)((char**)self->navMeshesBuffer)[(unsigned long long)(childIndex - 1)];  // src: GUESS (medium)
+  CountedObject* oldRef = (CountedObject*)outRef->heapChars;  // src: GUESS (medium)
   if ((char*)newRef != (char*)oldRef) {
     // Take a reference on the new object before releasing the old one.
     if (newRef) _InterlockedIncrement((volatile long*)&newRef->refCount);
-    outRef->ptr = newRef;
+    outRef->heapChars = (char *)newRef;
     if (oldRef) {
       if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
         ((PolymorphicObject*)oldRef)->DeletingDtor(1);
@@ -339,7 +285,7 @@ char BSPathingLOSMap::GetNavMeshAndTriangleForIndex(unsigned position /* src: GU
 char BSPathingLOSMap::GetUnseenNavMeshAndTriangle(void* outRef__p, unsigned short* outOffset /* src: GUESS (medium) */) {
     SKD_FN(141202f50);
     BSPathingLOSMap* self = this;
-    Struct_141202f50_outRef* outRef /* src: GUESS (medium) */ = (Struct_141202f50_outRef*)outRef__p;
+    msvc::String* outRef /* src: GUESS (medium) */ = (msvc::String*)outRef__p;
   unsigned i;  // src: GUESS (medium)
   if (self->navMeshesSize) {
     for (i = 0; i < self->totalTriangleCount; i++) {
@@ -358,14 +304,14 @@ char BSPathingLOSMap::GetUnseenNavMeshAndTriangle(void* outRef__p, unsigned shor
             if (k < (unsigned int)self->navMeshesSize) continue;
           }
           *outOffset = i - matchOffset;
-          Struct_141202f50_newRef* newRef = (Struct_141202f50_newRef*)((void**)self->navMeshesBuffer)[k - 1];  // src: GUESS (medium)
-          void* oldRef = outRef->ptr;  // src: GUESS (medium)
+          CountedObject* newRef = (CountedObject*)((void**)self->navMeshesBuffer)[k - 1];  // src: GUESS (medium)
+          void* oldRef = outRef->heapChars;  // src: GUESS (medium)
           if (newRef != oldRef) {
             // Take a ref on the new object before releasing the old one.
             if (newRef) _InterlockedIncrement((volatile long*)&newRef->refCount);
-            outRef->ptr = newRef;
+            outRef->heapChars = (char *)newRef;
             if (oldRef) {
-              if (_InterlockedExchangeAdd((volatile long*)((Struct_141202f50_oldRef*)oldRef)->refCount, -1) == 1)
+              if (_InterlockedExchangeAdd((volatile long*)&((CountedObject*)oldRef)->refCount, -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
             }
           }

@@ -2,17 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d5a940: release-walk over pointer array (refcount dec + sub_140cf6c80), then tail-call global vfunc +0x60
 #include "types/GMemoryHeap.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d5a940_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d5a940_v3 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d5a940_v3) == 0x18, "Struct_140d5a940_v3 layout");
-}
 
 namespace {
 // Struct_140d5a940_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -29,11 +20,11 @@ extern "C" __int64 sub_140d5a940(Struct_140d5a940_self* self) {
     unsigned long long unk08 = self->count;
     long long* i = (long long*)(self->entries) + (unk08 - 1);
     for (; unk08; --unk08) {
-        Struct_140d5a940_v3* object = (Struct_140d5a940_v3*)*i;
+        GRefCountBaseGC_323* object = (GRefCountBaseGC_323*)*i;
         if (object) {
-            int unk10 = object->refCount;
+            int unk10 = object->RefCount;
             if (unk10 & 0x3ffffff) {
-                object->refCount = unk10 - 1;
+                object->RefCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)object);
             }
         }

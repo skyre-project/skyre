@@ -3,17 +3,10 @@
 // name at +0x60 copied from *a2 (or ""), sub-objects at +0x70/+0xb0/+0xe0, then releases the caller's *a2 buffer
 // back to the global pool and nulls it.
 #include "types/MemoryManager.h"
+#include "msvc_std.h"
 #include "types/NamedObjectRecord.h"
 #include "free_global_block.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1415bfca0_nameSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415bfca0_nameSlot {
-    void* ownedBuffer;  // 00  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415bfca0_nameSlot) == 0x8, "Struct_1415bfca0_nameSlot layout");
-}
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
@@ -29,7 +22,7 @@ struct EhGuard {
 };
 }
 
-extern "C" char* sub_1415bfca0(NamedObjectRecord* record /* src: GUESS (medium) */, Struct_1415bfca0_nameSlot* nameSlot /* src: GUESS (medium) */) {
+extern "C" char* sub_1415bfca0(NamedObjectRecord* record /* src: GUESS (medium) */, msvc::String* nameSlot /* src: GUESS (medium) */) {
     EhGuard g;
     record->title.size = 0;
     record->title.capacity = 0xF;
@@ -43,7 +36,7 @@ extern "C" char* sub_1415bfca0(NamedObjectRecord* record /* src: GUESS (medium) 
     clib::BSString* const nameField = &record->name;
     nameField->data = nullptr;
     *(unsigned*)&nameField->size = 0;
-    const char* srcStr = (char*)nameSlot->ownedBuffer;  // src: GUESS (medium)
+    const char* srcStr = (char*)nameSlot->heapChars;  // src: GUESS (medium)
     const char* nameStr = str_Empty_19;  // src: GUESS (low)
     if (srcStr)
         nameStr = srcStr;
@@ -57,10 +50,10 @@ extern "C" char* sub_1415bfca0(NamedObjectRecord* record /* src: GUESS (medium) 
     BSTArrayHeapAllocator_ctor(&record->items);  // src: GUESS (low)
     BSTArrayBase_ctor(&record->items.size);  // src: GUESS (low)
     Struct_Struct_bf9b0(record);  // src: GUESS (low) (Struct_1415bf9b0 ctor)
-    char* ownedBuf = (char*)nameSlot->ownedBuffer;  // src: GUESS (medium)
+    char* ownedBuf = (char*)nameSlot->heapChars;  // src: GUESS (medium)
     if (ownedBuf) {
         FreeGameBlock(ownedBuf);  // MemoryManager::Deallocate
-        nameSlot->ownedBuffer = 0;
+        nameSlot->heapChars = 0;
     }
     return (char*)record;  // src: GUESS (low)
 }

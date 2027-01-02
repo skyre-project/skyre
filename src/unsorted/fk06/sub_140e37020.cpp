@@ -1,20 +1,12 @@
 // name: CssProperty::Apply  // src: GUESS (confidence: medium) (dispatches on CSS property name "color", "font-size", "display" and writes into target text-format f)
 // sub_140e37020: Scaleform GFx CSS style property parser and applier
 #include "types/GMemoryHeap.h"
+#include "engine_views.h"
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140e37020_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e37020_node {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e37020_node) == 0xC, "Struct_140e37020_node layout");
-}
 
 namespace {
 // Struct_140e37020_target: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -298,7 +290,7 @@ extern "C" void sub_140e37020(Opaque_140e364b0_unused* cssState /* src: GUESS (l
         }
     }
 
-    Struct_140e37020_node* node = (Struct_140e37020_node*)((uintptr_t)propName & ~3ULL);
+    CountedObject* node = (CountedObject*)((uintptr_t)propName & ~3ULL);
     if (_InterlockedExchangeAdd((volatile long*)&node->refCount, -1) == 1) {
         void* heap = GMemory_pGlobalHeap;
         ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, node);

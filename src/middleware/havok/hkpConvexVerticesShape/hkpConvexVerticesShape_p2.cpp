@@ -2,24 +2,13 @@
 // Layout: types/hkpConvexVerticesShape.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with hkpConvexVerticesShape.cpp.
 #include "types/hkpConvexVerticesConnectivity.h"
+#include "types/hkMemoryRouter.h"
 #include "types/hkpConvexVerticesShape.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_140c3bd50_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c3bd50_tls {
-    unsigned char _pad_0[0x10];
-    int slabSize;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    char* current;                        // 18  src: GUESS (medium)
-    unsigned char slabEnd[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    char* firstNonLifoEnd;                        // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c3bd50_tls) == 0x30, "Struct_140c3bd50_tls layout");
-}
 namespace {
 // Struct_140c3bd50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c3bd50_self {
@@ -106,14 +95,14 @@ void hkpConvexVerticesShape::sortPlanes() {
 
     __m128* lifoMem;
     if (numVerts) {
-        Struct_140c3bd50_tls* tls = (Struct_140c3bd50_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        char* cur = tls->current;
+        hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        char* cur = (char *)tls->stack.cur;
         int allocBytes = ((numVerts << 4) + 0x7F) & ~0x7F;
         char* next = cur + allocBytes;
-        if (allocBytes > tls->slabSize || (uintptr_t)next > *(uintptr_t*)tls->slabEnd) {
+        if (allocBytes > tls->stack.slabSize || (uintptr_t)next > *(uintptr_t*)&tls->stack.end) {
             lifoMem = (__m128*)hkLifoAllocator_allocateFromNewSlab((Lifo*)tls, allocBytes);
         } else {
-            tls->current = next;
+            tls->stack.cur = (void *)next;
             lifoMem = (__m128*)cur;
         }
     } else {
@@ -240,14 +229,14 @@ void hkpConvexVerticesShape::sortPlanes() {
     verts.size = vSize;
 
     int releaseBytes = ((verts.initialCapacity << 4) + 0x7F) & ~0x7F;
-    Struct_140c3bd50_tls* tls = (Struct_140c3bd50_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int alignedBytes = (releaseBytes + 0xF) & ~0xF;
-    if (releaseBytes > tls->slabSize ||
-        localMem + alignedBytes != tls->current ||
-        tls->firstNonLifoEnd == localMem) {
+    if (releaseBytes > tls->stack.slabSize ||
+        localMem + alignedBytes != (char *)tls->stack.cur ||
+        (char *)tls->stack.firstNonLifoEnd == localMem) {
         hkLifoAllocator_slowBlockFree((Arena*)tls, localMem, alignedBytes);
     } else {
-        tls->current = localMem;
+        tls->stack.cur = (void *)localMem;
     }
 
     verts.size = 0;

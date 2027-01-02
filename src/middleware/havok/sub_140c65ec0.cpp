@@ -1,6 +1,8 @@
 // name: hkDataObjectUtil::toObjectWithRegistry  // src: HAVOK_SDK (declared in hkDataObjectUtil.h; makes a copier with the registry and copies the object to native memory)
 // Builds a 0x7c-byte local block, optionally calls sub_140aa26b0(a2), runs sub_140c681d0 then sub_140c662c0 on it, and returns the first result.
 #include "types/hkObjectResource.h"
+#include "types/hkTypeInfoRegistry.h"
+#include "types/hkDataObject.h"
 #include <windows.h>
 
 namespace {
@@ -36,9 +38,7 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" hkObjectResource* Copier_toObject(char* self, void* srcObj, void* typeReg);  // 140c681d0
 extern "C" long long Copier_dtor(void* self);  // 140c662c0
 
-struct Opaque_140c65ec0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-struct Opaque_140c65ec0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140c65ec0(Opaque_140c65ec0_a1* srcObj /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Opaque_140c65ec0_a3* typeReg /* src: GUESS (medium) */) {
+extern "C" long long sub_140c65ec0(hkDataObject* srcObj /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, hkTypeInfoRegistry* typeReg /* src: GUESS (medium) */) {
     char b[0x7c];
     ((Struct_140c65ec0_b*)b)->itemCapacity = 0x80000000;
     ((Struct_140c65ec0_b*)b)->entries = 0;

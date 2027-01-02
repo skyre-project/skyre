@@ -2,26 +2,8 @@
 // Validates the per-bone arm IK records (bone indices, normalized axes, hierarchy order).
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b1e9b0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkbHandIkDriverInfo, field names from there)
-struct Struct_140b1e9b0_a1 {
-    unsigned char _pad_0[0x10];
-    char* hands;                        // 10
-    int handCount;                          // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140b1e9b0_a1) == 0x20, "Struct_140b1e9b0_a1 layout");
-}
-
-namespace {
-// Struct_140b1e9b0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b1e9b0_a2 {
-    unsigned char _pad_0[0x18];
-    char* parentIndices;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b1e9b0_a2) == 0x20, "Struct_140b1e9b0_a2 layout");
-}
+#include "types/hkaSkeleton.h"
+#include "types/hkbHandIkDriverInfo.h"
 
 namespace {
 // Struct_140b1e9b0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -42,14 +24,14 @@ extern "C" float DAT_1417ed698;
 
 struct Opaque_140b1e9b0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_140b1e9b0(Struct_140b1e9b0_a1* limbs /* src: GUESS (medium) */, Struct_140b1e9b0_a2* skeleton /* src: GUESS (medium) */, Opaque_140b1e9b0_a3* errorOut /* src: GUESS (medium) */, void* a4) {
+extern "C" char sub_140b1e9b0(hkbHandIkDriverInfo* limbs /* src: GUESS (medium) */, hkaSkeleton* skeleton /* src: GUESS (medium) */, Opaque_140b1e9b0_a3* errorOut /* src: GUESS (medium) */, void* a4) {
     int validCount = 0;
-    if (limbs->handCount <= 0)
+    if (limbs->hands.size <= 0)
         return 1;
     float eps = kFloat_0p0001;
     long long i = 0;
     for (;;) {
-        Struct_140b1e9b0_e* e = (Struct_140b1e9b0_e*)(limbs->hands + i);
+        Struct_140b1e9b0_e* e = (Struct_140b1e9b0_e*)((char *)limbs->hands.data + i);
         if (e->shoulderIndex < 0) break;
         if (e->elbowIndex < 0) break;
         if (e->boneIndex < 0) break;
@@ -82,14 +64,14 @@ extern "C" char sub_140b1e9b0(Struct_140b1e9b0_a1* limbs /* src: GUESS (medium) 
                 if (boneIdx == b1) elbowPos = idx;
                 if (boneIdx == b0) wristPos = idx;
                 idx++;
-                boneIdx = ((short*)skeleton->parentIndices)[(long long)boneIdx];
+                boneIdx = ((short*)skeleton->parentIndices.data)[(long long)boneIdx];
             } while (boneIdx != (short)-1);
             if (elbowPos <= 0 || wristPos <= 0 || elbowPos >= wristPos)
                 goto out_of_order;
         }
         validCount++;
         i += 0x60;
-        if (validCount >= limbs->handCount)
+        if (validCount >= limbs->hands.size)
             return 1;
         continue;
     out_of_order:

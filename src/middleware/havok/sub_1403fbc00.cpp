@@ -14,15 +14,6 @@ static_assert(sizeof(Struct_1403fbc00_v2) == 0x18, "Struct_1403fbc00_v2 layout")
 }
 
 namespace {
-// Struct_1403fbc00_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403fbc00_v6 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403fbc00_v6) == 0xC, "Struct_1403fbc00_v6 layout");
-}
-
-namespace {
 // Struct_1403fbc00_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403fbc00_a1 {
     void* vtbl;  // 00  src: GUESS (medium)
@@ -52,8 +43,8 @@ extern "C" void** sub_1403fbc00(Struct_1403fbc00_a1* self) {
                 char* actorCause = unk10->actorCause;
                 if (actorCause)
                     ActorCause_DecRefCount(actorCause);
-                volatile Struct_1403fbc00_v6* object = (Struct_1403fbc00_v6*)*(volatile long**)unk10;
-                if (object && _InterlockedExchangeAdd((volatile long*)&object->refCount, -1) == 1)
+                volatile NiRefObject* object = (NiRefObject*)*(volatile long**)unk10;
+                if (object && _InterlockedExchangeAdd((volatile long*)&object->_refCount, -1) == 1)
                     ((NiRefObject*)object)->DeleteThis();
                 ++unk10;
                 --remaining;

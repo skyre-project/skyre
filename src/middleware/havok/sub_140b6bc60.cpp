@@ -1,6 +1,7 @@
 // name: hkpWorldCallbackUtil::fireIslandDeactivated  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.400; declared static void hkpWorldCallbackUtil::fireIslandDeactivated(hkpWorld *,hkpSimulationIsland *))
 // sub_140b6bc60: Havok island & entity deactivation callback dispatch with null-entry removal
 #include "types/hkpSimulationIsland.h"
+#include "types/hkpEntity.h"
 #include "types/hkpWorld.h"
 #include <windows.h>
 #include <intrin.h>
@@ -12,14 +13,6 @@ namespace {
 struct Struct_LogTimer_cur {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
-};
-}
-
-namespace {
-// Struct_140b6bc60_idx: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140b6bc60_idx {
-    unsigned char _pad_0[0x2B8];
-    void* extendedListeners;  // 2B8  src: GUESS (low) (field of hkpEntity)
 };
 }
 
@@ -100,7 +93,7 @@ extern "C" void sub_140b6bc60(hkpWorld* self, hkpSimulationIsland* island /* src
     if (island->entities.unk08 > 0) {
         do {
             char** entities = (char**)island->entities.unk00;
-            SmallArray* cbArr = *(SmallArray**)&((Struct_140b6bc60_idx*)entities[idx])->extendedListeners;
+            SmallArray* cbArr = *(SmallArray**)&((hkpEntity*)entities[idx])->extendedListeners;
             if (cbArr != nullptr) {
                 for (int k = (int)cbArr->size - 1; k >= 0; --k) {
                     if (cbArr->data[k] != nullptr) {

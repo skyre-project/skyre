@@ -1,17 +1,10 @@
 // name: hkbBehaviorGraph::handleEventInternal  // src: LE_MAP (?handleEventInternal@hkbBehaviorGraph@@AAEXABVhkbContext@@VhkbEvent@@@Z, matched by call graph: the one unmatched callee of a matched caller)
 // sub_140acfc70: per-node update over active 0x90-byte sub-entries
 #include "types/Struct_140acfc70.h"
+#include "types/hkbCharacter.h"
 #include "types/hkbBehaviorGraph.h"
 #include "types/_nested.h"
 #include <stdint.h>
-
-namespace {
-// Struct_140acfc70_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140acfc70_unk00 {
-    unsigned char _pad_0[0x80];
-    char* eventQueue;  // 80  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140acfc70_sub60: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -73,7 +66,7 @@ extern "C" void sub_140acfc70(hkbBehaviorGraph* graph /* src: GUESS (medium) */,
     ctxPtr->isEventHandled = 0;
     long long count = *(int*)&graph->activeNodes->size;
     if (!owner)
-        owner = (Struct_140acfc70_owner*)((Struct_140acfc70_unk00*)ctx->character)->eventQueue;
+        owner = (Struct_140acfc70_owner*)((hkbCharacter*)ctx->character)->eventQueue;
 
     bool savedB = owner->hasEventIdMap != 0;
     long long savedPtr = owner->eventIdMap;

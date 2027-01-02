@@ -1,6 +1,7 @@
 // name: CollectTreeNodeNames  // src: GUESS (confidence: low) (recursive child walk; leaf nodes' BSFixedString names copied into a list, counter bumped)
 // sub_1401eda00: recursive tree walk under TLS tag 0x65; collects nodes into a2 list, bumps *a3 counter.
 #include "types/MemoryManager.h"
+#include "types/NiNode.h"
 #include <intrin.h>
 #include "skd_ints.h"
 
@@ -35,18 +36,6 @@ struct Struct_1401eda00_link {
 static_assert(sizeof(Struct_1401eda00_link) == 0x10, "Struct_1401eda00_link layout");
 }
 
-namespace {
-// Struct_1401eda00_kids: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401eda00_kids {
-    unsigned char _pad_0[0x118];
-    long long children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1401eda00_kids) == 0x128, "Struct_1401eda00_kids layout");
-}
-
 extern "C" unsigned DAT_14369a278;
 
 #include <stdint.h>
@@ -72,14 +61,14 @@ extern "C" long long sub_1401eda00(Struct_1401eda00_node* node /* src: GUESS (me
     long long ret = __readgsqword(0x58);  // src: GUESS (low)
     TagScope tag((unsigned*)(*(char**)(ret + 8ULL * g_tls_index) + 0x768), 0x65);  // src: GUESS (low)
     if (node && list) {
-        Struct_1401eda00_kids* kids = (Struct_1401eda00_kids*)(*(void* (**)(void*))(*(char**)node + 0x18))(node);  // src: GUESS (low)
+        NiNode* kids = (NiNode*)(*(void* (**)(void*))(*(char**)node + 0x18))(node);  // src: GUESS (low)
         if (kids) {
-            unsigned short childCount = kids->childCount;  // src: GUESS (medium)
+            unsigned short childCount = kids->children.freeIdx;  // src: GUESS (medium)
             u64 byteOff = 0;  // src: GUESS (medium)
             if (childCount) {
                 u64 remaining = childCount;  // src: GUESS (medium)
                 do {
-                    ret = kids->children;
+                    ret = (long long)kids->children.data;
                     Opaque_1401eda00_child* child = (Opaque_1401eda00_child*)*(char**)((char*)ret + byteOff);  // src: GUESS (medium)
                     if (child)
                         ret = sub_1401eda00((Struct_1401eda00_node*)child, list, counter);  // src: GUESS (low)

@@ -4,6 +4,7 @@
 #include "mem_context.h"
 struct BipedAnim;
 #include "types/BGSDefaultObjectManager.h"
+#include "engine_views.h"
 #include "types/BSPathingRequest.h"
 #include "types/NiInterpController.h"
 #include "types/IMovementMessageInterface.h"
@@ -322,14 +323,6 @@ struct Quat {
 struct Mat3 {
     float m[3][3];
 };
-}
-namespace {
-// Struct_1406b6a90_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b6a90_ref {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406b6a90_ref) == 0xC, "Struct_1406b6a90_ref layout");
 }
 struct Pathing;
 struct Self;
@@ -1431,12 +1424,12 @@ long long Actor::Repath() {
     unsigned hashKey;  // src: GUESS (low)
     long long retainedRef;  // src: GUESS (medium)
     long long result = 0;
-    Struct_1406b6a90_ref* ref;  // src: GUESS (low)
+    CountedObject* ref;  // src: GUESS (low)
     unsigned formId;  // src: GUESS (medium)
 
     ActorMover* holder = this->GetCurrentActorMover();  // src: GUESS (low)
     ActorMover_GetCurrentRequest(holder, (void**)&outRef);
-    ref = (Struct_1406b6a90_ref*)outRef;
+    ref = (CountedObject*)outRef;
     if (outRef) {
         formId = (*(unsigned (**)(void*))((char*)*outRef + 8))(outRef);
         entryRef = (long long)creator_managers::Make<creator_managers::PathingRequests, char>(formId);
@@ -1455,7 +1448,7 @@ long long Actor::Repath() {
             if ((int)result == 1)
                 ((PolymorphicObject*)retainedRef)->DeletingDtor(1);
         }
-        ref = (Struct_1406b6a90_ref*)outRef;
+        ref = (CountedObject*)outRef;
     }
     if (ref) {
         if (_InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)

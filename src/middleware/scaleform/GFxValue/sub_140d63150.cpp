@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Table slot lookup: retain/release the cached entry at a1[idx], then test whether it equals a2 and its flag byte is set.
 #include "types/GFxButtonCharacter.h"
+#include "engine_views.h"
 #include "global_names.h"
 
 namespace {
@@ -18,25 +19,6 @@ struct Struct_140d63150_movieRoot_el {
     signed char isFocusRectShown;                  // 00  src: GUESS (low)
     unsigned char _pad_1[0x4F];         // 01
 };
-}
-
-namespace {
-// Struct_140d63150_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d63150_v5 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d63150_v5) == 0xC, "Struct_140d63150_v5 layout");
-}
-
-namespace {
-// Struct_140d63150_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d63150_v10 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140d63150_v10) == 0x10, "Struct_140d63150_v10 layout");
 }
 
 namespace {
@@ -57,10 +39,10 @@ extern "C" bool sub_140d63150(char* movieRoot /* src: GUESS (medium) */, GFxButt
     unsigned long long groupOffset = 0xA * groupIndex;
     Struct_140d63150_v9* weakProxy = (Struct_140d63150_v9*)((void**)movieRoot)[groupOffset];
     if (weakProxy) {
-        Struct_140d63150_v10* focusedCharacter = (Struct_140d63150_v10*)weakProxy->focusedCharacter;
+        CountedObject* focusedCharacter = (CountedObject*)weakProxy->focusedCharacter;
         if (focusedCharacter) {
             unk08 = weakProxy->focusedCharacter;
-            ((Struct_140d63150_v5*)unk08)->refCount = ++focusedCharacter->refCount + 1;
+            ((CountedObject*)unk08)->refCount = ++focusedCharacter->refCount + 1;
             GRefCountNTSImpl_Release(unk08);
             GRefCountNTSImpl_Release(unk08);
         } else {

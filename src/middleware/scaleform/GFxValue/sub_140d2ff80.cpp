@@ -1,16 +1,9 @@
 // name: GHashSetBase<GHashNode<GFxEventId,GArray<GASValue>>>::Add  // src: GUESS (confidence: medium) (makes the table larger when needed and puts an event with its handlers into its chained place)
 // Hash table insert/displace (0x38-byte nodes, -2 = empty sentinel), with grow via sub_140d3a2f0.
 #include <windows.h>
+#include "types/GHashSetBase__TableType.h"
 #include <intrin.h>
 #include <stdint.h>
-
-namespace {
-// Struct_140d2ff80_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d2ff80_a1 {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d2ff80_unk10_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -36,15 +29,6 @@ struct Struct_140d2ff80_base_2 {
     unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2ff80_base_2) == 0x18, "Struct_140d2ff80_base_2 layout");
-}
-
-namespace {
-// Struct_140d2ff80_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d2ff80_base {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d2ff80_base) == 0x10, "Struct_140d2ff80_base layout");
 }
 
 namespace {
@@ -80,15 +64,6 @@ struct Struct_140d2ff80_a3 {
 static_assert(sizeof(Struct_140d2ff80_a3) == 0x10, "Struct_140d2ff80_a3 layout");
 }
 
-namespace {
-// Struct_140d2ff80_hdr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d2ff80_hdr {
-    long long entryCount;                    // 00  src: GUESS (medium)
-    long long sizeMask;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d2ff80_hdr) == 0x10, "Struct_140d2ff80_hdr layout");
-}
-
 extern "C" void* GHashSetBase_GHashNode_setRawCapacity(void* a, long long b, unsigned long long c);  // 140d3a2f0
 extern "C" long long GArray_GASValue_ctor(void* p, long long q);  // 140d30250
 extern "C" long long GArrayBase_GArrayData_assign(void* p, long long q);  // 140d30b60
@@ -97,10 +72,10 @@ extern "C" long long GArrayBase_GArrayData_assign(void* p, long long q);  // 140
 extern "C" long long sub_140d2ff80(long long* tableRef /* src: GUESS (medium) */, long long heapOwner /* src: GUESS (medium) */, Struct_140d2ff80_a3* key /* src: GUESS (low) */, long long hash /* src: GUESS (medium) */) {
     long long result;
     long long newCap;
-    Struct_140d2ff80_hdr* hdr = (Struct_140d2ff80_hdr*)*tableRef;
+    GHashSetBase__TableType* hdr = (GHashSetBase__TableType*)*tableRef;
     if (hdr) {
-        long long c = hdr->sizeMask;
-        if ((unsigned long long)(5 * hdr->entryCount) <= (unsigned long long)(4 * c + 4))
+        long long c = hdr->SizeMask;
+        if ((unsigned long long)(5 * hdr->EntryCount) <= (unsigned long long)(4 * c + 4))
             goto L6;
         newCap = 2 * c + 2;
     } else {
@@ -108,9 +83,9 @@ extern "C" long long sub_140d2ff80(long long* tableRef /* src: GUESS (medium) */
     }
     GHashSetBase_GHashNode_setRawCapacity(tableRef, heapOwner, newCap);
 L6: {
-    long long idx = ((Struct_140d2ff80_a1*)(*tableRef))->sizeMask & hash;
+    long long idx = ((GHashSetBase__TableType*)(*tableRef))->SizeMask & hash;
     ++*(long long*)*tableRef;
-    Struct_140d2ff80_base* base = (Struct_140d2ff80_base*)*tableRef;
+    GHashSetBase__TableType* base = (GHashSetBase__TableType*)*tableRef;
     Struct_140d2ff80_node* node = &((Struct_140d2ff80_node*)base)[idx];
     long long k = node->probeIndex;
     if (k == -2) {
@@ -122,7 +97,7 @@ L6: {
     } else {
         long long probeIdx = idx;
         do {
-            probeIdx = base->sizeMask & (probeIdx + 1);
+            probeIdx = base->SizeMask & (probeIdx + 1);
         } while (((Struct_140d2ff80_base_el*)base)[probeIdx].nextInChain != -2);
         long long homeIdx = node->homeIndex;
         Struct_140d2ff80_dst* dst = &((Struct_140d2ff80_dst*)base)[probeIdx];

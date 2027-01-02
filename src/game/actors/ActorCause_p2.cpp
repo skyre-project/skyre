@@ -2,6 +2,7 @@
 // Layout: types/ActorCause.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ActorCause.cpp.
 #include "types/ActorCause.h"
+#include "types/_nested.h"
 #include "types/BGSSaveLoadGame.h"
 #include "types/Struct_140441930.h"
 #include "ref_counted_inc_dec_release.h"
@@ -20,14 +21,6 @@ struct Struct_140441af0_prev {
 };
 }
 struct BGSSaveLoadGame;
-namespace {
-// Struct_140441af0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140441af0_cur {
-    unsigned long long cause;           // 00  src: GUESS (medium)
-    unsigned long long next;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140441af0_cur) == 0x10, "Struct_140441af0_cur layout");
-}
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" void BSSimpleList_Clear_42c60(void*);  // 140442c60
@@ -88,11 +81,11 @@ long ActorCause::Destruct_140441af0() noexcept {
     if (node) {
         Struct_140441930* tailNode = (Struct_140441930*)g_RegisterTrackedRecord_pNode;  // src: GUESS (medium)
         if (g_RegisterTrackedRecord_pNode || g_pRecord) {
-            Struct_140441af0_cur* cur = (Struct_140441af0_cur*)&g_pRecord;  // src: GUESS (medium)
+            clib::BSSimpleList<void *>* cur = (clib::BSSimpleList<void *>*)&g_pRecord;  // src: GUESS (medium)
             unsigned long long* prev = &g_pRecord;  // src: GUESS (medium)
-            while ((char*)cur->cause != (char*)node) {
+            while ((char*)cur->item != (char*)node) {
                 prev = (unsigned long long*)cur;
-                cur = (Struct_140441af0_cur*)cur->next;
+                cur = cur->next;
                 if (!cur) goto L27;
             }
             void* freed;  // src: GUESS (medium)
@@ -107,7 +100,7 @@ long ActorCause::Destruct_140441af0() noexcept {
                 BSSimpleList_Clear_42c60(tailNode);
                 freed = tailNode;
             } else {
-                ((Struct_140441af0_prev*)prev)->next = cur->next;
+                ((Struct_140441af0_prev*)prev)->next = (unsigned long long)cur->next;
                 cur->next = 0;
                 BSSimpleList_Clear_42c60(cur);
                 freed = cur;

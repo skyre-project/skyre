@@ -628,19 +628,6 @@ struct StackEntry_1415617f0 {
 }
 extern "C" void* DAT_1433301a0[];
 extern "C" unsigned DAT_1433301b8;
-namespace {
-struct Struct_141561610_item;
-}
-namespace {
-// Struct_141561610_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141561610_item {
-    unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
-    unsigned char _pad_1C[0x14];
-    Struct_141561610_item* unk30;  // 30
-};
-static_assert(sizeof(Struct_141561610_item) == 0x38, "Struct_141561610_item layout");
-}
 extern "C" void BSBatchRenderer_GeometryGroup_RegisterPass(void* self, BSRenderPass* item, bool atHead);  // 14155dd70
 
 namespace {
@@ -1718,8 +1705,8 @@ __int64 BSBatchRenderer::BeginPass(unsigned int id /* src: GUESS (low) */, __int
 // sub_141561610: forwards item insertion to the indexed sub-object at +0x70
 void BSBatchRenderer::RegisterPassGeometryGroup(void* item__p, int index, bool atHead) {
     SKD_FN(141561610);
-    Struct_141561610_item* item = (Struct_141561610_item*)item__p;
-    BSBatchRenderer_GeometryGroup_RegisterPass(this->geometryGroups[index], (BSRenderPass*)item, atHead);
+    BSRenderPass* item = (BSRenderPass*)item__p;
+    BSBatchRenderer_GeometryGroup_RegisterPass(this->geometryGroups[index], item, atHead);
 }
 
 // sub_141561780  name: BSBatchRenderer::DecrementAllocCounter_0x68  // src: GUESS (confidence: low) (sets TLS alloc tag 0x20, clamps decrement of int at +0x68, restores tag)

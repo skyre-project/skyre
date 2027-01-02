@@ -1,6 +1,9 @@
 // hkpCachingShapePhantomRay: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpCachingShapePhantomRay.h
 #include "types/hkpCachingShapePhantomRay.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkpWorldObject.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 #include "types/hkpCollisionFilter.h"
 #include <windows.h>
 #include <intrin.h>
@@ -21,14 +24,6 @@ struct Struct_141096bd0_data {
 };
 }
 namespace {
-// Struct_1410969c0_t2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410969c0_t2 {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410969c0_t2) == 0x28, "Struct_1410969c0_t2 layout");
-}
-namespace {
 // Struct_1410969c0_query: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410969c0_query {
     unsigned char _pad_0[0x20];
@@ -45,43 +40,13 @@ struct Struct_1410969c0_unk00 {
 };
 static_assert(sizeof(Struct_1410969c0_unk00) == 0x60, "Struct_1410969c0_unk00 layout");
 }
-namespace {
-// Struct_1410969c0_closeCursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410969c0_closeCursor {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextEntry[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410969c0_closeCursor) == 0x18, "Struct_1410969c0_closeCursor layout");
-}
-namespace {
-// Struct_1410969c0_ringCursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410969c0_ringCursor {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextEntry[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410969c0_ringCursor) == 0x18, "Struct_1410969c0_ringCursor layout");
-}
 // Opaque_1410969c0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410969c0_ctx;
-namespace {
-// Struct_1410969c0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410969c0_result {
-    unsigned char _pad_0[0x8];
-    unsigned long long writePosition;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long endPosition;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410969c0_result) == 0x20, "Struct_1410969c0_result layout");
-}
 namespace {
 // Struct_1410969c0_t1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410969c0_t1 {
     unsigned char _pad_0[0xD0];
-    Struct_1410969c0_t2* subobject;  // D0  src: GUESS (low)
+    hkpWorldObject* subobject;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410969c0_t1) == 0xD8, "Struct_1410969c0_t1 layout");
 }
@@ -97,26 +62,6 @@ static_assert(sizeof(Struct_1410969c0_elem) == 0x18, "Struct_1410969c0_elem layo
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_141a88f78[];
 extern "C" char DAT_141a7cd38[];
-namespace {
-// Struct_141096bd0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141096bd0_cur {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextEntry[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141096bd0_cur) == 0x18, "Struct_141096bd0_cur layout");
-}
-namespace {
-// Struct_141096bd0_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141096bd0_curEnd {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextEntry[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141096bd0_curEnd) == 0x18, "Struct_141096bd0_curEnd layout");
-}
 struct bhkCollisionFilter;
 namespace {
 // Struct_141096bd0_input: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -149,16 +94,6 @@ struct Struct_141096bd0_output {
     void* rootCollidable;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141096bd0_output) == 0x58, "Struct_141096bd0_output layout");
-}
-namespace {
-// Struct_141096bd0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141096bd0_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long writePosition;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long endPosition;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141096bd0_tls) == 0x20, "Struct_141096bd0_tls layout");
 }
 extern "C" bhkCollisionFilter* DAT_1421a3e00;
 extern "C" void hkVector4_setRotatedDir(void* dst, const void* rot, const void* src);
@@ -210,13 +145,13 @@ void* hkpCachingShapePhantomRay::castRay(void* query__p, void* ctx__p) {
     volatile long long phantomInfo;
 
     // TLS trace ring: slot [1] is the write cursor, [3] the end
-    Struct_1410969c0_result* traceRing = (Struct_1410969c0_result*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
-    Struct_1410969c0_ringCursor* ringCursor = (Struct_1410969c0_ringCursor*)traceRing->writePosition;  // src: GUESS (medium)
-    if ((unsigned long long)ringCursor < traceRing->endPosition) {
-        ringCursor->timerName = str_TtrcPhantom;
+    hkMonitorStream* traceRing = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
+    hkMonitorStream__TimerCommand* ringCursor = (hkMonitorStream__TimerCommand*)traceRing->end;  // src: GUESS (medium)
+    if ((unsigned long long)ringCursor < ((unsigned long long)traceRing->capacityMinusPadding)) {
+        ringCursor->name = str_TtrcPhantom;
         unsigned long long t = __rdtsc();
-        ringCursor->timestamp = t;
-        traceRing->writePosition = (unsigned long long)&ringCursor->nextEntry;
+        ringCursor->timeStamp = t;
+        traceRing->end = (char *)(unsigned long long)&ringCursor->next;
     }
 
     filterInfo = ((Struct_1410969c0_query*)query)->filterInfo;
@@ -224,7 +159,7 @@ void* hkpCachingShapePhantomRay::castRay(void* query__p, void* ctx__p) {
         phantomInfo = 0;
     } else {
         Struct_1410969c0_t1* owner = (Struct_1410969c0_t1*)this->world;
-        Struct_1410969c0_t2* subobject = owner->subobject;
+        hkpWorldObject* subobject = owner->subobject;
         if (subobject == 0)
             phantomInfo = 0;
         else
@@ -272,14 +207,14 @@ void* hkpCachingShapePhantomRay::castRay(void* query__p, void* ctx__p) {
     }
 
     // second TLS trace record closes the bracket
-    Struct_1410969c0_result* result = (Struct_1410969c0_result*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410969c0_result* ringBase = result;  // src: GUESS (medium)
-    Struct_1410969c0_closeCursor* closeCursor = (Struct_1410969c0_closeCursor*)ringBase->writePosition;  // src: GUESS (medium)
-    if ((unsigned long long)closeCursor < ringBase->endPosition) {
-        closeCursor->timerName = str_Et_2;
+    hkMonitorStream* result = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream* ringBase = result;  // src: GUESS (medium)
+    hkMonitorStream__TimerCommand* closeCursor = (hkMonitorStream__TimerCommand*)ringBase->end;  // src: GUESS (medium)
+    if ((unsigned long long)closeCursor < ((unsigned long long)ringBase->capacityMinusPadding)) {
+        closeCursor->name = str_Et_2;
         unsigned long long t = __rdtsc();
-        closeCursor->timestamp = t;
-        ringBase->writePosition = (unsigned long long)&closeCursor->nextEntry;
+        closeCursor->timeStamp = t;
+        ringBase->end = (char *)(unsigned long long)&closeCursor->next;
         return (void*)t;
     }
     return result;
@@ -293,12 +228,12 @@ void hkpCachingShapePhantomRay::castRay_141096bd0(void* input__p, void* output__
     const Struct_141096bd0_input* input = (const Struct_141096bd0_input*)input__p;
     Struct_141096bd0_output* output = (Struct_141096bd0_output*)output__p;
     // Profiler trace entry (TLS-buffered); the begin/end pair brackets the whole cast.
-    Struct_141096bd0_tls* tls = (Struct_141096bd0_tls*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
-    Struct_141096bd0_cur* cur = (Struct_141096bd0_cur*)tls->writePosition;
-    if ((uint64_t)cur < tls->endPosition) {
-        cur->timerName = "TtrcCachingPhantom";
-        cur->timestamp = __rdtsc();
-        tls->writePosition = (uint64_t)&cur->nextEntry;
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((uint64_t)cur < ((unsigned long long)tls->capacityMinusPadding)) {
+        cur->name = "TtrcCachingPhantom";
+        cur->timeStamp = __rdtsc();
+        tls->end = (char *)(uint64_t)&cur->next;
     }
 
     RayCastInput localInput;
@@ -398,11 +333,11 @@ void hkpCachingShapePhantomRay::castRay_141096bd0(void* input__p, void* output__
         hkVector4_setRotatedDir(output, rootCollidable->transform, output);
     }
 
-    Struct_141096bd0_tls* tlsEnd = (Struct_141096bd0_tls*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
-    Struct_141096bd0_curEnd* curEnd = (Struct_141096bd0_curEnd*)tlsEnd->writePosition;
-    if ((uint64_t)curEnd < tlsEnd->endPosition) {
-        curEnd->timerName = str_Et_2;
-        curEnd->timestamp = __rdtsc();
-        tlsEnd->writePosition = (uint64_t)&curEnd->nextEntry;
+    hkMonitorStream* tlsEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
+    hkMonitorStream__TimerCommand* curEnd = (hkMonitorStream__TimerCommand*)tlsEnd->end;
+    if ((uint64_t)curEnd < ((unsigned long long)tlsEnd->capacityMinusPadding)) {
+        curEnd->name = (const char *)str_Et_2;
+        curEnd->timeStamp = __rdtsc();
+        tlsEnd->end = (char *)(uint64_t)&curEnd->next;
     }
 }

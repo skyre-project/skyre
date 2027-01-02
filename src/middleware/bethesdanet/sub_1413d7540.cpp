@@ -6,26 +6,9 @@
 // sub_1413d48b0 and sub_1413d3f00, and a2 itself is released at the end), sets the content type, builds the
 // JSON body from a3[1] (sub_1412ffe50) and assigns it to +0x21fb8. Returns self.
 #include "bnet_request_object.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1413d7540_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413d7540_c {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413d7540_c) == 0xC, "Struct_1413d7540_c layout");
-}
-
-namespace {
-// Struct_1413d7540_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413d7540_d {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413d7540_d) == 0xC, "Struct_1413d7540_d layout");
-}
 
 namespace {
 // Struct_1413d7540_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -111,10 +94,10 @@ extern "C" char* sub_1413d7540(bnet::JsonRequest* self, void** session /* src: G
     bnet_Request_AddStandardHeaders(self);
 
     SP sessionCopy = {0, 0};
-    Struct_1413d7540_c* c = (Struct_1413d7540_c*)session[1];
+    CountedObject* c = (CountedObject*)session[1];
     if (c) {
         _InterlockedIncrement((volatile long*)&c->refCount);
-        c = (Struct_1413d7540_c*)session[1];
+        c = (CountedObject*)session[1];
     }
     sessionCopy.obj = session[0];
     sessionCopy.ctrl = c;
@@ -123,10 +106,10 @@ extern "C" char* sub_1413d7540(bnet::JsonRequest* self, void** session /* src: G
     bnet_Request_AddGameSessionHeader(self);
 
     SP v13 = {0, 0};
-    Struct_1413d7540_d* d = (Struct_1413d7540_d*)session[1];
+    CountedObject* d = (CountedObject*)session[1];
     if (d) {
         _InterlockedIncrement((volatile long*)&d->refCount);
-        d = (Struct_1413d7540_d*)session[1];
+        d = (CountedObject*)session[1];
     }
     v13.obj = session[0];
     v13.ctrl = d;

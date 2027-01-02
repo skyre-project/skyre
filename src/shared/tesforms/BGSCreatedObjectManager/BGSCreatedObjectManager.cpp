@@ -1,6 +1,7 @@
 // BGSCreatedObjectManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSCreatedObjectManager.h
 #include "types/TESDataHandler.h"
+#include "types/_nested.h"
 #include "types/AlchemyItem.h"
 #include "types/BGSCreatedObjectManager.h"
 #include "types/Struct_14063e910.h"
@@ -190,16 +191,6 @@ struct Struct_14063f3d0_unk00_el {
 static_assert(sizeof(Struct_14063f3d0_unk00_el) == 0x10, "Struct_14063f3d0_unk00_el layout");
 }
 struct TESDataHandler;
-namespace {
-// Struct_14063f3d0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14063f3d0_table {
-    Struct_14063f3d0_unk00_el* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14063f3d0_table) == 0x18, "Struct_14063f3d0_table layout");
-}
 extern "C" bool sub_14063ff90(char* a, char* b);
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 namespace {
@@ -728,8 +719,8 @@ void BGSCreatedObjectManager::DestroyEnchantment(char* target /* src: GUESS (med
     void* guard;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&guard, (volatile unsigned long*)&self->lock);
     LockRel lockRel{&guard};  // src: GUESS (medium)
-    Struct_14063f3d0_table* table = (Struct_14063f3d0_table*)((char*)self + (useAltTable ? 8 : 0x20));  // src: GUESS (medium)
-    unsigned count = table->count;  // src: GUESS (medium)
+    clib::BSTArray<void>* table = (clib::BSTArray<void>*)((char*)self + (useAltTable ? 8 : 0x20));  // src: GUESS (medium)
+    unsigned count = table->size;  // src: GUESS (medium)
     unsigned entryIdx = 0xFFFFFFFF;  // src: GUESS (medium)
     unsigned scan = 0;  // src: GUESS (medium)
     while (scan < count) {
@@ -738,22 +729,22 @@ void BGSCreatedObjectManager::DestroyEnchantment(char* target /* src: GUESS (med
         if (entryIdx != 0xFFFFFFFF) break;
         unsigned slotIdx = scan++;  // src: GUESS (low)
         entryIdx = cur;
-        if (!sub_14063ff90((char*)&table->entries[(size_t)slotIdx].unk00, target))
+        if (!sub_14063ff90((char*)&((Struct_14063f3d0_unk00_el *)table->data)[(size_t)slotIdx].unk00, target))
             entryIdx = prevIdx;
     }
     if (entryIdx < count) {
-        if (!--table->entries[(size_t)entryIdx].unk08) {
-            ((TESDataHandler*)g_pTESDataHandler)->ReleaseForm((TESForm*)*(char**)&table->entries[(size_t)entryIdx].unk00);
-            void* entry = table->entries[(size_t)entryIdx].unk00;  // src: GUESS (medium)
+        if (!--((Struct_14063f3d0_unk00_el *)table->data)[(size_t)entryIdx].unk08) {
+            ((TESDataHandler*)g_pTESDataHandler)->ReleaseForm((TESForm*)*(char**)&((Struct_14063f3d0_unk00_el *)table->data)[(size_t)entryIdx].unk00);
+            void* entry = ((Struct_14063f3d0_unk00_el *)table->data)[(size_t)entryIdx].unk00;  // src: GUESS (medium)
             if (entry)
                 ((PolymorphicObject*)entry)->DeletingDtor(1);
-            table->entries[(size_t)entryIdx].unk00 = 0;
-            unsigned oldCount = table->count;  // src: GUESS (medium)
+            ((Struct_14063f3d0_unk00_el *)table->data)[(size_t)entryIdx].unk00 = 0;
+            unsigned oldCount = table->size;  // src: GUESS (medium)
             unsigned tailCount = oldCount - entryIdx - 1;  // src: GUESS (medium)
             unsigned moveCount = tailCount < 1 ? tailCount : 1;  // src: GUESS (medium)
-            BSTArrayBase_MoveItems(&table->count, (char*)table->entries, entryIdx,
-                                   table->count - moveCount, moveCount, 16);
-            --*(int*)&table->count;
+            BSTArrayBase_MoveItems(&table->size, (char*)table->data, entryIdx,
+                                   table->size - moveCount, moveCount, 16);
+            --*(int*)&table->size;
         }
     }
 }

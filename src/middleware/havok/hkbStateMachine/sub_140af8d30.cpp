@@ -62,37 +62,6 @@ static_assert(sizeof(Struct_140af8d30_unkD8) == 0x18, "Struct_140af8d30_unkD8 la
 }
 
 namespace {
-// Struct_140af8d30_st: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140af8d30_st {
-    unsigned char _pad_0[0x68];
-    unsigned int startStateId;  // 68  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140af8d30_st) == 0x6C, "Struct_140af8d30_st layout");
-}
-
-namespace {
-// Struct_140af8d30_x: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140af8d30_x {
-    unsigned char _pad_0[0x58];
-    char* behaviorGraph;  // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140af8d30_x) == 0x60, "Struct_140af8d30_x layout");
-}
-
-namespace {
-// Struct_140af8d30_xs: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140af8d30_xs {
-    unsigned char _pad_0[0x38];
-    unsigned long long name;  // 38  src: GUESS (medium)
-    unsigned char _pad_40[0x88];
-    void* variableIdMap;  // C8  src: GUESS (medium)
-    unsigned char _pad_D0[0x8];
-    char* variableValueSet;  // D8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140af8d30_xs) == 0xE0, "Struct_140af8d30_xs layout");
-}
-
-namespace {
 // Struct_140af8d30_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140af8d30_Value {
     unsigned char _pad_0[0x10];
@@ -143,8 +112,8 @@ extern "C" int sub_140af8d30(char* node /* src: GUESS (low) */, hkbContext* ctx 
     unsigned int startStateId;
     int sm = self_->nextStartStateIndexOverride;
     if (sm >= 0) {
-        Struct_140af8d30_st* st = (Struct_140af8d30_st*)((char**)self_->states.data)[sm];
-        startStateId = st->startStateId;
+        hkbStateMachine* st = (hkbStateMachine*)((char**)self_->states.data)[sm];
+        startStateId = st->startStateID;
         self_->nextStartStateIndexOverride = -1;
     } else {
         unsigned char mode = self_->startStateMode;
@@ -166,7 +135,7 @@ extern "C" int sub_140af8d30(char* node /* src: GUESS (low) */, hkbContext* ctx 
             int* ids = (int*)lifoBase;
             int n = 0;
             int j = 0;
-            Struct_140af8d30_st* st;
+            hkbStateMachine* st;
             if (self_->states.size > 0) {
                 long long off = 0;
                 int* w = ids;
@@ -181,11 +150,11 @@ extern "C" int sub_140af8d30(char* node /* src: GUESS (low) */, hkbContext* ctx 
             }
             if (n) {
                 int pick = self_->getRandomState(ids, n, *(char**)((char*)ctx->character + offsetof(hkbCharacter, behaviorGraph)));
-                st = (Struct_140af8d30_st*)((char**)self_->states.data)[(long long)ids[pick]];
+                st = (hkbStateMachine*)((char**)self_->states.data)[(long long)ids[pick]];
             } else {
-                st = (Struct_140af8d30_st*)*(char**)self_->states.data;
+                st = (hkbStateMachine*)*(char**)self_->states.data;
             }
-            startStateId = st->startStateId;
+            startStateId = st->startStateID;
             hkMemoryRouter* t = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             int r8 = (idsBytes + 0xF) & 0xFFFFFFF0;
             if (idsBytes > t->stack.slabSize || lifoBase + r8 != (char*)t->stack.cur || (char*)t->stack.firstNonLifoEnd == lifoBase)
@@ -195,11 +164,11 @@ extern "C" int sub_140af8d30(char* node /* src: GUESS (low) */, hkbContext* ctx 
         } else if (!mode || self_->syncVariableIndex == -1) {
             startStateId = self_->startStateID;
         } else {
-            Struct_140af8d30_x* x = (Struct_140af8d30_x*)ctx->character;
-            Struct_140af8d30_xs* xs = (Struct_140af8d30_xs*)x->behaviorGraph;
+            hkbCharacter* x = ctx->character;
+            hkbBehaviorGraph* xs = x->behaviorGraph;
             hkbBehaviorGraph* z = ctx->behavior;
-            int e = hkbSymbolIdMap_translateId(z->variableIDMap.unk00, xs->variableIdMap, self_->syncVariableIndex);
-            startStateId = ((unsigned int*)(((Struct_140af8d30_unkD8*)xs->variableValueSet)->variableValues))[e];
+            int e = hkbSymbolIdMap_translateId(z->variableIDMap.unk00, xs->variableIDMap.unk00, self_->syncVariableIndex);
+            startStateId = ((unsigned int*)(((Struct_140af8d30_unkD8*)xs->variableValueSet.unk00)->variableValues))[e];
             if (hkbStateMachine_getStateIndex(self_, startStateId, 0) == -1)
                 startStateId = self_->startStateID;
         }
@@ -212,9 +181,9 @@ extern "C" int sub_140af8d30(char* node /* src: GUESS (low) */, hkbContext* ctx 
         s.data = s.buf;
         s.size = 1;
         s.buf[0] = 0;
-        Struct_140af8d30_x* x = (Struct_140af8d30_x*)ctx->character;
-        Struct_140af8d30_xs* xs = (Struct_140af8d30_xs*)x->behaviorGraph;
-        const char* name1 = xs ? (const char*)(xs->name & ~1ULL) : "";
+        hkbCharacter* x = ctx->character;
+        hkbBehaviorGraph* xs = x->behaviorGraph;
+        const char* name1 = xs ? (const char*)(((unsigned long long)xs->name._data) & ~1ULL) : "";
         const char* name2 = (const char*)((unsigned long long)self_->name._data & ~1ULL);
         hkStringBuf_printf((char*)&s, "%s/%s: Start state selection failed.  Choosing an arbitrary state.", name1, name2);
         void* eh = hkSingleton_hkError_s_instance;  // hkError instance; retail +0x29c `mov rax,[rcx]; call [rax+0x18]` (2026-11-17: the vtable was dereferenced twice)

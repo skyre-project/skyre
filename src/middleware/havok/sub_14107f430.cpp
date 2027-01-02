@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Append 0x60-byte record (copy of *a3) to array at a1+0x10, link tail of a2 chain into record+0x50.
 #include "types/hkpAllRayHitTempCollector.h"
+#include "types/_nested.h"
 #include "types/hkpShapeRayCastCollectorOutput.h"
 #include "types/hkpCdBody.h"
 #include <windows.h>
@@ -62,31 +63,21 @@ struct Struct_14107f430_v11 {
 static_assert(sizeof(Struct_14107f430_v11) == 0x58, "Struct_14107f430_v11 layout");
 }
 
-namespace {
-// Struct_14107f430_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14107f430_v4 {
-    void* hits;                        // 00  src: GUESS (medium)
-    int hitCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14107f430_v4) == 0x10, "Struct_14107f430_v4 layout");
-}
-
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, void* d, int elemSize);  // 140aa3780
 extern "C" void hkpRayHitCollector_shapeKeysFromCdBody(void* p, int n, void* x);  // 140b3f100
 extern "C" char DAT_1420bce00[];
 
 extern "C" long long sub_14107f430(hkpAllRayHitTempCollector* self /* src: GUESS (medium) */, hkpCdBody* body, hkpShapeRayCastCollectorOutput* castCollectorOutput /* src: LE_MAP */) {
     unsigned unk1C = self->unk1C;
-    Struct_14107f430_v4* unk10 = (Struct_14107f430_v4*)&self->unk10;
+    clib::hkArray* unk10 = (clib::hkArray*)&self->unk10;
     int unk18 = self->unk18;
     int unk08 = unk18;
     if (unk18 == (int)(unk1C & 0x3fffffff)) {
         hkArrayUtil_reserveMore((void***)hkContainerTempAllocator_s_alloc, unk10, 0x60);
-        unk18 = unk10->hitCount;
+        unk18 = unk10->size;
         unk08 = unk18;
     }
-    char* unk00 = (char*)unk10->hits;
+    char* unk00 = (char*)unk10->data;
     Struct_14107f430_v10* entry = (Struct_14107f430_v10*)&((Struct_14107f430_unk00_el*)unk00)[unk18];
     if (entry) {
         entry->hitFraction = 0x3f800000u;
@@ -94,10 +85,10 @@ extern "C" long long sub_14107f430(hkpAllRayHitTempCollector* self /* src: GUESS
         *(long long*)((Struct_14107f430_v10_2*)entry)->unk14 = -1;
         entry->shapeKeys = -1;
         entry->rootBody = 0;
-        unk08 = unk10->hitCount;
-        unk00 = (char*)unk10->hits;
+        unk08 = unk10->size;
+        unk00 = (char*)unk10->data;
     }
-    unk10->hitCount = unk08 + 1;
+    unk10->size = unk08 + 1;
     Struct_14107f430_v11* newHit = (Struct_14107f430_v11*)&((Struct_14107f430_unk00_el*)unk00)[unk08];
     _mm_storeu_si128((__m128i*)newHit, _mm_loadu_si128((__m128i*)castCollectorOutput));
     newHit->hitFraction = *(int*)&castCollectorOutput->hitFraction;

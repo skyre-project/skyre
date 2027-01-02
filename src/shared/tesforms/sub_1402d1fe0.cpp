@@ -7,22 +7,13 @@
 struct TESObjectREFR;
 
 namespace {
-// Struct_1402d1fe0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402d1fe0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1402d1fe0_unk20) == 0x10, "Struct_1402d1fe0_unk20 layout");
-}
-
-namespace {
 // Struct_1402d1fe0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402d1fe0_obj {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
     unsigned int flags;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
-    Struct_1402d1fe0_unk20* handleRefObject;  // 20  src: GUESS (low)
+    NiRefObject* handleRefObject;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x18];
     long long formType;  // 40  src: GUESS (low)
 };

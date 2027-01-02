@@ -2,6 +2,8 @@
 // Layout: types/MountInteraction.h
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
+#include "types/IAnimationGraphManagerHolder.h"
 #include "types/BSHandleRefObject.h"
 #include "types/Character.h"
 #include "types/TESActionData.h"
@@ -20,81 +22,6 @@
 #include "types/RefrInteraction.h"
 #include "types/bhkUtilFunctions.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14073cd00_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14073cd00_target_2 {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14073cd00_target_2) == 0x30, "Struct_14073cd00_target_2 layout");
-}
-
-namespace {
-// Struct_14073d430_targetRefr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14073d430_targetRefr_2 {
-    unsigned char _pad_0[0x38];
-    unsigned char animationGraphHolder[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14073d430_targetRefr_2) == 0x40, "Struct_14073d430_targetRefr_2 layout");
-}
-
-namespace {
-// Struct_14073cb60_targetPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14073cb60_targetPtr {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14073cb60_targetPtr) == 0x2C, "Struct_14073cb60_targetPtr layout");
-}
-
-namespace {
-// Struct_14073cd00_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14073cd00_refA {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14073cd00_refA) == 0xC, "Struct_14073cd00_refA layout");
-}
-
-namespace {
-// Struct_14073cd00_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14073cd00_v12 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14073cd00_v12) == 0xC, "Struct_14073cd00_v12 layout");
-}
-
-namespace {
-// Struct_14073cf80_auxPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14073cf80_auxPtr {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14073cf80_auxPtr) == 0x2C, "Struct_14073cf80_auxPtr layout");
-}
-
-namespace {
-// Struct_14073d090_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14073d090_obj {
-    char* unk00;                        // 00
-    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14073d090_obj) == 0x10, "Struct_14073d090_obj layout");
-}
-
-namespace {
-// Struct_14073d300_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14073d300_holder {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14073d300_holder) == 0x2C, "Struct_14073d300_holder layout");
-}
 
 namespace {
 // Struct_14073cd00_target: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -118,43 +45,6 @@ struct Struct_14073d090_unk38 {
 static_assert(sizeof(Struct_14073d090_unk38) == 0x18, "Struct_14073d090_unk38 layout");
 }
 
-namespace {
-// Struct_14073d300_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14073d300_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14073d300_unk20) == 0x10, "Struct_14073d300_unk20 layout");
-}
-
-namespace {
-// Struct_14073d430_targetRefr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14073d430_targetRefr {
-    unsigned char _pad_0[0xC8];
-    unsigned int stateFlags;  // C8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14073d430_targetRefr) == 0xCC, "Struct_14073d430_targetRefr layout");
-}
-
-namespace {
-// Struct_14073d930_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14073d930_actor {
-    unsigned char _pad_0[0x40];
-    void* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14073d930_actor) == 0x48, "Struct_14073d930_actor layout");
-}
-
-namespace {
-// Struct_14073cd00_mountNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14073cd00_mountNode {
-    unsigned char _pad_0[0x20];
-    unsigned char refBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char refCount[0x10];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    char* graphHolder;                        // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14073cd00_mountNode) == 0x40, "Struct_14073cd00_mountNode layout");
-}
 struct PlayerCharacter;
 
 // Opaque_14073cd00_graph2: an object the code only passes on; src: SHAPE (class not known)
@@ -182,18 +72,6 @@ struct Struct_14073d090_actorRefr {
     Struct_14073d090_unk38* animGraphHolder;      // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073d090_actorRefr) == 0x40, "Struct_14073d090_actorRefr layout");
-}
-
-namespace {
-// Struct_14073d300_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14073d300_obj {
-    unsigned char _pad_0[0x20];
-    Struct_14073d300_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0xA0];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int stateFlags;                 // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-};
-static_assert(sizeof(Struct_14073d300_obj) == 0xD0, "Struct_14073d300_obj layout");
 }
 
 struct BSStringPool__Entry;
@@ -374,7 +252,7 @@ unsigned int MountInteraction::IsMountTargetValid() {
 unsigned int MountInteraction::BeginInteractionImpl(char* callbackObj /* src: GUESS (low) */, char flag /* src: GUESS (medium) */) {
     SKD_FN(14073cb60);
     unsigned int result = 2;  // src: GUESS (medium) -- return status 0/1/2
-    Struct_14073cb60_targetPtr* targetPtr = 0;  // src: GUESS (medium) -- smart pointer from targetRefr handle
+    Actor* targetPtr = 0;  // src: GUESS (medium) -- smart pointer from targetRefr handle
     MountInteraction* refrCopy = 0;  // src: GUESS (low) -- ref-counted copy of this
     long long holder[6];  // src: GUESS (low) -- scratch ref holder
     Actor* auxPtr = 0;  // src: GUESS (low) -- second smart pointer from ::RefrInteraction_GetTargetAsActor
@@ -414,8 +292,8 @@ unsigned int MountInteraction::BeginInteractionImpl(char* callbackObj /* src: GU
             (*(void (**)(char*))(*(char**)releasee + 8))(releasee);
     }
     if (targetPtr) {
-        char* releasee = (char*)&targetPtr->handleRefObject;  // src: GUESS (low) -- sub-object released via vtbl slot 1
-        if (((_InterlockedExchangeAdd((volatile long*)&targetPtr->refCount, -1) - 1) & 0x3FF) == 0)
+        char* releasee = (char*)&static_cast<BSHandleRefObject&>(*targetPtr);  // src: GUESS (low) -- sub-object released via vtbl slot 1
+        if (((_InterlockedExchangeAdd((volatile long*)&targetPtr->_refCount, -1) - 1) & 0x3FF) == 0)
             (*(void (**)(char*))(*(char**)releasee + 8))(releasee);
     }
     return result;
@@ -426,8 +304,8 @@ unsigned int MountInteraction::BeginInteractionImpl(char* callbackObj /* src: GU
 unsigned int MountInteraction::EndInteractionImpl(char* callback /* src: GUESS (low) */, char keepAnims /* src: GUESS (low) */) {
     SKD_FN(14073cd00);
     unsigned char postStepRan = 0;  // src: GUESS (medium) (returned as result)
-    Struct_14073cd00_mountNode* mountNode = 0;  // src: GUESS (low) (out of ::RefrInteraction_GetTargetAsActor)
-    Struct_14073cd00_refA* refA = 0;  // src: GUESS (low) (released via InterlockedExchangeAdd)
+    Actor* mountNode = 0;  // src: GUESS (low) (out of ::RefrInteraction_GetTargetAsActor)
+    CountedObject* refA = 0;  // src: GUESS (low) (released via InterlockedExchangeAdd)
     BSAnimationGraphManager* refB = 0;  // src: GUESS (low) (released via InterlockedExchangeAdd)
     char* varNameStr[1];  // src: GUESS (low)
     char* varNameInt[1];  // src: GUESS (low)
@@ -450,7 +328,7 @@ unsigned int MountInteraction::EndInteractionImpl(char* callback /* src: GUESS (
     if (targetPtr && this->GetTargetAsActor((void**)&mountNode)) {
         refB = 0;
         refA = 0;
-        if ((*(bool (**)(void*, char**))(mountNode->graphHolder + 0x10))(&mountNode->graphHolder, (char**)&refB)) {
+        if ((*(bool (**)(void*, char**))((*(char **)&static_cast<IAnimationGraphManagerHolder&>(*mountNode)) + 0x10))((char **)&static_cast<IAnimationGraphManagerHolder&>(*mountNode), (char**)&refB)) {
             if ((*(bool (**)(void*, char**))(target->graphHolder + 0x10))(&target->graphHolder, (char**)&refA)) {
                 listSlot = &this->copyOnMountChannelA;
                 BSAnimationGraphManager_RemoveDependentManager(refB, &refA, &this->copyOnMountChannelA);
@@ -460,7 +338,7 @@ unsigned int MountInteraction::EndInteractionImpl(char* callback /* src: GUESS (
                     if (count) {
                         remaining = count;
                         do {
-                            Struct_14073cd00_v12* heldObj = (Struct_14073cd00_v12*)*(char**)cursor;  // src: GUESS (confidence: low)
+                            CountedObject* heldObj = (CountedObject*)*(char**)cursor;  // src: GUESS (confidence: low)
                             if (heldObj && _InterlockedExchangeAdd((volatile long*)&heldObj->refCount, -1) == 1)
                                 ((PolymorphicObject*)heldObj)->DeletingDtor(1);
                             cursor += 8;
@@ -510,12 +388,12 @@ unsigned int MountInteraction::EndInteractionImpl(char* callback /* src: GUESS (
         }
     }
     if (mountNode) {
-        base = (NiRefObject*)&mountNode->refBase;
-        if ((_InterlockedDecrement((volatile long*)&mountNode->refCount) & 0x3FF) == 0)
+        base = (NiRefObject*)&static_cast<BSHandleRefObject&>(*mountNode);
+        if ((_InterlockedDecrement((volatile long*)&mountNode->_refCount) & 0x3FF) == 0)
             base->DeleteThis();
         target = (Struct_14073cd00_target*)targetPtr;
     }
-    if (target && (_InterlockedDecrement((volatile long*)((Struct_14073cd00_target_2*)target)->refCount) & 0x3FF) == 0)
+    if (target && (_InterlockedDecrement((volatile long*)&((TESObjectREFR*)target)->_refCount) & 0x3FF) == 0)
         ((NiRefObject*)&target->refBase)->DeleteThis();
     return (unsigned int)(bool)(postStepRan != 0);
 }
@@ -528,7 +406,7 @@ unsigned MountInteraction::ProcessMountRequest() {
     long neg = -1;  // src: GUESS (high) decrement operand for _InterlockedExchangeAdd
     TESObjectREFR* targetPtr = 0;  // src: GUESS (low) smart pointer fetched from targetRefr handle
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->targetRefr, (char**)&targetPtr);
-    Struct_14073cf80_auxPtr* auxPtr = 0;  // src: GUESS (low) second ref-counted object from ::RefrInteraction_GetTargetAsActor
+    TESObjectREFR* auxPtr = 0;  // src: GUESS (low) second ref-counted object from ::RefrInteraction_GetTargetAsActor
     if (targetPtr && this->GetTargetAsActor((void**)&auxPtr)) {
         if (::RefrInteraction_GetTargetHas3D(this)) {
             result = MountInteraction_SyncWithMount(this, (char**)&targetPtr, (char**)&auxPtr);
@@ -545,8 +423,8 @@ unsigned MountInteraction::ProcessMountRequest() {
         }
     }
     if (auxPtr) {
-        char* obj = (char*)&auxPtr->handleRefObject;  // src: GUESS (medium) embedded object at +0x20
-        long prev = _InterlockedExchangeAdd((volatile long*)&auxPtr->refCount, neg);  // src: GUESS (medium) refcount before decrement
+        char* obj = (char*)&static_cast<BSHandleRefObject&>(*auxPtr);  // src: GUESS (medium) embedded object at +0x20
+        long prev = _InterlockedExchangeAdd((volatile long*)&auxPtr->_refCount, neg);  // src: GUESS (medium) refcount before decrement
         if (((prev - 1) & 0x3ff) == 0)
             (*(void (**)(void*))(*(char**)obj + 8))(obj);
     }
@@ -591,7 +469,7 @@ unsigned int MountInteraction::DesyncImpl(bool skipRefresh /* src: GUESS (medium
                             if (count) {
                                 size_t remaining = count;  // src: GUESS (low)
                                 do {
-                                    Struct_14073d090_obj* obj = (Struct_14073d090_obj*)*handles;  // src: GUESS (low)
+                                    CountedObject* obj = (CountedObject*)*handles;  // src: GUESS (low)
                                     if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                                         ((PolymorphicObject*)obj)->DeletingDtor(1);
                                     ++handles;
@@ -640,12 +518,12 @@ unsigned MountInteraction::Process() {
     SKD_FN(14073d300);
     unsigned result = 2;  // src: GUESS (medium) status code returned to caller
     unsigned targetHandle = this->targetRefr;  // src: GUESS (high) handle read from targetRefr
-    Struct_14073d300_obj* target = 0;  // src: GUESS (medium) object resolved from the handle
+    Actor* target = 0;  // src: GUESS (medium) object resolved from the handle
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&targetHandle, (char**)&target);
-    Struct_14073d300_holder* holder = 0;  // src: GUESS (medium) second ref-counted object filled by ::RefrInteraction_GetTargetAsActor
-    Struct_14073d300_obj* obj = target;  // src: GUESS (medium) working copy of target
+    TESObjectREFR* holder = 0;  // src: GUESS (medium) second ref-counted object filled by ::RefrInteraction_GetTargetAsActor
+    Actor* obj = target;  // src: GUESS (medium) working copy of target
     if (target && (int)Actor_GetProcessLevel_af250((char*)target) <= 1 && this->GetTargetAsActor((void**)&holder)) {
-        if ((((obj->stateFlags) & 0x3C000) - 0xC000) & 0xFFFEFFFF) {
+        if ((((obj->actorState1.lifeState) & 0x3C000) - 0xC000) & 0xFFFEFFFF) {
             MountInteraction* selfRef = this;  // src: GUESS (medium) temporary ref to this
             _InterlockedIncrement(&this->_refCount);
             RefrInteraction_EndInteraction((long long*)&selfRef, 2);
@@ -659,15 +537,15 @@ unsigned MountInteraction::Process() {
         }
     }
     if (holder) {
-        NiRefObject* holderInner = (NiRefObject*)&holder->handleRefObject;  // src: GUESS (medium) embedded object of holder
+        NiRefObject* holderInner = (NiRefObject*)&static_cast<BSHandleRefObject&>(*holder);  // src: GUESS (medium) embedded object of holder
         // release holder's embedded ref; destroy on last release
-        if (((_InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) - 1) & 0x3FF) == 0)
+        if (((_InterlockedExchangeAdd((volatile long*)&holder->_refCount, -1) - 1) & 0x3FF) == 0)
             holderInner->DeleteThis();
         obj = target;
     }
     // release the final ref on obj; destroy on last release
-    if (obj && ((_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1) & 0x3FF) == 0)
-        ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
+    if (obj && ((_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) - 1) & 0x3FF) == 0)
+        ((NiRefObject*)&static_cast<BSHandleRefObject&>(*obj))->DeleteThis();
     return result;
 }
 
@@ -675,7 +553,7 @@ unsigned MountInteraction::Process() {
 // sub_14073d430: refresh mounted-weapon anim flags on the actor's anim graph (ref-guarded, returns char)
 char MountInteraction::UpdateMountedWeaponAnimVars() {
     SKD_FN(14073d430);
-    Struct_14073d430_targetRefr* targetRefr = 0;  // src: GUESS (medium) resolved from this->targetRefr handle
+    Actor* targetRefr = 0;  // src: GUESS (medium) resolved from this->targetRefr handle
     Actor* rider = 0;  // src: GUESS (low) actor returned by ::RefrInteraction_GetTargetAsActor
     unsigned collisionLayer = 0;  // src: GUESS (low) low half-word read from collision info
     unsigned collisionOut = 0;  // src: GUESS (low) out-param for sub_140690be0
@@ -704,14 +582,14 @@ char MountInteraction::UpdateMountedWeaponAnimVars() {
         NiAVObject* weaponNode = ((TESObjectREFR*)targetRefr)->Get3D1(0);  // src: GUESS (medium) node from vfunc 0x378
         if (weaponNode && collisionLayer)
             bhkUtilFunctions::SetLayerAndGroup(weaponNode, 0x21, collisionLayer);
-        if ((targetRefr->stateFlags & 0x2c000) != 0) {
+        if ((targetRefr->actorState1.lifeState & 0x2c000) != 0) {
             BSFixedString_ctor_b0f90(&boolVarName, "bWantMountedWeaponAnims");
-            IAnimationGraphManagerHolder_SetGraphVariableBool(((Struct_14073d430_targetRefr_2*)targetRefr)->animationGraphHolder, &boolVarName, 1);
+            IAnimationGraphManagerHolder_SetGraphVariableBool(&static_cast<IAnimationGraphManagerHolder&>(*(targetRefr)), &boolVarName, 1);
             BSFixedString_Release((clib::BSFixedString*)&boolVarName);
             if (rider) {
                 BSFixedString_ctor_b0f90(&intVarName, "iWantMountedWeaponAnims");
                 char hasMount = Actor_IsHorse(rider);  // src: GUESS (low) mount check result
-                IAnimationGraphManagerHolder_SetGraphVariableInt(((Struct_14073d430_targetRefr_2*)targetRefr)->animationGraphHolder, &intVarName, 2 - (unsigned)(hasMount != 0));
+                IAnimationGraphManagerHolder_SetGraphVariableInt(&static_cast<IAnimationGraphManagerHolder&>(*(targetRefr)), &intVarName, 2 - (unsigned)(hasMount != 0));
                 BSFixedString_Release((clib::BSFixedString*)&intVarName);
             }
         }
@@ -758,7 +636,7 @@ char MountInteraction::BeginMountState() {
             if (!Actor_DoesFly(actor)) {
                 if (!TESObjectREFR_IsAnOwner((long long)actor, (long long*)refr, 1, 0)) {
                     TESObjectREFR* actorBase = (TESObjectREFR*)actor;  // src: GUESS (low)
-                    TESObjectWEAP* baseForm = (TESObjectWEAP*)((Struct_14073d930_actor*)actor)->baseForm;  // src: GUESS (low) (base form at +0x40)
+                    TESObjectWEAP* baseForm = (TESObjectWEAP*)((TESObjectREFR*)actor)->data.objectReference;  // src: GUESS (low) (base form at +0x40)
                     TESForm* owner = TESObjectREFR_GetOwner(actor);  // src: GUESS (low)
                     Actor_StealAlarm(refr, actorBase, baseForm, 1, 0, owner, 0);  // src: GUESS (low)
                 }

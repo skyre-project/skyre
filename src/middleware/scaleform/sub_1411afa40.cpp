@@ -5,20 +5,6 @@
 #include "global_names.h"
 
 namespace {
-// Struct_1411afa40_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411afa40_a2 {
-    unsigned short year;               // 00  src: GUESS (medium)
-    unsigned char month;                // 02  src: GUESS (medium)
-    unsigned char day;                // 03  src: GUESS (medium)
-    unsigned char hour;                // 04  src: GUESS (medium)
-    unsigned char minute;                // 05  src: GUESS (medium)
-    unsigned char second;                // 06  src: GUESS (medium)
-    unsigned char _pad_7[0x1];
-};
-static_assert(sizeof(Struct_1411afa40_a2) == 0x8, "Struct_1411afa40_a2 layout");
-}
-
-namespace {
 // Struct_1411afa40_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411afa40_v9 {
     unsigned char yearHigh;                // 00  src: GUESS (medium)
@@ -40,7 +26,7 @@ extern "C" void png_calculate_crc(char* self, const unsigned char*, unsigned);  
 extern "C" void png_reset_crc(png_struct* self);  // 141197330
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_1411afa40(png_struct* readContext /* src: GUESS (medium) */, Struct_1411afa40_a2* modTime /* src: GUESS (medium) */) {
+extern "C" long long sub_1411afa40(png_struct* readContext /* src: GUESS (medium) */, png_time* modTime /* src: GUESS (medium) */) {
     unsigned char unk02 = modTime->month;
     if ((unsigned char)(unk02 - 1) > 0xB)
         return png_warning_a16f0((char*)readContext, str_InvalidTimeSpecifiedForTIMEChunk);

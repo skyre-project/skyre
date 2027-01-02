@@ -3,6 +3,7 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with RaceSexMenu.cpp.
 #include "polymorphic_object.h"
 #include "types/BSLightingShaderMaterialBase.h"
+#include "types/_nested.h"
 #include "types/BSLightingShaderMaterialFacegen.h"
 #include "types/BSAnimationGraphManager.h"
 #include "types/Struct_14075ceb0.h"
@@ -314,13 +315,10 @@ static_assert(sizeof(Struct_14096ca90_entry) == 0x38, "Struct_14096ca90_entry la
 }
 
 namespace {
-struct Struct_14096d6d0_colors;
-}
-namespace {
 // Struct_14096ca90_raceSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14096ca90_raceSlot {
     unsigned char _pad_0[0xB0];
-    Struct_14096d6d0_colors* entryList;  // B0  src: GUESS (low)
+    clib::BSTArray<void>* entryList;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14096ca90_raceSlot) == 0xB8, "Struct_14096ca90_raceSlot layout");
 }
@@ -336,17 +334,6 @@ static_assert(sizeof(Struct_14096d6d0_arr) == 0x18, "Struct_14096d6d0_arr layout
 }
 
 namespace {
-// Struct_14096d6d0_colors: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14096d6d0_colors {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14096d6d0_colors) == 0x18, "Struct_14096d6d0_colors layout");
-}
-
-namespace {
 // Struct_14096d6d0_fd2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14096d6d0_fd2 {
     unsigned char _pad_0[0xB8];
@@ -355,16 +342,6 @@ struct Struct_14096d6d0_fd2 {
 static_assert(sizeof(Struct_14096d6d0_fd2) == 0xC0, "Struct_14096d6d0_fd2 layout");
 }
 
-namespace {
-// Struct_14096d6d0_lst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14096d6d0_lst {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14096d6d0_lst) == 0x18, "Struct_14096d6d0_lst layout");
-}
 struct Provider;
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 struct BSStringPool__Entry;
@@ -1191,10 +1168,10 @@ void* RaceSexMenu::InitOptionSliderEntry(unsigned int slot /* src: GUESS (medium
     long long slotIdx = (int)reinterpret_cast<int (*)(char*)>(&Actor_GetSex)((char*)(g_pPlayer));  // src: GUESS (low)
     Struct_14096ca90_raceSlot* raceSlot = (Struct_14096ca90_raceSlot*)*(char**)&((TESRace*)raceData)->faceRelatedData[slotIdx];  // src: GUESS (medium)
     if (raceSlot) {
-        Struct_14096d6d0_colors* entryList = raceSlot->entryList;  // src: GUESS (medium)
+        clib::BSTArray<void>* entryList = raceSlot->entryList;  // src: GUESS (medium)
         if (entryList) {
-            if (slot < entryList->count) {
-                Struct_14096ca90_entry* entry = (Struct_14096ca90_entry*)((char**)entryList->entries)[slot64];  // src: GUESS (medium)
+            if (slot < entryList->size) {
+                Struct_14096ca90_entry* entry = (Struct_14096ca90_entry*)((char**)entryList->data)[slot64];  // src: GUESS (medium)
                 if (entry) {
                     TESNPC* tintState = (TESNPC*)(((unsigned long long (*)(char* player /* src: GUESS (medium) */))Actor_GetActorBase)((char*)(g_pPlayer)));  // src: GUESS (low)
                     tintState->SetHeadRelatedData((BGSColorForm*)entry);
@@ -1550,14 +1527,14 @@ have_npc:
                 else
                     fl >>= 2;
                 if ((~fl & 1) && BGSHeadPart_TestFlags((char*)hp)) {
-                    Struct_14096d6d0_lst* lst = (Struct_14096d6d0_lst*)tbl[(*(int*)&hp->type)];
+                    clib::BSTArray<void>* lst = (clib::BSTArray<void>*)tbl[(*(int*)&hp->type)];
                     Functor fn;
                     fn.vtbl = vtbl_1417e16e8;
                     fn.arr = lst;
-                    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&lst->count, &fn, lst->capacity, 8);
+                    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&lst->size, &fn, lst->capacity, 8);
                     fn.vtbl = vtbl_1417e1408;
                     if (idx != 0xffffffff)
-                        ((char**)lst->entries)[idx] = (char*)hp;
+                        ((char**)lst->data)[idx] = (char*)hp;
                 }
             }
             ++it;
@@ -1756,18 +1733,18 @@ have_npc:
                 }
             }
             Struct_14096d6d0_fd* fd = (Struct_14096d6d0_fd*)*(char**)(((char*)race) + sexIdx * 8 + 0x4a8);
-            Struct_14096d6d0_colors* colors = (Struct_14096d6d0_colors*)(fd ? fd->hairColors : 0);
+            clib::BSTArray<void>* colors = (clib::BSTArray<void>*)(fd ? fd->hairColors : 0);
             if (colors) {
                 unsigned i = 0;
-                unsigned n = colors->count;
+                unsigned n = colors->size;
                 do {
                     if (i >= n)
                         break;
-                    if (((char**)colors->entries)[i] == col)
+                    if (((char**)colors->data)[i] == col)
                         cur = (float)(unsigned long long)i;
                     ++i;
                 } while (cur == 0.0f);
-                unsigned cnt = colors->count;
+                unsigned cnt = colors->size;
                 Fill(rec, 0x100, 5, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMHairColorPresets)->settingText, 0, slot, 0, 0, "ChangeHairColorPreset", 0.0f,
                      (float)(unsigned long long)(unsigned)(cnt - 1), cur, 1.0f);
                 Add_14096d6d0((char*)this, rec);

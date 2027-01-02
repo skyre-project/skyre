@@ -3,15 +3,7 @@
 // sub_141424930: parses "items" array and populates target structure or reports error
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141424930_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141424930_a1 {
-    unsigned char _pad_0[0x23028];
-    char* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141424930_a1) == 0x23030, "Struct_141424930_a1 layout");
-}
+#include "types/bnet__Request.h"
 
 namespace {
 // Struct_141424930_a3: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
@@ -96,7 +88,7 @@ struct ErrBuf {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void** sub_141424930(Struct_141424930_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_141424930_a3* object /* src: GUESS (low) */) {
+extern "C" void** sub_141424930(bnet__Request* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_141424930_a3* object /* src: GUESS (low) */) {
     void* curOut = out;
     OnResponse_24d00(self, (char*)object);
     unsigned long long resultCode = bnet_ResultFromCoreError(object->status, object->code, object->context);

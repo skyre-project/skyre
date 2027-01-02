@@ -3,6 +3,7 @@
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
 #include "types/CombatPathingRequestInstances.h"
+#include "engine_views.h"
 #include "types/Actor.h"
 #include "types/CombatPathingRequestGeneric.h"
 #include "types/MemoryManager.h"
@@ -17,15 +18,6 @@
 #include "types/CombatPathT_Generic_ReturnToCombatArea_Standard_Location.h"
 #include "types/NiRefObject.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1408c0740_srcRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c0740_srcRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c0740_srcRef) == 0xC, "Struct_1408c0740_srcRef layout");
-}
 
 namespace {
 // Struct_1408c0740_newReq: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -59,7 +51,7 @@ struct Struct_1408c0740_src {
     unsigned int unk12C;                // 12C
     unsigned int unk130;                // 130
     unsigned char _pad_134[0x4];
-    Struct_1408c0740_srcRef* ref;    // 138  src: GUESS (low)
+    CountedObject* ref;    // 138  src: GUESS (low)
     unsigned int unk140;                // 140
     unsigned int unk144;                // 144
     unsigned int unk148;                // 148
@@ -231,7 +223,7 @@ void* CombatPathT_Generic_ReturnToCombatArea_Standard_Location::CloneCombatPathi
     CombatPathingRequest* alloc;  // src: GUESS (medium) [retyped alloc -> CombatPathingRequest: GUESS (confidence: medium), read off the code]
     Struct_1408c0740_newReq* newReq;  // src: GUESS (medium)
     Struct_1408c0740_src* src;  // src: GUESS (medium)
-    Struct_1408c0740_srcRef* srcRef;  // src: GUESS (medium)
+    CountedObject* srcRef;  // src: GUESS (medium)
     char* oldReq;  // src: GUESS (medium)
     alloc = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x160, 0, 0);
     newReq = (Struct_1408c0740_newReq*)alloc;

@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/hkMemoryRouter.h"
+#include "types/ahkpWorld.h"
 #include "types/hkpCharacterRigidBody.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/hkMemoryAllocator.h"
@@ -33,15 +34,6 @@ struct Struct_1410df430_body {
     void* unk90;                        // 90
 };
 static_assert(sizeof(Struct_1410df430_body) == 0x98, "Struct_1410df430_body layout");
-}
-
-namespace {
-// Struct_1410df090_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410df090_base {
-    unsigned char _pad_0[0x430];
-    void* userData;  // 430  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410df090_base) == 0x438, "Struct_1410df090_base layout");
 }
 
 namespace {
@@ -171,7 +163,7 @@ void** bhkCharacterRigidBody::Destruct() {
     SKD_FN(1410df090);
     // Vtable is reset to this class's table before any sub-object is released.
     *((void**)this) = bhkCharacterRigidBody_vftable;
-    Struct_1410df090_base* base = (Struct_1410df090_base*)((char* (*)(void**))bhkCharacterRigidBody_vftable_slot39)((void**)this);  // src: GUESS (low) (result of indirect call, base object)
+    ahkpWorld* base = (ahkpWorld*)((char* (*)(void**))bhkCharacterRigidBody_vftable_slot39)((void**)this);  // src: GUESS (low) (result of indirect call, base object)
     if (base) {
         char* member430 = (char*)base->userData;  // src: GUESS (low) (sub-object at +0x430)
         if (member430)

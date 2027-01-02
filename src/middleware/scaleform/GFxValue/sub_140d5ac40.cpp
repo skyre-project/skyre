@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Destructor: resets vtables, releases owned members via MM free (vfn +0x60), tail-calls base dtor sub_140d30720.
 #include "types/GASMovieClipObject.h"
+#include "types/GASStringNode.h"
 #include "types/GFxMovieDefRootNode.h"
 #include "types/Struct_140d66970.h"
 #include "types/GMemoryHeap.h"
@@ -22,15 +23,6 @@ struct Struct_140d5ac40_unk00 {
     void* prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5ac40_unk00) == 0x10, "Struct_140d5ac40_unk00 layout");
-}
-
-namespace {
-// Struct_140d5ac40_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d5ac40_v9 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d5ac40_v9) == 0x14, "Struct_140d5ac40_v9 layout");
 }
 
 struct Obj;
@@ -100,8 +92,8 @@ LABEL_9: {
     {
         Struct_140d66970* userData = (Struct_140d66970*)self->pUserData;
         if (userData) {
-            Struct_140d5ac40_v9* unk00 = (Struct_140d5ac40_v9*)userData->unk00;
-            if (--unk00->refCount == 0)
+            GASStringNode* unk00 = (GASStringNode*)userData->unk00;
+            if (--unk00->RefCount == 0)
                 GASStringNode_ReleaseNode((Obj*)unk00);
             MMFree(userData);
         }

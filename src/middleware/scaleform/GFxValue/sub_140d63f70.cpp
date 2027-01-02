@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d63f70: if table entry at (a3 + vtbl[0xA8]) is active, dispatch vtbl[0x210] with a 16-byte record unless state == 1; returns 1
 #include "types/GFxSprite.h"
+#include "types/GFxMovieRoot.h"
 #include "types/GFxASCharacter.h"
 #include <windows.h>
 
@@ -29,16 +30,6 @@ struct Struct_140d63f70_movieRoot_el {
 };
 }
 
-namespace {
-// Struct_140d63f70_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d63f70_v8 {
-    unsigned char _pad_0[0x25E0];
-    unsigned int flags;  // 25E0  src: GUESS (medium)
-    unsigned char _pad_25E4[0x4];
-};
-static_assert(sizeof(Struct_140d63f70_v8) == 0x25E8, "Struct_140d63f70_v8 layout");
-}
-
 extern "C" char GFxSprite_ActsAsButton(char* self);  // 140d5b700
 
 namespace {
@@ -55,8 +46,8 @@ extern "C" char sub_140d63f70(GFxSprite* self, GFxASCharacter* newFocusCh, unsig
         char* movieRoot = ((char* (*)(char*))self->vtbl->vf15)((char*)self);
         unsigned long long idx = ((Struct_140d63f70_movieRoot*)((char*)movieRoot + (unsigned long long)controllerIdx))->focusGroupIndex;
         if (*(char*)&((Struct_140d63f70_movieRoot_el*)((Struct_140d63f70_movieRoot_h*)movieRoot)->focusGroups)[idx].isFocusRectShown) {
-            Struct_140d63f70_v8* lockedRoot = (Struct_140d63f70_v8*)((char* (*)(char*))self->vtbl->vf15)((char*)self);
-            unsigned int w = lockedRoot->flags;
+            GFxMovieRoot* lockedRoot = (GFxMovieRoot*)((char* (*)(char*))self->vtbl->vf15)((char*)self);
+            unsigned int w = lockedRoot->Flags;
             int focusRectMode = (w >> 0x1C) & 3;
             if (focusRectMode == 3)
                 focusRectMode = -1;

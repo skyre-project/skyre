@@ -1,18 +1,10 @@
 // name: CleanupStaticEntryTable  // src: GUESS (confidence: low) (releases refcounted entries in global table, frees table, resets count, then runs two teardown calls)
 // Releases the refcounted entry table at DAT_143245540 (count DAT_143245550), then tears down the table.
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14179d400_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14179d400_obj {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14179d400_obj) == 0x2C, "Struct_14179d400_obj layout");
-}
 
 extern "C" char* DAT_143245540;
 extern "C" unsigned int DAT_143245550;
@@ -29,10 +21,10 @@ extern "C" void sub_14179d400() throw(...) {
     char* e = p;
     unsigned int i = n;
     do {
-      Struct_14179d400_obj* obj = (Struct_14179d400_obj*)*(char**)e;
+      TESObjectREFR* obj = (TESObjectREFR*)*(char**)e;
       if (obj) {
-        char* o = (char*)&obj->handleRefObject;
-        long r = _InterlockedDecrement((volatile long*)&obj->refCount);
+        char* o = (char*)&static_cast<BSHandleRefObject&>(*obj);
+        long r = _InterlockedDecrement((volatile long*)&obj->_refCount);
         if ((r & 0x3FF) == 0)
           ((NiRefObject*)o)->DeleteThis();
       }

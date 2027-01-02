@@ -2,18 +2,10 @@
 // sub_14052e550: cloned from sub_1407c5fb0 (same instruction shape; address references re-pointed by shapeclone.py)
 // BSTArray append-with-addref: reserve capacity in a2 for a1's elements, then copy and IncRef each.
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14052e550_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14052e550_elem {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14052e550_elem) == 0x10, "Struct_14052e550_elem layout");
-}
 
 namespace {
 // Struct_14052e550_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -72,7 +64,7 @@ extern "C" char sub_14052e550(clib::BSTArray<void>* srcArr /* src: GUESS (low) *
                 slot->heldRef = *cur;
                 Opaque_14052e550_elem* elem = (Opaque_14052e550_elem*)*cur;  // src: GUESS (medium) element being appended
                 if (elem)
-                    _InterlockedIncrement((volatile long*)((Struct_14052e550_elem*)elem)->refCount);  // AddRef on element
+                    _InterlockedIncrement((volatile long*)&((CountedObject*)elem)->refCount);  // AddRef on element
                 slot->heldRef = elem;
             }
         }

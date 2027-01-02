@@ -1,6 +1,7 @@
 // name: BSPlatform::BNet::ContentQuery::ContentQuery  // src: GUESS (confidence: medium) (constructs a user content query state object with callback, arrays, and description string)
 // sub_1412c0fe0: constructs a user content query state object with callback, arrays, and description string
 #include <stdint.h>
+#include "types/std__function.h"
 
 namespace {
 // Struct_1412c0fe0_arr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -39,15 +40,6 @@ static_assert(sizeof(Struct_1412c0fe0_a1) == 0x98, "Struct_1412c0fe0_a1 layout")
 }
 
 namespace {
-// Struct_1412c0fe0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412c0fe0_a2 {
-    unsigned char _pad_0[0x38];
-    void* impl;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1412c0fe0_a2) == 0x40, "Struct_1412c0fe0_a2 layout");
-}
-
-namespace {
 struct BSStr {
     char* data;
     uint16_t len;
@@ -60,7 +52,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 
 }  // namespace
-extern "C" char* sub_1412c0fe0(Struct_1412c0fe0_a1* self /* src: GUESS (low) */, Struct_1412c0fe0_a2* source /* src: GUESS (low) */, int kind /* src: GUESS (low) */, uint64_t timestamp /* src: GUESS (low) */, const char* src /* src: GUESS (medium) */) {
+extern "C" char* sub_1412c0fe0(Struct_1412c0fe0_a1* self /* src: GUESS (low) */, std__function* source /* src: GUESS (low) */, int kind /* src: GUESS (low) */, uint64_t timestamp /* src: GUESS (low) */, const char* src /* src: GUESS (medium) */) {
     self->impl = nullptr;
     void* impl = source->impl;
     if (impl) {

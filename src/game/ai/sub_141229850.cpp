@@ -1,6 +1,7 @@
 // name: `anonymous namespace'::ReadBezierCurve  // src: FO4_PDB (?ReadBezierCurve@?A0x22d6a4a4@@YAXAEAVBSPathingStreamRead@@AEAVBSBezierCurve@@@Z, matched within its source file (tools: small pool), confidence: medium: score 15.1, gap 12.1)
 // sub_141229850: enumerates a1 via vfuncs into a scrap array of 12-byte records, then copies results to a2.
 #include "types/PathingStreamLoadGame.h"
+#include "types/CurveSampler.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
@@ -14,8 +15,6 @@ struct Struct_141229850_rec {
 static_assert(sizeof(Struct_141229850_rec) == 0x10, "Struct_141229850_rec layout");
 }
 
-// Opaque_141229850_dest: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141229850_dest;
 struct ScrapArray;
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
@@ -25,7 +24,7 @@ extern "C" void CurveSampler_ResampleWithArcLength(void* a, void* b, unsigned in
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
 
-extern "C" void sub_141229850(PathingStreamLoadGame* self /* src: GUESS (medium) */, Opaque_141229850_dest* dest /* src: GUESS (low) */) {
+extern "C" void sub_141229850(PathingStreamLoadGame* self /* src: GUESS (medium) */, CurveSampler* dest /* src: GUESS (low) */) {
     unsigned int count = 0;  // src: GUESS (medium) vfunc out-param, record count
     self->DoRead_4(&count);
     unsigned int n = count;  // src: GUESS (medium) copy of count for the fill loop

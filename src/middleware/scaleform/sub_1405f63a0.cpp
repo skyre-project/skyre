@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Dispatches a BNet callback registration via a gated singleton check, releasing the shared-ptr control block on exit.
 #include "types/NiRefObject.h"
+#include "engine_views.h"
+#include "types/BNETRequester.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -12,24 +14,6 @@ struct Struct_140573d00_ret {
     unsigned char _pad_0[0x11F];
     signed char unk11F;  // 11F
 };
-}
-
-namespace {
-// Struct_1405f63a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f63a0_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f63a0_a1) == 0x10, "Struct_1405f63a0_a1 layout");
-}
-
-namespace {
-// Struct_1405f63a0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f63a0_r {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f63a0_r) == 0xC, "Struct_1405f63a0_r layout");
 }
 
 namespace {
@@ -64,7 +48,7 @@ __forceinline void release_ctrl(void** a6) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long sub_1405f63a0(Struct_1405f63a0_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, unsigned startOffset /* src: GUESS (low) */, unsigned byteCount /* src: GUESS (low) */, Struct_1405f63a0_a6* object /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_1405f63a0(BNETRequester* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, unsigned startOffset /* src: GUESS (low) */, unsigned byteCount /* src: GUESS (low) */, Struct_1405f63a0_a6* object /* src: GUESS (low) */) {
     if (*(char*)&((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
         void* callbackStorage[9];
         void* receiver[2];
@@ -75,15 +59,15 @@ extern "C" unsigned long long sub_1405f63a0(Struct_1405f63a0_a1* self /* src: GU
         if (result == -1) {
             BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 2);
         } else {
-            BNETRequestList_Add((char*)&self->requestList, requestCode, srcName, (void*)result);
-            Struct_1405f63a0_r* r = (Struct_1405f63a0_r*)object->controlBlock;
+            BNETRequestList_Add((char*)&self->pendingRequests, requestCode, srcName, (void*)result);
+            CountedObject* r = (CountedObject*)object->controlBlock;
             if (r) {
                 _InterlockedIncrement((volatile long*)&r->refCount);
-                r = (Struct_1405f63a0_r*)object->controlBlock;
+                r = (CountedObject*)object->controlBlock;
             }
             receiver[0] = object->receiver;
             receiver[1] = r;
-            BNETRequestList_SetCallback((char*)&self->requestList, result, receiver);
+            BNETRequestList_SetCallback((char*)&self->pendingRequests, result, receiver);
         }
         release_ctrl((void**)object);
         return result;

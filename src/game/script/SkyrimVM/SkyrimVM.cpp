@@ -2,6 +2,8 @@
 // Layout: types/SkyrimVM.h
 #include "mem_context.h"
 #include "types/TESActorLocationChangeEvent.h"
+#include "engine_views.h"
+#include "types/BSHandleRefObject.h"
 #include "types/SkyrimVM__ISendEventFilter.h"
 #include "ref_release.h"
 #include "types/TESObjectLoadedEvent.h"
@@ -187,54 +189,6 @@ struct Struct_SingleObjectRefrHandleArgument_1409df7d0_a1 {
 }
 
 namespace {
-// Struct_1409d5760_v27: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1409d5760_v27 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1409db370_eventArgs: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1409db370_eventArgs {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1409db950_event: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1409db950_event {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1409dc1f0_event: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1409dc1f0_event {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1409dd3c0_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1409dd3c0_a2 {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1409dee70_req: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1409dee70_req {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1409dfa40_cur: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1409dfa40_cur {
     unsigned char _pad_0[0x8];
@@ -258,15 +212,6 @@ struct Struct_1409d6580_holder {
     unsigned char initScriptEventSource[0x8];  // 630  src: SHAPE (embedded object: address only); name src: GUESS (medium) (the sink of this event is added to and taken from it)
 };
 static_assert(sizeof(Struct_1409d6580_holder) == 0x638, "Struct_1409d6580_holder layout");
-}
-
-namespace {
-// Struct_1409ddb90_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409ddb90_c {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409ddb90_c) == 0x10, "Struct_1409ddb90_c layout");
 }
 
 namespace {
@@ -435,16 +380,6 @@ static_assert(sizeof(Struct_1409dd8e0_params) == 0xC, "Struct_1409dd8e0_params l
 }
 
 namespace {
-// Struct_1409ddb90_p8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409ddb90_p8 {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409ddb90_p8) == 0x30, "Struct_1409ddb90_p8 layout");
-}
-
-namespace {
 // Struct_1409de370_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409de370_form {
     unsigned char _pad_0[0xDD];
@@ -454,30 +389,12 @@ static_assert(sizeof(Struct_1409de370_form) == 0xE0, "Struct_1409de370_form layo
 }
 
 namespace {
-// Struct_1409dee70_held: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409dee70_held {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409dee70_held) == 0x10, "Struct_1409dee70_held layout");
-}
-
-namespace {
 // Struct_1409df670_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409df670_unk00 {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409df670_unk00) == 0x28, "Struct_1409df670_unk00 layout");
-}
-
-namespace {
-// Struct_1409dfa40_lock: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409dfa40_lock {
-    unsigned char _pad_0[0x4];
-    unsigned char lockCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409dfa40_lock) == 0x8, "Struct_1409dfa40_lock layout");
 }
 
 namespace {
@@ -526,35 +443,6 @@ static_assert(sizeof(SkyrimVMEventSource) == 0x58, "SkyrimVMEventSource layout")
 }
 
 namespace {
-// Struct_1409d6580_refObj260: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409d6580_refObj260 {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1409d6580_refObj260) == 0x10, "Struct_1409d6580_refObj260 layout");
-}
-
-namespace {
-// Struct_1409d6580_refObj480: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409d6580_refObj480 {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1409d6580_refObj480) == 0x10, "Struct_1409d6580_refObj480 layout");
-}
-
-namespace {
-// Struct_1409db950_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409db950_target {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409db950_target) == 0x1B, "Struct_1409db950_target layout");
-}
-
-namespace {
 // Struct_1409e3d70_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e3d70_held {
     unsigned char _pad_0[0x18];
@@ -565,14 +453,6 @@ static_assert(sizeof(Struct_1409e3d70_held) == 0x1C, "Struct_1409e3d70_held layo
 
 // Opaque_1409dcc60_args: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409dcc60_args;
-
-namespace {
-// Struct_1409df670_policy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409df670_policy {
-    Struct_1409df670_unk00* unk00;  // 00
-};
-static_assert(sizeof(Struct_1409df670_policy) == 0x8, "Struct_1409df670_policy layout");
-}
 
 // Opaque_1409db8a0_adjustedPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409db8a0_adjustedPtr;
@@ -2161,7 +2041,7 @@ char* SkyrimVM::Construct() {
             if (storeRef)
                 _InterlockedIncrement((volatile long*)&storeRef->_refCount);
             *(long long*)storeSlot = (__int64)storeRef;
-            if (oldStore && _InterlockedExchangeAdd((volatile long*)&((Struct_1409d5760_v27*)oldStore)->refCount[0], -1) == 1)
+            if (oldStore && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)oldStore)->refCount)[0], -1) == 1)
                 ((PolymorphicObject*)oldStore)->DeletingDtor(1);
         }
         if (storeRef && _InterlockedExchangeAdd((volatile long*)&storeRef->_refCount, -1) == 1)
@@ -2363,7 +2243,7 @@ void SkyrimVM::Destruct() {
     SkyrimScript_Profiler_dtor_c3200((void**)&this->profiler);
     BigObj_dtor(&this->fragmentSystem);
 
-    Struct_1409d6580_refObj480* refObj480 = (Struct_1409d6580_refObj480*)this->scriptStore;  // src: GUESS (medium)
+    CountedObject* refObj480 = (CountedObject*)this->scriptStore;  // src: GUESS (medium)
     if (refObj480 && _InterlockedExchangeAdd((volatile long*)&refObj480->refCount, -1) == 1)
         ((PolymorphicObject*)refObj480)->DeletingDtor(1);
 
@@ -2375,7 +2255,7 @@ void SkyrimVM::Destruct() {
     SkyrimScript_Logger_dtor(&this->logger);
     CompiledScriptLoader_StringTable_dtor((Tbl*)this->scriptLoader.readableStringTable);
 
-    Struct_1409d6580_refObj260* refObj260 = (Struct_1409d6580_refObj260*)this->scriptLoader.scriptStore;  // src: GUESS (medium)
+    CountedObject* refObj260 = (CountedObject*)this->scriptLoader.scriptStore;  // src: GUESS (medium)
     if (refObj260 && _InterlockedExchangeAdd((volatile long*)&refObj260->refCount, -1) == 1)
         ((PolymorphicObject*)refObj260)->DeletingDtor(1);
 
@@ -2971,7 +2851,7 @@ long long SkyrimVM::ProcessEvent(TESActorLocationChangeEvent* eventArgs /* src: 
 
     BSScript__IVirtualMachine* vm = self->impl;  // src: GUESS (medium) VM pointer stored at +0x1F0
     BSScript__IObjectHandlePolicy* policy = (BSScript__IObjectHandlePolicy*)vm->GetObjectHandlePolicy1();  // src: GUESS (low) policy from VM vtbl
-    uint8_t typeId = ((Struct_1409db370_eventArgs*)(((void**)eventArgs)[0]))->formType;  // src: GUESS (medium) object type byte at +0x1A
+    uint8_t typeId = ((TESForm*)(((void**)eventArgs)[0]))->formType;  // src: GUESS (medium) object type byte at +0x1A
     // GetHandleForObject(typeId, object): retail passes the object in r8 (was dropped: a garbage handle)
     void* handle = (void*)policy->GetHandleForObject(typeId, ((void**)eventArgs)[0]);
 
@@ -3056,8 +2936,8 @@ long long SkyrimVM::ProcessEvent(TESCombatEvent* event /* src: GUESS (high) */) 
     void* policy = vm->GetObjectHandlePolicy1();  // src: GUESS (low)
     // GetHandleForObject(typeId, object): the object goes in r8 (Hex-Rays drops it)
     void* handle = ((void* (*)(void*, unsigned, void*))(*(BSScript__IObjectHandlePolicy_vtbl**)policy)->GetHandleForObject)(  // src: GUESS (medium)
-        policy, ((Struct_1409db950_event*)(((char**)event)[0]))->formType, ((char**)event)[0]);
-    Struct_1409db950_target* target = (Struct_1409db950_target*)event->targetActor;  // src: GUESS (high)
+        policy, ((TESForm*)(((char**)event)[0]))->formType, ((char**)event)[0]);
+    TESObjectREFR* target = event->targetActor;  // src: GUESS (high)
     CombatStateArgs args;  // src: GUESS (medium)
     args.vftable = vtbl_141991cf0;
     args.target = (target && target->formType == 0x3e) ? (char*)target : 0;
@@ -3164,7 +3044,7 @@ long long SkyrimVM::SendDestructionStageChangedEvent(void** event /* src: GUESS 
 
     BSScript__IVirtualMachine* vm = (self->impl);  // src: GUESS (medium)
     void* policy = vm->GetObjectHandlePolicy1();  // src: GUESS (medium)
-    uint8_t type = ((Struct_1409dc1f0_event*)event[0])->formType;  // src: GUESS (medium)
+    uint8_t type = ((TESForm*)event[0])->formType;  // src: GUESS (medium)
     // GetHandleForObject(typeId, object): retail passes the object in r8 (it was dropped: a garbage handle)
     void* handle = ((void* (*)(void*, unsigned int, void*))(*(BSScript__IObjectHandlePolicy_vtbl**)policy)->GetHandleForObject)(policy, type, event[0]);  // src: GUESS (medium)
 
@@ -3341,7 +3221,7 @@ long long SkyrimVM::SendWardHitEvent(void** event /* src: GUESS (medium) (event 
 
     BSScript__IVirtualMachine* vm = self->impl;  // src: GUESS (medium) (VM pointer stored at +0x160)
     void* hp = vm->GetObjectHandlePolicy1();  // src: GUESS (low) (manager object returned by VM slot 0x168)
-    uint8_t formType = ((Struct_1409dd3c0_a2*)(*event))->formType;  // src: GUESS (medium) (form type byte at +0x1A)
+    uint8_t formType = ((TESForm*)(*event))->formType;  // src: GUESS (medium) (form type byte at +0x1A)
     // GetHandleForObject(typeId, object): retail passes the object in r8 (it was dropped: a garbage handle)
     void* handle = ((void* (*)(void*, uint32_t, void*))(*(BSScript__IObjectHandlePolicy_vtbl**)hp)->GetHandleForObject)(hp, formType, *event);  // src: GUESS (medium) (VM handle for the hit form)
 
@@ -3452,16 +3332,16 @@ long long SkyrimVM::ProcessEvent(TESOpenCloseEvent* evt /* src: GUESS (medium) *
     OneArg h /* src: GUESS (low) */;
     h.vt = vtbl_141991b40;
     h.p8 = evt->activeRef;
-    if (h.p8) _InterlockedIncrement((volatile long*)((Struct_1409ddb90_p8*)h.p8)->refCount);
+    if (h.p8) _InterlockedIncrement((volatile long*)&((TESObjectREFR*)h.p8)->_refCount);
     h.p10 = manager3;
     BSScript__IVirtualMachine* manager4 /* src: GUESS (low) */ = self->impl;
     manager4->SendEvent((uint64_t)handle, eventName, &h);
     // Relays the event to the VM's sink chain (RelayEvent).
     SkyrimVM_RelayEvent(self, handle, eventName, &h, 0);
     if (h.p8) {
-        Struct_1409ddb90_c* c /* src: GUESS (low) */ = (Struct_1409ddb90_c*)((Struct_1409ddb90_p8*)h.p8)->handleRefObject;
-        if ((_InterlockedDecrement((volatile long*)&c->refCount) & 0x3ff) == 0)
-            ((NiRefObject*)c)->DeleteThis();
+        NiRefObject* c /* src: GUESS (low) */ = (NiRefObject*)&static_cast<BSHandleRefObject&>(*((TESObjectREFR*)h.p8));
+        if ((_InterlockedDecrement((volatile long*)&c->_refCount) & 0x3ff) == 0)
+            c->DeleteThis();
     }
     ((void (*)(void* a))BSScript_IFunctionArguments_dtor)(&h);
     return 0;
@@ -3601,7 +3481,7 @@ long long SkyrimVM::ProcessEvent(unsigned* req /* src: GUESS (low) */) {
             allocated->bindPolicy = &self->objectBindPolicy;
             allocated->eventCallback = *(void**)req;
             if (*(void**)req)
-                _InterlockedIncrement((volatile long*)&((Struct_1409dee70_req*)(*(char**)req))->refCount[0]);
+                _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)(*(char**)req))->refCount)[0]);
             allocated->objectToUnbind = 0;
             _InterlockedIncrement((volatile long*)&allocated->_refCount);
         } else {
@@ -3625,7 +3505,7 @@ long long SkyrimVM::ProcessEvent(unsigned* req /* src: GUESS (low) */) {
     dispatchArgs[0] = BSScript_ZeroFunctionArguments_vftable;
     dispatchOk = scriptSys->DispatchMethodCall2((uint64_t)handle, &keyA, &keyB, dispatchArgs, &held);
     ((void (*)(void** a /* src: GUESS (low) */))BSScript_ZeroFunctionArguments_dtor)(dispatchArgs);
-    if (held && _InterlockedExchangeAdd((volatile long*)((Struct_1409dee70_held*)held)->refCount, -1) == 1)
+    if (held && _InterlockedExchangeAdd((volatile long*)&((_A0x025735f6__EventCallbackAdapter*)held)->_refCount, -1) == 1)
         ((PolymorphicObject*)held)->DeletingDtor(1);
     *threadCounter = savedCounter;
     if (!dispatchOk) {
@@ -3696,11 +3576,11 @@ uint64_t SkyrimVM::ProcessEvent(TESSpellCastEvent* formSlot /* src: GUESS (mediu
     AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (medium)
     SkyrimVM* vm = (SkyrimVM*)self->impl;  // src: GUESS (low)
     typedef void*(__fastcall * GetPolicyFn)(void*);
-    Struct_1409df670_policy* policy = (Struct_1409df670_policy*)((BSScript__IVirtualMachine*)vm)->GetObjectHandlePolicy1();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
+    BSScript__IObjectHandlePolicy* policy = (BSScript__IObjectHandlePolicy*)((BSScript__IVirtualMachine*)vm)->GetObjectHandlePolicy1();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
 
     uint8_t formType = *(unsigned char*)&((TESObjectREFR*)(*(void**)formSlot))->formType;  // src: GUESS (medium)
     typedef void*(__fastcall * GetHandleFn)(void*, unsigned int, void*);
-    void* handle = (void*)((BSScript__IObjectHandlePolicy*)policy)->GetHandleForObject(formType, *((void**)formSlot));  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
+    void* handle = (void*)policy->GetHandleForObject(formType, *((void**)formSlot));  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
 
     SkyrimVM* sendVm = (SkyrimVM*)self->impl;  // src: GUESS (low)
     {
@@ -3766,7 +3646,7 @@ long long SkyrimVM::ProcessEvent(TESTrackedStatsEvent* event /* src: GUESS (medi
     SKD_FN(1409dfa40);
     const WholeObject<SkyrimVM, 0x148> self(this);  // called through the BSTEventSink<TESTrackedStatsEvent> part at 148
     AutoMemContext contextScope(MC_VM_SYSTEM);
-    Struct_1409dfa40_lock* lock = (Struct_1409dfa40_lock*)&self->registeredStatsEventsLock;  // src: GUESS (high) recursive lock
+    clib::BSSpinLock* lock = &self->registeredStatsEventsLock;  // src: GUESS (high) recursive lock
     BSRecursiveLock_Lock((unsigned*)lock, 0);
 
     s64 owner = (long long)self->impl;  // src: GUESS (medium) VM object
@@ -3812,7 +3692,7 @@ long long SkyrimVM::ProcessEvent(TESTrackedStatsEvent* event /* src: GUESS (medi
     BSScript_IFunctionArguments_dtor((void**)&obj);
     _mm_lfence();
     if (*(volatile unsigned*)lock == GetCurrentThreadId()) {
-        if (*(volatile int*)lock->lockCount == 1) {
+        if (*(volatile int*)&lock->lockCount == 1) {
             *(volatile unsigned*)lock = 0;
             _mm_mfence();
             _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
@@ -3992,8 +3872,8 @@ void SkyrimVM::DumpRunningStacksToLog() {
 void SkyrimVM::RelayEvent(void* handleArg /* src: GUESS (low) */, void* relayCtx /* src: GUESS (low) */, void* firstPayload /* src: GUESS (low) */, void* secondPayload /* src: GUESS (low) */) {
     SKD_FN(1409e3580);
     BSScript__IVirtualMachine* mgr = this->impl;  // src: GUESS (medium) handle-policy manager at vm+0x210
-    Struct_1409df670_policy* h = (Struct_1409df670_policy*)(long long*)mgr->GetObjectHandlePolicy1();  // src: GUESS (medium) handle policy
-    TESForm* obj = (TESForm*)((long long)((BSScript__IObjectHandlePolicy*)h)->GetObjectForHandle(0x3d, (uint64_t)handleArg));  // src: GUESS (medium) looked-up form; class: RECORDED (receiver seen in the original game)
+    BSScript__IObjectHandlePolicy* h = (BSScript__IObjectHandlePolicy*)(long long*)mgr->GetObjectHandlePolicy1();  // src: GUESS (medium) handle policy
+    TESForm* obj = (TESForm*)((long long)h->GetObjectForHandle(0x3d, (uint64_t)handleArg));  // src: GUESS (medium) looked-up form; class: RECORDED (receiver seen in the original game)
     if (obj != nullptr) {
         if (TESObjectREFR_HasAlias((long long)obj) != 0) {
             AutoMemContext guard(MC_VM_SYSTEM);  // src: GUESS (medium) TLS alloc-tag scope for relay

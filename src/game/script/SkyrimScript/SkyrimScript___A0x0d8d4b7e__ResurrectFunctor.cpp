@@ -1,6 +1,7 @@
 // SkyrimScript___A0x0d8d4b7e__ResurrectFunctor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript___A0x0d8d4b7e__ResurrectFunctor.h
 #include "types/Actor.h"
+#include "types/BSHandleRefObject.h"
 #include "types/NiRefObject.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/TESObjectREFR.h"
@@ -14,29 +15,9 @@
 #include "types/SkyrimVM.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1409ff5e0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409ff5e0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1409ff5e0_unk20) == 0x10, "Struct_1409ff5e0_unk20 layout");
-}
-
 // Opaque_1409ff500_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409ff500_src;
 
-namespace {
-// Struct_1409ff5e0_handleOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409ff5e0_handleOut {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    Struct_1409ff5e0_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409ff5e0_handleOut) == 0x30, "Struct_1409ff5e0_handleOut layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
@@ -95,19 +76,19 @@ unsigned int SkyrimScript___A0x0d8d4b7e__ResurrectFunctor::Evaluate(SaveStorageW
     SkyrimScript___A0x0d8d4b7e__ResurrectFunctor* owner /* src: GUESS (low) */ = this;
     bool gate = SkyrimScript_DelayFunctor_Save(owner, ctx);  // src: GUESS (medium)
     unsigned value = 0;  // src: GUESS (medium)
-    Struct_1409ff5e0_handleOut* handleOut = 0;  // src: GUESS (medium)
+    TESObjectREFR* handleOut = 0;  // src: GUESS (medium)
     // BSPointerHandle::get on owner+0x10 yields the refcounted target.
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&owner->targetActorHandle, (char**)&handleOut);
-    Struct_1409ff5e0_handleOut* ref = handleOut;  // src: GUESS (medium)
+    TESObjectREFR* ref = handleOut;  // src: GUESS (medium)
     if (handleOut)
         value = handleOut->formID;
     bool ok = gate && GameScript_WriteFormIDToSave(ctx, value);  // src: GUESS (medium)
     if (ref) {
         // Release the reference; the object is destroyed when the count hits zero.
-        volatile long* refCount = (volatile long*)&ref->refCount;  // src: GUESS (medium)
+        volatile long* refCount = (volatile long*)&ref->_refCount;  // src: GUESS (medium)
         long oldCount = _InterlockedExchangeAdd(refCount, -1);  // src: GUESS (medium)
         if ((((unsigned)oldCount - 1) & 0x3FF) == 0)
-            ((NiRefObject*)&ref->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*ref))->DeleteThis();
     }
     return (unsigned int)(bool)(ok);
 }

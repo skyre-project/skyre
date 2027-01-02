@@ -1,19 +1,10 @@
 // name: CombatPath::ReleaseMembers  // src: GUESS (confidence: medium) (releases three refcounted members via InterlockedExchangeAdd, called from the CombatPath destructor)
 #include "polymorphic_object.h"
+#include "engine_views.h"
 #include <intrin.h>
 // Releases the three refcounted members at self+0x10, self+0x8 and self+0x0 (shared-pointer style teardown).
 #include <windows.h>
 struct MovementControllerAI;
-
-namespace {
-// Struct_1408dd7a0_ref8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408dd7a0_ref8 {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408dd7a0_ref8) == 0x10, "Struct_1408dd7a0_ref8 layout");
-}
 
 namespace {
 // Struct_1408dd7a0_ref0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -48,7 +39,7 @@ extern "C" void sub_1408dd7a0(Struct_1408dd7a0_self* self /* src: GUESS (medium)
             operator_delete_sized((void*)ref10, 0xb0);
         }
     }
-    Struct_1408dd7a0_ref8* ref8 = (Struct_1408dd7a0_ref8*)self->unk08;  // src: GUESS (low)
+    CountedObject* ref8 = (CountedObject*)self->unk08;  // src: GUESS (low)
     if (ref8) {
         // Refcount lives at +8 of this object; last release uses its vtable slot 0.
         if (_InterlockedExchangeAdd((volatile long*)&ref8->refCount, -1) == 1)

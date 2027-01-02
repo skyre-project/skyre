@@ -2,48 +2,14 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d0f0b0: Object.registerClass(name, fn) native handler; validates args and stores result into the return slot.
 #include "types/GASValue.h"
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GASStringNode.h"
 #include "types/GASGlobalContext.h"
 #include "types/GASEnvironment.h"
 #include "types/Struct_140d57e90.h"
 #include "types/Struct_140d0f0b0.h"
 #include "types/GASFnCall.h"
 #include "global_names.h"
-
-namespace {
-// Struct_140d0f0b0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d0f0b0_v15 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0f0b0_v15) == 0x14, "Struct_140d0f0b0_v15 layout");
-}
-
-namespace {
-// Struct_140d0f0b0_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d0f0b0_v22 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0f0b0_v22) == 0x14, "Struct_140d0f0b0_v22 layout");
-}
-
-namespace {
-// Struct_140d0f0b0_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d0f0b0_v23 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0f0b0_v23) == 0x14, "Struct_140d0f0b0_v23 layout");
-}
-
-namespace {
-// Struct_140d0f0b0_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d0f0b0_v24 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0f0b0_v24) == 0x14, "Struct_140d0f0b0_v24 layout");
-}
 
 struct Obj;
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
@@ -62,7 +28,7 @@ extern "C" char DAT_141a28370[];
 extern "C" void sub_140d0f0b0(GASFnCall* self /* src: GUESS (medium) */) {
     struct Ref3 {
         long long a;
-        Struct_140d0f0b0_v23* b;
+        GRefCountBaseGC_323* b;
         unsigned char c;
     };
     Ref3 pr;
@@ -88,22 +54,22 @@ extern "C" void sub_140d0f0b0(GASFnCall* self /* src: GUESS (medium) */) {
             registerResult->T = 2;
             *(unsigned char*)&registerResult->payload = unk08;
             if ((pr.c & 2) == 0) {
-                Struct_140d0f0b0_v22* releasedFunction = (Struct_140d0f0b0_v22*)pr.a;
+                GRefCountBaseGC_323* releasedFunction = (GRefCountBaseGC_323*)pr.a;
                 if (releasedFunction) {
-                    int v = releasedFunction->refCount;
+                    int v = releasedFunction->RefCount;
                     if (v & 0x3ffffff) {
-                        releasedFunction->refCount = v - 1;
+                        releasedFunction->RefCount = v - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)releasedFunction);
                     }
                 }
             }
             pr.a = 0;
             if ((pr.c & 1) == 0) {
-                Struct_140d0f0b0_v23* releasedFrame = pr.b;
+                GRefCountBaseGC_323* releasedFrame = pr.b;
                 if (releasedFrame) {
-                    int v = releasedFrame->refCount;
+                    int v = releasedFrame->RefCount;
                     if (v & 0x3ffffff) {
-                        releasedFrame->refCount = v - 1;
+                        releasedFrame->RefCount = v - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)releasedFrame);
                     }
                 }
@@ -123,12 +89,12 @@ extern "C" void sub_140d0f0b0(GASFnCall* self /* src: GUESS (medium) */) {
                 long long classText;
                 GASValue_ToStringImpl(classArgument, &classText, (long long)reloadedEnvironment, -1, 0);
                 GASEnvironment_LogScriptError((char*)self->Env, str_ErrorSecondParameterOfObject, *(const char**)className, *(const char**)classText);
-                Struct_140d0f0b0_v15* releasedText = (Struct_140d0f0b0_v15*)classText;
-                if (--releasedText->refCount == 0) GASStringNode_ReleaseNode((Obj*)releasedText);
+                GASStringNode* releasedText = (GASStringNode*)classText;
+                if (--releasedText->RefCount == 0) GASStringNode_ReleaseNode((Obj*)releasedText);
             }
         }
-        Struct_140d0f0b0_v24* nameNode = (Struct_140d0f0b0_v24*)className;
-        if (--nameNode->refCount == 0) GASStringNode_ReleaseNode((Obj*)nameNode);
+        GASStringNode* nameNode = (GASStringNode*)className;
+        if (--nameNode->RefCount == 0) GASStringNode_ReleaseNode((Obj*)nameNode);
     } else {
         GASEnvironment_LogScriptError((char*)environment, str_ErrorTooFewParametersForObject, nArgs);
     }

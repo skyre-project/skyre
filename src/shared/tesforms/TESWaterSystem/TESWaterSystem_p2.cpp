@@ -72,14 +72,6 @@ struct Struct_14052c460_entry {
 };
 static_assert(sizeof(Struct_14052c460_entry) == 0x78, "Struct_14052c460_entry layout");
 }
-namespace {
-// Struct_14052c460_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14052c460_obj {
-    unsigned char _pad_0[0xF4];
-    unsigned int nodeFlags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14052c460_obj) == 0xF8, "Struct_14052c460_obj layout");
-}
 extern "C" void TESWaterSystem_ClearWaterRoot(TESWaterSystem* self /* src: GUESS (high) */);  // 14052c550
 namespace {
 // Struct_14052cfd0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -104,14 +96,6 @@ struct BSTriShape;
 struct MemoryManager;
 struct NiAVObject;
 struct NiNode;
-namespace {
-// Struct_1405293a0_root: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405293a0_root {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405293a0_root) == 0x120, "Struct_1405293a0_root layout");
-}
 namespace {
 // Struct_1405293a0_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405293a0_vt {
@@ -356,20 +340,20 @@ void TESWaterSystem::DisplayWater(char flag /* src: GUESS (medium) */, char only
         Struct_14052c460_entry* entry = (Struct_14052c460_entry*)((char**)this->waterObjects.data)[(unsigned long long)i];  // src: GUESS (medium)
         // only entries with flag bit 1 at +0x70 are gated when onlyFlagged is set
         if (onlyFlagged && (entry->waterFlags & 2) != 0) {
-            Struct_14052c460_obj* obj = (Struct_14052c460_obj*)entry->geometry;  // src: GUESS (medium)
-            unsigned int bits = obj->nodeFlags;  // src: GUESS (medium)
+            NiAVObject* obj = (NiAVObject*)entry->geometry;  // src: GUESS (medium)
+            unsigned int bits = obj->flags;  // src: GUESS (medium)
             if (toggle) {
                 unsigned int cleared = bits & 0xFFFFFFFEu;  // src: GUESS (high)
                 unsigned int setBits = bits | 1u;  // src: GUESS (high)
                 if ((bits & 1) != 0)
                     setBits = cleared;
-                obj->nodeFlags = setBits;
+                obj->flags = setBits;
             } else {
                 unsigned int setBits = bits | 1u;  // src: GUESS (high)
                 unsigned int cleared = bits & 0xFFFFFFFEu;  // src: GUESS (high)
                 if (!flag)
                     cleared = setBits;
-                obj->nodeFlags = cleared;
+                obj->flags = cleared;
             }
         } else {
             unsigned int* bitsPtr = (unsigned int*)&entry->geometry->unkF4;  // src: GUESS (medium)
@@ -610,11 +594,11 @@ void* TESWaterSystem::Construct_1405293a0() {
 
     Node* root = nifRef.p;
     if (root && root->unk124 != 0) {
-        Node** children = (Node**)((Struct_1405293a0_root*)root)->children;
+        Node** children = (Node**)((NiNode*)root)->children.data;
         Node* child = *children;
         if (child) {
             if (((NiObject*)child)->AsMultiBoundNode() && child->unk124 != 0) {
-                Struct_1405293a0_subchildren* subchildren = (Struct_1405293a0_subchildren*)*(void***)&((Struct_1405293a0_root*)child)->children;
+                Struct_1405293a0_subchildren* subchildren = (Struct_1405293a0_subchildren*)*(void***)&((NiNode*)child)->children.data;
                 NiPointer_NiAVObject_assign(&self->f128, (NiAVObject*)subchildren->firstChild);
             }
         }

@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "record_of.h"
 #include "types/NiAVObject.h"
+#include "engine_views.h"
 #include "types/BSAudioManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -34,14 +35,6 @@
 #include "types/Struct_140ccbe60_unk10_el.h"
 #include "free_global_block.h"
 #include "creator_managers.h"
-
-namespace {
-// Struct_140ccbb70_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ccbb70_unk08 {
-    unsigned char _pad_0[0x14];
-    signed char isPlaying;  // 14  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140ccc080_m: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -115,15 +108,6 @@ struct Struct_140ccd660_node {
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140ccd660_node) == 0x10, "Struct_140ccd660_node layout");
-}
-
-namespace {
-// Struct_140ccfb00_soundRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ccfb00_soundRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ccfb00_soundRef) == 0x10, "Struct_140ccfb00_soundRef layout");
 }
 
 namespace {
@@ -421,18 +405,6 @@ struct Struct_140ccd660_queue {
     long long unk08;                    // 08
 };
 static_assert(sizeof(Struct_140ccd660_queue) == 0x10, "Struct_140ccd660_queue layout");
-}
-namespace {
-// Struct_140ccd660_freeMsg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ccd660_freeMsg {
-    int unk00;                          // 00
-    char unk04;                         // 04
-    unsigned char _pad_5[0x3];
-    long long unk08;                    // 08
-    int unk10;                          // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140ccd660_freeMsg) == 0x18, "Struct_140ccd660_freeMsg layout");
 }
 extern "C" void* InputEvent_QUserEvent_7eed0();  // 14017eed0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
@@ -794,7 +766,7 @@ unsigned char BSAudioManager::IsSoundActive(unsigned int key /* src: GUESS (high
         for (; !done; done = (char*)entry == (char*)this->stateMap.sentinel) {
             if (entry->soundId == key) {
                 char* value = (char*)entry->sound;  // src: GUESS (low)
-                if (value && ((Struct_140ccbb70_unk08*)value)->isPlaying) {
+                if (value && ((BSAudioSoundNode*)value)->isPlaying) {
                     found = 1;
                     goto LABEL_10;
                 }
@@ -1355,26 +1327,26 @@ BSAudioManager* BSAudioManager::Construct() {
         ++queueSlot;
         --pending;
     } while (pending);
-    Struct_140ccd660_freeMsg* freeMsg = (Struct_140ccd660_freeMsg*)Alloc(0x18);  // src: GUESS (medium) (freeMessages block)
+    SoundMessageStack* freeMsg = (SoundMessageStack*)Alloc(0x18);  // src: GUESS (medium) (freeMessages block)
     if (freeMsg) {
         freeMsg->unk00 = 0;
-        freeMsg->unk04 = 0;
-        freeMsg->unk08 = 0;
-        freeMsg->unk10 = 0;
+        freeMsg->canAllocate = 0;
+        freeMsg->top = 0;
+        freeMsg->tickCount = 0;
     } else {
         freeMsg = 0;
     }
-    this->freeMessages = (SoundMessageStack*)freeMsg;
-    Struct_140ccd660_freeMsg* processedMsg = (Struct_140ccd660_freeMsg*)Alloc(0x18);  // src: GUESS (medium) (processedMessages block)
+    this->freeMessages = freeMsg;
+    SoundMessageStack* processedMsg = (SoundMessageStack*)Alloc(0x18);  // src: GUESS (medium) (processedMessages block)
     if (processedMsg) {
         processedMsg->unk00 = 0;
-        processedMsg->unk04 = 0;
-        processedMsg->unk08 = 0;
-        processedMsg->unk10 = 0;
+        processedMsg->canAllocate = 0;
+        processedMsg->top = 0;
+        processedMsg->tickCount = 0;
     } else {
         processedMsg = 0;
     }
-    this->processedMessages = (SoundMessageStack*)processedMsg;
+    this->processedMessages = processedMsg;
     guard.p = 0;  // constructed: the member is no longer unwound by this scope
     return this;  // src: GUESS (low)
 }
@@ -1397,7 +1369,7 @@ unsigned int BSAudioManager::ProcessMessages() {
         while (pending.a != 0 || pending.b != 0) {
             node = BSAudioMessageList_PopHead(&pending);
             if (!this->ProcessMessage(node))
-                SoundMessageStack_Push((SoundMessageStack*)this->processedMessages, &node);
+                SoundMessageStack_Push(this->processedMessages, &node);
         }
         BSGameSound_ReleaseNodeList((Node**)&pending);
     }
@@ -1411,7 +1383,7 @@ unsigned int BSAudioManager::ProcessMessages() {
             int result = this->ProcessMessage(node);  // src: GUESS (medium)
             done = (result == 2);
             if (!result)
-                SoundMessageStack_Push((SoundMessageStack*)this->processedMessages, &node);
+                SoundMessageStack_Push(this->processedMessages, &node);
             if (SoundMessageList_IsEmpty((char*)list)) {
                 if (done)
                     break;
@@ -1472,7 +1444,7 @@ __int64 BSAudioManager::HandleUnRegisterMovingSound(unsigned long long key /* sr
     }
     tmp = (Struct_140ccfb00_tmp*)soundRef;
     if (soundRef)
-        _InterlockedIncrement((volatile long*)((Struct_140ccfb00_soundRef*)soundRef)->refCount);
+        _InterlockedIncrement((volatile long*)&((CountedObject*)soundRef)->refCount);
     result = QueueNiRefObjectForDeferredRelease((long long*)&tmp);
     held = &tmp->unk00;
     if (tmp) {
@@ -1495,7 +1467,7 @@ __int64 BSAudioManager::HandleUnRegisterMovingSound(unsigned long long key /* sr
     }
 L12:
     if (cur) {
-        if (_InterlockedExchangeAdd((volatile long*)((Struct_140ccfb00_soundRef*)cur)->refCount, 0xFFFFFFFF) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&((CountedObject*)cur)->refCount, 0xFFFFFFFF) == 1)
             return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)cur)->DeleteThis)(cur);
     }
     return result;
@@ -1612,7 +1584,7 @@ void BSAudioManager::FreeMessage(BSSoundMessage* record /* src: GUESS (medium) *
     record->payloadY = g_InitGlobalFloat3AndRegisterAtexit_float_2;
     record->payloadZ = g_InitGlobalFloat3AndRegisterAtexit_float_3;
     LockGuard_140ccff00 g(&MessageSpinLock);  // global recursive lock guarding the owner hand-off
-    SoundMessageStack_Push((SoundMessageStack*)this->freeMessages, &recordPtr);
+    SoundMessageStack_Push(this->freeMessages, &recordPtr);
 }
 
 // sub_140cd00d0  name: BSAudioManager::StartAudioThread  // src: FO4_PDB (BSAudioManager::StartAudioThread, Diaphora partial match (Same MD Index and constants, ratio 0.795), agrees with candidate rank 1)
@@ -1954,12 +1926,12 @@ void BSAudioManager::Shutdown_140cca730() {
             ++slot;
             --count;
         } while (count);
-        SoundMessageStack* poolA = (SoundMessageStack*)table->freeMessages;  // src: GUESS (low)
+        SoundMessageStack* poolA = table->freeMessages;  // src: GUESS (low)
         if (poolA) {
             SoundMessageStack_Clear(poolA);
             rel(poolA, 0x18);
         }
-        SoundMessageStack* poolB = (SoundMessageStack*)table->processedMessages;  // src: GUESS (low)
+        SoundMessageStack* poolB = table->processedMessages;  // src: GUESS (low)
         if (poolB) {
             SoundMessageStack_Clear(poolB);
             rel(poolB, 0x18);

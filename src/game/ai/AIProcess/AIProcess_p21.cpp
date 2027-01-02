@@ -3,6 +3,8 @@
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
 #include <math.h>
 #include "types/BSPathingRequest.h"
+#include "types/NiPoint3.h"
+#include "types/RefCountedArray.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include "types/PlayerCharacter.h"
@@ -58,30 +60,6 @@ struct Struct_TESPackage_data {
 }
 
 namespace {
-// Struct_TES_interiorCell_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_TES_interiorCell_el_2 {
-    unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
-};
-}
-
-namespace {
-// Struct_14070ae70_pbuf2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14070ae70_pbuf2 {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14070ae70_DAT_14331c458: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14070ae70_DAT_14331c458 {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_14070ae70_ang: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14070ae70_ang {
     unsigned char _pad_0[0x8];
@@ -129,15 +107,6 @@ struct Struct_14070ae70_np {
     int refCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14070ae70_np) == 0x1C, "Struct_14070ae70_np layout");
-}
-
-namespace {
-// Struct_14070ae70_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14070ae70_old {
-    unsigned char _pad_0[0x18];
-    int refCount;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14070ae70_old) == 0x1C, "Struct_14070ae70_old layout");
 }
 
 namespace {
@@ -326,7 +295,7 @@ void AIProcess::ProcessTravel_High(Actor* traveler /* src: GUESS (medium) */, un
     unsigned hbuf[2];
     float pbuf0[4], pbuf1[4], pbuf2[4], pbuf3[4], pbuf4[4], pbuf5[4];
     Opaque_14070ae70_req* req;
-    Struct_14070ae70_old* old;
+    RefCountedArray* old;
     bool failed;
 
     this->GetPackageThatIsRunning();
@@ -509,7 +478,7 @@ label58:
                     _InterlockedIncrement((volatile long*)&np->refCount);
                     path = (Struct_14070ae70_path*)np;
                 }
-                old = (Struct_14070ae70_old*)(((BSPathingRequest*)r)->restrictions.avoidNodeArray);
+                old = (RefCountedArray*)(((BSPathingRequest*)r)->restrictions.avoidNodeArray);
                 if ((char*)old != (char*)path) {
                     if (path)
                         _InterlockedIncrement((volatile long*)&path->refCount);
@@ -592,7 +561,7 @@ label58:
     if (tgt && AIProcess_CalculateFurnitureEntryPointandAnimation(this, (char*)traveler)) {
         char* proc = (char*)this->middleHigh;
         if (!(*&((clib::NiPoint3*)NiPoint3_ZERO)->x != *&((MiddleHighProcessData*)proc)->furniturePathPoint.x || *&((clib::NiPoint3*)NiPoint3_ZERO)->y != ((MiddleHighProcessData*)proc)->furniturePathPoint.y ||
-              ((Struct_14070ae70_DAT_14331c458*)NiPoint3_ZERO)->z != ((MiddleHighProcessData*)proc)->furniturePathPoint.z))
+              ((NiPoint3*)NiPoint3_ZERO)->z != ((MiddleHighProcessData*)proc)->furniturePathPoint.z))
             goto label148;
         if (((char*)traveler) == Player()) {
             ((Actor*)Player())->StopMoving(1.0f, 0, 0);
@@ -703,7 +672,7 @@ label148:
 
 label216:
     radius = TESPackage_GetPackageRadiusActorToLocation((char*)pkg, (char*)traveler, alt);
-    if (pkg->packData.packType == 5 && TESPackage_GetLocationCell((char*)pkg, traveler) && (((Struct_TES_interiorCell_el_2*)(TESPackage_GetLocationCell((char*)pkg, traveler)))->unk40 & 1))
+    if (pkg->packData.packType == 5 && TESPackage_GetLocationCell((char*)pkg, traveler) && ((*(unsigned char*)&((TESObjectCELL*)(TESPackage_GetLocationCell((char*)pkg, traveler)))->cellFlags) & 1))
         radius = 20.0f;
     if (arrived) {
         if (!isStationary && !Actor_DidPathingFail((char*)traveler))
@@ -765,7 +734,7 @@ label216:
                     if (locationRef)
                         Actor_RequestRotate_a5cc0(traveler, locationRef->data.angle.z, ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fHeadingMarkerAngleTolerance)->settingValue * kDegToRad);
                     else
-                        Actor_RequestRotate_a5cc0(traveler, ((Struct_14070ae70_pbuf2*)(((char* (*)(char*, float*))(*(const Actor_vtbl**)traveler)->GetStartingAngle)((char*)traveler, pbuf2)))->z, -1.0f);  // class: GUESS (confidence: medium) (read, not recorded)
+                        Actor_RequestRotate_a5cc0(traveler, ((NiPoint3*)(((char* (*)(char*, float*))(*(const Actor_vtbl**)traveler)->GetStartingAngle)((char*)traveler, pbuf2)))->z, -1.0f);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
             }
             if (advanceProcedure)

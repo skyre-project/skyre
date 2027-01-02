@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BGSMaterialObject.h"
+#include "types/NiNode.h"
 #include "types/LOADED_REF_DATA.h"
 #include "types/TESObjectSTAT.h"
 #include "types/BSTObjectArena.h"
@@ -141,17 +142,6 @@ struct Struct_140275fa0_node {
     void* nodeName;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140275fa0_node) == 0x18, "Struct_140275fa0_node layout");
-}
-namespace {
-// Struct_140275fa0_niNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140275fa0_niNode {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (low)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140275fa0_niNode) == 0x128, "Struct_140275fa0_niNode layout");
 }
 extern "C" long long TESObject_FindGeometryByName(Struct_140275fa0_node* node /* src: GUESS (high) */, const char* name /* src: GUESS (high) */);
 
@@ -430,13 +420,13 @@ long long TESObject::FindGeometryByName(const char* cpName /* name src: FO4_PDB 
     SKD_FN(140275fa0);
     Struct_140275fa0_node* pObject /* name src: FO4_PDB */ = (Struct_140275fa0_node*)this;
     if (pObject) {
-        Struct_140275fa0_niNode* niNode = (Struct_140275fa0_niNode*)(*(void* (**)(void*))(pObject->vtbl)->unk18)(pObject);  // src: GUESS (medium)
+        NiNode* niNode = (NiNode*)(*(void* (**)(void*))(pObject->vtbl)->unk18)(pObject);  // src: GUESS (medium)
         if (niNode) {
-            unsigned int childCount = niNode->childCount;  // src: GUESS (medium)
+            unsigned int childCount = niNode->children.freeIdx;  // src: GUESS (medium)
             if (childCount) {
                 long long result;
                 do {
-                    void** children = (void**)niNode->children;  // src: GUESS (medium)
+                    void** children = (void**)niNode->children.data;  // src: GUESS (medium)
                     --childCount;
                     result = TESObject_FindGeometryByName((Struct_140275fa0_node*)(children[childCount]), cpName);
                     if (result)

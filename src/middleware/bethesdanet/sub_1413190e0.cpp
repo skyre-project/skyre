@@ -1,15 +1,8 @@
 // name: bnet::Legal::NewListUnacceptedLegalDocumentsRequest_1413190e0  // src: GUESS (confidence: medium) (allocates 0x170 bytes and constructs the request; class as in its named functions)
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "engine_views.h"
 
-namespace {
-// Struct_1413190e0_cb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413190e0_cb {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413190e0_cb) == 0xC, "Struct_1413190e0_cb layout");
-}
 extern "C" char DAT_143356368[];
 extern "C" void bnet_Legal_ListUnacceptedLegalDocumentsRequest_ctor();  // 1413a47b0
 extern "C" void* bnet_DeleteObject_193b0(void* p);  // 1413193b0
@@ -18,10 +11,10 @@ extern "C" void** sub_1413190e0(void** out /* src: GUESS (medium) */, void** sou
     void* tmp[2];
     tmp[0] = 0;
     tmp[1] = 0;
-    Struct_1413190e0_cb* cb = (Struct_1413190e0_cb*)source[1];
+    CountedObject* cb = (CountedObject*)source[1];
     if (cb) {
         _InterlockedIncrement((volatile long*)&cb->refCount);
-        cb = (Struct_1413190e0_cb*)source[1];
+        cb = (CountedObject*)source[1];
     }
     tmp[0] = source[0];
     tmp[1] = cb;

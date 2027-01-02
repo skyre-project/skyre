@@ -1,20 +1,12 @@
 // name: NiControllerSequence::ResetInterpolatorInfos  // src: GUESS (confidence: low) (iterates 0x28-byte interpolator entries, releases refcounted slot objects at +0x20, clears them, and)
 // Refreshes this+0x90 via vfunc 0x128, then releases/clears each 0x28-byte entry (refcount at +8 of 0x20-byte slot) in the array at this+0x20.
 #include "types/NiAVObjectPalette.h"
+#include "engine_views.h"
 #include "types/NiControllerManager.h"
 #include "types/NiControllerSequence.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1402204f0_slotObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402204f0_slotObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402204f0_slotObj) == 0x10, "Struct_1402204f0_slotObj layout");
-}
 
 namespace {
 // Struct_1402204f0_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -41,7 +33,7 @@ extern "C" long long sub_1402204f0(NiControllerSequence* self) {
     unsigned int i;
     Struct_1402204f0_entry* entry;  // src: GUESS (medium)
     unsigned long long byteOffset;  // src: GUESS (medium)
-    Struct_1402204f0_slotObj* slotObj;  // src: GUESS (medium)
+    CountedObject* slotObj;  // src: GUESS (medium)
 
     // Re-resolve the accumulation root through the owner before walking the entries.
     if (self->accumRoot) {
@@ -56,7 +48,7 @@ extern "C" long long sub_1402204f0(NiControllerSequence* self) {
                 continue;
         }
         byteOffset = (unsigned long long)i << 5;
-        slotObj = (Struct_1402204f0_slotObj*)*(char**)((char*)self->interpArray.unk00 + byteOffset + 8);
+        slotObj = (CountedObject*)*(char**)((char*)self->interpArray.unk00 + byteOffset + 8);
         if (slotObj) {
             *(void**)((char*)self->interpArray.unk00 + byteOffset + 8) = 0;
             // Drop the slot's reference; destroy the object when this was the last one.

@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with Explosion.cpp.
 #include "mem_context.h"
 #include "types/NiObject.h"
+#include "engine_views.h"
 #include "types/hkpLinkedCollidable.h"
 #include "types/NonActorMagicCaster.h"
 #include "types/hkpWorldObject.h"
@@ -173,15 +174,6 @@ struct Struct_1407e65b0_listObj {
     int collidableCount;  // 1A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e65b0_listObj) == 0x1AC, "Struct_1407e65b0_listObj layout");
-}
-
-namespace {
-// Struct_1407e9090_newLight: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407e9090_newLight {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407e9090_newLight) == 0xC, "Struct_1407e9090_newLight layout");
 }
 
 namespace {
@@ -741,7 +733,7 @@ bool Explosion::CheckInit3D() {
                     TESObjectLIGH* lightForm = (TESObjectLIGH*)((BGSExplosion*)this->data.objectReference)->data.light;  // src: GUESS (medium)
                     if (lightForm) {
                         NiAVObject* avObject = this->Get3D2();
-                        Struct_1407e9090_newLight* newLight = (Struct_1407e9090_newLight*)lightForm->GenDynamic((long long*)this, (long long*)avObject, 0, 1, 0);  // src: GUESS (medium)
+                        CountedObject* newLight = (CountedObject*)lightForm->GenDynamic((long long*)this, (long long*)avObject, 0, 1, 0);  // src: GUESS (medium)
                         volatile NiPointLight* oldLight = this->light;  // src: GUESS (medium)
                         if ((volatile long*)oldLight != (volatile long*)newLight) {
                             if (newLight)

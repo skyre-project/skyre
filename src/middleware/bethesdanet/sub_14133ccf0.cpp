@@ -1,18 +1,10 @@
 // name: BSPlatform::Catalog_GetPlayerItem_14133ccf0  // src: GUESS (confidence: medium) (writes the text "bnet::Catalog::GetPlayerItem" to the log for the service call it makes)
 // sub_14133ccf0: dispatches a bnet::Catalog::GetPlayerItem request and binds its BSAsyncRequest callback
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include <stdint.h>
 #include <string.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14133ccf0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14133ccf0_a2 {
-    unsigned char _pad_0[0x38];
-    unsigned long long callback;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14133ccf0_a2) == 0x40, "Struct_14133ccf0_a2 layout");
-}
 
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
@@ -82,7 +74,7 @@ struct CallbackFrame {
 
 }  // namespace
 
-extern "C" int64_t sub_14133ccf0(const char* a1, Struct_14133ccf0_a2* callback /* src: GUESS (medium) */) {
+extern "C" int64_t sub_14133ccf0(const char* a1, std__function* callback /* src: GUESS (medium) */) {
     int64_t handle = -1;
 
     if (a1 && *a1) {
@@ -135,18 +127,18 @@ extern "C" int64_t sub_14133ccf0(const char* a1, Struct_14133ccf0_a2* callback /
                 asyncReq[0] = (uint64_t)vtbl_141aef710;
                 uint64_t* fnDst = asyncReq + 9;
                 fnDst[7] = 0;
-                uint64_t fnImpl = callback->callback;
+                uint64_t fnImpl = (unsigned long long)callback->impl;
                 if (fnImpl) {
                     if (fnImpl == (uint64_t)callback) {
                         fnDst[7] = (*(uint64_t (**)(uint64_t, uint64_t*))(*(uint64_t*)fnImpl + 0x8))(fnImpl, fnDst);
-                        uint64_t curImpl = callback->callback;
+                        uint64_t curImpl = (unsigned long long)callback->impl;
                         if (curImpl) {
                             (*(void (**)(uint64_t, bool))(*(uint64_t*)curImpl + 0x20))(curImpl, curImpl != (uint64_t)callback);
-                            callback->callback = 0;
+                            callback->impl = 0;
                         }
                     } else {
                         fnDst[7] = fnImpl;
-                        callback->callback = 0;
+                        callback->impl = 0;
                     }
                 }
             } else {
@@ -176,10 +168,10 @@ extern "C" int64_t sub_14133ccf0(const char* a1, Struct_14133ccf0_a2* callback /
         }
     }
 
-    uint64_t fnImpl = callback->callback;
+    uint64_t fnImpl = (unsigned long long)callback->impl;
     if (fnImpl) {
         (*(void (**)(uint64_t, bool))(*(uint64_t*)fnImpl + 0x20))(fnImpl, fnImpl != (uint64_t)callback);
-        callback->callback = 0;
+        callback->impl = 0;
     }
 
     return handle;

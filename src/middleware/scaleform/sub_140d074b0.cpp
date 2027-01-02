@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "gfx_delete.h"
 #include "types/GFxResourceWeakLib.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GMemoryHeap.h"
 #include <intrin.h>
 // Teardown: resets vtable, clears slot table under CS, releases held object, deletes lock, optionally frees this (a2 bit 0/2).
@@ -43,14 +44,6 @@ struct Struct_140d074b0_x28 {
 }
 
 namespace {
-// Struct_140d074b0_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d074b0_slot {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140d074b0_slot_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d074b0_slot_b {
     unsigned char _pad_0[0x10];
@@ -77,24 +70,6 @@ struct Struct_140d074b0_hdr_2 {
 static_assert(sizeof(Struct_140d074b0_hdr_2) == 0x18, "Struct_140d074b0_hdr_2 layout");
 }
 
-namespace {
-// Struct_140d074b0_hdr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d074b0_hdr {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d074b0_hdr) == 0x10, "Struct_140d074b0_hdr layout");
-}
-
-namespace {
-// Struct_140d074b0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d074b0_self_2 {
-    unsigned char _pad_0[0x48];
-    void* imageHeap;  // 48  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d074b0_self_2) == 0x50, "Struct_140d074b0_self_2 layout");
-}
-
 extern "C" char DAT_141a27a18[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
@@ -112,7 +87,7 @@ union alignas(16) SlotPair {
 }
 
 extern "C" void* sub_140d074b0(GFxResourceWeakLib* weakLib /* src: GUESS (medium) */, unsigned flags) {
-    Struct_140d074b0_self_2* self = (Struct_140d074b0_self_2*)weakLib;
+    GFxResourceWeakLib* self = weakLib;
     *(void**)self = GFxResourceWeakLib_vftable;
     EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140d074b0_self_3*)self)->lock);
 
@@ -121,8 +96,8 @@ extern "C" void* sub_140d074b0(GFxResourceWeakLib* weakLib /* src: GUESS (medium
     pr.s.p = 0;
     pr.s.i = 0;
     if (*slot) {
-        Struct_140d074b0_hdr* hdr = (Struct_140d074b0_hdr*)*slot;
-        unsigned long long unk08 = hdr->sizeMask;
+        GHashSetBase__TableType* hdr = (GHashSetBase__TableType*)*slot;
+        unsigned long long unk08 = hdr->SizeMask;
         unsigned long long index = 0;
         unsigned long long* unk10 = &((Struct_140d074b0_hdr_2*)hdr)->nextInChain;
         do {
@@ -136,10 +111,10 @@ extern "C" void* sub_140d074b0(GFxResourceWeakLib* weakLib /* src: GUESS (medium
     pr.v = _mm_load_si128(&pr.v);
 
     while (pr.s.p) {
-        Struct_140d074b0_hdr* hdr = (Struct_140d074b0_hdr*)*pr.s.p;
-        if (!hdr || pr.s.i > *(long long*)&hdr->sizeMask) break;
+        GHashSetBase__TableType* hdr = (GHashSetBase__TableType*)*pr.s.p;
+        if (!hdr || pr.s.i > *(long long*)&hdr->SizeMask) break;
         ((Struct_140d074b0_x28*)(((Struct_140d074b0_hdr_el*)((Struct_140d074b0_hdr_h*)hdr)->entryResources)[pr.s.i].resource))->ownerLib = 0;
-        unsigned long long unk08 = hdr->sizeMask;
+        unsigned long long unk08 = hdr->SizeMask;
         if (pr.s.i <= (long long)unk08 && ++pr.s.i <= (long long)unk08) {
             unsigned long long* cursor = (unsigned long long*)&((Struct_140d074b0_hdr_el_b*)hdr)[pr.s.i].nextInChain[0];
             do {
@@ -152,13 +127,13 @@ extern "C" void* sub_140d074b0(GFxResourceWeakLib* weakLib /* src: GUESS (medium
 
     LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_140d074b0_self_3*)self)->lock);
 
-    void* unk48 = self->imageHeap;
+    void* unk48 = self->pImageHeap;
     if (unk48)
         (*(void (**)(void*))(*(char**)unk48 + 0x40))(unk48);
 
     if (*slot) {
         long long offset = 0;
-        unsigned long long remaining = ((Struct_140d074b0_slot*)(*slot))->sizeMask + 1;
+        unsigned long long remaining = ((GHashSetBase__TableType*)(*slot))->SizeMask + 1;
         do {
             if (((Struct_140d074b0_slot_b*)((char*)(*slot) + offset))->nextInChain != 0xFFFFFFFFFFFFFFFEull)
                 *(unsigned long long*)((char*)*slot + offset + 0x10) = 0xFFFFFFFFFFFFFFFEull;

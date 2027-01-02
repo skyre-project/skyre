@@ -2,6 +2,8 @@
 // sub_14034e800: script actor-value modify check (parse arg, dyn-cast to Actor, call vfunc or warn)
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
+#include "types/ActorValueOwner.h"
+#include "types/Actor.h"
 #include "types/ActorValueInfo.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"
@@ -11,15 +13,6 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14034e800_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14034e800_actor {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14034e800_actor) == 0xC0, "Struct_14034e800_actor layout");
-}
 
 // Opaque_14034e800_actor: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14034e800_actor;
@@ -46,7 +39,7 @@ extern "C" bool sub_14034e800(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
             ActorValueInfo* rec = (ActorValueInfo*)*(char**)((char*)g_ActorValueList_ctor_pTable + (long long)avInfo[0] * 8 + 8);  // src: GUESS (low)
             // skip the call when the actor value record has flag bit 14 set
             if (!((unsigned char)(rec->flags >> 14) & 1)) {
-                char* obj = (char*)((Struct_14034e800_actor*)actor)->actorValueOwner;  // src: GUESS (medium)
+                char* obj = (char*)&static_cast<ActorValueOwner&>(*((Actor*)actor));  // src: GUESS (medium)
                 float f = *(float*)&avInfo[1];  // src: GUESS (medium)
                 (*(void (**)(void*, int, long long, float))(*(char**)obj + 0x30))(obj, 0, avInfo[0], f);
                 return true;

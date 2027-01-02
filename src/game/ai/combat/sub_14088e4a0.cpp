@@ -3,20 +3,12 @@
 // sub_140872fa0 is CombatBehaviorThread::Ascend (known name, comment only).
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14088e4a0_objPtr_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14088e4a0_objPtr::unk00; class not known)
-struct Struct_14088e4a0_objPtr_unk00 {
-    unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
-};
-static_assert(sizeof(Struct_14088e4a0_objPtr_unk00) == 0x18, "Struct_14088e4a0_objPtr_unk00 layout");
-}
+#include "types/CombatPath.h"
 
 namespace {
 // Struct_14088e4a0_objPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088e4a0_objPtr {
-    Struct_14088e4a0_objPtr_unk00* path;  // 00  src: GUESS (medium)
+    CombatPath* path;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14088e4a0_objPtr) == 0x8, "Struct_14088e4a0_objPtr layout");
 }
@@ -32,7 +24,7 @@ extern "C" void CombatPath_Update(void* object /* src: GUESS (low) */);  // 1408
 
 extern "C" void sub_14088e4a0(Struct_14088e4a0_objPtr* objPtr /* src: GUESS (medium) */) {
     CombatPath_Update(objPtr->path);
-    unsigned int objType = objPtr->path->unk14;  // src: GUESS (high) type field at +0x14
+    unsigned int objType = objPtr->path->state;  // src: GUESS (high) type field at +0x14
     if (objType == 5) {
         Opaque_14088e4a0_slotObj* slotObj = (Opaque_14088e4a0_slotObj*)*(char**)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6a0);  // src: GUESS (low) per-thread slot
         CombatBehaviorThread_SetStatus(slotObj, (char*)1);

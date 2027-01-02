@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c57280: hkpExtendedMeshShape dtor body (vtable reset, 3 array frees, return hkBaseObject vtable)
 #include "types/hkpExtendedMeshShape.h"
+#include "types/hkpShapeContainer.h"
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
 
@@ -14,14 +15,6 @@ struct Struct_140c57280_data_el {
 static_assert(sizeof(Struct_140c57280_data_el) == 0x60, "Struct_140c57280_data_el layout");
 }
 
-namespace {
-// Struct_140c57280_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c57280_a1 {
-    unsigned char _pad_0[0x20];
-    void* unk20;  // 20
-};
-static_assert(sizeof(Struct_140c57280_a1) == 0x28, "Struct_140c57280_a1 layout");
-}
 extern "C" void hkpExtendedMeshShape_ShapesSubpart_dtor(char* p);  // 140c56d20
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141a16e90[];
@@ -31,7 +24,7 @@ extern "C" char DAT_141820b98[];
 
 extern "C" void** sub_140c57280(hkpExtendedMeshShape* self) {
     *(void**)self = hkpExtendedMeshShape_vftable;
-    ((Struct_140c57280_a1*)self)->unk20 = hkpExtendedMeshShape_vftable_20;
+    (*(void **)&static_cast<hkpShapeContainer&>(*(self))) = hkpExtendedMeshShape_vftable_20;
     int capacityAndFlags = self->weldingInfo.capacityAndFlags;
     self->weldingInfo.size = 0;
     if (capacityAndFlags >= 0)
@@ -63,7 +56,7 @@ extern "C" void** sub_140c57280(hkpExtendedMeshShape* self) {
     self->trianglesSubparts.data = 0;
     self->trianglesSubparts.capacityAndFlags = 0x80000000;
 
-    ((Struct_140c57280_a1*)self)->unk20 = hkpShapeContainer_vftable;
+    (*(void **)&static_cast<hkpShapeContainer&>(*(self))) = hkpShapeContainer_vftable;
     *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

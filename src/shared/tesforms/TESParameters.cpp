@@ -1,6 +1,7 @@
 // TESParameters: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESParameters.h
 #include "types/TESParameters.h"
+#include "types/_nested.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/TESForm.h"
 #include <windows.h>
@@ -104,8 +105,6 @@ __forceinline uint64_t GetParam(unsigned short* a2, unsigned i, unsigned count) 
 }
 // Opaque_1404a88f0_fresh: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404a88f0_fresh;
-// Opaque_1404a88f0_old: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404a88f0_old;
 // Opaque_1404a88f0_srcPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404a88f0_srcPtr;
 namespace {
@@ -339,7 +338,7 @@ long long TESParameters::Copy(void* src__p, unsigned short* dst /* src: GUESS (l
             if (i < RecCount(*dst)) {
                 int type = RecType(*dst, off);  // src: GUESS (medium)
                 if (!type || type == 0x4C) {
-                    Opaque_1404a88f0_old* old = (Opaque_1404a88f0_old*)*slot;  // src: GUESS (medium)
+                    clib::BSFixedString* old = (clib::BSFixedString*)*slot;  // src: GUESS (medium)
                     if (old) {
                         BSFixedString_Release(old);
                         operator_delete_sized(old, 8);

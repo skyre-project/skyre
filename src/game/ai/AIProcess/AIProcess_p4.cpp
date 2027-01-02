@@ -65,29 +65,11 @@ struct Struct_1406f26e0_DAT_1420a44d0 {
 static_assert(sizeof(Struct_1406f26e0_DAT_1420a44d0) == 0xC, "Struct_1406f26e0_DAT_1420a44d0 layout");
 }
 
-namespace {
-// Struct_140732a80_curRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140732a80_curRef {
-    unsigned char _pad_0[0x40];
-    char* baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140732a80_curRef) == 0x48, "Struct_140732a80_curRef layout");
-}
 // Opaque_1406f45c0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406f45c0_ctx;
 // Opaque_1406a57e0_e: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a57e0_e;
 
-namespace {
-// Struct_1406f12d0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406f12d0_obj {
-    unsigned char _pad_0[0x54];
-    unsigned int positionX;                 // 54  src: GUESS (low)
-    unsigned int positionY;                 // 58  src: GUESS (low)
-    unsigned int positionZ;                 // 5C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406f12d0_obj) == 0x60, "Struct_1406f12d0_obj layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 namespace {
 struct ObjRef {
@@ -231,15 +213,15 @@ void AIProcess::UpdateMiddleHighTargetLocation() {
     if (self->high) {
         ObjRef objRef;  // src: GUESS (medium) (scoped refcount guard)
         objRef.p = 0;
-        Struct_1406f12d0_obj* obj = 0;  // src: GUESS (low) (object fetched by handle)
+        TESObjectREFR* obj = 0;  // src: GUESS (low) (object fetched by handle)
         BSPointerHandleManagerInterface_GetSmartPointer(&self->target, (char**)&obj);
         objRef.p = (char*)obj;
         if (obj) {
             // middleHigh data receives the target's position dwords (+0x54..+0x5C)
             MiddleHighProcessData* middleHighData = self->middleHigh;  // src: GUESS (medium)
-            *(unsigned int*)&middleHighData->lastSeenPosition.x = obj->positionX;
-            *(unsigned int*)&middleHighData->lastSeenPosition.y = obj->positionY;
-            *(unsigned int*)&middleHighData->lastSeenPosition.z = obj->positionZ;
+            *(unsigned int*)&middleHighData->lastSeenPosition.x = (*(unsigned int*)&obj->data.location.x);
+            *(unsigned int*)&middleHighData->lastSeenPosition.y = (*(unsigned int*)&obj->data.location.y);
+            *(unsigned int*)&middleHighData->lastSeenPosition.z = (*(unsigned int*)&obj->data.location.z);
         }
     }
 }
@@ -712,12 +694,12 @@ char AIProcess::ProcessUseFurniture_MiddleHigh(Actor* target /* src: GUESS (low)
     char result;
     char* cachedRef = 0;  // src: GUESS (medium) out-param of sub_14017ebe0
     unsigned stateBits;  // src: GUESS (low) bits 14..17 of (char*)&target->actorState1.lifeState
-    Struct_140732a80_curRef* curRef;  // src: GUESS (medium) copy of cachedRef
+    TESObjectREFR* curRef;  // src: GUESS (medium) copy of cachedRef
     if (!refr || !TESObjectREFR_IsFurniture_ffa40((char*)refr))
         return 0;
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)((char*)this->middleHigh + 0x208), &cachedRef);
     stateBits = (target->actorState1.lifeState >> 0xe) & 0xf;
-    curRef = (Struct_140732a80_curRef*)cachedRef;
+    curRef = (TESObjectREFR*)cachedRef;
     if ((char*)curRef != (char*)refr) {
         if (stateBits) {
             // state 3 or 7 means the actor is still furniture-bound; ask it to get up
@@ -739,10 +721,10 @@ char AIProcess::ProcessUseFurniture_MiddleHigh(Actor* target /* src: GUESS (low)
         }
     }
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)((char*)this->middleHigh + 0x208), &cachedRef);
-    curRef = (Struct_140732a80_curRef*)cachedRef;
+    curRef = (TESObjectREFR*)cachedRef;
     if (curRef) {
         unsigned wantedState = 7;  // src: GUESS (low) 3 or 7 depending on sub_14026e680
-        if (TESFurniture_CanSitOn(curRef->baseObject))
+        if (TESFurniture_CanSitOn((char *)curRef->data.objectReference))
             wantedState = 3;
         if (stateBits == wantedState)
             goto L18;

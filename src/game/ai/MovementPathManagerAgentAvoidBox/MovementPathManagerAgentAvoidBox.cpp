@@ -32,25 +32,6 @@ struct Struct_14122f740_agentPtr {
 }
 
 namespace {
-// Struct_14122f740_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14122f740_v8 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14122f740_v8) == 0xC, "Struct_14122f740_v8 layout");
-}
-
-namespace {
-// Struct_14122f740_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14122f740_v9 {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14122f740_v9) == 0x10, "Struct_14122f740_v9 layout");
-}
-
-namespace {
 // Struct_14122f840_outResult: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14122f840_outResult {
     unsigned char _pad_0[0x8];
@@ -339,14 +320,14 @@ long long MovementPathManagerAgentAvoidBox::SetNewPath(void** agentPtr /* src: G
         self->normalizedDeceleration = deceleration;
         *(bool*)&self->canOpenDoors = (((Struct_14122f740_agentPtr*)(*agentPtr))->flags & 0xc) != 8;
         result = (long long)(*agentPtr);
-        Struct_14122f740_v8* newPath = (Struct_14122f740_v8*)((Struct_14122f740_agentPtr*)(*agentPtr))->path;
-        Struct_14122f740_v9* unk88 = (Struct_14122f740_v9*)self->lockData;
+        PathingLockData* newPath = (PathingLockData*)((Struct_14122f740_agentPtr*)(*agentPtr))->path;
+        PathingLockData* unk88 = self->lockData;
         if ((char*)newPath != (char*)unk88) {
             if (newPath)
-                _InterlockedIncrement((volatile long*)&newPath->refCount);
-            self->lockData = (PathingLockData*)newPath;
+                _InterlockedIncrement((volatile long*)&newPath->_refCount);
+            self->lockData = newPath;
             if (unk88) {
-                unsigned r = _InterlockedExchangeAdd((volatile long*)&unk88->refCount, -1);
+                unsigned r = _InterlockedExchangeAdd((volatile long*)&unk88->_refCount, -1);
                 result = r;
                 if (r == 1)
                     ((PolymorphicObject*)unk88)->DeletingDtor(1);

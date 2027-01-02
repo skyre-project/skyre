@@ -3,6 +3,7 @@
 // Part 12: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
 #include "mem_context.h"
 #include "types/hkpWorldObject.h"
+#include "engine_views.h"
 #include "types/bhkRefObject.h"
 #include "types/Actor.h"
 #include "types/ActorState.h"
@@ -78,14 +79,6 @@ namespace {
 struct Struct_Assign_a1 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08
-};
-}
-
-namespace {
-// Struct_1406eee60_a2: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_1406eee60_a2 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];           // 08  src: GUESS (medium)
 };
 }
 
@@ -175,14 +168,6 @@ struct Opaque_1406ea070_curFirst;
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void ClearIntrusiveListNodes(void*, long long, Opaque_1406eff50_arg*) throw(...);
 #define EHCALL(x) try { x; } catch (...) { throw; }
-namespace {
-// Struct_1406ea1f0_item2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406ea1f0_item2 {
-    unsigned char _pad_0[0x14];
-    int formId;                          // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406ea1f0_item2) == 0x18, "Struct_1406ea1f0_item2 layout");
-}
 struct LN {
     void* item;
     LN* next;
@@ -529,16 +514,6 @@ struct Struct_1406fc830_high {
 static_assert(sizeof(Struct_1406fc830_high) == 0x450, "Struct_1406fc830_high layout");
 }
 namespace {
-// Struct_1406fc830_p8_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406fc830_p8_arr {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;                 // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1406fc830_p8_arr) == 0x18, "Struct_1406fc830_p8_arr layout");
-}
-namespace {
 typedef void (*Callback)(void*, void*);
 struct Obj;
 struct Rec {
@@ -714,16 +689,6 @@ static_assert(sizeof(Struct_1407029e0_obj3D) == 0xA8, "Struct_1407029e0_obj3D la
 }
 namespace { struct Struct_1407029e0_bodyShape; }
 namespace {
-// Struct_1407029e0_bodyShape_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1407029e0_bodyShape::unk10; used as HighProcessData by the code it comes from or goes to, field names from there)
-struct Struct_1407029e0_bodyShape_unk10 {
-    unsigned char _pad_0[0x1E8];
-    char* phantom;                       // 1E8
-    float iniDetectDoorsForPathingTime;                       // 1F0
-    unsigned char _pad_1F4[0x4];
-};
-static_assert(sizeof(Struct_1407029e0_bodyShape_unk10) == 0x1F8, "Struct_1407029e0_bodyShape_unk10 layout");
-}
-namespace {
 // Struct_1407029e0_phantom: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of HighProcessData at the same offsets
 }
@@ -864,8 +829,6 @@ extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(void* a);  // 1411b70
 extern "C" FindTriangleForLocationWaterFilter* FindTriangleForLocationWaterFilter_ctor(void* a, float b);  // 1411b8fb0
 extern "C" unsigned char BSPathingLocation_ResolveNavMeshInfo_b70d0(void* a, void* b);  // 1411b70d0
 extern "C" Pathing* DAT_1431df208;
-// Opaque_140703260_srcData: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140703260_srcData;
 // 1411b6ab0
 namespace {
 struct Tmp {
@@ -1141,11 +1104,11 @@ void AIProcess::ClearObjectFromAcquireList(int formId /* src: GUESS (medium) */)
     LN* prev2 = nullptr;
     if (cur2) {
         do {
-            Struct_1406ea1f0_item2* item2 = (Struct_1406ea1f0_item2*)cur2->item;
+            TESForm* item2 = (TESForm*)cur2->item;
             if (!item2) {
                 return;
             }
-            if (item2->formId == formId) {
+            if (item2->formID == formId) {
                 if (prev2) {
                     LN* nextHead2 = prev2->next;
                     if (nextHead2 || prev2->item) {
@@ -1614,9 +1577,9 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* actor /* src: GUESS (hi
     if (tgt) {
         AutoMemContext tag(MC_NM_PATH);
         char* req = newRequest();  // src: GUESS (medium)
-        if (req) _InterlockedIncrement((volatile long*)&((Struct_1406eee60_a2*)req)->refCount[0]);
+        if (req) _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)req)->refCount)[0]);
         char* slot = req;  // src: GUESS (medium)
-        if (req) _InterlockedIncrement((volatile long*)&((Struct_1406eee60_a2*)req)->refCount[0]);
+        if (req) _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)req)->refCount)[0]);
         TESObjectCELL* targetExtra = tgt->parentCell;  // src: GUESS (low)
         TESWorldSpace* targetWorld = tgt->GetWorldSpace();  // src: GUESS (low)
         actor->BuildRequest(&slot, &tgt->data.location.x, targetExtra, targetWorld, radius, 0);
@@ -1625,9 +1588,9 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* actor /* src: GUESS (hi
     } else if (helperB || helperA) {
         AutoMemContext tag(MC_NM_PATH);
         char* req = newRequest();  // src: GUESS (medium)
-        if (req) _InterlockedIncrement((volatile long*)&((Struct_1406eee60_a2*)req)->refCount[0]);
+        if (req) _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)req)->refCount)[0]);
         char* slot = req;  // src: GUESS (medium)
-        if (req) _InterlockedIncrement((volatile long*)&((Struct_1406eee60_a2*)req)->refCount[0]);
+        if (req) _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)req)->refCount)[0]);
         actor->BuildRequest(&slot, targetPos, helperB, (TESForm*)helperA, radius, 0);
         relRef(slot);
         finishRequest((char*)actor, (char*)outReq, req, 0);
@@ -2094,10 +2057,10 @@ void AIProcess::Revert(Struct_1406fc830* loadData /* src: GUESS (medium) */) {
     this->middleHigh->occupiedFurniture = 0;
     this->middleHigh->currentFurnitureMarkerID = 0xffffffff;
 
-    Struct_1406fc830_p8_arr* p8_arr = (Struct_1406fc830_p8_arr*)&this->middleHigh->deadDetectList.data;
-    if (p8_arr->entries) {
+    clib::BSTArray<void>* p8_arr = (clib::BSTArray<void>*)&this->middleHigh->deadDetectList.data;
+    if (p8_arr->data) {
         BSTArrayHeapAllocator_Deallocate((void**)p8_arr);
-        p8_arr->count = 0;
+        p8_arr->size = 0;
     }
 
     *(uint8_t*)&this->middleHigh->unk317 = 0;
@@ -2730,12 +2693,12 @@ void AIProcess::DetectDoorsForPathing(void* actor__p) {
     BSRandom* rng = (BSRandom*)GetSharedRandomGenerator();  // src: GUESS (medium)
     unsigned rnd = BSRandom_UnsignedInt(rng, 0xFFFFFFFFu);  // src: GUESS (medium)
     float newTime = ((float)rnd * kFloat_9p313227em11 + kFloat_0p8_copy2) * timeScale;  // src: GUESS (high)
-    (*(Struct_1407029e0_bodyShape_unk10 **)&self->high)->iniDetectDoorsForPathingTime = newTime;
+    (*(float*)&(*&self->high)->iniDetectDoorsForPathingTime) = newTime;
 
     TESObjectREFR* foundRef = nullptr;  // src: GUESS (medium)
 
     if (AIProcess_SetRefreshFlareFlags(actor->currentProcess) && ((TESObjectREFR*)actor)->Get3D2()) {
-        bhkRefObject* phantomBody = (bhkRefObject*)(*(Struct_1407029e0_bodyShape_unk10 **)&self->high)->phantom;  // src: GUESS (low)
+        bhkRefObject* phantomBody = (bhkRefObject*)(*&self->high)->phantom;  // src: GUESS (low)
         hkpWorldObject* bodyNode = (hkpWorldObject*)phantomBody->referencedObject;  // src: GUESS (low)
         char* bodyCollidable = bodyNode ? (char*)&bodyNode->collidable : nullptr;  // src: GUESS (low)
         bhkRefObject* bodyShape = nullptr;  // src: GUESS (low)
@@ -2839,7 +2802,7 @@ void AIProcess::DetectDoorsForPathing(void* actor__p) {
                             ahkpWorld* lockObj = bhkWorldObj->GetWorld2();  // src: GUESS (medium)
                             WorldLockGuard lockGuard((char*)lockObj);  // src: GUESS (high)
 
-                            Struct_1407029e0_collideNode* collideNode = ((Struct_1407029e0_unk1E8*)(*(Struct_1407029e0_bodyShape_unk10 **)&self->high)->phantom)->worldObject;  // src: GUESS (low)
+                            Struct_1407029e0_collideNode* collideNode = ((Struct_1407029e0_unk1E8*)(*&self->high)->phantom)->worldObject;  // src: GUESS (low)
                             void* collidable = collideNode ? &collideNode->collidable : nullptr;  // src: GUESS (low)
                             hkpWorld_getPenetrations(hkWorld, collidable, (hkpCollisionInput*)hkWorld->collisionInput, &collector);
                         }
@@ -2948,7 +2911,7 @@ void AIProcess::ClearCachedPathingLocation() {
         ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&recursiveLock, &owner->cachedPathingLocationLock);
         {
             Tmp scratch;  // src: GUESS (low)
-            Opaque_140703260_srcData* srcData = (Opaque_140703260_srcData*)BSPathingLocation_ctor_b65c0(&scratch);  // src: GUESS (low)
+            BSPathingLocation* srcData = (BSPathingLocation*)BSPathingLocation_ctor_b65c0(&scratch);  // src: GUESS (low)
             // Rec::operator= copies the scratch data into the owner's record at +0x1a0
             ((void* (*)(void* self, const void* src))BSPathingLocation_assign)(&this->high->cachedPathingLocation, srcData);
         }

@@ -3,6 +3,7 @@
 // container): a child the filter now allows gets an agent from the dispatcher if it had the null agent, or is told to
 // update its own children; a child the filter now rejects has its agent cleaned up and replaced by the null agent.
 #include "types/hkpBvTreeAgent.h"
+#include "types/hkpCollisionInput.h"
 #include "types/hkpCdBody.h"
 #include "types/hkpCollisionDispatcher.h"
 
@@ -63,22 +64,14 @@ struct Struct_140c7d670_filter {  // hkpCollisionFilter
     Struct_140c7d670_shapeFilter shapeFilter;  // 18
 };
 
-struct Struct_140c7d670_input {  // hkpCollisionInput
-    hkpCollisionDispatcher* dispatcher;  // 00
-    unsigned char _pad_8[0x10];
-    Struct_140c7d670_filter* filter;  // 18
-    unsigned char _pad_20[0x8];
-    int createPredictiveAgents;  // 28
-};
-static_assert(sizeof(Struct_140c7d670_input) == 0x30, "Struct_140c7d670_input layout");
 
-typedef Struct_140c7d670_childAgent* (*CreateAgentFunc)(const hkpCdBody* bodyA, const hkpCdBody* bodyB, const Struct_140c7d670_input* input, void* contactMgr);
+typedef Struct_140c7d670_childAgent* (*CreateAgentFunc)(const hkpCdBody* bodyA, const hkpCdBody* bodyB, const hkpCollisionInput* input, void* contactMgr);
 }
 
 extern "C" Struct_140c7d670_childAgent* GetGlobal_3cbe0();  // 140b3cbe0: hkpNullAgent::getNullAgent
 
 extern "C" void sub_140c7d670(hkpBvTreeAgent* self /* src: GUESS (high) */, const hkpCdBody* bodyA /* src: GUESS (high) */,
-                              const hkpCdBody* bodyB /* src: GUESS (high) */, const Struct_140c7d670_input* input /* src: GUESS (high) */,
+                              const hkpCdBody* bodyB /* src: GUESS (high) */, const hkpCollisionInput* input /* src: GUESS (high) */,
                               void* constraintOwner /* src: GUESS (high) */) {
     const Struct_140c7d670_container* container = ((const Struct_140c7d670_shape*)bodyB->shape)->getContainer();
     for (int i = 0; i < self->collisionPartners.size; ++i) {
@@ -91,7 +84,7 @@ extern "C" void sub_140c7d670(hkpBvTreeAgent* self /* src: GUESS (high) */, cons
         childBody.parent = (hkpCdBody*)bodyB;
 
         Struct_140c7d670_partner* partners = (Struct_140c7d670_partner*)self->collisionPartners.data;
-        if (input->filter->shapeFilter.isCollisionEnabled(input, bodyA, bodyB, container, (*(Struct_140c7d670_partner**)&self->collisionPartners.data)[i].key).value) {
+        if (((Struct_140c7d670_filter *const)input->filter)->shapeFilter.isCollisionEnabled(input, bodyA, bodyB, container, (*(Struct_140c7d670_partner**)&self->collisionPartners.data)[i].key).value) {
             if (partners[i].agent == GetGlobal_3cbe0()) {
                 hkpCollisionDispatcher* dispatcher = input->dispatcher;
                 int shapeTypeA = ((const Struct_140c7d670_shape*)bodyA->shape)->type;

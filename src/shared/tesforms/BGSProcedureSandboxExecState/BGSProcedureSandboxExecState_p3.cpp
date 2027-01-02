@@ -2,6 +2,8 @@
 // Layout: types/BGSProcedureSandboxExecState.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureSandboxExecState.cpp.
 #include "types/NiRefObject.h"
+#include "types/BGSProcessParams.h"
+#include "types/BSHandleRefObject.h"
 #include "types/BGSIdleMarker.h"
 #include "types/BGSIdleCollection.h"
 #include "types/NiPoint3.h"
@@ -53,15 +55,6 @@ struct Struct_RefHold_p {
 }
 
 namespace {
-// Struct_14047ff10_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14047ff10_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14047ff10_unk20) == 0x10, "Struct_14047ff10_unk20 layout");
-}
-
-namespace {
 // Struct_140480dd0_reservedRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140480dd0_reservedRef {
     unsigned char _pad_0[0x1A];
@@ -80,24 +73,6 @@ struct Struct_140480dd0_reservedActor {
     unsigned int actorFlags;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140480dd0_reservedActor) == 0xCC, "Struct_140480dd0_reservedActor layout");
-}
-
-namespace {
-// Struct_14047e1a0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14047e1a0_holder {
-    void* processingActor;  // 00  // src: FO4_PDB (confidence: high) (BGSPackageDataList::rProcessingActor)
-};
-static_assert(sizeof(Struct_14047e1a0_holder) == 0x8, "Struct_14047e1a0_holder layout");
-}
-
-namespace {
-// Struct_14047ff10_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14047ff10_held {
-    unsigned char _pad_0[0x20];
-    Struct_14047ff10_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14047ff10_held) == 0x30, "Struct_14047ff10_held layout");
 }
 
 extern "C" long long BGSProcedureSandboxExecState_ProcessLow(BGSProcedureSandboxExecState* self, char** targetHolder);  // 14047eee0
@@ -213,7 +188,7 @@ __forceinline void SetFlagOnRef(unsigned* h) {
 // sub_14047e1a0: dispatch on sub_1406af250 result after sub_1406e9750 update (size 134, rva 0x47e1a0)
 long long BGSProcedureSandboxExecState::Process(Struct_14047da90* arContext /* name src: FO4_PDB */) {
     SKD_FN(14047e1a0);
-    Struct_14047e1a0_holder* holder = (Struct_14047e1a0_holder*)arContext->params;  // src: GUESS (low)
+    BGSProcessParams* holder = (BGSProcessParams*)arContext->params;  // src: GUESS (low)
     Actor* actor = (Actor*)(holder->processingActor);  // src: GUESS (medium)
     AIProcess* process = (AIProcess*)(*(void**)&actor->currentProcess);  // src: GUESS (medium)
     if (process) {
@@ -315,9 +290,9 @@ bool BGSProcedureSandboxExecState::IsActivityActive() {
 // sub_14047ff10  name: BGSProcedureSandboxExecState::ForgetTargetAndPickProcedure  // src: FO4_PDB (order: between 14047e1a0 and 14047fff0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 208, here 204)
 long long BGSProcedureSandboxExecState::ForgetTargetAndPickProcedure(Struct_14047d950* procedureContext /* src: GUESS (low) */, Actor* targetActor /* src: GUESS (low) */) {
     SKD_FN(14047ff10);
-    Struct_14047ff10_held* held = 0;  // src: GUESS (medium) refcounted object filled by sub_14017ebe0
+    TESObjectREFR* held = 0;  // src: GUESS (medium) refcounted object filled by sub_14017ebe0
     BSPointerHandleManagerInterface_GetSmartPointer(&this->currentTargetObjectHandle, (char**)&held);
-    Struct_14047ff10_held* refObj = held;  // src: GUESS (low) copy of the held object pointer
+    TESObjectREFR* refObj = held;  // src: GUESS (low) copy of the held object pointer
     long long result;
     if (refObj) {
         int entryCount = this->potentialTargets.size;  // src: GUESS (medium) number of entries in this->unk10
@@ -336,9 +311,9 @@ long long BGSProcedureSandboxExecState::ForgetTargetAndPickProcedure(Struct_1404
     result = BGSProcedureSandboxExecState_PickProcedure(this, procedureContext, targetActor, 0);
     if (refObj) {
         // Drop the reference; when the count's low bits hit zero, call the object's release slot.
-        result = (unsigned)_InterlockedDecrement((volatile long*)&refObj->refCount);
+        result = (unsigned)_InterlockedDecrement((volatile long*)&refObj->_refCount);
         if ((result & 0x3FF) == 0)
-            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&refObj->handleRefObject)->DeleteThis)(&refObj->handleRefObject);
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*refObj))->DeleteThis)((NiRefObject **)&static_cast<BSHandleRefObject&>(*refObj));
     }
     return result;
 }
@@ -376,7 +351,7 @@ bool BGSProcedureSandboxExecState::ShouldPickNewProcedure(char* actor /* src: GU
     }
     if (!this->reservationWasStolen) {
         Struct_140480dd0_reservedActor* reservedActor = 0;  // src: GUESS (medium)
-        Struct_14047ff10_held* spotRef = 0;  // src: GUESS (medium)
+        TESObjectREFR* spotRef = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(&this->currentTargetObjectHandle, (char**)&spotRef);
         if (spotRef) {
             unsigned tmp[2];
@@ -401,8 +376,8 @@ bool BGSProcedureSandboxExecState::ShouldPickNewProcedure(char* actor /* src: GU
             }
         }
         if (spotRef) {
-            if ((_InterlockedDecrement((volatile long*)&spotRef->refCount) & 0x3FF) == 0)
-                ((NiRefObject*)&spotRef->handleRefObject)->DeleteThis();
+            if ((_InterlockedDecrement((volatile long*)&spotRef->_refCount) & 0x3FF) == 0)
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*spotRef))->DeleteThis();
         }
     }
     if (dropped || this->reservationWasStolen) {

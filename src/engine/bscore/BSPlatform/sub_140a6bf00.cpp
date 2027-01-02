@@ -1,6 +1,7 @@
 // name: BSPlatform::ApplyPendingRegistrationChanges  // src: GUESS (confidence: low) (copies ctx records into a local BSTArray, removes name-matched entries from srcList, then notifies r)
 // sub_140a6bf00: syncs/removes 0x28-byte records against an array of 0x2A8-byte entries and updates target lists
 #include "types/_nested.h"
+#include "types/BSPlatform__BSUserContent.h"
 #include <stdint.h>
 #include <string.h>
 #include <new>
@@ -8,15 +9,6 @@
 #include "global_names.h"  // global names
 struct BSPlatformNamedEntry;
 struct BSPlatformNamedEntryArray;
-
-namespace {
-// Struct_140a6bf00_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a6bf00_entry {
-    unsigned char _pad_0[0xD0];
-    unsigned char contentID[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a6bf00_entry) == 0xD8, "Struct_140a6bf00_entry layout");
-}
 
 namespace {
 // Struct_140a6bf00_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -170,9 +162,9 @@ extern "C" uint64_t sub_140a6bf00(Struct_140a6bf00_ctx* ctx /* src: GUESS (low) 
         unsigned entryIdx = 0;  // src: GUESS (medium)
         if (srcList->size) {
             do {
-                Struct_140a6bf00_entry* entry = (Struct_140a6bf00_entry*)((Struct_140a6bf00_data_el*)srcList->data)[entryIdx].contentRecord;  // src: GUESS (medium)
+                BSPlatform__BSUserContent* entry = (BSPlatform__BSUserContent*)((Struct_140a6bf00_data_el*)srcList->data)[entryIdx].contentRecord;  // src: GUESS (medium)
                 Rec temp;
-                CopyRec(&temp, (const Rec*)&entry->contentID);
+                CopyRec(&temp, (const Rec*)&entry->contentId);
 
                 unsigned elemIdx = 0;  // src: GUESS (medium)
                 if (arrBase.size) {

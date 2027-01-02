@@ -1,6 +1,10 @@
 // name: CastRayAgainstLinkedCollisions  // src: GUESS (confidence: medium) (casts a ray at the shapes whose collidables are linked to an object and keeps the closest hit; CachedRaycastData::castRay uses it)
 // sub_1410542d0: closest ray hit over the shapes linked to a1+0x20 (scrap array on the TLS lifo allocator).
 #include "types/hkMemoryRouter.h"
+#include "types/hkpPhantomAgent.h"
+#include "types/ahkpWorld.h"
+#include "types/hkpRayShapeCollectionFilter.h"
+#include "types/hkpCollisionFilter.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkpWorld.h"
 #include "types/hkpWorldObject.h"
@@ -33,30 +37,12 @@ static_assert(sizeof(Struct_1410542d0_a2) == 0x88, "Struct_1410542d0_a2 layout")
 }
 
 namespace {
-// Struct_1410542d0_collisionFilter: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410542d0_collisionFilter {
-    unsigned char _pad_0[0x20];
-    unsigned char shapeCollectionFilter[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410542d0_collisionFilter) == 0x28, "Struct_1410542d0_collisionFilter layout");
-}
-
-namespace {
 // Struct_1410542d0_best: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410542d0_best {
     unsigned char _pad_0[0x10];
     void* transform;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410542d0_best) == 0x18, "Struct_1410542d0_best layout");
-}
-
-namespace {
-// Struct_1410542d0_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410542d0_guard {
-    unsigned char _pad_0[0x430];
-    char* ownerWorld;  // 430  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410542d0_guard) == 0x438, "Struct_1410542d0_guard layout");
 }
 
 namespace {
@@ -69,16 +55,6 @@ struct Struct_1410542d0_node {
     unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410542d0_node) == 0x30, "Struct_1410542d0_node layout");
-}
-
-namespace {
-// Struct_1410542d0_link: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410542d0_link {
-    unsigned char _pad_0[0x18];
-    Struct_1410542d0_node* collidableA;       // 18  src: GUESS (medium)
-    Struct_1410542d0_node* collidableB;       // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410542d0_link) == 0x28, "Struct_1410542d0_link layout");
 }
 
 namespace {
@@ -163,9 +139,9 @@ extern "C" unsigned char sub_1410542d0(hkpWorldObject* phantom /* src: GUESS (lo
     In in;
     long long collAddr;
     unsigned char ret = 0;
-    Struct_1410542d0_guard* guard = (Struct_1410542d0_guard*)*(char**)&phantom->world;
+    ahkpWorld* guard = (ahkpWorld*)*(char**)&phantom->world;
     if (guard) {
-        char* g = guard->ownerWorld;
+        char* g = (char *)guard->userData;
         if (g) bhkWorld_LockForRead(g);
     }
     res.frac = 1.0f;
@@ -175,7 +151,7 @@ extern "C" unsigned char sub_1410542d0(hkpWorldObject* phantom /* src: GUESS (lo
     in.filter = ((Struct_1410542d0_a2*)ray)->collisionFilterInfo;
     hkpWorld* sh = phantom->world;
     if (*((char*)((Struct_1410542d0_a2*)ray)->useShapeFilter) && sh && sh->collisionFilter)
-        in.user = (long long)((Struct_1410542d0_collisionFilter*)sh->collisionFilter)->shapeCollectionFilter;
+        in.user = (long long)&static_cast<hkpRayShapeCollectionFilter&>(*(sh->collisionFilter));
     else
         in.user = 0;
     char hit = 0;
@@ -200,9 +176,9 @@ extern "C" unsigned char sub_1410542d0(hkpWorldObject* phantom /* src: GUESS (lo
         long long off = 0;
         long long self = collAddr;
         do {
-            Struct_1410542d0_link* link = (Struct_1410542d0_link*)*(char**)(arr.data + off);
-            Struct_1410542d0_node* node = link->collidableA;
-            if ((long long)node == self) node = link->collidableB;
+            hkpPhantomAgent* link = (hkpPhantomAgent*)*(char**)(arr.data + off);
+            Struct_1410542d0_node* node = (Struct_1410542d0_node *)link->collidableA;
+            if ((long long)node == self) node = (Struct_1410542d0_node *)link->collidableB;
             char* shape = node->shape;
             if (shape && bhkCollisionFilter_CompareFilterInfo(bhkCollisionFilter_pInstance, ((Struct_1410542d0_a2*)ray)->collisionFilterInfo, node->collisionFilterInfo)) {
                 const __m128* m = (const __m128*)node->transform;
@@ -249,7 +225,7 @@ extern "C" unsigned char sub_1410542d0(hkpWorldObject* phantom /* src: GUESS (lo
     arr.data = 0;
     arr.capFlags = 0x80000000;
     if (guard) {
-        char* g = guard->ownerWorld;
+        char* g = (char *)guard->userData;
         if (g) bhkWorld_UnlockForRead(g);
     }
     return ret;

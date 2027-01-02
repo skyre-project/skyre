@@ -1,39 +1,13 @@
 // name: MemoryManager::CreateNamedRefCountedObject  // src: GUESS (confidence: low) (builds a ref-counted object from a descriptor, stores a smart-pointer copy at dst+0x48, then release)
 // sub_1405f9bc0: builds a named ref-counted pair via sub_1405fb510, stores a copy into a1+0x48, then releases both refs.
 #include "types/NiRefObject.h"
+#include "types/std__Ref_count_base.h"
+#include "types/BNETRequester.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1405f9bc0_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405f9bc0_dst {
-    unsigned char _pad_0[0x48];
-    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f9bc0_dst) == 0x50, "Struct_1405f9bc0_dst layout");
-}
-
-namespace {
-// Struct_1405f9bc0_rcObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f9bc0_rcObj {
-    char* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-    int weakCount;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f9bc0_rcObj) == 0x10, "Struct_1405f9bc0_rcObj layout");
-}
-
-namespace {
-// Struct_1405f9bc0_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f9bc0_rc {
-    long unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f9bc0_rc) == 0xC, "Struct_1405f9bc0_rc layout");
-}
 
 // Opaque_1405f9bc0_dst: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405f9bc0_dst;
@@ -107,18 +81,18 @@ extern "C" void sub_1405f9bc0(Opaque_1405f9bc0_dst* dst /* src: GUESS (low) */, 
     BSString_Set_0d710(&obj->unk28, text, 0);
     copy.obj = 0;
     copy.rc = 0;
-    volatile Struct_1405f9bc0_rc* rc = (Struct_1405f9bc0_rc*)pairOut.rc;  // src: GUESS (medium)
+    volatile CountedObject* rc = (CountedObject*)pairOut.rc;  // src: GUESS (medium)
     if (rc)
         _InterlockedIncrement((volatile long*)&rc->refCount);
     copy = pairOut;
-    BNETRequester_QueueResponse(((Struct_1405f9bc0_dst*)dst)->responseQueue, &copy);
+    BNETRequester_QueueResponse(&((BNETRequester*)dst)->responseQueue, &copy);
     // Drop the local pair's refs; the last strong ref destroys the object.
     if (rc) {
         if (_InterlockedExchangeAdd((volatile long*)&rc->refCount, -1) == 1) {
-            Struct_1405f9bc0_rcObj* rcObj = (Struct_1405f9bc0_rcObj*)pairOut.rc;  // src: GUESS (medium)
+            std__Ref_count_base* rcObj = (std__Ref_count_base*)pairOut.rc;  // src: GUESS (medium)
             (*(void (**)(void*))(rcObj->vtbl))(rcObj);
             if (_InterlockedExchangeAdd((volatile long*)&rcObj->weakCount, -1) == 1)
-                (*(void (**)(void*))(rcObj->vtbl + 8))(rcObj);
+                (*(void (**)(void*))((char *)rcObj->vtbl + 8))(rcObj);
         }
     }
     // Same release pattern for the vararg-supplied reference.

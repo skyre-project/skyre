@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d94da0: tab-enabled gate; checks flags, queries "tabEnabled" via a refcounted node, returns bool.
 #include "types/GASEnvironment.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASStringNode.h"
 #include "types/GFxTextEditorKit.h"
 #include "types/GFxTextDocView.h"
 #include "types/GFxValueStorage.h"
@@ -19,30 +21,12 @@ static_assert(sizeof(Struct_140d94da0_unk110) == 0x72, "Struct_140d94da0_unk110 
 }
 
 namespace {
-// Struct_140d94da0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d94da0_unkF0 {
-    unsigned char _pad_0[0x4F8];
-    char* stringManager;  // 4F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d94da0_unkF0) == 0x500, "Struct_140d94da0_unkF0 layout");
-}
-
-namespace {
 // Struct_140d94da0_objectPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d94da0_objectPtr {
     unsigned char _pad_0[0x58];
     unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d94da0_objectPtr) == 0x60, "Struct_140d94da0_objectPtr layout");
-}
-
-namespace {
-// Struct_140d94da0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d94da0_v16 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d94da0_v16) == 0x14, "Struct_140d94da0_v16 layout");
 }
 
 struct Obj;
@@ -71,11 +55,11 @@ extern "C" bool sub_140d94da0(GFxEditTextCharacter* self) {
             char buffer[40];
             buffer[0] = 0;
             GASEnvironment* environment = (GASEnvironment*)((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetASEnvironment)((char*)self);
-            Struct_140d94da0_v16* constStringNode = (Struct_140d94da0_v16*)GASStringManager_CreateConstStringNode(
-                ((Struct_140d94da0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->stringManager, str_tabEnabled, 10, 0);
-            ++constStringNode->refCount;
+            GASStringNode* constStringNode = (GASStringNode*)GASStringManager_CreateConstStringNode(
+                (char *)environment->StringContext_pContext->StringManager, str_tabEnabled, 10, 0);
+            ++constStringNode->RefCount;
             unsigned char memberFound = (*(unsigned char (**)(char*, char*, unsigned long long**, char*))((Struct_140d94da0_objectPtr*)unkA8->objectPtr)->unk58)((char*)&unkA8->objectPtr, (char*)&environment->StringContext_pContext, (unsigned long long**)&constStringNode, buffer);
-            if (--constStringNode->refCount == 0)
+            if (--constStringNode->RefCount == 0)
                 GASStringNode_ReleaseNode((Obj*)constStringNode);
             if (memberFound && buffer[0] && (unsigned char)buffer[0] != 0xa) {
                 bool result = GASValue_ToBool(buffer, environment);

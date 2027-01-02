@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Normalizes vec4 transform rows (SSE rsqrt) and conditionally copies 0x30-byte records; TLS-guarded release of a2+0x60.
 #include "types/hkMemoryRouter.h"
+#include "types/hkbGeneratorOutput__Tracks.h"
 #include "types/hkbBehaviorGraph.h"
 #include <windows.h>
 #include <intrin.h>
@@ -25,16 +26,6 @@ namespace {
 struct Struct_140acdd80_trackHeader {
     unsigned char _pad_0[0x10];
     unsigned char rootRotation[0x8];  // 10  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140acdd80_v15: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140acdd80_v15 {
-    unsigned char _pad_0[0x4];
-    int trackCount;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x2A];
-    short boneCount;  // 32  src: GUESS (medium)
 };
 }
 
@@ -106,21 +97,6 @@ struct Struct_140acdd80_v17 {
 static_assert(sizeof(Struct_140acdd80_v17) == 0x40, "Struct_140acdd80_v17 layout");
 }
 
-namespace {
-// Struct_140acdd80_v28: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140acdd80_v28 {
-    unsigned char _pad_0[0x4];
-    int trackCount;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0xC];
-    short unk14;  // 14
-    unsigned char _pad_16[0x1C];
-    short boneCount;                        // 32  src: GUESS (medium)
-    short poseOffset;                        // 34  src: GUESS (medium)
-    unsigned char _pad_36[0x2];
-};
-static_assert(sizeof(Struct_140acdd80_v28) == 0x38, "Struct_140acdd80_v28 layout");
-}
-
 extern "C" void hkbGeneratorOutput_FillMissingBones(char* a, char* b);  // 140aece40
 extern "C" __int64 hkMemoryAllocator_SizedHeaderFree(char* a, char* b);  // 140aa3a70
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
@@ -159,10 +135,10 @@ extern "C" __int64 sub_140acdd80(hkbBehaviorGraph* self, Struct_140acdd80_a2* ob
 
     long long* output = (long long*)object->outputPtr;
     int numBones;
-    if (((Struct_140acdd80_v15*)(*output))->trackCount <= 2)
+    if (((hkbGeneratorOutput__Tracks*)(*output))->trackCount <= 2)
         numBones = 0;
     else
-        numBones = ((Struct_140acdd80_v15*)(*output))->boneCount;
+        numBones = ((hkbGeneratorOutput__Tracks*)(*output))->boneCount;
     Struct_140acdd80_v17* skeleton = (Struct_140acdd80_v17*)*(__int64*)&((Struct_140acdd80_x50*)(*(__int64*)&((Struct_140acdd80_unk48*)(*(__int64*)object->context))->characterSetup))->skeleton;
 
     if (numBones > 0) {
@@ -179,10 +155,10 @@ extern "C" __int64 sub_140acdd80(hkbBehaviorGraph* self, Struct_140acdd80_a2* ob
 
     if (object->shouldCopyPose && numBones) {
         __int64* outputPtr = (long long*)object->outputPtr;
-        Struct_140acdd80_v28* reloadedHeader = (Struct_140acdd80_v28*)*outputPtr;
+        hkbGeneratorOutput__Tracks* reloadedHeader = (hkbGeneratorOutput__Tracks*)*outputPtr;
         int unk30 = skeleton->boneCount;
         int numPoses = (reloadedHeader->trackCount <= 2) ? 0 : reloadedHeader->boneCount;
-        char* srcPose = (char*)((__int64)reloadedHeader + reloadedHeader->poseOffset);
+        char* srcPose = (char*)((__int64)reloadedHeader + (*(short*)&reloadedHeader->poseOffset));
         char* dstPose = (char*)hkbCharacter_accessPoseLocal((char*)*(long long*)object->context);
         hkString_memCpy(dstPose, srcPose, (char*)(__int64)(0x30 * numPoses));
         if (unk30 != numPoses) {

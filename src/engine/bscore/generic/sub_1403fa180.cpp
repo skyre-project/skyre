@@ -4,15 +4,6 @@
 #include "skd_ints.h"
 
 namespace {
-// Struct_1403fa180_unk150: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403fa180_unk150 {
-    unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403fa180_unk150) == 0xC0, "Struct_1403fa180_unk150 layout");
-}
-
-namespace {
 struct Struct_1403fa180_body;
 }
 namespace {
@@ -30,7 +21,7 @@ namespace {
 // Struct_1403fa180_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fa180_body {
     unsigned char _pad_0[0x150];
-    Struct_1403fa180_unk150* motion;  // 150  src: GUESS (medium)
+    hkpMotion* motion;  // 150  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403fa180_body) == 0x158, "Struct_1403fa180_body layout");
 }

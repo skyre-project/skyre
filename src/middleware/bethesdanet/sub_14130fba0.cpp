@@ -5,15 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14130fba0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14130fba0_v9 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14130fba0_v9) == 0xC, "Struct_14130fba0_v9 layout");
-}
+#include "engine_views.h"
 
 extern "C" void* DAT_143356368;
 extern "C" __int64 bnet_Wallet_ListWalletsRequest_ctor_9f2e0(void* alloc, void* pair, void* val, void* flag, __int64 contentType);  // 14139f2e0
@@ -37,10 +29,10 @@ extern "C" __int64 sub_14130fba0(Pair16* self, Pair16* src, unsigned char* flag,
     Pair16 copy;
     copy.a = 0;
     copy.b = 0;
-    Struct_14130fba0_v9* controlBlock = (Struct_14130fba0_v9*)self->b;
+    CountedObject* controlBlock = (CountedObject*)self->b;
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)&controlBlock->refCount);
-        controlBlock = (Struct_14130fba0_v9*)self->b;
+        controlBlock = (CountedObject*)self->b;
     }
     void* sessionObject = self->a;
     copy.b = controlBlock;

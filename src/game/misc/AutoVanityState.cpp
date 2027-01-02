@@ -1,6 +1,7 @@
 // AutoVanityState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AutoVanityState.h
 #include "types/NiRefObject.h"
+#include "types/NiUpdateData.h"
 #include "types/NiNode.h"
 #include "types/AutoVanityState.h"
 #include <intrin.h>
@@ -13,8 +14,6 @@ struct AutoVanityState;
 struct NiAVObject;
 struct NiUpdateData;
 
-// Opaque_1408f3810_updateOut: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408f3810_updateOut;
 struct PlayerCharacter;
 extern "C" bool PlayerCamera_GetCameraTarget(void* a, void* aw2);  // 1408fb240
 extern "C" void PlayerCharacter_Show1stPerson(PlayerCharacter* self, unsigned char open);  // 140748d10
@@ -126,7 +125,7 @@ void AutoVanityState::Update() {
     float outPos[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium) output position written by sub_1408f3a10
     char poseRecord[16];  // src: GUESS (medium) pose record from vtable slot 4
     float matrix[9];  // src: GUESS (medium) 3x3 matrix: sub_1402fbdf0 writes +0x20
-    Opaque_1408f3810_updateOut* updateOut = nullptr;  // src: GUESS (low) out slot for sub_140ee0930
+    NiUpdateData* updateOut = nullptr;  // src: GUESS (low) out slot for sub_140ee0930
     void* spcameraRoot /* name src: FO4_PDB */ = nullptr;  // name was: refObj (GUESS medium) refcounted object acquired from camera
     RefRelease refGuard = {&spcameraRoot};  // src: GUESS (medium) releases refObj on scope exit
 

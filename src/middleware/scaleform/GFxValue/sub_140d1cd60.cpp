@@ -3,6 +3,7 @@
 // sub_140d1cd60: smart-pointer style rebind of a1[0..2] from a2 (retain new, release old, return a2[1]->[1]).
 #include "skd_ints.h"
 #include "types/Struct_140d1cd60.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/Struct_140d1b680.h"
 
 namespace {
@@ -24,15 +25,6 @@ struct Struct_140d1cd60_v7 {
 static_assert(sizeof(Struct_140d1cd60_v7) == 0x10, "Struct_140d1cd60_v7 layout");
 }
 
-namespace {
-// Struct_140d1cd60_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d1cd60_v8 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCountBits;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d1cd60_v8) == 0x18, "Struct_140d1cd60_v8 layout");
-}
 struct Obj;
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
@@ -47,14 +39,14 @@ extern "C" long long sub_140d1cd60(Struct_140d1cd60_a1* self /* src: GUESS (medi
     self->name = (long long)unk00;
     Struct_140d1cd60_v7* unk08 = (Struct_140d1cd60_v7*)object->unk08;
     self->unk08 = unk08->unk00;
-    Struct_140d1cd60_v8* newObject = (Struct_140d1cd60_v8*)unk08->heldObject;
+    GRefCountBaseGC_323* newObject = (GRefCountBaseGC_323*)unk08->heldObject;
     if (newObject)
-        newObject->refCountBits = (newObject->refCountBits + 1) & 0x8fffffffu;
-    Struct_140d1cd60_v8* unk10 = (Struct_140d1cd60_v8*)self->heldObject;
+        newObject->RefCount = (newObject->RefCount + 1) & 0x8fffffffu;
+    GRefCountBaseGC_323* unk10 = (GRefCountBaseGC_323*)self->heldObject;
     if (unk10) {
-        unsigned refCountBits = unk10->refCountBits;
+        unsigned refCountBits = unk10->RefCount;
         if ((refCountBits & 0x3ffffffu) != 0) {
-            unk10->refCountBits = refCountBits - 1;
+            unk10->RefCount = refCountBits - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)unk10);
         }
     }

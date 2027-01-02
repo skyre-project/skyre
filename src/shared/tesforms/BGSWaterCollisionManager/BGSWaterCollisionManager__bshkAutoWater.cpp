@@ -1,6 +1,8 @@
 // BGSWaterCollisionManager__bshkAutoWater: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSWaterCollisionManager__bshkAutoWater.h
 #include "types/hkMemoryAllocator.h"
+#include "types/ahkpWorld.h"
+#include "types/hkpCollidable.h"
 #include "types/BGSWaterCollisionManager__bshkAutoWater.h"
 #include <stdint.h>
 #include <new>
@@ -26,15 +28,6 @@ struct Opaque_140527480_arrRef;
 struct Opaque_140527480_item;
 
 namespace {
-// Struct_1405273b0_collidable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405273b0_collidable {
-    unsigned char _pad_0[0x18];
-    void* unk18;  // 18
-};
-static_assert(sizeof(Struct_1405273b0_collidable) == 0x20, "Struct_1405273b0_collidable layout");
-}
-
-namespace {
 // Struct_140527480_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140527480_entry {
     int capacityBits;  // 00  src: GUESS (medium)
@@ -44,15 +37,6 @@ struct Struct_140527480_entry {
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140527480_entry) == 0x20, "Struct_140527480_entry layout");
-}
-
-namespace {
-// Struct_140527480_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140527480_owner {
-    unsigned char _pad_0[0x430];
-    void* world;  // 430  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140527480_owner) == 0x438, "Struct_140527480_owner layout");
 }
 
 namespace {
@@ -159,7 +143,7 @@ done:
 // sub_1405273b0: calls sub_140b4eba0(this, a2), then tail-calls sub_1405257f0(this+0x130, a2).
 void BGSWaterCollisionManager__bshkAutoWater::addOverlappingCollidable(void* collidable__p /* src: GUESS (medium) */) {
     SKD_FN(1405273b0);
-    Struct_1405273b0_collidable* collidable = (Struct_1405273b0_collidable*)collidable__p;
+    hkpCollidable* collidable = (hkpCollidable*)collidable__p;
     hkpAabbPhantom_addOverlappingCollidable(this, (__int64)collidable);
     return (void)(BGSWaterCollisionManager_BGSWaterUpdateI_Add(&(*(void**)&static_cast<BGSWaterCollisionManager__BGSWaterUpdateI&>(*this)), (__int64)collidable));
 }
@@ -168,7 +152,7 @@ void BGSWaterCollisionManager__bshkAutoWater::addOverlappingCollidable(void* col
 // sub_1405273f0: calls sub_140b4ec60, then tail-jumps sub_140525b10(a1 + 0x130, a2).
 void BGSWaterCollisionManager__bshkAutoWater::removeOverlappingCollidable(void* collidable__p /* src: GUESS (high) */) {
     SKD_FN(1405273f0);
-    Struct_1405273b0_collidable* collidable = (Struct_1405273b0_collidable*)collidable__p;
+    hkpCollidable* collidable = (hkpCollidable*)collidable__p;
     // The phantom is the first base at offset 0, so the cast is the same pointer.
     hkpAabbPhantom_removeOverlappingCollidable(this, (long long)collidable);
     // Tail call: the manager sub-object at +0x130 handles the list removal.
@@ -221,9 +205,9 @@ void BGSWaterCollisionManager__bshkAutoWater::RefreshCollisionItems(float f /* s
     }
     unsigned cnt = hdr[0];  // src: GUESS (medium)
     if (cnt) {
-        Struct_140527480_owner* owner = (Struct_140527480_owner*)self->world;  // src: GUESS (medium)
+        ahkpWorld* owner = (ahkpWorld*)self->world;  // src: GUESS (medium)
         if (owner) {
-            char* lk = (char*)owner->world;  // src: GUESS (medium)
+            char* lk = (char*)owner->userData;  // src: GUESS (medium)
             if (lk)
                 bhkWorld_LockForWrite(lk);
         }
@@ -234,7 +218,7 @@ void BGSWaterCollisionManager__bshkAutoWater::RefreshCollisionItems(float f /* s
                 ((void (*)(char*, void*))(*(const BGSWaterCollisionManager__bshkAutoWater_vtbl**)self)->removeOverlappingCollidable)((char*)self, item);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         if (owner) {
-            char* lk = (char*)owner->world;  // src: GUESS (medium)
+            char* lk = (char*)owner->userData;  // src: GUESS (medium)
             if (lk)
                 bhkWorld_UnlockForWrite(lk);
         }

@@ -1,6 +1,7 @@
 // name: GASLoadVarsProto::`scalar deleting destructor'  // src: SCALEFORM_SDK (slot 2 of GASLoadVarsProto's vtable 141a2ead8 in the GFx 3.3.94 library)
 // sub_140d87830: ctor-style init of 0xB8-byte object with 3 vtables; conditional free on flag bits.
 #include "types/GMemoryHeap.h"
+#include "polymorphic_object.h"
 #include "types/GVClass_141a2e9e0.h"
 #include <windows.h>
 #include <stdint.h>
@@ -13,14 +14,6 @@ struct Struct_140d87830_p {
     unsigned char prototypeBase[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d87830_p) == 0x80, "Struct_140d87830_p layout");
-}
-
-namespace {
-// Struct_140d87830_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d87830_m {
-    void* vtbl;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d87830_m) == 0x8, "Struct_140d87830_m layout");
 }
 
 struct Rec;
@@ -38,8 +31,8 @@ extern "C" void* sub_140d87830(GVClass_141a2e9e0* self, char flags) {
     GVClass_141a2e9e0* p = self;
     *(void**)p = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable;
     p->unk20 = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable_20;
-    Struct_140d87830_m* m = (Struct_140d87830_m*)((Struct_140d87830_p*)p)->prototypeBase;
-    m->vtbl = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable_78;
+    PolymorphicObject* m = (PolymorphicObject*)((Struct_140d87830_p*)p)->prototypeBase;
+    (*(void **)m) = GASPrototype_GASLoadVarsObject_GASEnvironment_vftable_78;
     GASPrototypeBase_dtor((Rec*)m);
     GASObject_dtor((char*)p);
     if ((flags & 1) != 0) {

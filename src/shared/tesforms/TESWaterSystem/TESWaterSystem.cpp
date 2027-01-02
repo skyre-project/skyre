@@ -155,16 +155,6 @@ static_assert(sizeof(Struct_14052c080_unk28) == 0xF8, "Struct_14052c080_unk28 la
 }
 
 namespace {
-// Struct_14052d410_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14052d410_DAT_143230778 {
-    unsigned char _pad_0[0x54];
-    float posX;                        // 54  src: GUESS (medium)
-    float posY;                        // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14052d410_DAT_143230778) == 0x5C, "Struct_14052d410_DAT_143230778 layout");
-}
-
-namespace {
 // Struct_14052dc00_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14052dc00_unk00 {
     unsigned char _pad_0[0x38];
@@ -504,22 +494,6 @@ struct Helper {
 }
 extern "C" void BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(BSFadeNode* a, void* b);  // 14052e790
 namespace {
-// Struct_14052c670_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14052c670_owner {
-    unsigned char _pad_0[0x118];
-    char* children;  // 118  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14052c670_owner) == 0x120, "Struct_14052c670_owner layout");
-}
-namespace {
-// Struct_14052c670_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14052c670_parent {
-    unsigned char _pad_0[0x118];
-    char* children;  // 118  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14052c670_parent) == 0x120, "Struct_14052c670_parent layout");
-}
-namespace {
 // Struct_1405299b0_options_data: the fields this code uses; src: SHAPE (16 accesses, class not known)
 struct Struct_1405299b0_options_data {
     unsigned char _pad_0[0x1];
@@ -531,14 +505,6 @@ struct Struct_1405299b0_options_data {
 static_assert(sizeof(Struct_1405299b0_options_data) == 0x5, "Struct_1405299b0_options_data layout");
 }
 
-namespace {
-// Struct_1405299b0_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405299b0_unk28 {
-    unsigned char _pad_0[0xF4];
-    unsigned int objectFlags;  // F4  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405299b0_unk28) == 0xF8, "Struct_1405299b0_unk28 layout");
-}
 namespace {
 // Struct_1405299b0_unk128: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405299b0_unk128 {
@@ -564,14 +530,6 @@ struct Struct_1405299b0_unk30 {
     char* unk128;  // 128
 };
 static_assert(sizeof(Struct_1405299b0_unk30) == 0x130, "Struct_1405299b0_unk30 layout");
-}
-namespace {
-// Struct_1405299b0_vftable: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405299b0_vftable {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405299b0_vftable) == 0x10, "Struct_1405299b0_vftable layout");
 }
 namespace {
 // Struct_1405299b0_v97_unk28: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1405299b0_v97::unk28; class not known)
@@ -676,7 +634,7 @@ extern "C" uint32_t DAT_1434364ac;
 namespace {
 
 struct RefObj_1405299b0 {
-    Struct_1405299b0_vftable* vftable;
+    NiRefObject_vtbl* vftable;
     volatile long refCount;
 };
 
@@ -689,7 +647,7 @@ struct PtrGuard {
     }
     __forceinline ~PtrGuard() {
         if (p && _InterlockedExchangeAdd(&p->refCount, -1) == 1) {
-            ((void(__fastcall*)(RefObj_1405299b0*))((const NiRefObject_vtbl*)p->vftable)->DeleteThis)(p);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((void(__fastcall*)(RefObj_1405299b0*))p->vftable->DeleteThis)(p);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
 };
@@ -1646,13 +1604,13 @@ long long TESWaterSystem::RemoveLODWater(NiAVObject* child /* src: GUESS (medium
 void TESWaterSystem::AddRipple(clib::NiPoint2* pos /* src: GUESS (high) */, float size /* src: GUESS (high) */) {
     SKD_FN(14052d410);
     if (!bUseBulletWaterDisplacements_Water) return;
-    float dx = ((Struct_14052d410_DAT_143230778*)g_pPlayer)->posX - pos->x;  // src: GUESS (medium)
-    float dy = ((Struct_14052d410_DAT_143230778*)g_pPlayer)->posY - pos->y;  // src: GUESS (medium)
+    float dx = ((TESObjectREFR*)g_pPlayer)->data.location.x - pos->x;  // src: GUESS (medium)
+    float dy = ((TESObjectREFR*)g_pPlayer)->data.location.y - pos->y;  // src: GUESS (medium)
     if (dy * dy + dx * dx > fWadingWaterQuadSize_Water * fWadingWaterQuadSize_Water) return;
     // timeSinceLastRipplePlaced (D4) is reset when a ripple is placed
     *(int*)&this->timeSinceLastRipplePlaced = 0;
-    float u = ((pos->x - ((Struct_14052d410_DAT_143230778*)g_pPlayer)->posX) - -512.0f) * 0.0009765625f - 0.5f;  // src: GUESS (medium)
-    float v = ((pos->y - ((Struct_14052d410_DAT_143230778*)g_pPlayer)->posY) - -512.0f) * 0.0009765625f - 0.5f;  // src: GUESS (medium)
+    float u = ((pos->x - ((TESObjectREFR*)g_pPlayer)->data.location.x) - -512.0f) * 0.0009765625f - 0.5f;  // src: GUESS (medium)
+    float v = ((pos->y - ((TESObjectREFR*)g_pPlayer)->data.location.y) - -512.0f) * 0.0009765625f - 0.5f;  // src: GUESS (medium)
     float half = size * 0.5f;  // src: GUESS (high)
     float ax = u + half;  // src: GUESS (medium)
     float ay = v + half;  // src: GUESS (medium)
@@ -1735,14 +1693,14 @@ void TESWaterSystem::RemoveWaterRecurse(BSFadeNode* input /* src: GUESS (low) */
 long long TESWaterSystem::GetWaterGeometry(TESObjectREFR* obj /* src: GUESS (low) */) {
     SKD_FN(14052c670);
     if (!obj) return 0;
-    Struct_14052c670_owner* owner = (Struct_14052c670_owner*)obj->Get3D2();  // src: GUESS (low) virtual result, used as object
+    NiNode* owner = (NiNode*)obj->Get3D2();  // src: GUESS (low) virtual result, used as object
     if (!owner) return 0;
     ++*(int*)&this->pad014;  // counter lives in the header's pad014 slot, kept as int for the same codegen
     if (!(*(long long (**)(char*))(*(char**)owner + 0x18))((char*)owner)) return 0;
-    Struct_14052c670_parent* parent = (Struct_14052c670_parent*)*(char**)(owner->children);  // src: GUESS (low) parent link at +0x118
+    NiNode* parent = (NiNode*)*(char**)(owner->children.data);  // src: GUESS (low) parent link at +0x118
     if (!parent) return 0;
     if (!(*(long long (**)(char*))(*(char**)parent + 0x18))((char*)parent)) return 0;
-    return *(long long*)(parent->children);
+    return *(long long*)(parent->children.data);
 }
 
 // sub_1405299b0  name: TESWaterSystem::UpdateWaterSystem  // src: LE_MAP (?UpdateWaterSystem@TESWaterSystem@@QAEXPAVBSCullingProcess@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.8, gap 8.3)
@@ -1988,7 +1946,7 @@ void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS 
         uint32_t count60 = this->waterDisplacement.size;
         for (uint32_t i = 0; i < count60; ++i) {
             Struct_1405299b0_item* item = (Struct_1405299b0_item*)((char**)this->waterDisplacement.data)[i];
-            ((Struct_1405299b0_unk28*)item->waterMesh)->objectFlags |= 1u;
+            ((NiAVObject*)item->waterMesh)->flags |= 1u;
         }
 
         TESWaterDisplacement_uiCurrentStencilBit = 0;
@@ -2219,7 +2177,7 @@ void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS 
                         uint32_t moveCnt = (rem < 1) ? rem : 1;
                         RefObj_1405299b0* elem = ((RefObj_1405299b0**)this->waterNormals.data)[normalsIndex];
                         if (elem && _InterlockedExchangeAdd(&elem->refCount, -1) == 1) {
-                            ((void(__fastcall*)(RefObj_1405299b0*))((const NiRefObject_vtbl*)elem->vftable)->DeleteThis)(elem);  // class: GUESS (confidence: high) (read, not recorded)
+                            ((void(__fastcall*)(RefObj_1405299b0*))elem->vftable->DeleteThis)(elem);  // class: GUESS (confidence: high) (read, not recorded)
                         }
                         BSTArrayBase_MoveItems(&this->waterNormals.size, (char*)this->waterNormals.data, normalsIndex, this->waterNormals.size - moveCnt, moveCnt, 8);
                         (this->waterNormals.size)--;
@@ -2250,7 +2208,7 @@ void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS 
                         uint32_t moveCnt = (rem < 1) ? rem : 1;
                         RefObj_1405299b0* elem = ((RefObj_1405299b0**)this->waterDisplacement.data)[dispIndex];
                         if (elem && _InterlockedExchangeAdd(&elem->refCount, -1) == 1) {
-                            ((void(__fastcall*)(RefObj_1405299b0*))((const NiRefObject_vtbl*)elem->vftable)->DeleteThis)(elem);  // class: GUESS (confidence: high) (read, not recorded)
+                            ((void(__fastcall*)(RefObj_1405299b0*))elem->vftable->DeleteThis)(elem);  // class: GUESS (confidence: high) (read, not recorded)
                         }
                         BSTArrayBase_MoveItems(&this->waterDisplacement.size, (char*)this->waterDisplacement.data, dispIndex, this->waterDisplacement.size - moveCnt, moveCnt, 8);
                         (this->waterDisplacement.size)--;

@@ -1,6 +1,7 @@
 // name: GASTextFormatObject::SetMember  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.824, 9 matched callees agree; declared bool GASTextFormatObject::SetMember(GASEnvironment *,GASString const &,GASValue const &,GASPropFlags const &))
 // sub_140dc96a0: GFx ActionScript TextFormat::SetMember
 #include "types/GASString.h"
+#include "types/GASObject.h"
 #include "types/GASPropFlags.h"
 #include "types/GASEnvironment.h"
 #include <stdint.h>
@@ -13,15 +14,6 @@ struct Struct_GASEnvironment_StringContext_pContext {
     unsigned char _pad_0[0x558];
     unsigned char unk558;  // 558
 };
-}
-
-namespace {
-// Struct_140dc96a0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dc96a0_obj {
-    unsigned char _pad_0[0x20];
-    long long objectInterface;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dc96a0_obj) == 0x28, "Struct_140dc96a0_obj layout");
 }
 
 namespace {
@@ -367,8 +359,8 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* formatObject /* src: 
             formatObject->flags &= 0xFFBFu;
             goto clear_v81_to_null;
         } else if (t == 6) {
-            Struct_140dc96a0_obj* obj = (Struct_140dc96a0_obj*)GASValue_ToObject((char*)src, (long long*)env);
-            if ((*(unsigned int (**)(long long))(obj->objectInterface + 0x10))((long long)&obj->objectInterface) == 7) {
+            GASObject* obj = (GASObject*)GASValue_ToObject((char*)src, (long long*)env);
+            if ((*(unsigned int (**)(long long))((long long)obj->objectInterfaceVtable + 0x10))((long long)&obj->objectInterfaceVtable) == 7) {
                 Struct_140dc96a0_arrObj* arrObj = (Struct_140dc96a0_arrObj*)GASValue_ToObject((char*)src, (long long*)env);
                 char* tabStops = (char*)&formatObject->paragraphFormat;
                 GFxTextParagraphFormat_AllocTabStops(tabStops, arrObj->count);

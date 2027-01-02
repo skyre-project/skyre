@@ -1,5 +1,6 @@
 // name: ScriptVariableTable_WriteEntries  // src: GUESS (confidence: low) (walks 0x18-byte records skipping null +0x10 slots, writes 4-byte key via stream vtable with optional)
 #include "types/SaveBufferedWriter.h"
+#include "types/_nested.h"
 #include "types/SaveStorageWrapper.h"
 #include <intrin.h>
 
@@ -20,17 +21,6 @@ struct Struct_1409cde70_cur {
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cde70_cur) == 0x18, "Struct_1409cde70_cur layout");
-}
-
-namespace {
-// Struct_1409cde70_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409cde70_table {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409cde70_table) == 0x28, "Struct_1409cde70_table layout");
 }
 
 namespace {
@@ -61,7 +51,7 @@ struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" bool ScatterTable_WriteEntries(void* s, void* p);  // 1409cf350
 
-extern "C" int sub_1409cde70(Struct_1409cde70_table* table /* src: GUESS (medium) */, Struct_1409cde70_writer* writer /* src: GUESS (medium) */) {
+extern "C" int sub_1409cde70(clib::BSTScatterTableBody* table /* src: GUESS (medium) */, Struct_1409cde70_writer* writer /* src: GUESS (medium) */) {
     char* begin = (char*)table->entries;  // src: GUESS (medium) record array start
     char* end = 0;  // src: GUESS (medium) one past last record
     Struct_1409cde70_cur* cur = 0;  // src: GUESS (high) iterator over records

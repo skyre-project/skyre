@@ -5,6 +5,7 @@ extern "C" char vtbl_1417e16e8[];
 #include <stddef.h>
 #include <new>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_1412766f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -16,17 +17,6 @@ struct Struct_1412766f0_a1 {
     unsigned char _pad_194[0x4];
 };
 static_assert(sizeof(Struct_1412766f0_a1) == 0x198, "Struct_1412766f0_a1 layout");
-}
-
-namespace {
-// Struct_1412766f0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412766f0_a2 {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char entryCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412766f0_a2) == 0x18, "Struct_1412766f0_a2 layout");
 }
 
 extern "C" char DAT_141b58020;
@@ -84,7 +74,7 @@ struct HeapFunctor {  // retail BSTArrayAllocatorFunctor pair: {vtable, array} (
 };
 }
 
-extern "C" void sub_1412766f0(Struct_1412766f0_a1* source /* src: GUESS (medium) */, Struct_1412766f0_a2* dest /* src: GUESS (medium) */) {
+extern "C" void sub_1412766f0(Struct_1412766f0_a1* source /* src: GUESS (medium) */, clib::BSTArray<void>* dest /* src: GUESS (medium) */) {
     BSStr* it = nullptr;
     if (source->count)
         it = (BSStr*)source->translationKeys;
@@ -104,7 +94,7 @@ extern "C" void sub_1412766f0(Struct_1412766f0_a1* source /* src: GUESS (medium)
         unsigned idx;
         {
             HeapFunctor func(((char*)dest));
-            idx = BSTArrayBase_AddUninitialized((unsigned*)&dest->entryCount, (IAllocatorFunctor*)&func, dest->capacity, 0x20u);
+            idx = BSTArrayBase_AddUninitialized((unsigned*)&dest->size, (IAllocatorFunctor*)&func, dest->capacity, 0x20u);
         }
 
         PairElem* dst = (PairElem*)(*(char**)dest + (size_t)idx * 0x20);

@@ -45,15 +45,6 @@ static_assert(sizeof(Struct_140527fe0_self_2) == 0x60, "Struct_140527fe0_self_2 
 }
 
 namespace {
-// Struct_1405282a0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405282a0_unk20 {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405282a0_unk20) == 0xF8, "Struct_1405282a0_unk20 layout");
-}
-
-namespace {
 // Struct_1405282a0_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405282a0_elem {
     unsigned char _pad_0[0x20];
@@ -83,15 +74,6 @@ struct Struct_140527fe0_self {
 static_assert(sizeof(Struct_140527fe0_self) == 0x80, "Struct_140527fe0_self layout");
 }
 struct SceneGraph;
-
-namespace {
-// Struct_1405282a0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405282a0_inner {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405282a0_inner) == 0xF8, "Struct_1405282a0_inner layout");
-}
 
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_1418e5e58[];
@@ -306,7 +288,7 @@ char TESWaterReflections::Update() {
         g5e8->waterVisible = 0;
         for (uint32_t i = 0; i < g5e8->waterObjects.size; ++i) {
             Struct_1405282a0_elem* elem = (Struct_1405282a0_elem*)((char**)(g5e8->waterObjects.data))[i];
-            ((Struct_1405282a0_unk20*)elem->geometry)->flags |= 1u;
+            ((NiAVObject*)elem->geometry)->flags |= 1u;
         }
 
         if (!self_->cubeMapCamera) {
@@ -446,7 +428,7 @@ char TESWaterReflections::Update() {
         *(uint8_t*)&g5e8_2->waterVisible = savedBA;
         for (uint32_t k = 0; k < g5e8_2->waterObjects.size; ++k) {
             Struct_1405282a0_elem* elem = (Struct_1405282a0_elem*)((char**)(*(char**)&g5e8_2->waterObjects.data))[k];
-            Struct_1405282a0_inner* inner = (Struct_1405282a0_inner*)elem->geometry;
+            NiAVObject* inner = (NiAVObject*)elem->geometry;
             if (savedBA) {
                 inner->flags &= ~1u;
             } else {

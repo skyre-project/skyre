@@ -1,6 +1,7 @@
 // name: ProcessClosestRefCandidate  // src: GUESS (confidence: low) (distance-squared test against best-hit record slots, updates best ref at +0x10/+0x20, returns contin)
 // sub_140314630: sphere/distance query over cached entries; updates best-hit record at a1 (+0xC/+0x10 or +0x18/+0x20).
 #include "types/NiRefObject.h"
+#include "types/NiPoint3.h"
 #include "types/ProcessLists.h"
 #include "types/Actor.h"
 #include "types/TESObjectREFR.h"
@@ -9,16 +10,6 @@
 struct TES;
 struct TESForm;
 struct TESObjectREFR;
-
-namespace {
-// Struct_140314630_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140314630_DAT_14331c458 {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140314630_DAT_14331c458) == 0xC, "Struct_140314630_DAT_14331c458 layout");
-}
 
 struct TESObjectCELL;
 namespace {
@@ -80,9 +71,9 @@ extern "C" char sub_140314630(Struct_140314630_best* best /* src: GUESS (medium)
         return 1;
     if (best->checkLanding) {
         float pos[3];  // src: GUESS (medium)
-        pos[0] = ((Struct_140314630_DAT_14331c458*)NiPoint3_ZERO)->x;
-        pos[1] = ((Struct_140314630_DAT_14331c458*)NiPoint3_ZERO)->y;
-        pos[2] = ((Struct_140314630_DAT_14331c458*)NiPoint3_ZERO)->z;
+        pos[0] = ((NiPoint3*)NiPoint3_ZERO)->x;
+        pos[1] = ((NiPoint3*)NiPoint3_ZERO)->y;
+        pos[2] = ((NiPoint3*)NiPoint3_ZERO)->z;
         if (!PlayerCharacter_IsValidMountLandingSpot((TESForm*)g_pPlayer, ref, pos))
             return 1;
     }

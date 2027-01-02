@@ -1,5 +1,6 @@
 // name: BSGraphics_ApplyTransformToRecords  // src: GUESS (confidence: low) (walks a hash-linked list, resolves 0x30-byte records via a bucket map, transforms up to 5 slots per )
 #include "skd_ints.h"
+#include "types/BSTScatterTableEntry_32.h"
 
 namespace {
 // Struct_141560720_unk08_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -10,15 +11,6 @@ struct Struct_141560720_unk08_el {
 static_assert(sizeof(Struct_141560720_unk08_el) == 0x30, "Struct_141560720_unk08_el layout");
 }
 
-namespace {
-// Struct_141560720_listEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141560720_listEntry {
-    int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141560720_listEntry) == 0x10, "Struct_141560720_listEntry layout");
-}
 // Walks the this+0x58 hash-linked list; for each entry resolves a 0x30-byte record and calls sub_141555540 on its 5 non-null slots.
 
 namespace {
@@ -52,7 +44,7 @@ static_assert(sizeof(Struct_141560720_self) == 0x68, "Struct_141560720_self layo
 extern "C" long long SortGeometryListByDepth(void* p, void* a2, char zero, char flag);  // 141555540
 
 extern "C" void sub_141560720(Struct_141560720_self* self /* src: GUESS (medium) */, float* transform /* src: GUESS (low) */) {
-    Struct_141560720_listEntry* listEntry = (Struct_141560720_listEntry*)&self->headKey;  // src: GUESS (medium)
+    BSTScatterTableEntry_32* listEntry = (BSTScatterTableEntry_32*)&self->headKey;  // src: GUESS (medium)
     if (self->headNext != 0 || listEntry->key != 0) {
         do {
             char* buckets = (char*)self->buckets;  // src: GUESS (medium)
@@ -81,7 +73,7 @@ extern "C" void sub_141560720(Struct_141560720_self* self /* src: GUESS (medium)
                 }
             }
         }
-            listEntry = (Struct_141560720_listEntry*)listEntry->next;
+            listEntry = (BSTScatterTableEntry_32*)listEntry->next;
         } while (listEntry);
     }
 }

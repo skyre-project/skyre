@@ -1,6 +1,7 @@
 // name: StaticShutdown_ReleaseGlobalRefCounted  // src: GUESS (confidence: medium) (decrements refcount at +8, calls vtable[0] at zero, then decrements +12 and calls vtable[1])
 #include "msvc_shared_ptr.h"
 #include "public_slots.h"
+#include "types/std__Ref_count_base.h"
 #include <intrin.h>
 
 extern "C" void* DAT_14335a378;

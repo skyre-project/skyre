@@ -2,8 +2,6 @@
 // Layout: types/hkbAttachmentSceneModifier.h
 #include "types/hkbAttachmentSceneModifier.h"
 // sub_140afe9b0: forwards to sub_140afc330 if inner object, weight, and array count are valid.
-// Opaque_140afe9b0_inner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140afe9b0_inner;
 namespace {
 // Struct_140afe9b0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140afe9b0_a2 {
@@ -20,7 +18,7 @@ extern "C" void hkbAttachmentManager_update(const void* self, float timestep, co
 void hkbAttachmentSceneModifier::modify_140afe9b0(void* sceneCharacters__p, float timestep) {
     SKD_FN(140afe9b0);
     Struct_140afe9b0_a2* sceneCharacters = (Struct_140afe9b0_a2*)sceneCharacters__p;
-    Opaque_140afe9b0_inner* inner = (Opaque_140afe9b0_inner*)this->attachmentManager;
+    hkbAttachmentSceneModifier* inner = (hkbAttachmentSceneModifier*)this->attachmentManager;
     if (inner && timestep > 0.0f && (sceneCharacters->characterCount & 0x7FFFFFFF) > 0) {
         hkbAttachmentManager_update(inner, timestep, sceneCharacters, 0);
     }

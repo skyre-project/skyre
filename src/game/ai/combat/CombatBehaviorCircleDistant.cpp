@@ -1,6 +1,8 @@
 // CombatBehaviorCircleDistant: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorCircleDistant.h
 #include "types/CombatBehaviorCircleDistant.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorController.h"
 #include "types/CombatPath.h"
 #include "types/Struct_140882580.h"
 #include "types/CombatThreadContext.h"
@@ -12,27 +14,12 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140885af0_unk158_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140885af0_unk158_b {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-}
-namespace {
 // Struct_140885af0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140885af0_unk158 {
     unsigned char _pad_0[0x20];
     char* context;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140885af0_unk158) == 0x28, "Struct_140885af0_unk158 layout");
-}
-namespace {
-// Struct_140885af0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140885af0_currentThread {
-    unsigned char _pad_0[0x158];
-    char* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140885af0_currentThread) == 0x160, "Struct_140885af0_currentThread layout");
 }
 namespace {
 // Struct_140885af0_newReq: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -177,7 +164,7 @@ void CombatBehaviorCircleDistant::Enter() {
                 float radius = actor->GetBoundRadius();  // src: GUESS (medium)
                 radius = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(radius), _mm_set_ss(fCombatCircleMinMovementDistance)));
 
-                CombatController* navCtx = (CombatController*)(((Struct_140885af0_unk158_b*)(((Struct_140885af0_currentThread*)tls_currentThread)->controller))->combatController);  // src: GUESS (medium)
+                CombatController* navCtx = (CombatController*)(((CombatBehaviorThread*)tls_currentThread)->controller->combatController);  // src: GUESS (medium)
                 flipDir ^= 1;
                 float fParam = CombatPath_CalculateSpeed_d9bb0((char*)actor, 1, (int)flipDir + 2);  // src: GUESS (low)
                 if (CombatController_CheckStraightPath(navCtx, candPos, fParam, radius)) {

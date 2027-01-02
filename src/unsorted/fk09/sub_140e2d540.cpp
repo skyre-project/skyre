@@ -1,6 +1,7 @@
 // name: BuildGlyphTexturePages  // src: GUESS (confidence: medium) (loops glyph nodes by page index, sizes a power-of-two image, rasterizes glyph shapes into it, then c)
 // sub_140e2d540: builds packed glyph texture pages and registers texture glyphs
 #include "types/GFxFontGlyphPacker.h"
+#include "engine_views.h"
 #include "types/GFxFontResource.h"
 #include "types/GImage.h"
 #include <stdint.h>
@@ -8,15 +9,6 @@
 #include <string.h>
 #include <math.h>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140e2d540_pTexInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e2d540_pTexInfo {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e2d540_pTexInfo) == 0xC, "Struct_140e2d540_pTexInfo layout");
-}
 
 namespace {
 // Struct_140e2d540_pTexGlyph_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -280,7 +272,7 @@ extern "C" void sub_140e2d540(GFxFontGlyphPacker* cache /* src: GUESS (medium) *
             pImgRes->texture = 0;
             GFxResourceKey_ctor_06980((char*)&pImgRes->key);
             if (pTexInfo)
-                ++((Struct_140e2d540_pTexInfo*)pTexInfo)->refCount;
+                ++((CountedObject*)pTexInfo)->refCount;
             RefCountObj* oldTex = (RefCountObj*)pImgRes->texture;
             if (oldTex)
                 GRefCountNTSImpl_Release(oldTex);

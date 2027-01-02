@@ -105,21 +105,6 @@ static_assert(sizeof(Struct_140e22050_p) == 0x8, "Struct_140e22050_p layout");
 }
 
 namespace {
-// Struct_140e22050_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e22050_v6 {
-    unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned char _pad_18[0x8];
-    unsigned short unk20;  // 20
-    unsigned char _pad_22[0x6];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-};
-static_assert(sizeof(Struct_140e22050_v6) == 0x30, "Struct_140e22050_v6 layout");
-}
-
-namespace {
 struct RefCountObj;
 struct DecodeState {  // retail rsp+0x68 .. rsp+0xa0
     void* unk00;
@@ -165,9 +150,9 @@ extern "C" void GCompoundShape_SetCurveTolerance(float* dst, float value);  // 1
 extern "C" void sub_140e84130(void* stroker, void* srcPath, void* dstPath, bool closed);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" bool sub_140e22050(char* shape /* src: GUESS (medium) */, Struct_140e22050_v6* pathsIterator /* src: GUESS (medium) */, float* transform /* src: GUESS (medium) */, float pointX /* src: GUESS (medium) */, float pointY /* src: GUESS (medium) */) {
+extern "C" bool sub_140e22050(char* shape /* src: GUESS (medium) */, GFxPathData__PathsIterator* pathsIterator /* src: GUESS (medium) */, float* transform /* src: GUESS (medium) */, float pointX /* src: GUESS (medium) */, float pointY /* src: GUESS (medium) */) {
     uint32_t numStrokeStyles = 0;
-    GFxPathData__PathsIterator* iter = (GFxPathData__PathsIterator*)pathsIterator;
+    GFxPathData__PathsIterator* iter = pathsIterator;
     char* strokeStyles = (*(char* (**)(char*, uint32_t*))(*(uintptr_t*)shape + 0x50))(shape, &numStrokeStyles);
 
     bool testStrokes;
@@ -291,7 +276,7 @@ extern "C" bool sub_140e22050(char* shape /* src: GUESS (medium) */, Struct_140e
                             x0 = outAx;
                             y0 = outAy;
                         } while (dec.curEdge < dec.numEdges);
-                        iter = (GFxPathData__PathsIterator*)pathsIterator;
+                        iter = pathsIterator;
                     }
 
                     char* nextP = dec.nextPos0 ? dec.nextPos0 : dec.nextPos1;

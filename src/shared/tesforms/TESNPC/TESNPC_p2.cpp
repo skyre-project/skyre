@@ -111,18 +111,6 @@ struct Struct_1403c7b10_faceData {
 static_assert(sizeof(Struct_1403c7b10_faceData) == 0x50, "Struct_1403c7b10_faceData layout");
 }
 
-namespace {
-// Struct_1403c7b10_newRace: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403c7b10_newRace {
-    unsigned char _pad_0[0x90];
-    void* attackDataMap;  // 90  src: GUESS (medium)
-    unsigned char _pad_98[0x70];
-    unsigned int raceFlags;  // 108  src: GUESS (medium)
-    unsigned char _pad_10C[0x4];
-};
-static_assert(sizeof(Struct_1403c7b10_newRace) == 0x110, "Struct_1403c7b10_newRace layout");
-}
-
 // Opaque_1403c7b10_oldColor: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403c7b10_oldColor;
 
@@ -618,16 +606,6 @@ struct Struct_1403c8870_alloc {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1403c8870_alloc) == 0x10, "Struct_1403c8870_alloc layout");
-}
-namespace {
-// Struct_1403c8870_entryTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403c8870_entryTable {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1403c8870_entryTable) == 0x18, "Struct_1403c8870_entryTable layout");
 }
 namespace {
 // Struct_1403c8870_layer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1549,12 +1527,12 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
         flags = buf->changeFlags;
     }
     unsigned char dirty = (((*(unsigned char*)&buf->flags) >> 3) & 1) ? 0x3b : 0;  // src: GUESS (medium) change-mask bits
-    Struct_1403c7b10_newRace* newRace = nullptr;  // src: GUESS (medium) race read from save, cleared if unchanged
+    TESRace* newRace = nullptr;  // src: GUESS (medium) race read from save, cleared if unchanged
     if ((flags >> 25) & 1) {
         int newRaceId = 0;
         buf->ReadTag3(&newRaceId);
         TESForm* newRaceForm = TESForm_GetFormByNumericID(newRaceId);
-        newRace = (Struct_1403c7b10_newRace*)RTDynamicCast_a97da(newRaceForm, 0, desc_1420db9f8, desc_1420e0550, 0);
+        newRace = (TESRace*)RTDynamicCast_a97da(newRaceForm, 0, desc_1420db9f8, desc_1420e0550, 0);
         if ((char*)newRace == (char*)this->race) {
             newRace = nullptr;
         } else {
@@ -1699,7 +1677,7 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
     }
 
     if (newRace) {
-        if (newRace->raceFlags & 0xc000000) {
+        if (newRace->data.flags & 0xc000000) {
             TESNPC_SwitchRace(this, newRace);
         } else {
             TESRace* oldRace = this->race;
@@ -1810,7 +1788,7 @@ void* TESNPC::BuildFaceTintEntries(clib::BSTArray<void>* outList /* src: GUESS (
     char* raceSlots;  // src: GUESS (medium)
     char* race2;  // src: GUESS (low)
     Struct_1403c8870_slotEntry* slotEntry;  // src: GUESS (medium)
-    Struct_1403c8870_entryTable* entryTable;  // src: GUESS (medium)
+    clib::BSTArray<void>* entryTable;  // src: GUESS (medium)
     Struct_1403c8870_src* src;  // src: GUESS (medium)
     Struct_1403c8870_alloc* alloc;  // src: GUESS (medium)
     Struct_1403c8870_rec* rec;  // src: GUESS (medium)
@@ -1844,10 +1822,10 @@ void* TESNPC::BuildFaceTintEntries(clib::BSTArray<void>* outList /* src: GUESS (
             race2 = (char*)self->race;
             slotEntry = (Struct_1403c8870_slotEntry*)*(char**)(race2 + 8LL * (long long)::TESActorBase_GetSex((char*)this) + 0x4a8);
             if (slotEntry) {
-                entryTable = (Struct_1403c8870_entryTable*)slotEntry->entryTable;
+                entryTable = (clib::BSTArray<void>*)slotEntry->entryTable;
                 if (entryTable) {
-                    if (i < entryTable->count) {
-                        src = (Struct_1403c8870_src*)((char**)entryTable->entries)[i];
+                    if (i < entryTable->size) {
+                        src = (Struct_1403c8870_src*)((char**)entryTable->data)[i];
                         if (src) {
                             alloc = (Struct_1403c8870_alloc*)MemoryManager::Instance().Allocate(0x18, 0, 0);
                             rec = (Struct_1403c8870_rec*)alloc;

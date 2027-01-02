@@ -57,20 +57,6 @@ struct TaggedPos {
 };
 }
 namespace {
-// Struct_1402a0cf0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402a0cf0_owner {
-    unsigned char _pad_0[0x1A];
-    signed char formType;  // +1A  src: GUESS (medium)
-    unsigned char _pad_1B[0x49];
-    unsigned int bucketCount;  // 64  src: GUESS (medium)
-    unsigned char _pad_68[0x8];
-    char* sentinel;  // 70  src: GUESS (medium)
-    unsigned char _pad_78[0x8];
-    char* buckets;  // 80  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402a0cf0_owner) == 0x88, "Struct_1402a0cf0_owner layout");
-}
-namespace {
 // Struct_1402a0cf0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402a0cf0_node {
     unsigned int cellKey;  // 00  src: GUESS (medium)
@@ -220,10 +206,10 @@ static __forceinline int CellCoordinate(float value) {
 TESObjectCELL* BGSWorldLocation::FindCellAtPosition() {
     SKD_FN(1402a0cf0);
     BGSWorldLocation* pos /* src: GUESS (medium) */ = this;
-    Struct_1402a0cf0_owner* owner = (Struct_1402a0cf0_owner*)pos->cellOrWorld;  // src: GUESS (low)
+    TESObjectCELL* owner = (TESObjectCELL*)pos->cellOrWorld;  // src: GUESS (low)
     if (owner) {
         if (owner->formType == 0x3c)
-            return (TESObjectCELL*)owner;
+            return owner;
         if (owner->formType == 0x47) {
             const int cellX = CellCoordinate(pos->x);
             const int cellY = CellCoordinate(pos->y);
@@ -234,9 +220,9 @@ TESObjectCELL* BGSWorldLocation::FindCellAtPosition() {
                 LockGuard g((unsigned*)CellMapLock);  // src: GUESS (medium)
                 unsigned hash;
                 BSCRC32_CRC_4Bytes(&hash, cellKey);
-                Struct_1402a0cf0_node* buckets = (Struct_1402a0cf0_node*)owner->buckets;
+                Struct_1402a0cf0_node* buckets = (Struct_1402a0cf0_node*)owner->navMeshes;
                 if (buckets) {
-                    Struct_1402a0cf0_node* node = &buckets[(unsigned long long)(owner->bucketCount - 1) & (unsigned long long)hash];
+                    Struct_1402a0cf0_node* node = &buckets[(unsigned long long)(owner->extraList._lock._lock - 1) & (unsigned long long)hash];
                     if (node->next) {
                         do {
                             if (node->cellKey == cellKey) {
@@ -244,7 +230,7 @@ TESObjectCELL* BGSWorldLocation::FindCellAtPosition() {
                                 break;
                             }
                             node = (Struct_1402a0cf0_node*)node->next;
-                        } while ((char*)node != owner->sentinel);
+                        } while ((char*)node != (char *)owner->cellLand);
                     }
                 }
             }

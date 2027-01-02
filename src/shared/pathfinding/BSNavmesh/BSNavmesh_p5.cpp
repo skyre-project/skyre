@@ -3,6 +3,7 @@
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with BSNavmesh.cpp.
 #include "mem_context.h"
 #include "types/BSNavmesh.h"
+#include "types/NavmeshPathPoint.h"
 #include "polymorphic_object.h"
 #include <windows.h>
 #include <intrin.h>
@@ -130,17 +131,6 @@ struct Struct_1411dfbe0_record {
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1411dfbe0_record) == 0x10, "Struct_1411dfbe0_record layout");
-}
-namespace {
-// Struct_1411dfbe0_key: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411dfbe0_key {
-    unsigned char _pad_0[0x8];
-    unsigned short triangleIndex;  // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-    unsigned int edgeIndex;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1411dfbe0_key) == 0x18, "Struct_1411dfbe0_key layout");
 }
 namespace {
 // Struct_1411dfbe0_outRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -495,14 +485,6 @@ struct Struct_RefHold_p {
 };
 }
 struct BSNavmesh;
-namespace {
-// Struct_1411e0010_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411e0010_outRef {
-    unsigned char _pad_0[0x110];
-    long long navMeshInfo;  // 110  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411e0010_outRef) == 0x118, "Struct_1411e0010_outRef layout");
-}
 extern "C" bool BSNavmesh_GetMatchingEdge_dfdd0(BSNavmesh* self, unsigned short a, unsigned int b, void* o1, void* o2, void* o3);  // 1411dfdd0
 extern "C" bool BSNavmeshInfo_GetNavMesh(void* self, void* out);  // 1411eaa10
 // 1411eaa10
@@ -759,7 +741,7 @@ tail:
 bool BSNavmesh::GetMatchingTri_1411dfbe0(void* key__p, void* outRecord__p) {
     SKD_FN(1411dfbe0);
     BSNavmesh* self /* src: GUESS (medium) */ = this;
-    Struct_1411dfbe0_key* key /* src: GUESS (medium) */ = (Struct_1411dfbe0_key*)key__p;
+    NavmeshPathPoint* key /* src: GUESS (medium) */ = (NavmeshPathPoint*)key__p;
     Struct_1411dfbe0_outRecord* outRecord /* src: GUESS (medium) */ = (Struct_1411dfbe0_outRecord*)outRecord__p;
     unsigned int slot;  // src: GUESS (medium)
     int index;  // src: GUESS (medium)
@@ -1587,13 +1569,13 @@ bool BSNavmesh::GetMatchingEdge_1411e0010(BSNavmeshTriHandle* out /* src: GUESS 
     unsigned short outFlags;  // src: GUESS (low) 16-bit result copied to out+8
     unsigned outCount;  // src: GUESS (low) 32-bit result copied to out+0x10
     if (BSNavmeshInfo_GetNavMesh(*(char**)(this), &holder.p)) {
-        Struct_1411e0010_outRef* outRef = 0;  // src: GUESS (low) object pointer returned by sub_1411dfdd0
+        BSNavmesh* outRef = 0;  // src: GUESS (low) object pointer returned by sub_1411dfdd0
         outFlags = 0xFFFF;
         outCount = 0xFFFFFFFF;
         if (BSNavmesh_GetMatchingEdge_dfdd0((BSNavmesh*)holder.p, (*(unsigned short*)&this->_refCount), (*(unsigned int*)&this->vertices),
                                             &outRef, &outFlags, &outCount)) {
-            Struct_1411e0010_outRef* ref = outRef;  // src: GUESS (low) object whose +0x110 field is copied
-            out->navMeshInfo = ref->navMeshInfo;
+            BSNavmesh* ref = outRef;  // src: GUESS (low) object whose +0x110 field is copied
+            out->navMeshInfo = (long long)ref->navmeshInfo;
             out->triangle = outFlags;
             out->edge = outCount;
             found = true;

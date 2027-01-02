@@ -143,15 +143,6 @@ static_assert(sizeof(Struct_1403bf230_table_2) == 0x58, "Struct_1403bf230_table_
 }
 
 namespace {
-// Struct_1403c5400_ownerRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403c5400_ownerRef {
-    unsigned char _pad_0[0xF8];
-    char* aiProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403c5400_ownerRef) == 0x100, "Struct_1403c5400_ownerRef layout");
-}
-
-namespace {
 // Struct_1403bf230_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403bf230_table {
     unsigned long long morphValues;           // 00  src: GUESS (medium)
@@ -215,15 +206,6 @@ struct Opaque_1403ca2e0_visit__p;
 
 // Opaque_1403c14a0_outPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403c14a0_outPtr;
-
-namespace {
-// Struct_1403bee40_rel: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403bee40_rel {
-    unsigned char _pad_0[0x28];
-    void* otherNPC;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403bee40_rel) == 0x30, "Struct_1403bee40_rel layout");
-}
 
 namespace {
 struct Struct_1403c39c0_nodeArray;
@@ -1016,10 +998,10 @@ void TESNPC::MakeFriendIntoEnemyofPlayer() {
             char** end = elem + count;  // src: GUESS (medium)
             // Walk every relationship; only those whose helper rank is <= 3 get the update call.
             for (; elem != end; ++elem) {
-                Struct_1403bee40_rel* rel = (Struct_1403bee40_rel*)*elem;  // src: GUESS (medium)
+                BGSRelationship* rel = (BGSRelationship*)*elem;  // src: GUESS (medium)
                 if (rel) {
                     if (BGSRelationship_GetRelationshipLevel_a4a80((char*)rel) <= 3) {
-                        BGSRelationship* target = (BGSRelationship*)rel->otherNPC;  // src: GUESS (low)
+                        BGSRelationship* target = (BGSRelationship*)rel->npc2;  // src: GUESS (low)
                         BGSRelationship* playerBase = (BGSRelationship*)Actor_GetActorBase((char*)g_pPlayer);  // src: GUESS (low)
                         target->FindOrCreateRelationship(playerBase, 6);
                     }
@@ -1738,7 +1720,7 @@ void TESNPC::LoadObjectArray(TESObjectREFR* obj /* src: GUESS (medium) */, void*
     if (obj)
         ownerRef = ((char*)obj)[0x1a] == 0x3e ? obj : 0;
     if (ownerRef) {
-        char* ext = ((Struct_1403c5400_ownerRef*)ownerRef)->aiProcess;  // src: GUESS (low)
+        char* ext = (char *)((Actor*)ownerRef)->currentProcess;  // src: GUESS (low)
         if (ext)
             AIProcess_Set3DUpdateFlag(ext, (char*)1);
     }
@@ -1764,7 +1746,7 @@ void TESNPC::LoadObjectArray(TESObjectREFR* obj /* src: GUESS (medium) */, void*
 
     this->FixDisplayedHeadParts(obj, 0);
     if (ownerRef) {
-        char* ext = ((Struct_1403c5400_ownerRef*)ownerRef)->aiProcess;  // src: GUESS (low)
+        char* ext = (char *)((Actor*)ownerRef)->currentProcess;  // src: GUESS (low)
         if (ext)
             AIProcess_ClearAll3DUpdateFlags(ext);
     }

@@ -660,17 +660,6 @@ static_assert(sizeof(Struct_14044fe60_instance) == 0x18, "Struct_14044fe60_insta
 }
 
 namespace {
-// Struct_1404541b0_alloc: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404541b0_alloc {
-    unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned long long refCount;           // 10  src: GUESS (low)
-    unsigned long long packageTarget;           // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404541b0_alloc) == 0x20, "Struct_1404541b0_alloc layout");
-}
-
-namespace {
 // Struct_1404598b0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404598b0_obj {
     unsigned char _pad_0[0x8];
@@ -2567,12 +2556,12 @@ IPackageData* BSTDerivedCreator::CreateImpl_BGSPackageDataRef() {
     alloc = (char*)MemoryManager::Instance().Allocate(0x20, 0, 0);
     pkgRef = (BGSPackageDataRef*)alloc;
     if (alloc) {
-        ((Struct_1404541b0_alloc*)alloc)->refCount = 1;
+        ((BGSPackageDataRef*)alloc)->unk10 = (void *)1;
         _ReadWriteBarrier();
-        ((Struct_1404541b0_alloc*)alloc)->refCount = 0;
+        ((BGSPackageDataRef*)alloc)->unk10 = 0;
         *(void**)alloc = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable;
-        ((Struct_1404541b0_alloc*)alloc)->unk08 = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable_IPackageData;
-        ((Struct_1404541b0_alloc*)alloc)->packageTarget = 0;
+        ((BGSPackageDataRef*)alloc)->unk08 = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable_IPackageData;
+        ((BGSPackageDataRef*)alloc)->packageTarget = 0;
         Opaque_1404541b0_innerRaw* innerRaw = (Opaque_1404541b0_innerRaw*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (raw 0x18 allocation)
         char* innerObj;  // src: GUESS (medium) (inner 0x18 sub-object)
         if (innerRaw)

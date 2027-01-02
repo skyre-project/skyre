@@ -78,15 +78,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // sub_1411b3ef0: if obj->+0x18 is non-null, BinkPause(*(obj->+0x18), 1), move +0x18 to +0x20, clear +0x18.
 // MoviePlaybackEntry in sub_1411b3ef0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 // MoviePlaybackEntry in sub_1411b42a0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_1411b42e0_vtable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411b42e0_vtable {
-    unsigned char _pad_0[0x48];
-    void* unk48;                        // 48
-    void* unk50;                        // 50
-};
-static_assert(sizeof(Struct_1411b42e0_vtable) == 0x58, "Struct_1411b42e0_vtable layout");
-}
 extern "C" char Movie_Update(MoviePlaybackEntry* obj, void* a2, char forceContinue, int skipBlit);  // 1411b2050
 namespace {
 struct TagScope_1411b3e10 {
@@ -324,7 +315,7 @@ void MoviePlayer::WaitForSequenceToBegin() {
 float MoviePlayer::CalculateScale(unsigned int divisorIfFlag /* src: GUESS (low) */, unsigned int divisorElse /* src: GUESS (low) */, bool useFirstDivisor /* src: GUESS (medium) */) {
     SKD_FN(1411b42e0);
     BGSMoviePlayer* self = (BGSMoviePlayer*)this;
-    Struct_1411b42e0_vtable* vtable = (Struct_1411b42e0_vtable*)*(char**)self;  // src: GUESS (medium)
+    BGSMoviePlayer_vtbl* vtable = (BGSMoviePlayer_vtbl*)*(char**)self;  // src: GUESS (medium)
     unsigned int rawValue;  // src: GUESS (medium)
     float divisor;  // src: GUESS (medium)
     // getter slots return an integer here, so the vtbl struct's float getters are not used

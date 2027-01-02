@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "types/BNETRequester.h"
 
 namespace {
 // Struct_140573d00_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -11,15 +12,6 @@ struct Struct_140573d00_ret {
     unsigned char _pad_0[0x11F];
     unsigned char unk11F;  // 11F
 };
-}
-
-namespace {
-// Struct_1405f4b70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f4b70_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f4b70_a1) == 0x10, "Struct_1405f4b70_a1 layout");
 }
 
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
@@ -30,7 +22,7 @@ extern "C" __int64 BSPlatform_BSBethesdaPlatform_Legal_ListLegalDocuments(char* 
 extern "C" char DAT_1418efa90[];
 extern "C" void* DAT_1431e0138;
 
-extern "C" long long sub_1405f4b70(Struct_1405f4b70_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */) {
+extern "C" long long sub_1405f4b70(BNETRequester* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */) {
     if (!((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
         BNETRequester_QueueRequestResponse((long long)self, requestCode, 0, 0x30);
         return -1;
@@ -44,6 +36,6 @@ extern "C" long long sub_1405f4b70(Struct_1405f4b70_a1* self /* src: GUESS (medi
         BNETRequester_QueueRequestResponse((long long)self, requestCode, 0, 2);
         return -1;
     }
-    BNETRequestList_Add((char*)&self->requestList, requestCode, 0, (void*)result);
+    BNETRequestList_Add((char*)&self->pendingRequests, requestCode, 0, (void*)result);
     return result;
 }

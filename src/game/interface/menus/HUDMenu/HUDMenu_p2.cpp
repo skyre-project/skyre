@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/CompassMarkers.h"
+#include "types/_nested.h"
 #include "types/BSUIMessageData.h"
 #include "types/NiRefObject.h"
 #include "types/HUDObject.h"
@@ -125,15 +126,6 @@ struct Struct_140933180_raw {
 static_assert(sizeof(Struct_140933180_raw) == 0xE8, "Struct_140933180_raw layout");
 }
 struct UIMessageQueue;
-
-namespace {
-// Struct_140933180_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140933180_guard {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140933180_guard) == 0x8, "Struct_140933180_guard layout");
-}
 
 extern "C" {
 bool UI_GetMenuOpen_69530(char* self, char* name);
@@ -318,15 +310,15 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
         this->wasSwimming = swim;
         g_pPlayer->RefreshQuestTargets();
         char* pl = (char*)g_pPlayer;
-        Struct_140933180_guard* guard;  // rbp+0x48
+        clib::BSSpinLock* guard;  // rbp+0x48
         BSAutoLock_BSSpinLock_ctor((void**)&guard, (char*)&((PlayerCharacter*)pl)->questTargetsLock);
         HUDMenu_UpdateQuestTargetMarkers((char*)&((PlayerCharacter*)pl)->questTargets.pad08, g_FloatingQuestMarker_Update_pGFxValue);
-        Struct_140933180_guard* lk = guard;
+        clib::BSSpinLock* lk = guard;
         if (lk) {
             _mm_lfence();
-            if (lk->ownerThread == GetCurrentThreadId()) {
+            if (lk->owningThread == GetCurrentThreadId()) {
                 if (lk->lockCount == 1) {
-                    lk->ownerThread = 0;
+                    lk->owningThread = 0;
                     _mm_mfence();
                     _InterlockedCompareExchange((volatile long*)&lk->lockCount, 0, 1);
                 } else {

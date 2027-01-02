@@ -25,16 +25,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140f04ef0_d: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f04ef0_d {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0xE4];          // 10  src: SHAPE (embedded object: address only)
-    int flags;                          // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f04ef0_d) == 0xF8, "Struct_140f04ef0_d layout");
-}
-
-namespace {
 // Struct_140f050c0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f050c0_vtbl {
     unsigned char _pad_0[0x138];
@@ -135,7 +125,7 @@ void NiParticles::LoadBinary(NiStream* stream) {
         Buf buf;  // src: GUESS (low) scratch buffer filled by sub_140f0aa30
         NiGeometry_LoadBinary(buf.d, stream);
         sub_140ee0d70((char*)this, buf.d);
-        Out& o = *(Out*)((Struct_140f04ef0_d*)buf.d)->unk10;  // src: GUESS (low) retail passes buf+0x10 (rsp0-0x148) to sub_140eeac80
+        Out& o = *(Out*)&((NiAVObject*)buf.d)->name;  // src: GUESS (low) retail passes buf+0x10 (rsp0-0x148) to sub_140eeac80
         ((void (*)(char*, void*))NiObjectNET_SetName)((char*)this, o.pad);
         volatile long* newHandle = o.p;  // src: GUESS (medium) shared handle taken from buf
         NiCollisionObject* oldHandle = this->collisionObject;  // src: GUESS (medium) previous handle
@@ -149,7 +139,7 @@ void NiParticles::LoadBinary(NiStream* stream) {
         NiCollisionObject* handleObj = this->collisionObject;  // src: GUESS (low) object behind the handle
         if (handleObj && (char*)handleObj->sceneObject != (char*)this)
             handleObj->SetSceneGraphObject(this);
-        this->flags = ((Struct_140f04ef0_d*)buf.d)->flags;
+        this->flags = ((NiAVObject*)buf.d)->flags;
     }
     unsigned int streamVersion = stream->header.version;  // src: GUESS (medium) stream header version
     if (streamVersion >= 0x49) {

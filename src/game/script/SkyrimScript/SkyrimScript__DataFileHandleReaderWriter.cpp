@@ -1,6 +1,7 @@
 // SkyrimScript__DataFileHandleReaderWriter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript__DataFileHandleReaderWriter.h
 #include "types/SkyrimScript__DataFileHandleReaderWriter.h"
+#include "types/MasterFilePathingStreamWriteToBuffer.h"
 #include <intrin.h>
 #include "types/BSMemStorage.h"
 struct TESFile;
@@ -16,22 +17,13 @@ static_assert(sizeof(Struct_1409baa60_unk00) == 0x30, "Struct_1409baa60_unk00 la
 }
 
 namespace {
-// Struct_1409baa60_buffer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409baa60_buffer {
-    unsigned char _pad_0[0x10];
-    void* writeCursor;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409baa60_buffer) == 0x18, "Struct_1409baa60_buffer layout");
-}
-
-namespace {
 // Struct_1409baa60_streamBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409baa60_streamBytes {
     Struct_1409baa60_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
     char swapBytes;  // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
-    Struct_1409baa60_buffer* buffer;     // 10  src: GUESS (low)
+    MasterFilePathingStreamWriteToBuffer* buffer;     // 10  src: GUESS (low)
     char useBuffer;                         // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
@@ -68,7 +60,7 @@ bool SkyrimScript__DataFileHandleReaderWriter::WriteUInt32(void* stream__p, unsi
     }
     int result = BSStorage_PrepareStreamBuffer(stream, 4);  // src: GUESS (medium)
     if (result == 0) {
-        Struct_1409baa60_buffer* buffer = streamBytes->buffer;  // src: GUESS (medium)
+        MasterFilePathingStreamWriteToBuffer* buffer = streamBytes->buffer;  // src: GUESS (medium)
         *(unsigned int*)buffer->writeCursor = outValue;
         *(char**)&buffer->writeCursor += 4;
         return true;

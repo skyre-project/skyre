@@ -39,15 +39,6 @@ struct Struct_140486700_tlsBase {
 }
 
 namespace {
-// Struct_140486200_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140486200_p {
-    unsigned char _pad_0[0x28];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140486200_p) == 0x2C, "Struct_140486200_p layout");
-}
-
-namespace {
 // Struct_1404865c0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404865c0_unk00 {
     unsigned char _pad_0[0x10];
@@ -240,7 +231,7 @@ void BGSProcedureSleep::InitActorAnimPose(char*** arContext /* name src: FO4_PDB
             ref.reset((char*)raw);
             if ((entry->bits & 0x4000000) == 0 ||
                 (entry->bits & 0x3F00000) != seq ||
-                (((Struct_140486200_p*)ref.p)->refCount >> 11) != idx) {
+                (((Actor*)ref.p)->_refCount >> 11) != idx) {
                 handle = 0;
                 ref.clear();
             }
@@ -269,7 +260,7 @@ void BGSProcedureSleep::InitActorAnimPose(char*** arContext /* name src: FO4_PDB
             unsigned int refCell;
             unsigned int resultFlag;  // src: GUESS (low)
             if (*AIProcess_GetOccupiedFurniture(process, &hCheck) == handle &&
-                (cellCheck = *((Actor*)actor)->GetActorHandle(&cellCheck),
+                (cellCheck = *actor->GetActorHandle(&cellCheck),
                  *TESObjectREFR_GetMarkerUser(refr, &refCell, process->GetCurrentFurnitureMarkerID(), 0) == cellCheck)) {
                 resultFlag = process->GetCurrentFurnitureMarkerID();
             } else {

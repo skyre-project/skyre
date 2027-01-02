@@ -2,6 +2,7 @@
 // Layout: types/BGSConstructFormsInAllFilesMap.h
 #include "scatter_body.h"
 #include "types/BGSConstructFormsInAllFilesMap.h"
+#include "tls_block.h"
 #include "types/TESNPC.h"
 #include <windows.h>
 #include "types/_nested.h"
@@ -175,23 +176,6 @@ static_assert(sizeof(Struct_1401fba60_newNode) == 0x48, "Struct_1401fba60_newNod
 struct TESFile;
 struct TESForm;
 extern "C" long long BGSConstructFormsInFileMap_AddCellForm_fa670(void*, TESForm*, unsigned int, unsigned int, void*, int, int);  // 1401fa670
-namespace {
-// Struct_1401fbec0_tlsBase_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401fbec0_tlsBase_2 {
-    unsigned char _pad_0[0x5D8];
-    unsigned char saveLoad[0x8];  // 5D8  // src: FO4_PDB (TESDataHandler::bSaveLoad)
-};
-static_assert(sizeof(Struct_1401fbec0_tlsBase_2) == 0x5E0, "Struct_1401fbec0_tlsBase_2 layout");
-}
-namespace {
-// Struct_1401fbec0_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401fbec0_tlsBase {
-    unsigned char _pad_0[0x670];
-    unsigned char threadSpecificFlags;  // 670  // src: LE_MAP (BGSSaveLoadGame::iThreadSpecificFlags)
-    unsigned char _pad_671[0x7];
-};
-static_assert(sizeof(Struct_1401fbec0_tlsBase) == 0x678, "Struct_1401fbec0_tlsBase layout");
-}
 namespace {
 // Struct_1401fbec0_tlsSaved: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401fbec0_tlsSaved {
@@ -412,11 +396,11 @@ void BGSConstructFormsInAllFilesMap::AddReference_1401fba60(TESForm* target /* s
 unsigned* BGSConstructFormsInAllFilesMap::ConstructForms(bool enable /* src: GUESS (low) */) {
     SKD_FN(1401fbec0);
     clib::BGSConstructFormsInAllFilesMap* self /* src: GUESS (medium) */ = (clib::BGSConstructFormsInAllFilesMap*)this;
-    Struct_1401fbec0_tlsBase* tlsBase = (Struct_1401fbec0_tlsBase*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (TLS slot base)
+    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (TLS slot base)
     unsigned* flag = (unsigned*)&tlsBase->threadSpecificFlags;  // src: GUESS (medium) (TLS flag word, returned)
     FlagGuard g;  // src: GUESS (medium) (RAII restore of TLS flag)
     g.p = flag;
-    g.old = (tlsBase->threadSpecificFlags & 1) == 0;
+    g.old = ((*(unsigned char*)&tlsBase->threadSpecificFlags) & 1) == 0;
     *flag |= 1u;
     int reqSize = (*(int*)&self->count);  // src: GUESS (low) (passed as req to sub_140ce0c10)
     char* arr = (char*)&self->constructedForms.data[0].size;  // src: GUESS (medium) (3 entries, stride 0x18)
@@ -429,7 +413,7 @@ unsigned* BGSConstructFormsInAllFilesMap::ConstructForms(bool enable /* src: GUE
         callArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         arr += 0x18;
     } while (--loopCount);
-    Struct_1401fbec0_tlsSaved* tlsSaved = (Struct_1401fbec0_tlsSaved*)((Struct_1401fbec0_tlsBase_2*)tlsBase)->saveLoad;  // src: GUESS (low) (TLS byte, set to 1 while iterating)
+    Struct_1401fbec0_tlsSaved* tlsSaved = (Struct_1401fbec0_tlsSaved*)&tlsBase->saveLoad;  // src: GUESS (low) (TLS byte, set to 1 while iterating)
     Struct_1401fbec0_tlsSaved* savedSlot = tlsSaved;  // src: GUESS (low)
     unsigned char savedByte = tlsSaved->unk00;  // src: GUESS (low)
     tlsSaved->unk00 = 1;

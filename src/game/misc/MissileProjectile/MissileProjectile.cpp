@@ -1,6 +1,8 @@
 // MissileProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MissileProjectile.h
 #include "types/TESBoundObject.h"
+#include "types/NiUpdateData.h"
+#include "types/hkpCollidable.h"
 #include "types/BSImagespaceShader.h"
 #include "types/BSHandleRefObject.h"
 #include "types/Struct_1407dfe20.h"
@@ -85,33 +87,12 @@ static_assert(sizeof(Struct_1407f2150_objRef) == 0xA4, "Struct_1407f2150_objRef 
 }
 
 namespace {
-// Struct_1407f2150_node: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f2150_node {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1407f2150_node) == 0x128, "Struct_1407f2150_node layout");
-}
-
-namespace {
 // Struct_1407f4f90_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f4f90_item {
     unsigned char _pad_0[0x48];
     unsigned char unk48;  // 48
 };
 static_assert(sizeof(Struct_1407f4f90_item) == 0x49, "Struct_1407f4f90_item layout");
-}
-
-namespace {
-// Struct_1407f4f90_collidable: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f4f90_collidable {
-    unsigned char _pad_0[0x2C];
-    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407f4f90_collidable) == 0x30, "Struct_1407f4f90_collidable layout");
 }
 
 namespace {
@@ -288,21 +269,12 @@ extern "C" bool BGSProjectile_DecideIsTracer(char* self);  // 140266500
 extern "C" float DAT_141b5be28;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
-// Struct_1407f2c00_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f2c00_DAT_1431a5720 {
-    unsigned char _pad_0[0x50];
-    char* lastProjectile;  // 50  src: GUESS (medium)
-};
-}
-namespace {
 // Struct_1407f2c00_shapeInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f2c00_shapeInfo {
     unsigned char _pad_0[0x88];
     float bounceMultiplier;  // 88  src: GUESS (low)
 };
 }
-// Opaque_1407f2c00_v43: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407f2c00_v43;
 namespace {
 // Struct_1407f2c00_srcVec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407f2c00_srcVec {
@@ -419,8 +391,8 @@ void MissileProjectile::Process3D() {
 
     TESBoundObject* objRef = self->data.objectReference;  // src: GUESS (low)
     if (((Struct_1407f2150_objRef*)objRef)->unkA0 > 0.0f) {
-        if (((Struct_1407f2150_node*)node)->childCount > 0) {
-            NiAVObject* firstChild = (NiAVObject*)*(char**)((Struct_1407f2150_node*)node)->children;  // src: GUESS (low)
+        if (((NiNode*)node)->children.freeIdx > 0) {
+            NiAVObject* firstChild = (NiAVObject*)*(char**)((NiNode*)node)->children.data;  // src: GUESS (low)
             if (firstChild) {
                 uint32_t flags = firstChild->flags;  // src: GUESS (medium)
                 if (((self->flags >> 4) & 1) != 0)
@@ -430,7 +402,7 @@ void MissileProjectile::Process3D() {
                 firstChild->flags = flags;
             }
         }
-        if (((Struct_1407f2150_node*)node)->childCount > 1) {
+        if (((NiNode*)node)->children.freeIdx > 1) {
             NiAVObject* secondChild = ((NiNode*)node)->children.data[1];  // src: GUESS (low)
             if (secondChild) {
                 uint32_t flags = secondChild->flags;  // src: GUESS (medium)
@@ -754,7 +726,7 @@ char* MissileProjectile::AddImpact(TESObjectREFR* ref /* src: COMMONLIB (high) *
         gateOpen = ((Struct_1407f4f90_item*)this->impacts.item)->unk48 != 0;
     }
     if (collidable)
-        shapeKind = ((Struct_1407f4f90_collidable*)collidable)->collisionFilterInfo & 0x7F;
+        shapeKind = ((hkpCollidable*)collidable)->broadPhaseHandle.collisionFilterInfo & 0x7F;
     else
         shapeKind = 0;
     if (!gateOpen)
@@ -852,7 +824,7 @@ bool MissileProjectile::ProcessBounce() {
     SKD_FN(1407f2c00);
     void* (*get380)(char*) = ((void* (*)(char*))(*(const MissileProjectile_vtbl**)((Projectile*)this))->Get3D2);  // class: GUESS (confidence: medium) (read, not recorded)
     if (get380((char*)((Projectile*)this)) && (((Projectile*)this)->impacts.next || ((Projectile*)this)->impacts.item)) {
-        if (((Struct_1407f2c00_DAT_1431a5720*)VATS_pInstance)->lastProjectile == (char*)((Projectile*)this)) {
+        if ((char *)((VATS*)VATS_pInstance)->lastProjectile == (char*)((Projectile*)this)) {
             VATS_SetLastProjectile(VATS_pInstance, nullptr);
         }
         get380 = ((void* (*)(char*))(*(const MissileProjectile_vtbl**)((Projectile*)this))->Get3D2);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -866,7 +838,7 @@ bool MissileProjectile::ProcessBounce() {
                 *(uint32_t*)&avObj->local.translate.x = srcVec->positionX;
                 *(uint32_t*)&avObj->local.translate.y = srcVec->positionY;
                 *(uint32_t*)&avObj->local.translate.z = srcVec->positionZ;
-                Opaque_1407f2c00_v43* updateOutput = nullptr;
+                NiUpdateData* updateOutput = nullptr;
                 NiAVObject_Update(avObj, &updateOutput);
             }
             bhkWorld::SetMotion(avObj, 1, 1, 0, 1);

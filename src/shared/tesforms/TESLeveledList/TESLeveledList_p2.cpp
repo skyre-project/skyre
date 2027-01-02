@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESLeveledList.cpp.
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/ContainerItemExtra.h"
 #include "types/TESLeveledList.h"
 #include "types/TESBoundObject.h"
 #include <string.h>
@@ -92,9 +93,6 @@ static_assert(sizeof(Struct_1401e9d60_entry) == 0x18, "Struct_1401e9d60_entry la
 
 // Opaque_1401e9610_removed__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401e9610_removed__p;
-
-// Opaque_1401e9d60_subPtr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401e9d60_subPtr;
 
 namespace {
 // Struct_1401e90f0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -790,7 +788,7 @@ TESGlobal* TESLeveledList::ResolveEntries(TESLevCharacter* loadCtx /* src: GUESS
                         g_BGSBipedModelList_ResolveListFormRef_flag = 0;
                     }
                 }
-                Opaque_1401e9d60_subPtr* subPtr = (Opaque_1401e9d60_subPtr*)entry->subPtr;  // src: GUESS (medium)
+                ContainerItemExtra* subPtr = (ContainerItemExtra*)entry->subPtr;  // src: GUESS (medium)
                 if (subPtr)
                     ContainerItemExtra_InitItem(subPtr, loadCtx);
                 ++idx;

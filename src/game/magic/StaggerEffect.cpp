@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/ActiveEffect.h"
+#include "types/MagicTarget.h"
 #include "types/StaggerEffect.h"
 #include "types/MagicItem.h"
 #include "types/TESObjectREFR.h"
@@ -42,8 +43,6 @@ struct Struct_1405e2cd0_arArgs {
 };
 static_assert(sizeof(Struct_1405e2cd0_arArgs) == 0x8, "Struct_1405e2cd0_arArgs layout");
 }
-// Opaque_1405e2cd0_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405e2cd0_obj;
 
 // sub_1405e2bc0  name: StaggerEffect::StaggerEffect  // src: FO4_PDB (StaggerEffect::StaggerEffect, name bridge: our GUESS name, sim 1.00, call graph consistent)
 // StaggerEffect ctor: base ctor call, then set vftable, return this.
@@ -100,9 +99,9 @@ bool StaggerEffect::CheckTarget(void* arArgs__p) {
     SKD_FN(1405e2cd0);
     Struct_1405e2cd0_arArgs* arArgs /* name src: FO4_PDB */ = (Struct_1405e2cd0_arArgs*)arArgs__p;
     bool matched = false;  // src: GUESS (low)
-    Opaque_1405e2cd0_obj* obj = (Opaque_1405e2cd0_obj*)arArgs->target;  // src: GUESS (medium)
+    MagicTarget* obj = (MagicTarget*)arArgs->target;  // src: GUESS (medium)
     if (obj) {
-        Actor* actor = ((Actor * (*)(MagicTarget * p)) MagicTarget_GetTargetAsActor)((MagicTarget*)obj);  // src: GUESS (low)
+        Actor* actor = ((Actor * (*)(MagicTarget * p)) MagicTarget_GetTargetAsActor)(obj);  // src: GUESS (low)
         if (actor) {
             // Slot 099 (+0x4C8) is Actor_vtbl::IsDead(notEssential).
             if (!actor->IsDead(false) && (actor->actorState1.lifeState & 0x1e00000) != 0x200000) {

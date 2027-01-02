@@ -1,6 +1,7 @@
 // LockpickingMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LockpickingMenu.h
 #include "types/UI3DSceneManager.h"
+#include "tls_block.h"
 #include "types/BSUIMessageData.h"
 #include "types/MouseMoveEvent.h"
 #include "types/InputEvent.h"
@@ -37,15 +38,6 @@ struct Struct_14094dc60_lock {
     void* lockSource;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14094dc60_lock) == 0x18, "Struct_14094dc60_lock layout");
-}
-
-namespace {
-// Struct_14094dc60_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14094dc60_base {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-};
-static_assert(sizeof(Struct_14094dc60_base) == 0x76C, "Struct_14094dc60_base layout");
 }
 
 namespace {
@@ -689,7 +681,7 @@ char LockpickingMenu::ProcessButton(char* obj /* src: GUESS (medium) */) {
 long long LockpickingMenu::OpenLockpickingMenu() {
     SKD_FN(14094dc60);
     s64 result;  // src: GUESS (medium) return value, 1 when lock is already handled
-    Struct_14094dc60_base* base = (Struct_14094dc60_base*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high) per-thread TLS block
+    ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high) per-thread TLS block
     TagScope_14094dc60 tag((unsigned int*)&base->memContext, 0x46);  // src: GUESS (low) RAII restore of the TLS tag word
     if (this) {
         bool ok = UI_QPauseMenuDisabled((char*)(*(void**)&UI_pInstance));  // src: GUESS (medium) pre-check result

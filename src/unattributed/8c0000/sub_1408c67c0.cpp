@@ -1,6 +1,7 @@
 // name: ProcessPeriodicDispatch  // src: GUESS (confidence: low) (float timer gate resets to 0.25s; resolves a handle via BSPointerHandle::get, then dispatches)
 // sub_1408c67c0: periodic timer check and dispatch via TLS context +0x6a0
 #include "types/NiRefObject.h"
+#include "tls_block.h"
 #include "types/CombatGroup.h"
 #include "types/CombatSearchLocation.h"
 #include <stdint.h>
@@ -31,15 +32,6 @@ struct Struct_1408c67c0_ctx {
     Struct_1408c67c0_unk158* combatController;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408c67c0_ctx) == 0x160, "Struct_1408c67c0_ctx layout");
-}
-
-namespace {
-// Struct_1408c67c0_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c67c0_tlsBase {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408c67c0_ctx* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408c67c0_tlsBase) == 0x6A8, "Struct_1408c67c0_tlsBase layout");
 }
 
 namespace {
@@ -96,8 +88,8 @@ extern "C" unsigned int sub_1408c67c0(Struct_1408c67c0_timerState* timerState /*
     bool res = true;  // src: GUESS (medium) result of dispatch, true = no work done
     float lastTime = timerState->lastTime;  // src: GUESS (medium) last-run timestamp
     if ((AITimer_fTimer - lastTime) > timerState->interval) {
-        Struct_1408c67c0_tlsBase* tlsBase = (Struct_1408c67c0_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) thread-local block base
-        Struct_1408c67c0_ctx* ctx = tlsBase->currentThread;  // src: GUESS (medium) per-thread context from TLS slot
+        ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) thread-local block base
+        Struct_1408c67c0_ctx* ctx = (Struct_1408c67c0_ctx *)tlsBase->currentThread;  // src: GUESS (medium) per-thread context from TLS slot
         Struct_1408c67c0_mgr* mgr = (ctx->combatController)->unk20;  // src: GUESS (low) manager object
 
         char* target;  // src: GUESS (low) target object pointer
@@ -123,7 +115,7 @@ extern "C" unsigned int sub_1408c67c0(Struct_1408c67c0_timerState* timerState /*
             target = outPtr;
             resolved = outPtr;
             lastTime = timerState->lastTime;
-            ctx = tlsBase->currentThread;
+            ctx = (Struct_1408c67c0_ctx *)tlsBase->currentThread;
         } else {
             resolved = target;
         }

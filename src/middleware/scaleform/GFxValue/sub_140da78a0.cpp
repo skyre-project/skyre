@@ -3,6 +3,8 @@
 #include <stdint.h>
 #include <math.h>
 #include "global_names.h"
+#include "types/GASEnvironment.h"
+#include "types/GASFnCall.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
@@ -15,15 +17,6 @@ static_assert(sizeof(Struct_140da78a0_unkF0) == 0x528, "Struct_140da78a0_unkF0 l
 }
 
 namespace {
-// Struct_140da78a0_env: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140da78a0_env {
-    unsigned char _pad_0[0xF0];
-    Struct_140da78a0_unkF0* globalContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140da78a0_env) == 0xF8, "Struct_140da78a0_env layout");
-}
-
-namespace {
 // Struct_140da78a0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da78a0_v4 {
     unsigned char _pad_0[0x10];
@@ -33,27 +26,8 @@ static_assert(sizeof(Struct_140da78a0_v4) == 0x14, "Struct_140da78a0_v4 layout")
 }
 
 namespace {
-// Struct_140da78a0_a1_unk30: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140da78a0_a1::unk30; class not known)
-struct Struct_140da78a0_a1_unk30 {
-    unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x8];  // F0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140da78a0_a1_unk30) == 0xF8, "Struct_140da78a0_a1_unk30 layout");
-}
-
-namespace {
 // Struct_140da78a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GASFnCall at the same offsets
-struct Struct_140da78a0_a1 {
-    unsigned char _pad_0[0x8];
-    void* Result;                        // 08
-    void* ThisPtr;                        // 10
-    unsigned char _pad_18[0x18];
-    Struct_140da78a0_a1_unk30* Env;   // 30
-    int NArgs;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140da78a0_a1) == 0x40, "Struct_140da78a0_a1 layout");
 }
 
 extern "C" char DAT_143276610[];
@@ -103,7 +77,7 @@ __forceinline bool is_nan(double d) {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140da78a0(Struct_140da78a0_a1* fnCall /* src: GUESS (medium) */) {
+extern "C" void sub_140da78a0(GASFnCall* fnCall /* src: GUESS (medium) */) {
     if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x11)) {
         GASFnCall_ThisPtrError((char*)fnCall, "Rectangle", 0, 0);
         return;
@@ -113,8 +87,8 @@ extern "C" void sub_140da78a0(Struct_140da78a0_a1* fnCall /* src: GUESS (medium)
     Struct_140da78a0_v4* resultObject = 0;
     char* thisBase = thisPointer ? (thisPointer - 0x20) : 0;
 
-    Struct_140da78a0_env* env = (Struct_140da78a0_env*)fnCall->Env;
-    void* heap = env->globalContext->unk520;
+    GASEnvironment* env = fnCall->Env;
+    void* heap = ((Struct_140da78a0_unkF0 *)env->StringContext_pContext)->unk520;
     void** mem = (*(void** (**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x68, 0);
     if (mem) {
         resultObject = (Struct_140da78a0_v4*)GASRectangleObject_ctor(mem, (char*)fnCall->Env);
@@ -164,7 +138,7 @@ extern "C" void sub_140da78a0(Struct_140da78a0_a1* fnCall /* src: GUESS (medium)
         }
         GASRectangleObject_SetProperties_a9780((char*)resultObject, (char*)fnCall->Env, &r.x1);
     } else {
-        GASRectangleObject_SetProperties_a9970((char*)resultObject, (void**)&fnCall->Env->unkF0, g_GASRectangle_NaNValues);
+        GASRectangleObject_SetProperties_a9970((char*)resultObject, (void**)&fnCall->Env->StringContext_pContext, g_GASRectangle_NaNValues);
     }
 
     if (resultObject) {

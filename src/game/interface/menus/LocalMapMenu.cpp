@@ -1,6 +1,7 @@
 // LocalMapMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LocalMapMenu.h
 #include "types/LocalMapMenu.h"
+#include "types/BSHandleRefObject.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESObjectREFR.h"
@@ -26,22 +27,6 @@ struct Struct_140993880_cell2 {
 static_assert(sizeof(Struct_140993880_cell2) == 0x124, "Struct_140993880_cell2 layout");
 }
 namespace {
-// Struct_140993880_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140993880_r {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140993880_r) == 0x28, "Struct_140993880_r layout");
-}
-namespace {
-// Struct_140993880_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140993880_refObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140993880_refObj) == 0x10, "Struct_140993880_refObj layout");
-}
-namespace {
 // Struct_140993880_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140993880_elem {
     unsigned char _pad_0[0x10];
@@ -53,15 +38,6 @@ struct Struct_140993880_elem {
     void* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140993880_elem) == 0x48, "Struct_140993880_elem layout");
-}
-namespace {
-// Struct_140993880_refr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140993880_refr {
-    unsigned char _pad_0[0x54];
-    float locationX;                        // 54  src: GUESS (medium)
-    float locationY;                        // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140993880_refr) == 0x5C, "Struct_140993880_refr layout");
 }
 // Opaque_140993880_lockGuard1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140993880_lockGuard1;
@@ -272,19 +248,19 @@ void LocalMapMenu::ResetMarkers() {
     ListNode* head = listHead;
     ListNode* node = head ? head->next : nullptr;
     while (node != head) {
-        Struct_140993880_refr* refr = (Struct_140993880_refr*)node->refr;
+        TESObjectREFR* refr = (TESObjectREFR*)node->refr;
         if (refr) {
-            if ((int)TESObjectCELL_GetSeenValue(&refr->locationX) <= 0) {
+            if ((int)TESObjectCELL_GetSeenValue(&refr->data.location.x) <= 0) {
                 ListNode* nextNode = node->next;
                 node->prev->next = nextNode;
                 node->next->prev = node->prev;
                 node->prev = nullptr;
                 node->next = nullptr;
-                Struct_140993880_r* r = (Struct_140993880_r*)node->refr;
+                TESObjectREFR* r = (TESObjectREFR*)node->refr;
                 if (r) {
-                    Struct_140993880_refObj* refObj = (Struct_140993880_refObj*)&r->handleRefObject;
-                    if ((_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) - 1 & 0x3FF) == 0) {
-                        ((NiRefObject*)refObj)->DeleteThis();
+                    NiRefObject* refObj = (NiRefObject*)&static_cast<BSHandleRefObject&>(*r);
+                    if ((_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) - 1 & 0x3FF) == 0) {
+                        refObj->DeleteThis();
                     }
                 }
                 ScrapHeap* sh = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
@@ -368,10 +344,10 @@ void LocalMapMenu::ResetMarkers() {
                         float negMask = kMask_AllS_copy3;
                         float scaleFactor = kFloat_0p01_copy3;
                         do {
-                            Struct_140993880_refr* refr = (Struct_140993880_refr*)it->refr;
+                            TESObjectREFR* refr = (TESObjectREFR*)it->refr;
                             if (refr) {
-                                float ry = refr->locationY;
-                                float rx = refr->locationX;
+                                float ry = refr->data.location.y;
+                                float rx = refr->data.location.x;
                                 float radSq = radius * radius;
                                 float halfDiag = radius * kFloat_0p7071068;
                                 bool keep = true;
@@ -417,7 +393,7 @@ void LocalMapMenu::ResetMarkers() {
                                 }
                                 if (keep) {
                                     unsigned int handleOut = 0;
-                                    unsigned int* pHandle = ((TESObjectREFR*)refr)->GetHandle(&handleOut);
+                                    unsigned int* pHandle = refr->GetHandle(&handleOut);
                                     BSTArray_AppendAndInit((char*)menu, (int*)pHandle, 0, 1);
                                 }
                             }

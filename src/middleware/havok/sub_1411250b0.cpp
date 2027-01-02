@@ -4,6 +4,10 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/hkMonitorStream.h"
+#include "types/hkbCharacterData.h"
+#include "types/hkJobQueue.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 
 namespace {
 // Struct_1411250b0_unk20: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -11,28 +15,6 @@ struct Struct_1411250b0_unk20 {
     unsigned char _pad_0[0x10];
     float tolerance;  // 10  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_1411250b0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411250b0_cur {
-    void* name;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1411250b0_cur) == 0x18, "Struct_1411250b0_cur layout");
-}
-
-namespace {
-// Struct_1411250b0_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411250b0_cur2 {
-    void* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1411250b0_cur2) == 0x18, "Struct_1411250b0_cur2 layout");
 }
 
 namespace {
@@ -81,39 +63,6 @@ struct Struct_1411250b0_input {
     unsigned long long unk90;  // 90
 };
 static_assert(sizeof(Struct_1411250b0_input) == 0x98, "Struct_1411250b0_input layout");
-}
-
-namespace {
-// Struct_1411250b0_shape: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411250b0_shape {
-    unsigned long long unk00;  // 00
-    unsigned char _pad_8[0x10];
-    unsigned int collisionFilterInfo;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1411250b0_shape) == 0x20, "Struct_1411250b0_shape layout");
-}
-
-namespace {
-// Struct_1411250b0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411250b0_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCurrent;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411250b0_tls) == 0x20, "Struct_1411250b0_tls layout");
-}
-
-namespace {
-// Struct_1411250b0_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411250b0_tls2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCurrent;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411250b0_tls2) == 0x20, "Struct_1411250b0_tls2 layout");
 }
 
 namespace {
@@ -183,15 +132,14 @@ struct JobEntry {
 
 }  // namespace
 
-struct Opaque_1411250b0_lpCriticalSection;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned int sub_1411250b0(Opaque_1411250b0_lpCriticalSection* lpCriticalSection, Struct_1411250b0_a2* queryJob /* src: GUESS (medium) */) {
-    Struct_1411250b0_tls* tls = (Struct_1411250b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1411250b0_cur* cur = (Struct_1411250b0_cur*)tls->streamCurrent;
-    if ((uint64_t)cur < tls->streamEnd) {
-        cur->name = str_TtCollQueryWorldGetClosestPoints;
+extern "C" unsigned int sub_1411250b0(hkJobQueue* lpCriticalSection, Struct_1411250b0_a2* queryJob /* src: GUESS (medium) */) {
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((uint64_t)cur < ((unsigned long long)tls->capacityMinusPadding)) {
+        cur->name = (const char *)str_TtCollQueryWorldGetClosestPoints;
         uint64_t tsc = __rdtsc();
-        cur->tsc = tsc;
-        tls->streamCurrent = (uint64_t)&cur->nextCommand;
+        cur->timeStamp = tsc;
+        tls->end = (char *)(uint64_t)&cur->next;
     }
 
     Struct_1411250b0_input* input = (Struct_1411250b0_input*)queryJob->input;
@@ -244,16 +192,16 @@ extern "C" unsigned int sub_1411250b0(Opaque_1411250b0_lpCriticalSection* lpCrit
             fixedCol.earlyOutDistance = 0x7f7fffee;
 
             Struct_1411250b0_col* col = (Struct_1411250b0_col*)entry->collidable;
-            Struct_1411250b0_shape* shape = (Struct_1411250b0_shape*)col->shape;
+            hkbCharacterData* shape = (hkbCharacterData*)col->shape;
             void* motion = col->motion;
             float tolerance = queryJob->maxDistance - (((Struct_1411250b0_unk20*)queryJob->input)->tolerance * scale);
 
-            (*(void (**)(void*, void*, float, __m128*))(shape->unk00 + 0x38))(
+            (*(void (**)(void*, void*, float, __m128*))((*(unsigned long long*)shape) + 0x38))(
                 shape, motion, tolerance, aabb);
 
             collector.rootCollidable = entry->collidable;
             collector.maxDistance = queryJob->maxDistance;
-            collector.collisionFilterInfo = shape->collisionFilterInfo;
+            collector.collisionFilterInfo = shape->characterControllerInfo.collisionFilterInfo;
 
             if (broadphase0) {
                 (*(void (**)(void*, __m128*, void**))(*(uint64_t*)broadphase0 + 0xa0))(
@@ -271,13 +219,13 @@ extern "C" unsigned int sub_1411250b0(Opaque_1411250b0_lpCriticalSection* lpCrit
         } while (idx < queryJob->entryCount);
     }
 
-    Struct_1411250b0_tls2* tls2 = (Struct_1411250b0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1411250b0_cur2* cur2 = (Struct_1411250b0_cur2*)tls2->streamCurrent;
-    if ((uint64_t)cur2 < tls2->streamEnd) {
-        cur2->name = str_Et;
+    hkMonitorStream* tls2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur2 = (hkMonitorStream__TimerCommand*)tls2->end;
+    if ((uint64_t)cur2 < ((unsigned long long)tls2->capacityMinusPadding)) {
+        cur2->name = (const char *)str_Et;
         uint64_t tsc2 = __rdtsc();
-        cur2->timestamp = tsc2;
-        tls2->streamCurrent = (uint64_t)&cur2->nextCommand;
+        cur2->timeStamp = tsc2;
+        tls2->end = (char *)(uint64_t)&cur2->next;
     }
 
     return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, (unsigned char*)queryJob, queryJob, 0);

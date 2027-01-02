@@ -467,16 +467,6 @@ __forceinline void ClearArray(char* base) {
     }
 }
 }
-namespace {
-// Struct_14053c0c0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14053c0c0_bucket {
-    long long entries;                    // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char entryCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14053c0c0_bucket) == 0x18, "Struct_14053c0c0_bucket layout");
-}
 // Opaque_14053c0c0_newBucket: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14053c0c0_newBucket;
 namespace {
@@ -1291,7 +1281,7 @@ long long BGSStoryTeller::AddWaitingStageForQuest(unsigned stageKey /* src: GUES
     int key = stageKey;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     long long bucketRef = 0;  // src: GUESS (medium)
-    Struct_14053c0c0_bucket* bucket = 0;  // src: GUESS (medium)
+    clib::BSTArray<void>* bucket = 0;  // src: GUESS (medium)
     char wasFound = 0;  // src: GUESS (medium)
     // splitlocal_fix: retail stack record rsp+0x28..0x38 {v16 +0x0, v17 +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v16[0x8 + 0x10];
@@ -1310,7 +1300,7 @@ long long BGSStoryTeller::AddWaitingStageForQuest(unsigned stageKey /* src: GUES
         Struct_14053c0c0_node* node = &((Struct_14053c0c0_node*)entries)[((unsigned long long)hash & (unsigned)(this->questStageWaitMap.capacity - 1))];  // src: GUESS (medium)
         while (node->next != nullptr) {
             if (node->key == stageKey) {
-                bucket = (Struct_14053c0c0_bucket*)node->bucket;
+                bucket = (clib::BSTArray<void>*)node->bucket;
                 bucketRef = (long long)bucket;
                 if (!bucket)
                     break;
@@ -1326,14 +1316,14 @@ long long BGSStoryTeller::AddWaitingStageForQuest(unsigned stageKey /* src: GUES
 LABEL_9:
     if (!bucket) {
         Opaque_14053c0c0_newBucket* newBucket = (Opaque_14053c0c0_newBucket*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
-        bucket = (Struct_14053c0c0_bucket*)newBucket;
+        bucket = (clib::BSTArray<void>*)newBucket;
         bucketRef = (long long)newBucket;
         if (newBucket) {
             ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(newBucket);
-            ((char* (*)(void* a))BSTArrayBase_ctor)(&bucket->entryCount);
+            ((char* (*)(void* a))BSTArrayBase_ctor)((unsigned char(*)[8])&bucket->size);
             allocFunctor = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             allocOwner = (long long)bucket;
-            ((char (*)(void* /*unused*/, void* obj, unsigned int n, unsigned int a))BSTArrayBase_InitialReserve)(&bucket->entryCount, &allocFunctor, 1, 8);
+            ((char (*)(void* /*unused*/, void* obj, unsigned int n, unsigned int a))BSTArrayBase_InitialReserve)((unsigned char(*)[8])&bucket->size, &allocFunctor, 1, 8);
         } else {
             bucket = 0;
         }
@@ -1341,11 +1331,11 @@ LABEL_9:
     }
     allocFunctor = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocOwner = (long long)bucket;
-    slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&bucket->entryCount, &allocFunctor, bucket->capacity, 8);
+    slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)((unsigned char(*)[8])&bucket->size, &allocFunctor, bucket->capacity, 8);
     ret = slot;
     if (slot != 0xFFFFFFFF) {
         u64 slotIndex = slot;  // src: GUESS (low)
-        ret = bucket->entries;
+        ret = (long long)bucket->data;
         *(unsigned*)&((Struct_14053c0c0_ret_el*)ret)[slotIndex].waitFirst = waitFirst;
         *(unsigned*)&((Struct_14053c0c0_ret_el*)ret)[slotIndex].waitSecond = waitSecond;
     }

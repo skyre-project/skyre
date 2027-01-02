@@ -2,6 +2,7 @@
 // sub_140999d20: fills the map marker description ("SetDescription") for the marker under the cursor
 #include "default_objects.h"
 #include "types/NiRefObject.h"
+#include "types/BGSKeywordForm.h"
 #include "types/BGSLocation.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
@@ -16,15 +17,6 @@ struct Struct_140999d20_d {
     unsigned char fullName[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140999d20_d) == 0x10, "Struct_140999d20_d layout");
-}
-
-namespace {
-// Struct_140999d20_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140999d20_obj {
-    unsigned char _pad_0[0x30];
-    unsigned char keywordForm[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140999d20_obj) == 0x38, "Struct_140999d20_obj layout");
 }
 
 namespace {
@@ -215,7 +207,7 @@ extern "C" void sub_140999d20(Struct_140999d20_a1* descriptionHost /* src: GUESS
             if (obj) {
                 BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
                 if (defaults->objectInit[DefaultObject::kKeywordClearableLocation] && (void*)defaults->objects[DefaultObject::kKeywordClearableLocation]) {
-                    char* subObj = (char*)((Struct_140999d20_obj*)obj)->keywordForm;
+                    char* subObj = (char*)&static_cast<BGSKeywordForm&>(*(obj));
                     if ((*(unsigned char (**)(char*, void*))(*(uint64_t*)subObj + 0x20))(subObj, (void*)defaults->objects[DefaultObject::kKeywordClearableLocation])) {
                         if ((unsigned char)obj->everCleared != 0) {
                             GFxTempVal tmp(sCleared);

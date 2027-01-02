@@ -26,16 +26,6 @@
 #include "skd_ints.h"
 #include "types/InputEvent.h"
 
-namespace {
-// Struct_1407b24e0_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407b24e0_vt {
-    unsigned char _pad_0[0x2E0];
-    unsigned char unk2E0[0x250];        // 2E0  src: SHAPE (embedded object: address only)
-    unsigned char unk530[0x8];          // 530  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407b24e0_vt) == 0x538, "Struct_1407b24e0_vt layout");
-}
-
 struct PlayerControls;
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void operator_delete_sized();  // 1415a743c
@@ -182,11 +172,11 @@ char AttackBlockHandler::HandleDualAttackEvent(ButtonEvent* buttonEvent /* src: 
                 result = AttackBlockHandler_HandleMagicEvent(this, buttonEvent, 0);
             } else {
                 PlayerCharacter* mgr = g_pPlayer;  // src: GUESS (low)
-                Struct_1407b24e0_vt* vt = (Struct_1407b24e0_vt*)*(void**)mgr;
+                PlayerCharacter_vtbl* vt = (PlayerCharacter_vtbl*)*(void**)mgr;
                 if ((mgr->actorState2.weaponState & 0xe0u) < 0x60u) {
                     result = ((char (*)(void*, bool))(*(const PlayerCharacter_vtbl**)mgr)->DrawWeaponMagicHands)(mgr, true);
                 } else {
-                    MagicCaster* target = (MagicCaster*)(((long long (*)(void*, unsigned int))((const PlayerCharacter_vtbl*)vt)->GetMagicCaster)(mgr, 0));  // src: GUESS (low)
+                    MagicCaster* target = (MagicCaster*)(((long long (*)(void*, unsigned int))vt->GetMagicCaster)(mgr, 0));  // src: GUESS (low)
                     result = AttackBlockHandler_CastSpell(this, target, true);
                 }
             }

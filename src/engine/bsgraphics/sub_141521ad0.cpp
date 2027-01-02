@@ -2,25 +2,10 @@
 // sub_141521ad0: iterate a2's child list, call table dispatch and update flags in child 0x128 object
 #include "array_element.h"
 #include "types/NiObject.h"
+#include "types/BSGeometry.h"
 #include "types/BSShaderProperty.h"
 #include "types/NiNode.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141521ad0_child_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141521ad0_child_b {
-    unsigned char _pad_0[0x128];
-    char* shaderProperty;  // 128  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_141521ad0_ret: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_141521ad0_ret {
-    unsigned char _pad_0[0x128];
-    char* shaderProperty;  // 128  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_141521ad0_x128: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -50,15 +35,6 @@ static_assert(sizeof(Struct_141521ad0_unk00) == 0x88, "Struct_141521ad0_unk00 la
 
 // Opaque_141521ad0_geom: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141521ad0_geom;
-
-namespace {
-// Struct_141521ad0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141521ad0_obj {
-    unsigned char _pad_0[0x128];
-    void* shaderProperty;  // 128  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141521ad0_obj) == 0x130, "Struct_141521ad0_obj layout");
-}
 
 namespace {
 // Struct_141521ad0_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -139,10 +115,10 @@ extern "C" int sub_141521ad0(Struct_141521ad0_ctx* ctx /* src: GUESS (low) */, N
         Struct_141521ad0_child* child = (Struct_141521ad0_child*)*ARRAY_ELEMENT(char*, parent->children.data, i);  // src: GUESS (medium)
         if ((char*)child && vc38((char*)child) && (child->flags & 1) == 0) {
             bool hasTarget = false;  // src: GUESS (low)
-            if (((Struct_141521ad0_ret*)(vc38((char*)child)))->shaderProperty) {
-                Struct_141521ad0_obj* obj = (Struct_141521ad0_obj*)vc38((char*)child);  // src: GUESS (low)
+            if (((BSGeometry*)(vc38((char*)child)))->shaderProperty) {
+                BSGeometry* obj = (BSGeometry*)vc38((char*)child);  // src: GUESS (low)
                 if (((unsigned char (*)(char*))(*(const BSShaderProperty_vtbl**)((char*)obj->shaderProperty))->Unk_3C)((char*)obj->shaderProperty)) {
-                    if ((((Struct_141521ad0_x128*)(((Struct_141521ad0_child_b*)(vc38((char*)child)))->shaderProperty))->flags & 0x100000000ULL) == 0)
+                    if ((((Struct_141521ad0_x128*)(((BSGeometry*)(vc38((char*)child)))->shaderProperty))->flags & 0x100000000ULL) == 0)
                         hasTarget = true;
                 }
             }

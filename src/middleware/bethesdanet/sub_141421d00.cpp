@@ -4,15 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141421d00_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141421d00_v8 {
-    unsigned char _pad_0[0xC];
-    int weakCount;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141421d00_v8) == 0x10, "Struct_141421d00_v8 layout");
-}
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_141421d00_unk50: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -89,7 +81,7 @@ extern "C" void* sub_141421d00(void* operation /* src: GUESS (medium) */, void**
     self->asyncOperation = DAT_141b13430;
     self->session = 0;
     self->sessionControlBlock = 0;
-    Struct_141421d00_v8* sessionBlock = (Struct_141421d00_v8*)session[1];
+    std__Ref_count_base* sessionBlock = (std__Ref_count_base*)session[1];
     if (sessionBlock)
         _InterlockedIncrement((volatile long*)&sessionBlock->weakCount);
     *(void**)&self->session = session[0];

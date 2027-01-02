@@ -1,6 +1,7 @@
 // name: BSTArray<CombatSector>::Assign_14085f470  // src: GUESS (confidence: medium) (copies an array of 0x18-byte records over another one, growing or shrinking it; the target location search uses it)
 // sub_14085f470: copy 0x18-byte elements from array A into array B, growing B via allocator callees as needed.
 #include "types/Struct_14085bcc0.h"
+#include "types/_nested.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -30,17 +31,6 @@ struct Struct_14085f470_unk08_el {
 static_assert(sizeof(Struct_14085f470_unk08_el) == 0x18, "Struct_14085f470_unk08_el layout");
 }
 
-namespace {
-// Struct_14085f470_srcArr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14085f470_srcArr {
-    long long entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14085f470_srcArr) == 0x18, "Struct_14085f470_srcArr layout");
-}
-
 struct ScrapArr;
 struct IAllocatorFunctor;
 
@@ -64,7 +54,7 @@ __forceinline void copyElem(Struct_14085f470_copyElem_dst* dst, Struct_14085f470
 }
 }
 
-extern "C" char sub_14085f470(Struct_14085f470_srcArr* srcArr /* src: GUESS (medium) */, Struct_14085bcc0* dstArr /* src: GUESS (medium) */) {
+extern "C" char sub_14085f470(clib::BSTArray<void>* srcArr /* src: GUESS (medium) */, Struct_14085bcc0* dstArr /* src: GUESS (medium) */) {
     unsigned count;  // src: GUESS (medium) source element count
     unsigned i;  // src: GUESS (high) copy loop index
     unsigned dstCount;  // src: GUESS (medium) destination count
@@ -83,11 +73,11 @@ extern "C" char sub_14085f470(Struct_14085f470_srcArr* srcArr /* src: GUESS (med
     char* srcEndB;  // src: GUESS (high) source end cursor, grow path
     AllocSlot alloc;  // src: GUESS (medium) allocator functor
 
-    count = srcArr->count;
+    count = srcArr->size;
     if (dstArr->count >= count) {
         i = 0;
         if (!count) goto L13;
-        srcCur = (char*)srcArr->entries;
+        srcCur = (char*)srcArr->data;
         srcEnd = (char*)&((Struct_14085f470_srcPtr_el*)srcCur)[(__int64)count];
         if (srcCur != srcEnd) {
             do {
@@ -96,7 +86,7 @@ extern "C" char sub_14085f470(Struct_14085f470_srcArr* srcArr /* src: GUESS (med
                 ++i;
                 srcCur += 0x18;
             } while (srcCur != srcEnd);
-            count = srcArr->count;
+            count = srcArr->size;
         }
         // Grow destination only when it is smaller than the copied count.
         if (!count || (dstCount = dstArr->count, count == dstCount) || (dstCap = dstArr->capacity, count <= dstCap) || (dstCap ? (grew = BSScrapArrayAllocator_Reallocate(dstArr, count, dstCount, 0, 0, 0x18)) : (grew = BSScrapArrayAllocator_Allocate(dstArr, count, 0x18)), grew)) {
@@ -112,9 +102,9 @@ extern "C" char sub_14085f470(Struct_14085f470_srcArr* srcArr /* src: GUESS (med
                             (ret = BSTArrayBase_SetAllocSize(&dstArr->count, &alloc.vt, oldCap, count, 0x18)) != 0)) {
         dstLen = dstArr->count;
         k = 0;
-        srcCount2 = srcArr->count;
+        srcCount2 = srcArr->size;
         if (!srcCount2) return 1;
-        srcPtr = (char*)srcArr->entries;
+        srcPtr = (char*)srcArr->data;
         srcEndB = (char*)&((Struct_14085f470_srcPtr_el*)srcPtr)[(__int64)srcCount2];
         if (srcPtr == srcEndB) return 1;
         do {

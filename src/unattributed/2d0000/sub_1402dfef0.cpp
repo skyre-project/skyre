@@ -3,6 +3,7 @@
 // self (+0x70 list), resolve its sound descriptor path ("sound\\" + name), update the position/ids in
 // 'soundHandle' and the node, and notify the audio manager (DAT_1421a05b0).
 #include "types/DialogueItem.h"
+#include "types/BGSSoundOutput.h"
 #include "types/BSISoundOutputModel.h"
 #include "types/DialogueResponse.h"
 #include "types/Actor.h"
@@ -37,15 +38,6 @@ struct Struct_1402dfef0_soundHandle {
 static_assert(sizeof(Struct_1402dfef0_soundHandle) == 0x5, "Struct_1402dfef0_soundHandle layout");
 }
 
-namespace {
-// Struct_1402dfef0_descriptor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402dfef0_descriptor {
-    unsigned char _pad_0[0x20];
-    unsigned char outputModel[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char flags;                // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402dfef0_descriptor) == 0x29, "Struct_1402dfef0_descriptor layout");
-}
 extern "C" int DAT_14219e55c;
 extern "C" long long DAT_143230778;
 extern "C" char* DAT_1421a05b0;
@@ -69,7 +61,7 @@ extern "C" void BSSoundHandle_SetPosition_c99c0(int*, float, float, float);  // 
 extern "C" void BSSoundHandle_SetOutputModel(int*, BSISoundOutputModel*);  // 140cc97e0
 extern "C" void BSSoundHandle_Play(int*);  // 140cc95d0
 extern "C" void SubtitleManager_ShowSubtitle(void*, void*, void*, bool);  // 140983e80
-extern "C" void sub_1402dfef0(TESObjectREFR* self, int* soundHandle /* src: GUESS (medium) */, TESTopic* sourceForm /* src: GUESS (low) */, Actor* speakerActor /* src: GUESS (low) */, Struct_1402dfef0_descriptor* descriptor /* src: GUESS (low) */) {
+extern "C" void sub_1402dfef0(TESObjectREFR* self, int* soundHandle /* src: GUESS (medium) */, TESTopic* sourceForm /* src: GUESS (low) */, Actor* speakerActor /* src: GUESS (low) */, BGSSoundOutput* descriptor /* src: GUESS (low) */) {
     DialogueItem* entry = (DialogueItem*)sub_14016e0c0((long long*)self + 0xe);  // src: GUESS (medium) entry node for self [retyped entry -> DialogueItem: GUESS (confidence: low), read off the code]
     if (entry == 0) {
         if (sourceForm == nullptr) return;
@@ -80,7 +72,7 @@ extern "C" void sub_1402dfef0(TESObjectREFR* self, int* soundHandle /* src: GUES
     }
     TESTopicInfo* topic = entry->info;  // src: GUESS (medium) descriptor owner
     if (topic != nullptr) {
-        if (descriptor == 0 && ((topic->data.flags >> 0xd) & 1) != 0) descriptor = (Struct_1402dfef0_descriptor*)BSTHashMap_Find_f2930(topic);
+        if (descriptor == 0 && ((topic->data.flags >> 0xd) & 1) != 0) descriptor = (BGSSoundOutput*)BSTHashMap_Find_f2930(topic);
         int handle;  // src: GUESS (medium) object id for the position update
         if (self == nullptr || (*(unsigned*)((long long*)self + 5) & 0x3ff) != 0)
             CreateRefHandle(&handle, self);  // src: GUESS (low)
@@ -101,7 +93,7 @@ extern "C" void sub_1402dfef0(TESObjectREFR* self, int* soundHandle /* src: GUES
                 }
             } else {
                 if (descriptor == 0) {
-                    descriptor = (Struct_1402dfef0_descriptor*)BGSDefaultObjectManager_GetDefaultObject(0x93);
+                    descriptor = (BGSSoundOutput*)BGSDefaultObjectManager_GetDefaultObject(0x93);
                     soundName = (long long)node->voice.data;
                 }
                 char pathBuf[0x108];  // src: GUESS (medium) buffer for resolved sound path
@@ -111,14 +103,14 @@ extern "C" void sub_1402dfef0(TESObjectREFR* self, int* soundHandle /* src: GUES
                 long long soundId = (long long)node->voice.data;  // src: GUESS (medium) sound id for the audio manager
                 BSAudioManager* audioMgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (high) BSAudioManager::GetSingleton
                 BSAudioManager_GetSoundHandleByFile(audioMgr, soundHandle, soundDesc, 0x90, 0x80, soundId);
-                if (descriptor != 0 && (descriptor->flags & 1) != 0) {
+                if (descriptor != 0 && (descriptor->data.flags & 1) != 0) {
                     NiAVObject* obj3D = self->Get3D2();  // src: GUESS (medium) 3D node of reference
                     if (obj3D == nullptr)
                         BSSoundHandle_SetPosition_c99c0(soundHandle, self->data.location.x, self->data.location.y, self->data.location.z);
                     else
                         BSSoundHandle_SetObjectToFollow(soundHandle, (long long)obj3D);
                 }
-                BSISoundOutputModel* descPtr = (BSISoundOutputModel*)&descriptor->outputModel;  // src: GUESS (low) sound descriptor sub-field [retyped descPtr -> BSISoundOutputModel: GUESS (confidence: low), read off the code]
+                BSISoundOutputModel* descPtr = &static_cast<BSISoundOutputModel&>(*descriptor);  // src: GUESS (low) sound descriptor sub-field [retyped descPtr -> BSISoundOutputModel: GUESS (confidence: low), read off the code]
                 if (descriptor == 0) descPtr = 0;
                 BSSoundHandle_SetOutputModel(soundHandle, descPtr);
                 BSSoundHandle_Play(soundHandle);
@@ -131,7 +123,7 @@ extern "C" void sub_1402dfef0(TESObjectREFR* self, int* soundHandle /* src: GUES
                 }
             }
             bool updateFlag;  // src: GUESS (medium) whether to refresh the audio entry
-            if (((long long)speakerActor) == g_pPlayer || (descriptor != 0 && (descriptor->flags & 1) == 0))
+            if (((long long)speakerActor) == g_pPlayer || (descriptor != 0 && (descriptor->data.flags & 1) == 0))
                 updateFlag = true;
             else
                 updateFlag = false;  // src: GUESS (low)

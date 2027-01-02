@@ -1,6 +1,7 @@
 // name: GHashSetBase<GHashNode<GFxResourceId,GPtr<GFxImageResource>>>::add  // src: GUESS (confidence: medium) (puts an image into its chained place by the hash of its id)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/Struct_140e175b0.h"
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140e175b0_b_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -10,15 +11,6 @@ struct Struct_140e175b0_b_el {
     unsigned char _pad_18[0x10];
 };
 static_assert(sizeof(Struct_140e175b0_b_el) == 0x28, "Struct_140e175b0_b_el layout");
-}
-
-namespace {
-// Struct_140e175b0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e175b0_b {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e175b0_b) == 0x10, "Struct_140e175b0_b layout");
 }
 
 namespace {
@@ -58,7 +50,7 @@ extern "C" long long GHashNode_assign_18410(void* dst, Struct_140e175b0* src);  
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140e175b0(long long* object /* src: GUESS (low) */, long long heapAddress /* src: GUESS (medium) */, Struct_140e175b0* sourceEntry /* src: GUESS (low) */, long long hashValue /* src: GUESS (low) */) {
-    Struct_140e175b0_b* b;
+    GHashSetBase__TableType* b;
     Struct_140e175b0_v10* unk00;
     Struct_140e175b0_v14* freeEntry;
     long long bucketIndex, nextIndex, freeIndex, result;
@@ -68,10 +60,10 @@ extern "C" long long sub_140e175b0(long long* object /* src: GUESS (low) */, lon
     long long i;
     (void)heapAddress;
     GHashSetBase_CheckExpand_19960(object, heapAddress);
-    b = (Struct_140e175b0_b*)*object;
-    bucketIndex = b->sizeMask & hashValue;
+    b = (GHashSetBase__TableType*)*object;
+    bucketIndex = b->SizeMask & hashValue;
     ++*(long long*)*object;
-    b = (Struct_140e175b0_b*)*object;
+    b = (GHashSetBase__TableType*)*object;
     nextIndex = ((Struct_140e175b0_b_el*)b)[bucketIndex].nextInChain;
     unk00 = (Struct_140e175b0_v10*)((Struct_140e175b0_b_el*)b)[bucketIndex].unk00;
     if (nextIndex == (long long)-2) {
@@ -86,7 +78,7 @@ extern "C" long long sub_140e175b0(long long* object /* src: GUESS (low) */, lon
     } else {
         freeIndex = bucketIndex;
         do
-            freeIndex = b->sizeMask & (freeIndex + 1);
+            freeIndex = b->SizeMask & (freeIndex + 1);
         while (((Struct_140e175b0_b_el*)b)[freeIndex].nextInChain != (long long)-2);
         freeEntry = (Struct_140e175b0_v14*)((Struct_140e175b0_b_el*)b)[freeIndex].unk00;
         if (unk00->bucketIndex == bucketIndex) {

@@ -3,6 +3,8 @@
 // (relative line/curve edges) into a path packer, adds them to the new shape and frees it again if no path had edges.
 #include <cstddef>
 #include "global_names.h"  // global names
+#include "types/GFxShapeNoStyles.h"
+#include "polymorphic_object.h"
 
 namespace {
 
@@ -76,33 +78,18 @@ static_assert(sizeof(Struct_140e171b0_path) == 0x48, "Struct_140e171b0_path layo
 static_assert(offsetof(Struct_140e171b0_path, heapBlock) == 0x20, "unk20");
 static_assert(offsetof(Struct_140e171b0_path, edgeCount) == 0x38, "unk38");
 
-// Struct_140e171b0_shape: the shape that is built; src: SHAPE (unk<offset>)
 struct Struct_140e171b0_shapeVtbl {
     void (*destroy)(void* self, unsigned int flags);  // 00
 };
-struct Struct_140e171b0_shape {
-    Struct_140e171b0_shapeVtbl* vtbl;  // 00
-    unsigned char _pad_8[0x38];
-    unsigned char paths[0x18];          // 40  src: GUESS (low)
-    unsigned char styles[0x18];          // 58  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e171b0_shape) == 0x70, "Struct_140e171b0_shape layout");
-static_assert(offsetof(Struct_140e171b0_shape, paths) == 0x40, "unk40");
-static_assert(offsetof(Struct_140e171b0_shape, styles) == 0x58, "unk58");
 
-// Struct_140e171b0_heap: global memory heap; src: SHAPE (slots 0x60 free, 0x70 alloc with owner)
-struct Struct_140e171b0_heap;
 struct Struct_140e171b0_heapVtbl {
     void* _slots_0[12];
-    void (*free)(Struct_140e171b0_heap* self, void* p);  // 60
+    void (*free)(PolymorphicObject* self, void* p);  // 60
     void* _slot_68;
-    void* (*allocAuto)(Struct_140e171b0_heap* self, void* owner, unsigned long long size, int* allocInfo);  // 70
+    void* (*allocAuto)(PolymorphicObject* self, void* owner, unsigned long long size, int* allocInfo);  // 70
 };
 static_assert(offsetof(Struct_140e171b0_heapVtbl, free) == 0x60, "free");
 static_assert(offsetof(Struct_140e171b0_heapVtbl, allocAuto) == 0x70, "allocAuto");
-struct Struct_140e171b0_heap {
-    Struct_140e171b0_heapVtbl* vtbl;
-};
 
 // edge kinds of the compacted path stream; src: GUESS (confidence: medium) (how they are made absolute)
 enum EdgeType {
@@ -126,7 +113,7 @@ extern "C" void GFxPathPacker_Pack(void* path, void* a, void* b);  // 140e29220
 extern "C" void sub_140e2b4b0(void* path);
 extern "C" void GFxPathPacker_SetMoveTo(void* path, int x, int y, unsigned int flags);  // 140e2b620
 
-extern "C" Struct_140e171b0_heap* DAT_143275ae0;
+extern "C" PolymorphicObject* DAT_143275ae0;
 
 namespace {
 
@@ -165,9 +152,9 @@ extern "C" void* sub_140e171b0(Struct_140e171b0_font* self /* src: GUESS (medium
 
     const int unitsPerEm = self->unitsPerEm;
     int allocInfo = 0x102;
-    Struct_140e171b0_heap* heap = GMemory_pGlobalHeap;
-    void* memory = heap->vtbl->allocAuto(heap, self, 0x70, &allocInfo);
-    Struct_140e171b0_shape* shape = memory ? (Struct_140e171b0_shape*)GFxShapeNoStyles_ctor(memory, 0xF2) : nullptr;
+    PolymorphicObject* heap = GMemory_pGlobalHeap;
+    void* memory = (*(Struct_140e171b0_heapVtbl **)heap)->allocAuto(heap, self, 0x70, &allocInfo);
+    GFxShapeNoStyles* shape = memory ? (GFxShapeNoStyles*)GFxShapeNoStyles_ctor(memory, 0xF2) : nullptr;
 
     Struct_140e171b0_path path;
     sub_140e247a0(&path);
@@ -249,7 +236,7 @@ extern "C" void* sub_140e171b0(Struct_140e171b0_font* self /* src: GUESS (medium
         if (path.edgeCount) {
             GFxPathPacker_ClosePath(&path);
             if (path.edgeCount)
-                GFxPathPacker_Pack(&path, shape->paths, shape->styles);
+                GFxPathPacker_Pack(&path, &shape->PathAllocator, &shape->Paths);
             anyPath = true;
         }
         reader.pathCount = remaining - 1;
@@ -258,10 +245,10 @@ extern "C" void* sub_140e171b0(Struct_140e171b0_font* self /* src: GUESS (medium
 
     if (!anyPath) {
         if (shape)
-            shape->vtbl->destroy(shape, 1);
+            ((Struct_140e171b0_shapeVtbl *)shape->vtbl)->destroy(shape, 1);
         shape = nullptr;
     }
     heap = GMemory_pGlobalHeap;
-    heap->vtbl->free(heap, path.heapBlock);
+    (*(Struct_140e171b0_heapVtbl **)heap)->free(heap, path.heapBlock);
     return shape;
 }

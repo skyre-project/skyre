@@ -54,14 +54,6 @@ namespace {
 struct Struct_141582730_v4;
 }
 namespace {
-// Struct_141582730_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141582730_a2 {
-    unsigned char _pad_0[0x48];
-    Struct_141582730_v4* rendererTexture;  // 48  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141582730_a2) == 0x50, "Struct_141582730_a2 layout");
-}
-namespace {
 // Struct_141582730_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141582730_v4 {
     unsigned char _pad_0[0x10];
@@ -187,8 +179,8 @@ BSShaderResourceManager* BSShaderResourceManager::DeletingDtor(unsigned int flag
 // Forwards the member at a2 + 0x48 to sub_14100f230 or zeroes outputs a3 and outHeight.
 long long BSShaderResourceManager::GetTextureWidthHeight_141582730(void* shaderInfo__p, int* out /* src: GUESS (medium) */, int* outHeight /* src: GUESS (medium) */) {
     SKD_FN(141582730);
-    Struct_141582730_a2* shaderInfo /* src: GUESS (medium) */ = (Struct_141582730_a2*)shaderInfo__p;
-    Struct_141582730_v4* unk48 = shaderInfo->rendererTexture;
+    NiSourceTexture* shaderInfo /* src: GUESS (medium) */ = (NiSourceTexture*)shaderInfo__p;
+    Struct_141582730_v4* unk48 = (Struct_141582730_v4 *)shaderInfo->rendererTexture;
     if (unk48)
         return sub_14100f230(BSGraphics_gRenderer, unk48, out, outHeight);
     *out = 0;

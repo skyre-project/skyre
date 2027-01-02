@@ -5,6 +5,10 @@
 #include "mem_context.h"
 struct BipedAnim;
 #include "types/PackageTarget.h"
+#include "types/ahkpWorld.h"
+#include "types/SubtitleManager.h"
+#include "types/ExtraRefractionProperty.h"
+#include "engine_views.h"
 #include "types/hkpLinkedCollidable.h"
 #include "types/hkpWorldObject.h"
 #include "types/VATS.h"
@@ -227,15 +231,6 @@ static_assert(sizeof(Struct_14068e150_v9_2) == 0xFC, "Struct_14068e150_v9_2 layo
 }
 
 namespace {
-// Struct_1406b21b0_unk120: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406b21b0_unk120 {
-    unsigned char _pad_0[0x108];
-    unsigned int stateFlags;  // 108  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406b21b0_unk120) == 0x10C, "Struct_1406b21b0_unk120 layout");
-}
-
-namespace {
 // Struct_14068d490_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14068d490_subObj {
     unsigned char _pad_0[0x30];
@@ -252,15 +247,6 @@ struct Struct_14069a5a0_d {
     unsigned char endMoveState[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069a5a0_d) == 0x60, "Struct_14069a5a0_d layout");
-}
-
-namespace {
-// Struct_1406b1ab0_refNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b1ab0_refNode {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406b1ab0_refNode) == 0xC, "Struct_1406b1ab0_refNode layout");
 }
 
 namespace {
@@ -303,19 +289,10 @@ static_assert(sizeof(Struct_140689370_rec) == 0x348, "Struct_140689370_rec layou
 }
 
 namespace {
-// Struct_140689370_a: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140689370_a {
-    unsigned char _pad_0[0x430];
-    void* worldWrapper;  // 430  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140689370_a) == 0x438, "Struct_140689370_a layout");
-}
-
-namespace {
 // Struct_140689370_res: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140689370_res {
     unsigned char _pad_0[0x10];
-    Struct_140689370_a* world;  // 10  src: GUESS (medium)
+    ahkpWorld* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140689370_res) == 0x18, "Struct_140689370_res layout");
 }
@@ -546,28 +523,6 @@ static_assert(sizeof(Struct_14069a5a0_v122) == 0xA8, "Struct_14069a5a0_v122 layo
 }
 
 namespace {
-// Struct_1406b1ab0_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b1ab0_handle {
-    unsigned char _pad_0[0x137];
-    unsigned char processLevel;  // 137  src: GUESS (low) (field of AIProcess)
-};
-static_assert(sizeof(Struct_1406b1ab0_handle) == 0x138, "Struct_1406b1ab0_handle layout");
-}
-
-namespace {
-// Struct_1406d43e0_extraInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406d43e0_extraInfo {
-    unsigned char _pad_0[0x10];
-    float refractionPower;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1406d43e0_extraInfo) == 0x18, "Struct_1406d43e0_extraInfo layout");
-}
-
-// Opaque_1402e0660_soundList: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402e0660_soundList;
-
-namespace {
 // Struct_140687080_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140687080_p {
     unsigned char _pad_0[0x28];
@@ -576,15 +531,6 @@ struct Struct_140687080_p {
     unsigned char _pad_31[0x7];
 };
 static_assert(sizeof(Struct_140687080_p) == 0x38, "Struct_140687080_p layout");
-}
-
-namespace {
-// Struct_140689370_rbx2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140689370_rbx2 {
-    unsigned char _pad_0[0x430];
-    void* worldWrapper;  // 430  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140689370_rbx2) == 0x438, "Struct_140689370_rbx2 layout");
 }
 
 namespace {
@@ -2582,33 +2528,33 @@ L394:
             Struct_140689370_r14* rigidBody = (Struct_140689370_r14*)((Struct_140689370_rec*)rec)->rigidBody;
             bhkCharacterController* proxyController = (bhkCharacterController*)rigidBody->proxyController;
             if (proxyController && proxyController->pendingRegisters.data == 0) {
-                Struct_140689370_a* a = (Struct_140689370_a*)((char* (*)(char*))vf_140689370(rigidBody, SlotOf(bhkRigidBody, GetWorld1)))((char*)rigidBody);  // class: GUESS (confidence: medium) (read, not recorded)
-                Opaque_140689370_rcx0* rcx0 = (Opaque_140689370_rcx0*)(a ? a->worldWrapper : 0);
-                Struct_140689370_rbx2* rbx2;
+                ahkpWorld* a = (ahkpWorld*)((char* (*)(char*))vf_140689370(rigidBody, SlotOf(bhkRigidBody, GetWorld1)))((char*)rigidBody);  // class: GUESS (confidence: medium) (read, not recorded)
+                Opaque_140689370_rcx0* rcx0 = (Opaque_140689370_rcx0*)(a ? ((void *)a->userData) : 0);
+                ahkpWorld* rbx2;
                 if (rcx0) {
-                    rbx2 = (Struct_140689370_rbx2*)((char* (*)(void*))vf_140689370(rcx0, SlotOf(bhkWorld, GetWorld2)))(rcx0);  // class: GUESS (confidence: medium) (read, not recorded)
+                    rbx2 = (ahkpWorld*)((char* (*)(void*))vf_140689370(rcx0, SlotOf(bhkWorld, GetWorld2)))(rcx0);  // class: GUESS (confidence: medium) (read, not recorded)
                     *(char**)&vecBuf[0] = (char*)rbx2;
-                    if (rbx2 && rbx2->worldWrapper) bhkWorld_LockForWrite(rbx2->worldWrapper);
+                    if (rbx2 && rbx2->userData) bhkWorld_LockForWrite(rbx2->userData);
                 } else {
                     rbx2 = 0;
                     *(char**)&vecBuf[0] = 0;
                 }
                 *(int*)&vecBuf[2] = 1;
                 hkpCharacterRigidBody_setListener((char*)proxyController, (char*)((Struct_140689370_rec*)rec)->listener);
-                if (rbx2 && rbx2->worldWrapper) bhkWorld_UnlockForWrite(rbx2->worldWrapper);
+                if (rbx2 && rbx2->userData) bhkWorld_UnlockForWrite(rbx2->userData);
                 {
                     Struct_140689370_res* res = (Struct_140689370_res*)((rigidBody->proxyController) ? hkpCharacterRigidBody_getRigidBody(rigidBody->proxyController) : 0);
-                    Struct_140689370_a* h = res->world;
+                    ahkpWorld* h = res->world;
                     *(char**)&vecBuf[0] = (char*)h;
                     *(int*)&vecBuf[2] = 1;
-                    if (h && h->worldWrapper) bhkWorld_LockForWrite(h->worldWrapper);
+                    if (h && h->userData) bhkWorld_LockForWrite(h->userData);
                     hkpRigidBody* rigidEntity = (hkpRigidBody*)((rigidBody->proxyController) ? hkpCharacterRigidBody_getRigidBody(rigidBody->proxyController) : 0);
                     rigidEntity->Activate();
                     ((void (*)(char*, void*))vf_140689370(&rigidEntity->motion, SlotOf(hkpMaxSizeMotion, setLinearVelocity)))((char*)&rigidEntity->motion, kVec4_Zero_copy2);
                     char* bodyEntity = (rigidBody->proxyController) ? hkpCharacterRigidBody_getRigidBody(rigidBody->proxyController) : 0;
                     hkpEntity_Activate(bodyEntity);
                     ((void (*)(char*, void*))(*(const hkpMotion_vtbl**)&((Struct_140403a50_unk08*)bodyEntity)->unk150)->setAngularVelocity)((char*)&((hkpEntity*)bodyEntity)->motion, kVec4_Zero_copy2);  // class: GUESS (confidence: medium) (read, not recorded)
-                    if (h && h->worldWrapper) bhkWorld_UnlockForWrite(h->worldWrapper);
+                    if (h && h->userData) bhkWorld_UnlockForWrite(h->userData);
                 }
                 // (retail reloads [rbp-0x60] below)
             }
@@ -3618,7 +3564,7 @@ void Actor::UpdateSoundCallBack() {
 
                 Struct_14068e150_v3* greetingInfo = (Struct_14068e150_v3*)(greetingResponse.p ? ((Struct_14068e150_p*)greetingResponse.p)->topicInfo : nullptr);
                 bool isFlagged = greetingInfo && (((greetingInfo->flags >> 9) & 1) != 0);
-                Opaque_1402e0660_soundList* soundList = (Opaque_1402e0660_soundList*)SubtitleManager_pInstance;
+                SubtitleManager* soundList = (SubtitleManager*)SubtitleManager_pInstance;
                 const DialogueSoundQueueNode* soundNode = (DialogueSoundQueueNode*)AIProcess_GetSubtitleItem(this->currentProcess);
                 SubtitleManager_ShowSubtitle((char*)soundList, this, (const char*)soundNode, isFlagged);
             }
@@ -4991,11 +4937,11 @@ long long Actor::ProcessEvent(float* transform /* src: GUESS (medium) */) {
     const WholeObject<Actor, 0xD0> self(this);  // called through the BSTEventSink<BSTransformDeltaEvent> part at D0
     float euler[3] = {0.0f, 0.0f, 0.0f};  // [rsp+0x20], +0x24, +0x28 (src: GUESS (low))
     NiMatrix3_ToEulerAnglesZXY(transform, &euler[2], &euler[0], &euler[1]);  // src: GUESS (low)
-    Struct_1406b1ab0_handle* handle = (Struct_1406b1ab0_handle*)self->currentProcess;  // src: GUESS (medium)
+    AIProcess* handle = self->currentProcess;  // src: GUESS (medium)
     bhkCharacterController* proxy = 0;  // src: GUESS (medium) collision proxy record
     if (handle) {
-        proxy = AIProcess_GetCharController((AIProcess*)handle);
-        handle = (Struct_1406b1ab0_handle*)self->currentProcess;
+        proxy = AIProcess_GetCharController(handle);
+        handle = self->currentProcess;
     }
     if (handle && !handle->processLevel) {
         float rot[9];  // src: GUESS (medium)
@@ -5044,7 +4990,7 @@ long long Actor::ProcessEvent(float* transform /* src: GUESS (medium) */) {
     }
 
     char hasRefNode = 0;  // src: GUESS (low) set by sub_1406b7c40
-    Struct_1406b1ab0_refNode* refNode = 0;  // src: GUESS (medium) ref resolved via vcall +0x10
+    CountedObject* refNode = 0;  // src: GUESS (medium) ref resolved via vcall +0x10
     IAnimationGraphManagerHolder_HasRagdoll(&static_cast<IAnimationGraphManagerHolder&>(*self), &hasRefNode);
     if (Actor_ShouldBeRagdolled(self) && hasRefNode &&
         (&static_cast<IAnimationGraphManagerHolder&>(*self))->GetAnimationGraphManagerImpl(&refNode)) {
@@ -5101,7 +5047,7 @@ long long Actor::ProcessEvent(Opaque_1406b21b0_hitData* hitData /* src: GUESS (l
             bhkCharacterController* actor = AIProcess_GetCharController(handle);  // src: GUESS (low)
             if (actor) {
                 if (actor->flags & 0x80) {
-                    if (!(((Struct_1406b21b0_unk120*)self->race)->stateFlags & 0x80)) {
+                    if (!(self->race->data.flags & 0x80)) {
                         float landSpeed = bhkCharacterController_GetFallDistance(actor);  // src: GUESS (low)
                         float damage = CalcFallingDamage(self, landSpeed, kFloat_1_copy10);  // src: GUESS (low)
                         if (damage > 0.0f) {
@@ -5620,7 +5566,7 @@ long long Actor::UpdateAlpha() {
     char* extraListPtr = (char*)&this->extraList;  // src: GUESS (medium) (address of extraList member)
     if (extraListPtr && getp140164140(extraListPtr)) {
         char* vtblPtr = *(char**)this;  // src: GUESS (medium) (vtable pointer)
-        Struct_1406d43e0_extraInfo* extraInfo = (Struct_1406d43e0_extraInfo*)getp140164140(extraListPtr);  // src: GUESS (low) (ExtraDataList lookup result)
+        ExtraRefractionProperty* extraInfo = (ExtraRefractionProperty*)getp140164140(extraListPtr);  // src: GUESS (low) (ExtraDataList lookup result)
         float f = extraInfo->refractionPower;  // src: GUESS (low) (float read from lookup result)
         return ((long long (*)(void*, bool, float))((const Actor_vtbl*)vtblPtr)->SetRefraction)(this, true, f);
     }

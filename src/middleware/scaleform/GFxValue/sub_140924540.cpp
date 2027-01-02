@@ -10,13 +10,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-struct Struct_140924540_obj;
-}
-namespace {
 // Struct_140924540_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140924540_ptr {
     unsigned char _pad_0[0x40];
-    Struct_140924540_obj* createdItem;  // 40  src: GUESS (medium)
+    MagicItem* createdItem;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140924540_ptr) == 0x48, "Struct_140924540_ptr layout");
 }
@@ -40,26 +37,6 @@ struct Struct_140924540_entry {
     unsigned int formId;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140924540_entry) == 0x18, "Struct_140924540_entry layout");
-}
-
-namespace {
-// Struct_140924540_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140924540_obj {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140924540_obj) == 0x1B, "Struct_140924540_obj layout");
-}
-
-namespace {
-// Struct_140924540_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140924540_v17 {
-    unsigned char _pad_0[0x8];
-    void* keywords;                        // 08  src: GUESS (medium)
-    unsigned int subCount;                 // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140924540_v17) == 0x18, "Struct_140924540_v17 layout");
 }
 
 namespace {
@@ -197,19 +174,19 @@ extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* menu /*
         if (cur == end)
             break;
         if (cur->ptr) {
-            Struct_140924540_obj* obj = ((Struct_140924540_ptr*)cur->ptr)->createdItem;
-            if (obj->formType == 0x2e && ((MagicItem*)obj)->IsFood()) {
+            MagicItem* obj = ((Struct_140924540_ptr*)cur->ptr)->createdItem;
+            if (obj->formType == 0x2e && obj->IsFood()) {
                 cur->flag = 0x20000;
                 ++cur;
                 continue;
             }
-            Struct_140924540_v17* description = (Struct_140924540_v17*)TESForm_GetDescription(((Struct_140924540_ptr*)cur->ptr)->createdItem);
+            BGSKeywordForm* description = (BGSKeywordForm*)TESForm_GetDescription(((Struct_140924540_ptr*)cur->ptr)->createdItem);
             if (description) {
                 TempMap map;
                 BSTHashMap_CopyFrom_18f50((long long)&map, (long long)&menu->materialFilterFlags);
                 map.f30 = 0;
                 map.foundVal = 0xFFFFFFFF;
-                unsigned subCount = description->subCount;
+                unsigned subCount = description->numKeywords;
                 for (unsigned i = 0; i < subCount; ++i) {
                     Struct_140924540_entry* entry = (Struct_140924540_entry*)((char**)description->keywords)[i];
                     unsigned key = entry->formId;
@@ -228,14 +205,14 @@ extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* menu /*
                     }
                 next_iter:
                     if (map.foundVal != 0xFFFFFFFF) {
-                        i = description->subCount;
+                        i = description->numKeywords;
                         subCount = i;
                     } else {
-                        subCount = description->subCount;
+                        subCount = description->numKeywords;
                     }
                 }
 
-                BGSKeyword* defaultKeyword = ((BGSKeywordForm*)description)->GetDefaultKeyword();
+                BGSKeyword* defaultKeyword = description->GetDefaultKeyword();
                 unsigned val;
                 if (defaultKeyword) {
                     unsigned key = defaultKeyword->formID;

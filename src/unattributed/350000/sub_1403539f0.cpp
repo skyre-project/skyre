@@ -10,14 +10,6 @@
 struct AIProcess;
 struct TESObjectREFR;
 
-namespace {
-// Struct_1403539f0_pTarget: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403539f0_pTarget {
-    unsigned char _pad_0[0x28];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403539f0_pTarget) == 0x2C, "Struct_1403539f0_pTarget layout");
-}
 extern "C" unsigned int DAT_14219e55c;
 extern "C" PlayerCharacter* DAT_143230778;
 
@@ -33,7 +25,7 @@ extern "C" bool sub_1403539f0(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptDat
 
     unsigned int handle;
     // form with flags & 0x3FF set goes through the handle lookup; otherwise use the global handle
-    if (!pTarget || (((Struct_1403539f0_pTarget*)pTarget)->refCount & 0x3FF) != 0)
+    if (!pTarget || (((TESObjectREFR*)pTarget)->_refCount & 0x3FF) != 0)
         CreateRefHandle(&handle, (TESObjectREFR*)pTarget);
     else
         handle = BSUntypedPointerHandle_16_10_hNull;

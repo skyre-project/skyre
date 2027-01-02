@@ -1,4 +1,5 @@
 #include "types/GASMatrixObject.h"
+#include "types/GASEnvironment.h"
 // name: GASMatrixCtorFunction::GlobalCtor  // src: GUESS (confidence: medium) (constructor called from ActionScript: makes or takes the Matrix object and sets up to six members)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140da31a0: resolve/create node at a1->0x10, bind up to six named children, release node.
@@ -41,22 +42,13 @@ static_assert(sizeof(Struct_140da31a0_v4) == 0x28, "Struct_140da31a0_v4 layout")
 }
 
 namespace {
-// Struct_140da31a0_a1_unk30: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140da31a0_a1::unk30; class not known)
-struct Struct_140da31a0_a1_unk30 {
-    unsigned char _pad_0[0xF0];
-    Struct_140da31a0_unkF0* unkF0;  // F0
-};
-static_assert(sizeof(Struct_140da31a0_a1_unk30) == 0xF8, "Struct_140da31a0_a1_unk30 layout");
-}
-
-namespace {
 // Struct_140da31a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140da31a0_a1 {
     unsigned char _pad_0[0x8];
     void* result;                        // 08  src: GUESS (medium)
     void* thisObject;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    Struct_140da31a0_a1_unk30* environment;   // 30  src: GUESS (medium)
+    GASEnvironment* environment;   // 30  src: GUESS (medium)
     int argCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
@@ -98,7 +90,7 @@ extern "C" void sub_140da31a0(Struct_140da31a0_a1* object /* src: GUESS (low) */
         if (matrixObject)
             matrixObject->refCountBits = (matrixObject->refCountBits + 1) & 0x8FFFFFFF;
     } else {
-        char* unk520 = object->environment->unkF0->unk520;
+        char* unk520 = ((Struct_140da31a0_unkF0 *)object->environment->StringContext_pContext)->unk520;
         void* matrixMemory = (*(void* (**)(void*, int))(*(char**)unk520 + 0x50))(unk520, 0x68);
         if (matrixMemory)
             matrixObject = (Struct_140da31a0_v4*)GASMatrixObject_ctor((void**)matrixMemory, (char*)object->environment);
@@ -107,7 +99,7 @@ extern "C" void sub_140da31a0(Struct_140da31a0_a1* object /* src: GUESS (low) */
     }
     GASValue_SetAsObject((char*)object->result, (char*)matrixObject);
     if (object->argCount > 0) {
-        char** unkF0 = (char**)&object->environment->unkF0;
+        char** unkF0 = (char**)&object->environment->StringContext_pContext;
         Slot((char*)object, (char*)matrixObject, unkF0, 0, "a", 1);
         if (object->argCount > 1) {
             Slot((char*)object, (char*)matrixObject, unkF0, 1, "b", 1);

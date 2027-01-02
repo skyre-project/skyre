@@ -22,10 +22,6 @@ struct Struct_140829f30_unk178_el_b {
 };
 }
 
-// Opaque_140829da0_ptrA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140829da0_ptrA;
-// Opaque_140829da0_ptrB: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140829da0_ptrB;
 extern "C" char* BSTArrayBase_ctor(void* a);
 namespace {
 // Struct_140829f30_unk08_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -63,20 +59,19 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, u
 extern "C" char DAT_1417efb40[];
 
 // sub_140829da0  name: CombatInventoryResourceManager::CombatInventoryResourceManager  // src: FO4_PDB (??0CombatInventoryResourceManager@@QEAA@PEAVActor@@PEBVCombatInventory@@MM@Z, matched within its source file (tools: small pool), confidence: medium: score 11.3, gap 3.8)
-// Opaque_140829da0_ptrA: an object the code only passes on; src: SHAPE (class not known)
 char* CombatInventoryResourceManager::Construct_140829da0(void* ptrA__p, void* ptrB__p, float floatA /* src: GUESS (low) */, float floatB /* src: GUESS (low) */) {
     SKD_FN(140829da0);
     CombatInventoryResourceManager* self /* src: GUESS (high) */ = this;
-    Opaque_140829da0_ptrA* ptrA /* src: GUESS (low) */ = (Opaque_140829da0_ptrA*)ptrA__p;
-    Opaque_140829da0_ptrB* ptrB /* src: GUESS (low) */ = (Opaque_140829da0_ptrB*)ptrB__p;
+    Actor* ptrA /* src: GUESS (low) */ = (Actor*)ptrA__p;
+    CombatInventory* ptrB /* src: GUESS (low) */ = (CombatInventory*)ptrB__p;
     self->actorValueArray = 0;
     self->entries = 0;
     self->unk10 = 0;
     BSTArrayBase_ctor(&self->actorValueArraySize);  // src: GUESS (low)
     self->requiredMult = floatA;
-    self->owner = (Actor*)ptrA;
+    self->owner = ptrA;
     self->regenTime = floatB;
-    self->inventory = (CombatInventory*)ptrB;
+    self->inventory = ptrB;
     return (char*)self;  // src: GUESS (low)
 }
 

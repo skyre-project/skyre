@@ -11,6 +11,7 @@
 // (sub_140e45180 / sub_140e450a0), tears descriptor B down (sub_140dfeaf0) and releases A's
 // handles / pooled strings inline.
 #include "types/GFxTextParagraphFormat.h"
+#include "engine_views.h"
 #include "types/BSScaleformMovieLoadTask.h"
 #include "types/GFxTextDocView.h"
 #include "types/Struct_140dff030.h"
@@ -34,16 +35,6 @@ extern "C" void** DAT_143275ae0;
 
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141184870_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141184870_handle {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141184870_handle) == 0x10, "Struct_141184870_handle layout");
-}
 
 namespace {
 // Struct_141184870_style: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -129,7 +120,7 @@ extern "C" void sub_141184870(Struct_141181100* self, GFxTextDocView* field, Str
         descA.s1[1] = (base->unk10);
         GString_assign_fd1f0(descA.s2, &base->unk18[0]);
         descA.s2[1] = (base->unk20);
-        Struct_141184870_handle* handle = ((Struct_141184870_handle*)base->unk28);  // src: GUESS (medium) (ref-counted handle)
+        CountedObject* handle = ((CountedObject*)base->unk28);  // src: GUESS (medium) (ref-counted handle)
         if (handle) *(volatile int*)&handle->refCount = *(volatile int*)&handle->refCount + 1;
         if (descA.h28) GRefCountNTSImpl_Release(descA.h28);
         descA.h28 = ((void*)base->unk28);

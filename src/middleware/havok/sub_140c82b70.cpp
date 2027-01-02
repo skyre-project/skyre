@@ -2,6 +2,9 @@
 // sub_140c82b70: hkpSphereCapsuleAgent slot 6 (process collision, timer "TtSphereCapsule"): sphere vs capsule axis closest point, one contact (asm-checked).
 #include <math.h>
 #include "types/hkpSphereCapsuleAgent.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkpConvexShape.h"
 #include "types/hkpProcessCollisionInput.h"
 #include "types/hkpProcessCollisionOutput.h"
 #include "types/hkpCdBody.h"
@@ -17,48 +20,6 @@ struct Struct_140c82b70_mgr {
     unsigned char unk18[0x10];          // 18
     unsigned char unk28[0x8];           // 28
 };
-}
-
-namespace {
-// Struct_140c82b70_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c82b70_cur {
-    char* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c82b70_cur) == 0x18, "Struct_140c82b70_cur layout");
-}
-
-namespace {
-// Struct_140c82b70_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c82b70_curEnd {
-    char* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c82b70_curEnd) == 0x18, "Struct_140c82b70_curEnd layout");
-}
-
-namespace {
-// Struct_140c82b70_shapeA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c82b70_shapeA {
-    unsigned char _pad_0[0x20];
-    float radius;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c82b70_shapeA) == 0x24, "Struct_140c82b70_shapeA layout");
-}
-
-namespace {
-// Struct_140c82b70_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c82b70_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c82b70_tls) == 0x20, "Struct_140c82b70_tls layout");
 }
 
 extern "C" unsigned int DAT_14325a8e0;
@@ -77,15 +38,15 @@ extern "C" void sub_140c82b70(
     __m128** bodyB /* src: GUESS (medium) */,
     hkpProcessCollisionInput* input /* src: GUESS (medium) */,
     hkpProcessCollisionOutput* output /* src: GUESS (medium) */) {
-    Struct_140c82b70_tls* tls = (Struct_140c82b70_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c82b70_cur* cur = (Struct_140c82b70_cur*)tls->current;
-    if ((uint64_t)cur < tls->end) {
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((uint64_t)cur < ((unsigned long long)tls->capacityMinusPadding)) {
         cur->name = str_TtSphereCapsule;
-        cur->timestamp = __rdtsc();
-        tls->current = (uint64_t)&cur->next;
+        cur->timeStamp = __rdtsc();
+        tls->end = (char *)(uint64_t)&cur->next;
     }
 
-    Struct_140c82b70_shapeA* shapeA = (Struct_140c82b70_shapeA*)bodyA->shape;
+    hkpConvexShape* shapeA = (hkpConvexShape*)bodyA->shape;
     __m128* shapeB = bodyB[0];
     __m128* tfA = (__m128*)bodyA->motion;
     __m128* tfB = bodyB[2];
@@ -200,11 +161,11 @@ extern "C" void sub_140c82b70(
         }
     }
 
-    Struct_140c82b70_tls* tlsEnd = (Struct_140c82b70_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c82b70_curEnd* curEnd = (Struct_140c82b70_curEnd*)tlsEnd->current;
-    if ((uint64_t)curEnd < tlsEnd->end) {
+    hkMonitorStream* tlsEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* curEnd = (hkMonitorStream__TimerCommand*)tlsEnd->end;
+    if ((uint64_t)curEnd < ((unsigned long long)tlsEnd->capacityMinusPadding)) {
         curEnd->name = str_Et;
-        curEnd->timestamp = __rdtsc();
-        tlsEnd->current = (uint64_t)&curEnd->next;
+        curEnd->timeStamp = __rdtsc();
+        tlsEnd->end = (char *)(uint64_t)&curEnd->next;
     }
 }

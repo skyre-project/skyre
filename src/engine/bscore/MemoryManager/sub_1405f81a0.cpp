@@ -1,19 +1,11 @@
 // name: BNETManager::QueueRequest  // src: GUESS (confidence: low) (builds a 0x48-byte refcounted BNET request block from the input, then hands its ref pair to self+0x4)
 // sub_1405f81a0: build BNET RequestResponse refcounted block, pass ref pair to sub_1405f7ea0, release local ref via RAII guard.
 #include "types/MemoryManager.h"
+#include "types/BNETRequester.h"
 #include "types/Struct_1405f81a0.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_1405f81a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f81a0_self {
-    unsigned char _pad_0[0x48];
-    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f81a0_self) == 0x50, "Struct_1405f81a0_self layout");
-}
 
 namespace {
 // Struct_1405f81a0_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -65,7 +57,7 @@ struct RefPair {
 };
 }
 
-extern "C" void sub_1405f81a0(Struct_1405f81a0_self* self /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, Struct_1405f81a0* request /* src: GUESS (low) */) {
+extern "C" void sub_1405f81a0(BNETRequester* self /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, Struct_1405f81a0* request /* src: GUESS (low) */) {
     RefPair pairGuard;  // src: GUESS (low) RAII holder for the ref pair handed to sub_1405f7ea0
     const char* defaultName = str_Empty_19;  // src: GUESS (low) fallback string
     const char* name = request->unk08 ? (char*)request->unk08 : str_Empty_19;  // src: GUESS (low) request name or fallback

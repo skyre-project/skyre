@@ -319,7 +319,7 @@ BSEventNotifyControl MainMenu::ProcessEvent(const BSSystemEvent* event_ /* src: 
     char* msg = nullptr;  // src: GUESS (medium)
     if (img) {
         NiSourceTexture* texObj = (NiSourceTexture*)NiSourceTexture_Create_f3b40(&FixedStr(sGamerIconTextureName_General));  // src: GUESS (medium)
-        texObj->rendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(
+        texObj->rendererTexture = (BSGraphics__Texture*)BSGraphics_Renderer_CreateTextureFromBuffer(
             BSGraphics_gRenderer,
             img->width,
             img->height,

@@ -8,6 +8,8 @@
 // character return it; else if `loop` (arg 2) and the array is not empty wrap around: tab -> first, shifttab -> last,
 // arrows -> the entry whose transformed bounds are furthest on the opposite side. Otherwise result = null.
 #include "types/GASValue.h"
+#include "types/GFxMovieRoot.h"
+#include "types/GASGlobalContext.h"
 #include "types/GFxSprite.h"
 #include "types/GFxCharacterHandle.h"
 #include "types/GRefCountWeakSupportImpl.h"
@@ -19,14 +21,6 @@
 #include "types/GFxCharacter.h"
 #include "global_names.h"  // global names
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140dc4680_root: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140dc4680_root {
-    unsigned char _pad_0[0x2B4C];
-    unsigned char focusGroupIndexes;  // 2B4C  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140dc4680_root_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -42,15 +36,6 @@ struct Struct_140dc4680_proxy {
     char* character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc4680_proxy) == 0x10, "Struct_140dc4680_proxy layout");
-}
-
-namespace {
-// Struct_140dc4680_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dc4680_unkF0 {
-    unsigned char _pad_0[0x520];
-    void* heap;  // 520  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dc4680_unkF0) == 0x528, "Struct_140dc4680_unkF0 layout");
 }
 
 // GFxCharacter in sub_140dc4680: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
@@ -167,7 +152,7 @@ extern "C" void sub_140dc4680(GASFnCall* fn) {
     unsigned char t;
     if (fn->NArgs < 4 || (t = *(unsigned char*)GASFnCall_Arg((char*)fn, 3)) == 0 || t == 0xa || *(unsigned char*)GASFnCall_Arg((char*)fn, 3) == 1) {
         // currently focused character of this controller (weak pointer in the movie root)
-        int** slot = (int**)&((Struct_140dc4680_root_el*)root)[((unsigned long long)((Struct_140dc4680_root*)((char*)root + ctrl))->focusGroupIndexes + 0x7b)];
+        int** slot = (int**)&((Struct_140dc4680_root_el*)root)[((unsigned long long)((GFxMovieRoot*)((char*)root + ctrl))->FocusGroupIndexes[0] + 0x7b)];
         ch = nullptr;
         Struct_140dc4680_proxy* proxy = (Struct_140dc4680_proxy*)*slot;
         if (proxy) {
@@ -264,7 +249,7 @@ extern "C" void sub_140dc4680(GASFnCall* fn) {
         ki.shift = shift;
 
         TabOrder to;
-        void* heap = ((Struct_140dc4680_unkF0*)(*(int64_t*)&env->StringContext_pContext))->heap;
+        void* heap = env->StringContext_pContext->pHeap;
         to.f00 = 0;
         if (!heap) {
             GMemoryHeap* g = GMemory_pGlobalHeap;

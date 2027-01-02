@@ -2,6 +2,7 @@
 // sub_141081cb0: TLS-tagged circular list insert of a refcounted payload node (head at a1+0x10).
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include <intrin.h>
 
 extern "C" unsigned int DAT_14369a278;
@@ -15,15 +16,6 @@ struct Struct_141081cb0_list {
     unsigned char head[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141081cb0_list) == 0x18, "Struct_141081cb0_list layout");
-}
-
-namespace {
-// Struct_141081cb0_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141081cb0_payload {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141081cb0_payload) == 0xC, "Struct_141081cb0_payload layout");
 }
 
 namespace {
@@ -46,7 +38,7 @@ struct TagScope {
 }
 
 // Head pointer lives at list + 0x10; payload is refcounted via +8.
-extern "C" void* sub_141081cb0(Struct_141081cb0_list* list /* src: GUESS (medium) */, Struct_141081cb0_payload* payload /* src: GUESS (medium) */) {
+extern "C" void* sub_141081cb0(Struct_141081cb0_list* list /* src: GUESS (medium) */, CountedObject* payload /* src: GUESS (medium) */) {
     TagScope tagScope((int*)&tls_memContext);  // src: GUESS (medium) tag scope guard
     void** headPtr = (void**)&list->head;  // src: GUESS (medium) pointer to list head slot
     Struct_141081cb0_node* node;  // src: GUESS (medium) new node from allocator

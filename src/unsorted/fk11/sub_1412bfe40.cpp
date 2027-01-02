@@ -3,15 +3,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"
-
-namespace {
-// Struct_1412bfe40_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412bfe40_v11 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412bfe40_v11) == 0xC, "Struct_1412bfe40_v11 layout");
-}
+#include "engine_views.h"
 
 namespace {
 // Struct_1412bfe40_arr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -184,7 +176,7 @@ extern "C" uint64_t sub_1412bfe40(Struct_1412bfe40_a1* owner /* src: GUESS (low)
 
         uint32_t idx = 0;
         Struct_1412bfe40_v10* sharedObject = (Struct_1412bfe40_v10*)sp.ptr;
-        Struct_1412bfe40_v11* sharedControl = (Struct_1412bfe40_v11*)sp.rep;
+        CountedObject* sharedControl = (CountedObject*)sp.rep;
         if (owner->providerCount > 0) {
             Struct_1412bfe40_arr* arr = (Struct_1412bfe40_arr*)&sharedObject->handles;
             uint64_t* last_slot = &sharedObject->lastHandle;
@@ -196,7 +188,7 @@ extern "C" uint64_t sub_1412bfe40(Struct_1412bfe40_a1* owner /* src: GUESS (low)
 
                 if (sharedControl) {
                     _InterlockedIncrement((volatile long*)&sharedControl->refCount);
-                    sharedControl = (Struct_1412bfe40_v11*)sp.rep;
+                    sharedControl = (CountedObject*)sp.rep;
                     sharedObject = (Struct_1412bfe40_v10*)sp.ptr;
                 }
                 cb.storage[0] = (uint64_t)vtbl_141adebe0;

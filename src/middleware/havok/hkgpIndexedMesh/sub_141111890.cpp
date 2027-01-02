@@ -1,6 +1,7 @@
 // name: hkgpIndexedMesh::hkgpIndexedMesh  // src: LE_MAP (??0hkgpIndexedMesh@@QAE@XZ, matched by the vtables it references: hkgpIndexedMesh)
 // Init hkgpIndexedMesh-style container: set fields, free/clear element arrays, grow to 0x407 entries.
 #include "types/hkgpIndexedMesh.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <stdint.h>
 #include "types/hkMemoryAllocator.h"
@@ -31,16 +32,6 @@ struct Struct_141111890_unk50 {
     unsigned char unk407C[0x4];         // 407C  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141111890_unk50) == 0x4080, "Struct_141111890_unk50 layout");
-}
-
-namespace {
-// Struct_141111890_q: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141111890_q {
-    unsigned char _pad_0[0x8];
-    int count;                          // 08  src: GUESS (medium)
-    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141111890_q) == 0x10, "Struct_141111890_q layout");
 }
 
 namespace {
@@ -136,13 +127,13 @@ extern "C" char* sub_141111890(hkgpIndexedMesh* self /* src: GUESS (high) */) {
 
     long long n = self->bucketCount;
     int cnt = 0x407 - (int)n;
-    Struct_141111890_q* q = (Struct_141111890_q*)((Struct_141111890_unk50_el*)(Struct_141111890_a1_unk50*)self->buckets)[n].unk00;
+    clib::hkArray* q = (clib::hkArray*)((Struct_141111890_unk50_el*)(Struct_141111890_a1_unk50*)self->buckets)[n].unk00;
     long long rem = cnt;
     if (cnt > 0) {
         do {
             if (q) {
                 *(uint64_t*)q = 0;
-                q->count = 0;
+                q->size = 0;
                 q->capacityAndFlags = 0x80000000u;
             }
             ++q;

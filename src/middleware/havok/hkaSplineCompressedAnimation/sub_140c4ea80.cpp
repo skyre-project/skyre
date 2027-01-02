@@ -1,15 +1,15 @@
 // name: hkaSplineCompressedAnimation::hkaSplineCompressedAnimation  // src: EXE (constructor, RTTI: sets the vtable of hkaSplineCompressedAnimation)
 #include "types/hkaSplineCompressedAnimation.h"
+#include "types/hkaAnimation.h"
 #include "global_names.h"
 extern "C" void hkaAnimation_ctor(void* a1, void* a2, void* a3, void* a4);  // 140c49ca0
 extern "C" void hkaSplineCompressedAnimation_initialize(void* self, void* raw, void* trackParams, void* params);  // 140c4f1f0
 extern "C" char DAT_141a0bb88[];
 
 // hkaSplineCompressedAnimation ctor: base init, vptr + field defaults, secondary init, returns this.
-struct Opaque_140c4ea80_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c4ea80_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c4ea80_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c4ea80(hkaSplineCompressedAnimation* self, Opaque_140c4ea80_a2* rawData /* src: GUESS (medium) */, Opaque_140c4ea80_a3* trackParams, Opaque_140c4ea80_a4* animationParams) {
+extern "C" void* sub_140c4ea80(hkaSplineCompressedAnimation* self, hkaAnimation* rawData /* src: GUESS (medium) */, Opaque_140c4ea80_a3* trackParams, Opaque_140c4ea80_a4* animationParams) {
     hkaSplineCompressedAnimation* p = self;
     hkaAnimation_ctor(self, rawData, trackParams, animationParams);
     *(void**)p = hkaSplineCompressedAnimation_vftable;

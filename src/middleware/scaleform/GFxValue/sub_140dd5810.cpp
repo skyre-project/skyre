@@ -2,6 +2,7 @@
 // sub_140dd5810: conditional sub-object release; decrements refcount at +0x10 and frees via sub_140d0a7e0 on zero.
 #include "gfx_fn_call.h"
 #include "types/GASFnCall.h"
+#include "types/GASStringNode.h"
 #include "types/GASEnvironment.h"
 
 extern "C" void GASValue_ToStringImpl(const gfx::Value* value, gfx::ActionStringNode** text, void* environment, int precision,

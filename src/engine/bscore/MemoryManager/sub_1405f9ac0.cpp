@@ -3,34 +3,9 @@
 // Builds a refcounted string-ref pair from a3, stores it at self+0x48 via sub_1405f7ea0, and releases the temporary refs.
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1405f9ac0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f9ac0_holder {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f9ac0_holder) == 0x10, "Struct_1405f9ac0_holder layout");
-}
-
-namespace {
-// Struct_1405f9ac0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f9ac0_obj {
-    char* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-    unsigned char weakCount[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f9ac0_obj) == 0x10, "Struct_1405f9ac0_obj layout");
-}
-
-namespace {
-// Struct_1405f9ac0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f9ac0_self {
-    unsigned char _pad_0[0x48];
-    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f9ac0_self) == 0x50, "Struct_1405f9ac0_self layout");
-}
+#include "types/BNETRequester.h"
+#include "types/std__Ref_count_base.h"
+#include "engine_views.h"
 
 // Opaque_1405f9ac0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405f9ac0_ctx;
@@ -72,7 +47,7 @@ struct Pair {
 };
 }
 
-extern "C" void sub_1405f9ac0(Struct_1405f9ac0_self* self /* src: GUESS (high) */, int index /* src: GUESS (low) */, Struct_1405f9ac0_requestData* requestData /* src: GUESS (low) */, Opaque_1405f9ac0_ctx* ctx /* src: GUESS (low) */) {
+extern "C" void sub_1405f9ac0(BNETRequester* self /* src: GUESS (high) */, int index /* src: GUESS (low) */, Struct_1405f9ac0_requestData* requestData /* src: GUESS (low) */, Opaque_1405f9ac0_ctx* ctx /* src: GUESS (low) */) {
     const char* defaultStr = str_Empty_19;  // src: GUESS (medium)
     const char* str = str_Empty_19;  // src: GUESS (medium)
     if (requestData->name)
@@ -90,17 +65,17 @@ extern "C" void sub_1405f9ac0(Struct_1405f9ac0_self* self /* src: GUESS (high) *
     Pair pairCopy;  // src: GUESS (medium)
     pairCopy.a = 0;
     pairCopy.b = 0;
-    Struct_1405f9ac0_holder* holder = (Struct_1405f9ac0_holder*)pairOut.b;  // src: GUESS (medium)
+    CountedObject* holder = (CountedObject*)pairOut.b;  // src: GUESS (medium)
     if (holder)
         _InterlockedIncrement((long volatile*)&holder->refCount);
-    holder = (Struct_1405f9ac0_holder*)pairOut.b;
+    holder = (CountedObject*)pairOut.b;
     pairCopy = pairOut;
     BNETRequester_QueueResponse(&self->responseQueue, &pairCopy);
     // Drop the temporary ref taken above; destroy the control block if it was the last one.
     if (holder && _InterlockedExchangeAdd((long volatile*)&holder->refCount, -1) == 1) {
-        Struct_1405f9ac0_obj* obj = (Struct_1405f9ac0_obj*)pairOut.b;  // src: GUESS (medium)
+        std__Ref_count_base* obj = (std__Ref_count_base*)pairOut.b;  // src: GUESS (medium)
         (*(void (**)(void*))(obj->vtbl))(obj);
         if (_InterlockedExchangeAdd((long volatile*)&obj->weakCount, -1) == 1)
-            (*(void (**)(void*))(obj->vtbl + 8))(obj);
+            (*(void (**)(void*))((char *)obj->vtbl + 8))(obj);
     }
 }

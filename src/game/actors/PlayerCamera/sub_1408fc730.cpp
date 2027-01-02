@@ -2,14 +2,7 @@
 #include <intrin.h>
 #include "array_add_item.h"
 #include "skd_ints.h"
-
-namespace {
-// Struct_1408fc730_pp: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408fc730_pp {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];           // 08  src: GUESS (medium)
-};
-}
+#include "engine_views.h"
 
 namespace {
 // Struct_1408fc730_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -34,7 +27,7 @@ extern "C" unsigned sub_1408fc730(unsigned* self /* src: GUESS (low) */, s64* pp
     if ((int)*self < 0) elems = (char*)&((Struct_1408fc730_self*)self)->elements;
     else elems = ((Struct_1408fc730_self*)self)->elements;  // src: GUESS (low)
     ((long long*)elems)[slot] = *pp;
-    if (*pp != 0) _InterlockedIncrement((volatile long*)&((Struct_1408fc730_pp*)(*pp))->refCount[0]);
+    if (*pp != 0) _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)(*pp))->refCount)[0]);
   }
   return slot;  // src: GUESS (low)
 }

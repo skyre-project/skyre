@@ -1,5 +1,6 @@
 // name: NiNode_FindNodeCountNonDecal  // src: GUESS (confidence: low) (recursive child walk over NiNode-style array at +0x118/+0x122, returns on target match, counts nodes)
 #include <string.h>
+#include "types/NiNode.h"
 
 namespace {
 // Struct_140225f90_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -20,18 +21,6 @@ struct Struct_140225f90_node {
 static_assert(sizeof(Struct_140225f90_node) == 0x18, "Struct_140225f90_node layout");
 }
 
-namespace {
-// Struct_140225f90_children: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140225f90_children {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140225f90_children) == 0x128, "Struct_140225f90_children layout");
-}
-
 // name: sub_140225f90 recursive node search  // src: GUESS (confidence: medium) (walks child array at +0x118, count at +0x122)
 extern "C" char sub_140225f90(Struct_140225f90_node* node /* src: GUESS (medium) */, void* target /* src: GUESS (medium) */, unsigned* count /* src: GUESS (medium) */, unsigned char decalFilter /* src: GUESS (low) */);
 
@@ -44,18 +33,18 @@ extern "C" char sub_140225f90(Struct_140225f90_node* node /* src: GUESS (medium)
     // Count this node unless the decal filter is set and it is a "Decal" node.
     if (!decalFilter || node->name != nullptr && strncmp((const char*)node->name, "Decal", 5))
         ++*count;
-    Struct_140225f90_children* children /* src: GUESS (medium) */ = (Struct_140225f90_children*)(*(void* (**)(void*))(node->vtbl)->unk18)(node);
+    NiNode* children /* src: GUESS (medium) */ = (NiNode*)(*(void* (**)(void*))(node->vtbl)->unk18)(node);
     if (!children)
         return 0;
     unsigned idx = 0;  // src: GUESS (high)
-    if ((unsigned short)idx >= children->childCount)
+    if ((unsigned short)idx >= children->children.freeIdx)
         return 0;
     for (;;) {
-        found = sub_140225f90((Struct_140225f90_node*)(((void**)(children->children))[idx]), target, count, decalFilter);  // src: GUESS (low)
+        found = sub_140225f90((Struct_140225f90_node*)(((void**)(children->children.data))[idx]), target, count, decalFilter);  // src: GUESS (low)
         if (found)
             break;
         ++idx;
-        if ((unsigned short)idx >= children->childCount)
+        if ((unsigned short)idx >= children->children.freeIdx)
             return 0;
     }
     return found;  // src: GUESS (low)

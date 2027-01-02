@@ -1,6 +1,7 @@
 // name: hkScanReportUtil_SumBlockSizes  // src: GUESS (confidence: medium) (the sum of the sizes at +8 of the blocks in an array of pointers)
 // sum of qword at +8 over element pointers in array (count at +8), with unrolled-by-2 loop
 #include <stdint.h>
+#include "types/_nested.h"
 
 namespace {
 // Struct_140ac10e0_rcx: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -28,20 +29,11 @@ struct Struct_140ac10e0_q {
 static_assert(sizeof(Struct_140ac10e0_q) == 0x10, "Struct_140ac10e0_q layout");
 }
 
-namespace {
-// Struct_140ac10e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ac10e0_a1 {
-    void* entries;                        // 00  src: GUESS (low)
-    int count;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140ac10e0_a1) == 0x10, "Struct_140ac10e0_a1 layout");
-}
-extern "C" long long sub_140ac10e0(Struct_140ac10e0_a1* pairs /* src: GUESS (medium) */) {
+extern "C" long long sub_140ac10e0(clib::hkArray* pairs /* src: GUESS (medium) */) {
     long long r8 = 0, r10 = 0, rdi = 0, rcx = 0;
-    long long r11 = pairs->count;
+    long long r11 = pairs->size;
     if (r11 >= 2) {
-        void** rdx = (void**)pairs->entries;
+        void** rdx = (void**)pairs->data;
         unsigned long long r9 = ((unsigned long long)(r11 - 2) >> 1) + 1;
         rcx = 2 * r9;
         do {
@@ -54,6 +46,6 @@ extern "C" long long sub_140ac10e0(Struct_140ac10e0_a1* pairs /* src: GUESS (med
         } while (r9);
     }
     if (rcx < r11)
-        rdi = ((Struct_140ac10e0_rcx*)(((char**)pairs->entries)[rcx]))->unk08;
+        rdi = ((Struct_140ac10e0_rcx*)(((char**)pairs->data)[rcx]))->unk08;
     return rdi + r10 + r8;
 }

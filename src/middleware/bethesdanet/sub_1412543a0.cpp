@@ -1,6 +1,7 @@
 // name: BSPlatform::BSBethesdaPlatform::Mods_StartMultipartUpload  // src: GUESS (confidence: medium) (when the platform is enabled, passes the call and a copy of the callback on to BSPlatform::Mods_StartMultipartUpload; -1 otherwise)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412543a0: flag-gated call into sub_1412ceef0 with a vtable-built temp, then release of a7->+0x38.
+#include "types/std__function.h"
 
 namespace {
 // Struct_1412543a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -11,17 +12,9 @@ struct Struct_1412543a0_a1 {
 static_assert(sizeof(Struct_1412543a0_a1) == 0xE0, "Struct_1412543a0_a1 layout");
 }
 
-namespace {
-// Struct_1412543a0_a7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412543a0_a7 {
-    unsigned char _pad_0[0x38];
-    char* callback;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412543a0_a7) == 0x40, "Struct_1412543a0_a7 layout");
-}
 extern "C" __int64 BSPlatform_Mods_StartMultipartUpload(void*, long long, void*, void*, void*, void*, void*);  // 1412ceef0
 
-extern "C" __int64 sub_1412543a0(Struct_1412543a0_a1* self /* src: GUESS (medium) */, long long contentId /* src: GUESS (medium) */, long long uploadOffset /* src: GUESS (low) */, long long fileName /* src: GUESS (medium) */, void* overridePath /* src: GUESS (medium) */, void* platforms /* src: GUESS (medium) */, Struct_1412543a0_a7* object /* src: GUESS (low) */) {
+extern "C" __int64 sub_1412543a0(Struct_1412543a0_a1* self /* src: GUESS (medium) */, long long contentId /* src: GUESS (medium) */, long long uploadOffset /* src: GUESS (low) */, long long fileName /* src: GUESS (medium) */, void* overridePath /* src: GUESS (medium) */, void* platforms /* src: GUESS (medium) */, std__function* object /* src: GUESS (low) */) {
     __int64 r = -1;
     if (((char*)self)[9]) {
         if (((char*)self)[10]) {
@@ -36,7 +29,7 @@ extern "C" __int64 sub_1412543a0(Struct_1412543a0_a1* self /* src: GUESS (medium
                 slf_buf_t1& copy = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
                 static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: v17 overruns its retail slot");
                 copy = 0;
-                char* unk38 = object->callback;
+                char* unk38 = (char *)object->impl;
                 if (unk38) {
                     copy = (*(__int64 (**)(void*, void*))(*(char**)unk38))(unk38, buf);
                     p = self->platform;
@@ -45,11 +38,11 @@ extern "C" __int64 sub_1412543a0(Struct_1412543a0_a1* self /* src: GUESS (medium
             }
         }
     }
-    char* obj = object->callback;
+    char* obj = (char *)object->impl;
     if (obj) {
         bool f = (obj != (char*)object);
         (*(void (**)(void*, bool))(*(char**)obj + 0x20))(obj, f);
-        object->callback = 0;
+        object->impl = 0;
     }
     return r;
 }

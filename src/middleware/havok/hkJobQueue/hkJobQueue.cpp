@@ -39,16 +39,6 @@ struct Opaque_140bf9120_toFree;
 namespace {
 // Struct_140bf9120_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of hkJobQueue at the same offsets
-struct Struct_140bf9120_self {
-    unsigned char _pad_0[0x44];
-    int cpuCacheQueuesBegin;                          // 44
-    int cpuCustomQueuesBegin;                          // 48
-    int cpuTypesQueuesBegin;                          // 4C
-    unsigned char _pad_50[0x9];
-    unsigned char queueIndex[0xB];           // 59  src: GUESS (medium)
-    int numCustomJobs;                          // 64
-};
-static_assert(sizeof(Struct_140bf9120_self) == 0x68, "Struct_140bf9120_self layout");
 }
 extern "C" void hkString_memCpy(void* a, const char* b, void* c);
 extern "C" hkJobQueue__DynamicData* hkJobQueue_lockQueue(void*, void*);
@@ -101,7 +91,7 @@ void hkJobQueue::registerJobWithCpuThread(int jobType /* src: GUESS (low) */, bo
 // sub_140bf9120: resizes ring buffers for a slot and all active entries under lock
 void hkJobQueue::setQueueCapacityForJobType(int idx, int newCap) {
     SKD_FN(140bf9120);
-    Struct_140bf9120_self* self = (Struct_140bf9120_self*)this;
+    hkJobQueue* self = this;
     char scratch[688];
     (void)scratch;
 
@@ -113,7 +103,7 @@ void hkJobQueue::setQueueCapacityForJobType(int idx, int newCap) {
 
     int i = 0;
     if (self->numCustomJobs > 0) {
-        unsigned char* pSlot = (unsigned char*)&self->queueIndex;
+        unsigned char* pSlot = (unsigned char*)&self->customJobs[0].queueId;
         do {
             RingBuf* rb = &rings[*pSlot];
             int cap = rb->cap;

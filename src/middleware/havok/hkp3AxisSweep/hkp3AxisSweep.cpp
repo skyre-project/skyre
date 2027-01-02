@@ -1,6 +1,7 @@
 // hkp3AxisSweep: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkp3AxisSweep.h
 #include "types/hkMemoryRouter.h"
+#include "types/hkp3AxisSweep__hkpBpEndPoint.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkp3AxisSweep.h"
 #include <intrin.h>
@@ -163,15 +164,6 @@ static_assert(sizeof(Struct_140c0bf00_data_el) == 0x18, "Struct_140c0bf00_data_e
 }
 
 namespace {
-// Struct_140c0c8a0_k: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c0c8a0_k {
-    unsigned char _pad_0[0x2];
-    unsigned short nodeIndex;  // 02  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c0c8a0_k) == 0x4, "Struct_140c0c8a0_k layout");
-}
-
-namespace {
 // Struct_140c0c8a0_item: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140c0c8a0_item {
     unsigned char _pad_0[0xC];
@@ -206,22 +198,6 @@ static_assert(sizeof(Struct_140c0dd00_axes) == 0x10, "Struct_140c0dd00_axes layo
 }
 
 namespace {
-// Struct_140c10200_a1: the part of an object this function uses; src: SHAPE (a view, used as hkp3AxisSweep by the code it comes from or goes to, field names from there)
-struct Struct_140c10200_a1 {
-    unsigned char _pad_0[0x30];
-    unsigned char aabb[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char aabb_max[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char offsetLow[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char offsetHigh[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char scale[0x10];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char offsetLow32bit[0x10];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char offsetHigh32bit[0x10];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char scale32bit[0x8];           // A0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140c10200_a1) == 0xA8, "Struct_140c10200_a1 layout");
-}
-
-namespace {
 // Struct_140c11660_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c11660_a4 {
     unsigned char _pad_0[0x8];
@@ -229,16 +205,6 @@ struct Struct_140c11660_a4 {
     unsigned short maxIndex;               // 0A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c11660_a4) == 0xC, "Struct_140c11660_a4 layout");
-}
-
-namespace {
-// Struct_140c12550_self: the part of an object this function uses; src: SHAPE (a view, used as hkp3AxisSweep by the code it comes from or goes to, field names from there)
-struct Struct_140c12550_self {
-    unsigned char _pad_0[0x80];
-    unsigned char offsetLow32bit[0x10];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char offsetHigh32bit[0x8];           // 90  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140c12550_self) == 0x98, "Struct_140c12550_self layout");
 }
 
 namespace {
@@ -599,7 +565,7 @@ void hkp3AxisSweep::querySingleAabbWithCollector(void* a2__p, void* collector /*
             Struct_140c0c8a0_node* node = (Struct_140c0c8a0_node*)&((Struct_140c0c8a0_m128_u64_el_b*)self[11].m128_u64[0])[(*cell)];
             uintptr_t base = self[12].m128_u64[0];
             uintptr_t end = base + 4LL * (node->maxIndex);
-            for (Struct_140c0c8a0_k* k = &((Struct_140c0c8a0_k*)base)[(node->minIndex + 1)]; (uintptr_t)k < end; ++k) {
+            for (hkp3AxisSweep__hkpBpEndPoint* k = &((hkp3AxisSweep__hkpBpEndPoint*)base)[(node->minIndex + 1)]; (uintptr_t)k < end; ++k) {
                 if ((*(uint8_t*)k & 1) == 0) {
                     int v = *(uint16_t*)&k->nodeIndex;
                     bitset[v >> 5] &= ~(1 << (v & 0x1F));
@@ -714,7 +680,7 @@ void hkp3AxisSweep::castAabb(void* a2__p, void* collector /* src: GUESS (medium)
     max_q[2] = (uint16_t)((uint32_t)_mm_cvtsi128_si32(_mm_srli_si128(q_max_i, 8)) >> 7);
     max_q[3] = (uint16_t)((uint32_t)_mm_cvtsi128_si32(_mm_srli_si128(q_max_i, 12)) >> 7);
 
-    int32_t raw_size = ((hkp3AxisSweep*)((__m128*)this))->nodes.size;
+    int32_t raw_size = this->nodes.size;
     int32_t alloc_size = raw_size + 16;
     uint8_t* bitfield = nullptr;
     if (alloc_size != 0) {
@@ -810,7 +776,7 @@ void hkp3AxisSweep::castAabb(void* a2__p, void* collector /* src: GUESS (medium)
     uint8_t* scan_end = bitfield + 4 * (((int64_t)raw_size >> 2) + 1);
     uint8_t* scan_ptr = bitfield;
     if (bitfield < scan_end) {
-        uint64_t* nodes = (uint64_t*)(*(uint8_t**)&((hkp3AxisSweep*)((__m128*)this))->nodes.data + 0x28);
+        uint64_t* nodes = (uint64_t*)(*(uint8_t**)&this->nodes.data + 0x28);
         typedef float(__fastcall * CallbackFn)(void*, uint64_t, uint64_t);
         do {
             if (((*(uint32_t*)scan_ptr + 0x01010101u) & 0x08080808u) != 0) {
@@ -848,7 +814,7 @@ void hkp3AxisSweep::castAabb(void* a2__p, void* collector /* src: GUESS (medium)
 
     float* scale_f = (float*)&((__m128*)this)[7];
     float* offset_f = (float*)&((__m128*)this)[5];
-    float base_bias = ((hkp3AxisSweep*)((__m128*)this))->intToFloatFloorCorrection;
+    float base_bias = this->intToFloatFloorCorrection;
     float eps = kFloat_1p192093em7;
     __m128 abs_mask = kMask_AllA;
 
@@ -959,7 +925,7 @@ void hkp3AxisSweep::castAabb(void* a2__p, void* collector /* src: GUESS (medium)
                         break;
                     }
                     if (m != 0) {
-                        uint8_t* node_base = *(uint8_t**)&((hkp3AxisSweep*)((__m128*)this))->nodes.data;
+                        uint8_t* node_base = *(uint8_t**)&this->nodes.data;
                         uint64_t node_val = *(uint64_t*)&((Struct_140c0dd00_node_base_el*)node_base)[(uint64_t)idx].broadPhaseHandle;
                         if ((node_val & 1) == 0) {
                             float f = (*(CallbackFn**)collector)[1](collector, node_val, 0);
@@ -1096,18 +1062,18 @@ void hkp3AxisSweep::calcAabbCache(void* axes /* src: GUESS (medium) */, void* ou
 // (+0x70 = c / span), each with w cleared.
 void hkp3AxisSweep::set32BitOffsetAndScale(void* offLow__p, void* offHigh__p, void* scale__p) {
     SKD_FN(140c10200);
-    Struct_140c10200_a1* self = (Struct_140c10200_a1*)this;
+    hkp3AxisSweep* self = this;
     const __m128* offLow = (const __m128*)offLow__p;
     const __m128* offHigh = (const __m128*)offHigh__p;
     const __m128* scale = (const __m128*)scale__p;
     float one = kFloat_1_copy10;
-    __m128 span = _mm_sub_ps(*(__m128*)self->aabb_max, *(__m128*)self->aabb);
-    *(__m128*)self->offsetLow32bit = *offLow;
-    *(__m128*)self->offsetHigh32bit = *offHigh;
-    *(__m128*)self->scale32bit = *scale;
+    __m128 span = _mm_sub_ps(*(__m128*)&self->aabb.max, *(__m128*)&self->aabb);
+    *(__m128*)&self->offsetLow32bit = *offLow;
+    *(__m128*)&self->offsetHigh32bit = *offHigh;
+    *(__m128*)&self->scale32bit = *scale;
     __m128 lo = *offLow;
-    *(__m128*)self->offsetLow = lo;
-    *(__m128*)self->offsetHigh = _mm_add_ps(_mm_mul_ps(_mm_loadu_ps((const float*)kVec4_Inv65532), span), lo);
+    *(__m128*)&self->offsetLow = lo;
+    *(__m128*)&self->offsetHigh = _mm_add_ps(_mm_mul_ps(_mm_loadu_ps((const float*)kVec4_Inv65532), span), lo);
 
     __m128 zero = _mm_setzero_ps();
     __m128 vone = _mm_set_ss(one);
@@ -1116,9 +1082,9 @@ void hkp3AxisSweep::set32BitOffsetAndScale(void* offLow__p, void* offHigh__p, vo
     __m128 iz = _mm_div_ss(vone, _mm_shuffle_ps(span, span, 0xaa));
     __m128 inv = _mm_unpacklo_ps(_mm_unpacklo_ps(ix, iz), _mm_unpacklo_ps(iy, zero));
     inv = _mm_mul_ps(inv, _mm_loadu_ps((const float*)DAT_141a10050));
-    *(__m128*)self->scale = clear_w(inv, zero);
-    *(__m128*)self->offsetLow = clear_w(*(__m128*)self->offsetLow, zero);
-    *(__m128*)self->offsetHigh = clear_w(*(__m128*)self->offsetHigh, zero);
+    *(__m128*)&self->scale = clear_w(inv, zero);
+    *(__m128*)&self->offsetLow = clear_w(*(__m128*)&self->offsetLow, zero);
+    *(__m128*)&self->offsetHigh = clear_w(*(__m128*)&self->offsetHigh, zero);
 }
 
 // sub_140c10f90  name: hkp3AxisSweep::_fixDeterministicOrderAfterNodeIdWasDecreased  // src: GUESS (confidence: high) (re-sorts equal end points of a node after its id moved down; called by defragment and removal)
@@ -1246,7 +1212,7 @@ unsigned long long hkp3AxisSweep::setBitsBasedOnXInterval(int numNodes /* src: G
         --remaining;
     }
     Struct_140c11660_v12* data = (Struct_140c11660_v12*)this->axis[0].endPoints.data;
-    Struct_140c0c8a0_k* unk04 = (Struct_140c0c8a0_k*)&data->unk04;
+    hkp3AxisSweep__hkpBpEndPoint* unk04 = (hkp3AxisSweep__hkpBpEndPoint*)&data->unk04;
     if (this->numMarkers) {
         int markerIndex = minX >> (0x10 - *(unsigned char*)&this->ld2NumMarkers);
         if (markerIndex > 0) {
@@ -1264,13 +1230,13 @@ unsigned long long hkp3AxisSweep::setBitsBasedOnXInterval(int numNodes /* src: G
             Struct_140c11660_v20* startNode = (Struct_140c11660_v20*)&((Struct_140c11660_data_el*)this->nodes.data)[(unsigned long long)marker[0]];
             char* endPoints = (char*)this->axis[0].endPoints.data;
             char* endPointsEnd = (char*)&((Struct_140c11660_endPoints_el*)endPoints)[(unsigned long long)startNode->maxIndex];
-            Struct_140c0c8a0_k* k = (Struct_140c0c8a0_k*)&((Struct_140c11660_endPoints_el*)endPoints)[(unsigned long long)(startNode->minIndex + 1)];
+            hkp3AxisSweep__hkpBpEndPoint* k = (hkp3AxisSweep__hkpBpEndPoint*)&((Struct_140c11660_endPoints_el*)endPoints)[(unsigned long long)(startNode->minIndex + 1)];
             for (; (char*)k < endPointsEnd; ++k) {
                 if ((*(unsigned char*)k & 1) == 0)
                     bits[(int)k->nodeIndex >> 5] &= ~(1u << (k->nodeIndex & 0x1F));
             }
             data = (Struct_140c11660_v12*)this->axis[0].endPoints.data;
-            unk04 = (Struct_140c0c8a0_k*)&((Struct_140c11660_data_el_b*)data)[(unsigned long long)(startNode->minIndex + 1)];
+            unk04 = (hkp3AxisSweep__hkpBpEndPoint*)&((Struct_140c11660_data_el_b*)data)[(unsigned long long)(startNode->minIndex + 1)];
         }
     }
     int unk02 = 0;
@@ -1279,7 +1245,7 @@ unsigned long long hkp3AxisSweep::setBitsBasedOnXInterval(int numNodes /* src: G
         unk02 = unk04->nodeIndex;
         bits[unk02 >> 5] ^= 1u << (unk02 & 0x1F);
     }
-    Struct_140c0c8a0_k* result = (Struct_140c0c8a0_k*)((Struct_140c11660_v13*)unk04)->unk04;
+    hkp3AxisSweep__hkpBpEndPoint* result = (hkp3AxisSweep__hkpBpEndPoint*)((Struct_140c11660_v13*)unk04)->unk04;
     char* n = (char*)&((Struct_140c11660_data_el_c*)this->axis[0].endPoints.data)[unk0A];
     for (; (char*)result < n; ++result) {
         if ((*(unsigned char*)result & 1) == 0)
@@ -1303,11 +1269,11 @@ void* hkp3AxisSweep::Destruct_140c124c0(unsigned flags /* src: GUESS (high) */) 
 // Havok (hkp3AxisSweep neighbour): copy the two 16-byte vectors at +0x80 / +0x90 (AABB min/max) out.
 void hkp3AxisSweep::getOffsetLowHigh32bit(void* outMin__p, void* outMax__p) {
     SKD_FN(140c12550);
-    Struct_140c12550_self* self = (Struct_140c12550_self*)this;
+    hkp3AxisSweep* self = this;
     __m128* outMin = (__m128*)outMin__p;
     __m128* outMax = (__m128*)outMax__p;
-    *outMin = *(__m128*)self->offsetLow32bit;
-    *outMax = *(__m128*)self->offsetHigh32bit;
+    *outMin = *(__m128*)&self->offsetLow32bit;
+    *outMax = *(__m128*)&self->offsetHigh32bit;
 }
 
 // sub_140c0cfe0  name: hkp3AxisSweep::areAabbsOverlapping  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x15 of hkpBroadPhase; Havok's name for it; CommonLib: AreAabbsOverlapping)

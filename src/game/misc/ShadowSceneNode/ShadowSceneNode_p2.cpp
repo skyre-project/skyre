@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "ref_release.h"
 #include "types/BSShadowLight.h"
+#include "engine_views.h"
 #include "types/_nested.h"
 #include "types/NiObject.h"
 #include "slot_call.h"
@@ -24,14 +25,6 @@
 #include <stddef.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14150d120_ref: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14150d120_ref {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 extern "C" char vtbl_141b3dba0[];
 extern "C" float DAT_14331c458;
@@ -325,7 +318,7 @@ void ShadowSceneNode::RemoveLight(unsigned long long* ref /* src: GUESS (medium)
             u64* slot = &((unsigned long long*)this->lightQueueRemove.data)[(unsigned long long)idx];  // src: GUESS (medium) element slot
             *slot = *ref;
             unsigned long long o = *ref;  // src: GUESS (medium) counted object pointer
-            if (o) _InterlockedIncrement((long*)&((Struct_14150d120_ref*)o)->refCount[0]);
+            if (o) _InterlockedIncrement((long*)&((unsigned char*)&((CountedObject*)o)->refCount)[0]);
             *slot = o;
         }
     }

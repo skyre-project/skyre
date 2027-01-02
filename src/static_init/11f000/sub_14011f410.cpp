@@ -5,6 +5,7 @@
 // (via sub_14010d710, empty-literal when the source pointer is null) and the middle qword.
 // The AllocatorFunctor {vtable, owner} temp drives the heap-allocator calls. -2 EH frame.
 #include "mem_tag_ref_rwlock_assign.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -30,17 +31,6 @@ struct Struct_14011f410_param_2 {
 static_assert(sizeof(Struct_14011f410_param_2) == 0x14, "Struct_14011f410_param_2 layout");
 }
 
-namespace {
-// Struct_14011f410_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14011f410_self {
-    unsigned char _pad_0[0x8];
-    int capacity;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14011f410_self) == 0x18, "Struct_14011f410_self layout");
-}
-
 extern "C" char DAT_1417e16e8[];   // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>::vftable
 extern "C" char DAT_1417e1408[];   // BSTArrayBase::IAllocatorFunctor::vftable
 extern "C" char DAT_141b58020[];   // empty string literal
@@ -54,14 +44,14 @@ extern "C" void     BSString_Set_0d710(void*, void*, long long);  // 14010d710
 struct Functor { void* vtbl; void* owner; };
 
 extern "C" void* sub_14011f410(long long* arrayRoot /* src: GUESS (medium) */, Struct_14011f410_param_2* sourceList /* src: GUESS (medium) */) throw(...) {
-    Struct_14011f410_self* self = (Struct_14011f410_self*)arrayRoot;
+    clib::BSTArray<void>* self = (clib::BSTArray<void>*)arrayRoot;
     BSTArrayHeapAllocator_ctor(arrayRoot);
-    BSTArrayBase_ctor((char*)&self->count);
+    BSTArrayBase_ctor((char*)&self->size);
 
     Functor f;
     f.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.owner = arrayRoot;
-    BSTArrayBase_InitialReserve((char*)&self->count, &f, sourceList->count, 0x28);
+    BSTArrayBase_InitialReserve((char*)&self->size, &f, sourceList->count, 0x28);
 
     unsigned count = sourceList->count;
     if (count != 0) {
@@ -70,7 +60,7 @@ extern "C" void* sub_14011f410(long long* arrayRoot /* src: GUESS (medium) */, S
         for (; src != end; src += 5) {
             f.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             f.owner = arrayRoot;
-            unsigned idx = BSTArrayBase_AddUninitialized((char*)&self->count, &f, self->capacity, 0x28);
+            unsigned idx = BSTArrayBase_AddUninitialized((char*)&self->size, &f, self->capacity, 0x28);
             f.vtbl = &BSTArrayBase_IAllocatorFunctor_vftable;
             if (idx != 0xffffffff) {
                 Struct_14011f410_dst* dst = (Struct_14011f410_dst*)((char*)*arrayRoot + (unsigned long long)idx * 0x28);

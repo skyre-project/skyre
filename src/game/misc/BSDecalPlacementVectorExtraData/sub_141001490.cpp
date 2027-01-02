@@ -1,6 +1,7 @@
 // name: `anonymous namespace'::FindDPVGRecurseFunctor::operator()  // src: LE_MAP (??RFindDPVGRecurseFunctor@?A0x51017b72@@QAE?AW4BSVisitControl@BSVisit@@PAVNiNode@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 4.7)
 #include <math.h>
 #include "types/NiExtraData.h"
+#include "types/NiNode.h"
 #include <string.h>
 // Parses "prefix<N>" record, lazily builds per-index entry table of normalized vectors.
 #include <intrin.h>
@@ -25,20 +26,6 @@ struct Struct_141001490_ent {
 static_assert(sizeof(Struct_141001490_ent) == 0x78, "Struct_141001490_ent layout");
 }
 
-namespace {
-// Struct_141001490_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141001490_record {
-    unsigned char _pad_0[0x10];
-    void* name;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x100];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_141001490_record) == 0x128, "Struct_141001490_record layout");
-}
-
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" unsigned char NiObjectNET_AddExtraData_eac90(NiObjectNET* a, void* key, NiExtraData* entry);  // 140eeac90
 extern "C" void* sub_141001390(void* p);
@@ -49,11 +36,11 @@ extern "C" float DAT_141b5bdb0;
 extern "C" float DAT_141b5be28;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int sub_141001490(BSDecalPlacementVectorExtraData* self /* src: GUESS (high) */, Struct_141001490_record* src /* src: GUESS (low) */) {
-    Struct_141001490_record* record = src;  // input record; +0x10 holds the name string (src: GUESS (low))
+extern "C" int sub_141001490(BSDecalPlacementVectorExtraData* self /* src: GUESS (high) */, NiNode* src /* src: GUESS (low) */) {
+    NiNode* record = src;  // input record; +0x10 holds the name string (src: GUESS (low))
     if (!record)
         return 0;
-    const char* s = (const char*)record->name;  // src: GUESS (medium)
+    const char* s = (const char*)record->name.data;  // src: GUESS (medium)
     if (!s || _strnicmp((const char*)s, BSDecalPlacementNodeName, 7))
         return 0;
     if (!*(void**)&self->_refCount) {
@@ -66,7 +53,7 @@ extern "C" int sub_141001490(BSDecalPlacementVectorExtraData* self /* src: GUESS
         *(void**)&self->_refCount = table;
         NiObjectNET_AddExtraData_eac90((NiObjectNET*)*(void**)self, &self->name, table);  // src: GUESS (low)
     }
-    int idx = atoi((const char*)record->name + 7);  // src: GUESS (high) index after "prefix"
+    int idx = atoi((const char*)record->name.data + 7);  // src: GUESS (high) index after "prefix"
     BSDecalPlacementVectorExtraData* arr = (BSDecalPlacementVectorExtraData*)*(char**)&self->_refCount;  // src: GUESS (medium) per-index table
     if (arr->groupCount < 8 && idx < 8) {
         long long k = idx;  // src: GUESS (medium)
@@ -77,10 +64,10 @@ extern "C" int sub_141001490(BSDecalPlacementVectorExtraData* self /* src: GUESS
                 vecTable = (unsigned short*)sub_141001390(p);
             else
                 vecTable = 0;
-            for (unsigned short i = 0; i < record->childCount; ++i) {  // src: GUESS (medium)
+            for (unsigned short i = 0; i < record->children.freeIdx; ++i) {  // src: GUESS (medium)
                 if (i >= 8)
                     break;
-                Struct_141001490_ent* ent = (Struct_141001490_ent*)((char**)record->children)[i];  // src: GUESS (medium)
+                Struct_141001490_ent* ent = (Struct_141001490_ent*)((char**)record->children.data)[i];  // src: GUESS (medium)
                 if (ent) {
                     unsigned long long vectorOffset = 3ULL * (*vecTable);  // src: GUESS (low) entry slot index
                     *(unsigned int*)((char*)vecTable + 4 * vectorOffset + 0x64) = ent->directionX;

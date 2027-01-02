@@ -1,6 +1,7 @@
 // name: bhkRagdollPenetrationUtil::AddIfNotBlocked  // src: GUESS (confidence: medium) (scans owner's two arrays for blockers, then appends obj to list via ReserveSlot)
 // sub_141061860: if the object a2 is not blocked by any entry of its owner's two arrays, append a2 to a1's array.
 #include "types/bhkWorldObject.h"
+#include "types/ahkpWorld.h"
 #include "types/hkpConstraintData.h"
 #include "types/NiAVObject.h"
 #include "types/BSFadeNode.h"
@@ -48,15 +49,6 @@ struct Struct_141061860_ee {
     void* ownerObj;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141061860_ee) == 0x20, "Struct_141061860_ee layout");
-}
-
-namespace {
-// Struct_141061860_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141061860_owner {
-    unsigned char _pad_0[0x430];
-    void* userData;  // 430  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141061860_owner) == 0x438, "Struct_141061860_owner layout");
 }
 
 namespace {
@@ -108,7 +100,7 @@ extern "C" long long sub_141061860(s64* list /* src: GUESS (low) */, BSFadeNode*
 
     Struct_141061860_group* group = (Struct_141061860_group*)body->referencedObject;  // src: GUESS (low)
     if (!group) return 0;
-    Struct_141061860_owner* owner = (Struct_141061860_owner*)group->world;  // src: GUESS (medium)
+    ahkpWorld* owner = (ahkpWorld*)group->world;  // src: GUESS (medium)
     // owner's lock guards both arrays while they are scanned
     Opaque_141061860_lock* lock = (Opaque_141061860_lock*)(owner ? (char*)owner->userData : 0);  // src: GUESS (high) passed to lock fn
     if (lock) bhkWorld_LockForRead((char*)lock);

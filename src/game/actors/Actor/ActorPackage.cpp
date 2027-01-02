@@ -1,6 +1,7 @@
 // ActorPackage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorPackage.h
 #include "types/ActorPackageData.h"
+#include "types/BSHandleRefObject.h"
 #include "types/ActorPackage.h"
 #include "types/BGSTypedItem.h"
 #include "types/Actor.h"
@@ -95,22 +96,6 @@ struct Functor {
 };
 }
 struct TESDataHandler;
-namespace {
-// Struct_1406e0680_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406e0680_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406e0680_unk20) == 0x10, "Struct_1406e0680_unk20 layout");
-}
-namespace {
-// Struct_1406e0680_refHelper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406e0680_refHelper {
-    unsigned char _pad_0[0x20];
-    Struct_1406e0680_unk20* handleRefObject;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406e0680_refHelper) == 0x28, "Struct_1406e0680_refHelper layout");
-}
 extern "C" char* DAT_14219ded8;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" bool TESDataHandler_IsFormIDCreated(TESDataHandler* a, void* b);  // 1401c3680
@@ -260,16 +245,16 @@ long long ActorPackage::SaveGame(BGSSaveFormBuffer* archive /* src: GUESS (mediu
         archive->SaveDataEndian(&record->actorPackageFlags, 1);
         archive->SaveDataEndian(&record->preferredSpeed, 1);
         unsigned handleValue = record->target;  // src: GUESS (low)
-        Struct_1406e0680_refHelper* refHolder = 0;  // src: GUESS (low)
+        TESObjectREFR* refHolder = 0;  // src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer(&handleValue, &refHolder);
-        Struct_1406e0680_refHelper* refHelper = refHolder;  // src: GUESS (low)
+        TESObjectREFR* refHelper = refHolder;  // src: GUESS (low)
         archive->WriteTag3((unsigned long long)refHolder);
         if (refHelper) {
             long old = _InterlockedExchangeAdd((volatile long*)((unsigned long long)refHelper + 0x28), -1);  // src: GUESS (medium)
             unsigned r = old - 1;  // src: GUESS (low)
             status = r;
             if ((r & 0x3FF) == 0)
-                ((NiRefObject*)&refHelper->handleRefObject)->DeleteThis();
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refHelper))->DeleteThis();
         }
     }
     return status;  // src: GUESS (low)

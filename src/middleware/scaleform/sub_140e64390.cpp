@@ -1,6 +1,7 @@
 // name: GFxCachedStroke::AddShapePathVertices  // src: GUESS (confidence: medium) (adds a path's points, scaled to 16-bit numbers, to the vertex array and notes the new number of vertices)
 // sub_140e64390: append one path's scaled (x,y) points as int16 pairs to a vertex buffer and record the new vertex count in a u32 list.
 #include "types/Struct_140e64390.h"
+#include "types/GFxCachedStroke.h"
 
 namespace {
 // Struct_140e64390_a3_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -32,22 +33,11 @@ static_assert(sizeof(Struct_140e64390_ent) == 0x1C, "Struct_140e64390_ent layout
 namespace {
 // Struct_140e64390_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxCachedStroke at the same offsets
-struct Struct_140e64390_a1 {
-    unsigned int Style;  // 00
-    unsigned char _pad_4[0x4];
-    void* Coords;                        // 08
-    unsigned long long Coords_Size;           // 10
-    unsigned char _pad_18[0x18];
-    void* CoordCounts;                        // 30
-    unsigned long long CoordCounts_Size;           // 38
-    unsigned long long CoordCounts_Policy_Capacity;           // 40
-};
-static_assert(sizeof(Struct_140e64390_a1) == 0x48, "Struct_140e64390_a1 layout");
 }
 extern "C" void GArrayData_Resize_67f50(void* self, unsigned long long n);  // 140e67f50
 extern "C" void GArrayDataBase_unsigned_int_Reserve(long long* self, long long pheapAddr, unsigned long long newCapacity);  // 140e67af0
 
-extern "C" long long sub_140e64390(Struct_140e64390_a1* elem /* src: GUESS (low) */, Struct_140e64390* shape /* src: GUESS (medium) */, unsigned pathIndex /* src: GUESS (medium) */, float scale) {
+extern "C" long long sub_140e64390(GFxCachedStroke* elem /* src: GUESS (low) */, Struct_140e64390* shape /* src: GUESS (medium) */, unsigned pathIndex /* src: GUESS (medium) */, float scale) {
     unsigned i = 0;
     unsigned long long oldSize = elem->Coords_Size;
     Struct_140e64390_ent* ent = (Struct_140e64390_ent*)&((Struct_140e64390_a3_el*)(((char**)shape->pathPages)[pathIndex >> 6]))[(pathIndex & 0x3f)];

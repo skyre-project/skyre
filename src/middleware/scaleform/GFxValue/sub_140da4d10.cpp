@@ -1,6 +1,7 @@
 // name: GASPrototype<GASColorTransformObject,GASEnvironment>::`scalar deleting destructor'  // src: SCALEFORM_SDK (slot 2 of GASPrototype<GASColorTransformObject,GASEnvironment>'s vtable 141a31360 in the GFx 3.3.94 library)
 #include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
+#include "polymorphic_object.h"
 #include "types/GVClass_141a31360.h"
 #include "global_names.h"  // global names
 
@@ -13,13 +14,6 @@ struct Struct_140da4d10_self {
 static_assert(sizeof(Struct_140da4d10_self) == 0x90, "Struct_140da4d10_self layout");
 }
 
-namespace {
-// Struct_140da4d10_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140da4d10_r {
-    void* vtbl;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140da4d10_r) == 0x8, "Struct_140da4d10_r layout");
-}
 struct Rec;
 extern "C" char DAT_141a31360[];
 extern "C" char DAT_141a313a8[];
@@ -32,8 +26,8 @@ extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" GVClass_141a31360* sub_140da4d10(GVClass_141a31360* self, unsigned flags) {
     *(void**)self = GASPrototype_GASColorTransformObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASColorTransformObject_vftable_20;
-    Struct_140da4d10_r* r = (Struct_140da4d10_r*)((Struct_140da4d10_self*)self)->prototypeBase;
-    r->vtbl = GASPrototype_GASColorTransformObject_vftable_88;
+    PolymorphicObject* r = (PolymorphicObject*)((Struct_140da4d10_self*)self)->prototypeBase;
+    (*(void **)r) = GASPrototype_GASColorTransformObject_vftable_88;
     GASPrototypeBase_dtor((Rec*)r);
     GASObject_dtor((char*)self);
     gfx::FinishDelete(self, flags, 0xC8);

@@ -1,6 +1,8 @@
 #include "mem_context.h"
 struct BipedAnim;
 #include "types/TESModel.h"
+#include "types/BSHandleRefObject.h"
+#include "types/BGSQuestObjective.h"
 #include "types/TESDataHandler.h"
 #include "polymorphic_object.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
@@ -379,17 +381,6 @@ static_assert(sizeof(Struct_1402ff520_resolved) == 0x30, "Struct_1402ff520_resol
 }
 
 namespace {
-// Struct_140331ee0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140331ee0_obj {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    char* baseForm;                        // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140331ee0_obj) == 0x48, "Struct_140331ee0_obj layout");
-}
-
-namespace {
 // Struct_140335d70_linkedFormData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140335d70_linkedFormData {
     unsigned char _pad_0[0x10];
@@ -405,18 +396,6 @@ struct Struct_14033f8f0_weapon {
     unsigned short unk198;  // 198
 };
 static_assert(sizeof(Struct_14033f8f0_weapon) == 0x19A, "Struct_14033f8f0_weapon layout");
-}
-
-namespace {
-// Struct_1407f6360_entryBytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f6360_entryBytes {
-    unsigned char _pad_0[0x4];
-    float timer;                        // 04  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x1C];
-    Struct_1407f6360_unk28* projectileBase;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407f6360_entryBytes) == 0x30, "Struct_1407f6360_entryBytes layout");
 }
 
 // Opaque_1401d35c0_target: an object the code only passes on; src: SHAPE (class not known)
@@ -704,19 +683,8 @@ struct Opaque_140336600_equipList;
 // Opaque_14033da00_tebTls: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14033da00_tebTls;
 
-// Opaque_140382a60_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140382a60_obj;
-
 // Opaque_1404a8510_rtResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404a8510_rtResult;
-
-namespace {
-// Struct_1401e6640_streamMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401e6640_streamMgr {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_1401e6640_streamMgr) == 0x8, "Struct_1401e6640_streamMgr layout");
-}
 
 namespace {
 // Struct_1401f3240_castResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -805,13 +773,10 @@ static_assert(sizeof(Struct_140973930_entry) == 0x8, "Struct_140973930_entry lay
 }
 
 namespace {
-struct Struct_140973930_entries;
-}
-namespace {
 // Struct_140973930_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140973930_list {
     unsigned char _pad_0[0x90];
-    Struct_140973930_entries* entries;  // 90  src: GUESS (low)
+    clib::BSTArray<void>* entries;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140973930_list) == 0x98, "Struct_140973930_list layout");
 }
@@ -867,16 +832,6 @@ struct Struct_140335d70_baseForm {
 static_assert(sizeof(Struct_140335d70_baseForm) == 0xE8, "Struct_140335d70_baseForm layout");
 }
 
-namespace {
-// Struct_140973930_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140973930_entries {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int entryCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140973930_entries) == 0x18, "Struct_140973930_entries layout");
-}
 extern "C" char DAT_1420db9f8[];
 #include "types/_nested.h"
 #include "types/TESFileArray.h"
@@ -1668,8 +1623,8 @@ void TESForm::LoadVMData(TESFile* form) {
                 memMgr = (MemoryManager*)MemoryManager_func_0b9b0();
                 heap = MemoryManager_GetThreadScrapHeap_dd7e0(memMgr, 0);
                 Opaque_1401e6640_buf* buf = (Opaque_1401e6640_buf*)heap->Allocate(sz, 8);
-                Struct_1401e6640_streamMgr* streamMgr = (Struct_1401e6640_streamMgr*)o->GetObjectHandlePolicy1();  // src: GUESS (low)
-                Opaque_1401e6640_res* res = (Opaque_1401e6640_res*)(void*)((BSScript__IObjectHandlePolicy*)streamMgr)->GetHandleForObject((unsigned char)this->formType, (void*)this);
+                BSScript__IObjectHandlePolicy* streamMgr = (BSScript__IObjectHandlePolicy*)o->GetObjectHandlePolicy1();  // src: GUESS (low)
+                Opaque_1401e6640_res* res = (Opaque_1401e6640_res*)(void*)streamMgr->GetHandleForObject((unsigned char)this->formType, (void*)this);
                 form->ReadData(buf, sz);
                 if (bBackgroundLoadVMData_General != 0 && ((TESDataHandler*)g_pTESDataHandler)->loadingFiles != 0) {
                     LoadTask* task = new LoadTask((long long)this->AsReference1() != 0,
@@ -1989,7 +1944,7 @@ char TESForm::IsCurrentFurnitureObj_Condition(TESForm* target /* src: GUESS (med
     SKD_FN(140331ee0);
     alignas(8) char handleBuf[4];  // sub_140725300 stores a dword handle // src: GUESS (medium)
     char* smartPtr;  // out slot filled by sub_14017ed00 // src: GUESS (medium)
-    Struct_140331ee0_obj* obj;  // src: GUESS (medium)
+    TESObjectREFR* obj;  // src: GUESS (medium)
     *(unsigned long long*)result = 0;
     if (this) {
         Actor* furnRef = 0;  // src: GUESS (medium)
@@ -1999,19 +1954,19 @@ char TESForm::IsCurrentFurnitureObj_Condition(TESForm* target /* src: GUESS (med
             unsigned* handle = AIProcess_GetOccupiedFurniture((char *)furnRef->currentProcess, handleBuf);  // src: GUESS (medium)
             smartPtr = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &smartPtr);
-            obj = (Struct_140331ee0_obj*)smartPtr;
+            obj = (TESObjectREFR*)smartPtr;
             if (obj) {
                 uint8_t targetType = target->formType;  // src: GUESS (medium)
                 if (targetType == 0x28) {
-                    if (obj->baseForm == (char*)target)
+                    if ((char *)obj->data.objectReference == (char*)target)
                         *(unsigned long long*)result = 0x3ff0000000000000ULL;
-                } else if (targetType == 0x5b && (int)BGSListForm_GetItemIndex((char*)target, obj->baseForm) >= 0) {
+                } else if (targetType == 0x5b && (int)BGSListForm_GetItemIndex((char*)target, (char *)obj->data.objectReference) >= 0) {
                     *(unsigned long long*)result = 0x3ff0000000000000ULL;
                 }
             }
             // release the smart pointer's refcount when this was the last reference
-            if (obj && (_InterlockedDecrement((volatile long*)&obj->refCount) & 0x3FF) == 0) {
-                char* ptrHolder = (char*)&obj->handleRefBase;  // src: GUESS (medium)
+            if (obj && (_InterlockedDecrement((volatile long*)&obj->_refCount) & 0x3FF) == 0) {
+                char* ptrHolder = (char*)&static_cast<BSHandleRefObject&>(*obj);  // src: GUESS (medium)
                 ((NiRefObject*)ptrHolder)->DeleteThis();
             }
         }
@@ -2182,7 +2137,7 @@ int TESForm::ClearReferenceLists() {
             next = (void **)&node2->next;
             if (!node2->next && !node2->item)
                 break;  // empty entry ends the list
-            Opaque_140382a60_obj* obj = (Opaque_140382a60_obj*)node2->item;  // src: GUESS (medium) entry payload of node2
+            BGSQuestObjective* obj = node2->item;  // src: GUESS (medium) entry payload of node2
             BGSQuestObjective_SetState(obj, 1);
             BGSQuestObjective_SetState(obj, 3);
             node2 = (clib::BSSimpleList<BGSQuestObjective *>*)*next;
@@ -2321,11 +2276,11 @@ void TESForm::UpdateMuzzleFlash(Projectile* projectile /* src: GUESS (medium) */
     entry = (MuzzleFlashEntry*)AIProcess_GetMuzzleFlash(child);
     if (entry == 0)
         return;
-    Struct_1407f6360_entryBytes* entryBytes = (Struct_1407f6360_entryBytes*)AIProcess_GetMuzzleFlash(child);  // src: GUESS (medium)
-    if (entryBytes->timer <= 0.0f) {
+    MuzzleFlashEntry* entryBytes = (MuzzleFlashEntry*)AIProcess_GetMuzzleFlash(child);  // src: GUESS (medium)
+    if (entryBytes->timeRemaining <= 0.0f) {
         *(char*)entryBytes = 1;
         ((char*)entryBytes)[2] = 1;
-        entryBytes->timeStamp = entryBytes->projectileBase->unkC0;
+        entryBytes->flags = ((Struct_1407f6360_unk28 *)entryBytes->unk28)->unkC0;
     }
 }
 
@@ -2337,14 +2292,14 @@ void* TESForm::RaceSexMenu_FindNthEntryByByte(int slot /* src: GUESS (medium) */
     Struct_140973930_entry* result = 0;  // src: GUESS (high)
     Struct_140973930_list* list = (Struct_140973930_list*)((char**)((Struct_140973930_this_h*)this)->listArray)[(long long)slot];  // src: GUESS (medium)
     if (list) {
-        Struct_140973930_entries* entries = list->entries;  // src: GUESS (medium)
+        clib::BSTArray<void>* entries = list->entries;  // src: GUESS (medium)
         if (entries) {
             unsigned int i = 0;  // src: GUESS (high)
             do {
                 // Stop once the index runs past the entry count.
-                if (i >= entries->entryCount)
+                if (i >= entries->size)
                     break;
-                Struct_140973930_entry* entry = (Struct_140973930_entry*)((char**)entries->entries)[i];  // src: GUESS (medium)
+                Struct_140973930_entry* entry = (Struct_140973930_entry*)((char**)entries->data)[i];  // src: GUESS (medium)
                 if (entry->category == byteValue) {
                     if (matchCount == wantedIndex)
                         result = entry;

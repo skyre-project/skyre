@@ -25,9 +25,6 @@ struct Struct_1412086d0_unk28_el {
 static_assert(sizeof(Struct_1412086d0_unk28_el) == 0x10, "Struct_1412086d0_unk28_el layout");
 }
 
-// Opaque_1412086d0_outLoc: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1412086d0_outLoc;
-
 extern "C" float DAT_141ac3808;
 extern "C" float DAT_141b5be10;
 extern "C" float DAT_141b5bf34;
@@ -73,7 +70,7 @@ __forceinline const float* Vtx(char* nav, unsigned int v) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_1412086d0(BSPathBuilder* self, BSPathingLocation* queryPos /* src: GUESS (medium) */, BSPathingLocation* srcLoc /* src: GUESS (medium) */, Opaque_1412086d0_outLoc* outLoc /* src: GUESS (medium) */) {
+extern "C" char sub_1412086d0(BSPathBuilder* self, BSPathingLocation* queryPos /* src: GUESS (medium) */, BSPathingLocation* srcLoc /* src: GUESS (medium) */, BSPathingLocation* outLoc /* src: GUESS (medium) */) {
     BSPathingLocation* loc = srcLoc;  // src: GUESS (medium)
     BSPathingLocation* pos = queryPos;  // src: GUESS (medium)
     BSPathingLocation_ResolveNavMeshInfoOnly((char*)loc);

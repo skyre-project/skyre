@@ -439,14 +439,6 @@ static_assert(sizeof(Struct_140876dd0_unk6A0) == 0x130, "Struct_140876dd0_unk6A0
 // Opaque_140876dd0_slotA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140876dd0_slotA;
 namespace {
-// Struct_140876dd0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140876dd0_slot {
-    unsigned char _pad_0[0x6A0];
-    Struct_140876dd0_unk6A0* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_140876dd0_slot) == 0x6A8, "Struct_140876dd0_slot layout");
-}
-namespace {
 // Struct_140876dd0_dest: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140876dd0_dest {
     unsigned int unk00;  // 00
@@ -524,8 +516,8 @@ void CombatBehaviorFindWeapon::Update() {
             ((void (*)(void* a))CombatBehaviorThread_Ascend)(slotA);  // CombatBehaviorThread::Ascend
             return;
         } else {
-            Struct_140876dd0_slot* slot = (Struct_140876dd0_slot*)tlsBlock[g_tls_index];  // src: GUESS (low)
-            __m128i slotPair = _mm_loadu_si128((__m128i*)(slot->currentThread)->unk128);  // src: GUESS (low)
+            ModuleTlsBlock* slot = tlsBlock[g_tls_index];  // src: GUESS (low)
+            __m128i slotPair = _mm_loadu_si128((__m128i*)(((Struct_140876dd0_unk6A0 *)slot->currentThread))->unk128);  // src: GUESS (low)
             Struct_140876dd0_dest* dest;  // src: GUESS (low)
             if (_mm_cvtsi128_si64(slotPair))
                 dest = (Struct_140876dd0_dest*)(*(unsigned long long*)_mm_cvtsi128_si64(slotPair) +
@@ -553,7 +545,7 @@ void CombatBehaviorFindWeapon::Update() {
                         oldRef->DeleteThis();
                 }
             }
-            ((void (*)(void* a))CombatBehaviorThread_Ascend)(slot->currentThread);  // CombatBehaviorThread::Ascend
+            ((void (*)(void* a))CombatBehaviorThread_Ascend)((Struct_140876dd0_unk6A0 *)slot->currentThread);  // CombatBehaviorThread::Ascend
             return;
         }
     }

@@ -3,25 +3,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1405fa500_globals: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405fa500_globals {
-    unsigned char _pad_0[0x48];
-    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405fa500_globals) == 0x50, "Struct_1405fa500_globals layout");
-}
-
-namespace {
-// Struct_1405fa500_releasing: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405fa500_releasing {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x4];
-    int weakCount;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405fa500_releasing) == 0x10, "Struct_1405fa500_releasing layout");
-}
+#include "types/BNETRequester.h"
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_1405fa500_tempRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -30,15 +13,6 @@ struct Struct_1405fa500_tempRef {
     int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fa500_tempRef) == 0xC, "Struct_1405fa500_tempRef layout");
-}
-
-namespace {
-// Struct_1405fa500_DAT_1432049c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405fa500_DAT_1432049c0 {
-    unsigned char _pad_0[0x8];
-    unsigned char pendingRequests[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405fa500_DAT_1432049c0) == 0x10, "Struct_1405fa500_DAT_1432049c0 layout");
 }
 
 // Opaque_1405fa500_extra: an object the code only passes on; src: SHAPE (class not known)
@@ -96,9 +70,9 @@ extern "C" void sub_1405fa500(int kind /* src: GUESS (low) */, void* source /* s
     unsigned long long pending[2];  // src: GUESS (medium)
 
     BSStringRecord_InitEmpty(&o);
-    if (BNETRequestList_Take(((Struct_1405fa500_DAT_1432049c0*)g_pRequester)->pendingRequests, source, &o)) {
+    if (BNETRequestList_Take(&((BNETRequester*)g_pRequester)->pendingRequests, source, &o)) {
         pathField = kind;
-        Struct_1405fa500_globals* globals = (Struct_1405fa500_globals*)g_pRequester;  // src: GUESS (medium)
+        BNETRequester* globals = (BNETRequester*)g_pRequester;  // src: GUESS (medium)
         const char* srcName = str_Empty_19;  // src: GUESS (medium)
         const char* name = str_Empty_19;  // src: GUESS (medium)
         if (nameChars)
@@ -123,8 +97,8 @@ extern "C" void sub_1405fa500(int kind /* src: GUESS (low) */, void* source /* s
         BNETRequester_QueueResponse(&globals->responseQueue, pending);
         if (tempRef) {
             if (_InterlockedExchangeAdd((volatile long*)&tempRef->useCount, -1) == 1) {
-                Struct_1405fa500_releasing* releasing = (Struct_1405fa500_releasing*)result[1];  // src: GUESS (low)
-                void** vtbl = (void**)releasing->unk00;  // src: GUESS (low)
+                std__Ref_count_base* releasing = (std__Ref_count_base*)result[1];  // src: GUESS (low)
+                void** vtbl = (void**)releasing->vtbl;  // src: GUESS (low)
                 ((void (*)(void*))vtbl[0])(releasing);
                 if (_InterlockedExchangeAdd((volatile long*)&releasing->weakCount, -1) == 1) {
                     void** vtbl2 = *(void***)result[1];  // src: GUESS (low)

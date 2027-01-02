@@ -1,5 +1,6 @@
 // name: GFxGlyphRasterCache::VisitGlyphs  // src: GUESS (confidence: medium) (calls the visitor with each glyph of the table: font, code, size, flags, texture and place)
 // Walks the table at self+0xE8 from the first live entry, calling a2's vtbl[1] with each entry's packed float record.
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140e9fb10_t_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -14,14 +15,6 @@ namespace {
 struct Struct_140e9fb10_t_el_b {
     char* glyphNode;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];         // 08
-};
-}
-
-namespace {
-// Struct_140e9fb10_slotAddr: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e9fb10_slotAddr {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -58,15 +51,6 @@ struct Struct_140e9fb10_unk10 {
     unsigned short unk40;  // 40
 };
 static_assert(sizeof(Struct_140e9fb10_unk10) == 0x42, "Struct_140e9fb10_unk10 layout");
-}
-
-namespace {
-// Struct_140e9fb10_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e9fb10_t {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e9fb10_t) == 0x10, "Struct_140e9fb10_t layout");
 }
 
 namespace {
@@ -116,8 +100,8 @@ extern "C" void sub_140e9fb10(Struct_140e9fb10_self* self, void** sink /* src: G
         idx = 0;
     }
     while (slotAddr) {
-        Struct_140e9fb10_t* t = (Struct_140e9fb10_t*)*slotAddr;
-        if (!t || idx > t->sizeMask) break;
+        GHashSetBase__TableType* t = (GHashSetBase__TableType*)*slotAddr;
+        if (!t || idx > ((long long)t->SizeMask)) break;
         Struct_140e9fb10_r* r = (Struct_140e9fb10_r*)((Struct_140e9fb10_t_el_b*)((Struct_140e9fb10_t_h*)t)->entries)[idx].glyphNode;
         out[0] = r->x;
         out[1] = r->y;
@@ -126,7 +110,7 @@ extern "C" void sub_140e9fb10(Struct_140e9fb10_self* self, void** sink /* src: G
         unsigned flags = (unsigned)(r->slot->unk40) & 0x3FFF;
         (*(void (**)(void*, void*, float*, unsigned))((*(char**)sink) + 8))(
             sink, ((Struct_140e9fb10_t_el*)t)[idx].glyphParam, out, flags);
-        unsigned long long lastIdx = ((Struct_140e9fb10_slotAddr*)(*slotAddr))->sizeMask;
+        unsigned long long lastIdx = ((GHashSetBase__TableType*)(*slotAddr))->SizeMask;
         if ((long long)idx <= (long long)lastIdx) {
             ++idx;
             if ((unsigned long long)idx <= lastIdx) {

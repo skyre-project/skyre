@@ -1,5 +1,6 @@
 // name: HashSetBase::Resize  // src: GUESS (confidence: medium) (power-of-two capacity from min_count, rehashes 0x20-byte entries into a new table, frees old table; )
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -25,14 +26,6 @@ struct Struct_140d83840_entries {
 }
 
 namespace {
-// Struct_140d83840_table_ref: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d83840_table_ref {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140d83840_old_table: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140d83840_old_table {
     unsigned char _pad_0[0x10];
@@ -44,14 +37,6 @@ struct Struct_140d83840_old_table {
 };
 }
 
-namespace {
-// Struct_140d83840_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d83840_table {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d83840_table) == 0x10, "Struct_140d83840_table layout");
-}
 // sub_140d83840: resize/clear a hash table whose 0x20-byte entries are {+0x10 link, +0x18 chain head, +0x20 u32 key,
 // +0x28 tagged ref pointer}. With a3 == 0 it releases every entry's reference and frees the table; otherwise it
 // allocates a table of the next power of two >= a3 (min 8) and re-inserts every entry (key hash = polynomial of
@@ -83,9 +68,9 @@ extern "C" long long sub_140d83840(long long* table_ref /* src: GUESS (medium) *
                                    long long alloc_ctx /* src: GUESS (low) */,
                                    unsigned long long min_count /* src: GUESS (medium) */) {
     if (!min_count) {
-        Struct_140d83840_table* table = (Struct_140d83840_table*)*table_ref;  // src: GUESS (high)
+        GHashSetBase__TableType* table = (GHashSetBase__TableType*)*table_ref;  // src: GUESS (high)
         if (table) {
-            long long remaining = table->sizeMask + 1;  // src: GUESS (medium)
+            long long remaining = (long long)table->SizeMask + 1;  // src: GUESS (medium)
             long long byte_off = 0;  // src: GUESS (high)
             do {
                 char* entries = (char*)*table_ref;  // src: GUESS (medium)
@@ -122,7 +107,7 @@ extern "C" long long sub_140d83840(long long* table_ref /* src: GUESS (medium) *
     }
     if (*table_ref) {
         long long byte_off = 0;
-        long long remaining = ((Struct_140d83840_table_ref*)(*table_ref))->sizeMask + 1;  // src: GUESS (medium)
+        long long remaining = (long long)((GHashSetBase__TableType*)(*table_ref))->SizeMask + 1;  // src: GUESS (medium)
         do {
             char* old_table = (char*)*table_ref;  // src: GUESS (medium)
             if (((Struct_140d83840_old_table*)((char*)old_table + byte_off))->nextInChain != -2) {

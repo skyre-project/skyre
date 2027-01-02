@@ -1,6 +1,7 @@
 // name: GASSharedObjectCtorFunction::ForEachChild_GC<GRefCountBaseGC<323>::ReleaseFunctor>  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.714, 1 matched callees agree; declared void GASSharedObjectCtorFunction::ForEachChild_GC<GRefCountBaseGC<323>::ReleaseFunctor>(GRefCountCollector<323> *)const)
 // Reconstructs sub_140dcbfe0 (GC / refcount traversal over hash table entries)
 #include "types/GRefCountBaseGC_323.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GRefCountCollector_323.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -27,24 +28,6 @@ struct Struct_140dcbfe0_curTbl_el {
     unsigned char _pad_0[0x10];
     unsigned char nextInChain[0x10];  // 10  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140dcbfe0_curTbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dcbfe0_curTbl {
-    unsigned char _pad_0[0x8];
-    unsigned long long mask;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140dcbfe0_curTbl) == 0x10, "Struct_140dcbfe0_curTbl layout");
-}
-
-namespace {
-// Struct_140dcbfe0_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dcbfe0_tbl {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dcbfe0_tbl) == 0x10, "Struct_140dcbfe0_tbl layout");
 }
 
 namespace {
@@ -103,8 +86,8 @@ extern "C" void sub_140dcbfe0(uint64_t* objectBase /* src: GUESS (high) */, GRef
     int64_t idx = it.m128i_u64[1];
 
     while (iterTable) {
-        Struct_140dcbfe0_tbl* tbl = (Struct_140dcbfe0_tbl*)*iterTable;
-        if (!tbl || idx > (int64_t)tbl->sizeMask)
+        GHashSetBase__TableType* tbl = (GHashSetBase__TableType*)*iterTable;
+        if (!tbl || idx > (int64_t)tbl->SizeMask)
             break;
 
         Struct_140dcbfe0_node* node = (Struct_140dcbfe0_node*)((Struct_140dcbfe0_tbl_el*)((Struct_140dcbfe0_tbl_h*)tbl)->entries)[idx].child;
@@ -146,8 +129,8 @@ extern "C" void sub_140dcbfe0(uint64_t* objectBase /* src: GUESS (high) */, GRef
             }
         }
 
-        Struct_140dcbfe0_curTbl* curTbl = (Struct_140dcbfe0_curTbl*)*iterTable;
-        uint64_t mask = curTbl->mask;
+        GHashSetBase__TableType* curTbl = (GHashSetBase__TableType*)*iterTable;
+        uint64_t mask = curTbl->SizeMask;
         if (idx <= (int64_t)mask && (uint64_t)(++idx) <= mask) {
             int64_t* pEntry = (int64_t*)&((Struct_140dcbfe0_curTbl_el*)curTbl)[idx].nextInChain[0];
             do {

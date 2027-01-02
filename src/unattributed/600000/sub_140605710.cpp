@@ -2,17 +2,9 @@
 // sub_140605710: scoped setup/teardown of object at a1; releases owned objects at +0x80 and +0x40 via vtbl+0x20, clears global.
 #include "public_slots.h"
 #include "types/DownloadAll.h"
+#include "types/std__function.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140605710_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140605710_base {
-    unsigned char _pad_0[0x38];
-    void* callable;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140605710_base) == 0x40, "Struct_140605710_base layout");
-}
 
 extern "C" long long DownloadAll_SetCallbacks(void* a, void* b, void* c);  // 140605bc0
 extern "C" long long BSTArray_Destroy_85610(void* self);  // 140585610
@@ -41,12 +33,12 @@ extern "C" void sub_140605710(DownloadAll* self /* src: GUESS (medium) */) {
         ((void (*)(void*, bool))(*(StdFunctionImpl_vtbl**)ownedAt80)->DeleteThis)(ownedAt80, ownedAt80 != (void*)&self->itemCallbackStorage[0]);
         self->itemCallback = 0;
     }
-    Struct_140605710_base* base = (Struct_140605710_base*)&self->unk08[0];  // src: GUESS (low)
+    std__function* base = (std__function*)&self->unk08[0];  // src: GUESS (low)
     // object owned at +0x40 (base+0x38); same release pattern, embedded check against base
-    void* ownedAt40 = base->callable;  // src: GUESS (low)
+    void* ownedAt40 = base->impl;  // src: GUESS (low)
     if (ownedAt40) {
         ((void (*)(void*, bool))(*(StdFunctionImpl_vtbl**)ownedAt40)->DeleteThis)(ownedAt40, ownedAt40 != (void*)base);
-        base->callable = 0;
+        base->impl = 0;
     }
     g_pDownloadAll = 0;
 }

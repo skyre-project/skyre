@@ -2,15 +2,7 @@
 // Links child to parent and inserts child at the front of the vector at parent+0x38.
 #include <stdint.h>
 #include "skd_ints.h"
-
-namespace {
-// Struct_1415e7280_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415e7280_child {
-    unsigned char _pad_0[0x30];
-    unsigned long long parent;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415e7280_child) == 0x38, "Struct_1415e7280_child layout");
-}
+#include "types/NiAVObject.h"
 
 namespace {
 // Struct_1415e7280_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -35,9 +27,9 @@ static_assert(sizeof(Struct_1415e7280_vec) == 0x18, "Struct_1415e7280_vec layout
 extern "C" void* std_vector_void_Reallocate_insert_2cb60(void* vec, void* pos, void* val);  // 14012cb60
 extern "C" void* crt_memmove(void* dst, const void* src, size_t size);  // 1415a97f2
 
-extern "C" void sub_1415e7280(Struct_1415e7280_parent* parent /* src: GUESS (high) */, u64 unusedKey /* src: GUESS (medium) */, Struct_1415e7280_child* child /* src: GUESS (high) */) {
+extern "C" void sub_1415e7280(Struct_1415e7280_parent* parent /* src: GUESS (high) */, u64 unusedKey /* src: GUESS (medium) */, NiAVObject* child /* src: GUESS (high) */) {
     (void)unusedKey;
-    child->parent = (uint64_t)parent;  // child stores its parent link at +0x30
+    child->parent = (NiNode *)(uint64_t)parent;  // child stores its parent link at +0x30
     char* last = parent->childrenEnd;  // src: GUESS (medium) (end of parent's vector)
     Struct_1415e7280_vec* vec = (Struct_1415e7280_vec*)&parent->children;  // src: GUESS (high) (vector at parent+0x38 per header comment)
     char* first = (char*)vec->begin;  // src: GUESS (medium) (vector begin)

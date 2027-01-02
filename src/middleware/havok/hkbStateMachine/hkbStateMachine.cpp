@@ -1,6 +1,9 @@
 // hkbStateMachine: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkbStateMachine.h
 #include "types/hkMemoryAllocator.h"
+#include "types/hkbStateMachineTransitionInfo.h"
+#include "types/hkbCharacter.h"
+#include "types/hkbBehaviorGraph.h"
 #include "types/hkbStateMachine__EventPropertyArray.h"
 #include "types/hkbStateMachine__StateInfo.h"
 #include <windows.h>
@@ -18,14 +21,6 @@
 #include "havok_b_delete.h"
 
 namespace {
-// Struct_140af8b20_x58_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140af8b20_x58_b {
-    unsigned char _pad_0[0xD8];
-    long long variableValueSet;  // D8  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140af50e0_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af50e0_data {
     unsigned char _pad_0[0x68];
@@ -34,26 +29,10 @@ struct Struct_140af50e0_data {
 }
 
 namespace {
-// Struct_140af8b20_p_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140af8b20_p_b {
-    unsigned char _pad_0[0x58];
-    long long behaviorGraph;  // 58  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140af8b20_xd8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af8b20_xd8 {
     unsigned char _pad_0[0x10];
     long long wordValues;  // 10  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140af9070_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140af9070_i {
-    unsigned char _pad_0[0x6C];
-    float probability;  // 6C  src: GUESS (medium)
 };
 }
 
@@ -73,14 +52,6 @@ struct Struct_140af51f0_unk10_el {
 }
 
 namespace {
-// Struct_140af8b20_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140af8b20_p {
-    unsigned char _pad_0[0xC8];
-    void* variableIdMap;  // C8  src: GUESS (low)
-};
-}
-
-namespace {
 // Struct_140af8b20_x58: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140af8b20_x58 {
     unsigned char _pad_0[0xC8];
@@ -91,38 +62,12 @@ struct Struct_140af8b20_x58 {
 }
 
 namespace {
-// Struct_140af8c70_idx: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140af8c70_idx {
-    unsigned char _pad_0[0x58];
-    void* generator;  // 58  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140af51f0_unkA0: the part of an object this function uses; src: SHAPE (a view, used as hkbStateMachine::TransitionInfoArray by the code it comes from or goes to, field names from there)
-struct Struct_140af51f0_unkA0 {
-    unsigned char _pad_0[0x10];
-    char* transitions;  // 10
-};
-static_assert(sizeof(Struct_140af51f0_unkA0) == 0x18, "Struct_140af51f0_unkA0 layout");
-}
-
-namespace {
 // Struct_140af51f0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af51f0_data_el {
     unsigned char transitionInfo[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_140af51f0_data_el) == 0x28, "Struct_140af51f0_data_el layout");
-}
-
-namespace {
-// Struct_140af1b10_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140af1b10_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140af1b10_DAT_1420bce08) == 0x28, "Struct_140af1b10_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -164,15 +109,6 @@ struct Struct_140af9070_a4 {
     Struct_140af9070_v32* randomGenerator;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af9070_a4) == 0x80, "Struct_140af9070_a4 layout");
-}
-
-namespace {
-// Struct_140af1b10_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140af1b10_mem {
-    unsigned char _pad_0[0x8];
-    unsigned short memSize;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140af1b10_mem) == 0xA, "Struct_140af1b10_mem layout");
 }
 
 namespace {
@@ -311,36 +247,8 @@ struct TargetObj {
     SubList* extraList;
 };
 }
-namespace {
-// Struct_140af2d60_trans: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140af2d60_trans {
-    int triggerEnterEventId;                          // 00  src: GUESS (medium)
-    int triggerExitEventId;                          // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    int initiateEnterEventId;                          // 10  src: GUESS (medium)
-    int initiateExitEventId;                          // 14  src: GUESS (medium)
-    unsigned char _pad_18[0x10];
-    unsigned long long condition;           // 28  src: GUESS (medium)
-    int eventId;                          // 30  src: GUESS (medium)
-    int toStateId;                          // 34  src: GUESS (medium)
-    unsigned char _pad_38[0xA];
-    unsigned short flags;  // 42  src: GUESS (low)
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_140af2d60_trans) == 0x48, "Struct_140af2d60_trans layout");
-}
 // Opaque_140af2d60_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140af2d60_a2;
-namespace {
-// Struct_140af2d60_stateInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140af2d60_stateInfo {
-    unsigned char _pad_0[0x50];
-    void* transitions;  // 50  src: GUESS (low)
-    unsigned char _pad_58[0x8];
-    unsigned long long name;  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140af2d60_stateInfo) == 0x68, "Struct_140af2d60_stateInfo layout");
-}
 extern "C" unsigned long long* hkStringPtr_ctor_a77f0(unsigned long long* self, unsigned long long v, int unused);
 extern "C" void* hkStringBuf_ctor_ad370(char* self, const char* src);
 extern "C" char* hkStringBuf_add(char* self, const char* str);
@@ -579,8 +487,8 @@ char* hkbStateMachine::ctor(hkbStateMachine* sm /* name src: FO4_PDB */, char* r
                 }
                 Lifo* tls = (Lifo*)TlsGetValue((hkMemoryRouter_s_memoryRouter));
                 void*** heap = tls->heap;
-                Struct_140af1b10_mem* mem = (Struct_140af1b10_mem*)((hkMemoryAllocator*)heap)->blockAlloc(0x78);
-                mem->memSize = 0x78;
+                hkbStateMachine__StateInfo* mem = (hkbStateMachine__StateInfo*)((hkMemoryAllocator*)heap)->blockAlloc(0x78);
+                mem->memSizeAndFlags = 0x78;
                 hkbStateMachine__StateInfo* newState = hkbStateMachine_StateInfo_ctor((char*)mem, (char*)stateInfo, (char*)&loc.arr);
                 if (states->size == (states->capAndFlags & 0x3FFFFFFF))
                     hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, states, 8);
@@ -605,7 +513,7 @@ char* hkbStateMachine::ctor(hkbStateMachine* sm /* name src: FO4_PDB */, char* r
             int cf = loc.arr.capAndFlags;
             loc.arr.size = 0;
             if (cf >= 0) {
-                (*(void (**)(void***, void*, unsigned int))((Struct_140af1b10_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                (*(void (**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                     &hkContainerHeapAllocator_s_alloc,
                     loc.arr.data,
                     (cf & 0x3FFFFFFF) << 3);
@@ -710,10 +618,10 @@ bool hkbStateMachine::canTransition(char* rdx) {
                     rax = (Struct_140af51f0_rax*)this;
                 else
                     rax = (Struct_140af51f0_rax*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140af51f0_rdx*)rdx)->nodeTemplateData + 0x50, ax2, 0);
-                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((Struct_140af51f0_unkA0*)rax->transitionArray)->transitions))[(long long)rdi[9]];
+                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((hkbStateMachine__TransitionInfoArray*)rax->transitionArray)->transitions.data))[(long long)rdi[9]];
             } else {
                 Struct_140af51f0_rc* rc = (Struct_140af51f0_rc*)((char**)this->states.data)[(long long)ax];
-                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((Struct_140af51f0_unkA0*)rc->transitionArray)->transitions))[(long long)rdi[9]];
+                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((hkbStateMachine__TransitionInfoArray*)rc->transitionArray)->transitions.data))[(long long)rdi[9]];
             }
             if (*(char*)&rax->flags & 4)
                 sil = 0;
@@ -731,10 +639,10 @@ bool hkbStateMachine::canTransition(char* rdx) {
                     rax = (Struct_140af51f0_rax*)this;
                 else
                     rax = (Struct_140af51f0_rax*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140af51f0_rdx*)rdx)->nodeTemplateData + 0x50, ax, 0);
-                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((Struct_140af51f0_unkA0*)rax->transitionArray)->transitions))[(long long)rdi[1]];
+                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((hkbStateMachine__TransitionInfoArray*)rax->transitionArray)->transitions.data))[(long long)rdi[1]];
             } else {
                 Struct_140af51f0_rc* rc = (Struct_140af51f0_rc*)((char**)this->states.data)[(long long)*rdi];
-                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((Struct_140af51f0_unkA0*)rc->transitionArray)->transitions))[(long long)rdi[1]];
+                rax = (Struct_140af51f0_rax*)&((Struct_140af51f0_unk10_el*)(((hkbStateMachine__TransitionInfoArray*)rc->transitionArray)->transitions.data))[(long long)rdi[1]];
             }
             int ecx = rax->flags;
             ++ebp;
@@ -799,8 +707,8 @@ void hkbStateMachine::setSyncVariable(long long* p, unsigned v) {
     SKD_FN(140af8b20);
     int idx = this->syncVariableIndex;
     if (idx != -1) {
-        int i = hkbSymbolIdMap_translateId(((Struct_140af8b20_p*)p[1])->variableIdMap, ((Struct_140af8b20_x58*)(((Struct_140af8b20_p_b*)(*p))->behaviorGraph))->symbolIdMap, idx);
-        ((unsigned*)(((Struct_140af8b20_xd8*)(((Struct_140af8b20_x58_b*)(*(long long*)(*p + 0x58)))->variableValueSet))->wordValues))[(long long)i] = v;
+        int i = hkbSymbolIdMap_translateId(((hkbBehaviorGraph*)p[1])->variableIDMap.unk00, ((Struct_140af8b20_x58*)(((hkbCharacter*)(*p))->behaviorGraph))->symbolIdMap, idx);
+        ((unsigned*)(((Struct_140af8b20_xd8*)(((hkbBehaviorGraph*)(*(long long*)(*p + 0x58)))->variableValueSet.unk00))->wordValues))[(long long)i] = v;
     }
 }
 
@@ -815,7 +723,7 @@ void* hkbStateMachine::getCurrentActiveChild() {
     }
     uint64_t idx = this->sCurrentStateIndexAndEntered;
     char** table = (char**)(*(clib::hkArray*)&this->states).data;
-    return ((Struct_140af8c70_idx*)(table[idx >> 1]))->generator;
+    return ((hkbStateMachine__StateInfo*)(table[idx >> 1]))->generator;
 }
 
 // sub_140af9070  name: hkbStateMachine::getRandomState  // src: LE_MAP (?getRandomState@hkbStateMachine@@AAEHQBHHABVhkbBehaviorGraph@@@Z, LE les pick agreed by les+leq, LE-FO4 name edge closes with the accepted FO4 pair (lever E))
@@ -837,7 +745,7 @@ int hkbStateMachine::getRandomState(int* candidates /* src: GUESS (medium) */, i
     unsigned int result = 0;
     float* buf = (float*)current;
     for (long long i = 0; i < copy; ++i) {
-        float w = ((Struct_140af9070_i*)(((long long*)this->states.data)[candidates[i]]))->probability;
+        float w = ((hkbStateMachine__StateInfo*)(((long long*)this->states.data)[candidates[i]]))->probability;
         buf[i] = w;
         probabilitySum = probabilitySum + w;
     }
@@ -1086,42 +994,42 @@ bool hkbStateMachine::isValid_140af2d60(void* a2__p) {
     if (numStates > 0) {
         uint64_t stateOffset = 0;
         do {
-            Struct_140af2d60_stateInfo* stateInfo = (Struct_140af2d60_stateInfo*)*(char**)((char*)self_->states.data + stateOffset);
-            hkbStateMachine__TransitionInfoArray* transitions = (hkbStateMachine__TransitionInfoArray*)stateInfo->transitions;
+            hkbStateMachine__StateInfo* stateInfo = (hkbStateMachine__StateInfo*)*(char**)((char*)self_->states.data + stateOffset);
+            hkbStateMachine__TransitionInfoArray* transitions = stateInfo->transitions;
             if (transitions) {
                 int transIdx = 0;
                 if (transitions->transitions.size > 0) {
                     u64 transOffset = 0;
                     do {
                         char* transBase = (char*)transitions->transitions.data;
-                        Struct_140af2d60_trans* trans = (Struct_140af2d60_trans*)(transBase + transOffset);
+                        hkbStateMachineTransitionInfo* trans = (hkbStateMachineTransitionInfo*)(transBase + transOffset);
                         const char* suffix = nullptr;
                         if (trans->eventId == -1) {
                             hkStringBuf_ctor_ad370((char*)&msgBuf, "Transition from state ");
-                            hkStringBuf_add((char*)&msgBuf, (const char*)(stateInfo->name & ~1ULL));
+                            hkStringBuf_add((char*)&msgBuf, (const char*)(((unsigned long long)stateInfo->name._data) & ~1ULL));
                             hkStringBuf_add((char*)&msgBuf, " to state ");
                             int toIdx = ((uint64_t (*)(hkbStateMachine* a1, int error, uint64_t a3))hkbStateMachine_getStateIndex)(self_, trans->toStateId, 0);
-                            Struct_140af2d60_stateInfo* toState = ((Struct_140af2d60_stateInfo**)this->states.data)[toIdx];  // src: GUESS (confidence: low) (read off the code: toState -> Struct_140af2d60_stateInfo)
-                            hkStringBuf_add((char*)&msgBuf, (const char*)(toState->name & ~1ULL));
+                            hkbStateMachine__StateInfo* toState = ((hkbStateMachine__StateInfo**)this->states.data)[toIdx];  // src: GUESS (confidence: low) (read off the code: toState -> Struct_140af2d60_stateInfo)
+                            hkStringBuf_add((char*)&msgBuf, (const char*)(((unsigned long long)toState->name._data) & ~1ULL));
                             suffix = " should have a valid event.\n";
                         } else {
                             uint16_t flags = trans->flags;
-                            if (((flags & 1) != 0 && trans->triggerEnterEventId == -1 && trans->triggerExitEventId == -1) ||
-                                ((flags & 2) != 0 && trans->initiateEnterEventId == -1 && trans->initiateExitEventId == -1)) {
+                            if (((flags & 1) != 0 && trans->triggerInterval.enterEventId == -1 && trans->triggerInterval.exitEventId == -1) ||
+                                ((flags & 2) != 0 && trans->initiateInterval.enterEventId == -1 && trans->initiateInterval.exitEventId == -1)) {
                                 hkStringBuf_ctor_ad370((char*)&msgBuf, "Transition from state ");
-                                hkStringBuf_add((char*)&msgBuf, (const char*)(stateInfo->name & ~1ULL));
+                                hkStringBuf_add((char*)&msgBuf, (const char*)(((unsigned long long)stateInfo->name._data) & ~1ULL));
                                 hkStringBuf_add((char*)&msgBuf, " to state ");
                                 int toIdx = ((uint64_t (*)(hkbStateMachine* a1, int error, uint64_t a3))hkbStateMachine_getStateIndex)(self_, trans->toStateId, 0);
-                                Struct_140af2d60_stateInfo* toState = ((Struct_140af2d60_stateInfo**)this->states.data)[toIdx];
-                                hkStringBuf_add((char*)&msgBuf, (const char*)(toState->name & ~1ULL));
+                                hkbStateMachine__StateInfo* toState = ((hkbStateMachine__StateInfo**)this->states.data)[toIdx];
+                                hkStringBuf_add((char*)&msgBuf, (const char*)(((unsigned long long)toState->name._data) & ~1ULL));
                                 suffix = " uses trigger interval times, not supported by Bethesda Game Studios.\n";
                             } else if ((flags & 0x4000) != 0) {
                                 hkStringBuf_ctor_ad370((char*)&msgBuf, "Transition from state ");
-                                hkStringBuf_add((char*)&msgBuf, (const char*)(stateInfo->name & ~1ULL));
+                                hkStringBuf_add((char*)&msgBuf, (const char*)(((unsigned long long)stateInfo->name._data) & ~1ULL));
                                 hkStringBuf_add((char*)&msgBuf, " to state ");
                                 int toIdx = ((uint64_t (*)(hkbStateMachine* a1, int error, uint64_t a3))hkbStateMachine_getStateIndex)(self_, trans->toStateId, 0);
-                                Struct_140af2d60_stateInfo* toState = ((Struct_140af2d60_stateInfo**)this->states.data)[toIdx];
-                                hkStringBuf_add((char*)&msgBuf, (const char*)(toState->name & ~1ULL));
+                                hkbStateMachine__StateInfo* toState = ((hkbStateMachine__StateInfo**)this->states.data)[toIdx];
+                                hkStringBuf_add((char*)&msgBuf, (const char*)(((unsigned long long)toState->name._data) & ~1ULL));
                                 suffix = " uses abut at end of from generator, not supported by Bethesda Game Studios.\n";
                             }
                         }
@@ -1146,12 +1054,12 @@ bool hkbStateMachine::isValid_140af2d60(void* a2__p) {
         if (wildcardTransitions->transitions.size > 0) {
             u64 wcOffset = 0;
             do {
-                Struct_140af2d60_trans* trans = (Struct_140af2d60_trans*)((char*)wildcardTransitions->transitions.data + wcOffset);
+                hkbStateMachineTransitionInfo* trans = (hkbStateMachineTransitionInfo*)((char*)wildcardTransitions->transitions.data + wcOffset);
                 if (trans->eventId == -1 && trans->condition == 0) {
                     hkStringBuf_ctor_ad370((char*)&msgBuf, "Wildcard transition to state ");
                     int toIdx = ((uint64_t (*)(hkbStateMachine* a1, int error, uint64_t a3))hkbStateMachine_getStateIndex)(self_, trans->toStateId, 0);
-                    Struct_140af2d60_stateInfo* toState = ((Struct_140af2d60_stateInfo**)this->states.data)[toIdx];
-                    hkStringBuf_add((char*)&msgBuf, (const char*)(toState->name & ~1ULL));
+                    hkbStateMachine__StateInfo* toState = ((hkbStateMachine__StateInfo**)this->states.data)[toIdx];
+                    hkStringBuf_add((char*)&msgBuf, (const char*)(((unsigned long long)toState->name._data) & ~1ULL));
                     hkStringBuf_add((char*)&msgBuf, " should have either have a valid event or a condition.\n");
                     hkStringBuf_add((char*)&errBuf, msgBuf.data);
                     msgBuf.dtor();

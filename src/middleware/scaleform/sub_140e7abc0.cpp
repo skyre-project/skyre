@@ -2,16 +2,13 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e7abc0: update node a1 with transform a3 under owner a4, optional child a5, and walk its sub-entries
 #include "types/GFxMeshCacheManager.h"
+#include "types/GFxRenderGen.h"
 #include "types/GFxMeshSet.h"
 #include "types/GFxScale9GridInfo.h"
 #include "types/GFxDisplayContext.h"
 #include "types/GFxMorphCharacterDef.h"
 #include "types/GFxMorphCharacterDef__Path.h"
 #include <stddef.h>
-
-namespace {
-struct Struct_140e7abc0_v8;
-}
 
 namespace {
 // Struct_140e7abc0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -24,16 +21,6 @@ static_assert(sizeof(Struct_140e7abc0_unk20) == 0x78, "Struct_140e7abc0_unk20 la
 
 // GFxMorphCharacterDef::Path in sub_140e7abc0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
-namespace {
-// Struct_140e7abc0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e7abc0_v8 {
-    unsigned char _pad_0[0x10];
-    unsigned char compoundShape[0x68];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char unk78;                // 78
-};
-static_assert(sizeof(Struct_140e7abc0_v8) == 0x79, "Struct_140e7abc0_v8 layout");
-}
-
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
 extern "C" void GCompoundShape_SetCurveTolerance(char* a, float f);  // 140e636a0
 extern "C" void ComputeQuantizationScale(char* a, float* p, float f);  // 140e68470
@@ -45,11 +32,11 @@ extern "C" void GFxScale9GridInfo_ComputeImgAdjustMatrices(char* a);  // 140deea
 extern "C" void GFxMeshSet_SetImgAdjustMatrices(char* a, char* p);  // 140e68270
 
 extern "C" void sub_140e7abc0(GFxMorphCharacterDef* self, GFxMeshSet* meshSet, float tolerance, GFxDisplayContext* context, GFxScale9GridInfo* scale9GridInfo) {
-    Struct_140e7abc0_v8* unk20 = (Struct_140e7abc0_v8*)context->pMeshCacheManager->pRenderGen;
-    char* pcompoundShape = (char*)&unk20->compoundShape;
+    GFxRenderGen* unk20 = context->pMeshCacheManager->pRenderGen;
+    char* pcompoundShape = (char*)&unk20->Shape1;
     GCompoundShape_ctor(pcompoundShape);
     GCompoundShape_SetCurveTolerance(pcompoundShape, tolerance);
-    unk20->unk78 = (self->Shape_Flags >> 3) & 1;
+    unk20->Shape1.NonZeroFill = (self->Shape_Flags >> 3) & 1;
     if (self->Shape_Flags & 0x10) {
         float f = (*(float (**)(void*))((Struct_140e7abc0_unk20*)self->Shape)->unk70)(&self->Shape);
         ComputeQuantizationScale((char*)meshSet, &self->Shape_Bound_Left, f);

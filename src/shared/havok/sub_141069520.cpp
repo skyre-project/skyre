@@ -24,16 +24,6 @@ struct Struct_141069520_shape {
 }
 
 namespace {
-// Struct_141069520_geomData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141069520_geomData {
-    unsigned char _pad_0[0x18];
-    unsigned int shapeType;  // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_141069520_geomData) == 0x20, "Struct_141069520_geomData layout");
-}
-
-namespace {
 // Struct_141069520_sink: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141069520_sink {
     unsigned char _pad_0[0x8];
@@ -100,8 +90,8 @@ extern "C" __int64 sub_141069520(Struct_141069520_sink* sink /* src: GUESS (low)
         }
         return 0;
     }
-    Struct_141069520_geomData* geomData = (Struct_141069520_geomData*)((Struct_141069520_shape*)(bhkWorldObject_GetShape(shape)))->unk10;  // src: GUESS (low)
-    if (geomData && geomData->shapeType == 5) {
+    hkpShape* geomData = (hkpShape*)((Struct_141069520_shape*)(bhkWorldObject_GetShape(shape)))->unk10;  // src: GUESS (low)
+    if (geomData && geomData->type == 5) {
         if (sink->shape) {
             sink->hasMultipleShapes = 1;
         } else {

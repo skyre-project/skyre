@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 17: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "types/MagicTarget.h"
+#include "types/Crime.h"
 struct BipedAnim;
 #include "types/InventoryChanges.h"
 #include "types/IMovementQueryDeltas.h"
@@ -197,14 +198,6 @@ struct Struct_1405d18b0_vt {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1405d18b0_vt) == 0x10, "Struct_1405d18b0_vt layout");
-}
-namespace {
-// Struct_1405d18b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d18b0_node {
-    void* effect;                        // 00  src: GUESS (medium)
-    Struct_1405d18b0_node* next;       // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d18b0_node) == 0x10, "Struct_1405d18b0_node layout");
 }
 extern "C" char DAT_1418f8e88[];
 namespace {
@@ -503,18 +496,10 @@ static_assert(sizeof(Xf) == 0x34 && offsetof(Xf, z0) == 0x24 && offsetof(Xf, one
 }
 extern "C" unsigned char sub_140725ae0(char* a);
 namespace {
-// Struct_140679330_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140679330_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140679330_unk20) == 0x10, "Struct_140679330_unk20 layout");
-}
-namespace {
 // Struct_140679330_refObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140679330_refObj {
     unsigned char _pad_0[0x20];
-    Struct_140679330_unk20* handleRefObject;      // 20  src: GUESS (low)
+    NiRefObject* handleRefObject;      // 20  src: GUESS (low)
     long refCount;                         // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x14];
     void* furniture;  // 40  src: GUESS (medium)
@@ -541,8 +526,6 @@ extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" int AIProcess_GetBumped(AIProcess* a);  // 1406fde30
 extern "C" int AIProcess_EndBumpTimer(AIProcess* a);  // 140702520
 extern "C" void Actor_UpdateSceneGraph(Actor* self);  // 1406afef0
-// Opaque_140690eb0_inventoryItem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140690eb0_inventoryItem;
 extern "C" extern int DAT_1420a0808;
 extern "C" extern int DAT_1420a07f0;
 extern "C" extern int DAT_1420a8eb8;
@@ -616,13 +599,13 @@ unsigned char Actor::VisitActiveEffects() {
     EffectsFunctor visitor;  // src: GUESS (medium)
     visitor.vt = EffectsCausingDamageFunctor_vftable;
     visitor.flag = 0;
-    Struct_1405d18b0_node* list = (Struct_1405d18b0_node*)((void* (*)(void*))(*(const MagicTarget_vtbl**)this)->GetActiveEffectList)(this);  // src: GUESS (medium)
-    Struct_1405d18b0_node* node = list;  // src: GUESS (medium)
-    int cont = (list && list->effect) ? 1 : 0;  // src: GUESS (low)
+    clib::BSSimpleList<void *>* list = (clib::BSSimpleList<void *>*)((void* (*)(void*))(*(const MagicTarget_vtbl**)this)->GetActiveEffectList)(this);  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node = list;  // src: GUESS (medium)
+    int cont = (list && list->item) ? 1 : 0;  // src: GUESS (low)
     for (; node; node = node->next) {
         if (cont != 1)
             break;
-        cont = ((MagicTarget__ForEachActiveEffectVisitor*)&visitor)->Accept((ActiveEffect*)node->effect);
+        cont = ((MagicTarget__ForEachActiveEffectVisitor*)&visitor)->Accept((ActiveEffect*)node->item);
     }
     return visitor.flag;
 }
@@ -1589,7 +1572,7 @@ bool Actor::IsAngryWithPlayer() {
                             handle = BSUntypedPointerHandle_16_10_hNull;
                         }
                         for (; itemNode; itemNode = itemNode->next) {
-                            Opaque_140690eb0_inventoryItem* inventoryItem = (Opaque_140690eb0_inventoryItem*)itemNode->item;  // src: GUESS (medium) (list entry)
+                            Crime* inventoryItem = (Crime*)itemNode->item;  // src: GUESS (medium) (list entry)
                             if (!inventoryItem) break;
                             unsigned itemHandle = handle;  // src: GUESS (low) (copy passed by pointer)
                             if (Crime_DoesActorKnowaboutCrime(inventoryItem, &itemHandle)) {

@@ -1,6 +1,7 @@
 // name: TESWorldSpace::GetMapNameForLocation  // src: FO4_PDB (order: between 14030e3b0 and 14030f620; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 904, here 841)
 // sub_14030e510: resolves weather/region string for a worldspace and position, caching last query
 #include "types/TESRegionData.h"
+#include "types/_nested.h"
 #include "types/TESRegionPointList.h"
 #include "types/TESRegionDataManager.h"
 #include "types/TESWorldSpace.h"
@@ -38,15 +39,6 @@ struct Struct_14030e510_regionEntry {
     unsigned char prio;  // 0A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14030e510_regionEntry) == 0xB, "Struct_14030e510_regionEntry layout");
-}
-
-namespace {
-// Struct_14030e510_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14030e510_cur {
-    void* poly;                        // 00  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14030e510_cur) == 0x10, "Struct_14030e510_cur layout");
 }
 
 namespace {
@@ -132,7 +124,7 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
             }
         } else {
             TESRegionList* listObj = g_pTESDataHandler->regionList;
-            Struct_14030e510_cur* node = (Struct_14030e510_cur*)&listObj->_listHead;
+            clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)&listObj->_listHead;
             if (!listObj) {
                 node = nullptr;
             }
@@ -141,29 +133,29 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
             int bestPrio = -1;
             if (node) {
                 do {
-                    Struct_14030e510_item* item = (Struct_14030e510_item*)node->poly;
+                    Struct_14030e510_item* item = (Struct_14030e510_item*)node->item;
                     if (!item) {
                         break;
                     }
                     if (((item->formFlags >> 5) & 1) == 0 && item->worldSpace == self) {
-                        Struct_14030e510_cur* subList = (Struct_14030e510_cur*)item->subList;
-                        if (subList && (subList->next != nullptr || subList->poly != nullptr)) {
+                        clib::BSSimpleList<void *>* subList = (clib::BSSimpleList<void *>*)item->subList;
+                        if (subList && (subList->next != nullptr || subList->item != nullptr)) {
                             void* unkDb0 = g_pTESDataHandler->regionDataManager;
                             Struct_14030e510_vtbl* vtbl = (Struct_14030e510_vtbl*)*(void**)unkDb0;
                             TESRegionData* arg = TESRegionDataList_Find(item->dataList, 4);
                             Struct_14030e510_regionEntry* regionEntry = (Struct_14030e510_regionEntry*)((char* (*)(void*, void*))((const TESRegionDataManager_vtbl*)vtbl)->AsRegionDataMap)(unkDb0, arg);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                             if (regionEntry) {
-                                Struct_14030e510_cur* cur = (Struct_14030e510_cur*)item->subList;
+                                clib::BSSimpleList<void *>* cur = (clib::BSSimpleList<void *>*)item->subList;
                                 if (cur) {
                                     while (true) {
-                                        TESRegionPointList* poly = (TESRegionPointList*)cur->poly;
+                                        TESRegionPointList* poly = (TESRegionPointList*)cur->item;
                                         if (!poly) {
                                             goto next_item;
                                         }
                                         if (TESRegionPointList_IsInsideRegion((long long*)poly, (float*)&pt)) {
                                             break;
                                         }
-                                        cur = (Struct_14030e510_cur*)cur->next;
+                                        cur = cur->next;
                                         if (!cur) {
                                             goto next_item;
                                         }
@@ -190,7 +182,7 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
                         }
                     }
                 next_item:
-                    node = (Struct_14030e510_cur*)node->next;
+                    node = node->next;
                 } while (node);
             }
         }

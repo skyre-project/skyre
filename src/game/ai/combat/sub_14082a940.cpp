@@ -1,20 +1,13 @@
 // name: CombatController::ScoreAndSortCandidates  // src: GUESS (confidence: medium) (scores candidates via virtuals, binary-inserts sorted SortEntry records into scrap array)
 // sub_14082a940: scores and binary-insert-sorts candidate entries into a scrap array
 #include "types/CombatInventory.h"
+#include "msvc_std.h"
 #include "types/CombatInventoryItem.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
 struct CombatInventory;
 struct CombatInventoryItem;
-
-namespace {
-// Struct_14082a940_ctxPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14082a940_ctxPtr {
-    void* context;  // 00  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14082a940_ctxPtr) == 0x8, "Struct_14082a940_ctxPtr layout");
-}
 
 extern "C" bool CombatInventory_IsItemEquipped(CombatInventory* self, CombatInventoryItem* key_arg);  // 140824770
 extern "C" bool CombatInventory_CheckMinimumRange(CombatInventory* self, CombatInventoryItem* item);  // 140829cc0
@@ -73,7 +66,7 @@ struct BaseFunctor {
 
 extern "C" void sub_14082a940(SourceArray* source /* src: GUESS (medium) */,
                               ScrapArray* scrap /* src: GUESS (medium) */,
-                              Struct_14082a940_ctxPtr* ctxPtr /* src: GUESS (medium) */) {
+                              msvc::String* ctxPtr /* src: GUESS (medium) */) {
     unsigned req = source->count;  // src: GUESS (medium)
     if (!req)
         return;
@@ -98,7 +91,7 @@ extern "C" void sub_14082a940(SourceArray* source /* src: GUESS (medium) */,
     do {
         void** items = source->data;  // src: GUESS (high)
         CombatInventoryItem* item = (CombatInventoryItem*)(items[i]);  // src: GUESS (medium)
-        CombatInventory* ctx = (CombatInventory*)ctxPtr->context;  // src: GUESS (medium)
+        CombatInventory* ctx = (CombatInventory*)ctxPtr->heapChars;  // src: GUESS (medium)
 
         if (item->itemScore <= 0.0f || !CombatInventory_CheckMinimumRange(ctx, (CombatInventoryItem*)items[i]))
             continue;

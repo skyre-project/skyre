@@ -2,6 +2,7 @@
 // Layout: types/CombatCoverSearchResult.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatCoverSearchResult.cpp.
 #include "types/CombatCoverSearchResult.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/NiRefObject.h"
@@ -13,14 +14,6 @@ struct Struct_140814710_coverSearch {
     unsigned char lock[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140814710_coverSearch) == 0x88, "Struct_140814710_coverSearch layout");
-}
-namespace {
-// Struct_140814710_lockObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140814710_lockObj {
-    int ownerThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140814710_lockObj) == 0x8, "Struct_140814710_lockObj layout");
 }
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 
@@ -36,7 +29,7 @@ char CombatCoverSearchResult::GetResult(volatile long** refSlot /* src: GUESS (m
             oldRef->DeleteThis();
     }
     if (this->coverLocation) {
-        Struct_140814710_lockObj* lockGuard;  // src: GUESS (medium)
+        clib::BSSpinLock* lockGuard;  // src: GUESS (medium)
         // BSAutoLock<BSSpinLock> guard over the spin lock at unk10 + 0x80.
         BSAutoLock_BSSpinLock_ctor(&lockGuard, ((Struct_140814710_coverSearch*)this->coverSearch)->lock);
         NiRefObject* curRef = (NiRefObject*)*refSlot;  // src: GUESS (medium)
@@ -54,13 +47,13 @@ char CombatCoverSearchResult::GetResult(volatile long** refSlot /* src: GUESS (m
             if (_InterlockedExchangeAdd((volatile long*)&heldRef->_refCount, -1) == 1)
                 heldRef->DeleteThis();
         }
-        Struct_140814710_lockObj* lockObj = lockGuard;  // src: GUESS (medium)
+        clib::BSSpinLock* lockObj = lockGuard;  // src: GUESS (medium)
         if (lockObj) {
             // Spin lock release: owner must be the current thread; recursion count at +4.
             _mm_lfence();
-            if (*(volatile long*)&lockObj->ownerThread == (long)GetCurrentThreadId()) {
+            if (*(volatile long*)&lockObj->owningThread == (long)GetCurrentThreadId()) {
                 if (*(volatile long*)&lockObj->lockCount == 1) {
-                    lockObj->ownerThread = 0;
+                    lockObj->owningThread = 0;
                     _mm_mfence();
                     _InterlockedCompareExchange((volatile long*)&lockObj->lockCount, 0, 1);
                     return 1;

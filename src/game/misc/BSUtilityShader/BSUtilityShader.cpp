@@ -1,6 +1,7 @@
 // BSUtilityShader: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSUtilityShader.h
 #include "types/BSFadeNode.h"
+#include "types/NiAlphaProperty.h"
 #include "types/_nested.h"
 #include "types/BSShaderAccumulator.h"
 #include "types/BSLeafAnimNode.h"
@@ -202,18 +203,6 @@ struct Struct_1415673f0_v36 {
     unsigned char _pad_7D[0x3];
 };
 static_assert(sizeof(Struct_1415673f0_v36) == 0x80, "Struct_1415673f0_v36 layout");
-}
-
-namespace {
-// Struct_1415673f0_v68: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415673f0_v68 {
-    unsigned char _pad_0[0x30];
-    char flags;  // 30  src: GUESS (medium)
-    unsigned char _pad_31[0x1];
-    char alphaThreshold;  // 32  src: GUESS (medium)
-    unsigned char _pad_33[0x5];
-};
-static_assert(sizeof(Struct_1415673f0_v68) == 0x38, "Struct_1415673f0_v68 layout");
 }
 
 namespace {
@@ -1181,10 +1170,10 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
         ((Struct_1415673f0_dstBase_a*)dstBase)->leafFrequency[idx] = leafAnimNode ? leafAnimNode->leafFrequency : one;
     }
 
-    Struct_1415673f0_v68* alphaProperty = (Struct_1415673f0_v68*)BSRenderPass_GetAlphaProperty((char*)renderPass);
+    NiAlphaProperty* alphaProperty = (NiAlphaProperty*)BSRenderPass_GetAlphaProperty((char*)renderPass);
     if (pixelShaderState) {
         unsigned int flg = this->currentTechnique;  // src: GUESS (low)
-        if ((alphaProperty && (alphaProperty->flags & 1) != 0) || (int8_t)flg < 0 || (flg & 0x14000) == 0x10000) {
+        if ((alphaProperty && ((*(char*)&alphaProperty->alphaFlags) & 1) != 0) || (int8_t)flg < 0 || (flg & 0x14000) == 0x10000) {
             char* dst = (char*)pixelCBuffer->mappedMemory;  // src: GUESS (low)
             size_t idx40 = pixelShaderState->constantOffsets[constants::kAlphaTestRef];  // src: GUESS (low)
             if ((this->currentTechnique & 0x20000000) != 0) {
@@ -1204,7 +1193,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
             if (opacityBlock) {
                 ((Struct_1415673f0_dst_d*)(&((unsigned int*)dst)[idx40]))->alphaTestRef = (float)opacityBlock->alphaThreshold * kFloat_0p003921569;
             } else if (alphaProperty) {
-                if ((alphaProperty->flags & 1) != 0) {
+                if (((*(char*)&alphaProperty->alphaFlags) & 1) != 0) {
                     *(unsigned int*)&((Struct_1415673f0_dst_d*)(&((unsigned int*)dst)[idx40]))->alphaTestRef = 0x3f7efeff;
                 } else {
                     float scale = kFloat_0p003921569;  // src: GUESS (low)

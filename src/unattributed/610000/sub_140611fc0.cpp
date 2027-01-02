@@ -1,14 +1,6 @@
 // name: ProcessAndReleaseHandler  // src: GUESS (confidence: low) (latches flag at self+0x48, dispatches via handler vtable+0x10, then releases self+0x40 via vtable+0x)
 #include <windows.h>
-
-namespace {
-// Struct_140611fc0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140611fc0_slot {
-    unsigned char _pad_0[0x38];
-    long long impl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140611fc0_slot) == 0x40, "Struct_140611fc0_slot layout");
-}
+#include "types/std__function.h"
 
 namespace {
 // Struct_140611fc0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -37,7 +29,7 @@ extern "C" __int64 sub_140611fc0(Struct_140611fc0_self* self /* src: GUESS (medi
     }
     status = (*(__int64 (**)(__int64, int*, char*))(*(__int64*)handler + 0x10))(handler, &keyCopy, &flagCopy);
     __int64 current = self->handler;  // src: GUESS (medium)
-    Struct_140611fc0_slot* slot = (Struct_140611fc0_slot*)&self->functorStorage;  // src: GUESS (medium)
+    std__function* slot = (std__function*)&self->functorStorage;  // src: GUESS (medium)
     if (current) {
         // Second argument is 1 when current is not the slot address, else 0.
         status = (*(__int64 (**)(__int64, __int64))(*(__int64*)current + 0x20))(current, (__int64)(unsigned char)(current != (__int64)slot));

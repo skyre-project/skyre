@@ -2,6 +2,8 @@
 // sub_1409c91e0: notifies all registered listeners in the array with a boolean Variant and clears the array.
 #include "script_arguments.h"
 #include "types/BSScript__IVirtualMachine.h"
+#include "types/_nested.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"
@@ -17,15 +19,6 @@ static_assert(sizeof(Struct_1409c91e0_entries) == 0x18, "Struct_1409c91e0_entrie
 }
 
 namespace {
-// Struct_1409c91e0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409c91e0_obj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c91e0_obj) == 0x10, "Struct_1409c91e0_obj layout");
-}
-
-namespace {
 // Struct_1409c91e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c91e0_self {
     unsigned char _pad_0[0x8];
@@ -35,17 +28,6 @@ struct Struct_1409c91e0_self {
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1409c91e0_self) == 0x20, "Struct_1409c91e0_self layout");
-}
-
-namespace {
-// Struct_1409c91e0_listenerArr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409c91e0_listenerArr {
-    void* entries;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    unsigned int entryCount;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1409c91e0_listenerArr) == 0x18, "Struct_1409c91e0_listenerArr layout");
 }
 
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
@@ -68,18 +50,18 @@ extern "C" void sub_1409c91e0(Struct_1409c91e0_self* self /* src: GUESS (medium)
         vm->ReturnFromLatent(listeners[idx].arg, &script::Returned<bool>::Pack(flag));
     }
     // release the listener entries and clear the array
-    Struct_1409c91e0_listenerArr* listenerArr = (Struct_1409c91e0_listenerArr*)&self->listeners;  // src: GUESS (medium)
-    Struct_1409c91e0_entries* entries = (Struct_1409c91e0_entries*)listenerArr->entries;  // src: GUESS (medium)
+    clib::BSTArray<void>* listenerArr = (clib::BSTArray<void>*)&self->listeners;  // src: GUESS (medium)
+    Struct_1409c91e0_entries* entries = (Struct_1409c91e0_entries*)listenerArr->data;  // src: GUESS (medium)
     if (entries) {
-        unsigned entryCount = listenerArr->entryCount;  // src: GUESS (medium)
+        unsigned entryCount = listenerArr->size;  // src: GUESS (medium)
         if (entryCount) {
             void** entryPtr = (void**)&entries->callback;  // src: GUESS (medium)
             u64 remaining = entryCount;  // src: GUESS (low)
             do {
-                Struct_1409c91e0_obj* obj = (Struct_1409c91e0_obj*)*entryPtr;  // src: GUESS (medium)
+                CountedObject* obj = (CountedObject*)*entryPtr;  // src: GUESS (medium)
                 if (obj) {
                     // refcount release; the last reference runs the object's destructor slot
-                    if (_InterlockedExchangeAdd((volatile long*)obj->refCount, -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                         ((PolymorphicObject*)obj)->DeletingDtor(1);
                 }
                 entryPtr += 3;
@@ -87,6 +69,6 @@ extern "C" void sub_1409c91e0(Struct_1409c91e0_self* self /* src: GUESS (medium)
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate(listenerArr);
-        listenerArr->entryCount = 0;
+        listenerArr->size = 0;
     }
 }

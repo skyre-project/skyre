@@ -5,15 +5,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140aad4d0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140aad4d0_a1_2 {
-    unsigned char _pad_0[0x10];
-    unsigned char inlineStorage[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140aad4d0_a1_2) == 0x18, "Struct_140aad4d0_a1_2 layout");
-}
-
-namespace {
 // Struct_140aad4d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aad4d0_a1 {
     void* unk00;                        // 00
@@ -30,7 +21,7 @@ extern "C" char DAT_1420bce00[];
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char* sub_140aad4d0(hkStringBuf* self, const char* source /* src: FO4_PDB */, int length) {
     long long savedLength = length;
-    self->string.data = ((Struct_140aad4d0_a1_2*)self)->inlineStorage;
+    self->string.data = self->string.storage;
     self->string.size = 0;
     self->string.capacityAndFlags = 0x80000080u;
     int size = length + 1;

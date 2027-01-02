@@ -2,6 +2,7 @@
 // sub_140e20eb0: computes a hash of a shape: first two counts the shape reports, then for every path the style data,
 // the (optionally scaled) start point and all line/curve edge deltas, using the h = h*33 ^ byte hash from the end of each block.
 #include <cstddef>
+#include "types/GFxConstShapeNoStyles.h"
 
 namespace {
 // Struct_140e20eb0_iterator: the path iterator this function builds on its stack; src: SHAPE (fields as used here; constructed by sub_140e24b00)
@@ -36,18 +37,13 @@ static_assert(offsetof(Struct_140e20eb0_iterator, lineDx) == 0x78, "line");
 static_assert(offsetof(Struct_140e20eb0_iterator, scale) == 0x80, "scale");
 static_assert(offsetof(Struct_140e20eb0_iterator, scaleFlag) == 0x84, "scaleFlag");
 
-// Struct_140e20eb0_shape: the shape object; only its vtable is used; src: SHAPE
-struct Struct_140e20eb0_shape {
-    void** vtbl;  // 00
-};
-static_assert(sizeof(Struct_140e20eb0_shape) == 0x8, "Struct_140e20eb0_shape layout");
 }
 
-extern "C" void GFxSwfPathData_PathsIterator_ctor(Struct_140e20eb0_iterator* iterator, Struct_140e20eb0_shape* shape);  // 140e24b00
+extern "C" void GFxSwfPathData_PathsIterator_ctor(Struct_140e20eb0_iterator* iterator, GFxConstShapeNoStyles* shape);  // 140e24b00
 extern "C" void GFxSwfPathData_PathsIterator_ReadNext(Struct_140e20eb0_iterator* iterator);  // 140e2a5f0
 
 namespace {
-typedef void (*GetCountsFn)(Struct_140e20eb0_shape* self, unsigned int* first, unsigned int* second);
+typedef void (*GetCountsFn)(GFxConstShapeNoStyles* self, unsigned int* first, unsigned int* second);
 
 // Scaleform SDBM_Hash: walks the block from its end, h = h*33 ^ byte
 static __forceinline unsigned int HashBytes(const void* data, unsigned int size, unsigned int seed) {
@@ -61,10 +57,10 @@ static __forceinline unsigned int HashBytes(const void* data, unsigned int size,
 }
 }
 
-extern "C" unsigned int sub_140e20eb0(Struct_140e20eb0_shape* shape /* src: GUESS (high) */) {
+extern "C" unsigned int sub_140e20eb0(GFxConstShapeNoStyles* shape /* src: GUESS (high) */) {
     unsigned int firstCount = 0;  // src: GUESS (confidence: low)
     unsigned int secondCount = 0;  // src: GUESS (confidence: low)
-    ((GetCountsFn)shape->vtbl[0x88 / 8])(shape, &firstCount, &secondCount);
+    ((GetCountsFn)((void **)shape->vtbl)[0x88 / 8])(shape, &firstCount, &secondCount);
 
     unsigned int hash = HashBytes(&firstCount, 4, 5381);
     hash = HashBytes(&secondCount, 4, hash);

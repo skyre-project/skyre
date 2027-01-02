@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dd71a0: per-node dispatch over a1's 0x60-byte record table, with cookie-guarded locals and a final ref release.
 #include "types/GRenderer.h"
+#include "types/GFxMovieRoot.h"
+#include "engine_views.h"
 #include "types/GFxRenderConfig.h"
 #include "types/GFxDisplayContext.h"
 #include "types/GFxButtonCharacter.h"
@@ -9,14 +11,6 @@
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
-
-namespace {
-// Struct_140dd71a0_heldState: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140dd71a0_heldState {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140dd71a0_result: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -65,15 +59,6 @@ static_assert(sizeof(Struct_140dd71a0_v15) == 0x38, "Struct_140dd71a0_v15 layout
 }
 
 namespace {
-// Struct_140dd71a0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd71a0_v5 {
-    unsigned char _pad_0[0x168];
-    Struct_140dd71a0_unk168* pRenderConfig;  // 168  src: GUESS (low) (field of GFxMovieRoot)
-};
-static_assert(sizeof(Struct_140dd71a0_v5) == 0x170, "Struct_140dd71a0_v5 layout");
-}
-
-namespace {
 // Struct_140dd71a0_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd71a0_v13 {
     unsigned char _pad_0[0x5C];
@@ -94,7 +79,7 @@ extern "C" void GFxDisplayContext_EndFilters(GFxDisplayContext* displayContext, 
 
 extern "C" long long sub_140dd71a0(GFxButtonCharacter* self, GFxDisplayContext* object /* src: GUESS (low) */) {
     long long result;
-    Struct_140dd71a0_v5* curResult;
+    GFxMovieRoot* curResult;
     unsigned int index;
     long long renderer;
     Struct_140dd71a0_v10* unk110;
@@ -139,7 +124,7 @@ extern "C" long long sub_140dd71a0(GFxButtonCharacter* self, GFxDisplayContext* 
         unkB8 = (int64_t)object->pResourceBinding;
         *(int64_t*)&object->pResourceBinding = ((Struct_140dd71a0_unkC8*)self->bindingDef)->movieDef + 0x30;
         result = ((long long (*)(void*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
-        curResult = (Struct_140dd71a0_v5*)result;
+        curResult = (GFxMovieRoot*)result;
         if (result) {
             index = 0;
             // crash3: retail `mov rcx,[r15+0x68]; mov r12,[rcx+0x18]` -- ONE dereference (was *(*(a2+0x68))+0x18, which
@@ -161,7 +146,7 @@ extern "C" long long sub_140dd71a0(GFxButtonCharacter* self, GFxDisplayContext* 
             GFxMatrix2D_SetIdentity((char*)pmatrix);
             NiMatrix4_SetIdentity(pmatrix3D);
             unk110 = (Struct_140dd71a0_v10*)self->buttonDef;
-            usesFilters = (curResult->pRenderConfig->unk2C & 0x20) != 0;
+            usesFilters = (((Struct_140dd71a0_unk168 *)curResult->pRenderConfig)->unk2C & 0x20) != 0;
             if (unk110->recordCount) {
                 curIndex = 0;
                 for (;;) {
@@ -212,7 +197,7 @@ extern "C" long long sub_140dd71a0(GFxButtonCharacter* self, GFxDisplayContext* 
             GFxDisplayContext_PostDisplay(object, (char*)oldXform);
             result = ((long long (*)(void*))((const GFxButtonCharacter_vtbl*)self->__vftable)->DoDisplayCallback)(self);
             if (heldState) {
-                result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_140dd71a0_heldState*)heldState)->refCount[0], -1);
+                result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)heldState)->refCount)[0], -1);
                 if ((int)result == 1) {
                     if (heldState)
                         return (*(long long (**)(void*, long long))(*(char**)heldState))((void*)heldState, 1);

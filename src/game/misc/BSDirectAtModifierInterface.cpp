@@ -1,6 +1,7 @@
 // BSDirectAtModifierInterface: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSDirectAtModifierInterface.h
 #include "types/NiRefObject.h"
+#include "types/hkbCharacter.h"
 #include "types/Actor.h"
 #include "types/NiNode.h"
 #include "types/NiAVObject.h"
@@ -20,14 +21,6 @@ struct Struct_ReleaseRef_a0_8 {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x8];  // +20
     unsigned char unk28[0x8];  // 28
-};
-}
-
-namespace {
-// Struct_1407db5e0_actorRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407db5e0_actorRef {
-    unsigned char _pad_0[0x58];
-    char* behaviorGraph;  // 58  src: GUESS (low)
 };
 }
 
@@ -93,7 +86,7 @@ BSDirectAtModifierInterface* BSDirectAtModifierInterface::Construct() {
 // object's own position (+0x54), adjusted for the player (dialogue target / camera-relative aim).
 void BSDirectAtModifierInterface::GetTargetInfoImpl(void** actorRef /* src: GUESS (medium) */, char* outFound /* src: GUESS (medium) */, float* outPoint /* src: GUESS (medium) */, int mode /* src: GUESS (high) */) {
     SKD_FN(1407db5e0);
-    Actor* target = (Actor*)((Struct_1407db5e0_actorRef*)(*actorRef))->behaviorGraph;  // src: GUESS (medium)
+    Actor* target = (Actor*)((hkbCharacter*)(*actorRef))->behaviorGraph;  // src: GUESS (medium)
     if (!target) return;
     target = (Actor*)((Struct_1407db5e0_target*)target)->graphHolder;
     if (!target) return;

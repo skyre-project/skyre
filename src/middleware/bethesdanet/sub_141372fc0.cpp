@@ -1,26 +1,10 @@
 // name: bnet::Mods::PurchaseRequest::PurchaseRequest_141372fc0  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141afa7b8 and stores the arguments; class from the error texts of its answer handler)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "bnet_request_object.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "global_names.h"
 
-namespace {
-// Struct_141372fc0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141372fc0_c {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141372fc0_c) == 0xC, "Struct_141372fc0_c layout");
-}
-
-namespace {
-// Struct_141372fc0_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141372fc0_d {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141372fc0_d) == 0xC, "Struct_141372fc0_d layout");
-}
 // sub_141372fc0: builds the /ugcmods/v2/purchase JSON request object, sets headers and body, releases a2[1].
 extern "C" char DAT_141afa448[];
 extern "C" char DAT_141afa730[];
@@ -68,10 +52,10 @@ extern "C" char* sub_141372fc0(bnet::JsonRequest* self, void** account /* src: G
 
     tokenSession[0] = 0;
     tokenSession[1] = 0;
-    Struct_141372fc0_c* c = (Struct_141372fc0_c*)account[1];
+    CountedObject* c = (CountedObject*)account[1];
     if (c) {
         _InterlockedIncrement((volatile long*)&c->refCount);
-        c = (Struct_141372fc0_c*)account[1];
+        c = (CountedObject*)account[1];
     }
     tokenSession[0] = account[0];
     tokenSession[1] = c;
@@ -82,10 +66,10 @@ extern "C" char* sub_141372fc0(bnet::JsonRequest* self, void** account /* src: G
 
     userSession[0] = 0;
     userSession[1] = 0;
-    Struct_141372fc0_d* d = (Struct_141372fc0_d*)account[1];
+    CountedObject* d = (CountedObject*)account[1];
     if (d) {
         _InterlockedIncrement((volatile long*)&d->refCount);
-        d = (Struct_141372fc0_d*)account[1];
+        d = (CountedObject*)account[1];
     }
     userSession[0] = account[0];
     userSession[1] = d;

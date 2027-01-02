@@ -71,28 +71,6 @@ static_assert(sizeof(Struct_140545f80_grpCur_2) == 0x18, "Struct_140545f80_grpCu
 }
 
 namespace {
-// Struct_140545f80_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140545f80_elem {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140545f80_elem) == 0x18, "Struct_140545f80_elem layout");
-}
-
-namespace {
-// Struct_140545f80_grp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140545f80_grp {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140545f80_grp) == 0x18, "Struct_140545f80_grp layout");
-}
-
-namespace {
 // Struct_140545f80_grpCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140545f80_grpCur {
     void* entries;  // 00  src: GUESS (medium)
@@ -282,9 +260,9 @@ extern "C" void sub_140545f80(Struct_140545f80_a1* table /* src: GUESS (medium) 
             IdData((Struct_140545f80_IdData_a1*)table)[k] = *(unsigned*)&((Struct_140545f80_data_el_b*)s.data)[k].recordId;
             char* g = GroupData((Struct_140545f80_GroupData_a1*)table);  // src: GUESS (medium)
             unsigned cnt = *(unsigned*)&((Struct_140545f80_data_el_b*)s.data)[k].count;  // src: GUESS (medium)
-            Struct_140545f80_elem* elem = (Struct_140545f80_elem*)&((Struct_140545f80_140545f80_el*)g)[k];  // src: GUESS (medium)
+            clib::BSTArray<void>* elem = (clib::BSTArray<void>*)&((Struct_140545f80_140545f80_el*)g)[k];  // src: GUESS (medium)
             Functor f = {vtbl_1417e16e8, (char*)elem};  // src: GUESS (medium)
-            BSTArrayBase_SetAllocSize((unsigned*)&elem->count, &f, elem->capacity, cnt, 4);
+            BSTArrayBase_SetAllocSize((unsigned*)&elem->size, &f, elem->capacity, cnt, 4);
             f.vt = vtbl_1417e1408;
             k = (unsigned)(k + 1);
         } while ((unsigned)k < s.size);
@@ -305,9 +283,9 @@ extern "C" void sub_140545f80(Struct_140545f80_a1* table /* src: GUESS (medium) 
         }
         unsigned recValue = *recPtr;  // src: GUESS (medium)
         char* g = GroupData((Struct_140545f80_GroupData_a1*)table);  // src: GUESS (medium)
-        Struct_140545f80_grp* grp = (Struct_140545f80_grp*)&((Struct_140545f80_140545f80_el*)g)[slot];  // src: GUESS (medium)
+        clib::BSTArray<void>* grp = (clib::BSTArray<void>*)&((Struct_140545f80_140545f80_el*)g)[slot];  // src: GUESS (medium)
         Functor f = {vtbl_1417e16e8, (char*)grp};  // src: GUESS (medium)
-        unsigned pos = BSTArrayBase_AddUninitialized((unsigned*)&grp->count, &f, grp->capacity, 4);  // src: GUESS (medium)
+        unsigned pos = BSTArrayBase_AddUninitialized((unsigned*)&grp->size, &f, grp->capacity, 4);  // src: GUESS (medium)
         f.vt = vtbl_1417e1408;
         ((unsigned*)(*(char**)grp))[pos] = recValue;
     }

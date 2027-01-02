@@ -1,6 +1,8 @@
 // Clouds: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Clouds.h
 #include "types/NiProperty.h"
+#include "types/NiAVObject.h"
+#include "engine_views.h"
 #include "types/BSSkyShaderProperty.h"
 #include "ref_release.h"
 #include "types/TESTexture.h"
@@ -33,14 +35,6 @@ namespace {
 // Struct_DBEntryPtr_mgr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_DBEntryPtr_mgr_el {
     unsigned char unk00[0x18];  // 00
-};
-}
-
-namespace {
-// Struct_14040c220_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14040c220_i {
-    unsigned char _pad_0[0x128];
-    char* shaderProperty;  // 128  src: GUESS (medium)
 };
 }
 
@@ -99,14 +93,6 @@ struct Struct_14040c220_slotPtr {
 }
 
 namespace {
-// Struct_14040c220_x200: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14040c220_x200 {
-    unsigned char _pad_0[0xF4];
-    unsigned int nodeFlags;  // F4  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_14040bc90_DBEntryPtr_lock: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14040bc90_DBEntryPtr_lock {
     unsigned char _pad_0[0x10];
@@ -125,15 +111,6 @@ static_assert(sizeof(Struct_14040bc90_DBEntryPtr_mgr) == 0x22C, "Struct_14040bc9
 }
 
 namespace {
-// Struct_14040bfd0_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14040bfd0_newObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14040bfd0_newObj) == 0xC, "Struct_14040bfd0_newObj layout");
-}
-
-namespace {
 // Struct_14040c220_prop2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040c220_prop2 {
     unsigned char _pad_0[0x88];
@@ -143,13 +120,10 @@ static_assert(sizeof(Struct_14040c220_prop2) == 0x8C, "Struct_14040c220_prop2 la
 }
 
 namespace {
-struct Struct_14040bfd0_root;
-}
-namespace {
 // Struct_14040bfd0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040bfd0_p {
     unsigned char _pad_0[0x28];
-    Struct_14040bfd0_root* rootNode;  // 28  src: GUESS (medium)
+    NiNode* rootNode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040bfd0_p) == 0x30, "Struct_14040bfd0_p layout");
 }
@@ -198,26 +172,6 @@ struct Struct_14040bfd0_geom {
 static_assert(sizeof(Struct_14040bfd0_geom) == 0x130, "Struct_14040bfd0_geom layout");
 }
 
-namespace {
-// Struct_14040bfd0_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14040bfd0_root {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x4];
-    unsigned short numChildren;  // 124  src: GUESS (low)
-    unsigned char _pad_126[0x2];
-};
-static_assert(sizeof(Struct_14040bfd0_root) == 0x128, "Struct_14040bfd0_root layout");
-}
-
-namespace {
-// Struct_14040c220_targetNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14040c220_targetNode {
-    unsigned char _pad_0[0xF4];
-    unsigned int nodeFlags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14040c220_targetNode) == 0xF8, "Struct_14040c220_targetNode layout");
-}
 extern "C" void BSTSmartPointer_Release_4da80(char* a);  // 14024da80
 extern "C" void sub_14040d220(void* p);
 extern "C" void sub_14040d230(void* p);
@@ -454,25 +408,25 @@ void Clouds::Init(NiNode* parentNode /* src: GUESS (medium) */) {
     if (BSModelDB_Demand_c8fe0("Meshes\\Sky\\Clouds.nif",
                                (long long)&dbEntry.p,
                                (long long)&args) == 0) {
-        Struct_14040bfd0_root* root = ((Struct_14040bfd0_p*)dbEntry.p)->rootNode;  // src: GUESS (medium) loaded scene root
+        NiNode* root = ((Struct_14040bfd0_p*)dbEntry.p)->rootNode;  // src: GUESS (medium) loaded scene root
         parentNode->AttachChild(this->root, true);
 
         int count = 0;  // src: GUESS (high) attached layer count, clamped to 32 below
-        uint16_t numChildren = root->numChildren;  // src: GUESS (medium) child count of root
+        uint16_t numChildren = root->children.size;  // src: GUESS (medium) child count of root
         if (numChildren != 0) {
             s64 added = 0;  // src: GUESS (medium) layers added so far
             ptrdiff_t i = 0;  // src: GUESS (high) loop index over root children
             char** slot = (char**)this->clouds;  // src: GUESS (medium) current cloud layer slot
             do {
-                NiObject* child = ((NiObject**)root->children)[i];  // src: GUESS (low) child object
+                NiObject* child = ((NiObject**)root->children.data)[i];  // src: GUESS (low) child object
                 if (child->AsGeometry() != nullptr) {
-                    NiObject* child2 = ((NiObject**)root->children)[i];  // src: GUESS (low) child object
+                    NiObject* child2 = ((NiObject**)root->children.data)[i];  // src: GUESS (low) child object
                     BSGeometry* geom = child2->AsGeometry();  // src: GUESS (low) geometry of child
                     NiObject* prop = (NiObject*)geom->shaderProperty;  // src: GUESS (low) geometry property
                     if (prop != nullptr) {
                         Opaque_14040bfd0_rtti* rtti = (Opaque_14040bfd0_rtti*)prop->GetRTTI();  // src: GUESS (low) runtime type of property
                         if (rtti == (void*)BSSkyShaderProperty_ms_RTTI) {
-                            Struct_14040bfd0_newObj* newObj = (Struct_14040bfd0_newObj*)((char**)root->children)[i];  // src: GUESS (medium) matching cloud layer
+                            CountedObject* newObj = (CountedObject*)((char**)root->children.data)[i];  // src: GUESS (medium) matching cloud layer
                             NiRefObject* oldObj = (NiRefObject*)*slot;  // src: GUESS (medium) previously held layer
                             if ((char*)oldObj != (char*)newObj) {
                                 if (newObj != nullptr)
@@ -529,7 +483,7 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float frameTime /* src: GU
                 if (prop) {
                     Opaque_14040c220_rtti* rtti = (Opaque_14040c220_rtti*)((NiProperty*)prop)->GetRTTI();
                     if (rtti == (void*)BSSkyShaderProperty_ms_RTTI) {
-                        Struct_14040c220_prop2* prop2 = (Struct_14040c220_prop2*)((Struct_14040c220_i*)(((char**)(&this->clouds[0]))[(int64_t)i]))->shaderProperty;
+                        Struct_14040c220_prop2* prop2 = (Struct_14040c220_prop2*)((BSGeometry*)(((char**)(&this->clouds[0]))[(int64_t)i]))->shaderProperty;
                         if (prop2) {
                             float x = ((Struct_14040c220_colors_el*)(&this->colors[0]))[(int64_t)i].red;
                             float y = ((Struct_14040c220_green_el*)(&this->colors[0].green))[(int64_t)i].green;
@@ -683,7 +637,7 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float frameTime /* src: GU
                         if (*slotPtr) {
                             AssignRef((volatile signed __int32**)&((BSSkyShaderProperty*)prop)->pBaseTexture, g_pNiSourceTexture_11);
                             AssignRef((volatile signed __int32**)&((BSSkyShaderProperty*)prop)->pBlendTexture, *slotPtr);
-                            ((Struct_14040c220_x200*)(((Struct_14040c220_slotPtr_b*)slotPtr)[-1].cloudNode))->nodeFlags &= ~1u;
+                            ((NiAVObject*)(((Struct_14040c220_slotPtr_b*)slotPtr)[-1].cloudNode))->flags &= ~1u;
                             prop->unk34 = 0x7FFFFFFF;
                         }
                     }
@@ -714,11 +668,11 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float frameTime /* src: GU
                             ReleaseRef(cur);
                         }
                         AssignRef((volatile signed __int32**)&((BSSkyShaderProperty*)prop)->pBlendTexture, g_pNiSourceTexture_11);
-                        Struct_14040c220_targetNode* targetNode = (Struct_14040c220_targetNode*)((Struct_14040c220_slotPtr*)slotPtr)[-1].cloudNode;
+                        NiAVObject* targetNode = (NiAVObject*)((Struct_14040c220_slotPtr*)slotPtr)[-1].cloudNode;
                         if ((weather->cloudLayerDisabledBits & mask) != 0)
-                            targetNode->nodeFlags |= 1u;
+                            targetNode->flags |= 1u;
                         else
-                            targetNode->nodeFlags &= ~1u;
+                            targetNode->flags &= ~1u;
                         *(uint32_t*)&prop->blendWeight = 0;
                         prop->unk34 = 0x7FFFFFFF;
                     }

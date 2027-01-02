@@ -5,6 +5,7 @@
 #include "module_tls.h"
 #include "polymorphic_object.h"
 #include "types/hkMemoryRouter.h"
+#include "engine_views.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/hkMemoryAllocator.h"
 #include "types/ahkpCharacterProxy.h"
@@ -25,14 +26,6 @@
 #include "types/hkReferencedObject.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1410deca0_refCounter: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1410deca0_refCounter {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1410de750_cinfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -78,15 +71,6 @@ struct Struct_1410de5d0_ctrl;
 
 // Opaque_1410de990_coreChild: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410de990_coreChild;
-
-namespace {
-// Struct_1410de3e0_linkedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410de3e0_linkedObj {
-    unsigned char _pad_0[0x10];
-    unsigned long long referencedObject;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410de3e0_linkedObj) == 0x18, "Struct_1410de3e0_linkedObj layout");
-}
 
 namespace {
 // Struct_1410de5d0_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -200,14 +184,14 @@ void bhkCharacterProxy::LoadBinary_1410de370(NiStream* stream) {
 // Stream loader helper that resolves a linked object field and chains to sub_141082780
 void bhkCharacterProxy::LinkObject(NiStream* stream) {
     SKD_FN(1410de3e0);
-    Struct_1410de3e0_linkedObj* linkedObj = (Struct_1410de3e0_linkedObj*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (low)
+    bhkRefObject* linkedObj = (bhkRefObject*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (low)
     char scratch;  // src: GUESS (low)
     // Slot 0x2F is unnamed in the header; the call passes a scratch buffer and expects a char* back.
     char* slotResult = (char*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (low)
     // slotResult points at a field 0x38 past the target; 0x58 is the fallback offset when it is null.
     char* fieldDst = slotResult ? (slotResult - 0x38) : reinterpret_cast<char*>(0x58ULL);  // src: GUESS (low)
     if (linkedObj) {
-        *reinterpret_cast<uint64_t*>(fieldDst) = linkedObj->referencedObject;
+        *reinterpret_cast<uint64_t*>(fieldDst) = (unsigned long long)linkedObj->referencedObject;
     }
     bhkSerializable_LinkObject(this);
 }
@@ -428,7 +412,7 @@ void bhkCharacterProxy::AdjustRefCount(char increment /* src: GUESS (low) */) {
             if (worldObj) {
                 char* refCounter = (char*)worldObj->userData;  // src: GUESS (medium) (refcount block pointed to by userData)
                 if (refCounter)
-                    _InterlockedIncrement((volatile long*)&((Struct_1410deca0_refCounter*)refCounter)->refCount[0]);
+                    _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)refCounter)->refCount)[0]);
             }
         }
     } else {

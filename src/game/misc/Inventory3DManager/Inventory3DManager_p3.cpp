@@ -2,6 +2,7 @@
 // Layout: types/Inventory3DManager.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with Inventory3DManager.cpp.
 #include "types/NiAVObject.h"
+#include "types/NiUpdateData.h"
 #include "types/NiExtraData.h"
 #include "types/Inventory3DManager.h"
 #include <math.h>
@@ -16,8 +17,6 @@ struct Struct_14093e9d0_child {
 static_assert(sizeof(Struct_14093e9d0_child) == 0x1C, "Struct_14093e9d0_child layout");
 }
 
-// Opaque_14093e9d0_out: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14093e9d0_out;
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
 extern "C" NiExtraData* NiObjectNET_GetExtraData(char* self, long long* keyPtr);  // 140eeae90
 extern "C" char DAT_14332fe68[];
@@ -49,7 +48,7 @@ void Inventory3DManager::UpdateModelTransform(float** objPtr /* src: GUESS (medi
         extent = extent * (kFloat_1p777778 / aspect);
     float* obj = *objPtr;  // src: GUESS (medium)
     obj[0x1E] = fabsf(extent);
-    Opaque_14093e9d0_out* out = 0;  // src: GUESS (low)
+    NiUpdateData* out = 0;  // src: GUESS (low)
     // NiAVObject::Update on the object, with out receiving the result
     NiAVObject_Update((void**)*objPtr, &out);
     obj = *objPtr;

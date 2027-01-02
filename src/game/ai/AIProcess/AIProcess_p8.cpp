@@ -89,14 +89,6 @@ struct Struct_1406f1190_x1b8 {
 }
 
 namespace {
-// Struct_14070d050_cachedEntry: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14070d050_cachedEntry {
-    unsigned char _pad_0[0x1A];
-    signed char formType;  // 1A  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140721c50_a3: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140721c50_a3 {
     unsigned char _pad_0[0x8];
@@ -278,14 +270,6 @@ namespace {
 extern "C" char DAT_1419ba670[];
 extern "C" Actor* BGSLoadFormData_GetActor(void*);  // 140637520
 extern "C" void bhkCharacterController_SetBumperEnabled(bhkCharacterController*, unsigned char);  // 141064810
-namespace {
-// Struct_14072ef10_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14072ef10_head {
-    long long item;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14072ef10_head) == 0x10, "Struct_14072ef10_head layout");
-}
 extern "C" bool Actor_IsinDialogue(Actor*);  // 1406a15e0
 extern "C" unsigned char Actor_IsAlarmed(Actor*);  // 140681d60
 extern "C" bool Actor_IsRunningRunOnce(void*);  // 140696a40
@@ -633,7 +617,7 @@ bool AIProcess::CheckforNewPackage_High(Actor* actor /* src: GUESS (medium) */, 
             if (subFlagBit21 != 0 && subAfter != 0 && ((subAfter->flags >> 0x15) & 1) == 0) {
                 long long* cachedEntry = (long long*)Actor_GetBestWeapon(actor, 5);  // src: GUESS (medium)
                 if (cachedEntry != 0) {
-                    if (*cachedEntry != 0 && ((Struct_14070d050_cachedEntry*)(*cachedEntry))->formType == 0x29 && ItemChange_GetWorn((InventoryEntryData*)cachedEntry) == 0)
+                    if (*cachedEntry != 0 && ((TESForm*)(*cachedEntry))->formType == 0x29 && ItemChange_GetWorn((InventoryEntryData*)cachedEntry) == 0)
                         ActorEquipManager_EquipObject_dc220(ActorEquipManager_pInstance, actor, cachedEntry, 1, 0);
                     InventoryEntryData_dtor(cachedEntry);
                     operator_delete_sized(cachedEntry, 0x18);
@@ -851,24 +835,24 @@ bool AIProcess::CheckforNewPackage_MiddleHigh(Actor* obj, char flag) {
         AIProcess_SetCurrentActionComplete((AIProcess*)P, 0);
         AIProcess_SetPackageIdleDone((AIProcess*)P, 0);
         AIProcess_SetTargetActivated(P, 0);
-        Struct_14072ef10_head* head = (Struct_14072ef10_head*)((long long*)P + 0xc);  // src: GUESS (low) (list head at P+0x60)
+        clib::BSSimpleList<void *>* head = (clib::BSSimpleList<void *>*)((long long*)P + 0xc);  // src: GUESS (low) (list head at P+0x60)
         // Drain the pending list at P+0x60.
         while (P->objects.next != 0 || head->item != 0) {
-            long long v = head->item;  // src: GUESS (low) (current list entry)
+            long long v = (long long)head->item;  // src: GUESS (low) (current list entry)
             if (v != 0) {
                 operator_delete_sized((void*)v, 0x28);
                 Struct_14072ef10* nextEntry = (Struct_14072ef10*)(long long)((AIProcess*)P)->objects.next;  // src: GUESS (low) (next node)
                 if (nextEntry != 0 || head->item != 0) {
-                    Struct_14072ef10_head* prev = head;  // src: GUESS (low) (previous node while unlinking)
-                    Struct_14072ef10_head* cur = head;  // src: GUESS (low) (node being compared)
+                    clib::BSSimpleList<void *>* prev = head;  // src: GUESS (low) (previous node while unlinking)
+                    clib::BSSimpleList<void *>* cur = head;  // src: GUESS (low) (node being compared)
                     while (cur != 0) {
-                        if (cur->item == v) {
+                        if ((long long)cur->item == v) {
                             if (cur == head) {
                                 if (nextEntry == 0) {
                                     head->item = 0;
                                 } else {
                                     P->objects.next = (clib::BSSimpleList<ObjectstoAcquire*>*)nextEntry->unk08;
-                                    head->item = nextEntry->unk00;
+                                    head->item = (void *)nextEntry->unk00;
                                     nextEntry->unk08 = 0;
                                     BSSimpleList_delete_35990(nextEntry, 1);
                                 }
@@ -880,7 +864,7 @@ bool AIProcess::CheckforNewPackage_MiddleHigh(Actor* obj, char flag) {
                             break;
                         }
                         prev = cur;
-                        cur = (Struct_14072ef10_head*)cur->next;
+                        cur = cur->next;
                     }
                 }
             }

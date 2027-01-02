@@ -9,6 +9,7 @@
 // -1), reads its two extents (sub_140e4de60 / sub_140e4dea0), then tears the temporaries down.
 // No C++ EH frame in retail -- all releases are explicit.
 #include "types/GMemoryHeap.h"
+#include "types/GFxTextDocView.h"
 #include "types/Struct_141181360.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -16,8 +17,6 @@
 // Opaque_141182970_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141182970_owner;
 
-// Opaque_141182bc0_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141182bc0_obj;
 extern "C" {
 extern void** DAT_143275ae0;
 void GFxDrawTextManager_CheckFontStatesChange(void* self);
@@ -114,7 +113,7 @@ extern "C" float* sub_141182bc0(Struct_141181360* self /* src: GUESS (high) */,
     tc.w28 = styleBlock->w28;
     tc.w2c = styleBlock->w2c;
     tc.w30 = styleBlock->w30;
-    Opaque_141182bc0_obj* obj = (Opaque_141182bc0_obj*)GFxDrawTextManager_CreateTempDoc(self, &tc, &ta, &tb, scale * 20.0f, 0.0f);  // src: GUESS (medium) layout object
+    GFxTextDocView* obj = (GFxTextDocView*)GFxDrawTextManager_CreateTempDoc(self, &tc, &ta, &tb, scale * 20.0f, 0.0f);  // src: GUESS (medium) layout object
     _ReadWriteBarrier();
     // Clears the b21/b22 flag pair in the copied style before layout prep.
     *(unsigned short*)&tc.b21 = 0;

@@ -1,6 +1,8 @@
 // CombatBehaviorSearchCenter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorSearchCenter.h
 #include "types/CombatBehaviorSearchCenter.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorController.h"
 #include "types/CombatThreadContext.h"
 #include "types/CombatSearchLocation.h"
 #include "types/Actor.h"
@@ -13,38 +15,12 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
 namespace {
-// Struct_1408c7f50_unk158_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c7f50_unk158_2 {
-    unsigned char _pad_0[0x20];
-    void* combatController;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c7f50_unk158_2) == 0x28, "Struct_1408c7f50_unk158_2 layout");
-}
-namespace {
 // Struct_1408c7f50_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c7f50_unk158 {
     unsigned char _pad_0[0x20];
     CombatThreadContext* unk20;  // 20
 };
 static_assert(sizeof(Struct_1408c7f50_unk158) == 0x28, "Struct_1408c7f50_unk158 layout");
-}
-namespace {
-// Struct_1408c7f50_curCtx: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c7f50_curCtx {
-    unsigned char _pad_0[0x158];
-    char* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c7f50_curCtx) == 0x160, "Struct_1408c7f50_curCtx layout");
-}
-// Opaque_1408c7f50_curObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408c7f50_curObj;
-namespace {
-// Struct_1408c7f50_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c7f50_threadCtx {
-    unsigned char _pad_0[0x158];
-    Struct_1408c7f50_unk158* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c7f50_threadCtx) == 0x160, "Struct_1408c7f50_threadCtx layout");
 }
 namespace {
 // Struct_1408c7f50_subObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -119,8 +95,8 @@ void CombatBehaviorSearchCenter::Enter() {
     SKD_FN(1408c7f50);
     volatile long** out /* src: GUESS (medium) */ = (volatile long**)this;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) TLS block
-    Struct_1408c7f50_threadCtx* threadCtx = (Struct_1408c7f50_threadCtx*)tls->currentThread;  // src: GUESS (medium) per-thread context
-    CombatThreadContext* procObj = (threadCtx->controller)->unk20;  // src: GUESS (low) owner object
+    CombatBehaviorThread* threadCtx = (CombatBehaviorThread*)tls->currentThread;  // src: GUESS (medium) per-thread context
+    CombatThreadContext* procObj = (((Struct_1408c7f50_unk158 *)threadCtx->controller))->unk20;  // src: GUESS (low) owner object
 
     Actor* actor;  // src: GUESS (medium) actor being resolved
     unsigned int handle;  // src: GUESS (medium) handle of actor
@@ -140,11 +116,11 @@ void CombatBehaviorSearchCenter::Enter() {
     if (handle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handlePair.handle, &refPair.ref);
         actor = (Actor*)refPair.ref;
-        threadCtx = (Struct_1408c7f50_threadCtx*)tls->currentThread;
+        threadCtx = (CombatBehaviorThread*)tls->currentThread;
     }
     refPair.ptr = (char*)actor;
 
-    Actor* procObj2 = (Actor*)(threadCtx->controller)->unk20;  // src: GUESS (low) owner object
+    Actor* procObj2 = (Actor*)(((Struct_1408c7f50_unk158 *)threadCtx->controller))->unk20;  // src: GUESS (low) owner object
     Struct_1408c7f50_subObj* subObj = (Struct_1408c7f50_subObj*)*(char**)procObj2;  // src: GUESS (low) sub-object
 
     PosData pos;  // src: GUESS (medium) position and cell
@@ -169,9 +145,9 @@ void CombatBehaviorSearchCenter::Enter() {
                 pos.x = query.data[0];
                 pos.y = query.data[1];
                 pos.z = query.data[2];
-                Struct_1408c7f50_curCtx* curCtx = (Struct_1408c7f50_curCtx*)tls->currentThread;  // src: GUESS (medium) per-thread context
-                Opaque_1408c7f50_curObj* curObj = (Opaque_1408c7f50_curObj*)((Struct_1408c7f50_unk158_2*)curCtx->controller)->combatController;  // src: GUESS (low) owner object
-                if (((CombatController*)curObj)->CheckMovement((CombatSearchLocation*)&pos.x, 0.0f)) {
+                CombatBehaviorThread* curCtx = (CombatBehaviorThread*)tls->currentThread;  // src: GUESS (medium) per-thread context
+                CombatController* curObj = curCtx->controller->combatController;  // src: GUESS (low) owner object
+                if (curObj->CheckMovement((CombatSearchLocation*)&pos.x, 0.0f)) {
                     volatile long* pathRes = (volatile long*)CombatPathUtilities_CreatePath_ecad0((char*)actor, (int*)&pos.x, fCombatSearchCenterRadius, 1);  // src: GUESS (medium) path result
                     BSTSmartPointer_CombatPath_Set(out, pathRes);
                     CombatPath_Start((long long*)*out);

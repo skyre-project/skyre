@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d86010: conditional refcounted key lookup/insert, then emit onLoadProgress record into pool at a2
 #include "types/GASGlobalContext.h"
+#include "engine_views.h"
 #include "types/GFxASCharacter.h"
 #include "types/GASEnvironment.h"
 #include "types/GVClass_141a2e370.h"
@@ -11,14 +12,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d86010_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d86010_xFFFFFFFFFFFFFFFCull {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d86010_v14: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -124,7 +117,7 @@ extern "C" long long sub_140d86010(GVClass_141a2e370* self, GASEnvironment* envi
                                                    0x1505);
             GHashSetBase_Add_84fb0(&self->progressByPath, &self->progressByPath, pmemAddr, key);
         }
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d86010_xFFFFFFFFFFFFFFFCull*)(ppath & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(ppath & 0xFFFFFFFFFFFFFFFCull))->refCount)[0], -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(ppath & 0xFFFFFFFFFFFFFFFCull));
     }
 

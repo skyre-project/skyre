@@ -1,14 +1,6 @@
 // name: GFxFontCompactor::AssignGlyphInfo  // src: GUESS (confidence: low) (stores code and advance of a glyph and, for a new one, puts it into the table)
 // sub_140e7e200: store (a2,a3) into slot array at a1+0xB0, look up a2 in hash table at a1+0x90; on miss call sub_140e7c510.
-
-namespace {
-// Struct_140e7e200_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e7e200_tbl {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e7e200_tbl) == 0x10, "Struct_140e7e200_tbl layout");
-}
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140e7e200_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -43,7 +35,7 @@ extern "C" long long sub_140e7e200(Struct_140e7e200_a1* self /* src: GUESS (medi
     long long* blk;
     unsigned short* sp;
     unsigned short pairCode;
-    Struct_140e7e200_tbl* tbl;
+    GHashSetBase__TableType* tbl;
     unsigned long long k;
     unsigned long long e;
     Struct_140e7e200_ep* ep;
@@ -58,10 +50,10 @@ extern "C" long long sub_140e7e200(Struct_140e7e200_a1* self /* src: GUESS (medi
         pairCode = leftCode;
         sp[0] = leftCode;
         sp[1] = rightCode;
-        tbl = (Struct_140e7e200_tbl*)self->table;
+        tbl = (GHashSetBase__TableType*)self->table;
         if (!tbl)
             goto fail;
-        k = ((unsigned char)leftCode + 0x1003F * (((unsigned char*)&pairCode)[1] + 0x150A2C3BULL)) & tbl->sizeMask;
+        k = ((unsigned char)leftCode + 0x1003F * (((unsigned char*)&pairCode)[1] + 0x150A2C3BULL)) & tbl->SizeMask;
         e = k + 2 * (k + 1);
         ep = (Struct_140e7e200_ep*)(&((unsigned long long*)tbl)[e]);
         if (ep->nextEntry == 0xFFFFFFFFFFFFFFFEULL || ep->hashValue != k)

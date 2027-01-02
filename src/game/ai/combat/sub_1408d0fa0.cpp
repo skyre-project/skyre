@@ -1,19 +1,12 @@
 // name: Actor::GetCombatSpeedScale  // src: GUESS (confidence: low) (returns 1.0f default or sub_1408b4c00actor; resolves handle via BSPointerHandle::get and tests flag )
 // sub_1408d0fa0: returns 1.0f or sub_1408b4c00(a1) depending on flags at +0xC8 of TLS context object
 #include "types/CombatController.h"
+#include "types/CombatBehaviorController.h"
 #include "types/Actor.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1408d0fa0_unk158: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408d0fa0_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (low)
-};
-}
 
 namespace {
 // Struct_1408d0fa0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -62,7 +55,7 @@ struct RefGuard {
 }  // namespace
 
 extern "C" float sub_1408d0fa0(Struct_1408d0fa0_actor* actor /* src: GUESS (low) */) {
-    CombatController* ctx = (CombatController*)((Struct_1408d0fa0_unk158*)(((Struct_1408d0fa0_currentThread*)tls_currentThread)->threadContext))->combatController;  // src: GUESS (medium) TLS context object
+    CombatController* ctx = (CombatController*)((CombatBehaviorController*)(((Struct_1408d0fa0_currentThread*)tls_currentThread)->threadContext))->combatController;  // src: GUESS (medium) TLS context object
     Actor* target;  // src: GUESS (medium) object whose flags are tested
     unsigned int formHandle;  // src: GUESS (medium) handle taken from ctx
     // Use the direct pointer when set, otherwise fall back to the handle

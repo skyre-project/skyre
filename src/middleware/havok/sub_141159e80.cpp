@@ -1,6 +1,8 @@
 // name: hkObjectSerialize::readObject  // src: HAVOK_SDK (called from a matched function 0.723, 11 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared static hkReferencedObject * hkObjectSerialize::readObject(hkDisplaySerializeIStream *,hkSerializeUtil::ErrorDetails &))
 // sub_141159e80: Havok hkObjectSerialize::readObject (deserializes a referenced object from stream/tagfile)
 #include "types/hkMemoryAllocator.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 #include "types/hkError.h"
 #include "types/hkDisplaySerializeIStream.h"
 #include "types/hkSerializeUtil__ErrorDetails.h"
@@ -26,72 +28,6 @@ struct Struct_141159e80_regVtbl {
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141159e80_regVtbl) == 0x28, "Struct_141159e80_regVtbl layout");
-}
-
-namespace {
-// Struct_141159e80_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141159e80_p1 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141159e80_p1) == 0x18, "Struct_141159e80_p1 layout");
-}
-
-namespace {
-// Struct_141159e80_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141159e80_p2 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    float unk08;                        // 08
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141159e80_p2) == 0x18, "Struct_141159e80_p2 layout");
-}
-
-namespace {
-// Struct_141159e80_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141159e80_p3 {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141159e80_p3) == 0x18, "Struct_141159e80_p3 layout");
-}
-
-namespace {
-// Struct_141159e80_tls1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141159e80_tls1 {
-    unsigned char _pad_0[0x8];
-    unsigned long long beginRec;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141159e80_tls1) == 0x20, "Struct_141159e80_tls1 layout");
-}
-
-namespace {
-// Struct_141159e80_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141159e80_tls2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long lenRec;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141159e80_tls2) == 0x20, "Struct_141159e80_tls2 layout");
-}
-
-namespace {
-// Struct_141159e80_tls3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141159e80_tls3 {
-    unsigned char _pad_0[0x8];
-    unsigned long long endRec;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141159e80_tls3) == 0x20, "Struct_141159e80_tls3 layout");
 }
 
 namespace {
@@ -128,12 +64,12 @@ extern "C" hkReferencedObject* hkResource_getContents_hkReferencedObject(long lo
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkReferencedObject* sub_141159e80(hkDisplaySerializeIStream* stream /* name src: FO4_PDB */, hkSerializeUtil__ErrorDetails* errorDetails /* name src: FO4_PDB */) {
-    Struct_141159e80_tls1* tls1 = (Struct_141159e80_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141159e80_p1* beginRec = (Struct_141159e80_p1*)tls1->beginRec;
-    if ((uint64_t)beginRec < tls1->streamEnd) {
-        beginRec->timerName = "Ttread obj";
+    hkMonitorStream* tls1 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* beginRec = (hkMonitorStream__TimerCommand*)tls1->end;
+    if ((uint64_t)beginRec < ((unsigned long long)tls1->capacityMinusPadding)) {
+        beginRec->name = "Ttread obj";
         beginRec->timeStamp = __rdtsc();
-        tls1->beginRec = (uint64_t)&beginRec->nextCommand;
+        tls1->end = (char *)(uint64_t)&beginRec->next;
     }
 
     ArrData arr;
@@ -154,12 +90,12 @@ extern "C" hkReferencedObject* sub_141159e80(hkDisplaySerializeIStream* stream /
     arr.size = n;
     hkIArchive_readRaw((char*)stream, arr.data, n);
 
-    Struct_141159e80_tls2* tls2 = (Struct_141159e80_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141159e80_p2* lenRec = (Struct_141159e80_p2*)tls2->lenRec;
-    if ((uint64_t)lenRec < tls2->streamEnd) {
-        lenRec->timerName = "Mibytes";
-        lenRec->unk08 = n;
-        tls2->lenRec = (uint64_t)&lenRec->nextCommand;
+    hkMonitorStream* tls2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* lenRec = (hkMonitorStream__TimerCommand*)tls2->end;
+    if ((uint64_t)lenRec < ((unsigned long long)tls2->capacityMinusPadding)) {
+        lenRec->name = "Mibytes";
+        (*(float*)&lenRec->timeStamp) = n;
+        tls2->end = (char *)(uint64_t)&lenRec->next;
     }
 
     RefObj* obj = (RefObj*)hkSerializeUtil_loadOnHeap_2b2f0(arr.data, arr.size, errorDetails, nullptr, nullptr, 1);
@@ -197,12 +133,12 @@ extern "C" hkReferencedObject* sub_141159e80(hkDisplaySerializeIStream* stream /
     }
 
 done:
-    Struct_141159e80_tls3* tls3 = (Struct_141159e80_tls3*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141159e80_p3* endRec = (Struct_141159e80_p3*)tls3->endRec;
-    if ((uint64_t)endRec < tls3->streamEnd) {
-        endRec->timerName = str_Et;
+    hkMonitorStream* tls3 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* endRec = (hkMonitorStream__TimerCommand*)tls3->end;
+    if ((uint64_t)endRec < ((unsigned long long)tls3->capacityMinusPadding)) {
+        endRec->name = (const char *)str_Et;
         endRec->timeStamp = __rdtsc();
-        tls3->endRec = (uint64_t)&endRec->nextCommand;
+        tls3->end = (char *)(uint64_t)&endRec->next;
     }
 
     arr.size = 0;

@@ -1,16 +1,8 @@
 // name: hkpSpringAction::setPositionsInWorldSpace  // src: LE_MAP (order: between 140ba3420 and 140ba35c0, callees or strings agree)
 // sub_140ba3470: transforms two vectors into local space and stores the distance between them at +0x70
 #include <intrin.h>
+#include "types/hkpEntity.h"
 #include <stdint.h>
-
-namespace {
-// Struct_140ba3470_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ba3470_v3 {
-    unsigned char _pad_0[0x170];
-    unsigned char transform[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ba3470_v3) == 0x178, "Struct_140ba3470_v3 layout");
-}
 
 namespace {
 // Struct_140ba3470_a1_unk30: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140ba3470_a1::unk30; class not known)
@@ -43,9 +35,9 @@ extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M,
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ba3470(Struct_140ba3470_a1* self /* src: GUESS (medium) */, const __m128* pointA /* src: GUESS (medium) */, const __m128* pointB /* src: GUESS (medium) */) {
-    Struct_140ba3470_v3* otherBody = (Struct_140ba3470_v3*)self->otherBody;
+    hkpEntity* otherBody = (hkpEntity*)self->otherBody;
     hkVector4_setTransformedInversePos((__m128*)&self->localPivotA, (const __m128*)&self->body->unk170, pointA);
-    hkVector4_setTransformedInversePos((__m128*)&self->localPivotB, (const __m128*)&otherBody->transform, pointB);
+    hkVector4_setTransformedInversePos((__m128*)&self->localPivotB, (const __m128*)&otherBody->motion.motionState, pointB);
 
     __m128 diff = _mm_sub_ps(*pointA, *pointB);
     __m128 sq = _mm_mul_ps(diff, diff);

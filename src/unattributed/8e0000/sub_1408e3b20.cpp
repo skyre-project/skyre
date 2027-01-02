@@ -1,28 +1,9 @@
 // name: BSTArrayBase::RemoveRange  // src: GUESS (confidence: medium) (releases refcounted entries in a range, then shifts the tail down and decrements the count at +0x18;)
 #include "polymorphic_object.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include <windows.h>
 #include "skd_ints.h"
-
-namespace {
-// Struct_1408e3b20_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408e3b20_item {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408e3b20_item) == 0x10, "Struct_1408e3b20_item layout");
-}
-
-namespace {
-// Struct_1408e3b20_removed: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408e3b20_removed {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408e3b20_removed) == 0x10, "Struct_1408e3b20_removed layout");
-}
 
 namespace {
 struct Struct_1408e3b20_items;
@@ -51,7 +32,7 @@ extern "C" void sub_1408e3b20(Struct_1408e3b20_self* self, int startIdx /* src: 
                 u64 remainingItems = oldCount;  // src: GUESS (high)
                 do {
                     // release each entry; the last reference frees it via vtable slot 0
-                    Struct_1408e3b20_item* item = (Struct_1408e3b20_item*)*items;  // src: GUESS (medium)
+                    CountedObject* item = (CountedObject*)*items;  // src: GUESS (medium)
                     if (item) {
                         if (_InterlockedExchangeAdd((volatile long*)&item->refCount, -1) == 1)
                             ((PolymorphicObject*)item)->DeletingDtor(1);
@@ -68,7 +49,7 @@ extern "C" void sub_1408e3b20(Struct_1408e3b20_self* self, int startIdx /* src: 
             u64 removeRemaining = removeCount;  // src: GUESS (high)
             do {
                 // release each removed entry; the last reference frees it via vtable slot 0
-                Struct_1408e3b20_removed* removed = (Struct_1408e3b20_removed*)*removePtr;  // src: GUESS (medium)
+                CountedObject* removed = (CountedObject*)*removePtr;  // src: GUESS (medium)
                 if (removed) {
                     if (_InterlockedExchangeAdd((volatile long*)&removed->refCount, -1) == 1)
                         ((PolymorphicObject*)removed)->DeletingDtor(1);

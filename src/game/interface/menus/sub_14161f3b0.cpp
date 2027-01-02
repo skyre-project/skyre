@@ -36,21 +36,12 @@ namespace {
 struct Struct_14161f3b0_target;
 }
 namespace {
-// Struct_14161f3b0_self_unk70: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14161f3b0_self::unk70; class not known)
-struct Struct_14161f3b0_self_unk70 {
-    unsigned char _pad_0[0x68];
-    Struct_14161f3b0_child* unk68;  // 68
-};
-static_assert(sizeof(Struct_14161f3b0_self_unk70) == 0x70, "Struct_14161f3b0_self_unk70 layout");
-}
-
-namespace {
 // Struct_14161f3b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161f3b0_self {
     unsigned char _pad_0[0x68];
     float textWidth;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
-    Struct_14161f3b0_self_unk70* button;  // 70  src: GUESS (medium)
+    UI_Button3* button;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14161f3b0_self) == 0x78, "Struct_14161f3b0_self layout");
 }
@@ -84,8 +75,8 @@ extern "C" void** sub_14161f3b0(Struct_14161f3b0_self* self /* src: GUESS (high)
     float& outB = outB_s[0];  // src: GUESS (low) second output value
     float value;  // src: GUESS (medium) value stored into self+0x68
     crt_sprintf_s_18990(text, 0x80, "%lld", id);
-    UI_Button3_SetText((UI_Button3*)self->button, text);
-    Struct_14161f3b0_child* child = self->button->unk68;  // src: GUESS (medium) child object
+    UI_Button3_SetText(self->button, text);
+    Struct_14161f3b0_child* child = (Struct_14161f3b0_child *)self->button->label;  // src: GUESS (medium) child object
     float range = child->right - child->left;  // src: GUESS (medium) range span
     if (child->isUpperCase) {
         // Inline-or-heap string: a capacity of 0x10 or more means the pointer is heap-allocated.
@@ -102,7 +93,7 @@ extern "C" void** sub_14161f3b0(Struct_14161f3b0_self* self /* src: GUESS (high)
         MeasureTextExtent(g_pGFxDrawTextManager, outB_s, name, range, &child->textStyle);  // src: GUESS (low)
         value = outB;
     }
-    UI_Button3* owner = (UI_Button3*)self->button;  // src: GUESS (medium) owner of the child
+    UI_Button3* owner = self->button;  // src: GUESS (medium) owner of the child
     self->textWidth = value;
     Struct_14161f3b0_target* target = (Struct_14161f3b0_target *)owner->image3;  // src: GUESS (medium) slider target
     float rest = (owner->right - owner->left) - value;  // src: GUESS (medium) remaining span

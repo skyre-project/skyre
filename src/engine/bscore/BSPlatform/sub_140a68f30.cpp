@@ -1,6 +1,7 @@
 // name: BSPlatform::ResolveLookupWithFallback  // src: GUESS (confidence: low) (two offset-keyed lookups on self, fallback path via sub_140a6d2f0, then releases rec)
 // sub_140a68f30: resolve a lookup via two candidate offsets (+0x10, +0x28) with fallback to sub_140a6d2f0, then release a2.
 #include "types/Struct_140a68fd0.h"
+#include "types/BSPlatform__ContentId.h"
 
 namespace {
 // Struct_140a68f30_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -21,9 +22,6 @@ struct Struct_140a68f30_self {
 static_assert(sizeof(Struct_140a68f30_self) == 0x10, "Struct_140a68f30_self layout");
 }
 
-// Opaque_140a68f30_candidate: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a68f30_candidate;
-
 // Opaque_140a68f30_fallbackKey: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a68f30_fallbackKey;
 struct Rec;
@@ -40,7 +38,7 @@ extern "C" void* sub_140a68f30(Struct_140a68f30_self* self /* src: GUESS (medium
     typedef char firstKey_t[8];
     firstKey_t& firstKey = v10_ff.firstKey;  // src: GUESS (low)
     char secondKey[56];  // src: GUESS (low)
-    Opaque_140a68f30_candidate* candidate = (Opaque_140a68f30_candidate*)BSPlatform_ContentId_ContentId_Copy(firstKey, rec);  // src: GUESS (low)
+    BSPlatform__ContentId* candidate = (BSPlatform__ContentId*)BSPlatform_ContentId_ContentId_Copy(firstKey, rec);  // src: GUESS (low)
     Struct_140a68fd0* lookup = (Struct_140a68fd0*)FindEntryByNameAndId(candidate, ((Struct_140a68f30_self_2*)self)->unk10);  // src: GUESS (low)
     void* result;  // src: GUESS (medium)
     if (lookup || (lookup = (Struct_140a68fd0*)FindEntryByNameAndId(BSPlatform_ContentId_ContentId_Copy(secondKey, rec), ((Struct_140a68f30_self_2*)self)->unk28)) != 0) {

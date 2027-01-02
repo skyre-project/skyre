@@ -5,20 +5,12 @@
 // invokes the Flash method "ShowLoginScreen_AfterFailure" with the text) or builds and shows a MessageBoxData
 // (message "$CreateAcct_BNET_CANNOT_CONNECT", one "$CONTINUE" button, error callback bound to this menu).
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include "types/MessageBoxData.h"
 #include "types/ContentMenu__errorCallback.h"
 #include <intrin.h>
 #include "free_global_block.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1405727a0_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405727a0_old {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405727a0_old) == 0xC, "Struct_1405727a0_old layout");
-}
 
 namespace {
 // Struct_1405727a0_unk1B8: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -252,7 +244,7 @@ extern "C" void sub_1405727a0(Struct_1405727a0_a1* object /* src: GUESS (low) */
         cb->unk10 = object;
     }
     Struct_1405727a0_mb* mb = (Struct_1405727a0_mb*)object->messageBoxData;
-    Struct_1405727a0_old* old = (Struct_1405727a0_old*)mb->callback;
+    CountedObject* old = (CountedObject*)mb->callback;
     if ((char*)cb != (char*)old) {
         if (cb) _InterlockedIncrement((volatile long*)&cb->_refCount);
         mb->callback = (char*)cb;

@@ -1,5 +1,6 @@
 // name: CombatPathBuilder::Create  // src: GUESS (confidence: medium) (allocates 0xD8-byte object via MemoryManager, ref-counts args, runs init, sets vtable, returns it)
 #include "types/CombatPathBuilderOpen.h"
+#include "engine_views.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 
@@ -8,49 +9,21 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-namespace {
-// Struct_1408cd840_ownedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408cd840_ownedRef {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408cd840_ownedRef) == 0x10, "Struct_1408cd840_ownedRef layout");
-}
-
-namespace {
-// Struct_1408cd840_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408cd840_ref {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408cd840_ref) == 0xC, "Struct_1408cd840_ref layout");
-}
-
-namespace {
-// Struct_1408cd840_refSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408cd840_refSlot {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408cd840_refSlot) == 0x10, "Struct_1408cd840_refSlot layout");
-}
 struct Opaque_1408cd840_parent;
 // sub_1408cd840: allocate 0xD8-byte CombatPathBuilder, init with ref'd arg, set vtable; release temp refs.
 extern "C" char DAT_141964610[];
 
-extern "C" unsigned long long* sub_1408cd840(Struct_1408cd840_ref* ref /* src: GUESS (low) */, Opaque_1408cd840_parent* parent /* src: GUESS (low) */) {
+extern "C" unsigned long long* sub_1408cd840(CountedObject* ref /* src: GUESS (low) */, Opaque_1408cd840_parent* parent /* src: GUESS (low) */) {
     unsigned cleanupFlags = 0;  // src: GUESS (medium) bit 1 = refSlot held, bit 0 = ownedRef held
-    Struct_1408cd840_ownedRef* ownedRef = 0;  // src: GUESS (medium)
-    Struct_1408cd840_refSlot* refSlot = 0;  // src: GUESS (medium)
+    CountedObject* ownedRef = 0;  // src: GUESS (medium)
+    CountedObject* refSlot = 0;  // src: GUESS (medium)
     // one-time init of the memory manager
     CombatPathBuilderOpen* builder = (CombatPathBuilderOpen*)MemoryManager::Instance().Allocate(0xd8, 0, 0);  // src: GUESS (medium) [retyped builder -> CombatPathBuilderOpen: GUESS (confidence: low), read off the code]
     if (builder) {
-        ownedRef = (Struct_1408cd840_ownedRef*)ref;
+        ownedRef = ref;
         if (ref)
             _InterlockedIncrement((volatile long*)&ref->refCount);
-        refSlot = (Struct_1408cd840_refSlot*)ref;
+        refSlot = ref;
         if (ref)
             _InterlockedIncrement((volatile long*)&ref->refCount);
         cleanupFlags = 3;
@@ -64,14 +37,14 @@ extern "C" unsigned long long* sub_1408cd840(Struct_1408cd840_ref* ref /* src: G
         cleanupFlags &= ~2u;
         if (refSlot) {
             if (_InterlockedExchangeAdd((volatile long*)&refSlot->refCount, -1) == 1) {
-                void** vtbl = (void**)refSlot->unk00;  // src: GUESS (medium)
+                void** vtbl = (void**)refSlot->vtable;  // src: GUESS (medium)
                 ((void (*)(void*, int))vtbl[0])(refSlot, 1);
             }
         }
     }
     // release the ownedRef reference
     if ((cleanupFlags & 1) && ownedRef && _InterlockedExchangeAdd((volatile long*)&ownedRef->refCount, -1) == 1) {
-        void** vtbl = (void**)ownedRef->unk00;  // src: GUESS (medium)
+        void** vtbl = (void**)ownedRef->vtable;  // src: GUESS (medium)
         ((void (*)(void*, int))vtbl[0])(ownedRef, 1);
     }
     return (unsigned long long*)builder;  // src: GUESS (low)

@@ -127,14 +127,6 @@ extern "C" long long* ExtraDataList_dtor_c6f30(void* o, unsigned int x);  // 140
 extern "C" void ExtraDataList_dtor_57470(void* o);  // 140157470
 extern "C" void operator_delete_sized(void* o, unsigned long long sz);  // 1415a743c
 namespace {
-// Struct_140228b40_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140228b40_obj_2 {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140228b40_obj_2) == 0x20, "Struct_140228b40_obj_2 layout");
-}
-namespace {
 // Struct_140228b40_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140228b40_obj {
     unsigned char _pad_0[0x108];
@@ -479,7 +471,7 @@ unsigned int ItemChange::GetSoulLevel() {
     }
     Struct_140228b40_obj* obj = (Struct_140228b40_obj*)pair->unk00;  // src: GUESS (medium) first slot of the pair
     if (obj) {
-        if (*(((Struct_140228b40_obj_2*)obj)->formType) == 0x34)
+        if (*(((unsigned char*)&((TESForm*)obj)->formType)) == 0x34)
             return obj->soulLevel;
     }
     return result;

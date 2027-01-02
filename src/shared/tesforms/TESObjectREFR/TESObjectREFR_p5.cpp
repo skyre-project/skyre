@@ -8,6 +8,8 @@
 struct NiAVObject;
 struct BipedAnim;
 #include "types/NiRefObject.h"
+#include "engine_views.h"
+#include "types/BGSReferenceEffect.h"
 #include "types/NiCollisionObject.h"
 #include "polymorphic_object.h"
 #include "types/TESObject.h"
@@ -111,14 +113,6 @@ struct Struct_TESNPC_faceNPC {
 }
 
 namespace {
-// Struct_1402f6180_enchantVisuals: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402f6180_enchantVisuals {
-    unsigned char _pad_0[0x28];
-    void* effectShader;  // 28  src: GUESS (low)
-};
-}
-
-namespace {
 // Struct_14021f3b0_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14021f3b0_unk00_el {
     unsigned char _pad_0[0x10];
@@ -151,33 +145,6 @@ struct Struct_1402dd6e0_scriptHolder {
     unsigned char unk4D0[0x8];  // 4D0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1402dd6e0_scriptHolder) == 0x4D8, "Struct_1402dd6e0_scriptHolder layout");
-}
-
-namespace {
-// Struct_1402e19a0_refHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402e19a0_refHandle {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402e19a0_refHandle) == 0xC, "Struct_1402e19a0_refHandle layout");
-}
-
-namespace {
-// Struct_1402e19a0_refHandle2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402e19a0_refHandle2 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402e19a0_refHandle2) == 0xC, "Struct_1402e19a0_refHandle2 layout");
-}
-
-namespace {
-// Struct_1402e19a0_refHandle3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402e19a0_refHandle3 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402e19a0_refHandle3) == 0xC, "Struct_1402e19a0_refHandle3 layout");
 }
 
 namespace {
@@ -283,9 +250,6 @@ struct Opaque_1402e19a0_lockOwner3;
 
 // Opaque_1402e2a50_first: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402e2a50_first;
-
-// Opaque_1402e4b20_linked: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402e4b20_linked;
 
 namespace {
 // Struct_1401d6010_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1422,7 +1386,7 @@ after_v8_570:
     unsigned char syncStatus = 0;  // src: GUESS (confidence: low)
     IAnimationGraphManagerHolder* animHolder = &static_cast<IAnimationGraphManagerHolder&>(*this);  // src: GUESS (low)
     unsigned int boneIdx = 0;  // src: GUESS (medium)
-    Struct_1402e19a0_refHandle* refHandle = nullptr;  // src: GUESS (low)
+    CountedObject* refHandle = nullptr;  // src: GUESS (low)
     if (animHolder->GetAnimationGraphManagerImpl(&refHandle)) {
         Struct_1402e19a0_handleObj2* handleObj = (Struct_1402e19a0_handleObj2*)refHandle;  // src: GUESS (low)
         unsigned int oldTag = tls->memContext;
@@ -1464,7 +1428,7 @@ release_52:
         ((PolymorphicObject*)refHandle)->DeletingDtor(1);
 
     unsigned char resetStatus = 0;  // src: GUESS (confidence: low)
-    Struct_1402e19a0_refHandle2* refHandle2 = nullptr;  // src: GUESS (low)
+    CountedObject* refHandle2 = nullptr;  // src: GUESS (low)
     if (animHolder->GetAnimationGraphManagerImpl(&refHandle2)) {
         Struct_1402e19a0_handleObj2* handleObj2 = (Struct_1402e19a0_handleObj2*)refHandle2;  // src: GUESS (low)
         unsigned int oldTag = tls->memContext;
@@ -1507,7 +1471,7 @@ release_53:
 
     if (actor && ((TESObjectREFR*)actor)->IsDead(0)) {
         uint16_t bone16 = 0;  // src: GUESS (low)
-        Struct_1402e19a0_refHandle3* refHandle3 = nullptr;  // src: GUESS (low)
+        CountedObject* refHandle3 = nullptr;  // src: GUESS (low)
         if (animHolder->GetAnimationGraphManagerImpl(&refHandle3)) {
             Struct_1402e19a0_handleObj2* handleObj3 = (Struct_1402e19a0_handleObj2*)refHandle3;  // src: GUESS (low)
             unsigned int oldTag = tls->memContext;
@@ -1895,7 +1859,7 @@ long long TESObjectREFR::SetRefPersists(char attachFlag /* src: GUESS (medium) (
             ret = TESObjectCELL_GetPersistentCell(target);  // src: GUESS (low)
             if ((char)ret) {
                 // flag bit 0x40 set means the 0x128 link is not used
-                Opaque_1402e4b20_linked* linked = (Opaque_1402e4b20_linked*)(((*(unsigned char*)&target->cellFlags) & 1) ? 0 : ((void *)target->worldSpace));  // src: GUESS (low) (pointer at +0x128 of target)
+                TESWorldSpace* linked = (TESWorldSpace*)(((*(unsigned char*)&target->cellFlags) & 1) ? 0 : ((void *)target->worldSpace));  // src: GUESS (low) (pointer at +0x128 of target)
                 TESWorldSpace_RemovePersistentRef(linked, this);
                 return ((long long (*)(void*, int))(*(const TESObjectREFR_vtbl**)this)->SetAltered)(this, 1);
             }
@@ -2187,7 +2151,7 @@ void TESObjectREFR::AttachEnchantmentVisuals(BSFadeNode* targetHint /* src: GUES
                 if (effect) {
                     TESEffectShader* shader;  // src: GUESS (medium)
                     if ((effect->data).enchantVisuals)
-                        shader = (TESEffectShader*)((Struct_1402f6180_enchantVisuals*)((effect->data).enchantVisuals))->effectShader;
+                        shader = (TESEffectShader*)((BGSReferenceEffect*)((effect->data).enchantVisuals))->data.effectShader;
                     else
                         shader = (effect->data).enchantShader;  // src: GUESS (low)
                     if (shader) this->ApplyEffectShader(shader, -1.0f, 0, 0, 0, targetHint, targetHint != 0);  // src: GUESS (low)

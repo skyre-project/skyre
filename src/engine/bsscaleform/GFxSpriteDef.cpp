@@ -1,18 +1,11 @@
 // GFxSpriteDef: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GFxSpriteDef.h
 #include "types/Struct_140d5d610.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/Struct_140cfea00.h"
 #include "types/GFxSpriteDef.h"
 #include "skd_ints.h"
 #include "array_element.h"
-
-namespace {
-// Struct_140d5c720_frameTable: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d5c720_frameTable {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d5c720_frameTable_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -85,15 +78,6 @@ struct Struct_140d5c720_nameObj {
 static_assert(sizeof(Struct_140d5c720_nameObj) == 0x10, "Struct_140d5c720_nameObj layout");
 }
 namespace {
-// Struct_140d5c720_tableBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d5c720_tableBase {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;           // 08  src: GUESS (medium)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140d5c720_tableBase) == 0x18, "Struct_140d5c720_tableBase layout");
-}
-namespace {
 // Struct_140d5c720_existing: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5c720_existing {
     unsigned char _pad_0[0x8];
@@ -159,7 +143,7 @@ unsigned long long GFxSpriteDef::AddFrameName(Struct_140cfea00* nameNode /* src:
             *(unsigned long long*)(nameNode->taggedText & 0xFFFFFFFFFFFFFFFCull) & 0x7FFFFFFFFFFFFFFFull,
             0x1505);
         tableData = *frameTable;
-        long long bucket = nameHash & *(unsigned long long*)&((Struct_140d5c720_frameTable*)(*frameTable))->sizeMask;  // src: GUESS (low)
+        long long bucket = nameHash & *(unsigned long long*)&((GHashSetBase__TableType*)(*frameTable))->SizeMask;  // src: GUESS (low)
         entryIdx = bucket;
         entry = (Struct_140d5c720_entry*)&ARRAY_ELEMENT(Struct_140d5c720_frameTable_el, (*frameTable), bucket)->entry[0];
         if (entry->entryIndex != -2 && entry->homeBucket == bucket) {
@@ -231,11 +215,11 @@ LABEL_28:
     pairArgs[0] = (unsigned long long)nameNode;
     pairArgs[1] = (unsigned long long)&frameNumber;
     long long frameHash = GString_BernsteinHashFunctionCIS(((Struct_140d5c720_nameObj*)nameObj)->chars, (unsigned long long)nameObj->table & 0x7FFFFFFFFFFFFFFFull, 0x1505);  // src: GUESS (medium)
-    Struct_140d5c720_tableBase* tableBase = (Struct_140d5c720_tableBase*)*frameTable;  // src: GUESS (low)
+    GHashSetBase__TableType* tableBase = (GHashSetBase__TableType*)*frameTable;  // src: GUESS (low)
     s64 hashCopy = frameHash;  // src: GUESS (low)
     if (!*frameTable)
         return BSTScatterTable_Insert_59ac0(frameTable, frameTable, pairArgs, hashCopy);
-    long long bucket2 = frameHash & tableBase->sizeMask;  // src: GUESS (low)
+    long long bucket2 = frameHash & tableBase->SizeMask;  // src: GUESS (low)
     long long entryIdx2 = bucket2;  // src: GUESS (low)
     Struct_140d5c720_entry* entry2 = (Struct_140d5c720_entry*)&ARRAY_ELEMENT(Struct_140d5c720_tableBase_el, tableBase, bucket2)->entry[0];  // src: GUESS (low)
     if (entry2->entryIndex == -2 || entry2->homeBucket != bucket2)

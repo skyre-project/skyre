@@ -1,27 +1,9 @@
 // name: CopyRefcountedFields  // src: GUESS (confidence: medium) (copy-assign of three refcounted fields with release on zero)
 #include "polymorphic_object.h"
 #include "types/Struct_1408dd390.h"
+#include "engine_views.h"
 #include <intrin.h>
 struct MovementControllerAI;
-
-namespace {
-// Struct_1408dd840_oldRefB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408dd840_oldRefB {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408dd840_oldRefB) == 0x10, "Struct_1408dd840_oldRefB layout");
-}
-
-namespace {
-// Struct_1408dd840_srcRefB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408dd840_srcRefB {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408dd840_srcRefB) == 0xC, "Struct_1408dd840_srcRefB layout");
-}
 
 namespace {
 // Struct_1408dd840_oldRefA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -66,8 +48,8 @@ extern "C" void* sub_1408dd840(Struct_1408dd840_self* dst /* src: GUESS (medium)
     }
 
     // Second field: refcount at +8 of the pointee, released via vtable slot 0.
-    Struct_1408dd840_srcRefB* srcRefB = (Struct_1408dd840_srcRefB*)srcObj->unk08;  // src: GUESS (medium)
-    Struct_1408dd840_oldRefB* oldRefB = (Struct_1408dd840_oldRefB*)self->refB;  // src: GUESS (medium)
+    CountedObject* srcRefB = (CountedObject*)srcObj->unk08;  // src: GUESS (medium)
+    CountedObject* oldRefB = (CountedObject*)self->refB;  // src: GUESS (medium)
     if ((char*)srcRefB != (char*)oldRefB) {
         if (srcRefB)
             _InterlockedIncrement((volatile long*)&srcRefB->refCount);

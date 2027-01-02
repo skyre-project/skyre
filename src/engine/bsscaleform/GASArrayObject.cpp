@@ -24,13 +24,6 @@ static_assert(sizeof(Struct_140d67b60_arrObj) == 0x95, "Struct_140d67b60_arrObj 
 // Opaque_140d67b60_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d67b60_data;
 namespace {
-// Struct_140d67b60_sepStr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d67b60_sepStr {
-    void* chars;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d67b60_sepStr) == 0x8, "Struct_140d67b60_sepStr layout");
-}
-namespace {
 struct Obj {
     const char* pData;
     uint64_t pad08;
@@ -176,10 +169,10 @@ void GASArrayObject::GAS_ArrayJoin() {
     if ((unsigned int)fnCall->NArgs == 0) {
         GASArrayObject_JoinToString(arrObj, (void*)envVal, (GStringBuffer*)buf, ",");
     } else {
-        Struct_140d67b60_sepStr* sepStr = 0;
+        GASEnvironment* sepStr = 0;
         char* firstArg = GASFnCall_Arg(fnCall, 0);
         GASValue_ToStringImpl(firstArg, &sepStr, (GASEnvironment*)envVal, -1, 0);
-        GASArrayObject_JoinToString(arrObj, fnCall->Env, (GStringBuffer*)buf, (const char*)sepStr->chars);
+        GASArrayObject_JoinToString(arrObj, fnCall->Env, (GStringBuffer*)buf, (const char*)sepStr->vtbl);
         Obj* s = (Obj*)sepStr;
         if (--s->refCount == 0) {
             GASStringNode_ReleaseNode(s);

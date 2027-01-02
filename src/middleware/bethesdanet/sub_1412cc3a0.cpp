@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412cc3a0: walk name list at a1+0x30, append 16-byte entries to BSTArray a2, return index/value.
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -15,17 +16,6 @@ struct Struct_1412cc3a0_a1 {
     char* head;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412cc3a0_a1) == 0x38, "Struct_1412cc3a0_a1 layout");
-}
-
-namespace {
-// Struct_1412cc3a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412cc3a0_a2 {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412cc3a0_a2) == 0x18, "Struct_1412cc3a0_a2 layout");
 }
 
 namespace {
@@ -75,7 +65,7 @@ struct StrTmp {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned sub_1412cc3a0(Struct_1412cc3a0_a1* self /* src: GUESS (medium) */, Struct_1412cc3a0_a2* object /* src: GUESS (low) */) {
+extern "C" unsigned sub_1412cc3a0(Struct_1412cc3a0_a1* self /* src: GUESS (medium) */, clib::BSTArray<void>* object /* src: GUESS (low) */) {
     unsigned long long key = self->requestId;
     unsigned status;
     if (key == 0xFFFFFFFFFFFFFFFFull || (status = BSPlatform_BSAsyncRequestMap_Wait(key)) == 0) {
@@ -94,7 +84,7 @@ extern "C" unsigned sub_1412cc3a0(Struct_1412cc3a0_a1* self /* src: GUESS (mediu
         AllocFunctor allocFunctor;
         allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFunctor.owner = object;
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&object->count, (IAllocatorFunctor*)&allocFunctor,
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&object->size, (IAllocatorFunctor*)&allocFunctor,
                                                      object->capacity, 0x10u);
         allocFunctor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         Struct_1412cc3a0_el* el = (Struct_1412cc3a0_el*)(*(char**)object + (unsigned long long)idx * 16);

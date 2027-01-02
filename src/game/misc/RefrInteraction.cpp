@@ -1,6 +1,7 @@
 // RefrInteraction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/RefrInteraction.h
 #include "types/RefrInteraction.h"
+#include "engine_views.h"
 #include "types/TESObjectREFR.h"
 #include "polymorphic_object.h"
 #include "types/MountInteraction.h"
@@ -65,13 +66,6 @@ struct RefTmp {
     explicit RefTmp(void* h /* src: GUESS (low) */) : p(0) { ((void (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(h, &p); }
     ~RefTmp() { RelRef(p); }
     operator void*() const { return p; }
-};
-}
-namespace {
-// Struct_14078d010_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14078d010_refPtr {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
 };
 }
 extern "C" bool BaseExtraList_HasExtra(char* self, unsigned idx /* src: GUESS (low) */);  // 1401573e0
@@ -178,7 +172,7 @@ int RefrInteraction::Desync(Actor* self) {
             result = ((char (*)(void*, unsigned int, unsigned int))(*(const RefrInteraction_vtbl**)ref)->DesyncImpl)((void*)ref, 0, 0);  // class: GUESS (confidence: medium) (read, not recorded)
         if (ref) {
             // drop our reference; call slot 0 when the count hits zero
-            volatile Struct_14078d010_refPtr* refPtr = (Struct_14078d010_refPtr*)ref;  // src: GUESS (low)
+            volatile CountedObject* refPtr = (CountedObject*)ref;  // src: GUESS (low)
             long refCount = _InterlockedExchangeAdd((volatile long*)&refPtr->refCount, -1);  // src: GUESS (low)
             if (refCount == 1)
                 result = (char)((PolymorphicObject*)refPtr)->DeletingDtor(1);

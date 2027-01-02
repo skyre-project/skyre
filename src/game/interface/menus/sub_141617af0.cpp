@@ -1,6 +1,7 @@
 // name: UI_DialogYesNo::Create  // src: GUESS (confidence: medium) (allocates UI_DialogYesNo, queues it in a global vector)
 // Allocates and initializes a UI_DialogYesNo object, dispatches it, queues it in a global vector, and releases a3/a4 children.
 #include "types/UI_Dialog.h"
+#include "types/std__function.h"
 #include "types/UI_DialogYesNo.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -16,15 +17,6 @@ struct Struct_141617af0_queueEnd {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141617af0_queueEnd) == 0x10, "Struct_141617af0_queueEnd layout");
-}
-
-namespace {
-// Struct_141617af0_holderA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141617af0_holderA {
-    unsigned char _pad_0[0x38];
-    void* callback;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141617af0_holderA) == 0x40, "Struct_141617af0_holderA layout");
 }
 
 namespace {
@@ -45,7 +37,7 @@ extern "C" char DAT_141b59938[];
 extern "C" char DAT_141b5c690[];
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void* sub_141617af0(char* archive /* src: GUESS (low) */, void* anchor /* src: GUESS (low) */, Struct_141617af0_holderA* holderB /* src: GUESS (low) */, Struct_141617af0_holderA* holderA /* src: GUESS (low) */) throw(...) {
+extern "C" void* sub_141617af0(char* archive /* src: GUESS (low) */, void* anchor /* src: GUESS (low) */, std__function* holderB /* src: GUESS (low) */, std__function* holderA /* src: GUESS (low) */) throw(...) {
     (void)archive;
     UI_DialogYesNo* dialog = (UI_DialogYesNo*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium)
     if (dialog) {
@@ -78,11 +70,11 @@ extern "C" void* sub_141617af0(char* archive /* src: GUESS (low) */, void* ancho
     typedef void* v20_ff_t;
     v20_ff_t& secondChild = v19_ff.v20;
     firstChild = 0;
-    char* a4Child = (char*)holderA->callback;  // src: GUESS (medium)
+    char* a4Child = (char*)holderA->impl;  // src: GUESS (medium)
     if (a4Child)
         firstChild = (*(void* (**)(void*, void*))(*(char**)a4Child + 0))(a4Child, firstScratch);
     secondChild = 0;
-    char* a3Child = (char*)holderB->callback;  // src: GUESS (medium)
+    char* a3Child = (char*)holderB->impl;  // src: GUESS (medium)
     if (a3Child)
         secondChild = (*(void* (**)(void*, void*))(*(char**)a3Child + 0))(a3Child, secondScratch);
     void* lastResult = UI_DialogYesNo_InitChildWidgets(dialog, &params, anchor, secondScratch, firstScratch);  // src: GUESS (low)
@@ -95,15 +87,15 @@ extern "C" void* sub_141617af0(char* archive /* src: GUESS (low) */, void* ancho
         *(void**)queueEnd = dialogItem;
         queue->queueEnd = &queueEnd->unk08;
     }
-    char* a3Child2 = (char*)holderB->callback;  // src: GUESS (medium)
+    char* a3Child2 = (char*)holderB->impl;  // src: GUESS (medium)
     if (a3Child2) {
         lastResult = (*(void* (**)(void*, bool))(*(char**)a3Child2 + 0x20))(a3Child2, a3Child2 != (char*)holderB);
-        holderB->callback = 0;
+        holderB->impl = 0;
     }
-    char* a4Child2 = (char*)holderA->callback;  // src: GUESS (medium)
+    char* a4Child2 = (char*)holderA->impl;  // src: GUESS (medium)
     if (a4Child2) {
         lastResult = (*(void* (**)(void*, bool))(*(char**)a4Child2 + 0x20))(a4Child2, a4Child2 != (char*)holderA);
-        holderA->callback = 0;
+        holderA->impl = 0;
     }
     return lastResult;  // src: GUESS (low)
 }

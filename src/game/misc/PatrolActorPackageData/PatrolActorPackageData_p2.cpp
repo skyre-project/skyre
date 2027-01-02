@@ -9,15 +9,6 @@
 #include "types/PatrolActorPackageData.h"
 
 namespace {
-// Struct_1407bcbc0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407bcbc0_next {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407bcbc0_next) == 0x2C, "Struct_1407bcbc0_next layout");
-}
-
-namespace {
 // Struct_1407bcbc0_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407bcbc0_old {
     unsigned char _pad_0[0x20];
@@ -107,12 +98,12 @@ bool PatrolActorPackageData::BuildReferenceArray(unsigned* handle /* src: GUESS 
             }
             arr->data[idx] = *val;
 
-            Struct_1407bcbc0_next* next = (Struct_1407bcbc0_next*)TESObjectREFR_GetLinkedRef((char*)cur, 0);
+            TESObjectREFR* next = (TESObjectREFR*)TESObjectREFR_GetLinkedRef((char*)cur, 0);
             if ((char*)cur != (char*)next) {
                 TESObjectREFR* old = cur;
                 if (next)
-                    _InterlockedIncrement((volatile long*)&next->refCount);
-                cur = (TESObjectREFR*)next;
+                    _InterlockedIncrement((volatile long*)&next->_refCount);
+                cur = next;
                 guard.p = (char*)next;
                 if (old) {
                     volatile long* rc = (volatile long*)(int*)&old->_refCount;

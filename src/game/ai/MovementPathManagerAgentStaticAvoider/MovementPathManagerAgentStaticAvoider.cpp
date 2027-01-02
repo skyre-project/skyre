@@ -2,6 +2,7 @@
 // Layout: types/MovementPathManagerAgentStaticAvoider.h
 #include "static_fixed_name.h"
 #include "types/IMovementSetStaticAvoider.h"
+#include "engine_views.h"
 #include "ref_release.h"
 #include "slot_call.h"
 #include "types/IMovementMessageInterface.h"
@@ -36,22 +37,6 @@
 #include "second_base.h"
 
 namespace {
-// Struct_14121c810_newRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14121c810_newRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14121cd50_ownerSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14121cd50_ownerSlot {
-    unsigned char _pad_0[0x98];
-    void* restrictions;  // 98  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_14121c470_TellBlocked_DAT_143350a00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14121c470_TellBlocked_DAT_143350a00 {
     unsigned char _pad_0[0x20];
@@ -63,15 +48,6 @@ static_assert(sizeof(Struct_14121c470_TellBlocked_DAT_143350a00) == 0x28, "Struc
 namespace {
 // MovementPathManagerAgentStaticAvoider: the object as SetNewPath sees it. The method belongs to a base that probably starts 0x20 into the
 // class, so these offsets are not offsets of MovementPathManagerAgentStaticAvoider; src: SHAPE (class not known)
-}
-
-namespace {
-// Struct_14121cd50_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14121cd50_owner {
-    unsigned char _pad_0[0x98];
-    void* restrictions;  // 98  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14121cd50_owner) == 0xA0, "Struct_14121cd50_owner layout");
 }
 
 extern "C" void MovementSampleTrail_ctor(void* p);  // 141250cd0
@@ -235,14 +211,6 @@ extern "C" void BSTArray_dtor_50d40(void* p);  // 141250d40
 extern "C" void IMovementInterface_dtor_15fa0(void** a);  // 141215fa0
 extern "C" void* MovementPathManagerAgent_dtor_d3130(MovementPathManagerAgent* p);  // 1411d3130
 namespace {
-// Struct_14121cff0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14121cff0_refObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14121cff0_refObj) == 0xC, "Struct_14121cff0_refObj layout");
-}
-namespace {
 // Struct_14121c660_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14121c660_tlsBlock {
     unsigned char _pad_0[0x2A08];
@@ -322,7 +290,7 @@ long long MovementPathManagerAgentStaticAvoider::SetNewPath(long long* newRef /*
     long long newRefVal = *newRef;  // src: GUESS (medium)
     if (newRefVal != oldRef) {
         if (newRefVal)
-            _InterlockedIncrement((volatile long*)&((Struct_14121c810_newRef*)newRefVal)->refCount[0]);
+            _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)newRefVal)->refCount)[0]);
         *(long long*)&self->request = newRefVal;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&((BSPathingRequest*)oldRef)->_refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
@@ -518,7 +486,7 @@ void MovementPathManagerAgentStaticAvoider::AddRestrictionsForRepath(void** owne
     if (!count)
         return;
 
-    HeapObj* obj = *(HeapObj**)&((Struct_14121cd50_ownerSlot*)(*ownerSlot))->restrictions;  // src: GUESS (medium)
+    HeapObj* obj = *(HeapObj**)&((BSPathingRequest*)(*ownerSlot))->restrictions.avoidNodeArray;  // src: GUESS (medium)
     unsigned int* arrSizePtr;  // src: GUESS (medium)
     if (!obj) {
         obj = new HeapObj();
@@ -528,11 +496,11 @@ void MovementPathManagerAgentStaticAvoider::AddRestrictionsForRepath(void** owne
             BSTArrayBase_SetAllocSize(arrSizePtr, (void***)&func, obj->cap, self->avoidNodesSize, 0x24);
         }
         _InterlockedIncrement(&obj->refCount);
-        Struct_14121cd50_owner* owner = (Struct_14121cd50_owner*)*ownerSlot;  // src: GUESS (medium)
-        HeapObj* old = (HeapObj*)owner->restrictions;  // src: GUESS (medium)
+        BSPathingRequest* owner = (BSPathingRequest*)*ownerSlot;  // src: GUESS (medium)
+        HeapObj* old = (HeapObj*)owner->restrictions.avoidNodeArray;  // src: GUESS (medium)
         if (old != obj) {
             _InterlockedIncrement(&obj->refCount);
-            owner->restrictions = obj;
+            owner->restrictions.avoidNodeArray = obj;
             if (old) {
                 if (_InterlockedExchangeAdd(&old->refCount, -1) == 1) {
                     BSTArray_dtor_6cf60((long long*)old);
@@ -748,11 +716,11 @@ long long MovementPathManagerAgentStaticAvoider::Destruct_14121c510() {
 void MovementPathManagerAgentStaticAvoider::ClearPath() {
     SKD_FN(14121cff0);
     const WholeObject<MovementPathManagerAgentStaticAvoider, 0x18> self(this);  // called through the IMovementPathManagerAgent part at 18
-    Struct_14121cff0_refObj* refObj = (Struct_14121cff0_refObj*)self->request;  // src: GUESS (medium)
+    PathingRequest* refObj = self->request;  // src: GUESS (medium)
     if (refObj) {
         self->request = 0;
         // Last reference drops here; the object's slot 0 destructor is called with flag 1.
-        if (_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1) {
             ((PolymorphicObject*)refObj)->DeletingDtor(1);
         }
     }

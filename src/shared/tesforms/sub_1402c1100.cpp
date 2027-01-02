@@ -2,6 +2,7 @@
 // sub_1402c1100: TLS-tagged, lock-guarded allocation of a 16-byte node registered via sub_1402ceac0; returns node.
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 
@@ -13,24 +14,6 @@ struct Struct_1402c1100_self {
     unsigned char lock[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c1100_self) == 0x128, "Struct_1402c1100_self layout");
-}
-
-namespace {
-// Struct_1402c1100_spinLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402c1100_spinLock {
-    unsigned char _pad_0[0x4];
-    unsigned char lockCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402c1100_spinLock) == 0x8, "Struct_1402c1100_spinLock layout");
-}
-
-namespace {
-// Struct_1402c1100_alloc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402c1100_alloc {
-    unsigned long long item;           // 00  src: GUESS (low)
-    unsigned long long next;           // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402c1100_alloc) == 0x10, "Struct_1402c1100_alloc layout");
 }
 
 #include <stdint.h>
@@ -51,13 +34,13 @@ struct TagScope {
 
 extern "C" void* sub_1402c1100(Struct_1402c1100_self* self /* src: GUESS (medium) */) {
     TagScope tag(&tls_memContext);  // src: GUESS (low)
-    Struct_1402c1100_spinLock* spinLock = (Struct_1402c1100_spinLock*)&self->lock;  // src: GUESS (medium)
+    clib::BSSpinLock* spinLock = (clib::BSSpinLock*)&self->lock;  // src: GUESS (medium)
     unsigned long long* node;  // src: GUESS (medium)
     unsigned long long** nodeRef;  // src: GUESS (medium)
     unsigned long long*** nodeRefPtr;  // src: GUESS (medium)
 
     BSRecursiveLock_Lock(spinLock, 0);
-    Struct_1402c1100_alloc* alloc = (Struct_1402c1100_alloc*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* alloc = (clib::BSSimpleList<void *>*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
     node = (unsigned long long*)alloc;
     if (alloc) {
         alloc->item = 0;

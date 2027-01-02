@@ -1,19 +1,12 @@
 // CompactingStore__Accessor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CompactingStore__Accessor.h
 #include "types/CompactingStore__Accessor.h"
+#include "engine_views.h"
 #include "skd_ints.h"
 #include <intrin.h>
 #include <windows.h>
 // sub_140ce4880: copy *a2 into *a1, set a1[1] = non-null ? sub_140ce49c0(v, a2) : 0, return a1
 extern "C" long long CompactingStore_Accessor_BeginStoreBlockAccess(long long v, long long* apStoreBlock);
-namespace {
-// Struct_140ce48c0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ce48c0_held {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ce48c0_held) == 0xC, "Struct_140ce48c0_held layout");
-}
 // sub_140ce4880  name: CompactingStore::Accessor::Accessor  // src: FO4_PDB (CompactingStore::Accessor::Accessor, exact hash of the masked bytes, unique on both sides)
 long long* CompactingStore__Accessor::Accessor(s64* aRhs /* name src: FO4_PDB */) {
     SKD_FN(140ce4880);
@@ -32,7 +25,7 @@ long long* CompactingStore__Accessor::Accessor(s64* aRhs /* name src: FO4_PDB */
 void* CompactingStore__Accessor::Destruct_140ce48c0() {
     SKD_FN(140ce48c0);
     CompactingStore__Accessor* slot /* src: GUESS (high) */ = this;
-    Struct_140ce48c0_held* held = (Struct_140ce48c0_held*)slot->storeBlock;  // src: GUESS (medium)
+    CountedObject* held = (CountedObject*)slot->storeBlock;  // src: GUESS (medium)
     if (held) _InterlockedDecrement((volatile long*)&held->refCount);
     return held;  // src: GUESS (low)
 }

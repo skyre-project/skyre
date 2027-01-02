@@ -38,16 +38,6 @@ struct Struct_140396cc0_e {
 static_assert(sizeof(Struct_140396cc0_e) == 0x30, "Struct_140396cc0_e layout");
 }
 
-namespace {
-// Struct_140397640_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140397640_entry {
-    void* unk00;                        // 00
-    unsigned char rank;                // 08  src: GUESS (medium)
-    unsigned char _pad_9[0x7];
-};
-static_assert(sizeof(Struct_140397640_entry) == 0x10, "Struct_140397640_entry layout");
-}
-
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 struct BSStringPool__Entry;
@@ -371,13 +361,13 @@ void BGSPerk::ApplyPerk(Actor* arg /* src: GUESS (medium) */, unsigned char remo
         void** it = (void**)this->perkEntries.data;  // src: GUESS (medium)
         void** end = it + n;  // src: GUESS (medium)
         for (; it != end; ++it) {
-            Struct_140397640_entry* entry = (Struct_140397640_entry*)*it;  // src: GUESS (medium)
+            BGSPerkEntry* entry = (BGSPerkEntry*)*it;  // src: GUESS (medium)
             if (entry != nullptr) {
-                unsigned int kind = (unsigned int)(entry->rank) + 1u;  // BGSPerkEntry rank (+8); retail +0x48 movzx edx, byte ptr [rcx+8]
+                unsigned int kind = (unsigned int)(entry->header.rank) + 1u;  // BGSPerkEntry rank (+8); retail +0x48 movzx edx, byte ptr [rcx+8]
                 if (kind == (unsigned int)removeKind) {
                     ((void (*)(void*, void*))(*(const BGSPerkEntry_vtbl**)entry)->RemovePerkEntry)(entry, arg);  // class: RECORDED (memory, call not seen)
                 } else if (kind == (unsigned int)applyKind) {
-                    ((BGSPerkEntry*)entry)->ApplyPerkEntry(arg);
+                    entry->ApplyPerkEntry(arg);
                 }
             }
         }

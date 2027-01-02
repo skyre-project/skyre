@@ -163,15 +163,6 @@ struct Opaque_1403325a0_unusedC;
 struct Opaque_140332650_ctxB;
 // Opaque_140332650_unusedArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140332650_unusedArg;
-namespace {
-// Struct_140332650_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140332650_threadData {
-    unsigned char _pad_0[0x600];
-    unsigned char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
-    unsigned char _pad_601[0x7];
-};
-static_assert(sizeof(Struct_140332650_threadData) == 0x608, "Struct_140332650_threadData layout");
-}
 extern "C" void Sky_GetInstance();  // 1401c7d00
 // Opaque_140332990_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140332990_unused;
@@ -801,7 +792,7 @@ char Script::GetIsCloudyConditionFunction(TESObjectREFR* self /* src: GUESS (low
     double blended = lowWeight + cloudWeight;  // src: GUESS (medium)
     char* teb = (char*)__readgsqword(0x58);
     // per-thread slot holds the debug/log flag
-    Struct_140332650_threadData* threadData = (Struct_140332650_threadData*)*(char**)(teb + (size_t)g_tls_index * 8);  // src: GUESS (medium)
+    ModuleTlsBlock* threadData = (ModuleTlsBlock*)*(char**)(teb + (size_t)g_tls_index * 8);  // src: GUESS (medium)
     *outBlend = blended;
     if (threadData->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "GetIsCloudy >> %0.2f", blended);

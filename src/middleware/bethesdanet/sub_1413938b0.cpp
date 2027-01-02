@@ -5,17 +5,9 @@
 #include <cstddef>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/std__Ref_count_base.h"
 
 namespace {
-// Struct_1413938b0_ctrl: shared-pointer control block; src: SHAPE (vtable, use count +8, weak count +0xC)
-struct Struct_1413938b0_ctrl {
-    void** vtbl;                        // 00
-    volatile long uses;                 // 08  // src: GUESS (confidence: high) (locked by CAS while non-zero)
-    volatile long weaks;                // 0C  // src: GUESS (confidence: high) (released after the destroy call)
-};
-static_assert(offsetof(Struct_1413938b0_ctrl, uses) == 0x8, "uses");
-static_assert(offsetof(Struct_1413938b0_ctrl, weaks) == 0xC, "weaks");
-static_assert(sizeof(Struct_1413938b0_ctrl) == 0x10, "Struct_1413938b0_ctrl layout");
 
 // Struct_1413938b0_system: the object the weak pointer refers to; src: SHAPE (unk<offset>)
 struct Struct_1413938b0_system {
@@ -42,7 +34,7 @@ struct Struct_1413938b0_request {
     void* session;  // 00  // src: GUESS (confidence: medium) (passed to sub_141308a40)
     unsigned char _pad_8[0x8];
     Struct_1413938b0_system* system;    // 10  // src: GUESS (confidence: medium) (weak pointer object)
-    Struct_1413938b0_ctrl* systemCtrl;  // 18  // src: GUESS (confidence: medium) (weak pointer control block)
+    std__Ref_count_base* systemCtrl;  // 18  // src: GUESS (confidence: medium) (weak pointer control block)
     const char* namePtr;                // 20  // src: GUESS (confidence: medium) (system name string)
     unsigned char _pad_28[0x8];
     const char* nameEnd;  // 30  // src: GUESS (confidence: low) (equal to namePtr means inline)
@@ -151,17 +143,17 @@ extern "C" void sub_1413938b0(Struct_1413938b0_request* request /* src: GUESS (m
 
     // weak_ptr::lock on the system
     Struct_1413938b0_system* system = nullptr;
-    Struct_1413938b0_ctrl* ctrl = nullptr;
-    Struct_1413938b0_ctrl* weak = request->systemCtrl;
+    std__Ref_count_base* ctrl = nullptr;
+    std__Ref_count_base* weak = request->systemCtrl;
     if (weak) {
-        long uses = weak->uses;
+        long uses = weak->useCount;
         while (uses != 0) {
-            if (_InterlockedCompareExchange(&weak->uses, uses + 1, uses) == uses) {
+            if (_InterlockedCompareExchange((long*)&weak->useCount, uses + 1, uses) == uses) {
                 system = request->system;
                 ctrl = request->systemCtrl;
                 break;
             }
-            uses = weak->uses;
+            uses = weak->useCount;
         }
     }
 
@@ -200,9 +192,9 @@ extern "C" void sub_1413938b0(Struct_1413938b0_request* request /* src: GUESS (m
         }
     }
 
-    if (ctrl && _InterlockedExchangeAdd(&ctrl->uses, -1) == 1) {
-        ((void (*)(Struct_1413938b0_ctrl*))ctrl->vtbl[0])(ctrl);
-        if (_InterlockedExchangeAdd(&ctrl->weaks, -1) == 1)
-            ((void (*)(Struct_1413938b0_ctrl*))ctrl->vtbl[1])(ctrl);
+    if (ctrl && _InterlockedExchangeAdd((long*)&ctrl->useCount, -1) == 1) {
+        ((void (*)(std__Ref_count_base*))((void **)ctrl->vtbl)[0])(ctrl);
+        if (_InterlockedExchangeAdd((long*)&ctrl->weakCount, -1) == 1)
+            ((void (*)(std__Ref_count_base*))((void **)ctrl->vtbl)[1])(ctrl);
     }
 }

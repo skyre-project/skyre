@@ -2,18 +2,11 @@
 // sub_1408874b0: cloned from sub_1408e6f70 (same instruction shape; address references re-pointed by shapeclone.py)
 #include "polymorphic_object.h"
 #include "types/CombatPathBuilderStandard.h"
+#include "engine_views.h"
 #include "types/CombatPathBuilderT.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 
-namespace {
-// Struct_1408874b0_holderA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408874b0_holderA {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408874b0_holderA) == 0xC, "Struct_1408874b0_holderA layout");
-}
 // sub_1408874b0: lazily init static slot, allocate 0x1A0-byte CombatPathBuilder, construct it with two refs held.
 struct CombatPathBuilderStandard;
 extern "C" char DAT_14195b1b0[];
@@ -43,7 +36,7 @@ struct CleanupGuard {
 };
 }
 
-extern "C" CombatPathBuilderT* sub_1408874b0(Struct_1408874b0_holderA* holderA /* src: GUESS (low) */, volatile int** holderB /* src: GUESS (low) */) {
+extern "C" CombatPathBuilderT* sub_1408874b0(CountedObject* holderA /* src: GUESS (low) */, volatile int** holderB /* src: GUESS (low) */) {
     CleanupGuard refGuard;  // src: GUESS (medium) (scope guard; releases refs taken below on exit)
     void** result;  // src: GUESS (medium)
     CombatPathBuilderStandard* pathBuilder = (CombatPathBuilderStandard*)MemoryManager::Instance().Allocate(0x1A0, 0, false);  // src: GUESS (medium) (MemoryManager allocation of the builder object)

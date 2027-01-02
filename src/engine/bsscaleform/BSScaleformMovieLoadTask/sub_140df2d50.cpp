@@ -3,15 +3,8 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/GMemoryHeap.h"
+#include "engine_views.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140df2d50_xFFFFFFFFFFFFFFFCULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140df2d50_xFFFFFFFFFFFFFFFCULL {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 extern "C" unsigned long long GString_GetLength(void* p);  // 140cfeb40
@@ -35,7 +28,7 @@ extern "C" bool sub_140df2d50(unsigned long long* path /* src: GUESS (low) */) {
         GString_assign_fd1f0(path, tempStr);
         // low 2 bits of tempRef are tag bits, so mask them off to reach the refcounted object
         // drop the refcount on the temp string; free through the global manager when it hits zero
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140df2d50_xFFFFFFFFFFFFFFFCULL*)(tempRef & 0xFFFFFFFFFFFFFFFCULL))->refCount[0], -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(tempRef & 0xFFFFFFFFFFFFFFFCULL))->refCount)[0], -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(tempRef & 0xFFFFFFFFFFFFFFFCULL));
     }
     return lastIdx >= 0;

@@ -1,6 +1,7 @@
 // name: bnet::Mods::SearchPlayerContent request builder  // src: GUESS (confidence: medium) (async call and handler name string at dispatch)
 // sub_14132e580: builds and dispatches a bnet::Mods::SearchPlayerContent async request from an array of content IDs
 #include "types/BSPlatform__BSAsyncRequestBase.h"
+#include "types/std__function.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -18,15 +19,6 @@ struct Struct_14132e580_fn_dst {
     void* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132e580_fn_dst) == 0x40, "Struct_14132e580_fn_dst layout");
-}
-
-namespace {
-// Struct_14132e580_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14132e580_owner {
-    unsigned char _pad_0[0x38];
-    long long callback;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14132e580_owner) == 0x40, "Struct_14132e580_owner layout");
 }
 
 namespace {
@@ -142,7 +134,7 @@ struct CallbackObj {
 
 }  // namespace
 
-extern "C" long long sub_14132e580(s64 a1, Struct_14132e580_query* query /* src: GUESS (medium) */, Struct_14132e580_owner* owner /* src: GUESS (low) */) {
+extern "C" long long sub_14132e580(s64 a1, Struct_14132e580_query* query /* src: GUESS (medium) */, std__function* owner /* src: GUESS (low) */) {
     GuardFrame eh_guard;
     (void)a1;
 
@@ -311,18 +303,18 @@ extern "C" long long sub_14132e580(s64 a1, Struct_14132e580_query* query /* src:
                 *mem = vtbl_141ad1848;
                 Struct_14132e580_fn_dst* fn_dst = (Struct_14132e580_fn_dst*)(mem + 9);
                 fn_dst->callback = nullptr;
-                long long fn_impl = owner->callback;
+                long long fn_impl = (long long)owner->impl;
                 if (fn_impl) {
                     if (fn_impl == (long long)owner) {
                         fn_dst->callback = (*(void* (**)(long long, void**))(*(long long*)fn_impl + 8))(fn_impl, (void**)fn_dst);
-                        long long fn_impl2 = owner->callback;
+                        long long fn_impl2 = (long long)owner->impl;
                         if (fn_impl2) {
                             (*(void (**)(long long, bool))(*(long long*)fn_impl2 + 0x20))(fn_impl2, fn_impl2 != (long long)owner);
-                            owner->callback = 0;
+                            owner->impl = 0;
                         }
                     } else {
                         fn_dst->callback = (void*)fn_impl;
-                        owner->callback = 0;
+                        owner->impl = 0;
                     }
                 }
             } else {
@@ -351,10 +343,10 @@ extern "C" long long sub_14132e580(s64 a1, Struct_14132e580_query* query /* src:
         bnet_SearchParams_dtor(&req_buf);
     }
 
-    long long fn_rem = owner->callback;
+    long long fn_rem = (long long)owner->impl;
     if (fn_rem) {
         (*(void (**)(long long, bool))(*(long long*)fn_rem + 0x20))(fn_rem, fn_rem != (long long)owner);
-        owner->callback = 0;
+        owner->impl = 0;
     }
 
     return result;

@@ -1,6 +1,7 @@
 // name: hkbBehaviorLinkingUtils::linkBehaviors  // src: FO4_PDB (hkbBehaviorLinkingUtils::linkBehaviors, obj order: same position between paired neighbours, sim 0.88)
 // sub_140b2ace0: initializes character data, bones, and ragdoll/behavior bindings across a character array
 #include "types/hkbBehaviorGraphData.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/hkbBehaviorGraph.h"
 #include "types/hkbSequence.h"
 #include "types/hkbSymbolLinker.h"
@@ -21,15 +22,6 @@ struct Struct_140b2ace0_base {
     unsigned char _pad_0[0x50];
     void* node;  // 50  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140b2ace0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b2ace0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b2ace0_DAT_1420bce08) == 0x28, "Struct_140b2ace0_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -153,7 +145,7 @@ extern "C" void sub_140b2ace0(ArrData* behaviorsToBeLinked /* name src: FO4_PDB 
             int cap = children.capAndFlags;
             children.size = 0;
             if (cap >= 0) {
-                (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_140b2ace0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                (*(void(__fastcall**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                     &hkContainerHeapAllocator_s_alloc,
                     children.data,
                     (cap & 0x3FFFFFFF) * 0x90);
@@ -186,7 +178,7 @@ extern "C" void sub_140b2ace0(ArrData* behaviorsToBeLinked /* name src: FO4_PDB 
 
     deferred.size = 0;
     if (defCap >= 0) {
-        (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_140b2ace0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc,
             defData,
             (defCap & 0x3FFFFFFF) << 3);

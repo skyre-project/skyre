@@ -2,6 +2,7 @@
 // sub_14086d1b0 -- try to resolve a probe record built from src against ctxObj; on success (or after
 // the fallback sub_1411e3a50) wrap the result in a temporary and store it to the out param out.
 #include "types/Struct_14086d1b0.h"
+#include "types/BSPathingLocation.h"
 #include "types/BSNavmeshEdgeLocation.h"
 #include "types/NiPoint3.h"
 #include "tag_ref28_spin_release.h"
@@ -15,9 +16,6 @@ struct Struct_14086d1b0_unk10 {
 }
 
 struct BSNavmesh;
-
-// Opaque_1408693f0_arg3: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408693f0_arg3;
 
 // Opaque_14086d1b0_aux: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14086d1b0_aux;
@@ -53,7 +51,7 @@ struct Tmp {
 }
 
 extern "C" bool sub_14086d1b0(Struct_14086d1b0* src /* src: GUESS (low) */, NiPoint3* ctxObj /* src: GUESS (low) */,
-                              Opaque_1408693f0_arg3* out /* src: GUESS (high) */, Opaque_14086d1b0_aux* aux /* src: GUESS (low) */) {
+                              BSPathingLocation* out /* src: GUESS (high) */, Opaque_14086d1b0_aux* aux /* src: GUESS (low) */) {
     if (BSPathingLocation_ResolveNavMeshInfo_b70b0(src) && BSPathingLocation_HasNavMeshData(src)) {
         char probe[0x28];  // src: GUESS (medium)
         ((BSNavmeshEdgeLocation*)probe)->navMesh = (void *)((Struct_14086d1b0_unk10*)src->unk10)->navmesh;

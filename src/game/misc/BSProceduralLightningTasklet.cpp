@@ -19,8 +19,6 @@ struct Struct_140ffe8f0_newObj {
 static_assert(sizeof(Struct_140ffe8f0_newObj) == 0x10, "Struct_140ffe8f0_newObj layout");
 }
 
-// Opaque_140ffe8f0_newObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ffe8f0_newObj;
 namespace {
 struct EhGuard {
     ~EhGuard() {}
@@ -77,7 +75,7 @@ unsigned int BSProceduralLightningTasklet::Process_140ffe8f0() {
     *tagSlot = MC_GAME_EFFECTS;
     if (BSProceduralGeometry_Lightning_CreateInstance(&this->genParams, &this->lightningInstance)) {
         BSProceduralGeometry_Lightning_Process(&this->procParams, &this->lightningInstance);
-        Opaque_140ffe8f0_newObj* newObj = (Opaque_140ffe8f0_newObj*)sub_141005640(&this->lightningInstance);  // src: GUESS (medium)
+        BSProceduralLightningTasklet* newObj = (BSProceduralLightningTasklet*)sub_141005640(&this->lightningInstance);  // src: GUESS (medium)
         NiRefObject* curObj = (NiRefObject*)this->shape;  // src: GUESS (medium)
         if ((void*)curObj != newObj) {
             if (newObj)

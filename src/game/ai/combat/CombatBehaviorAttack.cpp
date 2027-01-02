@@ -1,6 +1,8 @@
 // CombatBehaviorAttack: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorAttack.h
 #include "types/CombatBehaviorAttack.h"
+#include "tls_block.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1408b7d60.h"
 #include "types/Actor.h"
@@ -9,29 +11,12 @@
 #include "types/CombatController.h"
 #include "global_names.h"  // global names
 namespace {
-// Struct_1408b9550_tlsBase: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b9550_tlsBase {
-    unsigned char _pad_0[0x6A0];
-    void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408b9550_tlsBase) == 0x6A8, "Struct_1408b9550_tlsBase layout");
-}
-namespace {
 // Struct_1408b9550_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b9550_unk158 {
     unsigned char _pad_0[0x20];
     char* unk20;  // 20
 };
 static_assert(sizeof(Struct_1408b9550_unk158) == 0x28, "Struct_1408b9550_unk158 layout");
-}
-namespace {
-// Struct_1408b9550_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408b9550_cur {
-    unsigned char _pad_0[0x128];
-    unsigned char currentContext[0x30];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    Struct_1408b9550_unk158* behaviorController;    // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408b9550_cur) == 0x160, "Struct_1408b9550_cur layout");
 }
 // Opaque_1408b9550_tlsBase: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408b9550_tlsBase;
@@ -116,7 +101,7 @@ struct ArraySlice {
 void CombatBehaviorAttack::Enter() {
     SKD_FN(1408b9550);
     Opaque_1408b9550_tlsBase* tlsBase = (Opaque_1408b9550_tlsBase*)*(char***)((char*)__readgsqword(0x58) + (unsigned long long)_tls_index * 8);
-    void** slot = &((Struct_1408b9550_tlsBase*)tlsBase)->currentThread;
+    void** slot = &((ModuleTlsBlock*)tlsBase)->currentThread;
 
     Struct_1408b9550_c* ctx = (Struct_1408b9550_c*)*slot;
     CombatController* frame = ctx->behaviorController->unk20;
@@ -169,11 +154,11 @@ void CombatBehaviorAttack::Enter() {
     }
 
     if (Actor_IsAttackReady(attacker)) {
-        Struct_1408b9550_cur* cur = (Struct_1408b9550_cur*)*slot;
-        Actor* f = (Actor*)(cur->behaviorController)->unk20;
+        CombatBehaviorThread* cur = (CombatBehaviorThread*)*slot;
+        Actor* f = (Actor*)(((Struct_1408b9550_unk158 *)cur->controller))->unk20;
         Struct_1408b9550_info* info = (Struct_1408b9550_info*)f->sourceFiles.array;
         if (info->unk07 != 0) {
-            ArraySlice slice = *(ArraySlice*)&cur->currentContext;
+            ArraySlice slice = *(ArraySlice*)&cur->currentContextPtr;
             Struct_1408b7d60* target = nullptr;  // src: GUESS (confidence: low) (read off the code: target -> Struct_1408b7d60)
             if (slice.data != nullptr) {
                 target = (Struct_1408b7d60*)(*slice.data + slice.offset);

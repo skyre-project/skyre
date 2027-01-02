@@ -1,6 +1,7 @@
 // name: MeasureText  // src: GUESS (confidence: medium) (creates temp text field via CreateWidget, sets text, reads height/width into out[0..1])
 // sub_141182040: measures formatted text dimensions into out[0..1] using a temporary text field.
 #include "types/GMemoryHeap.h"
+#include "types/GFxTextDocView.h"
 #include "types/Struct_141181d70.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -33,9 +34,6 @@ struct Struct_141182040_src {
 };
 static_assert(sizeof(Struct_141182040_src) == 0x34, "Struct_141182040_src layout");
 }
-
-// Opaque_141182040_field: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141182040_field;
 
 extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 extern "C" unsigned long long* GString_ctor_fc640(GString* self, void* src);  // 140cfc640
@@ -160,9 +158,9 @@ extern "C" float* sub_141182040(Struct_141181d70* self /* src: GUESS (high) */,
     cfg.f2c = src->unk2C;
     cfg.f30 = src->unk30;
 
-    Opaque_141182040_field* field = (Opaque_141182040_field*)GFxDrawTextManager_CreateTempDoc(self, &cfg, &base, &extra, scale * kFloat_20, 0.0f);
+    GFxTextDocView* field = (GFxTextDocView*)GFxDrawTextManager_CreateTempDoc(self, &cfg, &base, &extra, scale * kFloat_20, 0.0f);
     *(uint16_t*)&cfg.f21 = 0;
-    ApplyTextStyle(self, (GFxTextDocView*)field, &cfg, &base, &extra);
+    ApplyTextStyle(self, field, &cfg, &base, &extra);
 
     Arr arr;
     arr.data = 0;
@@ -171,12 +169,12 @@ extern "C" float* sub_141182040(Struct_141181d70* self /* src: GUESS (high) */,
     arr.heap = (self->heap);
 
     long long len = Utf8Length(text, -1);
-    GFxTextDocView_ParseHtml_4f680((GFxTextDocView*)field, text, len, 0, &arr, nullptr, nullptr, nullptr);
+    GFxTextDocView_ParseHtml_4f680(field, text, len, 0, &arr, nullptr, nullptr, nullptr);
     if (arr.size > 0)
         GFxDrawText_ProcessImageTags(field, self, &arr);
 
     float h = GFxTextDocView_GetTextHeight(field);
-    float w = GFxTextDocView_GetTextWidth((GFxTextDocView*)field);
+    float w = GFxTextDocView_GetTextWidth(field);
     out[0] = (w / kFloat_20) + kFloat_4;
     out[1] = (h / kFloat_20) + kFloat_4;
 

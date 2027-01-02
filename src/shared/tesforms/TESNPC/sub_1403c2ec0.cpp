@@ -24,36 +24,12 @@ struct Struct_1403c2ec0_nodeOut {
 }
 
 namespace {
-// Struct_1403c2ec0_rootNode: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403c2ec0_rootNode {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (low)
-    unsigned char _pad_120[0x4];
-    unsigned short childCount;  // 124  src: GUESS (low)
-    unsigned char _pad_126[0x2];
-};
-static_assert(sizeof(Struct_1403c2ec0_rootNode) == 0x128, "Struct_1403c2ec0_rootNode layout");
-}
-
-namespace {
 // Struct_1403c2ec0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c2ec0_vtbl {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1403c2ec0_vtbl) == 0x10, "Struct_1403c2ec0_vtbl layout");
-}
-
-namespace {
-// Struct_1403c2ec0_lastChild: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403c2ec0_lastChild {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x4];
-    unsigned short childCount;  // 124  src: GUESS (medium)
-    unsigned char _pad_126[0x2];
-};
-static_assert(sizeof(Struct_1403c2ec0_lastChild) == 0x128, "Struct_1403c2ec0_lastChild layout");
 }
 
 namespace {
@@ -146,7 +122,7 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
     unsigned int flag5 = (self->actorData.actorBaseFlags >> 5) & 1;
     bool loadedPreproc = false;
     int err = 0;
-    Struct_1403c2ec0_rootNode* rootNode = nullptr;
+    NiNode* rootNode = nullptr;
     BSResourceEntry* streamEntry = nullptr;
     char sourcePath[272];
     char preprocPath[272];
@@ -180,12 +156,12 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
                 curLock = _InterlockedCompareExchange(lockPtr, expected | 0x80000000, expected);
             } while (curLock != expected);
 
-            rootNode = (Struct_1403c2ec0_rootNode*)streamEntry->loadedObject;
+            rootNode = (NiNode*)streamEntry->loadedObject;
             if (rootNode) {
                 _InterlockedIncrement((volatile long*)&((NiAVObject*)rootNode)->_refCount);
             }
 
-            uint16_t childCount = rootNode->childCount;
+            uint16_t childCount = rootNode->children.size;
             if (childCount) {
                 if (loadedPreproc) {
                     NiCloningProcess_tu cloneProc;
@@ -224,15 +200,15 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
                         reinterpret_cast<void (*)(char**)>(BSFixedString_Release)(&strObj);
 
                         ((Struct_1403c2ec0_nodeOut*)(*nodeOut))->nodeFlags |= 0x10u;
-                        childCount = rootNode->childCount;
+                        childCount = rootNode->children.size;
                     }
 
-                    char** children = (char**)rootNode->children;
-                    Struct_1403c2ec0_lastChild* lastChild = (Struct_1403c2ec0_lastChild*)children[(unsigned int)childCount - 1];
-                    int64_t subIdx = (int64_t)lastChild->childCount - 1;
+                    char** children = (char**)rootNode->children.data;
+                    NiNode* lastChild = (NiNode*)children[(unsigned int)childCount - 1];
+                    int64_t subIdx = (int64_t)lastChild->children.size - 1;
                     if (subIdx >= 0) {
                         do {
-                            NiAVObject* subChild = (NiAVObject*)(((char**)lastChild->children)[subIdx]);
+                            NiAVObject* subChild = (NiAVObject*)(((char**)lastChild->children.data)[subIdx]);
                             NiAVObject* clonedSub = nullptr;
                             BSTriShape* controller = subChild->AsTriShape();
                             NiSkinInstance* interp = (NiSkinInstance*)(controller ? (char*)controller->skinInstance : nullptr);

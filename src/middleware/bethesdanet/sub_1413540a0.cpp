@@ -6,16 +6,8 @@
 #include <string.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1413540a0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413540a0_v14 {
-    char* vtbl;                        // 00  src: GUESS (medium)
-    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413540a0_v14) == 0x10, "Struct_1413540a0_v14 layout");
-}
+#include "types/std__Ref_count_base.h"
+#include "engine_views.h"
 
 namespace {
 // Struct_1413540a0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -25,24 +17,6 @@ struct Struct_1413540a0_a3 {
     char* product;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413540a0_a3) == 0x18, "Struct_1413540a0_a3 layout");
-}
-
-namespace {
-// Struct_1413540a0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413540a0_r {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413540a0_r) == 0xC, "Struct_1413540a0_r layout");
-}
-
-namespace {
-// Struct_1413540a0_r2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413540a0_r2 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413540a0_r2) == 0xC, "Struct_1413540a0_r2 layout");
 }
 
 namespace {
@@ -109,10 +83,10 @@ extern "C" void** sub_1413540a0(void** self, void** session /* src: GUESS (low) 
     SP sessionToken;
     sessionToken.p = 0;
     sessionToken.rc = 0;
-    Struct_1413540a0_r* r = (Struct_1413540a0_r*)session[1];
+    CountedObject* r = (CountedObject*)session[1];
     if (r) {
         _InterlockedIncrement((volatile long*)&r->refCount);
-        r = (Struct_1413540a0_r*)session[1];
+        r = (CountedObject*)session[1];
     }
     sessionToken.p = session[0];
     sessionToken.rc = (volatile long*)r;
@@ -122,22 +96,22 @@ extern "C" void** sub_1413540a0(void** self, void** session /* src: GUESS (low) 
         SP copy;
         copy.p = 0;
         copy.rc = 0;
-        Struct_1413540a0_r2* r2 = (Struct_1413540a0_r2*)session[1];
+        CountedObject* r2 = (CountedObject*)session[1];
         if (r2) {
             _InterlockedIncrement((volatile long*)&r2->refCount);
-            r2 = (Struct_1413540a0_r2*)session[1];
+            r2 = (CountedObject*)session[1];
         }
         copy.p = session[0];
         copy.rc = (volatile long*)r2;
         AddLanguageHeader(self, copy);
     }
 
-    Struct_1413540a0_v14* controlBlock = (Struct_1413540a0_v14*)session[1];
+    std__Ref_count_base* controlBlock = (std__Ref_count_base*)session[1];
     if (controlBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->useCount, -1) == 1) {
             (*(void (**)(void*))(controlBlock->vtbl))(controlBlock);
             if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
-                (*(void (**)(void*))(controlBlock->vtbl + 8))(controlBlock);
+                (*(void (**)(void*))((char *)controlBlock->vtbl + 8))(controlBlock);
         }
     }
     return self;

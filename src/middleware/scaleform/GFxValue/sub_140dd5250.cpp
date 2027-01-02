@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Scaleform GFx TextField focus state check
 #include "types/GFxASCharacter.h"
+#include "types/GFxMovieRoot.h"
+#include "engine_views.h"
 #include "types/GFxIMEManager.h"
 #include "types/GMemoryHeap.h"
 #include <stdint.h>
@@ -14,24 +16,6 @@ struct Struct_140dd5250_v3_el {
     unsigned char _pad_8[0x48];
 };
 static_assert(sizeof(Struct_140dd5250_v3_el) == 0x50, "Struct_140dd5250_v3_el layout");
-}
-
-namespace {
-// Struct_140dd5250_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd5250_v3 {
-    unsigned char _pad_0[0x2B4C];
-    unsigned char focusGroupIndexes;  // 2B4C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dd5250_v3) == 0x2B4D, "Struct_140dd5250_v3 layout");
-}
-
-namespace {
-// Struct_140dd5250_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd5250_v4 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dd5250_v4) == 0xC, "Struct_140dd5250_v4 layout");
 }
 
 namespace {
@@ -49,18 +33,18 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140dd5250(GFxIMEManager* self, GFxASCharacter* asCharacter) {
-    Struct_140dd5250_v3* movieRoot = (Struct_140dd5250_v3*)*(char**)self->pImpl;
+    GFxMovieRoot* movieRoot = (GFxMovieRoot*)*(char**)self->pImpl;
     if (!movieRoot) {
         return false;
     }
-    Struct_140dd5250_v4* focusedCharacter = nullptr;
-    char** slotPtr = (char**)((Struct_140dd5250_v3_el*)movieRoot)[movieRoot->focusGroupIndexes + 0x7BULL].focusedProxy;
+    CountedObject* focusedCharacter = nullptr;
+    char** slotPtr = (char**)((Struct_140dd5250_v3_el*)movieRoot)[movieRoot->FocusGroupIndexes[0] + 0x7BULL].focusedProxy;
     Struct_140dd5250_v6* slotNode = (Struct_140dd5250_v6*)*slotPtr;
     bool result;
     if (slotNode) {
         char* candidateRaw = slotNode->character;
         if (candidateRaw) {
-            focusedCharacter = (Struct_140dd5250_v4*)candidateRaw;
+            focusedCharacter = (CountedObject*)candidateRaw;
             (focusedCharacter->refCount)++;
             (focusedCharacter->refCount)++;
             GRefCountNTSImpl_Release(focusedCharacter);

@@ -4,15 +4,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b148a0_a_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b148a0_a_2 {
-    unsigned char _pad_0[0xBC];
-    unsigned char maxVerticalSeparation[0x4];  // BC  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkbProxyModifier)
-};
-static_assert(sizeof(Struct_140b148a0_a_2) == 0xC0, "Struct_140b148a0_a_2 layout");
-}
+#include "types/hkbProxyModifier.h"
 
 namespace {
 // Struct_140b148a0_a: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -110,7 +102,7 @@ extern "C" char* sub_140b148a0(Struct_140b148a0_a* a) {
     a->horizontalGain = 0x3F4CCCCDu;
     a->verticalGain = 0x3E4CCCCDu;
     a->maxHorizontalSeparation = 0x3E19999Au;
-    *(long long*)((Struct_140b148a0_a_2*)a)->maxVerticalSeparation = 0x40A00000LL;
+    *(long long*)&((hkbProxyModifier*)a)->maxVerticalSeparation = 0x40A00000LL;
     a->verticalDisplacementErrorGain = 0;
     a->maxVerticalDisplacement = 0x3F000000u;
     a->minVerticalDisplacement = 0xBF000000u;

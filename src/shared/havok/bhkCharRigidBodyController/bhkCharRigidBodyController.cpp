@@ -1,6 +1,8 @@
 // bhkCharRigidBodyController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkCharRigidBodyController.h
 #include "types/bhkCharacterRigidBody.h"
+#include "types/hkpShape.h"
+#include "types/hkpRigidBody.h"
 #include "types/hkMemoryAllocator.h"
 #include "ref_release.h"
 #include "types/bhkWorldObject.h"
@@ -150,12 +152,6 @@ static_assert(sizeof(Struct_14109a270_rec) == 0x28, "Struct_14109a270_rec layout
 }
 
 
-// Opaque_14109a270_physWorld: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14109a270_physWorld;
-
-// Opaque_14109b0c0_target: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14109b0c0_target;
-
 // ahkpWorld in sub_141099af0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
@@ -166,15 +162,6 @@ struct Struct_14109a270_candInfo {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14109a270_candInfo) == 0x18, "Struct_14109a270_candInfo layout");
-}
-
-namespace {
-// Struct_14109b270_filterObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14109b270_filterObj {
-    unsigned char _pad_0[0x4C];
-    unsigned int collisionFilterInfo;  // 4C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14109b270_filterObj) == 0x50, "Struct_14109b270_filterObj layout");
 }
 
 namespace {
@@ -910,7 +897,7 @@ char bhkCharRigidBodyController::ConsiderCollisionEntryForSlope(hkpWorld* world 
                     }
                     unsigned* maskPtr = (unsigned*)(filterInfo + off);  // src: GUESS (low)
                     unsigned filter = (flag && maskPtr) ? *maskPtr : 0xffffffffu;  // src: GUESS (low)
-                    Opaque_14109a270_physWorld* physWorld = (Opaque_14109a270_physWorld*)bhkUtilFunctions_GetTriCollectionFromShape(*(void**)owner);  // src: GUESS (low)
+                    hkpShape* physWorld = (hkpShape*)bhkUtilFunctions_GetTriCollectionFromShape(*(void**)owner);  // src: GUESS (low)
                     blocked = !bhkCharacterController_IsShapeConsideredPenetrating(physWorld, true, true, filter);
                 }
                 ret = blocked;
@@ -1078,8 +1065,8 @@ void bhkCharRigidBodyController::SetTransformImpl(void* transform /* src: GUESS 
     bhkWorld* world = this->GetWorldImpl();  // src: GUESS (medium)
     LockGuard guard(world ? (char*)world->GetWorld2() : nullptr);  // src: GUESS (medium)
     char* body = (char*)this->charRigidBodyCharRigidObject;  // src: GUESS (medium)
-    Opaque_14109b0c0_target* target = (Opaque_14109b0c0_target*)(body ? (void*)((unsigned long long (*)(char* body /* src: GUESS (low) */))hkpCharacterRigidBody_getRigidBody)(body) : nullptr);  // src: GUESS (low)
-    hkpRigidBody_setRotation_4cf20((hkpRigidBody*)target, (clib::hkQuaternionf*)transform);
+    hkpRigidBody* target = (hkpRigidBody*)(body ? (void*)((unsigned long long (*)(char* body /* src: GUESS (low) */))hkpCharacterRigidBody_getRigidBody)(body) : nullptr);  // src: GUESS (low)
+    hkpRigidBody_setRotation_4cf20(target, (clib::hkQuaternionf*)transform);
 }
 
 // sub_14109b180  name: bhkCharRigidBodyController::GetLinearVelocityImpl  // src: COMMONLIB (vtable slot 0x6: virtual void GetLinearVelocityImpl(hkVector4& a_velocity) const = 0)
@@ -1148,11 +1135,11 @@ unsigned int* bhkCharRigidBodyController::GetCollisionFilterInfo(unsigned int* c
         if (innerLock)
             bhkWorld_LockForRead((char*)innerLock);
     }
-    Struct_14109b270_filterObj* filterObj = 0;  // src: GUESS (low)
+    hkpWorldObject* filterObj = 0;  // src: GUESS (low)
     ahkpCharacterRigidBody* filterSrc = this->charRigidBodyCharRigidObject;  // src: GUESS (low)
     if (filterSrc)
-        filterObj = (Struct_14109b270_filterObj*)hkpCharacterRigidBody_getRigidBody((char*)filterSrc);
-    *collisionFilterInfo = filterObj->collisionFilterInfo;
+        filterObj = (hkpWorldObject*)hkpCharacterRigidBody_getRigidBody((char*)filterSrc);
+    *collisionFilterInfo = filterObj->collidable.broadPhaseHandle.collisionFilterInfo;
     if (rbInner) {
         bhkWorld* innerUnlock = rbInner->userData;  // src: GUESS (low)
         if (innerUnlock)
@@ -1269,7 +1256,7 @@ bool bhkCharRigidBodyController::GetCurrentCollisionsImpl(void* outActors__p) {
             hkpWorldObject* otherBody = 0;
             if (item) {
                 uintptr_t iface = item + 0x10;
-                otherBody = (hkpWorldObject*)(unsigned long long)((bhkCharacterController*)iface)->GetBodyImpl();  // class: RECORDED (receiver seen in the original game)
+                otherBody = ((bhkCharacterController*)iface)->GetBodyImpl();  // class: RECORDED (receiver seen in the original game)
             }
             u64 otherCollidable = otherBody ? (uintptr_t)&otherBody->collidable : 0;
             if (otherCollidable && (uintptr_t)otherBody->world == worldAddr) {

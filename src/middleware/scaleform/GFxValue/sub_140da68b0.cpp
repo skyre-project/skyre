@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/GASFnCall.h"
+#include "types/GASEnvironment.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
@@ -12,15 +13,6 @@ struct Struct_140da68b0_unkF0 {
     char* unk520;  // 520
 };
 static_assert(sizeof(Struct_140da68b0_unkF0) == 0x528, "Struct_140da68b0_unkF0 layout");
-}
-
-namespace {
-// Struct_140da68b0_env: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140da68b0_env {
-    unsigned char _pad_0[0xF0];
-    Struct_140da68b0_unkF0* stringContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140da68b0_env) == 0xF8, "Struct_140da68b0_env layout");
 }
 
 namespace {
@@ -135,8 +127,8 @@ extern "C" void sub_140da68b0(GASFnCall* fnCall /* src: GUESS (medium) */) {
         }
     }
 
-    Struct_140da68b0_env* env = (Struct_140da68b0_env*)fnCall->Env;
-    char* heap = env->stringContext->unk520;
+    GASEnvironment* env = fnCall->Env;
+    char* heap = ((Struct_140da68b0_unkF0 *)env->StringContext_pContext)->unk520;
     void** mem = (*(void** (**)(char*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x68, 0);
     if (mem) {
         resultObject = (Struct_140da68b0_v3*)GASRectangleObject_ctor(mem, (char*)fnCall->Env);

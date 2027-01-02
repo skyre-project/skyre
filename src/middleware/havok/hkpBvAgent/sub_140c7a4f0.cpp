@@ -1,6 +1,7 @@
 // name: hkpBvAgent::processCollision  // src: HAVOK_SDK (vtable slot 0x6 of hkpBvAgent, declared by hkpCollisionAgent: void processCollision(hkpCdBody* a, hkpCdBody* b, hkpProcessCollisionInput* input, hkpProcessCollisionOutput* result))
 // Havok-style profiling scope: TLS timestamp log around a vtable-dispatched collector/child call.
 #include "types/hkpCollisionAgent.h"
+#include "types/hkpShape.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -11,14 +12,6 @@ namespace {
 struct Struct_140c7a4f0_v19_h {
     unsigned char _pad_0[0xAB0];
     unsigned char agentFunctions[0x8];  // AB0  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140c7a4f0_a3: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c7a4f0_a3 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
 };
 }
 
@@ -47,15 +40,6 @@ struct Struct_140c7a4f0_a4 {
     int isPredictive;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7a4f0_a4) == 0x2C, "Struct_140c7a4f0_a4 layout");
-}
-
-namespace {
-// Struct_140c7a4f0_v18: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c7a4f0_v18 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c7a4f0_v18) == 0x1C, "Struct_140c7a4f0_v18 layout");
 }
 
 namespace {
@@ -136,8 +120,8 @@ extern "C" QWORD* sub_140c7a4f0(QWORD* agent /* src: GUESS (medium) */, QWORD* b
             QWORD typeTable = dispatcher + 0x6B0;
             if (!((Struct_140c7a4f0_a4*)input)->isPredictive)
                 typeTable = dispatcher + 0x2B0;
-            int ix = ((Struct_140c7a4f0_v18*)childShape)->shapeType;
-            int iy = ((Struct_140c7a4f0_a3*)(*(QWORD*)bodyB))->shapeType;
+            int ix = ((hkpShape*)childShape)->type;
+            int iy = ((hkpShape*)(*(QWORD*)bodyB))->type;
             unsigned char idx = *(unsigned char*)(iy + typeTable + 0x20 * ix);
             QWORD fn = *(QWORD*)&((Struct_140c7a4f0_v19_el*)((Struct_140c7a4f0_v19_h*)dispatcher)->agentFunctions)[idx].createFunction;
             agent[4] = ((QWORD(*)(void*, void*, void*, QWORD))fn)(&c, bodyB, input, agent[2]);

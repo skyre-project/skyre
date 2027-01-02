@@ -4,15 +4,8 @@
 // intern it through the string-pool "get/create entry" helper (0x140eb2bb0), and store the
 // entry's character data pointer (entry + 0x18) into *out.  NULL source -> NULL.
 #include "global_names.h"  // global names
+#include "types/BucketTable.h"
 
-namespace {
-// Struct_140eb0f90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140eb0f90_entry {
-    unsigned char _pad_0[0x18];
-    unsigned char string[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140eb0f90_entry) == 0x20, "Struct_140eb0f90_entry layout");
-}
 extern "C" const unsigned short DAT_141a41960[];
 extern "C" void* BucketTable_FindOrInsertString(void* out_entry /* src: GUESS (medium) */, const char* str /* src: GUESS (medium) */, unsigned int hash /* src: GUESS (medium) */, int len /* src: GUESS (medium) */);  // 140eb2bb0
 
@@ -31,9 +24,9 @@ extern "C" char** sub_140eb0f90(char** out /* src: GUESS (high) */, const char* 
             ++len;
             ch = *p;
         }
-        Struct_140eb0f90_entry* entry = 0;  // src: GUESS (high) pool entry returned by the intern helper
+        BucketTable* entry = 0;  // src: GUESS (high) pool entry returned by the intern helper
         BucketTable_FindOrInsertString(&entry, str, hash, len);
-        *out = (char*)&entry->string;
+        *out = (char*)&entry->buckets[3];
     }
     return out;
 }

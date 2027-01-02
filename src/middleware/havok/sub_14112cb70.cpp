@@ -2,25 +2,12 @@
 // sub_14112cb70: assembles the MOPP code of one tree node. A node that starts a new chunk is assembled into its own
 // code generator, which is then copied into the chunk table. Terminals record their id. Other nodes recurse into both children.
 #include "types/hkMemoryRouter.h"
+#include "types/hkReferencedObject.h"
+#include "types/_nested.h"
 #include <cstddef>
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14112cb70_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14112cb70_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned short memSizeAndFlags;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14112cb70_intArray: hkArray<int>; src: SHAPE (data, size, capacity and flags)
-struct Struct_14112cb70_intArray {
-    int* data;                          // 00
-    int size;                           // 08
-    int capacityAndFlags;               // 0C
-};
-static_assert(sizeof(Struct_14112cb70_intArray) == 0x10, "Struct_14112cb70_intArray layout");
 
 // Struct_14112cb70_chunkEntry: one entry of the chunk table, 0x10 bytes; src: SHAPE
 struct Struct_14112cb70_chunkEntry {
@@ -124,7 +111,7 @@ static_assert(offsetof(Struct_14112cb70_threadMemory, heap) == 0x58, "Struct_141
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-extern "C" void hkArrayUtil_reserveMore(void*** alloc, Struct_14112cb70_intArray* d, int elemSize);  // 140aa3780
+extern "C" void hkArrayUtil_reserveMore(void*** alloc, clib::hkArray* d, int elemSize);  // 140aa3780
 extern "C" void* hkpMoppCodeGenerator_ctor(void* self, unsigned int size);  // 14112afe0
 extern "C" void** hkpMoppCodeGenerator_dtor_2b050(void* self);  // 14112b050
 extern "C" __int64 hkpMoppDefaultAssembler_initTopDown(Struct_14112cb70_assembler* self, Struct_14112cb70_node* node, Struct_14112cb70_nodeState* parent, Struct_14112cb70_nodeState* state, Struct_14112cb70_rescale* rescale);  // 14112c260
@@ -133,14 +120,14 @@ extern "C" int hkpMoppDefaultAssembler_assembleNonTerminalCommand(Struct_14112cb
 extern "C" unsigned int hkpMoppDefaultAssembler_assembleJumpChunkCommand(Struct_14112cb70_assembler* self, Struct_14112cb70_node* node);  // 14112c460
 extern "C" long long hkpMoppDefaultAssembler_addDataOffset(Struct_14112cb70_assembler* self, unsigned offset, int count);  // 14112e380: retail passes the full dword
 extern "C" __int64 hkpMoppAssemblerNodeInfo_ctor(Struct_14112cb70_childInfo* out, Struct_14112cb70_nodeState* parent, Struct_14112cb70_node* node, void* settings);  // 14112e7b0
-extern "C" unsigned copyCodeAndEmbedTerminals(Struct_14112cb70_chunks* chunks, void* code, Struct_14112cb70_codeGenerator* chunkCode, Struct_14112cb70_intArray* offsets);  // 14112ee80
+extern "C" unsigned copyCodeAndEmbedTerminals(Struct_14112cb70_chunks* chunks, void* code, Struct_14112cb70_codeGenerator* chunkCode, clib::hkArray* offsets);  // 14112ee80
 
 extern "C" unsigned int DAT_14325a844;  // TLS index of the Havok memory router
 extern "C" void** DAT_1420bce08;  // Havok container allocator (vtable pointer first)
 
 extern "C" void sub_14112cb70(Struct_14112cb70_assembler* self /* src: GUESS (high) */, Struct_14112cb70_node* node /* src: GUESS (high) */,
                               Struct_14112cb70_nodeState* parent /* src: GUESS (high) */, Struct_14112cb70_nodeState* state /* src: GUESS (high) */,
-                              int chunkId /* src: GUESS (high) */, Struct_14112cb70_intArray* offsets /* src: GUESS (high) */) {
+                              int chunkId /* src: GUESS (high) */, clib::hkArray* offsets /* src: GUESS (high) */) {
     const int nodeChunk = node->chunkId;
 
     if (nodeChunk > 0 && !state->inChunk) {
@@ -152,7 +139,7 @@ extern "C" void sub_14112cb70(Struct_14112cb70_assembler* self /* src: GUESS (hi
         self->code = &chunkCode;
         state->inChunk = 1;
 
-        Struct_14112cb70_intArray chunkOffsets;
+        clib::hkArray chunkOffsets;
         chunkOffsets.data = nullptr;
         chunkOffsets.size = 0;
         chunkOffsets.capacityAndFlags = 0x80000000;
@@ -166,7 +153,7 @@ extern "C" void sub_14112cb70(Struct_14112cb70_assembler* self /* src: GUESS (hi
         hkMemoryRouter* memory = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         Struct_14112cb70_allocator* heap = (Struct_14112cb70_allocator*)memory->heap;
         unsigned char* block = (unsigned char*)((void* (*)(Struct_14112cb70_allocator*, int))heap->vtbl[1])(heap, 0x30);
-        ((Struct_14112cb70_a1*)block)->memSizeAndFlags = 0x30;
+        ((hkReferencedObject*)block)->memSizeAndFlags = 0x30;
         void* code = hkpMoppCodeGenerator_ctor(block, entry->size);
         entry->code = code;
         copyCodeAndEmbedTerminals(self->chunks, code, self->code, &chunkOffsets);
@@ -174,7 +161,7 @@ extern "C" void sub_14112cb70(Struct_14112cb70_assembler* self /* src: GUESS (hi
         self->code->unk28 = 0;
         chunkOffsets.size = 0;
         if (chunkOffsets.capacityAndFlags >= 0) {
-            ((void (*)(void*, void*, int))hkContainerHeapAllocator_s_alloc[4])(&hkContainerHeapAllocator_s_alloc, chunkOffsets.data,
+            ((void (*)(void*, void*, int))hkContainerHeapAllocator_s_alloc[4])(&hkContainerHeapAllocator_s_alloc, (int *)chunkOffsets.data,
                                                                                (chunkOffsets.capacityAndFlags & 0x3FFFFFFF) * 4);
         }
         chunkOffsets.data = nullptr;
@@ -190,7 +177,7 @@ extern "C" void sub_14112cb70(Struct_14112cb70_assembler* self /* src: GUESS (hi
         Struct_14112cb70_terminal* terminal = node->terminal;
         if (offsets->size == (offsets->capacityAndFlags & 0x3FFFFFFF))
             hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc == nullptr ? nullptr : (void***)&hkContainerHeapAllocator_s_alloc, offsets, 4);
-        offsets->data[offsets->size] = terminal->id;
+        ((int *)offsets->data)[offsets->size] = terminal->id;
         offsets->size++;
         return;
     }

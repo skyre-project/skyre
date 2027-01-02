@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "types/hkMonitorStream.h"
 
 // hkQsTransformf: an object the code only passes on; src: FO4_PDB (?sampleFullPose@hkaQuantizedAnimation@@...PEAVhkQsTransformf@@...)
 struct hkQsTransformf;
@@ -42,14 +43,6 @@ struct Struct_140c4bef0_timerEntry {
 };
 static_assert(sizeof(Struct_140c4bef0_timerEntry) == 0x10, "Struct_140c4bef0_timerEntry layout");
 
-// Struct_140c4bef0_timerStream: the per-thread profiler stream; src: SHAPE
-struct Struct_140c4bef0_timerStream {
-    void* unk0;                         // 00
-    Struct_140c4bef0_timerEntry* cur;   // 08
-    void* unk10;                        // 10
-    Struct_140c4bef0_timerEntry* end;   // 18
-};
-static_assert(sizeof(Struct_140c4bef0_timerStream) == 0x20, "Struct_140c4bef0_timerStream layout");
 }
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -70,12 +63,12 @@ extern "C" float DAT_1420c8160[256];  // byte -> weight table
 namespace {
 
 __forceinline void TimerMark(const void* name) {
-    Struct_140c4bef0_timerStream* stream = (Struct_140c4bef0_timerStream*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c4bef0_timerEntry* entry = stream->cur;
-    if (entry < stream->end) {
+    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c4bef0_timerEntry* entry = (Struct_140c4bef0_timerEntry *)stream->end;
+    if (entry < ((Struct_140c4bef0_timerEntry *)stream->capacityMinusPadding)) {
         entry->name = name;
         entry->time = __rdtsc();
-        stream->cur = entry + 1;
+        stream->end = (char *)(entry + 1);
     }
 }
 

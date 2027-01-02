@@ -4,6 +4,8 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/GMemoryHeap.h"
+#include "types/_nested.h"
+#include "types/NiAVObject.h"
 #include "types/NiNode.h"
 #include "types/InputEvent.h"
 #include "types/NiRefObject.h"
@@ -39,27 +41,13 @@ static_assert(sizeof(Struct_1411795a0_unk00) == 0x48, "Struct_1411795a0_unk00 la
 }
 
 namespace {
-struct Struct_1411782c0_inner;
-}
-namespace {
 // Struct_1411782c0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411782c0_child {
     unsigned char _pad_0[0x10];
-    Struct_1411782c0_inner* textNode;      // 10  src: GUESS (medium)
+    NiAVObject* textNode;      // 10  src: GUESS (medium)
     unsigned char text[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411782c0_child) == 0x20, "Struct_1411782c0_child layout");
-}
-
-namespace {
-// Struct_1411791a0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411791a0_arr {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char entryCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411791a0_arr) == 0x18, "Struct_1411791a0_arr layout");
 }
 
 namespace {
@@ -70,17 +58,6 @@ struct Struct_1411795a0_entry {
     unsigned char text[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411795a0_entry) == 0x20, "Struct_1411795a0_entry layout");
-}
-
-namespace {
-// Struct_1411782c0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411782c0_inner {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x24];
-    unsigned long long parent;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411782c0_inner) == 0x38, "Struct_1411782c0_inner layout");
 }
 
 namespace {
@@ -309,14 +286,6 @@ struct Struct_141178fa0_entry {
 };
 static_assert(sizeof(Struct_141178fa0_entry) == 0x10, "Struct_141178fa0_entry layout");
 }
-namespace {
-// Struct_141178fa0_lockRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141178fa0_lockRec {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141178fa0_lockRec) == 0x8, "Struct_141178fa0_lockRec layout");
-}
 struct BSStr_141178fa0;
 struct IAllocatorFunctor_141178fa0;
 extern "C" unsigned long DAT_14369a278;
@@ -359,14 +328,6 @@ struct ByteColor {
     unsigned char r;
     unsigned char a;
 };
-}
-namespace {
-// Struct_141179b20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141179b20_self {
-    unsigned char _pad_0[0x30];
-    char* parent;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141179b20_self) == 0x38, "Struct_141179b20_self layout");
 }
 // Opaque_141179b20_entryRoot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141179b20_entryRoot;
@@ -430,14 +391,6 @@ struct Struct_1411798b0_element {
     void* elementChild;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411798b0_element) == 0x48, "Struct_1411798b0_element layout");
-}
-namespace {
-// Struct_1411798b0_lockOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411798b0_lockOwner {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411798b0_lockOwner) == 0x8, "Struct_1411798b0_lockOwner layout");
 }
 extern "C" unsigned int DAT_1433363cc;
 extern "C" unsigned int DAT_1433363d0;
@@ -560,9 +513,9 @@ void** DebugText::Destruct() {
         uint64_t* entry = (uint64_t*)&node->floatingText;  // src: GUESS (low)
         node = (Struct_1411782c0_next*)node->next;
         Struct_1411782c0_child* child = (Struct_1411782c0_child*)*entry;  // src: GUESS (medium)
-        Struct_1411782c0_inner* inner = child->textNode;  // src: GUESS (low)
-        if (inner->refCount > 2u) {
-            uint64_t parent = inner->parent;  // src: GUESS (low)
+        NiAVObject* inner = child->textNode;  // src: GUESS (low)
+        if (inner->_refCount > 2u) {
+            uint64_t parent = (unsigned long long)inner->parent;  // src: GUESS (low)
             (*(void (**)(uint64_t, uint64_t))(*(uint64_t*)parent + 0x1C0))(parent, (uint64_t)inner);  // retail rdx = the child (DetachChild)
             volatile long* refcount = (volatile long*)child->textNode;  // src: GUESS (low)
             if (refcount) {
@@ -758,13 +711,13 @@ __int64 DebugText::Print(char* text /* src: GUESS (medium) */, float posX /* src
         slot->a7 = val7;
         slot->a8 = val8;
 
-        Struct_1411791a0_arr* arr = (Struct_1411791a0_arr*)&this->printData;  // src: GUESS (medium)
+        clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->printData;  // src: GUESS (medium)
         IAllocatorFunctor fn;  // src: GUESS (medium)
         fn.vtbl = vtbl_1417e16e8;
         fn.data = arr;
-        unsigned int newIdx = BSTArrayBase_AddUninitialized((unsigned*)&arr->entryCount, &fn, arr->capacity, 8);  // src: GUESS (medium)
+        unsigned int newIdx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, &fn, arr->capacity, 8);  // src: GUESS (medium)
         if (newIdx != 0xFFFFFFFFu)
-            ((EntrySlot**)arr->entries)[newIdx] = slot;
+            ((EntrySlot**)arr->data)[newIdx] = slot;
     }
 
     return 0;
@@ -860,7 +813,7 @@ unsigned DebugText::Print_141178fa0(const char* src /* src: GUESS (high) text to
     SKD_FN(141178fa0);
     DebugText* self = this;
     AutoMemContext tagScope(MC_DEBUG_SYSTEM);  // src: GUESS (medium) re-entrancy tag, restored on exit
-    Struct_141178fa0_lockRec* lockGuard;  // src: GUESS (medium) BSAutoLock storage
+    clib::BSSpinLock* lockGuard;  // src: GUESS (medium) BSAutoLock storage
     bool found = false;  // src: GUESS (high) set when an existing record matched
     ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockGuard, &self->printLock);
     unsigned i = 0;  // src: GUESS (medium) search loop index
@@ -889,12 +842,12 @@ unsigned DebugText::Print_141178fa0(const char* src /* src: GUESS (high) text to
         unsigned slotIdx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&self->printDataCount, &allocFunctor, (*(unsigned int*)&self->textEntryCount), 8);  // src: GUESS (low) insert index
         if (slotIdx != 0xFFFFFFFF) ((void**)(*(void**)&self->printData))[slotIdx] = newEntry;
     }
-    Struct_141178fa0_lockRec* lockRec = lockGuard;  // src: GUESS (medium) lock record
+    clib::BSSpinLock* lockRec = lockGuard;  // src: GUESS (medium) lock record
     if (lockRec) {
         _mm_lfence();
-        if (lockRec->ownerThread == GetCurrentThreadId()) {
+        if (lockRec->owningThread == GetCurrentThreadId()) {
             if (lockRec->lockCount == 1) {
-                lockRec->ownerThread = 0;
+                lockRec->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange(&lockRec->lockCount, 0, 1);
             } else {
@@ -941,14 +894,14 @@ uint64_t DebugText::SetColor(void* self__p, void* color__p) {
 // static
 void DebugText::ClearFloatingText(void* self__p, int key /* src: GUESS (low) */) {
     SKD_FN(141179b20);
-    Struct_141179b20_self* self /* src: GUESS (medium) */ = (Struct_141179b20_self*)self__p;
+    NiAVObject* self /* src: GUESS (medium) */ = (NiAVObject*)self__p;
     if (!self) return;
     Opaque_141179b20_root* root = (Opaque_141179b20_root*)VCall0((char*)self);  // src: GUESS (medium)
     bool rootMatches = Chain((char*)root, NiNode_ms_RTTI);  // src: GUESS (medium)
     NiNode* owner = (NiNode*)(rootMatches ? (char*)self : nullptr);  // src: GUESS (medium)
     if (!owner) {
         // Fall back to the parent node when self does not match the chain.
-        char* parent = self->parent;  // src: GUESS (medium)
+        char* parent = (char *)self->parent;  // src: GUESS (medium)
         if (!parent) return;
         bool parentMatches = Chain(VCall0(parent), NiNode_ms_RTTI);  // src: GUESS (medium)
         owner = (NiNode*)(parentMatches ? parent : nullptr);
@@ -985,7 +938,7 @@ int DebugText::Render() {
     DebugText* debugText = DebugText_Instance(true);  // src: GUESS (medium) (singleton returned by DebugText::GetSingleton)
     int result = 0;  // src: GUESS (high) (returned value)
     if (debugText) {
-        Struct_1411798b0_lockOwner* guard;  // src: GUESS (medium) (BSAutoLock object over the lock at +0x38)
+        clib::BSSpinLock* guard;  // src: GUESS (medium) (BSAutoLock object over the lock at +0x38)
         ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &debugText->printLock);
         void* textManager = 0;  // src: GUESS (medium) (filled by sub_141170350, passed to BeginDisplay)
         ((long long (*)(void* a, void* out))BSScaleformManager_GetTextManager)((*(BSScaleformManager**)&BSScaleformManager_pInstance), &textManager);
@@ -1012,13 +965,13 @@ int DebugText::Render() {
         result = GFxDrawTextManager_EndDisplay((GFxDrawTextManager*)textManager);
         if (textManager)
             result = ((int (*)(void* a))GRefCountNTSImpl_Release)(textManager);
-        Struct_1411798b0_lockOwner* lockOwner = guard;  // src: GUESS (medium) (recursive owner lock from BSAutoLock)
+        clib::BSSpinLock* lockOwner = guard;  // src: GUESS (medium) (recursive owner lock from BSAutoLock)
         if (lockOwner) {
             _mm_lfence();
             result = GetCurrentThreadId();
-            if (lockOwner->ownerThread == (unsigned int)result) {
+            if (lockOwner->owningThread == (unsigned int)result) {
                 if (lockOwner->lockCount == 1) {
-                    lockOwner->ownerThread = 0;
+                    lockOwner->owningThread = 0;
                     _mm_mfence();
                     result = _InterlockedCompareExchange(&lockOwner->lockCount, 0, 1);
                 } else {

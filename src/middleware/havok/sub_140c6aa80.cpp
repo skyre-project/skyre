@@ -3,17 +3,10 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "types/hkCachedHashMap.h"
+#include "types/hkStreamWriter.h"
+#include "types/hkTagfileWriter__Options.h"
 #include "types/hkOArchive.h"
 #include "global_names.h"
-
-namespace {
-// Struct_140c6aa80_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c6aa80_a4 {
-    unsigned char _pad_0[0x2];
-    unsigned char unk02;  // 02
-};
-static_assert(sizeof(Struct_140c6aa80_a4) == 0x3, "Struct_140c6aa80_a4 layout");
-}
 
 namespace {
 // Struct_140c6aa80_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -79,8 +72,7 @@ extern "C" unsigned int hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_inser
 extern "C" void** DAT_1420bce00;
 extern "C" void** DAT_1420bce08;
 
-struct Opaque_140c6aa80_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char* sub_140c6aa80(Struct_140c6aa80_a1* writer /* src: GUESS (medium) */, Opaque_140c6aa80_a2* streamWriter /* src: GUESS (medium) */, void* listener /* src: GUESS (low) */, Struct_140c6aa80_a4* options /* src: GUESS (low) */) {
+extern "C" char* sub_140c6aa80(Struct_140c6aa80_a1* writer /* src: GUESS (medium) */, hkStreamWriter* streamWriter /* src: GUESS (medium) */, void* listener /* src: GUESS (low) */, hkTagfileWriter__Options* options /* src: GUESS (low) */) {
     hkOArchive_ctor((char*)writer, streamWriter, 0);
     hkCachedHashMap_ctor_b5560((void**)&writer->stringMap);
     hkCachedHashMap_ctor_b5560((void**)&writer->typeNameMap);
@@ -103,7 +95,7 @@ extern "C" char* sub_140c6aa80(Struct_140c6aa80_a1* writer /* src: GUESS (medium
     writer->pendingCount = 0;
     writer->pendingCapacity = 0x80000000;
     writer->unkB0 = 0;
-    writer->unkB8 = options->unk02;
+    writer->unkB8 = options->writeSerializeIgnored;
 
     hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&writer->typeNameMap, "", nullptr);
     hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&writer->stringMap, "", nullptr);

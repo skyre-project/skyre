@@ -1,6 +1,8 @@
 // CombatBehaviorController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorController.h
 #include "types/CombatBehaviorController.h"
+#include "types/CombatBehaviorTreeNodeObjectBase.h"
+#include "types/_nested.h"
 #include "types/CombatController.h"
 #include "types/Struct_14086da20.h"
 #include "types/CombatBehaviorNode.h"
@@ -52,8 +54,6 @@ extern "C" void HashTable_Clear(void* obj /* src: GUESS (low) */);  // 14086f190
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* obj /* src: GUESS (low) */);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* obj /* src: GUESS (low) */);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* obj /* src: GUESS (low) */);  // 140ce0f30
-struct Opaque_14086dac0_childMem;
-struct Opaque_14086dac0_child;
 namespace {
 // Struct_14086dac0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14086dac0_self {
@@ -76,16 +76,6 @@ struct AllocFunctor_14086dac0 {
 };
 }
 struct CombatBehaviorNode;
-namespace {
-// Struct_14086db90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14086db90_entry {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14086db90_entry) == 0x18, "Struct_14086db90_entry layout");
-}
 namespace {
 // Struct_14086db90_slotPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086db90_slotPtr {
@@ -133,16 +123,6 @@ extern "C" void CombatBehaviorThread_Abort(void*);  // 140873160
 extern "C" void CombatBehaviorThread_dtor(void*);  // 140872c20
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 namespace {
-// Struct_14086def0_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14086def0_array {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char size[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14086def0_array) == 0x18, "Struct_14086def0_array layout");
-}
-namespace {
 // Struct_14086def0_curSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086def0_curSlot {
     void* currentThread;  // 00  src: GUESS (medium)
@@ -188,16 +168,6 @@ struct Struct_14086e000_nodeList {
 static_assert(sizeof(Struct_14086e000_nodeList) == 0x18, "Struct_14086e000_nodeList layout");
 }
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* size, void* functor, unsigned int cap, unsigned int needed, int elemSize);  // 140ce0c10
-namespace {
-// Struct_14086e1c0_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14086e1c0_array {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14086e1c0_array) == 0x14, "Struct_14086e1c0_array layout");
-}
 extern "C" void BSTArray_Remove(void*, int, int);  // 14086f7a0
 // Opaque_14086e2a0_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14086e2a0_data;
@@ -337,24 +307,7 @@ struct ScatterEntry {
 
 }
 namespace {
-struct Struct_14086ebc0_q;
 struct Struct_14086ebc0_r;
-}
-namespace {
-// Struct_14086ebc0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14086ebc0_p {
-    unsigned char _pad_0[0x158];
-    Struct_14086ebc0_q* controller;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14086ebc0_p) == 0x160, "Struct_14086ebc0_p layout");
-}
-namespace {
-// Struct_14086ebc0_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14086ebc0_q {
-    unsigned char _pad_0[0x20];
-    Struct_14086ebc0_r* combatController;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14086ebc0_q) == 0x28, "Struct_14086ebc0_q layout");
 }
 namespace {
 // Struct_14086ebc0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -460,10 +413,10 @@ void CombatBehaviorController::Start(CombatBehaviorTreeRootNode* arg) {
     CombatBehaviorNode* self = (CombatBehaviorNode*)this;
     ((void (*)(CombatBehaviorNode* self))CombatBehaviorController_Abort)(self);
     void* volatile spill;  // src: GUESS (low)
-    Opaque_14086dac0_childMem* childMem = (Opaque_14086dac0_childMem*)(MemoryManager::Instance().Allocate(0x198, 0, 0));  // src: GUESS (medium)
+    CombatBehaviorTreeNodeObjectBase* childMem = (CombatBehaviorTreeNodeObjectBase*)(MemoryManager::Instance().Allocate(0x198, 0, 0));  // src: GUESS (medium)
     spill = childMem;
-    Opaque_14086dac0_child* child = 0;  // src: GUESS (medium)
-    if (childMem != 0) child = (Opaque_14086dac0_child*)(CombatBehaviorThread_ctor(childMem, self, 0));
+    CombatBehaviorThread* child = 0;  // src: GUESS (medium)
+    if (childMem != 0) child = (CombatBehaviorThread*)(CombatBehaviorThread_ctor(childMem, self, 0));
     *(void**)&self->parentBehavior = child;
     CombatBehaviorThread_SetCurrentNode(child, arg);
     // (fix 2026-10-27 functor sweep: retail {vtbl_1417e16e8, array} pair instead of an invented C++ functor)
@@ -481,12 +434,12 @@ long long CombatBehaviorController::Update() {
     int lastIdx = self->threadCount - 1;  // src: GUESS (medium)
     long long i = lastIdx;  // src: GUESS (medium)
     if (lastIdx >= 0) {
-        Struct_14086db90_entry* entry = (Struct_14086db90_entry*)&self->pendingThreads;  // src: GUESS (low)
+        clib::BSTArray<void>* entry = (clib::BSTArray<void>*)&self->pendingThreads;  // src: GUESS (low)
         do {
             Opaque_14086db90_srcArr* srcArr = (Opaque_14086db90_srcArr*)*(char**)&self->threads;  // src: GUESS (medium)
             f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             f.p = (char*)entry;
-            unsigned slot = ((unsigned int (*)(void* size /* src: GUESS (low) */, void* alloc /* src: GUESS (low) */, unsigned int cap /* src: GUESS (low) */, unsigned int arg /* src: GUESS (low) */))BSTArrayBase_AddUninitialized)(&entry->count, &f, entry->capacity, 8);  // src: GUESS (medium)
+            unsigned slot = ((unsigned int (*)(void* size /* src: GUESS (low) */, void* alloc /* src: GUESS (low) */, unsigned int cap /* src: GUESS (low) */, unsigned int arg /* src: GUESS (low) */))BSTArrayBase_AddUninitialized)((unsigned char(*)[8])&entry->size, &f, entry->capacity, 8);  // src: GUESS (medium)
             f.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
             if (slot != 0xFFFFFFFFu)
                 ((char**)(*(char**)entry))[slot] = ((char**)srcArr)[i];
@@ -576,10 +529,10 @@ void CombatBehaviorController::AddThread(char* apThread /* name src: FO4_PDB */)
     if (foundIdx < last)
         last = foundIdx;
     unsigned insertAt = last + 1;  // src: GUESS (medium)
-    Struct_14086def0_array* array = (Struct_14086def0_array*)&self->threadArray.data;  // src: GUESS (medium)
+    clib::BSTArray<void>* array = (clib::BSTArray<void>*)&self->threadArray.data;  // src: GUESS (medium)
     Functor functor = {vtbl_1417e16e8, (char*)array};  // src: GUESS (medium)
-    if (BSTArrayBase_InsertUninitialized(&array->size, &functor, array->entries, array->capacity, insertAt, 8))
-        ((char**)array->entries)[insertAt] = apThread;
+    if (BSTArrayBase_InsertUninitialized(&array->size, &functor, array->data, array->capacity, insertAt, 8))
+        ((char**)array->data)[insertAt] = apThread;
     if (curSlot->currentThread)
         CombatBehaviorController_QueueThread(self, apThread);
 }
@@ -635,8 +588,8 @@ void CombatBehaviorController::QueueThread(long long item /* src: GUESS (medium)
     SKD_FN(14086e1c0);
     char* self = (char*)this;
     if (tls_currentThread != 0) {
-        Struct_14086e1c0_array* array = (Struct_14086e1c0_array*)(self + 0x58);  // src: GUESS (medium) pointer array at this+0x58
-        unsigned count = array->count;  // src: GUESS (medium) element count
+        clib::BSTArray<void>* array = (clib::BSTArray<void>*)(self + 0x58);  // src: GUESS (medium) pointer array at this+0x58
+        unsigned count = array->size;  // src: GUESS (medium) element count
         unsigned foundIdx = 0xffffffff;  // src: GUESS (medium) index of existing occurrence
         unsigned i = 0;  // src: GUESS (high) loop index
         if (count != 0) {
@@ -652,7 +605,7 @@ void CombatBehaviorController::QueueThread(long long item /* src: GUESS (medium)
         }
         // (fix 2026-10-27 functor sweep: retail {vtbl_1417e16e8, array} pair instead of an invented C++ functor)
         BSTArrayAllocatorFunctorImage functor = {vtbl_1417e16e8, (char*)array};  // src: GUESS (medium) allocator functor pair
-        unsigned newIdx = ((unsigned int (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_AddUninitialized)(&array->count, &functor, array->capacity, 8);  // src: GUESS (medium) index of appended slot
+        unsigned newIdx = ((unsigned int (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_AddUninitialized)(&array->size, &functor, array->capacity, 8);  // src: GUESS (medium) index of appended slot
         if (newIdx != 0xffffffff) ((long long*)(*(char**)array))[(unsigned long long)newIdx] = item;
     }
 }
@@ -892,9 +845,9 @@ void* CombatBehaviorController::GetCurrentCombatInventory() {
 // static
 void* CombatBehaviorController::GetCurrentCombatGroup() {
     SKD_FN(14086ebc0);
-    Struct_14086ebc0_p* p = (Struct_14086ebc0_p*)tls_currentThread;
-    Struct_14086ebc0_q* q = p->controller;
-    Struct_14086ebc0_r* r = q->combatController;
+    CombatBehaviorThread* p = (CombatBehaviorThread*)tls_currentThread;
+    CombatBehaviorController* q = p->controller;
+    Struct_14086ebc0_r* r = (Struct_14086ebc0_r *)q->combatController;
     return r->combatGroup;
 }
 

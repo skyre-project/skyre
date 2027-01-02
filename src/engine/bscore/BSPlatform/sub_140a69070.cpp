@@ -1,9 +1,8 @@
 // name: IsContentEnabled  // src: GUESS (confidence: medium) (returns entry byte A9, which mirrors the plugin's checked state; 1405aafa0 compares it with its enable argument)
 // sub_140a69070: lookup on a2 via sub_140584b00/sub_140a76d00 at offsets 0x10 then 0x28 of a1, then sub_14125ad10(a2); returns bool/byte.
 #include "types/Struct_140a68fd0.h"
+#include "types/BSPlatform__ContentId.h"
 
-// Opaque_140a69070_rec: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a69070_rec;
 struct Rec {
     char d[48];
 };
@@ -19,7 +18,7 @@ struct Tmp {
 };
 }
 
-extern "C" __int64 sub_140a69070(char* self /* src: GUESS (medium) */, Opaque_140a69070_rec* rec /* src: GUESS (medium) */) {
+extern "C" __int64 sub_140a69070(char* self /* src: GUESS (medium) */, BSPlatform__ContentId* rec /* src: GUESS (medium) */) {
     Tmp t;
     // first lookup at self+0x10; if it hits, read the flag byte directly from the result
     Struct_140a68fd0* found = (Struct_140a68fd0*)FindEntryByNameAndId(BSPlatform_ContentId_ContentId_Copy(&t.r, rec), self + 0x10);  // src: GUESS (medium)

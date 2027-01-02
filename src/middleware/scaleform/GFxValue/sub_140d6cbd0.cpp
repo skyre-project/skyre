@@ -2,23 +2,15 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d6cbd0: pop front of pointer array at this+0x70 (count +0x78), release via vtable, shift, null tail, compact.
 #include "types/GMemoryHeap.h"
+#include "types/GASArrayObject.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140d6cbd0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d6cbd0_a1 {
-    unsigned char _pad_0[0x70];
-    void* elements;                        // 70  src: GUESS (medium)
-    unsigned long long elementCount;           // 78  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d6cbd0_a1) == 0x80, "Struct_140d6cbd0_a1 layout");
-}
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" unsigned long long GArrayData_Resize_6d620(void* a, long long idx);  // 140d6d620
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned __int64 sub_140d6cbd0(Struct_140d6cbd0_a1* self) {
+extern "C" unsigned __int64 sub_140d6cbd0(GASArrayObject* self) {
     unsigned long long result = self->elementCount;
     if (result) {
         void** unk70 = (void**)self->elements;

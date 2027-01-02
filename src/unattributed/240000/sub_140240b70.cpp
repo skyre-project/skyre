@@ -1,6 +1,7 @@
 // name: BSSimpleList::Append  // src: GUESS (confidence: medium) (walks chain to tail, allocates 16-byte node item+next, stores value; called from RemoveItem)
 // sub_140240b70 -- append a value to a singly linked list (head node reused if empty)
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_140240b70_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -32,23 +33,14 @@ static_assert(sizeof(Struct_140240b70_cur) == 0x10, "Struct_140240b70_cur layout
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-namespace {
-// Struct_140240b70_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140240b70_node {
-    void* item;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140240b70_node) == 0x10, "Struct_140240b70_node layout");
-}
-
 extern "C" void sub_140240b70(Struct_140240b70_cur* list /* src: GUESS (medium) */, Struct_140240b70_item* item /* src: GUESS (medium) */, void* (*fn)(void*, void*)/* src: GUESS (medium) */, Opaque_140240b70_arg* arg /* src: GUESS (medium) */) {
     Opaque_140240b70_value* value = (Opaque_140240b70_value*)item->element;  // src: GUESS (medium)
     if (!value) return;
-    Struct_140240b70_node* tail = (Struct_140240b70_node*)list;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* tail = (clib::BSSimpleList<void *>*)list;  // src: GUESS (medium)
     Struct_140240b70_cur* cur = list->next;  // src: GUESS (medium)
     // walk to the last node of the chain
     while (cur) {
-        tail = (Struct_140240b70_node*)cur;
+        tail = (clib::BSSimpleList<void *>*)cur;
         cur = cur->next;
     }
     // empty head node: store the value directly
@@ -57,11 +49,11 @@ extern "C" void sub_140240b70(Struct_140240b70_cur* list /* src: GUESS (medium) 
         return;
     }
     if (fn) {
-        tail->next = fn(value, arg);
+        tail->next = (clib::BSSimpleList<void *> *)fn(value, arg);
         return;
     }
     // MemoryManager::GetThreadScrapHeap (known name) allocates the new node
-    Struct_140240b70_node* node = (Struct_140240b70_node*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
     if (node) {
         node->item = item->element;
         node->next = 0;

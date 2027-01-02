@@ -111,20 +111,6 @@ static_assert(sizeof(Struct_1407a3fd0_DAT_1420b80f0) == 0x9, "Struct_1407a3fd0_D
 }
 
 namespace {
-// Struct_1407a3fd0_path: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407a3fd0_path {
-    unsigned char _pad_0[0x204];
-    unsigned int unk204;                // 204
-    unsigned int firstIndex;                // 208  src: GUESS (low)
-    unsigned int secondIndex;                // 20C  src: GUESS (low)
-    float bufferedTime;                       // 210  src: GUESS (low)
-    unsigned char unk214;               // 214
-    unsigned char _pad_215[0x3];
-};
-static_assert(sizeof(Struct_1407a3fd0_path) == 0x218, "Struct_1407a3fd0_path layout");
-}
-
-namespace {
 // Struct_1407a3fd0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407a3fd0_out {
     float unk00;                        // 00
@@ -369,7 +355,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
         }
     }
 
-    Struct_1407a3fd0_path* steerObj = (Struct_1407a3fd0_path*)self->inputHistory;  // src: GUESS (medium)
+    ControllerInputTimedBuffer* steerObj = self->inputHistory;  // src: GUESS (medium)
     if (steerObj && ((unsigned char (*)(char*))(*(const PlayerCharacter_vtbl**)(g_pPlayer))->Is3rdPersonVisible)((char*)g_pPlayer)) {
         float steerLimit[3];  // src: GUESS (low)
         steerLimit[0] = steerLimit[1] = steerLimit[2] = 3.4028234663852886e+38f;
@@ -387,7 +373,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
             steerP1 = steerLimit[1];
         }
         if (!(speed >= 5.0f)) {
-            const ControllerInputTimedBuffer* history = (ControllerInputTimedBuffer*)self->inputHistory;  // src: GUESS (high)
+            const ControllerInputTimedBuffer* history = self->inputHistory;  // src: GUESS (high)
             heading = history->samples[history->LastSample()].input.direction;
         }
         ControllerInputTimedBuffer::InputFrameData steerIn;  // src: GUESS (medium)
@@ -399,7 +385,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
         steerOut.speed = 0.0f;
         steerOut.events.capacity = (int)0x80000000;
         BSTArrayBase_ctor((char*)&steerOut.events.size);
-        sub_1407a4e50((ControllerInputTimedBuffer*)self->inputHistory, &steerIn, steerP0, steerP1, &steerOut);
+        sub_1407a4e50(self->inputHistory, &steerIn, steerP0, steerP1, &steerOut);
 
         unsigned char reqA = 0, reqB = 0, reqC = 0;  // src: GUESS (low)
         IMovementControllerRegisterInterface* ownerA = (IMovementControllerRegisterInterface*)self->registerInterface;  // src: GUESS (medium)

@@ -31,14 +31,6 @@ struct TESWaterSystem;
 // Opaque_1401a0630_w: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401a0630_w;
 
-namespace {
-// Struct_1401a0630_g: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401a0630_g {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_1401a0630_g) == 0x8, "Struct_1401a0630_g layout");
-}
-
 extern "C" {
 void LoadedAreaBound_Clear(void*);
 void LoadedAreaBound_Update(void*, void*, void*);
@@ -193,8 +185,8 @@ extern "C" int sub_1401a0630(TES* self, float* pos /* src: GUESS (medium) */, u8
                         sub_14104e020(*ExteriorCellSingleton_pInstance);
                     }
                     {
-                        Struct_1401a0630_g* g = (Struct_1401a0630_g*)(F(void**, 0x78));  // src: GUESS (medium)
-                        ((GridArray*)g)->SetCenter(newX, cy);
+                        GridArray* g = (GridArray*)(F(void**, 0x78));  // src: GUESS (medium)
+                        g->SetCenter(newX, cy);
                     }
                     bhkWorld* lv = (bhkWorld*)(*ExteriorCellSingleton_pInstance);  // src: GUESS (medium)
                     if (lv != 0) {

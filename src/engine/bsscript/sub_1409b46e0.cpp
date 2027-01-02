@@ -1,6 +1,7 @@
 // name: BSScript::Internal::VirtualMachine::GetNestedStringPair  // src: GUESS (confidence: low) (two-level spinlocked hash lookup by keys, then copies two BSFixedString values out)
 // Reconstruct sub_1409b46e0: looks up nested scatter tables and copies the second string pair.
 #include "types/Struct_1409b4500.h"
+#include "types/BSFixedString.h"
 #include <windows.h>
 #include <intrin.h>
 
@@ -44,12 +45,6 @@ struct Struct_1409b46e0_p_2 {
 };
 static_assert(sizeof(Struct_1409b46e0_p_2) == 0x18, "Struct_1409b46e0_p_2 layout");
 }
-
-// Opaque_1409b46e0_out1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409b46e0_out1;
-
-// Opaque_1409b46e0_out2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409b46e0_out2;
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
@@ -103,8 +98,8 @@ struct Ptr2 {
 extern "C" bool sub_1409b46e0(Struct_1409b4500* self /* src: GUESS (medium) */,
                               unsigned int key1 /* src: GUESS (medium) */,
                               unsigned int key2 /* src: GUESS (medium) */,
-                              Opaque_1409b46e0_out1* out1 /* src: GUESS (medium) */,
-                              Opaque_1409b46e0_out2* out2 /* src: GUESS (medium) */) {
+                              BSFixedString* out1 /* src: GUESS (medium) */,
+                              BSFixedString* out2 /* src: GUESS (medium) */) {
     SpinLockGuard lock((unsigned*)&self->unkA0);
     Ptr1 primaryRef;
 

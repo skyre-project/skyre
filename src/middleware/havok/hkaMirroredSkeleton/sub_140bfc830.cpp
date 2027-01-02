@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140bfc830: per-slot record shuffle with conditional virtual release on DAT_1420bce00
 #include "types/hkMemoryAllocator.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -23,15 +24,6 @@ struct Struct_140bfc830_a3 {
 static_assert(sizeof(Struct_140bfc830_a3) == 0x38, "Struct_140bfc830_a3 layout");
 }
 
-namespace {
-// Struct_140bfc830_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bfc830_a1 {
-    void* sideTags;                        // 00  src: GUESS (low)
-    int tagCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140bfc830_a1) == 0x10, "Struct_140bfc830_a1 layout");
-}
 extern "C" void* hkStringBuf_ctor_ad370(char* self, const char* src);  // 140aad370
 extern "C" void sub_140aad980(char* a);
 extern "C" void hkStringBuf_replace_ae870(char* self, const char* src, char* dst, int n);  // 140aae870
@@ -47,7 +39,7 @@ struct Loc {
 }
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" long long sub_140bfc830(Struct_140bfc830_a1* self /* src: GUESS (medium) */, char** tagList /* src: GUESS (low) */, Struct_140bfc830_a3* object /* src: GUESS (low) */, char* remapBuf /* src: GUESS (low) */) {
+extern "C" long long sub_140bfc830(clib::hkArray* self /* src: GUESS (medium) */, char** tagList /* src: GUESS (low) */, Struct_140bfc830_a3* object /* src: GUESS (low) */, char* remapBuf /* src: GUESS (low) */) {
     Loc loc;
     unsigned short separator;
     char* copy = remapBuf;
@@ -59,16 +51,16 @@ extern "C" long long sub_140bfc830(Struct_140bfc830_a1* self /* src: GUESS (medi
         do {
             unsigned short curIndex = index;
             int innerIndex = 0;
-            if (self->tagCount > 0) {
+            if (self->size > 0) {
                 long long tagOffset = 0;
                 long long boneOffset = 0x10LL * (short)index;
                 for (;;) {
                     hkStringBuf_ctor_ad370((char*)&loc, (const char*)(*(unsigned long long*)(boneOffset + object->bones) & ~1ULL));
-                    char* unk00 = (char*)self->sideTags;
+                    char* unk00 = (char*)self->data;
                     separator = 0xFF;
                     hkStringBuf_replace_ae870((char*)&loc, (const char*)(*(unsigned long long*)(tagOffset + unk00) & ~1ULL), (char*)&separator, 1);
                     hkStringBuf_replace_ae870((char*)&loc, (const char*)(*(unsigned long long*)(tagOffset + *tagList) & ~1ULL),
-                                              (char*)(*(unsigned long long*)(tagOffset + (char*)self->sideTags) & ~1ULL), 1);
+                                              (char*)(*(unsigned long long*)(tagOffset + (char*)self->data) & ~1ULL), 1);
                     hkStringBuf_replace_ae870((char*)&loc, (const char*)&separator,
                                               (char*)(*(unsigned long long*)(tagOffset + *tagList) & ~1ULL), 1);
                     unsigned short pairedBone = 0;
@@ -88,7 +80,7 @@ extern "C" long long sub_140bfc830(Struct_140bfc830_a1* self /* src: GUESS (medi
                     ++innerIndex;
                     tagList = tagList;
                     tagOffset += 8;
-                    if (innerIndex >= self->tagCount)
+                    if (innerIndex >= self->size)
                         goto LABEL_18;
                 }
                 if (loc.b >= 0)

@@ -2,15 +2,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140f20030_held: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f20030_held {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f20030_held) == 0x10, "Struct_140f20030_held layout");
-}
+#include "engine_views.h"
 
 namespace {
 // Struct_140f20030_dest: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -69,7 +61,7 @@ extern "C" void sub_140f20030(Struct_140f20030_dest* objRef /* src: GUESS (mediu
         dest->registeredItem = objRef->registeredItem;
         Opaque_140f20030_held* held = (Opaque_140f20030_held*)objRef->registeredItem;  // src: GUESS (medium)
         if (held) {
-            _InterlockedIncrement((volatile long*)((Struct_140f20030_held*)held)->refCount);
+            _InterlockedIncrement((volatile long*)&((CountedObject*)held)->refCount);
         }
     }
 }

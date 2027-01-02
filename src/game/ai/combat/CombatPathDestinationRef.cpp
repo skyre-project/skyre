@@ -100,16 +100,6 @@ struct QueryData {
     uint64_t zero;
 };
 }
-namespace {
-// Struct_1408dbda0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408dbda0_obj {
-    unsigned char _pad_0[0x14];
-    int formId;  // 14  src: GUESS (medium)
-    unsigned char _pad_18[0x2];
-    signed char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408dbda0_obj) == 0x1C, "Struct_1408dbda0_obj layout");
-}
 struct Pathing;
 extern "C" Pathing* DAT_1431df208;
 extern "C" void* Pathing_MakePathingLocation_d7630(void* ctx, void* buf, float* pos);  // 1404d7630
@@ -296,10 +286,10 @@ void CombatPathDestinationRef::SetupRequest(int* owner /* src: GUESS (low) */) {
         handleRef.p = 0;
         char* hitObj = 0;  // src: GUESS (medium) object matching type 0x3E
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(self, &handleRef.p);
-        Struct_1408dbda0_obj* obj = (Struct_1408dbda0_obj*)handleRef.p;  // src: GUESS (medium) looked-up object
+        TESForm* obj = (TESForm*)handleRef.p;  // src: GUESS (medium) looked-up object
         if (obj) {
             if (obj->formType == 0x3E) hitObj = (char*)obj;
-            if (hitObj) BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(target, obj->formId);
+            if (hitObj) BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(target, obj->formID);
         }
     }
 }

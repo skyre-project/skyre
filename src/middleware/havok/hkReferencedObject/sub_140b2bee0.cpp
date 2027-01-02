@@ -1,6 +1,7 @@
 // name: hkbBehaviorLinkingUtils::linkClipBindings  // src: FO4_PDB (hkbBehaviorLinkingUtils::linkClipBindings, obj order: same position between paired neighbours, sim 0.71)
 // sub_140b2bee0: binds animation tracks and sets up splines/reference objects for Havok animation data
 #include "types/hkStringBuf.h"
+#include "types/hkbBehaviorGraph.h"
 #include "types/Struct_140b2bee0.h"
 #include "types/hkbClipGenerator.h"
 #include <windows.h>
@@ -28,24 +29,6 @@ struct Struct_140b2bee0_unk30_el {
     unsigned char name[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2bee0_unk30_el) == 0x8, "Struct_140b2bee0_unk30_el layout");
-}
-
-namespace {
-// Struct_140b2bee0_DAT_1420bce00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b2bee0_DAT_1420bce00 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b2bee0_DAT_1420bce00) == 0x28, "Struct_140b2bee0_DAT_1420bce00 layout");
-}
-
-namespace {
-// Struct_140b2bee0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b2bee0_a4 {
-    unsigned char _pad_0[0x80];
-    void* rootGenerator;  // 80  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b2bee0_a4) == 0x88, "Struct_140b2bee0_a4 layout");
 }
 
 namespace {
@@ -130,7 +113,7 @@ extern "C" void sub_140b2bee0(
     Struct_140b2bee0* animTable /* src: GUESS (medium) */,
     Opaque_140b2bee0_a2* set /* src: GUESS (medium) */,
     char* loader /* src: GUESS (medium) */,
-    Struct_140b2bee0_a4* graph /* src: GUESS (medium) */,
+    hkbBehaviorGraph* graph /* src: GUESS (medium) */,
     unsigned long long rootPath /* src: GUESS (medium) */,
     unsigned long long eventOfText /* src: GUESS (medium) */,
     unsigned long long skeleton /* src: GUESS (medium) */) {
@@ -227,7 +210,7 @@ extern "C" void sub_140b2bee0(
                     int cap = strBuf.capAndFlags;
                     strBuf.size = 0;
                     if (cap >= 0) {
-                        (*(void(__fastcall**)(void*, char*, int))((Struct_140b2bee0_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->unk20)(
+                        (*(void(__fastcall**)(void*, char*, int))&((hkMemoryAllocator_vtbl*)hkContainerTempAllocator_s_alloc)->bufFree)(
                             &hkContainerTempAllocator_s_alloc,
                             strBuf.data,
                             cap & 0x3FFFFFFF);
@@ -242,7 +225,7 @@ extern "C" void sub_140b2bee0(
     int arrCap = arr.capAndFlags;
     arr.size = 0;
     if (arrCap >= 0) {
-        (*(void(__fastcall**)(void*, char*, int))((Struct_140b2bee0_DAT_1420bce00*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void*, char*, int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc,
             arr.data,
             (arrCap & 0x3FFFFFFF) * 0x90);

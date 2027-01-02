@@ -1,6 +1,7 @@
 // name: BSTScatterTable::MergeFrom  // src: GUESS (confidence: low) (walks source block table, hashes each live 0x20-byte entry, reinserts via sub_140e573a0 after reserv)
 // sub_140e5aeb0: scan/advance over a3 block table, hashing 0x20-byte entries and calling sub_140e573a0 per live entry.
 #include "types/Struct_140deb840.h"
+#include "types/GHashSetBase__TableType.h"
 #include "skd_ints.h"
 
 namespace {
@@ -23,22 +24,9 @@ static_assert(sizeof(Struct_140e5aeb0_unk00_el) == 0x20, "Struct_140e5aeb0_unk00
 }
 
 namespace {
-struct Struct_140e5aeb0_block;
-}
-
-namespace {
-// Struct_140e5aeb0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e5aeb0_block {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e5aeb0_block) == 0x10, "Struct_140e5aeb0_block layout");
-}
-
-namespace {
 // Struct_140e5aeb0_blockTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5aeb0_blockTable {
-    Struct_140e5aeb0_block* hashTable;  // 00  src: GUESS (medium)
+    GHashSetBase__TableType* hashTable;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5aeb0_blockTable) == 0x8, "Struct_140e5aeb0_blockTable layout");
 }
@@ -99,8 +87,8 @@ extern "C" unsigned long long* sub_140e5aeb0(Struct_140deb840* table /* src: GUE
             index = 0;
         }
         while (cur) {
-            Struct_140e5aeb0_block* block = cur->hashTable;  // src: GUESS (medium) (current block header)
-            if (!block || index > block->sizeMask)
+            GHashSetBase__TableType* block = cur->hashTable;  // src: GUESS (medium) (current block header)
+            if (!block || index > block->SizeMask)
                 break;
             Struct_140e5aeb0_entry* entry = (Struct_140e5aeb0_entry*)((Struct_140e5aeb0_block_el*)block)[index + 1].fontKey;  // src: GUESS (medium) (0x20-byte entry)
             result = GHashSetBase_GHashNode_GFxFontKey_GString_add((unsigned long long**)table, (long long)ctx, (unsigned char*)entry,

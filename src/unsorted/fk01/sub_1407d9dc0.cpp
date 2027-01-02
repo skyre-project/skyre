@@ -2,21 +2,14 @@
 // sub_1407d9dc0: resolves event/topic dialogue responses into a scrap array and builds the response item
 #include "singletons.h"
 #include "types/Struct_1407d9dc0.h"
+#include "types/IAnimationGraphManagerHolder.h"
+#include "types/Actor.h"
 #include <stdint.h>
 #include "types/IAnimationSetCallbackFunctor.h"
 #include "global_names.h"  // global names
 struct Actor;
 struct AnimationFileManagerSingleton;
 struct IAnimationSetCallbackFunctor;
-
-namespace {
-// Struct_1407d9dc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407d9dc0_a1 {
-    unsigned char _pad_0[0x38];
-    unsigned char animGraphHolder[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407d9dc0_a1) == 0x40, "Struct_1407d9dc0_a1 layout");
-}
 
 // Opaque_1407d9dc0_a7: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407d9dc0_a7;
@@ -91,12 +84,12 @@ struct ScrapArrayGuard {
 };
 }
 
-extern "C" Obj* sub_1407d9dc0(Struct_1407d9dc0_a1* object /* src: GUESS (low) */, int* eventId /* src: GUESS (low) */, Struct_1407d9dc0* animationSet /* src: GUESS (medium) */, int requestFlags /* src: GUESS (low) */, int requestMode /* src: GUESS (low) */, IAnimationSetCallbackFunctor* animationSetCallbackFunctor, Opaque_1407d9dc0_a7* requestContext /* src: GUESS (low) */, bool forceReload /* src: GUESS (low) */) {
+extern "C" Obj* sub_1407d9dc0(Actor* object /* src: GUESS (low) */, int* eventId /* src: GUESS (low) */, Struct_1407d9dc0* animationSet /* src: GUESS (medium) */, int requestFlags /* src: GUESS (low) */, int requestMode /* src: GUESS (low) */, IAnimationSetCallbackFunctor* animationSetCallbackFunctor, Opaque_1407d9dc0_a7* requestContext /* src: GUESS (low) */, bool forceReload /* src: GUESS (low) */) {
     Obj* result = nullptr;
     FixedStrGuard eventStr((void* const*)QEmptyString<BSFixedString>());
-    if (g_AnimationSetDataSingleton_ctor_ptr && g_pAnimationFileManagerSingleton && (Actor_PerformDefaultAction((Actor*)object, eventId, &eventStr.p) || animationSet->unk18 > 0)) {
+    if (g_AnimationSetDataSingleton_ctor_ptr && g_pAnimationFileManagerSingleton && (Actor_PerformDefaultAction(object, eventId, &eventStr.p) || animationSet->unk18 > 0)) {
         ScrapArrayGuard scrap;
-        sub_140543c10(g_AnimationSetDataSingleton_ctor_ptr, &object->animGraphHolder, &eventStr.p, animationSet, &scrap.arr);
+        sub_140543c10(g_AnimationSetDataSingleton_ctor_ptr, &static_cast<IAnimationGraphManagerHolder&>(*object), &eventStr.p, animationSet, &scrap.arr);
         result = (Obj*)AnimationFileManagerSingleton_RequestAnimationSet_e7410((AnimationFileManagerSingleton*)g_pAnimationFileManagerSingleton, requestFlags, &scrap.arr, requestMode, animationSetCallbackFunctor, requestContext, forceReload);
     }
     return result;

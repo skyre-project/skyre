@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/MessageBoxData.h"
+#include "engine_views.h"
 #include "types/UIMessage.h"
 #include "types/BSScaleformManager.h"
 #include "types/MemoryManager.h"
@@ -21,22 +22,6 @@
 #include "types/FxDelegateArgs.h"
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140962e80_strPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140962e80_strPtr {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];           // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140962e80_strPtr2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140962e80_strPtr2 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];           // 08  src: GUESS (medium)
-};
-}
 
 struct UIMessageQueue;
 
@@ -199,7 +184,7 @@ long long MessageBoxMenu::Accept_140962e80(FxDelegateHandler__CallbackProcessor*
     processor->Process(&methodNameHandle, (void*)MessageBoxMenu_buttonPress);
     // Handle pointer is tagged in its low 2 bits; strip before touching the refcount.
     char* strPtr = (char*)((uintptr_t)methodNameHandle & ~(uintptr_t)3);  // src: GUESS (low)
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140962e80_strPtr*)strPtr)->refCount[0], -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)strPtr)->refCount)[0], -1) == 1) {
   void* mgr = GMemory_pGlobalHeap;  // src: GUESS (low)
   ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, strPtr);
     }
@@ -207,7 +192,7 @@ long long MessageBoxMenu::Accept_140962e80(FxDelegateHandler__CallbackProcessor*
     GString_ctor_fc860(&methodNameHandle2, str_PlaySound);
     long long result = ((long long (*)(void*, void*, void*))(*(FxDelegateHandler__CallbackProcessor_vtbl**)(processor))->Process)(processor, &methodNameHandle2, (void*)PlayMenuAcceptSound);
     char* strPtr2 = (char*)((uintptr_t)methodNameHandle2 & ~(uintptr_t)3);  // src: GUESS (low)
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140962e80_strPtr2*)strPtr2)->refCount[0], -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)strPtr2)->refCount)[0], -1) == 1) {
   void* mgr = GMemory_pGlobalHeap;  // src: GUESS (low)
   return ((long long (*)(void *, void *))(*(const GMemoryHeap_vtbl**)mgr)->Free)(mgr, strPtr2);
     }

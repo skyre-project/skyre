@@ -57,15 +57,6 @@ static_assert(sizeof(Struct_1409c3260_slots40) == 0x18, "Struct_1409c3260_slots4
 }
 
 namespace {
-// Struct_1409c49f0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409c49f0_vtbl {
-    unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1409c49f0_vtbl) == 0x60, "Struct_1409c49f0_vtbl layout");
-}
-
-namespace {
 // Struct_1409c5280_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c5280_this {
     unsigned char _pad_0[0x4];
@@ -565,9 +556,9 @@ void SkyrimScript__Profiler::FormatDiagnosticString(const char* sourceName /* sr
     RecGuard recGuard(rec);
     if (rec) {
         SkyrimScript__HandlePolicy* mgr = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;
-        Struct_1409c49f0_vtbl* vtbl = (Struct_1409c49f0_vtbl*)*(void**)mgr; // src: GUESS (medium)
+        SkyrimScript__HandlePolicy_vtbl* vtbl = (SkyrimScript__HandlePolicy_vtbl*)*(void**)mgr; // src: GUESS (medium)
         void* handle = ((BSScript__Object*)rec)->GetHandle(); // src: GUESS (medium)
-        ((void (*)(void *, void *, const char **))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->ConvertHandleToString)(mgr, handle, &strGuard.data);
+        ((void (*)(void *, void *, const char **))vtbl->ConvertHandleToString)(mgr, handle, &strGuard.data);
     }
 
     long long now = BSTimer_GetHighPrecisionTime(&this->timer, 0); // src: GUESS (medium)

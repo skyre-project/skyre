@@ -15,15 +15,6 @@
 #include "types/SkyrimScript__DelayFunctor.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140a426f0_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a426f0_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a426f0_newRef) == 0xC, "Struct_140a426f0_newRef layout");
-}
-
 // Opaque_140a42590_srcObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a42590_srcObj;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
@@ -107,11 +98,11 @@ unsigned int SkyrimScript___A0xa72c052e__DamageObjectFunctor::Load(void* reader_
         ok = false;
     }
     BSScript__IVirtualMachine* oldRef = this->vm;  // src: GUESS (medium)
-    Struct_140a426f0_newRef* newRef = (Struct_140a426f0_newRef*)*(char**)(*(char**)GameVM_pInstance + 0x210);  // src: GUESS (medium)
+    BSScript__IVirtualMachine* newRef = (BSScript__IVirtualMachine*)*(char**)(*(char**)GameVM_pInstance + 0x210);  // src: GUESS (medium)
     if ((char*)newRef != (char*)oldRef) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)&newRef->refCount);
-        this->vm = (BSScript__IVirtualMachine*)newRef;
+            _InterlockedIncrement((volatile long*)&newRef->_refCount);
+        this->vm = newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }

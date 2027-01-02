@@ -2,16 +2,8 @@
 // sub_140d79cc0: clears a1+0x29, updates cached index at a1+0x4c/0x54 (range check, else virtual +0x70 call)
 #include "types/GFxStream.h"
 
-namespace {
-// Struct_140d79cc0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d79cc0_a1 {
-    unsigned char _pad_0[0x29];
-    char unk29;  // 29
-};
-static_assert(sizeof(Struct_140d79cc0_a1) == 0x2A, "Struct_140d79cc0_a1 layout");
-}
 extern "C" long long sub_140d79cc0(GFxStream* self, int position) {
-    (((Struct_140d79cc0_a1*)self)->unk29) = 0;
+    (self->UnusedBits) = 0;
     int filePos = self->FilePos;
     unsigned result = (self->DataSize);
     if (position < filePos - (int)result || position >= filePos) {

@@ -1,6 +1,7 @@
 // name: TESObjectLAND::CloneDataBlock  // src: GUESS (confidence: low) (allocates payload+0x10 under a TLS tag, copies a 16-byte header and payload, returns success flag)
 // sub_1402aa120: TLS-tagged alloc of (src->+0x28)+0x10 bytes, copy 16-byte header + payload; returns success flag.
 #include "types/MemoryManager.h"
+#include "msvc_std.h"
 #include <windows.h>
 #include "skd_ints.h"
 #include <intrin.h>
@@ -35,14 +36,6 @@ static_assert(sizeof(Struct_1402aa120_block) == 0x18, "Struct_1402aa120_block la
 }
 
 namespace {
-// Struct_1402aa120_outBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402aa120_outBlock {
-    void* buffer;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402aa120_outBlock) == 0x8, "Struct_1402aa120_outBlock layout");
-}
-
-namespace {
 // Struct_1402aa120_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402aa120_src {
     unsigned char _pad_0[0x20];
@@ -74,7 +67,7 @@ struct TagScope {
 }
 
 // Sets the thread's allocation tag for the duration of the call.
-extern "C" unsigned char sub_1402aa120(long long reserved /* src: GUESS (low) */, Struct_1402aa120_outBlock* outBlock /* src: GUESS (medium) */, unsigned int* outSize /* src: GUESS (medium) */, Struct_1402aa120_src_2* src /* src: GUESS (medium) */) {
+extern "C" unsigned char sub_1402aa120(long long reserved /* src: GUESS (low) */, msvc::String* outBlock /* src: GUESS (medium) */, unsigned int* outSize /* src: GUESS (medium) */, Struct_1402aa120_src_2* src /* src: GUESS (medium) */) {
     unsigned long long tlsSlot = g_tls_index;  // src: GUESS (medium)
     char** tlsArr = (char**)__readgsqword(0x58);  // src: GUESS (medium)
     u64 tagOffset = 0x768;  // src: GUESS (medium)
@@ -84,7 +77,7 @@ extern "C" unsigned char sub_1402aa120(long long reserved /* src: GUESS (low) */
         unsigned int payloadSize = (((Struct_1402aa120_src_3*)src)->payloadSize);  // src: GUESS (medium)
         unsigned int allocSize = payloadSize + 0x10;  // src: GUESS (medium)
         Struct_1402aa120_block* block = (Struct_1402aa120_block*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
-        outBlock->buffer = block;
+        outBlock->heapChars = (char *)block;
         *outSize = allocSize;
         if (block) {
             *(Oword*)block = *(Oword*)src->header;

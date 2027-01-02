@@ -1,6 +1,7 @@
 // name: bhkShapeCollection::AddObjectRef  // src: GUESS (confidence: low) (inserts refcounted handle into self's array at +0x10; lazily builds a 0xD0 shape via bhkNiTriStripsS)
 // Refcounted-handle array insert with TLS scratch word save/restore and final ref release (RAII guard).
 #include "types/NiRefObject.h"
+#include "tls_block.h"
 #include "types/hkNiTriStripsShape.h"
 #include "types/MemoryManager.h"
 #include "types/bhkNiTriStripsShape.h"
@@ -36,16 +37,6 @@ struct Struct_14108b3e0_arrObj {
     unsigned int growBy;  // C4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108b3e0_arrObj) == 0xC8, "Struct_14108b3e0_arrObj layout");
-}
-
-namespace {
-// Struct_14108b3e0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14108b3e0_tlsBlock {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-    unsigned char _pad_76C[0x4];
-};
-static_assert(sizeof(Struct_14108b3e0_tlsBlock) == 0x770, "Struct_14108b3e0_tlsBlock layout");
 }
 
 namespace {
@@ -105,7 +96,7 @@ extern "C" bhkNiTriStripsShape* bhkNiTriStripsShape_ctor(bhkNiTriStripsShape* se
 // Inserts refObj into self's array; creates a new array object when self has no child yet.
 extern "C" unsigned int sub_14108b3e0(Struct_14108b3e0_self* self /* src: GUESS (medium) */, volatile Struct_14108b3e0_refObj* refObj /* src: GUESS (medium) */, int count /* src: GUESS (low) */) {
     unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
-    Struct_14108b3e0_tlsBlock* tlsBlock = (Struct_14108b3e0_tlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsSlot * 8);  // src: GUESS (medium)
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsSlot * 8);  // src: GUESS (medium)
     unsigned savedScratch = tlsBlock->memContext;  // src: GUESS (medium)
     tlsBlock->memContext = 0x35;
     {

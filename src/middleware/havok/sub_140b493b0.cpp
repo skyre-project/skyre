@@ -5,15 +5,9 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b493b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b493b0_a1 {
-    unsigned char _pad_0[0x20];
-    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b493b0_a1) == 0x28, "Struct_140b493b0_a1 layout");
-}
+#include "types/hkMonitorStream.h"
+#include "types/hkpMoppCachedShapeMediator.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 
 namespace {
 // Struct_140b493b0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -34,62 +28,18 @@ struct Struct_140b493b0_a4 {
 static_assert(sizeof(Struct_140b493b0_a4) == 0x44, "Struct_140b493b0_a4 layout");
 }
 
-namespace {
-// Struct_140b493b0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b493b0_v10 {
-    void* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b493b0_v10) == 0x18, "Struct_140b493b0_v10 layout");
-}
-
-namespace {
-// Struct_140b493b0_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b493b0_v19 {
-    void* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b493b0_v19) == 0x18, "Struct_140b493b0_v19 layout");
-}
-
-namespace {
-// Struct_140b493b0_V2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b493b0_V2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCommand;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b493b0_V2) == 0x20, "Struct_140b493b0_V2 layout");
-}
-
-namespace {
-// Struct_140b493b0_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b493b0_Value {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b493b0_Value) == 0x20, "Struct_140b493b0_Value layout");
-}
-
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_1419eb320[];
 extern "C" char DAT_1419c09c0[];
 
-extern "C" bool* sub_140b493b0(Struct_140b493b0_a1* collection /* src: GUESS (medium) */, bool* out /* src: GUESS (medium) */, Struct_140b493b0_a3* queryIn /* src: GUESS (medium) */, Struct_140b493b0_a4* hitCtx /* src: GUESS (medium) */) {
-    Struct_140b493b0_Value* Value = (Struct_140b493b0_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b493b0_v10* unk08 = (Struct_140b493b0_v10*)Value->timerCursor;
-    if ((unsigned long long)unk08 < Value->timerEnd) {
-        unk08->label = str_TtrcShpCollect;
+extern "C" bool* sub_140b493b0(hkpMoppCachedShapeMediator* collection /* src: GUESS (medium) */, bool* out /* src: GUESS (medium) */, Struct_140b493b0_a3* queryIn /* src: GUESS (medium) */, Struct_140b493b0_a4* hitCtx /* src: GUESS (medium) */) {
+    hkMonitorStream* Value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* unk08 = (hkMonitorStream__TimerCommand*)Value->end;
+    if ((unsigned long long)unk08 < ((unsigned long long)Value->capacityMinusPadding)) {
+        unk08->name = (const char *)str_TtrcShpCollect;
         unsigned long long t = __rdtsc();
         unk08->timeStamp = (unsigned int)t;
-        Value->timerCursor = (unsigned long long)&unk08->unk10;
+        Value->end = (char *)(unsigned long long)&unk08->next;
     }
     ++hitCtx->shapeKeyDepth;
     unsigned int esi = 0xFFFFFFFF;
@@ -124,13 +74,13 @@ extern "C" bool* sub_140b493b0(Struct_140b493b0_a1* collection /* src: GUESS (me
     --hitCtx->shapeKeyDepth;
     if (esi != 0xFFFFFFFF)
         ((unsigned int*)&hitCtx->shapeKeys[0])[(int)hitCtx->shapeKeyDepth] = esi;
-    Struct_140b493b0_V2* V2 = (Struct_140b493b0_V2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b493b0_v19* timerCommand = (Struct_140b493b0_v19*)V2->timerCommand;
-    if ((unsigned long long)timerCommand < V2->timerEnd) {
-        timerCommand->label = str_Et;
+    hkMonitorStream* V2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* timerCommand = (hkMonitorStream__TimerCommand*)V2->end;
+    if ((unsigned long long)timerCommand < ((unsigned long long)V2->capacityMinusPadding)) {
+        timerCommand->name = (const char *)str_Et;
         unsigned long long t2 = __rdtsc();
         timerCommand->timeStamp = (unsigned int)t2;
-        V2->timerCommand = (unsigned long long)&timerCommand->unk10;
+        V2->end = (char *)(unsigned long long)&timerCommand->next;
     }
     *out = (esi != 0xFFFFFFFF);
     return out;

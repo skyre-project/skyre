@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140cffee0: resolve a refcounted object through a vtable and swap it into a slot array; returns the slot's inner pointer or 0
 #include "types/GASGlobalContext.h"
+#include "types/GASStringNode.h"
 #include "types/GASEnvironment.h"
 
 namespace {
@@ -32,24 +33,6 @@ struct Struct_140cffee0_v22 {
     int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cffee0_v22) == 0x14, "Struct_140cffee0_v22 layout");
-}
-
-namespace {
-// Struct_140cffee0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cffee0_v7 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cffee0_v7) == 0x14, "Struct_140cffee0_v7 layout");
-}
-
-namespace {
-// Struct_140cffee0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cffee0_v16 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cffee0_v16) == 0x14, "Struct_140cffee0_v16 layout");
 }
 
 namespace {
@@ -109,10 +92,10 @@ extern "C" long long sub_140cffee0(Struct_140cffee0_a1* self /* src: GUESS (medi
     if (!unk58)
         return 0;
     GASEnvironment* environment = (GASEnvironment*)(*(void* (**)(void*))(*(char**)unk58 + 0xE0))(unk58);
-    Struct_140cffee0_v7* stringNode = (Struct_140cffee0_v7*)GASStringManager_CreateStringNode_09c80((void*)((GASGlobalContext*)((void*)environment->StringContext_pContext))->StringManager, str);
+    GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_09c80((void*)((GASGlobalContext*)((void*)environment->StringContext_pContext))->StringManager, str);
     long long result = 0;
     Struct_140cffee0_v22* varname = (Struct_140cffee0_v22*)stringNode;
-    ++stringNode->refCount;
+    ++stringNode->RefCount;
     char presult[0x20];
     presult[0] = 0;
     if (GASEnvironment_GetVariable(environment, (long long*)&varname, presult, 0, 0, 0, 0)) {
@@ -134,8 +117,8 @@ extern "C" long long sub_140cffee0(Struct_140cffee0_a1* self /* src: GUESS (medi
         long long savedObject = (long long)object;
         char* unk10 = self->variableNames->unk10;
         ++object->refCount;
-        Struct_140cffee0_v16* previousNode = (Struct_140cffee0_v16*)*(char**)(unk10 + slotOffset);
-        if (--previousNode->refCount == 0)
+        GASStringNode* previousNode = (GASStringNode*)*(char**)(unk10 + slotOffset);
+        if (--previousNode->RefCount == 0)
             GASStringNode_ReleaseNode((Obj*)previousNode);
         *(long long*)(unk10 + slotOffset) = savedObject;
         if (--object->refCount == 0)

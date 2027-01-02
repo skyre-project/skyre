@@ -2,6 +2,7 @@
 // sub_140fc5c60: lock-free CAS swap of node pointers with refcount release and vtable notify
 #include "polymorphic_object.h"
 #include "types/BSTaskManager.h"
+#include "engine_views.h"
 #include "types/SynchronizedMapEntry.h"
 #include <windows.h>
 #include <intrin.h>
@@ -12,14 +13,6 @@ namespace {
 struct Struct_140fc5c60_xFFFFFFFFFFFFFFFEULL {
     unsigned char _pad_0[0x10];
     unsigned char next[0x8];  // 10  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140fc5c60_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140fc5c60_unk08 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -72,7 +65,7 @@ extern "C" char sub_140fc5c60(SynchronizedMapEntry* ctx /* src: GUESS (medium) *
         if (nodeRef) {
             // Drop the node's reference; last owner runs the object's release slot.
             node->item = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&((Struct_140fc5c60_unk08*)nodeRef)->refCount[0], -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)nodeRef)->refCount)[0], -1) == 1)
                 ((PolymorphicObject*)nodeRef)->DeletingDtor(1);
         }
         // Push the node onto the recycle list.

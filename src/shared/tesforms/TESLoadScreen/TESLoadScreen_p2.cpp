@@ -30,13 +30,6 @@ struct Struct_140340f00_ex {
 static_assert(sizeof(Struct_140340f00_ex) == 0x1C, "Struct_140340f00_ex layout");
 }
 
-namespace {
-// Struct_140340f00_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140340f00_sub {
-    void* unk00;                        // 00
-};
-static_assert(sizeof(Struct_140340f00_sub) == 0x8, "Struct_140340f00_sub layout");
-}
 struct MMObj { static void* operator new(size_t n) { return MMAlloc(n); } };
 extern "C" {
 void TESForm_LoadForm(void* self, TESFile*);
@@ -113,8 +106,8 @@ bool TESLoadScreen::Load(TESFile* mod) {
                     BSTArrayBase_InitialReserve(&holder, &fn, n, 1);
                     fn.vptr = BSTArrayBase_IAllocatorFunctor_vftable;
                     TESFile_GetChunkData(mod, arr.data);
-                    Struct_140340f00_sub* sub = (Struct_140340f00_sub*)&((TESLoadScreenNIFData*)(*(char**)&this->loadNIFData))->nifLink;  // src: GUESS (low) (sub-object inside extra block)
-                    ((TESModel*)sub)->SetModel((const char*)arr.data);
+                    TESModel* sub = (TESModel*)&((TESLoadScreenNIFData*)(*(char**)&this->loadNIFData))->nifLink;  // src: GUESS (low) (sub-object inside extra block)
+                    sub->SetModel((const char*)arr.data);
                     if (arr.data) {
                         BSScrapArrayAllocator_Deallocate(&arr);
                         holder.v[0] = 0;

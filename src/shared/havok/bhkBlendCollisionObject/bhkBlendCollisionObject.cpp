@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/bhkWorldM.h"
+#include "types/hkpEntity.h"
 #include "types/hkpWorldObject.h"
 #include "types/bhkRigidBody.h"
 #include "types/NiCollisionObject.h"
@@ -40,15 +41,6 @@ struct Struct_14108cad0_DAT_1420d2260_el {
     unsigned int heirGain;                 // 00  src: GUESS (medium)
     unsigned int velGain;                 // 04  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_1410809a0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410809a0_refObj {
-    unsigned char _pad_0[0x160];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410809a0_refObj) == 0x161, "Struct_1410809a0_refObj layout");
 }
 
 namespace {
@@ -222,14 +214,6 @@ struct Struct_14108d610_rtti {
 static_assert(sizeof(Struct_14108d610_rtti) == 0x10, "Struct_14108d610_rtti layout");
 }
 namespace {
-// Struct_14108d780_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14108d780_ref {
-    unsigned char _pad_0[0x160];
-    unsigned char motionType[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14108d780_ref) == 0x168, "Struct_14108d780_ref layout");
-}
-namespace {
 // Struct_14108d780_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108d780_rtti {
     unsigned char _pad_0[0x8];
@@ -293,8 +277,8 @@ unsigned int bhkBlendCollisionObject::InitWithBody(unsigned int flags /* src: GU
         WeaponObject_UpdateConstraints((char*)self, true, flags, ctxA, ctxB, updateFlag);
         bhkRefObject* collObj = (bhkRefObject*)bhkCollisionObject_func(self);  // src: GUESS (medium) (bhkCollisionObject::func)
         if (collObj) {
-            Struct_1410809a0_refObj* refObj = (Struct_1410809a0_refObj*)*(char**)&collObj->referencedObject;  // src: GUESS (low)
-            int layerIndex = refObj ? (int)refObj->motionType : 5;  // src: GUESS (low)
+            hkpEntity* refObj = (hkpEntity*)*(char**)&collObj->referencedObject;  // src: GUESS (low)
+            int layerIndex = refObj ? (int)refObj->motion.type : 5;  // src: GUESS (low)
             if (IsDynamicMotionType(&layerIndex)) {
                 this->prevType = 1;
                 *(unsigned long long*)&(*(unsigned int*)&self->heirGain) = 0;
@@ -803,14 +787,14 @@ void bhkBlendCollisionObject::SynchronizeMotionType() {
             int typeCode = this->prevType;  // src: GUESS (medium) (type code at +0x30)
             if (typeCode == 4) {
                 hkReferencedObject* ref = target->referencedObject;  // src: GUESS (medium) (referenced object at +0x10)
-                if (ref && *((unsigned char*)((Struct_14108d780_ref*)ref)->motionType) == (unsigned char)typeCode)
+                if (ref && *((unsigned char*)&((hkpEntity*)ref)->motion.type) == (unsigned char)typeCode)
                     return;
                 ((char (*)(bhkRefObject* p, int v))bhkRigidBody_SetMotionType)(target, typeCode);
                 return;
             }
             if (typeCode == 1) {
                 hkReferencedObject* ref = target->referencedObject;  // src: GUESS (medium) (referenced object at +0x10)
-                if (!ref || (unsigned char)(*((unsigned char*)((Struct_14108d780_ref*)ref)->motionType) - 4) <= 1u) {
+                if (!ref || (unsigned char)(*((unsigned char*)&((hkpEntity*)ref)->motion.type) - 4) <= 1u) {
                     ((char (*)(bhkRefObject* p, int v))bhkRigidBody_SetMotionType)(target, typeCode);
                     return;
                 }

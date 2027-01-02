@@ -1,5 +1,6 @@
 // name: BSBodyMorph::CreateBody  // src: LE_MAP (?CreateBody@BSBodyMorph@@YA_NPAVNiAVObject@@0MAAV?$NiPointer@VNiAVObject@@@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.8, 6.8 above the next one)
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/NiObject.h"
 #include "types/NiNode.h"
 #include "task_msg_handle_lock_ref_helpers.h"
@@ -12,13 +13,6 @@ struct Struct_p_a0_44 {
 };
 }
 
-namespace {
-// Struct_140fea110_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140fea110_p {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 struct NiAVObject;
 struct NiNode;
 
@@ -62,7 +56,7 @@ extern "C" bool sub_140fea110(NiNode* self /* src: GUESS (medium) */, NiNode* ct
     ApplyMorphOffsetsToTreePair((NiNode*)sp.p, ctx, weight, (NiNode*)tmp);
     NiRefObject* old = (NiRefObject*)out->heldRef;  // src: GUESS (medium) -- previously published object
     if ((char*)old != sp.p) {
-        if (sp.p) _InterlockedIncrement((long*)&((Struct_140fea110_p*)sp.p)->refCount[0]);
+        if (sp.p) _InterlockedIncrement((long*)&((unsigned char*)&((CountedObject*)sp.p)->refCount)[0]);
         out->heldRef = sp.p;
         if (old) {
             if (_InterlockedDecrement((long*)&(*(unsigned char(*)[8])(&old->_refCount))) == 0)

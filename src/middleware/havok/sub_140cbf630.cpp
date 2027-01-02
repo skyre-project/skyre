@@ -16,15 +16,6 @@ struct Struct_140cbf630_base {
 };
 }
 
-namespace {
-// Struct_140cbf630_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cbf630_tls {
-    unsigned char _pad_0[0x58];
-    void* heapAllocator;  // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cbf630_tls) == 0x60, "Struct_140cbf630_tls layout");
-}
-
 struct RefObj;
 struct Alloc140aa66b0;
 
@@ -57,8 +48,8 @@ extern "C" void** sub_140cbf630(hkPackfileData* self) {
         long long offset = 0;
         do {
             void* text = *(void**)((char*)(void*)self->memoryBlocks + offset);
-            Struct_140cbf630_tls* tls = (Struct_140cbf630_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            hkMemoryAllocator_SizedHeaderFree(tls->heapAllocator, text);
+            hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+            hkMemoryAllocator_SizedHeaderFree(tls->heap, text);
             ++index;
             offset += 8;
         } while (index < (int)self->memoryBlockCount);
@@ -78,8 +69,8 @@ extern "C" void** sub_140cbf630(hkPackfileData* self) {
         } while (entryIdx < (int)self->chunkCount);
     }
     void* unk18 = (void*)self->unk18;
-    Struct_140cbf630_tls* tls = (Struct_140cbf630_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator_SizedHeaderFree(tls->heapAllocator, unk18);
+    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryAllocator_SizedHeaderFree(tls->heap, unk18);
 
     int unk94 = (int)self->importCapacity;
     self->importCount = 0;

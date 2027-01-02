@@ -6,15 +6,6 @@
 #include "global_names.h"
 
 namespace {
-// Struct_141199f70_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141199f70_a2 {
-    unsigned char _pad_0[0x48];
-    unsigned char modTime[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141199f70_a2) == 0x50, "Struct_141199f70_a2 layout");
-}
-
-namespace {
 // Struct_141199f70_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141199f70_e {
     int compression;  // 00  src: GUESS (medium)
@@ -41,7 +32,7 @@ extern "C" void sub_141199f70(png_struct* Buf, png_info* infoPtr /* src: GUESS (
             png_error((char*)Buf, str_NoIDATsWrittenIntoFile);
         if (infoPtr) {
             if (((int)infoPtr->valid & 0x200) != 0 && (Buf->mode & 0x200) == 0)
-                png_write_tIME((char*)Buf, (char*)((Struct_141199f70_a2*)infoPtr)->modTime);
+                png_write_tIME((char*)Buf, (char*)&infoPtr->mod_time);
             int index = 0;
             if (infoPtr->num_text > 0) {
                 long long offset = 0;

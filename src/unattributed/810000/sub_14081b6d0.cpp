@@ -1,12 +1,10 @@
 // name: CombatGroup::FindMemberNearLocation  // src: LE_MAP (?FindMemberNearLocation@CombatGroup@@QAEPAVActor@@ABVBGSWorldLocation@@MPAV2@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14081b6d0: scan 12-byte records, resolve each object, break when distance^2 test passes; returns object or 0.
 #include "types/NiRefObject.h"
+#include "types/BGSWorldLocation.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 struct Actor;
-
-// Opaque_14081b6d0_center: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14081b6d0_center;
 
 namespace {
 // Struct_14081b6d0_recordList: a record only this function uses, as far as it is known; src: SHAPE (the class is CombatGroup, field names from there)
@@ -33,7 +31,7 @@ __forceinline void release_ref(char* o) {
 }
 
 extern "C" long long sub_14081b6d0(Struct_14081b6d0_recordList* recordList /* src: GUESS (medium) */,
-                                   Opaque_14081b6d0_center* center /* src: GUESS (medium) */,
+                                   BGSWorldLocation* center /* src: GUESS (medium) */,
                                    float radius /* src: GUESS (medium) */,
                                    char* excluded /* src: GUESS (medium) */) {
     unsigned recordCount = recordList->recordCount;  // src: GUESS (medium)

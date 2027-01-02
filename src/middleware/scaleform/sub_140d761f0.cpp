@@ -1,20 +1,11 @@
 // name: GEvent::PulseEvent  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.744, 2 matched callees agree; declared void GEvent::PulseEvent(void))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GEvent.h"
+#include "types/GWaitable__HandlerArray.h"
 #include "types/GMemoryHeap.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d761f0_v4: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GWaitable::HandlerArray, field names from there)
-struct Struct_140d761f0_v4 {
-    long RefCount;  // 00
-    unsigned char _pad_4[0x1C];
-    unsigned char HandlersLock[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140d761f0_v4) == 0x28, "Struct_140d761f0_v4 layout");
-}
 
 namespace {
 // Struct_140d761f0_rb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -41,11 +32,11 @@ extern "C" long long sub_140d761f0(GEvent* self) {
     ((char*)self)[0x21] = 1;
     GWaitCondition_Notify((char*)&self->waitCondition);
     volatile long* unk10 = (volatile long*)self->waitHandlers;
-    volatile Struct_140d761f0_v4* handlerArray = 0;
+    volatile GWaitable__HandlerArray* handlerArray = 0;
     volatile long* curUnk10 = 0;
     volatile long* pendingRef = 0;
     if (unk10) {
-        handlerArray = (Struct_140d761f0_v4*)unk10;
+        handlerArray = (GWaitable__HandlerArray*)unk10;
         _InterlockedExchangeAdd(unk10, 1);
         curUnk10 = unk10;
         pendingRef = unk10;
@@ -54,7 +45,7 @@ extern "C" long long sub_140d761f0(GEvent* self) {
     GMutex_Unlock(unk28);
     if (pendingRef) {
         GWaitable_HandlerArray_CallWaitHandlers((char*)handlerArray);
-        long r = _InterlockedExchangeAdd(&handlerArray->RefCount, -1);
+        long r = _InterlockedExchangeAdd((volatile long*)&handlerArray->RefCount, -1);
         result = (unsigned int)r;
         if (r == 1) {
             GLock_dtor((char*)&handlerArray->HandlersLock);  // retail: lea rcx,[rdi+0x20] (the released block's critical section)

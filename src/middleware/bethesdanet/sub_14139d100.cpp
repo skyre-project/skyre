@@ -4,25 +4,8 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14139d100_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14139d100_v12 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14139d100_v12) == 0xC, "Struct_14139d100_v12 layout");
-}
-
-namespace {
-// Struct_14139d100_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14139d100_v13 {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14139d100_v13) == 0x10, "Struct_14139d100_v13 layout");
-}
+#include "types/std__Ref_count_base.h"
+#include "engine_views.h"
 
 namespace {
 // Struct_14139d100_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -89,22 +72,22 @@ extern "C" void* sub_14139d100(void* self, void** sessionPair /* src: GUESS (med
     bnet_Request_AddStandardHeaders(self);
     sessionToken.p = 0;
     sessionToken.rc = 0;
-    Struct_14139d100_v12* sessionBlock = (Struct_14139d100_v12*)sessionPair[1];
+    CountedObject* sessionBlock = (CountedObject*)sessionPair[1];
     if (sessionBlock) {
         _InterlockedIncrement((volatile long*)&sessionBlock->refCount);
-        sessionBlock = (Struct_14139d100_v12*)sessionPair[1];
+        sessionBlock = (CountedObject*)sessionPair[1];
     }
     sessionToken.p = sessionPair[0];
     sessionToken.rc = (volatile long*)sessionBlock;
     bnet_Request_AddSessionToken((Client*)self, sessionToken, false);
     sub_1413d4070(self);
-    Struct_14139d100_v13* releasedBlock = (Struct_14139d100_v13*)sessionPair[1];
+    std__Ref_count_base* releasedBlock = (std__Ref_count_base*)sessionPair[1];
     if (releasedBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->refCount, -1) == 1) {
-            void** vt = (void**)releasedBlock->unk00;
+        if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->useCount, -1) == 1) {
+            void** vt = (void**)releasedBlock->vtbl;
             ((void (*)(void*))vt[0])(releasedBlock);
             if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->weakCount, -1) == 1) {
-                vt = (void**)releasedBlock->unk00;
+                vt = (void**)releasedBlock->vtbl;
                 ((void (*)(void*))vt[1])(releasedBlock);
             }
         }

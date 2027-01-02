@@ -2,6 +2,7 @@
 // Layout: types/StructArrayImplementation.h
 #include "polymorphic_object.h"
 #include "types/hkMemoryRouter.h"
+#include "types/hkDataArrayImpl.h"
 #include "types/hkDataClassDict.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkDataClassImpl.h"
@@ -94,23 +95,11 @@ struct Struct_140c5d9e0_elem {
 static_assert(sizeof(Struct_140c5d9e0_elem) == 0x10, "Struct_140c5d9e0_elem layout");
 }
 
-namespace {
-// Struct_140c5f920_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c5f920_object {
-    unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
-};
-static_assert(sizeof(Struct_140c5f920_object) == 0x10, "Struct_140c5f920_object layout");
-}
-
 // Opaque_140c5d6c0_source: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c5d6c0_source;
 
 // Opaque_140c5d6c0_v12: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c5d6c0_v12;
-
-// Opaque_140c634d0_target: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140c634d0_target;
 
 namespace {
 // Struct_140c5d6c0_obj2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -259,12 +248,12 @@ void* StructArrayImplementation::asObject(int memberCount /* src: GUESS (medium)
     SKD_FN(140c5f920);
     hkMemoryRouter* threadData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     hkMemoryAllocator* allocator = threadData->heap;  // src: GUESS (low)
-    Struct_140c5f920_object* object = (Struct_140c5f920_object*)allocator->blockAlloc(0x20);  // src: GUESS (medium)
-    *(void**)&((StructArrayImplementation*)object)->memberDataData = this;
+    StructArrayImplementation* object = (StructArrayImplementation*)allocator->blockAlloc(0x20);  // src: GUESS (medium)
+    *(void**)&object->memberDataData = this;
     // 16-bit word written as 64-bit store (covers unk08 and padding); keep width
-    object->unk08 = 0xFFFF;
+    object->allocatedSize = 0xFFFF;
     (*(void**)object) = StructArrayImplementation_Object_vftable;
-    ((StructArrayImplementation*)object)->memberDataSize = memberCount;
+    object->memberDataSize = memberCount;
     return object;  // src: GUESS (low)
 }
 
@@ -320,7 +309,7 @@ void StructArrayImplementation::setObject(unsigned int flags /* src: GUESS (low)
             char* entries = (char*)this->memberDataData;  // src: GUESS (medium) (array of 16-byte key/ptr entries)
             char buf[16];  // src: GUESS (low) (scratch buffer passed to key resolver)
             void* resolved = (*(void* (**)(void*, void*, unsigned long long))(*(char**)resolver + 0x18))(resolver, buf, *(unsigned long long*)(entries + off));  // src: GUESS (medium) (result of key resolution)
-            Opaque_140c634d0_target* target = (Opaque_140c634d0_target*)*(void**)(entries + off + 8);  // src: GUESS (medium) (ptr half of entry)
+            hkDataArrayImpl* target = (hkDataArrayImpl*)*(void**)(entries + off + 8);  // src: GUESS (medium) (ptr half of entry)
             __m128i value = *(__m128i*)resolved;  // src: GUESS (low) (copy of resolved value, passed by pointer)
             hkDataArrayImpl_set(target, flags, &value);
             ++i;

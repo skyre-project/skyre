@@ -1,6 +1,8 @@
 // GASSharedObjectLoader: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GASSharedObjectLoader.h
 #include "types/GASSharedObjectLoader.h"
+#include "types/GFxTaggedValueSlot.h"
+#include "types/GASStringNode.h"
 #include "types/GASGlobalContext.h"
 #include "types/GASEnvironment.h"
 #include "types/GASObject.h"
@@ -9,19 +11,6 @@
 #include "skd_ints.h"
 namespace {
 struct Struct_140dcdd30_v10;
-}
-// Opaque_140dcdd30_v11: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140dcdd30_v11;
-// Opaque_140dcdd30_v7: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140dcdd30_v7;
-namespace {
-// Struct_140dcdd30_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dcdd30_v12 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140dcdd30_v12) == 0x18, "Struct_140dcdd30_v12 layout");
 }
 namespace {
 // Struct_140dcdd30_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -51,7 +40,7 @@ void GASSharedObjectLoader::PushObject(u64* namePtr /* src: GUESS (medium) */) {
     GASSharedObjectLoader* object /* src: GUESS (low) */ = this;
     unsigned char valueStorage[0x30];
     char propertyFlags;
-    Struct_140dcdd30_v12* stringNode;
+    GASStringNode* stringNode;
 
     Struct_140dcdd30_v4* parentObject = (Struct_140dcdd30_v4*)*(char**)((char*)object->objectStack + 8 * (object->stackDepth) - 8);
     GASEnvironment* ctx = (GASEnvironment*)object->environment;  // src: GUESS (confidence: low) (read off the code: ctx -> GASEnvironment)
@@ -59,28 +48,28 @@ void GASSharedObjectLoader::PushObject(u64* namePtr /* src: GUESS (medium) */) {
     GASObject* newObject = GASEnvironment_OperatorNew_2c5e0(ctx, (char *)stringContext->pGlobal, &stringContext->Builtins[8], 0, 0xFFFFFFFFu);  // src: GUESS (confidence: low) (read off the code: newObject -> GASObject)
 
     if (object->isParentArray != 0) {
-        Opaque_140dcdd30_v7* arrayValue = (Opaque_140dcdd30_v7*)GASValue_ctor_0bb00(valueStorage, (char*)newObject);
+        GFxTaggedValueSlot* arrayValue = (GFxTaggedValueSlot*)GASValue_ctor_0bb00(valueStorage, (char*)newObject);
         GASArrayObject_PushBack_6cd40((char*)parentObject, (char*)arrayValue);
     } else {
         GASEnvironment* unk10 = (GASEnvironment*)object->environment;
         uint64_t nameNode = *namePtr;
         propertyFlags = 0;
         uint64_t base = nameNode & ~3ULL;
-        stringNode = (Struct_140dcdd30_v12*)GASStringManager_CreateStringNode_0a130(
+        stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(
             (long long)unk10->StringContext_pContext->StringManager,
             (char*)(base + 0xC),
             *(uint64_t*)base & 0x7FFFFFFFFFFFFFFFULL);
-        ++stringNode->refCount;
+        ++(*(unsigned int*)&stringNode->RefCount);
         char* unk20 = (char*)parentObject->unk20;
-        Opaque_140dcdd30_v11* memberValue = (Opaque_140dcdd30_v11*)GASValue_ctor_0bb00(valueStorage, (char*)newObject);
+        GFxTaggedValueSlot* memberValue = (GFxTaggedValueSlot*)GASValue_ctor_0bb00(valueStorage, (char*)newObject);
         (*(void(__fastcall**)(char*, char*, void***, unsigned char*, char*))(unk20 + 0x18))(
             (char*)&parentObject->unk20,
             (char*)object->environment,
             (void***)&stringNode,
             (unsigned char*)memberValue,
             &propertyFlags);
-        Struct_140dcdd30_v12* keyNode = stringNode;
-        if (--keyNode->refCount == 0) {
+        GASStringNode* keyNode = stringNode;
+        if (--(*(unsigned int*)&keyNode->RefCount) == 0) {
             GASStringNode_ReleaseNode((Obj*)keyNode);
         }
     }

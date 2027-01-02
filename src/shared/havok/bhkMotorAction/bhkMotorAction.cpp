@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpMotorAction.h"
 #include "types/hkMemoryRouter.h"
 #include "types/MemoryManager.h"
 #include "types/bhkUnaryAction.h"
@@ -20,33 +21,6 @@
 #include "new_object.h"
 
 namespace {
-// Struct_1410bf990_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410bf990_refObj {
-    unsigned char _pad_0[0x40];
-    float axis;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410bf990_refObj) == 0x44, "Struct_1410bf990_refObj layout");
-}
-
-namespace {
-// Struct_1410bf990_refObjB: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410bf990_refObjB {
-    unsigned char _pad_0[0x54];
-    float gain;  // 54  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410bf990_refObjB) == 0x58, "Struct_1410bf990_refObjB layout");
-}
-
-namespace {
-// Struct_1410bf990_refObjC: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410bf990_refObjC {
-    unsigned char _pad_0[0x50];
-    float spinRate;  // 50  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410bf990_refObjC) == 0x54, "Struct_1410bf990_refObjC layout");
-}
-
-namespace {
 // Struct_1410bfbb0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410bfbb0_src {
     unsigned char _pad_0[0x8];
@@ -56,16 +30,6 @@ struct Struct_1410bfbb0_src {
     int gain;                          // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410bfbb0_src) == 0x28, "Struct_1410bfbb0_src layout");
-}
-
-namespace {
-// Struct_1410bfbb0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410bfbb0_block {
-    unsigned char _pad_0[0x8];
-    unsigned short memSize;  // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_1410bfbb0_block) == 0x10, "Struct_1410bfbb0_block layout");
 }
 
 namespace {
@@ -195,18 +159,18 @@ bhkSerializable* bhkMotorAction::GetOrCreateSerializable(bool* createdOut /* src
         if (this->referencedObject != nullptr) {
             bhkUnaryAction_CopyCinfo(this, b);
             b->f28 = 1;
-            Struct_1410bf990_refObj* refObj = (Struct_1410bf990_refObj*)this->referencedObject;  // src: GUESS (medium)
-            const float* src = refObj ? (const float*)&refObj->axis : kVec4_Zero_copy2;  // src: GUESS (low)
+            hkpMotorAction* refObj = (hkpMotorAction*)this->referencedObject;  // src: GUESS (medium)
+            const float* src = refObj ? (const float*)&refObj->axis.x : kVec4_Zero_copy2;  // src: GUESS (low)
             b->f10 = src[0];
             b->f14 = src[1];
             b->f18 = src[2];
             b->f1c = src[3];
 
             // reloaded per field; the referenced object is re-read for each float
-            Struct_1410bf990_refObjB* refObjB = (Struct_1410bf990_refObjB*)this->referencedObject;  // src: GUESS (medium)
+            hkpMotorAction* refObjB = (hkpMotorAction*)this->referencedObject;  // src: GUESS (medium)
             b->f24 = refObjB ? refObjB->gain : 0.0f;
 
-            Struct_1410bf990_refObjC* refObjC = (Struct_1410bf990_refObjC*)this->referencedObject;  // src: GUESS (medium)
+            hkpMotorAction* refObjC = (hkpMotorAction*)this->referencedObject;  // src: GUESS (medium)
             b->f20 = refObjC ? refObjC->spinRate : 0.0f;
         }
     }
@@ -236,8 +200,8 @@ uint64_t bhkMotorAction::InitFromBlock(char* src /* src: GUESS (low) */) {
     AutoMemContext tagScope(MC_HAVOK_ACTION);  // src: GUESS (medium)
     hkMemoryRouter* tlsBlock = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     hkMemoryAllocator* allocator = tlsBlock->heap;  // src: GUESS (medium)
-    Struct_1410bfbb0_block* block = (Struct_1410bfbb0_block*)allocator->blockAlloc(0x60);  // src: GUESS (medium)
-    block->memSize = 0x60;
+    hkpMotorAction* block = (hkpMotorAction*)allocator->blockAlloc(0x60);  // src: GUESS (medium)
+    block->memSizeAndFlags = 0x60;
 
     // Source block floats at +0x10..+0x1c are packed into one vector.
     __m128 comp3 = _mm_load_ss((const float*)(src + 0x1c));  // src: GUESS (low)

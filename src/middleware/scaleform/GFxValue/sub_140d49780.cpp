@@ -2,16 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d49780: query a[0x58] object via vfunc 0xE0, look up a node, return its +0x78 dword if type 7 (else 0).
 #include "types/GFxSprite.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASStringNode.h"
+#include "types/GASEnvironment.h"
 #include "types/GFxMovieRoot.h"
-
-namespace {
-// Struct_140d49780_unkF0: the part of an object this function uses; src: SHAPE (a view, used as GASGlobalContext by the code it comes from or goes to, field names from there)
-struct Struct_140d49780_unkF0 {
-    unsigned char _pad_0[0x4F8];
-    char* StringManager;  // 4F8
-};
-static_assert(sizeof(Struct_140d49780_unkF0) == 0x500, "Struct_140d49780_unkF0 layout");
-}
 
 namespace {
 // Struct_140d49780_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -29,24 +23,6 @@ struct Struct_140d49780_v13 {
     int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d49780_v13) == 0x14, "Struct_140d49780_v13 layout");
-}
-
-namespace {
-// Struct_140d49780_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d49780_v10 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d49780_v10) == 0x14, "Struct_140d49780_v10 layout");
-}
-
-namespace {
-// Struct_140d49780_v5: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASEnvironment, field names from there)
-struct Struct_140d49780_v5 {
-    unsigned char _pad_0[0xF0];
-    Struct_140d49780_unkF0* StringContext_pContext;  // F0
-};
-static_assert(sizeof(Struct_140d49780_v5) == 0xF8, "Struct_140d49780_v5 layout");
 }
 
 namespace {
@@ -72,8 +48,8 @@ extern "C" unsigned int sub_140d49780(GFxMovieRoot* self, long long ppathToVar) 
     GFxSprite* obj = self->pLevel0Movie;
     if (!obj)
         return 0;
-    Struct_140d49780_v5* baseEnv = (Struct_140d49780_v5*)((char* (*)(char*))obj->vtbl->vf1C)((char*)obj);
-    Struct_140d49780_v13* varname = (Struct_140d49780_v13*)GASStringManager_CreateStringNode_09c80(baseEnv->StringContext_pContext->StringManager, ppathToVar);
+    GASEnvironment* baseEnv = (GASEnvironment*)((char* (*)(char*))obj->vtbl->vf1C)((char*)obj);
+    Struct_140d49780_v13* varname = (Struct_140d49780_v13*)GASStringManager_CreateStringNode_09c80((char *)baseEnv->StringContext_pContext->StringManager, ppathToVar);
     unsigned int unk78 = 0;
     ++varname->refCount;
     char presult[0x20];
@@ -89,8 +65,8 @@ extern "C" unsigned int sub_140d49780(GFxMovieRoot* self, long long ppathToVar) 
         }
     }
     GASValue_dtor(presult);
-    Struct_140d49780_v10* releaseNode = (Struct_140d49780_v10*)varname;
-    if (--releaseNode->refCount == 0)
+    GASStringNode* releaseNode = (GASStringNode*)varname;
+    if (--releaseNode->RefCount == 0)
         GASStringNode_ReleaseNode((Obj*)releaseNode);
     return unk78;
 }

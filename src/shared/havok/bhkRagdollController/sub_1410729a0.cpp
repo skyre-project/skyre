@@ -1,18 +1,10 @@
 // name: FindRefCountedValueByName  // src: GUESS (confidence: low) (hashes a string key, walks a bucket chain, AddRefs and returns the found value; folder context is un)
 // sub_1410729a0: hash-table lookup of key a1; takes a ref on the found value and returns the found flag
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1410729a0_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410729a0_value {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410729a0_value) == 0xC, "Struct_1410729a0_value layout");
-}
 
 // Opaque_1410729a0_foundValue: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410729a0_foundValue;
@@ -60,7 +52,7 @@ extern "C" unsigned char sub_1410729a0(const char* key /* src: GUESS (high) pass
                     goto done;
             }
             {
-                Struct_1410729a0_value* value = (Struct_1410729a0_value*)entry->sharedResource;  // src: GUESS (medium) value stored in the node
+                CountedObject* value = (CountedObject*)entry->sharedResource;  // src: GUESS (medium) value stored in the node
                 if (value) {
                     foundValue = (Opaque_1410729a0_foundValue*)value;
                     _InterlockedIncrement((volatile long*)&value->refCount);

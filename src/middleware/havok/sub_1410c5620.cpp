@@ -1,6 +1,7 @@
 // name: hkaDetectRagdollPenetration::detectPenetration  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.375, 1 matched callees agree; declared hkBool hkaDetectRagdollPenetration::detectPenetration(hkaPose const &,hkaDetectRagdollPenetration::Output &))
 // sub_1410c5620: Havok ragdoll bone constraint / AABB step and child state update
 #include "types/hkaRagdollRaycastInterface.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/hkpAabbPhantom.h"
 #include "types/hkaDetectRagdollPenetration.h"
 #include <intrin.h>
@@ -38,15 +39,6 @@ struct Struct_1410c5620_data_el {
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_1410c5620_data_el) == 0x30, "Struct_1410c5620_data_el layout");
-}
-
-namespace {
-// Struct_1410c5620_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410c5620_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410c5620_DAT_1420bce08) == 0x28, "Struct_1410c5620_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -193,7 +185,7 @@ extern "C" unsigned char* sub_1410c5620(hkaDetectRagdollPenetration* ragdollDete
                 int capFlags = children.capAndFlags;
                 children.size = 0;
                 if (capFlags >= 0) {
-                    (*(void(__fastcall**)(void**, void*, unsigned int))((Struct_1410c5620_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+                    (*(void(__fastcall**)(void**, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                         (void**)(&hkContainerHeapAllocator_s_alloc), children.data, (capFlags & 0x3FFFFFFF) * 2);
                 }
                 ++m;

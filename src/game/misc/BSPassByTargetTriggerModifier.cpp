@@ -34,15 +34,6 @@ struct Struct_140bbb3f0_map {
 static_assert(sizeof(Struct_140bbb3f0_map) == 0x28, "Struct_140bbb3f0_map layout");
 }
 
-namespace {
-// Struct_140bbb390_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bbb390_tls {
-    unsigned char _pad_0[0x58];
-    void* unk58;  // 58
-};
-static_assert(sizeof(Struct_140bbb390_tls) == 0x60, "Struct_140bbb390_tls layout");
-}
-
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 extern "C" char DAT_1419c0800[];
 extern "C" char DAT_141a04c18[];
@@ -239,8 +230,8 @@ BSPassByTargetTriggerModifier* BSPassByTargetTriggerModifier::DeletingDtor(unsig
     else
         sizeArg = rawSize;
     // free this through the allocator stored in this thread's TLS slot (vtable slot 2)
-    Struct_140bbb390_tls* tls = (Struct_140bbb390_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj = (hkMemoryAllocator*)tls->unk58;
+    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryAllocator* obj = (hkMemoryAllocator*)tls->heap;
     obj->blockFree(this, sizeArg);
     return this;
 }

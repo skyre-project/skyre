@@ -65,16 +65,6 @@ static_assert(sizeof(Struct_14108bbd0_buf) == 0x28, "Struct_14108bbd0_buf layout
 }
 
 namespace {
-// Struct_14108c260_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14108c260_block {
-    unsigned char _pad_0[0x8];
-    unsigned short size;  // 08  src: GUESS (low)
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_14108c260_block) == 0x10, "Struct_14108c260_block layout");
-}
-
-namespace {
 // Struct_14108c260_tlsCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108c260_tlsCtx {
     unsigned char _pad_0[0x58];
@@ -333,8 +323,8 @@ long long bhkPackedNiTriStripsShape::Init(void* cloning /* src: GUESS (low) */) 
     hkMemoryRouter* tlsCtx = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     char* allocator = (char*)tlsCtx->heap;  // src: GUESS (low)
     unsigned sz = 0xC0;  // src: GUESS (medium)
-    Struct_14108c260_block* block = (Struct_14108c260_block*)((hkMemoryAllocator*)allocator)->blockAlloc(sz);  // src: GUESS (low)
-    block->size = sz;
+    hkReferencedObject* block = (hkReferencedObject*)((hkMemoryAllocator*)allocator)->blockAlloc(sz);  // src: GUESS (low)
+    block->memSizeAndFlags = sz;
     hkReferencedObject* built = (hkReferencedObject*)hkPackedNiTriStripsShape_ctor_86410((char*)block, (char*)cloning);  // src: GUESS (low)
     this->SetReferencedObject(built);
     hkReferencedObject_RemoveReference(built);

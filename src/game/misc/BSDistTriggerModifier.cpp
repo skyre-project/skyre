@@ -1,6 +1,7 @@
 // BSDistTriggerModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSDistTriggerModifier.h
 #include "types/hkMemoryAllocator.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkMemoryRouter.h"
 #include "types/Struct_140bb6ca0.h"
 #include <intrin.h>
@@ -56,17 +57,6 @@ struct Struct_140bb6ca0_actor {
     void* position;                        // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb6ca0_actor) == 0x90, "Struct_140bb6ca0_actor layout");
-}
-
-namespace {
-// Struct_140bb6ca0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bb6ca0_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long writeEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bb6ca0_tls) == 0x20, "Struct_140bb6ca0_tls layout");
 }
 
 namespace {
@@ -164,12 +154,12 @@ void* BSDistTriggerModifier::Clone() {
 void BSDistTriggerModifier::modify(Struct_140bb6ca0* ctx /* src: GUESS (low) */) {
     SKD_FN(140bb6ca0);
     // timing tag buffer lives in TLS; each stamp appends a 16-byte record
-    Struct_140bb6ca0_tls* tls = (Struct_140bb6ca0_tls*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
-    Struct_140bb6ca0_cursor* cursor = (Struct_140bb6ca0_cursor*)tls->writeCursor;  // src: GUESS (medium)
-    if ((unsigned long long)cursor < tls->writeEnd) {
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
+    Struct_140bb6ca0_cursor* cursor = (Struct_140bb6ca0_cursor*)tls->end;  // src: GUESS (medium)
+    if ((unsigned long long)cursor < ((unsigned long long)tls->capacityMinusPadding)) {
         cursor->tagName = str_TtBSDistTriggerModifier;
         cursor->timestamp = __rdtsc();
-        tls->writeCursor = (unsigned long long)&cursor->nextRecord;
+        tls->end = (char *)(unsigned long long)&cursor->nextRecord;
     }
     bool noIndex = this->triggerEventId == -1;  // src: GUESS (medium)
     Struct_140bb6ca0_actor* actor = (Struct_140bb6ca0_actor*)ctx->unk00;  // src: GUESS (low)
@@ -219,12 +209,12 @@ void BSDistTriggerModifier::modify(Struct_140bb6ca0* ctx /* src: GUESS (low) */)
         ++list->writeIndex;
         ++list->count;
     }
-    tls = (Struct_140bb6ca0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    cursor = (Struct_140bb6ca0_cursor*)tls->writeCursor;
-    if ((unsigned long long)cursor < tls->writeEnd) {
+    tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    cursor = (Struct_140bb6ca0_cursor*)tls->end;
+    if ((unsigned long long)cursor < ((unsigned long long)tls->capacityMinusPadding)) {
         cursor->tagName = str_Et;
         cursor->timestamp = __rdtsc();
-        tls->writeCursor = (unsigned long long)&cursor->nextRecord;
+        tls->end = (char *)(unsigned long long)&cursor->nextRecord;
     }
 }
 

@@ -2,6 +2,8 @@
 // Layout: types/hkpWorld.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with hkpWorld.cpp.
 #include "types/hkpConstraintData.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "placeholder_slots.h"
 #include "types/hkpConstraintInstance.h"
 #include "types/hkpWorld.h"
@@ -110,22 +112,6 @@ struct Struct_140b5a960_p {
 static_assert(sizeof(Struct_140b5a960_p) == 0x18, "Struct_140b5a960_p layout");
 }
 namespace {
-// Struct_140b5a960_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b5a960_p2 {
-    unsigned char _pad_0[0x8];
-    unsigned int timeStamp;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b5a960_p2) == 0xC, "Struct_140b5a960_p2 layout");
-}
-namespace {
-// Struct_140b5a960_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b5a960_p3 {
-    unsigned char _pad_0[0x8];
-    unsigned int timeStamp;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b5a960_p3) == 0xC, "Struct_140b5a960_p3 layout");
-}
-namespace {
 // Struct_140b5a960_a2_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140b5a960_a2::unk00; class not known)
 struct Struct_140b5a960_a2_unk00 {
     unsigned char _pad_0[0x18];
@@ -150,16 +136,6 @@ struct Struct_140b5a960_otherShape {
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140b5a960_otherShape) == 0x20, "Struct_140b5a960_otherShape layout");
-}
-namespace {
-// Struct_140b5a960_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b5a960_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b5a960_tls) == 0x20, "Struct_140b5a960_tls layout");
 }
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" float DAT_141b5be14;
@@ -227,13 +203,13 @@ void* hkpWorld::addConstraint(void* item__p) {
 void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* cdInput /* src: GUESS (high) */, hkpCdBodyPairCollector* collector /* src: GUESS (low) */) {
     SKD_FN(140b5a960);
     Struct_140b5a960_a2* collidable = (Struct_140b5a960_a2*)a2__p;
-    Struct_140b5a960_tls* tls = (Struct_140b5a960_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b5a960_p* p = (Struct_140b5a960_p*)tls->timerCursor;
-    if ((uint64_t)p < tls->timerEnd) {
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140b5a960_p* p = (Struct_140b5a960_p*)tls->end;
+    if ((uint64_t)p < ((unsigned long long)tls->capacityMinusPadding)) {
         *(const char**)p = str_LthkpWorldGetPenetrations;
         p->splitName = str_Stbroadphase;
         p->timeStamp = __rdtsc();
-        tls->timerCursor = (uint64_t)p + 0x18;
+        tls->end = (char *)((uint64_t)p + 0x18);
     }
 
     char aabb[32];
@@ -256,12 +232,12 @@ void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* cdInput /* src: G
     Struct_140b5a960_data* data = (Struct_140b5a960_data*)pairs.data;
     intptr_t typeA = collidable->shape->unk18;
 
-    Struct_140b5a960_tls* tls2 = (Struct_140b5a960_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b5a960_p2* narrowTrace = (Struct_140b5a960_p2*)tls2->timerCursor;
-    if ((uint64_t)narrowTrace < tls2->timerEnd) {
+    hkMonitorStream* tls2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* narrowTrace = (hkMonitorStream__TimerCommand*)tls2->end;
+    if ((uint64_t)narrowTrace < ((unsigned long long)tls2->capacityMinusPadding)) {
         *(const char**)narrowTrace = str_Stnarrowphase;
         narrowTrace->timeStamp = __rdtsc();
-        tls2->timerCursor = (uint64_t)narrowTrace + 0x10;
+        tls2->end = (char *)((uint64_t)narrowTrace + 0x10);
     }
 
     int idx = pairs.size - 1;
@@ -294,12 +270,12 @@ void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* cdInput /* src: G
         } while (idx >= 0);
     }
 
-    Struct_140b5a960_tls* tls3 = (Struct_140b5a960_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b5a960_p3* ltTrace = (Struct_140b5a960_p3*)tls3->timerCursor;
-    if ((uint64_t)ltTrace < tls3->timerEnd) {
+    hkMonitorStream* tls3 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* ltTrace = (hkMonitorStream__TimerCommand*)tls3->end;
+    if ((uint64_t)ltTrace < ((unsigned long long)tls3->capacityMinusPadding)) {
         *(const char**)ltTrace = str_lt;
         ltTrace->timeStamp = __rdtsc();
-        tls3->timerCursor = (uint64_t)ltTrace + 0x10;
+        tls3->end = (char *)((uint64_t)ltTrace + 0x10);
     }
 
     int cap = pairs.capacityAndFlags;

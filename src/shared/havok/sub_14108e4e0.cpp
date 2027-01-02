@@ -5,6 +5,7 @@
 #include "havok_object.h"
 #include "havok_rigid_body_cinfo.h"
 #include "types/bhkRigidBody.h"
+#include "types/hkAvoidBox.h"
 #include "types/hkpAabbPhantom.h"
 #include "types/hkpBoxShape.h"
 #include "global_names.h"  // global names
@@ -24,11 +25,6 @@ namespace {
 const unsigned char kMotion_Keyframed = 4;  // src: COMMONLIB (hkpMotion::MotionType)
 
 // src: SHAPE (no RTTI layout; the class is known only by its vtable)
-struct Struct_14108e4e0_avoidBox : hkpAabbPhantom {
-    unsigned char unk130[0x18];         // 130
-    bhkRigidBody* body;                 // 148  // src: GUESS (confidence: high) (the new body)
-};
-static_assert(sizeof(Struct_14108e4e0_avoidBox) == 0x150, "Struct_14108e4e0_avoidBox layout");
 
 __forceinline hkpBoxShape* NewBoxShape(__m128 halfExtents) {
     return hkpBoxShape_ctor((hkpBoxShape*)havok::AllocateObject<sizeof(hkpBoxShape)>(), &halfExtents, g_bhkConvexVerticesShape_Create_af070_float);
@@ -69,7 +65,7 @@ __forceinline __m128 HalfExtentsOf(const hkAabb& box) {
 }
 }
 
-extern "C" void sub_14108e4e0(Struct_14108e4e0_avoidBox* self /* src: GUESS (high) */) {
+extern "C" void sub_14108e4e0(hkAvoidBox* self /* src: GUESS (high) */) {
     AutoMemContext tag(MC_HAVOK_PHANTOM);
     hkpBoxShape* shape = NewBoxShape(HalfExtentsOf(self->aabb));  // src: GUESS (high)
     havok::RigidBodyInfo info;  // src: GUESS (high)
@@ -77,6 +73,6 @@ extern "C" void sub_14108e4e0(Struct_14108e4e0_avoidBox* self /* src: GUESS (hig
     info.hk.mass = 0.0f;
     info.collisionFilterInfo = self->collidable.broadPhaseHandle.collisionFilterInfo;
     info.shape = shape;
-    SetBody(self->body, NewRigidBody(info));
+    SetBody((*(bhkRigidBody **)&self->unk148), NewRigidBody(info));
     hkReferencedObject_RemoveReference(shape);
 }

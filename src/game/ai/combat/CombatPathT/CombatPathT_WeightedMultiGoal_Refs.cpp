@@ -4,6 +4,7 @@
 #include "polymorphic_object.h"
 struct BSPathingRequest;
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/CombatPath.h"
 #include "types/CombatPathT.h"
@@ -29,13 +30,6 @@ struct Struct_RefGuard_1408eb440_p {
 };
 }
 
-namespace {
-// Struct_1408eb440_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408eb440_p {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
 extern "C" void CombatPath_dtor_d8c20(CombatPath* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -104,7 +98,7 @@ unsigned int CombatPathT_WeightedMultiGoal_Refs::IsPathValid() {
     RefGuard_1408eb440 guard;  // src: GUESS (medium) holds aref to the pointer at this+0x38
     guard.p = (char*)this->request;
     if (guard.p)
-        _InterlockedIncrement((volatile long*)&((Struct_1408eb440_p*)guard.p)->refCount[0]);
+        _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)guard.p)->refCount)[0]);
     unsigned char lookupOk = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (BSPathingRequest**)&guard.p);  // src: GUESS (medium) bool result of the lookup
     return (unsigned int)(unsigned char)(lookupOk);
 }

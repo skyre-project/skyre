@@ -1,6 +1,7 @@
 // MovementMessagePathFailed: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementMessagePathFailed.h
 #include "types/PathingRequest.h"
+#include "engine_views.h"
 #include "types/MovementControllerAI.h"
 #include "types/MovementMessagePathFailed.h"
 #include <intrin.h>
@@ -8,13 +9,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_141236fc0_refA: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141236fc0_refA {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 struct MovementControllerAI;
 extern "C" char DAT_141aca360[];
 extern "C" char DAT_141aca2f0[];
@@ -91,7 +85,7 @@ MovementMessagePathFailed* MovementMessagePathFailed::Construct_141236fc0(s64* r
     *(void* volatile*)this = vtbl_141aca2f0;
     *(long long*)&this->request = *refA;
     if (*refA)
-        _InterlockedIncrement((volatile long*)&((Struct_141236fc0_refA*)(*refA))->refCount[0]);
+        _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)(*refA))->refCount)[0]);
     // subclass part: switch to the derived vtable, then add-ref the second pointer
     *(void* volatile*)this = vtbl_141aca360;
     *(volatile long**)&this->path = *refB;

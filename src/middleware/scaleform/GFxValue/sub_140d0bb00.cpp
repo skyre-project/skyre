@@ -4,6 +4,7 @@
 // take a ref on the first, hand the second to the builder (sub_140d17890), then release the temporary
 // pair (honouring the "borrowed" flag bits).
 #include "types/GASObject.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/GFxTaggedValueSlot.h"
 #include "mem_tag_scope_field64.h"
 
@@ -16,15 +17,6 @@ struct Struct_140d0bb00_out {
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140d0bb00_out) == 0x20, "Struct_140d0bb00_out layout");
-}
-
-namespace {
-// Struct_140d0bb00_a: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d0bb00_a {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0bb00_a) == 0x14, "Struct_140d0bb00_a layout");
 }
 
 namespace {
@@ -42,7 +34,7 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(void*);  // 140cf6c80
 namespace {
 struct RefPair {
     char* a;
-    Struct_140d0bb00_a* b;
+    GRefCountBaseGC_323* b;
     unsigned char fl;
 };
 }
@@ -62,13 +54,13 @@ extern "C" GFxTaggedValueSlot* sub_140d0bb00(GFxTaggedValueSlot* out, GASObject*
     if (x) x->refCount = (x->refCount + 1U) & 0x8fffffff;
     (((Struct_140d0bb00_out*)out)->localFrame) = 0;
     if (p->b) GASFunctionRefBase_SetLocalFrame(&out->valueData, p->b, p->fl & 1);
-    if (!(r.fl & 2) && r.a && (((Struct_140d0bb00_a*)r.a)->refCount & 0x3ffffff)) {
-        ((Struct_140d0bb00_a*)r.a)->refCount -= 1;
+    if (!(r.fl & 2) && r.a && (((GRefCountBaseGC_323*)r.a)->RefCount & 0x3ffffff)) {
+        ((GRefCountBaseGC_323*)r.a)->RefCount -= 1;
         GRefCountBaseGC_323_ReleaseInternal(r.a);
     }
     r.a = 0;
-    if (!(r.fl & 1) && r.b && (r.b->refCount & 0x3ffffff)) {
-        r.b->refCount -= 1;
+    if (!(r.fl & 1) && r.b && (r.b->RefCount & 0x3ffffff)) {
+        r.b->RefCount -= 1;
         GRefCountBaseGC_323_ReleaseInternal(r.b);
     }
     return out;

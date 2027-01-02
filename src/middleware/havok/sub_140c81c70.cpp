@@ -6,17 +6,14 @@
 #include "havok_simd.h"
 #include "havok_timer.h"
 #include "types/hkpCdBody.h"
+#include "types/hkpConvexShape.h"
+#include "types/hkpCollisionInput.h"
 #include "types/hkpCdPoint.h"
 #include "global_names.h"  // global names
 
 using namespace hksimd;
 
 namespace {
-struct Struct_140c81c70_sphere {  // hkpSphereShape
-    unsigned char _pad_0[0x20];
-    float radius;  // 20
-};
-static_assert(sizeof(Struct_140c81c70_sphere) == 0x24, "Struct_140c81c70_sphere layout");
 
 struct Struct_140c81c70_capsule {  // hkpCapsuleShape
     unsigned char _pad_0[0x20];
@@ -25,11 +22,6 @@ struct Struct_140c81c70_capsule {  // hkpCapsuleShape
     clib::hkVector4f vertices[2];  // 30 the segment's ends
 };
 static_assert(sizeof(Struct_140c81c70_capsule) == 0x50, "Struct_140c81c70_capsule layout");
-
-struct Struct_140c81c70_input {  // hkpCollisionInput
-    unsigned char _pad_0[0x10];
-    float tolerance;  // 10
-};
 
 struct Struct_140c81c70_collector {  // hkpCdPointCollector
     virtual void vf0();
@@ -42,10 +34,10 @@ extern "C" __m128 DAT_1419ba7e0;  // (1, 0, 0, 0)
 extern "C" void hkLineSegmentUtil_ClosestPointLineSeg(const __m128* point, const __m128* start, const __m128* end, __m128* pointOnEdge);  // 140c01ac0: hkLineSegmentUtil::closestPointLineSeg
 
 extern "C" void sub_140c81c70(void* self /* src: GUESS (high) unused */, const hkpCdBody* bodyA /* src: GUESS (high) */, const hkpCdBody* bodyB /* src: GUESS (high) */,
-                              const Struct_140c81c70_input* input /* src: GUESS (high) */, Struct_140c81c70_collector* collector /* src: GUESS (high) */) {
+                              const hkpCollisionInput* input /* src: GUESS (high) */, Struct_140c81c70_collector* collector /* src: GUESS (high) */) {
     havok::TimerScope timer("TtSphereCapsule");
     const Struct_140c81c70_capsule* capsule = (const Struct_140c81c70_capsule*)bodyB->shape;
-    const Struct_140c81c70_sphere* sphere = (const Struct_140c81c70_sphere*)bodyA->shape;
+    const hkpConvexShape* sphere = (const hkpConvexShape*)bodyA->shape;
     const clib::hkTransformf& transformA = *(const clib::hkTransformf*)bodyA->motion;
 
     const clib::hkTransformf& transformB = *(const clib::hkTransformf*)bodyB->motion;

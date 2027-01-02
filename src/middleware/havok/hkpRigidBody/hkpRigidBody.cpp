@@ -16,14 +16,6 @@
 #include "types/hkpMotion.h"
 
 namespace {
-// Struct_hkLiquidAction_entity: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_hkLiquidAction_entity {
-    unsigned char _pad_0[0x282];
-    short unk282;  // 282
-};
-}
-
-namespace {
 // Struct_140b4c880_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b4c880_m {
     unsigned char _pad_0[0xCA];
@@ -196,7 +188,7 @@ done:
     (*(unsigned*)&this->material.friction) = *(unsigned*)&((const hkpRigidBodyCinfo*)info)->friction;
     (*(short*)&(*(clib::hkpMaterial*)&this->material).rollingFrictionMultiplier._value) = Half(((const hkpRigidBodyCinfo*)info)->rollingFrictionMultiplier);
     (*(unsigned*)&this->material.restitution) = *(unsigned*)&((const hkpRigidBodyCinfo*)info)->restitution;
-    ((Struct_hkLiquidAction_entity*)this)->unk282 = ((short*)&((const hkpRigidBodyCinfo*)info)->gravityFactor)[1];
+    this->motion.pad132.value = ((short*)&((const hkpRigidBodyCinfo*)info)->gravityFactor)[1];
     char ag = *(char*)&((const hkpRigidBodyCinfo*)info)->numShapeKeysInContactPointProperties;
     if (ag < 0) ag = hkpShape_CalcContainerDepth(((const hkpRigidBodyCinfo*)info)->shape);
     (*(char*)&this->numShapeKeysInContactPointProperties) = ag;
@@ -376,7 +368,7 @@ NiCollisionObject* hkpRigidBody::Getbhk() {
 // sub_140b4d460: returns qword at +0x278 if byte at +0x160 is 4 or 5, else 0
 hkpMotion* hkpRigidBody::getStoredDynamicMotion() {
     SKD_FN(140b4d460);
-    const hkpRigidBody* self = (const hkpRigidBody*)this;
+    const hkpRigidBody* self = this;
     uint8_t v = static_cast<uint8_t>((const char)self->motion.type);
     if (static_cast<uint8_t>(v - 4) > 1u)
         return nullptr;

@@ -5,6 +5,8 @@
 #include <cstddef>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "types/hkpConstraintQueryIn.h"
+#include "types/hkpPointToPathConstraintData.h"
 
 namespace {
 // a hkTransform: three rotation columns and the translation; src: SHAPE
@@ -21,29 +23,8 @@ struct Struct_140b73a80_runtime {
 static_assert(offsetof(Struct_140b73a80_runtime, parametricPosition) == 0x38, "runtime layout");
 
 // the part of hkpConstraintQueryIn this function uses; src: SHAPE
-struct Struct_140b73a80_queryIn {
-    unsigned char _pad_0[0x40];
-    Struct_140b73a80_transform* transformA;  // 40  // src: GUESS (confidence: medium) (world transform of body A)
-    Struct_140b73a80_transform* transformB;  // 48  // src: GUESS (confidence: medium) (world transform of body B)
-    unsigned char _pad_50[0x28];
-    Struct_140b73a80_runtime* runtime;  // 78  // src: GUESS (confidence: medium) (constraint runtime)
-};
-static_assert(sizeof(Struct_140b73a80_queryIn) == 0x80, "Struct_140b73a80_queryIn layout");
-static_assert(offsetof(Struct_140b73a80_queryIn, runtime) == 0x78, "queryIn runtime");
 
 // the constraint data (this); src: SHAPE
-struct Struct_140b73a80_data {
-    unsigned char _pad_0[0x30];
-    void* path;                         // 30  // src: GUESS (confidence: high) (hkpParametricCurve, all path queries go to it)
-    float maxFrictionForce;             // 38  // src: GUESS (confidence: medium) (friction row only when > 0)
-    signed char angularConstrainedDof;  // 3C  // src: GUESS (confidence: medium) (>1 adds two angular rows, 3 adds a third)
-    unsigned char _pad_3d[0x3];
-    Struct_140b73a80_transform transformA;  // 40  // src: GUESS (confidence: medium) (pivot frame in body A)
-    Struct_140b73a80_transform transformB;  // 80  // src: GUESS (confidence: medium) (path frame in body B)
-};
-static_assert(sizeof(Struct_140b73a80_data) == 0xC0, "Struct_140b73a80_data layout");
-static_assert(offsetof(Struct_140b73a80_data, angularConstrainedDof) == 0x3C, "data dof");
-static_assert(offsetof(Struct_140b73a80_data, transformB) == 0x80, "data transformB");
 
 // input of the 1d friction row builder; src: SHAPE
 struct alignas(16) Struct_140b73a80_frictionInfo {
@@ -132,15 +113,15 @@ __forceinline __m128 Normalize3(__m128 v) {
 }
 }
 
-extern "C" void sub_140b73a80(Struct_140b73a80_data* self /* src: GUESS (high) */, Struct_140b73a80_queryIn* in /* src: GUESS (high) */,
+extern "C" void sub_140b73a80(hkpPointToPathConstraintData* self /* src: GUESS (high) */, hkpConstraintQueryIn* in /* src: GUESS (high) */,
                               void* out /* src: GUESS (high) */) {
-    hkBeginConstraints(in, out, in->runtime, 8);
+    hkBeginConstraints(in, out, in->constraintRuntime, 8);
 
     Struct_140b73a80_transform pathInWorld;
-    hkTransform_setMul(&pathInWorld, in->transformB, &self->transformB);
+    hkTransform_setMul(&pathInWorld, in->transformB, &self->transform_OS_KS[1].rotation);
     Struct_140b73a80_transform pivotInWorld;
-    hkTransform_setMul(&pivotInWorld, in->transformA, &self->transformA);
-    Struct_140b73a80_runtime* runtime = in->runtime;
+    hkTransform_setMul(&pivotInWorld, in->transformA, &self->transform_OS_KS);
+    Struct_140b73a80_runtime* runtime = (Struct_140b73a80_runtime *)in->constraintRuntime;
 
     // Nearest point of the path to pivot A, in path space and in world space.
     __m128 work;
@@ -186,7 +167,7 @@ extern "C" void sub_140b73a80(Struct_140b73a80_data* self /* src: GUESS (high) *
     linear.axis = perpB;
     buildLinearJacobian_23430(&linear, in, out);
 
-    if (self->angularConstrainedDof > 1) {
+    if (self->angularConstrainedDOF > 1) {
         Struct_140b73a80_angularInfo angular;
         angular.zeroErrorAxisA = tangent;
         angular.constrainedAxis = pivotInWorld.col[1];
@@ -196,7 +177,7 @@ extern "C" void sub_140b73a80(Struct_140b73a80_data* self /* src: GUESS (high) *
         angular.perpZeroErrorAxis = pivotInWorld.col[1];
         hk1dAngularBilateralConstraintBuildJacobian(&angular, in, out);
 
-        if (self->angularConstrainedDof == 3) {
+        if (self->angularConstrainedDOF == 3) {
             path = self->path;
             PathSlot<VectorAtFn>(path, 0x48)(path, runtime->parametricPosition, &work);
             __m128 binormal;

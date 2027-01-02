@@ -3,17 +3,10 @@
 #include <windows.h>
 #include "skd_ints.h"
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
 #include "global_names.h"  // global names
 #include "types/GFxAmpViewStats.h"
 #include <stdint.h>
-namespace {
-// Struct_140de8470_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140de8470_entries {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140de8470_entries) == 0x10, "Struct_140de8470_entries layout");
-}
 namespace {
 // Struct_140de8470_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de8470_base {
@@ -66,14 +59,6 @@ static_assert(sizeof(Struct_140de86b0_self) == 0x100, "Struct_140de86b0_self lay
 }
 extern "C" long long GHashSetBase_Clear_e83d0(void* stateBlock /* src: GUESS (low) */);  // 140de83d0
 namespace {
-// Struct_140de9a10_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140de9a10_cur {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140de9a10_cur) == 0x10, "Struct_140de9a10_cur layout");
-}
-namespace {
 // Struct_140de9a10_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de9a10_head {
     unsigned char _pad_0[0x8];
@@ -108,11 +93,11 @@ void GFxAmpViewStats::ClearAmpFunctionStats() {
     Struct_140de8470_base* self /* src: GUESS (high) */ = (Struct_140de8470_base*)this;
     Struct_140de8470_base* base = self;  // src: GUESS (medium)
     EnterCriticalSection((LPCRITICAL_SECTION)(&base->lock));
-    Struct_140de8470_entries* entries = (Struct_140de8470_entries*)base->entries;  // src: GUESS (medium)
+    GHashSetBase__TableType* entries = (GHashSetBase__TableType*)base->entries;  // src: GUESS (medium)
     if (entries) {
         // Mark every 0x30-byte entry's +0x10 slot as invalid (-2).
         u64 offset = 0;  // src: GUESS (medium)
-        unsigned long long count = entries->sizeMask + 1;  // src: GUESS (medium)
+        unsigned long long count = entries->SizeMask + 1;  // src: GUESS (medium)
         do {
             char* entryArray = (char*)base->entries;  // src: GUESS (medium)
             if (*(unsigned long long*)(entryArray + offset + 0x10) != 0xFFFFFFFFFFFFFFFEULL)
@@ -188,7 +173,7 @@ void GFxAmpViewStats::CollectTimingStats(long long param /* src: GUESS (low) */)
     unsigned long long slot;  // src: GUESS (low) cursor into the this+0x10 list
     unsigned long long count;  // src: GUESS (low) entry count of the this+0x10 list
     Struct_140de9a10_head* head;  // src: GUESS (medium) first element of the this+0x10 list
-    Struct_140de9a10_cur* cur;  // src: GUESS (low) current list element
+    GHashSetBase__TableType* cur;  // src: GUESS (low) current list element
     unsigned long long* entry;  // src: GUESS (low) walk pointer into the list entries
     Opaque_140de9a10_node* node;  // src: GUESS (medium) element of the this+0x38 table
     Struct_140de9a10_node_ptr* node_ptr;  // src: GUESS (medium) element of the this+0x38 table
@@ -227,8 +212,8 @@ void GFxAmpViewStats::CollectTimingStats(long long param /* src: GUESS (low) */)
         tail = &this->FunctionTimingMap;
     }
     while (tail) {
-        cur = (Struct_140de9a10_cur*)*tail;
-        if (!cur || (long long)slot > cur->sizeMask)
+        cur = (GHashSetBase__TableType*)*tail;
+        if (!cur || (long long)slot > ((long long)cur->SizeMask))
             break;
         GFxAmpViewStats_UpdateStats(this, *(void**)((long long)cur + 0x30 * slot + 0x28),
                       *(unsigned int*)((long long)cur + 0x30 * slot + 0x38), param);

@@ -1,6 +1,7 @@
 // name: GHashSetBase<GFxFontResource*>::Set  // src: GUESS (confidence: medium) (puts a font into the chained table or over the equal one)
 // Hash map find-or-insert (open addressing with chaining, 24-byte entries); resizes via sub_140e73250.
 #include <windows.h>
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140e6d1c0_tb_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -9,24 +10,6 @@ struct Struct_140e6d1c0_tb_el {
     unsigned long long nextInChain;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6d1c0_tb_el) == 0x18, "Struct_140e6d1c0_tb_el layout");
-}
-
-namespace {
-// Struct_140e6d1c0_tb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e6d1c0_tb {
-    unsigned long long entryCount;           // 00  src: GUESS (medium)
-    unsigned long long sizeMask;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e6d1c0_tb) == 0x10, "Struct_140e6d1c0_tb layout");
-}
-
-namespace {
-// Struct_140e6d1c0_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e6d1c0_t {
-    unsigned long long entryCount;           // 00  src: GUESS (medium)
-    unsigned long long sizeMask;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e6d1c0_t) == 0x10, "Struct_140e6d1c0_t layout");
 }
 
 namespace {
@@ -54,18 +37,18 @@ typedef unsigned long long u64;
 extern "C" void GHashSetBase_setRawCapacity_73250(void* table, u64 heapAddr, u64 count);  // 140e73250
 extern "C" u64 sub_140e6d1c0(u64* tableRef /* src: GUESS (low) */, u64 heapAddr /* src: GUESS (medium) */, u64* keyPtr /* src: GUESS (low) */) {
     u64 h = *keyPtr ^ (*keyPtr >> 6);
-    Struct_140e6d1c0_t* t = (Struct_140e6d1c0_t*)*tableRef;
+    GHashSetBase__TableType* t = (GHashSetBase__TableType*)*tableRef;
     if (t) {
-        u64 m = t->sizeMask;
-        if (5 * (u64)t->entryCount > 4 * m + 4)
+        u64 m = t->SizeMask;
+        if (5 * (u64)t->EntryCount > 4 * m + 4)
             GHashSetBase_setRawCapacity_73250(tableRef, heapAddr, 2 * m + 2);
     } else {
         GHashSetBase_setRawCapacity_73250(tableRef, heapAddr, 8);
     }
-    Struct_140e6d1c0_tb* tb = (Struct_140e6d1c0_tb*)*tableRef;
-    u64 idx = (u64)tb->sizeMask & h;
-    ++tb->entryCount;
-    tb = (Struct_140e6d1c0_tb*)*tableRef;
+    GHashSetBase__TableType* tb = (GHashSetBase__TableType*)*tableRef;
+    u64 idx = (u64)tb->SizeMask & h;
+    ++tb->EntryCount;
+    tb = (GHashSetBase__TableType*)*tableRef;
     Struct_140e6d1c0_e* e = (Struct_140e6d1c0_e*)((Struct_140e6d1c0_tb_el*)tb)[idx].unk00;
     u64 next = e->next;
     u64 result;
@@ -75,7 +58,7 @@ extern "C" u64 sub_140e6d1c0(u64* tableRef /* src: GUESS (low) */, u64 heapAddr 
     } else {
         u64 j = idx;
         do {
-            j = (u64)tb->sizeMask & (j + 1);
+            j = (u64)tb->SizeMask & (j + 1);
         } while (((Struct_140e6d1c0_tb_el*)tb)[j].nextInChain != 0xFFFFFFFFFFFFFFFEull);
         Struct_140e6d1c0_ne* ne = (Struct_140e6d1c0_ne*)((Struct_140e6d1c0_tb_el*)tb)[j].unk00;
         u64 hv = e->index;

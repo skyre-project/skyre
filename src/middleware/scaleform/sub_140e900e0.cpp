@@ -6,6 +6,7 @@
 // (sub_140e91320) whenever the current and next style pair differ; then handles the tail (sub_140e92900) and
 // pops the last record from the a1+0x250 table. Clears a3[5] and returns a3.
 #include "types/GTessellator__ScanChainType.h"
+#include "types/GTessellator__BaseLineType.h"
 #include "types/Struct_140e8fc30.h"
 
 namespace {
@@ -79,15 +80,6 @@ namespace {
 struct Struct_140e900e0_unk250_el {
     unsigned char baseLine[0x1C];  // 00  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_140e900e0_v86: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e900e0_v86 {
-    unsigned char _pad_0[0x10];
-    unsigned int firstEnd;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e900e0_v86) == 0x14, "Struct_140e900e0_v86 layout");
 }
 
 namespace {
@@ -439,7 +431,7 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
     unsigned long long cnt = self->BaseLines;
     char* last = (char*)&((Struct_140e900e0_unk250_el*)(((char**)self->baseLinePages)[((cnt - 1) >> 4)]))[((cnt - 1) & 0xf)];
     if (pendingStart == last) {
-        unsigned long long endIndex = ((Struct_140e900e0_v86*)pendingStart)->firstEnd;
+        unsigned long long endIndex = ((GTessellator__BaseLineType*)pendingStart)->firstChain;
         if (endIndex < self->PendingEnds)
             self->PendingEnds = endIndex;
         unsigned long long unk238 = self->BaseLines;

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Constructs a UGC-mods REST client at a1 from (url parts a3, shared handle a2, buffer a4); returns a1.
 #include "types/Struct_14134b2f0.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -14,15 +15,6 @@ struct Struct_14134c8b0_v7 {
     unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14134c8b0_v7) == 0x28, "Struct_14134c8b0_v7 layout");
-}
-
-namespace {
-// Struct_14134c8b0_rcp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14134c8b0_rcp {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14134c8b0_rcp) == 0xC, "Struct_14134c8b0_rcp layout");
 }
 
 struct Client;
@@ -95,10 +87,10 @@ extern "C" char* sub_14134c8b0(Struct_14134b2f0* self, unsigned long long* pair 
 
     copy[0] = 0;
     copy[1] = 0;
-    Struct_14134c8b0_rcp* rcp = (Struct_14134c8b0_rcp*)pair[1];
+    CountedObject* rcp = (CountedObject*)pair[1];
     if (rcp)
         _InterlockedIncrement((volatile long*)&rcp->refCount);
-    rcp = (Struct_14134c8b0_rcp*)pair[1];
+    rcp = (CountedObject*)pair[1];
     copy[0] = pair[0];
     copy[1] = (unsigned long long)rcp;
     SP tmp;

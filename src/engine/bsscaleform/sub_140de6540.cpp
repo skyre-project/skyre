@@ -1,6 +1,7 @@
 // name: GHashSet::Insert  // src: GUESS (confidence: medium) (open-addressed bucket insert with linear probing, relocating foreign occupants, refcounting value, c)
 // Open-addressed hash-table insert/replace (0x20-byte nodes, chained via +0x10, key +0x20, value +0x28).
 #include <windows.h>
+#include "types/GHashSetBase__TableType.h"
 namespace {
 // Struct_140de6540_node: the fields this code uses; src: SHAPE (class not known)
 struct Struct_140de6540_node {
@@ -50,14 +51,6 @@ struct Struct_140de6540_freeNode {
 };
 }
 
-namespace {
-// Struct_140de6540_nodes: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140de6540_nodes {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140de6540_nodes) == 0x10, "Struct_140de6540_nodes layout");
-}
 typedef unsigned long long u64;
 extern "C" unsigned long long sub_140de8280(void*, long long);
 extern "C" unsigned long long* sub_140de7040(void* dst, void* src);
@@ -73,7 +66,7 @@ extern "C" u64 sub_140de6540(u64* table /* src: GUESS (medium) */, u64 lockArg /
     u64 next;  // src: GUESS (low)
     sub_140de8280(table, lockArg);
     nodes = *table;
-    home = ((Struct_140de6540_nodes*)nodes)->sizeMask & hash;  // mask the hash into the bucket range
+    home = ((GHashSetBase__TableType*)nodes)->SizeMask & hash;  // mask the hash into the bucket range
     ++*(u64*)nodes;  // element count
     nodes = *table;
     homeNode = (u64*)&((Struct_140de6540_nodes_el*)nodes)[home];
@@ -92,7 +85,7 @@ extern "C" u64 sub_140de6540(u64* table /* src: GUESS (medium) */, u64 lockArg /
         // find a free slot by linear probing
         freeSlot = home;
         do
-            freeSlot = ((Struct_140de6540_nodes*)nodes)->sizeMask & (freeSlot + 1);
+            freeSlot = ((GHashSetBase__TableType*)nodes)->SizeMask & (freeSlot + 1);
         while (((Struct_140de6540_node*)nodes)[freeSlot].chainNext != 0xFFFFFFFFFFFFFFFEull);
         occupantHome = ((Struct_140de6540_homeNode*)homeNode)->homeBucket;
         freeNode = (u64*)&((Struct_140de6540_nodes_el*)nodes)[freeSlot];

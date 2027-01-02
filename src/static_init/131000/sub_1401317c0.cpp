@@ -1,15 +1,8 @@
 // name: CleanupStaticArrayEntries  // src: GUESS (confidence: low) (loops over 0x40-byte slots, virtual-deletes the pointer at +0x38 and nulls it; no callers named)
 // sub_1401317c0 (SkyrimSE.exe 1.7.104.0): vdel over [first,last), stride 0x40, zeroing each slot
 #include <stddef.h>
+#include "types/std__function.h"
 
-namespace {
-// Struct_1401317c0_first: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401317c0_first {
-    unsigned char _pad_0[0x38];
-    char* target;                        // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401317c0_first) == 0x40, "Struct_1401317c0_first layout");
-}
 extern "C" {
 void* memcpy(void* d, const void* s, size_t n);
 void* memmove(void* d, const void* s, size_t n);
@@ -35,9 +28,9 @@ static inline void msvc_free_block(char* p, size_t n) {
     operator_delete_sized(q, n);
 }
 
-extern "C" void sub_1401317c0(void* unused, Struct_1401317c0_first* first, char* last) {
+extern "C" void sub_1401317c0(void* unused, std__function* first, char* last) {
     for (; (char*)first != last; ++first) {
-        char* o = first->target;
-        if (o) { vdel(o, o != (char*)first); *(void**)&first->target = 0; }
+        char* o = (char *)first->impl;
+        if (o) { vdel(o, o != (char*)first); *(void**)&first->impl = 0; }
     }
 }

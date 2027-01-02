@@ -2,6 +2,7 @@
 // Layout: types/ActorMover.h
 #include "mem_context.h"
 #include "types/IMovementSetGoal.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/IMovementSetState.h"
 #include "types/IMovementQueryPathingState.h"
@@ -27,14 +28,6 @@
 #include "types/Character.h"
 #include "types/TESObjectCELL.h"
 #include "types/BSPathingLocation.h"
-
-namespace {
-// Struct_140791750_x: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140791750_x {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140790830_NiHold_obj: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -85,9 +78,6 @@ struct Struct_140790ef0_rawObj {
 };
 static_assert(sizeof(Struct_140790ef0_rawObj) == 0x88, "Struct_140790ef0_rawObj layout");
 }
-
-// Opaque_140790830_q: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140790830_q;
 
 namespace {
 // Struct_140790830_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -271,8 +261,8 @@ __int64 ActorMover::SendPositionRequest(float* pos /* src: GUESS (medium) */, fl
         holder = heldRef;
     }
     if (holder) {
-        Opaque_140790830_q* q = (Opaque_140790830_q*)holder;
-        result = (IMovementSetState*)(long long)((IMovementControllerRegisterInterface*)q)->GetInterface_3((void*)IMovementSetState_TypeString);
+        IMovementControllerRegisterInterface* q = (IMovementControllerRegisterInterface*)holder;
+        result = (IMovementSetState*)(long long)q->GetInterface_3((void*)IMovementSetState_TypeString);
         unusedResult = (__int64)result;
         if (result) {
             int actorFlags = (int)this->actor->actorState1.lifeState & 0x1c0000;  // src: GUESS (medium)
@@ -383,7 +373,7 @@ unsigned char ActorMover::DidPathingFail() {
     struct RefRelease {
         char* o;  // src: GUESS (medium) (refcounted object to release)
         ~RefRelease() {
-            if (o && _InterlockedExchangeAdd((volatile long*)&((Struct_140791750_x*)o)->refCount[0], -1) == 1)
+            if (o && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)o)->refCount)[0], -1) == 1)
                 ((PolymorphicObject*)o)->DeletingDtor(1);
         }
     };

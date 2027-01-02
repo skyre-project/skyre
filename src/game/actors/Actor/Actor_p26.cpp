@@ -23,14 +23,6 @@ struct Struct_140677370_DAT_143230778 {
 };
 static_assert(sizeof(Struct_140677370_DAT_143230778) == 0xBED, "Struct_140677370_DAT_143230778 layout");
 }
-namespace {
-// Struct_140677370_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140677370_ref {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140677370_ref) == 0x2C, "Struct_140677370_ref layout");
-}
 typedef long long (*VF)(...);
 extern "C" long long TESWorldSpace_GetCellFromWorldCoord(long long, long long);  // 14030e8d0
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR*, long long);  // 1402f0ef0
@@ -114,7 +106,7 @@ unsigned Actor::WarpTo(ptrdiff_t pos /* src: GUESS (medium) */, float heading /*
         ev.newLoc = newWorldspace;
         BSTEventSource_Notify_fabd0(lv + 0x108, (long long**)&ev);
         if (ev.ref != 0) {
-            int o = _InterlockedExchangeAdd((long*)&((Struct_140677370_ref*)ev.ref)->refCount, -1);
+            int o = _InterlockedExchangeAdd((long*)&((TESObjectREFR*)ev.ref)->_refCount, -1);
             if (((unsigned)(o - 1) & 0x3ff) == 0)
                 ((VF)((const IMovementSetStaticAvoider_vtbl*)(ev.ref[4]))->ResetErrorTracker)(ev.ref + 4);  // class: GUESS (confidence: medium) (read, not recorded)
         }

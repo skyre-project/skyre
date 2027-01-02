@@ -3,6 +3,7 @@
 #include "procedure_creator.h"
 #include "mem_context.h"
 #include "types/BGSProcessContext.h"
+#include "engine_views.h"
 #include "types/IAIWorldLocation.h"
 #include "polymorphic_object.h"
 #include "types/BGSAIWorldLocationPointRadius.h"
@@ -41,16 +42,6 @@ struct Struct_140477f70_arContext {
     unsigned char _pad_0[0x8];
     void* execState;  // 08  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140477d50_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140477d50_oldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140477d50_oldRef) == 0x10, "Struct_140477d50_oldRef layout");
 }
 
 namespace {
@@ -443,7 +434,7 @@ void BGSProcedureOrbit::InitActorLocation(Struct_140477d50* arContext /* name sr
             pathData->shouldStartFlight = 1;
         actor->MoveRefToNewSpace((long long*)moveFrom, (long long*)moveTo);
         // drop the held reference in pathData[2] (refcount release)
-        Struct_140477d50_oldRef* oldRef = (Struct_140477d50_oldRef*)pathData->ref;  // src: GUESS (medium)
+        CountedObject* oldRef = (CountedObject*)pathData->ref;  // src: GUESS (medium)
         if (oldRef) {
             pathData->ref = 0;
             if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)

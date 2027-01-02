@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/NiNode.h"
+#include "engine_views.h"
 #include "types/NiAVObject.h"
 #include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
@@ -23,24 +24,6 @@
 #include "new_object.h"
 
 MADE_BY(NiMeshPSysData, 0xD0, 140fa3b50);
-
-namespace {
-// Struct_140fa34f0_meshToRelease: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fa34f0_meshToRelease {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fa34f0_meshToRelease) == 0x10, "Struct_140fa34f0_meshToRelease layout");
-}
-
-namespace {
-// Struct_140fa34f0_meshAtIndex: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fa34f0_meshAtIndex {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fa34f0_meshAtIndex) == 0xC, "Struct_140fa34f0_meshAtIndex layout");
-}
 
 namespace {
 // Struct_140fa3b50_embedded: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -541,7 +524,7 @@ long long NiMeshPSysData::RemoveParticle_140fa34f0(unsigned short index /* src: 
     unsigned short lastIndex = this->active - 1;  // src: GUESS (medium) numVertices - 1
     unsigned short particleFlags = *(unsigned short*)((char*)this->particleInfo + ((unsigned long long)index << 5) + 0x18);  // src: GUESS (low) u16 at NiParticleInfo + index*32 + 0x18
     s->RemoveParticle_140fab3c0(index);
-    Struct_140fa34f0_meshAtIndex* meshAtIndex = 0;  // src: GUESS (medium) mesh returned for index
+    CountedObject* meshAtIndex = 0;  // src: GUESS (medium) mesh returned for index
     if (index == lastIndex) {
         char* particleMeshesObj = (char*)this->particleMeshes;  // src: GUESS (medium) particle mesh container
         ((void (*)(void*, unsigned short, void*))(*(const NiNode_vtbl**)particleMeshesObj)->DetachChildAt1)(particleMeshesObj, lastIndex, &meshAtIndex);
@@ -580,7 +563,7 @@ long long NiMeshPSysData::RemoveParticle_140fa34f0(unsigned short index /* src: 
         _InterlockedIncrement((volatile long*)&meshAtIndex->refCount);
     meshArg = meshCopy;
     long long ret = NiMeshPSysData_ReturnMeshToPool(s, particleFlags, &meshArg);  // src: GUESS (low) forwarded result
-    Struct_140fa34f0_meshToRelease* meshToRelease = (Struct_140fa34f0_meshToRelease*)meshAtIndex;  // src: GUESS (low) final release target
+    CountedObject* meshToRelease = meshAtIndex;  // src: GUESS (low) final release target
     if (meshAtIndex) {
         if (_InterlockedExchangeAdd((volatile long*)&meshToRelease->refCount, -1) == 1)
             return ((long long (*)(void*))(*(const NiRefObject_vtbl**)meshToRelease)->DeleteThis)(meshToRelease);

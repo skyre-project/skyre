@@ -4,6 +4,7 @@
 // leaf the sweep reaches goes to the collector, which returns the fraction the sweep may still go; without a collector
 // the leaves' user data are written out, up to `maxLeaves`. Returns the number of leaves reached.
 #include "havok_simd.h"
+#include "types/hkpBroadPhase__hkpCastAabbInput.h"
 #include "global_names.h"  // global names
 
 using namespace hksimd;
@@ -34,12 +35,6 @@ struct Struct_141139950_tree {
 };
 static_assert(sizeof(Struct_141139950_tree) == 0x80, "Struct_141139950_tree layout");
 
-struct Struct_141139950_cast {  // the sweep
-    __m128 from;                        // 00
-    __m128 to;                          // 10
-    __m128 halfExtents;                 // 20
-};
-static_assert(sizeof(Struct_141139950_cast) == 0x30, "Struct_141139950_cast layout");
 
 struct Struct_141139950_collector {
     virtual void vf0();
@@ -64,7 +59,7 @@ extern "C" __m128 DAT_141829440;  // the whole sweep (fraction 1)
 extern "C" const Node* hkAabbTreeNodeManager_getNode_Aabb16_35e30(const void* nodes, unsigned int index);  // 141135e30: the node with that index
 
 extern "C" int sub_141139950(const Struct_141139950_tree* tree /* src: GUESS (high) */, const void* unused /* src: GUESS (high) unused */,
-                             const Struct_141139950_cast* cast /* src: GUESS (high) */, Struct_141139950_collector* collector /* src: GUESS (high) */,
+                             const hkpBroadPhase__hkpCastAabbInput* cast /* src: GUESS (high) */, Struct_141139950_collector* collector /* src: GUESS (high) */,
                              float radius /* src: GUESS (medium) */, unsigned long long* leavesOut /* src: GUESS (medium) */, int maxLeaves /* src: GUESS (medium) */) {
     if (!tree)
         return 0;
@@ -74,9 +69,9 @@ extern "C" int sub_141139950(const Struct_141139950_tree* tree /* src: GUESS (hi
 
     int numLeaves = 0;
     __m128 earlyOut = kVec4_1;
-    const __m128 from = cast->from;
-    const __m128 direction = _mm_sub_ps(cast->to, from);
-    const __m128 grow = _mm_add_ps(_mm_set1_ps(radius), cast->halfExtents);
+    const __m128 from = (*(__m128*)&cast->from);
+    const __m128 direction = _mm_sub_ps((*(__m128*)&cast->to), from);
+    const __m128 grow = _mm_add_ps(_mm_set1_ps(radius), (*(__m128*)&cast->halfExtents));
     const __m128 flat = _mm_cmpeq_ps(kVec4_Zero_copy2, direction);
     const __m128 divisor = WithW(_mm_or_ps(_mm_and_ps(flat, kVec4_1_copy3), _mm_andnot_ps(flat, direction)), kVec4_1_copy3);
     const __m128 inverse = _mm_or_ps(_mm_andnot_ps(flat, FastReciprocal(divisor)), _mm_and_ps(flat, kVec4_HugeInverseOfZero));

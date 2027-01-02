@@ -3,6 +3,7 @@
 // are put into world space, and for every sphere whose gap to the triangle is below the two radii plus the tolerance a
 // contact point goes to the collector.
 #include "types/hkpMultiSphereTriangleAgent.h"
+#include "types/hkpMultiSphereShape.h"
 #include "havok_simd.h"
 #include "havok_timer.h"
 #include "types/hkpCdBody.h"
@@ -13,13 +14,6 @@ using namespace hksimd;
 namespace {
 const int kMaxSpheres = 8;  // src: HAVOK_SDK (hkpMultiSphereShape::MAX_SPHERES)
 
-struct Struct_140c87b90_multiSphere {  // hkpMultiSphereShape
-    unsigned char _pad_0[0x20];
-    int numSpheres;  // 20
-    unsigned char _pad_24[0xC];
-    clib::hkVector4f spheres[kMaxSpheres];  // 30 centre, w: radius
-};
-static_assert(sizeof(Struct_140c87b90_multiSphere) == 0xB0, "Struct_140c87b90_multiSphere layout");
 
 struct Struct_140c87b90_triangleShape {  // hkpTriangleShape
     unsigned char _pad_0[0x20];
@@ -53,7 +47,7 @@ extern "C" void sub_140c87b90(hkpMultiSphereTriangleAgent* self /* src: GUESS (h
                               const Struct_140c87b90_input* input /* src: GUESS (high) */, Struct_140c87b90_collector* collector /* src: GUESS (high) */) {
     havok::TimerScope timer("TtMultiSphereTriangle");
     const Struct_140c87b90_triangleShape* triangle = (const Struct_140c87b90_triangleShape*)bodyB->shape;
-    const Struct_140c87b90_multiSphere* multiSphere = (const Struct_140c87b90_multiSphere*)bodyA->shape;
+    const hkpMultiSphereShape* multiSphere = (const hkpMultiSphereShape*)bodyA->shape;
 
     const clib::hkTransformf& transformB = *(const clib::hkTransformf*)bodyB->motion;
     __m128 vertices[3];

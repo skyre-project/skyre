@@ -3,6 +3,7 @@
 // (+0x10 key link, +0x18 chain head, +0x20 value variant {ctor sub_140cfe4b0; tag +0x28, ref ptr +0x30}),
 // growing through sub_140d84030 when the load factor is exceeded. Returns the stored ref (or helper result).
 #include "types/Struct_140d7a9d0.h"
+#include "types/GHashSetBase__TableType.h"
 #include "skd_ints.h"
 
 namespace {
@@ -12,15 +13,6 @@ struct Struct_140d7a9d0_entries_el {
     long long chainNext;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];        // 18
 };
-}
-
-namespace {
-// Struct_140d7a9d0_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d7a9d0_entries_2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d7a9d0_entries_2) == 0x10, "Struct_140d7a9d0_entries_2 layout");
 }
 
 namespace {
@@ -138,7 +130,7 @@ L6:
     } else {
         unsigned long long probe = bucket;  // src: GUESS (medium)
         do
-            probe = ((Struct_140d7a9d0_entries_2*)entries)->sizeMask & (probe + 1);
+            probe = ((GHashSetBase__TableType*)entries)->SizeMask & (probe + 1);
         while (((Struct_140d7a9d0_entries_el*)entries)[probe].chainNext != -2);
         Struct_140d7a9d0_otherSlot* otherSlot = (Struct_140d7a9d0_otherSlot*)&((Struct_140d7a9d0_entries_el*)entries)[probe];  // src: GUESS (medium)
         long long homeBucket = slot->homeBucket;  // src: GUESS (medium)

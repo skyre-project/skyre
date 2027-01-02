@@ -2,6 +2,7 @@
 // Clears the entry array at this+0x28: releases refcounted entries, frees 0x30-byte blocks, frees the array, resets counts.
 #include "polymorphic_object.h"
 #include "types/Struct_140fca5c0.h"
+#include "types/_nested.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include <windows.h>
@@ -27,19 +28,6 @@ struct Struct_140fca5c0_ownerPtr {
 static_assert(sizeof(Struct_140fca5c0_ownerPtr) == 0x18, "Struct_140fca5c0_ownerPtr layout");
 }
 
-namespace {
-// Struct_140fca5c0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fca5c0_base {
-    unsigned char _pad_0[0xC];
-    int capacity;                          // 0C  src: GUESS (medium)
-    int freeCount;                          // 10  src: GUESS (medium)
-    int freeCursor;                          // 14  src: GUESS (low)
-    unsigned char _pad_18[0x10];
-    void* entries;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fca5c0_base) == 0x30, "Struct_140fca5c0_base layout");
-}
-
 extern "C" void EmptyFunction_cb460(long long, void*);  // 140fcb460
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BSResource_Deallocate_cae50(void* arr);  // 140fcae50
@@ -54,9 +42,9 @@ struct TailGuard {
 };
 }
 
-extern "C" void sub_140fca5c0(Struct_140fca5c0_base* self /* src: GUESS (medium) */) {
+extern "C" void sub_140fca5c0(clib::BSTScatterTable* self /* src: GUESS (medium) */) {
     TailGuard guard{(char*)self};  // src: GUESS (medium)
-    Struct_140fca5c0_base* base = self;  // src: GUESS (medium)
+    clib::BSTScatterTable* base = self;  // src: GUESS (medium)
     Struct_140fca5c0* entries = (Struct_140fca5c0*)base->entries;  // src: GUESS (medium) [retyped entries -> Struct_140fca5c0: GUESS (confidence: low), read off the code]
     int count;  // src: GUESS (medium)
     Struct_140fca5c0* arrayPtr;  // src: GUESS (medium)
@@ -101,8 +89,8 @@ extern "C" void sub_140fca5c0(Struct_140fca5c0_base* self /* src: GUESS (medium)
     }
     arrayPtr = entries;
 LABEL_19:
-    base->freeCount = count;
-    base->freeCursor = count;
+    base->free = count;
+    base->good = count;
     if (entries) {
         if (count) {
             long long* pair = (long long*)entries + 1;  // src: GUESS (medium)

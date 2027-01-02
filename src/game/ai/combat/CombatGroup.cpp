@@ -92,17 +92,10 @@ struct Struct_14081ce60_array_el {
 };
 }
 namespace {
-// Struct_14081ce60_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14081ce60_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-}
-namespace {
 // Struct_14081ce60_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081ce60_smartPtr {
     unsigned char _pad_0[0x20];
-    Struct_14081ce60_unk20* handleRefObject;      // 20  src: GUESS (low)
+    NiRefObject* handleRefObject;      // 20  src: GUESS (low)
     unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }

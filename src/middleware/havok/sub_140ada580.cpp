@@ -2,6 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ada580: builds the per-actor pose/anim node table from TLS-pool allocations.
 #include "types/hkMemoryRouter.h"
+#include "types/hkbCharacter.h"
+#include "types/hkaSkeleton.h"
+#include "types/hkaRagdollInstance.h"
 #include "types/Struct_140ada580.h"
 #include "types/Struct_140ad9980.h"
 #include <windows.h>
@@ -11,41 +14,9 @@
 #include "types/hkbContext.h"
 
 namespace {
-// Struct_140ada580_reloadedDriver: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ada580_reloadedDriver {
-    unsigned char _pad_0[0x40];
-    char* skeleton;  // 40  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140ada580_unk140_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ada580_unk140_b {
-    unsigned char _pad_0[0x20];
-    long long sharedEventQueue;  // 20  src: GUESS (low) (field of hkbContext)
-};
-}
-
-namespace {
-// Struct_140ada580_x40: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ada580_x40 {
-    unsigned char _pad_0[0x30];
-    int boneCount;  // 30  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140ada580_a0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ada580_a0_el {
     unsigned char unk00[0x10];  // 00
-};
-}
-
-namespace {
-// Struct_140ada580_offset: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ada580_offset {
-    unsigned char _pad_0[0x58];
-    char* behaviorGraph;  // 58  src: GUESS (medium)
 };
 }
 
@@ -195,18 +166,6 @@ struct Struct_140ada580_tl {
     unsigned long long unk20;           // 20
 };
 static_assert(sizeof(Struct_140ada580_tl) == 0x28, "Struct_140ada580_tl layout");
-}
-
-namespace {
-// Struct_140ada580_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ada580_v16 {
-    unsigned char _pad_0[0x50];
-    Struct_140ada580_v20* setup;        // 50  src: GUESS (low)
-    Struct_140ada580_v17* behaviorGraph;        // 58  src: GUESS (medium)
-    unsigned char _pad_60[0x8];
-    Struct_140ada580_v19* unk68;  // 68
-};
-static_assert(sizeof(Struct_140ada580_v16) == 0x70, "Struct_140ada580_v16 layout");
 }
 
 namespace {
@@ -378,8 +337,8 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
             long long scanOffset = 0;
             do {
                 long long unk20 = (long long)self->unk20;
-                Struct_140ada580_v16* scannedCharacter = (Struct_140ada580_v16*)*(char**)(unk20 + scanOffset);
-                Struct_140ada580_v17* unk58 = scannedCharacter->behaviorGraph;
+                hkbCharacter* scannedCharacter = (hkbCharacter*)*(char**)(unk20 + scanOffset);
+                Struct_140ada580_v17* unk58 = (Struct_140ada580_v17 *)scannedCharacter->behaviorGraph;
                 bool take = false;
                 if (unk58) {
                     Struct_140ada580_v18* unk50 = (Struct_140ada580_v18*)scannedCharacter->setup;
@@ -388,9 +347,9 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
                         if (w->unk98->unk38 == 0) {
                             take = true;
                         } else {
-                            Struct_140ada580_v19* unk68 = scannedCharacter->unk68;
+                            Struct_140ada580_v19* unk68 = (Struct_140ada580_v19 *)scannedCharacter->animationBindingSet;
                             if (!unk68) {
-                                Struct_140ada580_v20* setup = scannedCharacter->setup;
+                                Struct_140ada580_v20* setup = (Struct_140ada580_v20 *)scannedCharacter->setup;
                                 unk68 = (Struct_140ada580_v19*)(setup ? setup->unk38 : 0);
                             }
                             if (unk68->unk18) take = true;
@@ -444,7 +403,7 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
                                     (char*)self->unk130, 0);
                 ++contextIndex;
                 characterOffset += 8;
-                ((Struct_140ada580_unk140_b*)((char*)(*(char**)(self->workingData)) + contextOffset))->sharedEventQueue = (long long)self->sharedEventQueue;
+                ((hkbContext*)((char*)(*(char**)(self->workingData)) + contextOffset))->sharedEventQueue = (hkaDefaultAnimationControlMapperData *)(long long)self->sharedEventQueue;
                 contextOffset += 0x50;
                 liveCount = reloadedSize;
             } while (contextIndex < reloadedSize);
@@ -470,7 +429,7 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
                 if (ragdollDriver && hkbRagdollDriver_getRagdoll((char*)ragdollDriver)) {
                     long long reloadedDriver = activeCharacter->ragdollDriver;
                     if (reloadedDriver)
-                        numRagdollPoses = ((Struct_140ada580_x40*)(((Struct_140ada580_reloadedDriver*)(hkbRagdollDriver_getRagdoll((char*)reloadedDriver)))->skeleton))->boneCount;
+                        numRagdollPoses = ((hkaRagdollInstance*)(hkbRagdollDriver_getRagdoll((char*)reloadedDriver)))->skeleton->bones.size;
                     else
                         numRagdollPoses = 0;
                 } else {
@@ -502,7 +461,7 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
                 Struct_140ada580* unk140 = (Struct_140ada580*)self->workingData;
                 Struct_140ada580_v53* jobData = (Struct_140ada580_v53*)(jobOffset + (long long)unk140->unk10);
                 if (jobData) {
-                    Struct_140ada580_v54* unk40 = (Struct_140ada580_v54*)((Struct_140ada580_offset*)(*(long long*)(charList + offset)))->behaviorGraph;
+                    Struct_140ada580_v54* unk40 = (Struct_140ada580_v54*)((hkbCharacter*)(*(long long*)(charList + offset)))->behaviorGraph;
                     char* unk00 = (char*)((Struct_140ada580_unk08_el*)unk140->unk08)[jobIndex].unk00;
                     char* jobTable = (char*)((Struct_140ada580_unk00_el*)unk140->contexts)[jobIndex].unk00;
                     jobData->stackEntries = 0;

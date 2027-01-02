@@ -333,17 +333,6 @@ struct Struct_1401d56a0_refr {
 };
 static_assert(sizeof(Struct_1401d56a0_refr) == 0xF8, "Struct_1401d56a0_refr layout");
 }
-namespace {
-// Struct_1401d56a0_root: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401d56a0_root {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1401d56a0_root) == 0x128, "Struct_1401d56a0_root layout");
-}
 extern "C" char DAT_143337690[];
 extern "C" char DAT_143337678[];
 extern "C" unsigned char BGSDestructibleObjectForm_HideSmallDebris(Struct_1401d56a0_refr* refr);
@@ -885,15 +874,15 @@ unsigned char BGSDestructibleObjectForm::HideSmallDebris(void* refr__p) {
             }
         }
     }
-    Struct_1401d56a0_root* root = (Struct_1401d56a0_root*)((fn_t)((void**)refr->unk00)[3])(refr);  // src: GUESS (medium)
-    if (root == 0 || root->childCount == 0) {
+    NiNode* root = (NiNode*)((fn_t)((void**)refr->unk00)[3])(refr);  // src: GUESS (medium)
+    if (root == 0 || root->children.freeIdx == 0) {
         result = 0;
     } else {
-        unsigned long long remaining = root->childCount;  // src: GUESS (medium)
+        unsigned long long remaining = root->children.freeIdx;  // src: GUESS (medium)
         u64 offset = 0;  // src: GUESS (medium)
         do {
             // recurse into each child of root's child array
-            unsigned char childHit = BGSDestructibleObjectForm_HideSmallDebris((Struct_1401d56a0_refr*)(*(void***)((char*)root->children + offset)));  // src: GUESS (medium)
+            unsigned char childHit = BGSDestructibleObjectForm_HideSmallDebris((Struct_1401d56a0_refr*)(*(void***)((char*)root->children.data + offset)));  // src: GUESS (medium)
             offset += 8;
             if (childHit != 0) result = 1;
             remaining--;

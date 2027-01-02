@@ -2,6 +2,7 @@
 // Layout: types/Pathing.h
 #include "mem_context.h"
 #include "types/BSPathingLocation.h"
+#include "types/NavMeshArray.h"
 #include "types/TESObjectREFR.h"
 #include "module_tls.h"
 #include "types/BSHandleRefObject.h"
@@ -37,26 +38,6 @@ static_assert(sizeof(Struct_1404da980_entry) == 0x8, "Struct_1404da980_entry lay
 // Opaque_1411bae60_ctxRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411bae60_ctxRef;
 
-// Opaque_1404d6f20_cell: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404d6f20_cell;
-// Opaque_1404d6f20_navmeshes: an object the code only passes on, never accesses (what sub_1402bcd60 returns for a cell); src: SHAPE (opaque placeholder, class not known)
-struct Opaque_1404d6f20_navmeshes;
-
-// Opaque_1404d6fd0_cellNavMeshes: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404d6fd0_cellNavMeshes;
-
-// Opaque_1404d6fd0_navMeshes: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404d6fd0_navMeshes;
-
-namespace {
-// Struct_1404dbad0_cell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404dbad0_cell {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404dbad0_cell) == 0x18, "Struct_1404dbad0_cell layout");
-}
-
 namespace {
 // Struct_1404dad80_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404dad80_record {
@@ -76,7 +57,7 @@ struct Struct_1404dbad0_ref {
     unsigned char _pad_18[0x28];
     char cellFlags;  // 40  src: GUESS (medium)
     unsigned char _pad_41[0xE7];
-    Struct_1404dbad0_cell* worldSpace;  // 128  src: GUESS (low)
+    TESForm* worldSpace;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404dbad0_ref) == 0x130, "Struct_1404dbad0_ref layout");
 }
@@ -342,7 +323,7 @@ char Pathing::GetAllLoadedNavmeshes3(unsigned long long navmeshArg /* src: GUESS
     SKD_FN(1404d6f20);
     u64 argCopy = navmeshArg;  // copy whose address is passed to the dispatcher  // src: GUESS (medium)
     if (g_tes->interiorCell) {
-        Opaque_1404d6f20_navmeshes* obj = (Opaque_1404d6f20_navmeshes*)TESObjectCELL_GetNavMeshArray((char*)g_tes->interiorCell);  // src: GUESS (low)
+        NavMeshArray* obj = (NavMeshArray*)TESObjectCELL_GetNavMeshArray((char*)g_tes->interiorCell);  // src: GUESS (low)
         if (obj) {
             NavMeshArray_ForEachNonDeleted_ddc50(obj, &argCopy);
             return 1;
@@ -353,9 +334,9 @@ char Pathing::GetAllLoadedNavmeshes3(unsigned long long navmeshArg /* src: GUESS
             u64 byteOffset = 0;  // 8-byte stride into exteriorBuffer  // src: GUESS (medium)
             u64 remaining = count;  // src: GUESS (medium)
             do {
-                Opaque_1404d6f20_cell* cell = (Opaque_1404d6f20_cell*)*(char**)((char*)g_tes->exteriorBuffer + byteOffset);  // src: GUESS (low)
+                TESObjectCELL* cell = (TESObjectCELL*)*(char**)((char*)g_tes->exteriorBuffer + byteOffset);  // src: GUESS (low)
                 if (cell) {
-                    Opaque_1404d6f20_navmeshes* result = (Opaque_1404d6f20_navmeshes*)TESObjectCELL_GetNavMeshArray((char*)cell);  // src: GUESS (low)
+                    NavMeshArray* result = (NavMeshArray*)TESObjectCELL_GetNavMeshArray((char*)cell);  // src: GUESS (low)
                     if (result)
                         NavMeshArray_ForEachNonDeleted_ddc50(result, &argCopy);
                 }
@@ -374,7 +355,7 @@ char Pathing::GetAllLoadedNavmeshes2(long long retNavMeshes /* src: GUESS (mediu
     s64 retNavMeshesCopy = retNavMeshes;  // src: GUESS (medium)
     if (g_tes->interiorCell) {
         // an interior cell is loaded: only its navmeshes apply
-        Opaque_1404d6fd0_cellNavMeshes* cellNavMeshes = (Opaque_1404d6fd0_cellNavMeshes*)TESObjectCELL_GetNavMeshArray((char*)g_tes->interiorCell);  // src: GUESS (low)
+        NavMeshArray* cellNavMeshes = (NavMeshArray*)TESObjectCELL_GetNavMeshArray((char*)g_tes->interiorCell);  // src: GUESS (low)
         if (cellNavMeshes) {
             NavMeshArray_ForEachNonDeleted(cellNavMeshes, &retNavMeshesCopy);
             return 1;
@@ -387,7 +368,7 @@ char Pathing::GetAllLoadedNavmeshes2(long long retNavMeshes /* src: GUESS (mediu
             do {
                 TESObjectCELL* exteriorCell = *(TESObjectCELL**)((char*)g_tes->exteriorBuffer + offset);  // src: GUESS (medium)
                 if (exteriorCell) {
-                    Opaque_1404d6fd0_navMeshes* navMeshes = (Opaque_1404d6fd0_navMeshes*)TESObjectCELL_GetNavMeshArray((char*)exteriorCell);  // src: GUESS (low)
+                    NavMeshArray* navMeshes = (NavMeshArray*)TESObjectCELL_GetNavMeshArray((char*)exteriorCell);  // src: GUESS (low)
                     if (navMeshes)
                         NavMeshArray_ForEachNonDeleted(navMeshes, &retNavMeshesCopy);
                 }
@@ -609,7 +590,7 @@ BSEventNotifyControl Pathing::ProcessEvent(void* evt__p) {
             unsigned int cellKeyLow;
             unsigned int cellKeyHigh;
             uint64_t cellInfo /* name src: FO4_PDB */;
-            Struct_1404dbad0_cell* cell;
+            TESForm* cell;
             if ((ref->cellFlags & 1) != 0 || (cell = ref->worldSpace) == nullptr) {
                 cellKeyLow = 0;
                 *reinterpret_cast<unsigned int*>(&cellInfo) = 0;

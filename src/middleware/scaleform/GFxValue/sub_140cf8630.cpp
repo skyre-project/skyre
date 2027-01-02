@@ -3,17 +3,8 @@
 // object (vtbl+0x50) to materialise a default (type 0xa Value, kind 3) from the context first;
 // then masked-increment the new ref, drop the old one (decrement + notify) and store.
 #include "types/GASStringContext.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/GASObject.h"
-
-namespace {
-// Struct_140cf8630_old: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cf8630_old {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140cf8630_old) == 0x18, "Struct_140cf8630_old layout");
-}
 
 extern "C" void GASValue_dtor(void*);  // 140d0be30
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(void*);  // 140cf6c80
@@ -27,9 +18,9 @@ extern "C" void sub_140cf8630(GASObject* self, GASStringContext* ctx, GASObject*
         GASValue_dtor(v);
     }
     if (ref) ref->RefCount = (ref->RefCount + 1u) & 0x8fffffffu;
-    Struct_140cf8630_old* old = (Struct_140cf8630_old*)*(void**)&self->RefCount;
-    if (old != 0 && (old->refCount & 0x3ffffffu) != 0) {
-        old->refCount -= 1;
+    GRefCountBaseGC_323* old = (GRefCountBaseGC_323*)*(void**)&self->RefCount;
+    if (old != 0 && (old->RefCount & 0x3ffffffu) != 0) {
+        old->RefCount -= 1;
         GRefCountBaseGC_323_ReleaseInternal(old);
     }
     *(void**)&self->RefCount = ref;

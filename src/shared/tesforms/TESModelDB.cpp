@@ -2,6 +2,7 @@
 // Layout: types/TESModelDB.h
 #include "mem_context.h"
 #include "types/TESModelDB.h"
+#include "types/BSFixedString.h"
 #include "slot_call.h"
 #include "polymorphic_object.h"
 #include "types/Struct_14020ca20.h"
@@ -27,8 +28,6 @@ extern "C" const char str_1417f75e0[];
 extern "C" char* BSResource_PrepareName(void*, unsigned long long, const char*, const void*);
 extern "C" void* BSResource_ID_ctor(void*, const void*);
 extern "C" bool BSResource_IEntryDB_ExistsIn(void*, BSResource__ID*);
-// Opaque_1401d1670_ctorResult: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401d1670_ctorResult;
 struct MemoryManager;
 extern "C" void* BSFixedString_ctor_b0f90(void* outStr /* src: GUESS (medium) receives the fixed string */, const char* path /* src: GUESS (medium) source string */);
 extern "C" void BSFixedString_Release(void* str);
@@ -90,7 +89,7 @@ long long TESModelDB::InitSDM() {
             BSModelDB_BSModelProcessor_pInstance = (long long)alloc;
         *(char**)alloc = TESModelDB_TESProcessor_vftable;
     }
-    Opaque_1401d1670_ctorResult* ctorResult = (Opaque_1401d1670_ctorResult*)BSFixedString_ctor_b0f90(&allocBlock, str_MeshesMarkerErrorNIF);  // src: GUESS (low) return of the string ctor
+    BSFixedString* ctorResult = (BSFixedString*)BSFixedString_ctor_b0f90(&allocBlock, str_MeshesMarkerErrorNIF);  // src: GUESS (low) return of the string ctor
     BSFixedString_MoveAssign(BSModelDB_ErrorObjectName, ctorResult);
     BSFixedString_Release(&allocBlock);
     long long callResult = BSModelDB_InitSDM();  // src: GUESS (low) return value passed back to caller

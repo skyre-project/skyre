@@ -19,15 +19,6 @@ static_assert(sizeof(Struct_140a77130_other) == 0x98, "Struct_140a77130_other la
 }
 
 namespace {
-// Struct_140a77130_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140a77130_node {
-    void* file;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a77130_node) == 0x10, "Struct_140a77130_node layout");
-}
-
-namespace {
 // Struct_140a77130_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a77130_entry {
     void* fileName;  // 00  src: GUESS (medium)
@@ -120,15 +111,15 @@ extern "C" void sub_140a77130(clib::BSTArray<void>* plugins /* src: GUESS (mediu
         char flagAA;  // src: GUESS (low) inverse-state flag
         if (mod && (flagA9 = TESFile_GetChecked(mod), (unsigned char)TESFile_CheckMastersPresent(mod))) {
             char found = 0;  // src: GUESS (medium) set once mod is located in the list
-            Struct_140a77130_node* node = (Struct_140a77130_node*)&((TESDataHandler*)g_pTESDataHandler)->files.item;  // src: GUESS (medium) walk head of load-order list
+            clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)&((TESDataHandler*)g_pTESDataHandler)->files.item;  // src: GUESS (medium) walk head of load-order list
             do {
                 if (!node)
                     break;
-                if (node->file == (char*)mod)
+                if (node->item == (char*)mod)
                     found = 1;
                 else
                     ++loadIdx;
-                node = (Struct_140a77130_node*)node->next;
+                node = node->next;
             } while (!found);
             flagAA = 0;
         } else {

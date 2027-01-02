@@ -1,6 +1,7 @@
 // LocalMapRenderer: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LocalMapRenderer.h
 #include "types/LocalMapRenderer.h"
+#include "types/NiUpdateData.h"
 #include "types/NiNode.h"
 #include "types/TESWorldSpace.h"
 #include "types/TES.h"
@@ -16,8 +17,6 @@
 #include "types/LocalMapMenu__InputHandler.h"
 #include "types/LoadedAreaBound.h"
 #include "global_names.h"  // global names
-// Opaque_140248b60_nullArg: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140248b60_nullArg;
 struct Node;
 struct GridCellArray;
 struct MemoryManager;
@@ -92,7 +91,7 @@ void LocalMapRenderer::SetupFogOfWar() {
     unsigned inner;  // src: GUESS (low)
     unsigned i;  // src: GUESS (low)
     float savedX, t1, t2;  // src: GUESS (low)
-    Opaque_140248b60_nullArg* nullArg;  // src: GUESS (medium)
+    NiUpdateData* nullArg;  // src: GUESS (medium)
 
     node = (NiNode*)MemoryManager::Instance().Allocate(0x128, 0, false);
     if (node)

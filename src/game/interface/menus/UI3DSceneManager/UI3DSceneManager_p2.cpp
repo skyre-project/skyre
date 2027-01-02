@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with UI3DSceneManager.cpp.
 #include "mem_context.h"
 #include "types/ImageSpaceBaseData.h"
+#include "types/NiUpdateData.h"
 #include "types/NiNode.h"
 #include "types/UI3DSceneManager.h"
 #include <windows.h>
@@ -52,9 +53,6 @@ struct UI3DSceneManager;
 
 // Opaque_14098b120_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14098b120_arg;
-
-// Opaque_14098b120_zeroSlot: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14098b120_zeroSlot;
 
 namespace {
 // Struct_14098ad10_menuObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -473,7 +471,7 @@ void UI3DSceneManager::SetCameraLookAt(Opaque_14098b120_arg* arg /* src: GUESS (
         outStruct.f = 1.0f;
         outStruct.p = 0;
         NiCamera_LookAtWorldPoint(camera, arg, &outStruct);
-        Opaque_14098b120_zeroSlot* zeroSlot = 0;  // src: GUESS (medium) zeroed argument for NiAVObject::Update
+        NiUpdateData* zeroSlot = 0;  // src: GUESS (medium) zeroed argument for NiAVObject::Update
         NiAVObject_Update(this->camera, (NiUpdateData*)&zeroSlot);
     }
 }

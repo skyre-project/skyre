@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
+#include "types/NiParticleInfo.h"
 #include "types/NiPSysData.h"
 #include "types/NiPSysModifier.h"
 #include "types/NiPSysGrowFadeModifier.h"
@@ -19,18 +20,6 @@
 #include "global_names.h"  // global names
 #include "new_object.h"
 
-namespace {
-// Struct_140fb19b0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fb19b0_rec {
-    unsigned char _pad_0[0xC];
-    float age;                        // 0C  src: GUESS (low)
-    float lifeSpan;                        // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    unsigned short gen;  // 18  src: GUESS (low)
-    unsigned char _pad_1A[0x6];
-};
-static_assert(sizeof(Struct_140fb19b0_rec) == 0x20, "Struct_140fb19b0_rec layout");
-}
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char DAT_141a64dc8[];
@@ -165,8 +154,8 @@ char NiPSysGrowFadeModifier::Update(char* unused /* src: GUESS (low) */, char* p
     while (recIdx < ((NiPSysData*)particleData)->active) {
         size_t recIdx64 = recIdx;  // src: GUESS (medium)
         float growScale = 1.0f;  // src: GUESS (medium)
-        Struct_140fb19b0_rec* rec = (Struct_140fb19b0_rec*)((char *)((NiPSysData*)particleData)->particleInfo + (recIdx64 << 5));  // src: GUESS (medium)
-        unsigned short gen = rec->gen;  // src: GUESS (medium)
+        NiParticleInfo* rec = (NiParticleInfo*)((char *)((NiPSysData*)particleData)->particleInfo + (recIdx64 << 5));  // src: GUESS (medium)
+        unsigned short gen = rec->unk18;  // src: GUESS (medium)
         if (gen == this->growGeneration) {
             float age = rec->age;  // src: GUESS (medium)
             float growT = this->growTime;  // src: GUESS (medium)

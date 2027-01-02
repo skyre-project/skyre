@@ -21,15 +21,6 @@ static_assert(sizeof(Struct_1414c11e0_iterCur) == 0x18, "Struct_1414c11e0_iterCu
 }
 
 namespace {
-// Struct_1414c11e0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414c11e0_p {
-    unsigned char _pad_0[0x80];
-    unsigned int stackID;  // 80  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414c11e0_p) == 0x84, "Struct_1414c11e0_p layout");
-}
-
-namespace {
 // Struct_1414c11e0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c11e0_bucket {
     unsigned int stackID;  // 00  src: GUESS (medium)
@@ -304,7 +295,7 @@ extern "C" bool sub_1414c11e0(BSScript__Internal__VirtualMachine* vm /* src: GUE
             unsigned int j = 0;  // src: GUESS (medium)
             if (failedIds.s.size) {
                 unsigned int* pId = failedIds.s.data;  // src: GUESS (medium)
-                unsigned int targetId = ((Struct_1414c11e0_p*)sp.p)->stackID;  // src: GUESS (medium)
+                unsigned int targetId = ((BSScript__Stack*)sp.p)->stackID;  // src: GUESS (medium)
                 while (true) {
                     unsigned int curJ = j;  // src: GUESS (low)
                     if (foundIdx != 0xFFFFFFFF)

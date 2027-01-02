@@ -5,25 +5,8 @@
 // Returns 1, or 0 when reserving the larger buffer fails on the append path.
 #include "polymorphic_object.h"
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1404bf0f0_key: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1404bf0f0_key {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1404bf0f0_k: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404bf0f0_k {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404bf0f0_k) == 0x10, "Struct_1404bf0f0_k layout");
-}
 
 extern "C" void ReleaseRefEntryRange(void** entryArray, unsigned int start, unsigned int count);  // 1404c0800
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
@@ -46,9 +29,9 @@ __forceinline void assignElem(Elem* d, const Elem* s) {
     char* k = s->key;
     char* old = d->key;
     if (k != old) {
-        if (k) _InterlockedIncrement((volatile long*)&((Struct_1404bf0f0_key*)k)->refCount[0]);
+        if (k) _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)k)->refCount)[0]);
         d->key = k;
-        if (old && _InterlockedExchangeAdd((volatile long*)&((Struct_1404bf0f0_key*)old)->refCount[0], -1) == 1)
+        if (old && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)old)->refCount)[0], -1) == 1)
             ((PolymorphicObject*)old)->DeletingDtor(1);
     }
     d->tag = s->tag;
@@ -85,7 +68,7 @@ extern "C" unsigned char sub_1404bf0f0(clib::BSTArray<void>* src /* src: GUESS (
                 if (idx != 0xffffffffu) {
                     Elem* d = *(Elem**)dst + idx;
                     d->key = s->key;
-                    if (s->key) _InterlockedIncrement((volatile long*)&((Struct_1404bf0f0_key*)s->key)->refCount[0]);
+                    if (s->key) _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)s->key)->refCount)[0]);
                     d->tag = s->tag;
                 }
             }
@@ -145,7 +128,7 @@ extern "C" unsigned char sub_1404bf0f0(clib::BSTArray<void>* src /* src: GUESS (
     if (p && dst->size) {
         unsigned long long c = dst->size;
         do {
-            Struct_1404bf0f0_k* k = (Struct_1404bf0f0_k*)p->key;
+            CountedObject* k = (CountedObject*)p->key;
             if (k && _InterlockedExchangeAdd((volatile long*)&k->refCount, -1) == 1)
                 ((PolymorphicObject*)k)->DeletingDtor(1);
             ++p;

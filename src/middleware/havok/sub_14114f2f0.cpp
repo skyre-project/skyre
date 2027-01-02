@@ -1,6 +1,7 @@
 // name: hkgpMesh::simplifyEdges  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.250, 2 matched callees agree; declared int hkgpMesh::simplifyEdges(float))
 // sub_14114f2f0: merges coplanar/adjacent faces in a Havok mesh (hkGeometry/hkMesh) by iterating half-edge loops
 #include "types/hkgpMesh.h"
+#include "types/hkMemoryAllocator.h"
 #include <stdint.h>
 #include <new>
 #include "global_names.h"  // global names
@@ -35,15 +36,6 @@ struct Struct_14114f2f0_face {
     unsigned char _pad_0[0x54];
     int planeIndex;  // 54  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_14114f2f0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14114f2f0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14114f2f0_DAT_1420bce08) == 0x28, "Struct_14114f2f0_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -277,7 +269,7 @@ extern "C" unsigned int sub_14114f2f0(hkgpMesh* mesh /* src: GUESS (medium) */, 
 
                 arr.size = 0;
                 if (arr.capacityAndFlags >= 0) {
-                    (*(void (**)(void*, void*, unsigned int))((Struct_14114f2f0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                    (*(void (**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                         &hkContainerHeapAllocator_s_alloc, arr.data, (arr.capacityAndFlags & 0x3FFFFFFF) << 4);
                 }
             }

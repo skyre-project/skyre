@@ -35,24 +35,6 @@ struct Struct_14022b990_i {
 static_assert(sizeof(Struct_14022b990_i) == 0x10, "Struct_14022b990_i layout");
 }
 
-namespace {
-// Struct_14022b990_v29: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14022b990_v29 {
-    unsigned char _pad_0[0x8];
-    void* unk08;  // 08
-};
-static_assert(sizeof(Struct_14022b990_v29) == 0x10, "Struct_14022b990_v29 layout");
-}
-
-namespace {
-// Struct_14022b990_tail: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14022b990_tail {
-    void* list;                        // 00  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14022b990_tail) == 0x10, "Struct_14022b990_tail layout");
-}
-
 extern "C" long long BaseExtraList_GetExtraByType_0x6a(void*);  // 140171680
 extern "C" void ExtraDataList_SetExtraAmmo(char* self, long long ptr, int cnt);  // 140171690
 #include <stdint.h>
@@ -223,19 +205,19 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
             }
         }
         {
-            Struct_14022b990_tail* tail = (Struct_14022b990_tail*)self->entryList;
+            clib::BSSimpleList<void *>* tail = (clib::BSSimpleList<void *>*)self->entryList;
             if (entry) {
-                for (Struct_14022b990_i* i = (Struct_14022b990_i*)tail->next; i; i = i->next) tail = (Struct_14022b990_tail*)i;
-                if (tail->list) {
+                for (Struct_14022b990_i* i = (Struct_14022b990_i*)tail->next; i; i = i->next) tail = (clib::BSSimpleList<void *>*)i;
+                if (tail->item) {
                     void** n = (void**)mmAlloc(0x10);
                     if (n) {
                         n[0] = entry;
                         *(void**)&((InventoryEntryData*)n)->extraLists = 0;
-                        tail->next = n;
+                        tail->next = (clib::BSSimpleList<void *> *)n;
                     } else
                         tail->next = 0;
                 } else {
-                    tail->list = entry;
+                    tail->item = entry;
                 }
             }
         }
@@ -248,19 +230,19 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
         oldCount = prevCount;
         entry->countDelta = prevCount + count;
         if (!TESObjectREFR_GetRefPersists(ref)) {
-            Struct_14022b990_tail* dupScan = (Struct_14022b990_tail*)entry->extraLists;
+            clib::BSSimpleList<void *>* dupScan = (clib::BSSimpleList<void *>*)entry->extraLists;
             char canMerge = 1;
             bool dropNew = false;
             if (dupScan) {
                 for (;;) {
-                    Struct_14022b990_v29* candidateList = (Struct_14022b990_v29*)dupScan->list;
+                    ExtraDataList* candidateList = (ExtraDataList*)dupScan->item;
                     if (!candidateList) break;
                     if (!canMerge) {
                         dropNew = true;
                         break;
                     }
                     if (!extraList || ExtraDataList_CompareListForContainer(extraList, candidateList, 0) || ExtraDataList_CompareListForContainer(candidateList, extraList, 0)) {
-                        dupScan = (Struct_14022b990_tail*)dupScan->next;
+                        dupScan = dupScan->next;
                         if (!dupScan) break;
                         continue;
                     }
@@ -268,7 +250,7 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
                         unsigned short w = ExtraDataList_GetCount_648f0(candidateList) + (short)count;
                         ExtraDataList_SetCount(candidateList, w);
                     }
-                    if (!candidateList->unk08) {
+                    if (!candidateList->_extraData.data) {
                         void** head = (void**)entry->extraLists;
                         void** second = (void**)*(void**)&((InventoryEntryData*)head)->extraLists;
                         if (second || head[0]) {

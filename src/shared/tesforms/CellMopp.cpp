@@ -4,13 +4,6 @@
 #include "types/bhkSerializable.h"
 #include "types/CellMopp.h"
 namespace {
-// Struct_1403faed0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403faed0_entry {
-    void* rigidBody;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403faed0_entry) == 0x8, "Struct_1403faed0_entry layout");
-}
-namespace {
 // Struct_1403faed0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403faed0_node {
     unsigned char _pad_0[0x430];
@@ -35,8 +28,8 @@ void CellMopp::Remove() {
     unsigned int index = 0;  // src: GUESS (high) loop index over entries
     if ((unsigned short)index >= this->rigidBodyCount) return;
     do {
-        Struct_1403faed0_entry* entry = (Struct_1403faed0_entry*)((void**)this->rigidBodyEntries)[index];  // src: GUESS (high) current array element
-        if (entry) ((bhkSerializable*)entry)->RemoveFromCurrentWorld();  // vt[42] called on each non-null entry
+        bhkSerializable* entry = (bhkSerializable*)((void**)this->rigidBodyEntries)[index];  // src: GUESS (high) current array element
+        if (entry) entry->RemoveFromCurrentWorld();  // vt[42] called on each non-null entry
         ++index;
     } while ((unsigned short)index < this->rigidBodyCount);
 }

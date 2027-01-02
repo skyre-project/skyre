@@ -2,6 +2,7 @@
 // Layout: types/BSPortalGraphEntry.h
 #include "record_of.h"
 #include "types/NiRefObject.h"
+#include "types/BSTScatterTableEntry_64_64.h"
 #include <intrin.h>
 #include "types/BSPortalGraphEntry.h"
 #include <windows.h>
@@ -101,15 +102,6 @@ struct BSCompoundFrustum;
 namespace { struct Struct_140fd99a0_chainEnd; }
 // Opaque_140fd99a0_removedValue: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fd99a0_removedValue;
-namespace {
-// Struct_140fd99a0_chainEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fd99a0_chainEnd {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    void* removedValue;                        // 08  src: GUESS (low)
-    Struct_140fd99a0_chainEnd* next;   // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fd99a0_chainEnd) == 0x18, "Struct_140fd99a0_chainEnd layout");
-}
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 namespace {
@@ -416,17 +408,17 @@ void BSPortalGraphEntry::RemoveVisibilityFromMap(unsigned long long key /* src: 
         char* table = (char*)self->visibilityMap.entries;  // src: GUESS (medium) bucket array
         if (table) {
             unsigned int bucket = hash & (self->visibilityMap.capacity - 1);  // src: GUESS (medium) bucket index, mask is size-1
-            Struct_140fd99a0_chainEnd* node = (Struct_140fd99a0_chainEnd*)(table + (unsigned long long)bucket * 0x18);  // src: GUESS (medium) first node in bucket
+            BSTScatterTableEntry_64_64* node = (BSTScatterTableEntry_64_64*)(table + (unsigned long long)bucket * 0x18);  // src: GUESS (medium) first node in bucket
             if (node->next) {
-                Struct_140fd99a0_chainEnd* prev = 0;  // src: GUESS (medium) node before the current one
+                BSTScatterTableEntry_64_64* prev = 0;  // src: GUESS (medium) node before the current one
                 while (node->key != key) {
                     prev = node;
-                    node = node->next;
+                    node = (BSTScatterTableEntry_64_64 *)node->next;
                     if ((char*)node == (char*)self->visibilityMap.sentinel)
                         goto done;
                 }
-                removedValue = (Opaque_140fd99a0_removedValue*)node->removedValue;
-                Struct_140fd99a0_chainEnd* next = node->next;  // src: GUESS (medium) successor of the removed node
+                removedValue = (Opaque_140fd99a0_removedValue*)node->value;
+                BSTScatterTableEntry_64_64* next = (BSTScatterTableEntry_64_64 *)node->next;  // src: GUESS (medium) successor of the removed node
                 char* chainEnd = (char*)self->visibilityMap.sentinel;  // src: GUESS (medium) chain sentinel
                 if ((char*)next == chainEnd) {
                     if (prev)
@@ -436,10 +428,10 @@ void BSPortalGraphEntry::RemoveVisibilityFromMap(unsigned long long key /* src: 
                     node->next = 0;
                     if (next) {
                         _mm_storeu_si128((__m128i*)node, _mm_loadu_si128((__m128i*)next));
-                        node->next = next->next;
+                        node->next = (void *)(BSTScatterTableEntry_64_64 *)next->next;
                     } else {
                         node->key = 0;
-                        node->removedValue = 0;
+                        node->value = 0;
                         node->next = 0;
                         *_errno() = 0x16;
                         _invalid_parameter_noinfo();

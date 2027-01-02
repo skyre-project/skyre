@@ -65,14 +65,6 @@ extern "C" char str_141862410[];
 extern "C" unsigned DAT_14209cdb8;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
 // sub_1403ed000: if a3 != null, format "%08X_%u" (a3+0x14 & 0xFFFFFF, a1[0x10]) into a2 if a1[0x10] != 0, else copy "New Response".
-namespace {
-// Struct_1403ed000_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403ed000_form {
-    unsigned char _pad_0[0x14];
-    unsigned int formId;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403ed000_form) == 0x18, "Struct_1403ed000_form layout");
-}
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long cap, const char* src);
 extern "C" bool TESFile_TestRecordFlagsBit9(void* a);
 extern "C" char DAT_1417f5da0[];
@@ -286,11 +278,11 @@ void TESResponse::GetAudioQuestTopicCombined(void** apTopic /* name src: FO4_PDB
 void TESResponse::GetAudioFilename(char* dst /* src: GUESS (high) */, void* form__p) {
     SKD_FN(1403ed000);
     TESResponse* response /* src: GUESS (medium) */ = this;
-    Struct_1403ed000_form* form /* src: GUESS (medium) */ = (Struct_1403ed000_form*)form__p;
+    TESForm* form /* src: GUESS (medium) */ = (TESForm*)form__p;
     if (form) {
         unsigned int count = response->responseID;  // src: GUESS (medium)
         if (count)
-            crt_sprintf_s_18990(dst, 0x104, "%08X_%u", form->formId & 0xFFFFFF, count);
+            crt_sprintf_s_18990(dst, 0x104, "%08X_%u", form->formID & 0xFFFFFF, count);
         else
             strcpy_s(dst, 0x104, "New Response");
     }

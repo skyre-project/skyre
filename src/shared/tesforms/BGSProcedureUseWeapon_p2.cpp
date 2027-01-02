@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureUseWeapon.cpp.
 #include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
+#include "engine_views.h"
 #include "types/BGSAttackDataMap.h"
 #include "types/BGSLoadedReferenceCollection.h"
 #include "types/PackageTarget.h"
@@ -113,24 +114,6 @@ struct Struct_140491990_it_2 {
     unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140491990_it_2) == 0x18, "Struct_140491990_it_2 layout");
-}
-
-namespace {
-// Struct_140491990_item_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140491990_item_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140491990_item_2) == 0x10, "Struct_140491990_item_2 layout");
-}
-
-namespace {
-// Struct_140491990_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140491990_v {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140491990_v) == 0xC, "Struct_140491990_v layout");
 }
 
 namespace {
@@ -1069,7 +1052,7 @@ L10a6:
                     break;
                 Struct_140491990_item* item = 0;  // rbx / rsp+0x68
                 if (it) {
-                    Struct_140491990_v* v = (Struct_140491990_v*)it->element;
+                    CountedObject* v = (CountedObject*)it->element;
                     if (v) {
                         item = (Struct_140491990_item*)v;
                         _InterlockedIncrement((volatile long*)&v->refCount);
@@ -1100,7 +1083,7 @@ L10a6:
                     }
                     if (use) {
                         char* tmp = (char*)item;  // rbp-0x30
-                        _InterlockedIncrement((volatile long*)((Struct_140491990_item_2*)item)->refCount);
+                        _InterlockedIncrement((volatile long*)&((CountedObject*)item)->refCount);
                         Functor f;
                         f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                         f.arr = &arr;

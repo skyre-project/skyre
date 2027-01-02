@@ -1,6 +1,7 @@
 // name: Scaleform::GFx::GFx_ExportLoader  // src: FO4_PDB (?GFx_ExportLoader@GFx@Scaleform@@YAXPEAVLoadProcess@12@AEBUTagInfo@12@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.2, gap 5.8)
 // sub_140e0c540: GFx export loop (count, per-entry id/name resolve, refcount release).
 #include "types/GStringDH.h"
+#include "engine_views.h"
 #include "types/GFxStream.h"
 #include "types/GFxLoadProcess.h"
 #include <windows.h>
@@ -11,15 +12,6 @@
 #include "global_names.h"  // global names
 struct GFxMovieDataDef__LoadTaskData;
 struct GMemoryHeap;
-
-namespace {
-// Struct_140e0c540_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e0c540_node {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e0c540_node) == 0xC, "Struct_140e0c540_node layout");
-}
 
 namespace {
 // Struct_140e0c540_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -100,7 +92,7 @@ extern "C" void sub_140e0c540(GFxLoadProcess* self /* src: GUESS (medium) */) {
             }
             if (!val.type && val.ptr)
                 GFxResource_Release_07fb0(val.ptr);
-            Struct_140e0c540_node* node = (Struct_140e0c540_node*)(nodeRaw & 0xFFFFFFFFFFFFFFFCull);  // src: GUESS (medium)
+            CountedObject* node = (CountedObject*)(nodeRaw & 0xFFFFFFFFFFFFFFFCull);  // src: GUESS (medium)
             if (_InterlockedExchangeAdd((volatile long*)&node->refCount, -1) == 1)
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, node);
             --remaining;

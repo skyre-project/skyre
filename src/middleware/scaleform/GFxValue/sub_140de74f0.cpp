@@ -1,6 +1,7 @@
 // name: GHashSetBase<GStringLH_HashNode<unsigned long, GString::NoCaseHashFunctor>, GStringLH_HashNode<unsigned long, GString::NoCaseHashFunctor>::NodeHashF, GStringLH_HashNode<unsigned long, GString::NoCaseHashFunctor>::NodeAltHashF, GAllocatorLH<unsigned long, 2>, GHashsetCachedNodeEntry<GStringLH_HashNode<unsigned long, GString::NoCaseHashFunctor>, GStringLH_HashNode<unsigned long, GString::NoCaseHashFunctor>::NodeHashF> >::~GHashSetBase  // src: SCALEFORM_SDK (called from a matched function 0.744; declared GHashSetBase<GStringLH_HashNode<unsigned long,GString::NoCaseHashFunctor>,GStringLH_HashNode<unsigned long,GString::NoCaseHashFunctor>::NodeHashF,GStringLH_HashNode<unsigned long,GString::NoCaseHashFunctor>::NodeAltHashF,GAllocatorLH<unsigned long,2>,GHashsetCachedNodeEntry<GStringLH_HashNode<unsigned long,GString::NoCaseHashFunctor>,GStringLH_HashNode<unsigned long,GString::NoCaseHashFunctor>::NodeHashF> >::~GHashSetBase<GStringLH_HashNode<unsigned long,GString::NoCaseHashFunctor>,GStringLH_HashNode<unsigned long,GString::NoCaseHashFunctor>::NodeHashF,GStringLH_HashNode<unsigned long,GString::NoCaseHashFunctor>::NodeAltHashF,GAllocatorLH<unsigned long,2>,GHashsetCachedNodeEntry<GStringLH_HashNode<unsigned long,GString::NoCaseHashFunctor>,GStringLH_HashNode<unsigned long,GString::NoCaseHashFunctor>::NodeHashF> >(void))
 // Releases refcounted entries of a handle array, frees the block via allocator vtable +0x60, zeroes *a1.
 #include "types/GString__DataDesc.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GMemoryHeap.h"
 #include <windows.h>
 #include <intrin.h>
@@ -16,22 +17,13 @@ struct Struct_140de74f0_off {
 };
 }
 
-namespace {
-// Struct_140de74f0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140de74f0_result {
-    unsigned char _pad_0[0x8];
-    long long hashMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140de74f0_result) == 0x10, "Struct_140de74f0_result layout");
-}
-
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140de74f0(long long* tableRef /* src: GUESS (medium) */) {
-    Struct_140de74f0_result* result = (Struct_140de74f0_result*)*tableRef;
+    GHashSetBase__TableType* result = (GHashSetBase__TableType*)*tableRef;
     if (result) {
         long long off = 0;
-        long long n = result->hashMask + 1;
+        long long n = (long long)result->SizeMask + 1;
         do {
             long long base = *tableRef;
             if (((Struct_140de74f0_off*)((char*)off + base))->nextInChain != -0x2LL) {
@@ -46,7 +38,7 @@ extern "C" long long sub_140de74f0(long long* tableRef /* src: GUESS (medium) */
             --n;
         } while (n);
         void* mm = GMemory_pGlobalHeap;
-        result = (Struct_140de74f0_result*)((long long (*)(GMemoryHeap*, long long))((GMemoryHeap*)mm)->vtbl->Free)((GMemoryHeap*)mm, *tableRef);
+        result = (GHashSetBase__TableType*)((long long (*)(GMemoryHeap*, long long))((GMemoryHeap*)mm)->vtbl->Free)((GMemoryHeap*)mm, *tableRef);
         *tableRef = 0;
     }
     return (long long)result;

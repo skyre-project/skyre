@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dc51b0: per-actor slot-bitmask refresh; sets state 3 and stores 16-bit mask as double.
 #include "types/GASGlobalContext.h"
+#include "types/GFxMovieRoot.h"
+#include "engine_views.h"
 #include "types/GASValue.h"
 #include "types/GASEnvironment.h"
 #include "types/GFxASCharacter.h"
@@ -11,47 +13,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140dc51b0_movieRoot: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140dc51b0_movieRoot {
-    unsigned char _pad_0[0x2B4C];
-    unsigned char focusGroupIndexes;  // 2B4C  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140dc51b0_unk08_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dc51b0_unk08_el {
     unsigned char focusGroup[0x50];  // 00  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_140dc51b0_v7: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dc51b0_v7 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dc51b0_v7) == 0xC, "Struct_140dc51b0_v7 layout");
-}
-
-namespace {
-// Struct_140dc51b0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dc51b0_v13 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140dc51b0_v13) == 0x10, "Struct_140dc51b0_v13 layout");
-}
-
-namespace {
-// Struct_140dc51b0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dc51b0_v16 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140dc51b0_v16) == 0x10, "Struct_140dc51b0_v16 layout");
 }
 
 namespace {
@@ -83,20 +48,20 @@ extern "C" char sub_140dc51b0(GASFnCall* fnCall) {
             void* argumentSlot = GASFnCall_Arg((char*)fnCall, 0);
             void* searchedCharacter = GASValue_ToASCharacter((char*)argumentSlot, environment);
             if (searchedCharacter)
-                ++((Struct_140dc51b0_v7*)searchedCharacter)->refCount;
+                ++((GFxASCharacter*)searchedCharacter)->RefCount;
             unsigned short groupMask = 0;
             long long index = 0;
             int groupBit = 1;
             int remaining = 4;
             do {
                 char* movieRoot = ((char* (*)(char*))(void*)&GASEnvironment_GetMovieRoot)((char*)fnCall->Env);
-                Struct_140dc51b0_v13* focusedCharacter = 0;
-                void** focusedSlot = (void**)&((Struct_140dc51b0_unk08_el*)movieRoot)[(((Struct_140dc51b0_movieRoot*)((char*)movieRoot + index))->focusGroupIndexes + 0x7bLL)];
+                CountedObject* focusedCharacter = 0;
+                void** focusedSlot = (void**)&((Struct_140dc51b0_unk08_el*)movieRoot)[(((GFxMovieRoot*)((char*)movieRoot + index))->FocusGroupIndexes[0] + 0x7bLL)];
                 Struct_140dc51b0_v15* focusedProxy = (Struct_140dc51b0_v15*)*focusedSlot;
                 if (focusedProxy) {
-                    Struct_140dc51b0_v16* unk08 = (Struct_140dc51b0_v16*)focusedProxy->character;
+                    CountedObject* unk08 = (CountedObject*)focusedProxy->character;
                     if (unk08) {
-                        focusedCharacter = (Struct_140dc51b0_v13*)unk08;
+                        focusedCharacter = unk08;
                         focusedCharacter->refCount = ++unk08->refCount + 1;
                         GRefCountNTSImpl_Release(focusedCharacter);
                     } else {

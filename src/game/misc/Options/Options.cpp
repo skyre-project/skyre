@@ -14,15 +14,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1416042e0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1416042e0_unk00 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1416042e0_unk00) == 0x18, "Struct_1416042e0_unk00 layout");
-}
-
-namespace {
 // Struct_141604460_handler: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141604460_handler {
     unsigned char _pad_0[0x40];
@@ -34,7 +25,7 @@ static_assert(sizeof(Struct_141604460_handler) == 0x48, "Struct_141604460_handle
 namespace {
 // Struct_1416042e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1416042e0_entry {
-    Struct_1416042e0_unk00* unk00;      // 00
+    UI_bottomBar_vtbl* unk00;      // 00
     char isVisible;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x2F];
     long long childBegin;                    // 38  src: GUESS (medium)
@@ -266,7 +257,7 @@ unsigned long long Options::Update() {
     unsigned long long index;  // src: GUESS (medium)
     for (index = 0; index < (unsigned long long)((this->buttonsEnd - begin) >> 3); ++index) {
         Struct_1416042e0_entry* entry = (Struct_1416042e0_entry*)*(void**)(begin + 8 * index);  // src: GUESS (medium)
-        void (*visit)(void*) = *(void (**)(void*))(entry->unk00)->unk10;  // src: GUESS (low)
+        void (*visit)(void*) = *(void (**)(void*))&(entry->unk00)->vf2;  // src: GUESS (low)
         if (entry->unk00 == (void*)vtbl_141b59cc8) {
             // special-cased entry: only recurse into children when flag at +8 is set
             if (entry->isVisible) {
@@ -287,7 +278,7 @@ unsigned long long Options::Update() {
 
     UI_bottomBar* owner = (UI_bottomBar*)this->bottomBar;  // src: GUESS (low)
     unsigned long long ret = (*(unsigned long long*)owner);  // src: GUESS (medium)
-    unsigned long long (*tailFn)(void*) = *(unsigned long long (**)(void*))((Struct_1416042e0_unk00*)(*(unsigned long long*)owner))->unk10;  // src: GUESS (low)
+    unsigned long long (*tailFn)(void*) = *(unsigned long long (**)(void*))&((UI_bottomBar_vtbl*)(*(unsigned long long*)owner))->vf2;  // src: GUESS (low)
     if ((void*)(*(unsigned long long*)owner) != (void*)vtbl_141b59790)
         return tailFn(owner);  // src: GUESS (low)
     if (!owner->unk68) {

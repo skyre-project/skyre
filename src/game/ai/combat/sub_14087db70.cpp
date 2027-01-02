@@ -1,6 +1,7 @@
 // name: CombatBehaviorContextDodgeThreat::CheckShouldDodge  // src: LE_MAP (?CheckShouldDodge@CombatBehaviorContextDodgeThreat@@QAE_NXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 2.1 above the next one)
 // sub_14087db70: TLS-cached actor check; resolves a handle, runs predicates, and releases the handle ref.
 #include "types/NiRefObject.h"
+#include "types/CombatState.h"
 #include "types/CombatController.h"
 #include "types/CombatBehaviorController.h"
 #include "types/CombatBehaviorThread.h"
@@ -22,15 +23,6 @@ struct Struct_HandleRef_p {
 
 struct Actor;
 struct IMovementInterface;
-
-namespace {
-// Struct_14087db70_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14087db70_unk08 {
-    unsigned char _pad_0[0x68];
-    float unk68;  // 68
-};
-static_assert(sizeof(Struct_14087db70_unk08) == 0x6C, "Struct_14087db70_unk08 layout");
-}
 
 extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_14324430c;
@@ -68,7 +60,7 @@ extern "C" unsigned int sub_14087db70() {
     bool result = false;  // src: GUESS (medium)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
     CombatController* ctx = ((CombatBehaviorThread*)tls->currentThread)->controller->combatController;  // src: GUESS (low)
-    if (((Struct_14087db70_unk08 *)ctx->state)->unk68 == AITimer_fTimer) {
+    if (ctx->state->lastThreatListChangeTime == AITimer_fTimer) {
         HandleRef targetRef;  // src: GUESS (medium)
         char* resolved = 0;  // src: GUESS (medium)
         Actor* target;  // src: GUESS (medium) [retyped target -> Actor: GUESS (confidence: medium), read off the code]

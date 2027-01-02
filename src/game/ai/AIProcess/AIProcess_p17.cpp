@@ -6,6 +6,7 @@ struct TESObjectREFR;
 #include "polymorphic_object.h"
 #include "ref_release.h"
 #include "types/IMovementParameters.h"
+#include "engine_views.h"
 #include "types/ControlMap.h"
 #include "types/DialoguePackage.h"
 #include "types/MemoryManager.h"
@@ -92,30 +93,6 @@ struct Struct_p_p_3 {
 }
 
 namespace {
-// Struct_1406e9d90_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1406e9d90_p {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1406e9d90_heldRef_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1406e9d90_heldRef_b {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1406e9d90_acquiredRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1406e9d90_acquiredRef {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1406ff550_entryArray_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1406ff550_entryArray_el {
     unsigned int formID;                 // 00  src: GUESS (medium)
@@ -140,14 +117,6 @@ struct Struct_1407146e0_ret {
 }
 
 namespace {
-// Struct_1407221c0_newRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407221c0_newRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1406e9d90_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406e9d90_unk20 {
     unsigned char _pad_0[0x8];
@@ -157,40 +126,12 @@ static_assert(sizeof(Struct_1406e9d90_unk20) == 0x10, "Struct_1406e9d90_unk20 la
 }
 
 namespace {
-// Struct_1406eddf0_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406eddf0_old {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406eddf0_old) == 0x28, "Struct_1406eddf0_old layout");
-}
-
-namespace {
-// Struct_1406eddf0_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406eddf0_rc {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1406eddf0_rc) == 0x10, "Struct_1406eddf0_rc layout");
-}
-
-namespace {
 // Struct_1406e9d90_heldRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406e9d90_heldRef {
     unsigned char _pad_0[0x20];
     long long handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406e9d90_heldRef) == 0x28, "Struct_1406e9d90_heldRef layout");
-}
-
-namespace {
-// Struct_1406edb80_targetRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406edb80_targetRef {
-    unsigned char _pad_0[0x40];
-    char* baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406edb80_targetRef) == 0x48, "Struct_1406edb80_targetRef layout");
 }
 
 // TESObjectREFR in sub_1406eddf0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
@@ -211,32 +152,12 @@ static_assert(sizeof(Struct_1406f5b00_params) == 0x24, "Struct_1406f5b00_params 
 }
 
 namespace {
-// Struct_1406f5b00_existingParams: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406f5b00_existingParams {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406f5b00_existingParams) == 0xC, "Struct_1406f5b00_existingParams layout");
-}
-
-namespace {
 // Struct_140710480_pkgData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140710480_pkgData {
     unsigned char _pad_0[0x8];
     char* targetCriteria;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140710480_pkgData) == 0x10, "Struct_140710480_pkgData layout");
-}
-
-namespace {
-// Struct_140710480_tgtRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140710480_tgtRef {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-    unsigned char _pad_1B[0xD];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140710480_tgtRef) == 0x2C, "Struct_140710480_tgtRef layout");
 }
 
 namespace {
@@ -299,18 +220,6 @@ struct Struct_1407135d0_acquireObject {
     int type;  // 20  // src: FO4_PDB (confidence: medium) (ObjectstoAcquire::eType)
 };
 static_assert(sizeof(Struct_1407135d0_acquireObject) == 0x24, "Struct_1407135d0_acquireObject layout");
-}
-
-namespace {
-// Struct_1407182a0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407182a0_item {
-    unsigned char _pad_0[0x4];
-    unsigned int crimeType;                 // 04  src: GUESS (medium)
-    unsigned int crimeTargetHandle;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x34];
-    long long stolenFormId;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407182a0_item) == 0x48, "Struct_1407182a0_item layout");
 }
 
 namespace {
@@ -389,9 +298,6 @@ struct Opaque_1407121d0_cd2;
 // Opaque_1407121d0_old: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407121d0_old;
 
-// Opaque_1407121d0_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407121d0_owner;
-
 namespace {
 // Struct_1406eddf0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406eddf0_item {
@@ -401,26 +307,6 @@ struct Struct_1406eddf0_item {
     unsigned int crimeOwnerHandle;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406eddf0_item) == 0x10, "Struct_1406eddf0_item layout");
-}
-
-namespace {
-// Struct_140710480_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140710480_other {
-    unsigned char _pad_0[0x54];
-    float positionX;                        // 54  src: GUESS (medium)
-    float positionY;                        // 58  src: GUESS (medium)
-    float positionZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140710480_other) == 0x60, "Struct_140710480_other layout");
-}
-
-namespace {
-// Struct_1407121d0_x: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407121d0_x {
-    unsigned char _pad_0[0x14];
-    unsigned int formId;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407121d0_x) == 0x18, "Struct_1407121d0_x layout");
 }
 
 namespace {
@@ -1520,7 +1406,7 @@ long long AIProcess::ProcessGreet(Actor* actorRef /* src: GUESS (low) */, TESTop
         if (((TESObjectREFR*)playerRefAddr)->formType == '>')
             p = playerRefAddr;
         if (p != 0) {
-            _InterlockedExchangeAdd((long*)&((Struct_1406e9d90_p*)p)->refCount[0], 1);
+            _InterlockedExchangeAdd((long*)&((unsigned char*)&((TESObjectREFR*)p)->_refCount)[0], 1);
             retainedRef = p;
         }
     }
@@ -1550,7 +1436,7 @@ long long AIProcess::ProcessGreet(Actor* actorRef /* src: GUESS (low) */, TESTop
     ((VF)(*(const TESObjectREFR_vtbl**)(actorRef))->UpdateSoundCallBack)(actorRef);  // class: RECORDED (receiver seen in the original game)
 
     if (heldRef != 0) {
-        int newRefCount = _InterlockedExchangeAdd((long*)&((Struct_1406e9d90_heldRef_b*)heldRef)->refCount[0], -1);
+        int newRefCount = _InterlockedExchangeAdd((long*)&((unsigned char*)&((TESObjectREFR*)heldRef)->_refCount)[0], -1);
         acquiredRef = (Struct_1406e9d90_heldRef*)playerRefAddr;
         if (((unsigned)(newRefCount - 1) & 0x3ff) == 0) {
             ((VF)(*(const NiRefObject_vtbl**)((long long)&heldRef->handleRefObject))->DeleteThis)((long long)&heldRef->handleRefObject);  // this = refcount base (rcx)
@@ -1558,7 +1444,7 @@ long long AIProcess::ProcessGreet(Actor* actorRef /* src: GUESS (low) */, TESTop
         }
     }
     if (acquiredRef != 0) {
-        int newRefCount = _InterlockedExchangeAdd((long*)&((Struct_1406e9d90_acquiredRef*)acquiredRef)->refCount[0], -1);
+        int newRefCount = _InterlockedExchangeAdd((long*)&((unsigned char*)&((TESObjectREFR*)acquiredRef)->_refCount)[0], -1);
         if (((unsigned)(newRefCount - 1) & 0x3ff) == 0)
             ((VF)(*(const NiRefObject_vtbl**)((long long)&acquiredRef->handleRefObject))->DeleteThis)((long long)&acquiredRef->handleRefObject);
     }
@@ -1749,7 +1635,7 @@ void AIProcess::ProcessAcquire_Low(Actor* actor /* src: GUESS (medium) */) {
         TESPackage* pkg = this->currentPackage.package;  // src: GUESS (medium)
         PackageTarget* packTarg = pkg->packTarg;  // src: GUESS (medium)
         if (targetRef && (((unsigned char)(((char*)pkg)[0x24] - 8)) & 0xF7) == 0) {
-            char* baseForm = ((Struct_1406edb80_targetRef*)targetRef)->baseObject;  // src: GUESS (medium)
+            char* baseForm = (char *)((Actor*)targetRef)->data.objectReference;  // src: GUESS (medium)
             switch ((unsigned char)baseForm[0x1a]) {
             case 0x18:
             case 0x1c:
@@ -1852,15 +1738,15 @@ void AIProcess::ProcessAlarm_Low(Actor* actorArg /* src: GUESS (medium) */) {
                 if (refB.p && actor->IsHostileToActorWithThreshold((Actor*)refB.p, 0xff))
                     found = true;
             }
-            Struct_1406eddf0_old* old = (Struct_1406eddf0_old*)last.p;  // src: GUESS (medium)
+            TESObjectREFR* old = (TESObjectREFR*)last.p;  // src: GUESS (medium)
             if ((char*)old != refB.p) {
                 if (refB.p)
                     _InterlockedIncrement((volatile long*)(refB.p + 0x28));
                 last.p = refB.p;
                 if (old) {
-                    Struct_1406eddf0_rc* rc = (Struct_1406eddf0_rc*)&old->handleRefObject;  // src: GUESS (medium)
-                    if (((_InterlockedExchangeAdd((volatile long*)&rc->refCount, -1) - 1) & 0x3ff) == 0)
-                        ((NiRefObject*)rc)->DeleteThis();
+                    NiRefObject* rc = (NiRefObject*)&static_cast<BSHandleRefObject&>(*old);  // src: GUESS (medium)
+                    if (((_InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) - 1) & 0x3ff) == 0)
+                        rc->DeleteThis();
                 }
             }
             node = node->next;
@@ -2023,7 +1909,7 @@ void AIProcess::SetActorsAnimation(Actor* pathHandle /* src: GUESS (medium) */, 
     Struct_1406f5b00_follower* follower = 0;  // src: GUESS (medium)
     Actor_GetCurrentPathingRequest(path, (long long**)&follower);
     if (follower != 0) {
-        Struct_1406f5b00_existingParams* existingParams = (Struct_1406f5b00_existingParams*)follower->existingParams;  // src: GUESS (medium)
+        CountedObject* existingParams = (CountedObject*)follower->existingParams;  // src: GUESS (medium)
         bool allocNew = (existingParams == 0);  // src: GUESS (medium)
         if (!allocNew) {
             addref8((Struct_140528cd0*)existingParams);
@@ -2992,7 +2878,7 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
             }
             if (tgtSlot) {
                 unsigned h;  // src: GUESS (low) (handle)
-                if (tgtRef && (((Struct_140710480_tgtRef*)tgtRef)->refCount & 0x3FF) == 0)
+                if (tgtRef && (((TESObjectREFR*)tgtRef)->_refCount & 0x3FF) == 0)
                     h = BSUntypedPointerHandle_16_10_hNull;
                 else {
                     unsigned tmpH;  // src: GUESS (low) (handle)
@@ -3046,10 +2932,10 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
             unsigned t = PackageTarget_GetTargType(obj);  // src: GUESS (low) (object kind)
             if (t == 0 || t == 3) {
                 unsigned h = *(unsigned*)(((char* (*)(char* a1))AIProcess_GetActorPackage)((char*)this) + 0x18);  // src: GUESS (low) (handle)
-                Struct_1406edb80_targetRef* r = nullptr;  // src: GUESS (low) (resolved ref)
+                Actor* r = nullptr;  // src: GUESS (low) (resolved ref)
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, (char**)&r);
-                if (r && weapon != r->baseObject) {
-                    Equip((char*)actor, r->baseObject);
+                if (r && weapon != (char *)r->data.objectReference) {
+                    Equip((char*)actor, (char *)r->data.objectReference);
                     RefRelease((char*)r);
                     ret = true;
                     goto release_target;
@@ -3187,7 +3073,7 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
                 ok = this->AimAtTarget(actor, (TESObjectREFR*)tgtRef, 0, SettingF(Setting_fAIUseWeaponToleranceDegrees) * kFloat_0p01745329) != 0;
             if (ok) {
                 if (TESPackage_GetPackageSecondLocation((char*)pkg) && tgtRef) {
-                    char* tActor = ((Struct_140710480_tgtRef*)tgtRef)->formType == 0x3E ? tgtRef : nullptr;  // src: GUESS (medium) (target as actor)
+                    char* tActor = ((TESObjectREFR*)tgtRef)->formType == 0x3E ? tgtRef : nullptr;  // src: GUESS (medium) (target as actor)
                     if (!tActor) {
                         ok = false;
                         goto check_alive;
@@ -3199,7 +3085,7 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
                     float range = actor->GetDistanceSqFromReference((TESObjectREFR*)tgtRef, false, false);  // src: GUESS (medium) (line-of-fire range)
                     for (unsigned i = 0; i < ((ProcessLists*)ProcessLists_pInstance)->highActorHandles.size; ++i)  // src: GUESS (medium) (nearby actor index)
                     {
-                        Struct_140710480_other* other = nullptr;  // src: GUESS (medium) (nearby actor)
+                        TESObjectREFR* other = nullptr;  // src: GUESS (medium) (nearby actor)
                         BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)(((char*)((ProcessLists*)ProcessLists_pInstance)->highActorHandles.data) + 4ull * i), (char**)&other);
                         if (!other)
                             continue;
@@ -3208,9 +3094,9 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
                             continue;
                         }
                         float d[3];  // src: GUESS (low) (offset to other actor)
-                        d[0] = other->positionX - actor->data.location.x;
-                        d[1] = other->positionY - actor->data.location.y;
-                        d[2] = other->positionZ - actor->data.location.z;
+                        d[0] = other->data.location.x - actor->data.location.x;
+                        d[1] = other->data.location.y - actor->data.location.y;
+                        d[2] = other->data.location.z - actor->data.location.z;
                         float sq = d[1] * d[1] + d[0] * d[0] + d[2] * d[2];  // src: GUESS (low) (squared distance)
                         if (sq >= range) {
                             RefRelease((char*)other);
@@ -3280,7 +3166,7 @@ check_alive:
                 goto notify;
             }
             char* tActor = nullptr;  // src: GUESS (medium) (target as actor)
-            if (tgtRef && ((Struct_140710480_tgtRef*)tgtRef)->formType == 0x3E)
+            if (tgtRef && ((TESObjectREFR*)tgtRef)->formType == 0x3E)
                 tActor = tgtRef;
             if (tActor && (int)roll >= 0x28 && (Actor_GetAttackState(tActor) == 2 || Actor_GetAttackState(tActor) == 4)) {
                 ReturnFalse_9fa40((char*)actor, true);
@@ -3711,7 +3597,7 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
                     if ((fl >> 5) & 1) {
                         char tmp[8];
                         void* h = ExtraDataList_GetContainerReferenceHandle(&tgt->extraList, tmp);
-                        Opaque_1407121d0_owner* owner = nullptr;
+                        Actor* owner = nullptr;
                         BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)h, (char**)&owner);
                         if (!owner) {
                             pkg->SetNeverRun((long long)tgt, true);
@@ -3775,10 +3661,10 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
                 if (extra) {
                     char tmp[8];
                     void* h = ExtraDataList_GetContainerReferenceHandle(extra, tmp);
-                    Struct_1407121d0_x* x = nullptr;
+                    TESObjectREFR* x = nullptr;
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)h, (char**)&x);
                     if (x) {
-                        formId = x->formId;
+                        formId = x->formID;
                         ReleaseRef_1407121d0((char*)x);
                     }
                 }
@@ -4528,7 +4414,7 @@ void AIProcess::ProcessTakeBackItem_High(Actor* actor /* src: GUESS (medium) */)
 
     if (self_->high->takeBackTimer <= 0.0f) {
         for (ListNode_1407182a0* node = (ListNode_1407182a0*)ExtraDataList_GetPlayerCrimeList(&actor->extraList); node; node = node->next) {
-            Struct_1407182a0_item* item = (Struct_1407182a0_item*)node->val;
+            Crime* item = (Crime*)node->val;
             if (!item) {
                 break;
             }
@@ -4591,7 +4477,7 @@ void AIProcess::ProcessTakeBackItem_High(Actor* actor /* src: GUESS (medium) */)
 
     ListNode_1407182a0* list = (ListNode_1407182a0*)ExtraDataList_GetPlayerCrimeList(&actor->extraList);
     while (list) {
-        Struct_1407182a0_item* item = (Struct_1407182a0_item*)list->val;
+        Crime* item = (Crime*)list->val;
         if (!item) {
             break;
         }
@@ -4600,7 +4486,7 @@ void AIProcess::ProcessTakeBackItem_High(Actor* actor /* src: GUESS (medium) */)
         } else {
             TESFaction* merchantFaction = actor->vendorFaction;
             long long* stolenContainer = merchantFaction ? (long long*)merchantFaction->vendorData.merchantContainer : (long long*)actor;
-            long long stolenFormId = item->stolenFormId;
+            long long stolenFormId = (long long)item->ownership;
             PlayerCharacter* playerChar = (PlayerCharacter*)(*(long long*)&g_pPlayer);
             InventoryChanges* seedIndexPtr = (InventoryChanges*)ExtraDataList_GetInventoryChanges((char*)playerChar + 0x70);
             InventoryChanges_RemoveStolenItems((long long*)seedIndexPtr, playerChar, stolenContainer, stolenFormId, 0, 1);
@@ -4731,7 +4617,7 @@ void AIProcess::SetRagdollPenetrationUtil(long long* newRef /* src: GUESS (mediu
         long long oldObj = (long long)middleHigh->penetrationDetectUtil;  // src: GUESS (medium)
         if (newObj != oldObj) {
             // Take a reference on the new object before dropping the old one.
-            if (newObj) _InterlockedIncrement((volatile long*)&((Struct_1407221c0_newRef*)newObj)->refCount[0]);
+            if (newObj) _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)newObj)->refCount)[0]);
             *(long long*)&middleHigh->penetrationDetectUtil = newObj;
             if (oldObj) {
                 if (_InterlockedExchangeAdd(&((bhkRagdollPenetrationUtil*)oldObj)->_refCount, -1) == 1)

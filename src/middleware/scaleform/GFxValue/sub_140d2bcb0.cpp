@@ -2,27 +2,19 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Variadic log helper: optional "{0} : {1}\n" formatting via sub_140d1ad40, then vtable slot +8 dispatch.
 #include <stdarg.h>
+#include "types/GFxActionLogger.h"
 
 namespace {
 // Struct_140d2bcb0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxActionLogger at the same offsets
-struct Struct_140d2bcb0_self {
-    unsigned char _pad_0[0x8];
-    void* pLog;  // 08
-    unsigned char _pad_10[0x2];
-    char UseSuffix;  // 12
-    unsigned char _pad_13[0x5];
-    unsigned char LogSuffix[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140d2bcb0_self) == 0x20, "Struct_140d2bcb0_self layout");
 }
 
 extern "C" void G_Format(void* ctx, const char* fmt, void* args, void* extra);  // 140d1ad40
 
-extern "C" void sub_140d2bcb0(Struct_140d2bcb0_self* logger /* src: GUESS (high) */, const char* pfmt /* src: GUESS (medium) */, ...) {
+extern "C" void sub_140d2bcb0(GFxActionLogger* logger /* src: GUESS (high) */, const char* pfmt /* src: GUESS (medium) */, ...) {
     va_list va;
     va_start(va, pfmt);
-    Struct_140d2bcb0_self* self = logger;
+    GFxActionLogger* self = logger;
     void* unk08 = self->pLog;
     if (unk08) {
         const char* outputText;

@@ -2,17 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d86d30: LoadVars state setter; fills record flags at [a1+8] and releases a refcounted buffer.
 #include "types/GASValue.h"
+#include "types/GASStringNode.h"
 #include "types/GASFnCall.h"
 #include "global_names.h"
-
-namespace {
-// Struct_140d86d30_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d86d30_v11 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d86d30_v11) == 0x14, "Struct_140d86d30_v11 layout");
-}
 
 namespace {
 // Struct_140d86d30_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -62,7 +54,7 @@ extern "C" void sub_140d86d30(GASFnCall* fnCall) {
     GASValue_DropRefs((unsigned char*)resultSlot);
     resultSlot->T = 2;
     *(uint8_t*)&resultSlot->payload = 1;
-    Struct_140d86d30_v11* urlNode = (Struct_140d86d30_v11*)urlText;
-    if (--urlNode->refCount == 0)
+    GASStringNode* urlNode = (GASStringNode*)urlText;
+    if (--urlNode->RefCount == 0)
         GASStringNode_ReleaseNode((Obj*)urlNode);
 }

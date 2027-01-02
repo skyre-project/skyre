@@ -1,6 +1,7 @@
 // name: BSTArray<BSScript::Internal::SuspendedStack,BSTArrayHeapAllocator>::ConditionalRemove<BSScript::Internal::`anonymous namespace'::DeadlockedStacksCollectionFunctor>  // src: FO4_PDB (??$ConditionalRemove@VDeadlockedStacksCollectionFunctor@?A0xba3a06f0@Internal@BSScript@@@?$BSTArray@USuspendedStack@Internal@BSScript@@VBSTArrayHeapAllocator@@@@QEAAXAEAVDeadlockedStacksCollectionFunctor@?A0xba3a06f0@Internal@BSScript@@_N@Z, best candidate within its source file (tools: small pool), confidence: low: score 20.6, 11.8 above the next one)
 // sub_1414c2a20: filter refcounted pair array by B-tree lookup, move matches to scrap array
 #include <intrin.h>
+#include "engine_views.h"
 #include <stdint.h>
 
 namespace {
@@ -10,15 +11,6 @@ struct Struct_1414c2a20_a2 {
     unsigned char removedList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c2a20_a2) == 0x10, "Struct_1414c2a20_a2 layout");
-}
-
-namespace {
-// Struct_1414c2a20_sec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414c2a20_sec {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414c2a20_sec) == 0xC, "Struct_1414c2a20_sec layout");
 }
 
 namespace {
@@ -129,7 +121,7 @@ extern "C" PairElem* sub_1414c2a20(PairArray* array /* src: GUESS (medium) */, S
                             if (it->first)
                                 _InterlockedIncrement(it->first);
                             dst->second = it->second;
-                            Struct_1414c2a20_sec* sec = (Struct_1414c2a20_sec*)it->second;
+                            CountedObject* sec = (CountedObject*)it->second;
                             if (sec)
                                 _InterlockedIncrement((volatile long*)&sec->refCount);
                         }

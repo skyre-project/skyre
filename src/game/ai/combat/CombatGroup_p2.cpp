@@ -4,6 +4,9 @@
 #include <math.h>
 #include "array_element.h"
 #include "types/CombatGroup.h"
+#include "types/TESObjectCELL.h"
+#include "engine_views.h"
+#include "types/ActorValueOwner.h"
 #include "types/NiRefObject.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
@@ -1153,14 +1156,6 @@ struct Struct_14081cbc0_unkB8 {
 };
 static_assert(sizeof(Struct_14081cbc0_unkB8) == 0x20, "Struct_14081cbc0_unkB8 layout");
 }
-namespace {
-// Struct_14081cbc0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14081cbc0_obj {
-    unsigned char _pad_0[0xB8];
-    Struct_14081cbc0_unkB8* unkB8;  // B8
-};
-static_assert(sizeof(Struct_14081cbc0_obj) == 0xC0, "Struct_14081cbc0_obj layout");
-}
 // 1402676c0
 namespace {
 struct RefGuard_14081cbc0 {
@@ -1170,30 +1165,6 @@ struct RefGuard_14081cbc0 {
             ((NiRefObject*)(p + 0x20))->DeleteThis();
     }
 };
-}
-namespace {
-// Struct_14081d020_ref2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14081d020_ref2 {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14081d020_ref2) == 0x2C, "Struct_14081d020_ref2 layout");
-}
-namespace {
-// Struct_14081d020_ref3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14081d020_ref3 {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14081d020_ref3) == 0x2C, "Struct_14081d020_ref3 layout");
-}
-namespace {
-// Struct_14081d020_v64: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14081d020_v64 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14081d020_v64) == 0xC, "Struct_14081d020_v64 layout");
 }
 namespace {
 // Struct_14081d020_unk20_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1235,8 +1206,6 @@ struct Struct_14081d020_p {
 };
 static_assert(sizeof(Struct_14081d020_p) == 0x3, "Struct_14081d020_p layout");
 }
-// Opaque_14081d020_v63: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14081d020_v63;
 namespace {
 // Struct_14081d020_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081d020_cur {
@@ -1597,14 +1566,6 @@ struct RefPtr_14081f790 {
 };
 }
 namespace {
-// Struct_14081f830_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14081f830_ref {
-    unsigned char _pad_0[0x160];
-    char* cell;  // 160  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14081f830_ref) == 0x168, "Struct_14081f830_ref layout");
-}
-namespace {
 // Struct_14081f830_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081f830_entry {
     unsigned char _pad_0[0x8];
@@ -1694,15 +1655,6 @@ struct SaveVisitor {  // retail rbp+0x07, 0x10 bytes: {vtable, buffer}
     __forceinline ~SaveVisitor() { PathingStreamSaveGame_dtor((void**)this); }
 };
 
-}
-namespace {
-// Struct_1408201b0_refr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408201b0_refr1 {
-    unsigned char _pad_0[0x28];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_1408201b0_refr1) == 0x30, "Struct_1408201b0_refr1 layout");
 }
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, long long refr);  // 14017e640
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
@@ -1814,14 +1766,6 @@ struct RelGuard {
 };
 }
 namespace {
-// Struct_140821930_refr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140821930_refr_2 {
-    unsigned char _pad_0[0x20];
-    unsigned char refObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140821930_refr_2) == 0x28, "Struct_140821930_refr_2 layout");
-}
-namespace {
 // Struct_140821930_refr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140821930_refr {
     unsigned char _pad_0[0x104];
@@ -1903,14 +1847,6 @@ struct RefGuard17 {
 
 }
 struct DetectionState;
-namespace {
-// Struct_140821ce0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140821ce0_ref {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140821ce0_ref) == 0x28, "Struct_140821ce0_ref layout");
-}
 extern "C" DetectionState* DetectionState_ctor(DetectionState* p);  // 1407c6510
 extern "C" void DetectionState_SetState(void* p, int a, bool b, bool c, unsigned d, void* e, void* f);  // 1407c6600
 extern "C" int CombatGroup_UpdateDetection(void* a, void* b, Actor* c, const DetectionState* d);  // 140819ef0
@@ -2816,13 +2752,13 @@ float CombatGroup::ComputeMemberHealthPercentage() {
     unsigned cnt = 0;  // src: GUESS (medium) (number of resolved records)
     for (unsigned i = 0; i < list->memberArray.size; ++i) {  // src: GUESS (high) (loop index over count at +0x30)
         unsigned h = *(unsigned*)((char*)list->memberArray.data + 12 * i);  // src: GUESS (medium) (handle from 12-byte record)
-        Struct_14081cbc0_obj* obj = 0;  // src: GUESS (medium) (object resolved from handle)
+        Actor* obj = 0;  // src: GUESS (medium) (object resolved from handle)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h, &obj);
         RefGuard_14081cbc0 g;  // src: GUESS (medium) (releases obj on scope exit)
         g.p = (char*)obj;
         if (obj) {
-            float n = (*(float (**)(void*, int))(obj->unkB8)->unk08)(&obj->unkB8, 0x18);  // src: GUESS (low) (numerator from vtable slot 1)
-            float d = (*(float (**)(void*, int))(obj->unkB8)->unk18)(&obj->unkB8, 0x18);  // src: GUESS (low) (denominator from vtable slot 3)
+            float n = (*(float (**)(void*, int))((*(Struct_14081cbc0_unkB8 **)&static_cast<ActorValueOwner&>(*obj)))->unk08)((Struct_14081cbc0_unkB8 **)&static_cast<ActorValueOwner&>(*obj), 0x18);  // src: GUESS (low) (numerator from vtable slot 1)
+            float d = (*(float (**)(void*, int))((*(Struct_14081cbc0_unkB8 **)&static_cast<ActorValueOwner&>(*obj)))->unk18)((Struct_14081cbc0_unkB8 **)&static_cast<ActorValueOwner&>(*obj), 0x18);  // src: GUESS (low) (denominator from vtable slot 3)
             acc = acc + n / d;
             ++cnt;
         }
@@ -2914,23 +2850,23 @@ void CombatGroup::UpdateSearch() {
                         Struct_14081d020_v10* memberRef = (Struct_14081d020_v10*)ref1;
                         if (memberRef) {
                             unsigned int targetHandle = memberRef->targetHandle;
-                            Struct_14081d020_ref2* ref2 = nullptr;
+                            TESObjectREFR* ref2 = nullptr;
                             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&targetHandle, (char**)&ref2);
                             unsigned int h3_tmp;
                             unsigned int* h3_ptr = ((TESObjectREFR*)memberRef)->GetHandle(&h3_tmp);
-                            Struct_14081d020_ref3* ref3 = nullptr;
+                            TESObjectREFR* ref3 = nullptr;
                             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h3_ptr, (char**)&ref3);
                             ScriptEventSourceHolder* const events = QInstance<ScriptEventSourceHolder>();
                             int combatState = Actor_GetCombatState(ref1);
                             EventData evt;
                             evt.ref1 = (char*)ref3;
                             if (ref3) {
-                                _InterlockedIncrement((volatile long*)&ref3->refCount);
+                                _InterlockedIncrement((volatile long*)&ref3->_refCount);
                                 evt.ref1 = (char*)ref3;
                             }
                             evt.ref2 = (char*)ref2;
                             if (ref2) {
-                                _InterlockedIncrement((volatile long*)&ref2->refCount);
+                                _InterlockedIncrement((volatile long*)&ref2->_refCount);
                                 evt.ref2 = (char*)ref2;
                             }
                             evt.val = combatState;
@@ -3013,14 +2949,14 @@ void CombatGroup::UpdateSearch() {
         if (BGSWorldLocation_IsLocationLoaded((long long)centerPos)) {
             if (!(*pE0) || doorsRebuilt) {
                 TESWorldSpace* worldSpace = nullptr;
-                Opaque_14081d020_v63* cellOrWorld = nullptr;
+                TESObjectCELL* cellOrWorld = nullptr;
                 if (BGSWorldLocation_GetCellOrWorld(centerPos, &cellOrWorld, &worldSpace)) {
                     float navPos[3] = {0.0f, 0.0f, 0.0f};
-                    Struct_14081d020_v64* pathingCell = nullptr;
-                    if (Pathing_pInstance->GetPathingCell(centerPos, (TESObjectCELL*)cellOrWorld, worldSpace, &pathingCell) &&
+                    CountedObject* pathingCell = nullptr;
+                    if (Pathing_pInstance->GetPathingCell(centerPos, cellOrWorld, worldSpace, &pathingCell) &&
                         Pathing_pInstance->FindValidPositionOnNavmesh(&pathingCell, centerPos, navPos)) {
                         PathObj pathLocation;
-                        Pathing_pInstance->MakePathingLocation(&pathLocation, navPos, (TESObjectCELL*)cellOrWorld, worldSpace);
+                        Pathing_pInstance->MakePathingLocation(&pathLocation, navPos, cellOrWorld, worldSpace);
                         if (BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)&pathLocation)) {
                             pathLocation.x = centerPos[0];
                             pathLocation.y = centerPos[1];
@@ -3847,11 +3783,11 @@ float CombatGroup::GetMemberCombatStrength(Actor* target /* src: GUESS (medium) 
         size_t offset = 0;  // src: GUESS (medium)
         do {
             Struct_14081f830_entry* entry = (Struct_14081f830_entry*)((char*)this->memberArray.data + offset);  // src: GUESS (medium)
-            Struct_14081f830_ref* ref = 0;  // src: GUESS (medium)
+            Actor* ref = 0;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_8ff80(entry, &ref);
             if (ref) {
                 RefRel refGuard = {(char*)ref};  // src: GUESS (medium)
-                CombatController* cell = (CombatController*)ref->cell;  // src: GUESS (low)
+                CombatController* cell = (CombatController*)ref->combatController;  // src: GUESS (low)
                 float weight;  // src: GUESS (medium)
                 if (((char*)target) == (char*)ref) {
                     if (cell) {
@@ -4267,9 +4203,9 @@ after_arr2_resize:
                 int key1 = 0;
                 stream->ReadTag3(&key1);
                 TESForm* form1 = TESForm_GetFormByNumericID(key1);
-                Struct_1408201b0_refr1* refr1 = (Struct_1408201b0_refr1*)RTDynamicCast_a97da(form1, 0, desc_1420db9f8, desc_1420de278, 0);
+                TESObjectREFR* refr1 = (TESObjectREFR*)RTDynamicCast_a97da(form1, 0, desc_1420db9f8, desc_1420de278, 0);
                 unsigned int firstHandle;
-                if (!refr1 || (refr1->refCount & 0x3ff) != 0) {
+                if (!refr1 || (refr1->_refCount & 0x3ff) != 0) {
                     CreateRefHandle(&firstHandle, reinterpret_cast<long long>(refr1));
                 } else {
                     firstHandle = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
@@ -4279,9 +4215,9 @@ after_arr2_resize:
                 int key2 = 0;
                 stream->ReadTag3(&key2);
                 TESForm* form2 = TESForm_GetFormByNumericID(key2);
-                Struct_1408201b0_refr1* refr2 = (Struct_1408201b0_refr1*)RTDynamicCast_a97da(form2, 0, desc_1420db9f8, desc_1420de278, 0);
+                TESObjectREFR* refr2 = (TESObjectREFR*)RTDynamicCast_a97da(form2, 0, desc_1420db9f8, desc_1420de278, 0);
                 unsigned int secondHandle;
-                if (!refr2 || (refr2->refCount & 0x3ff) != 0) {
+                if (!refr2 || (refr2->_refCount & 0x3ff) != 0) {
                     CreateRefHandle(&secondHandle, reinterpret_cast<long long>(refr2));
                 } else {
                     secondHandle = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
@@ -4587,7 +4523,7 @@ void CombatGroup::UpdateAttackerCounts() {
                     if (refr->targetHandle == entry->targetHandle)
                         ++entry->attackerCount;
                     // release the reference taken by the handle lookup
-                    NiRefObject* refCount = (NiRefObject*)((Struct_140821930_refr_2*)refr)->refObject;  // src: GUESS (medium)
+                    NiRefObject* refCount = (NiRefObject*)&static_cast<BSHandleRefObject&>(*((TESObjectREFR*)refr));  // src: GUESS (medium)
                     if (((_InterlockedExchangeAdd(&refCount->_refCount, -1) - 1) & 0x3FF) == 0) {
                         refCount->DeleteThis();
                     }
@@ -4662,7 +4598,7 @@ int CombatGroup::UpdateMembers() {
         unsigned* entry = (unsigned*)&((Struct_140821ce0_unk20_el*)this->memberArray.data)[index];  // src: GUESS (medium)
         char* smartPtr = 0;  // src: GUESS (medium)
         result = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(entry, &smartPtr);
-        Struct_140821ce0_ref* ref = (Struct_140821ce0_ref*)smartPtr;  // src: GUESS (medium)
+        Actor* ref = (Actor*)smartPtr;  // src: GUESS (medium)
         if (smartPtr) {
             if (((int (*)(void* p))Actor_GetProcessLevel_af250)(smartPtr)) {
                 for (unsigned refIndex = 0; refIndex < this->targetArray.size; ++refIndex) {  // src: GUESS (medium)
@@ -4680,12 +4616,12 @@ int CombatGroup::UpdateMembers() {
                     }
                     if (target)
                         result = relref((char*)&static_cast<BSHandleRefObject&>(*target));
-                    ref = (Struct_140821ce0_ref*)smartPtr;
+                    ref = (Actor*)smartPtr;
                 }
             }
         }
         if (ref)
-            result = relref((char*)&ref->handleRefObject);
+            result = relref((char*)&static_cast<BSHandleRefObject&>(*ref));
     }
     return result;
 }

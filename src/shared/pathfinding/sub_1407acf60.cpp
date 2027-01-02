@@ -1,18 +1,10 @@
 // name: PathingDataMap::SetValue  // src: GUESS (confidence: medium) (linear key scan over 16-byte slots, replaces or appends a refcounted value, grows via BSTArray reser)
 #include "types/_nested.h"
+#include "types/BSTScatterTableEntry_64_64.h"
 #include "polymorphic_object.h"
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1407acf60_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407acf60_result {
-    long long key;                    // 00  src: GUESS (medium)
-    long long valueRef;                    // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407acf60_result) == 0x10, "Struct_1407acf60_result layout");
-}
 
 namespace {
 // Struct_1407acf60_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -47,7 +39,7 @@ extern "C" __int64 sub_1407acf60(clib::BSScrapArray<void>* table /* src: GUESS (
     unsigned index = 0xFFFFFFFF;  // src: GUESS (medium) matching slot index, -1 = not found
     unsigned count = table->size;  // src: GUESS (medium) used entry count
     unsigned i = 0;  // src: GUESS (medium) scan position
-    Struct_1407acf60_result* result = 0;
+    BSTScatterTableEntry_64_64* result = 0;
     Struct_1407acf60_entry* entry;  // src: GUESS (medium) pointer to matched 16-byte slot
     __int64 oldValue;  // src: GUESS (medium) previous refcounted value in slot
     __int64 newKey;  // src: GUESS (medium) key being stored
@@ -66,11 +58,11 @@ extern "C" __int64 sub_1407acf60(clib::BSScrapArray<void>* table /* src: GUESS (
             }
         }
         entry = (Struct_1407acf60_entry*)((long long)table->data + 0x10 * (__int64)index);
-        result = (Struct_1407acf60_result*)value->refCounted;
+        result = (BSTScatterTableEntry_64_64*)value->refCounted;
         oldValue = entry->valueRef;
         if ((long long)value->refCounted != oldValue) {
             if (result)
-                _InterlockedIncrement((volatile long*)&result->valueRef);
+                _InterlockedIncrement((volatile long*)&result->value);
             entry->valueRef = (__int64)result;
             if (oldValue)
                 goto LABEL_21;
@@ -84,21 +76,21 @@ LABEL_12:
     newKey = *key;
     allocator.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     allocator.owner = (__int64)table;
-    result = (Struct_1407acf60_result*)BSTArrayBase_AddUninitialized(&table->size, &allocator, table->capacity, 0x10);
+    result = (BSTScatterTableEntry_64_64*)BSTArrayBase_AddUninitialized(&table->size, &allocator, table->capacity, 0x10);
     if ((unsigned)(__int64)result != 0xFFFFFFFF) {
         valueRef = newValue;
         if (newValue) {
             _InterlockedIncrement((volatile long*)(newValue + 8));
             valueRef = newValue;
         }
-        result = (Struct_1407acf60_result*)((long long)table->data + 0x10 * (__int64)(unsigned)(__int64)result);
+        result = (BSTScatterTableEntry_64_64*)((long long)table->data + 0x10 * (__int64)(unsigned)(__int64)result);
         result->key = newKey;
-        result->valueRef = valueRef;
+        result->value = valueRef;
         if (valueRef) {
             _InterlockedIncrement((volatile long*)(valueRef + 8));
-            result = (Struct_1407acf60_result*)_InterlockedExchangeAdd((volatile long*)(valueRef + 8), -1);
+            result = (BSTScatterTableEntry_64_64*)_InterlockedExchangeAdd((volatile long*)(valueRef + 8), -1);
             if ((unsigned)(__int64)result == 1)
-                result = (Struct_1407acf60_result*)((PolymorphicObject*)((void*)newValue))->DeletingDtor(1);
+                result = (BSTScatterTableEntry_64_64*)((PolymorphicObject*)((void*)newValue))->DeletingDtor(1);
         }
     }
     oldValue = newValue;

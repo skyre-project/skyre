@@ -1,6 +1,7 @@
 // name: Actor::StartBeingSummoned  // src: FO4_PDB (order: between 1406d85b0 and 1406d8710; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 248, here 306)
 // sub_1406d85d0: conditional action-data lookup, handle release, and cleanup of two temporaries.
 #include "types/NiRefObject.h"
+#include "types/BSHandleRefObject.h"
 #include "types/BGSKeyword.h"
 #include "types/AIProcess.h"
 #include "types/Actor.h"
@@ -11,24 +12,6 @@ struct ActorMediator;
 struct BGSActionData;
 struct BGSKeyword;
 
-namespace {
-// Struct_1406d85d0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406d85d0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406d85d0_unk20) == 0x10, "Struct_1406d85d0_unk20 layout");
-}
-
-namespace {
-// Struct_1406d85d0_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406d85d0_outRef {
-    unsigned char _pad_0[0x20];
-    Struct_1406d85d0_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406d85d0_outRef) == 0x30, "Struct_1406d85d0_outRef layout");
-}
 struct ActionInput;
 struct Obj;
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
@@ -69,7 +52,7 @@ extern "C" void sub_1406d85d0(Actor* self /* src: GUESS (medium) */) {
         } v11_ff;
         typedef char v11_ff_t;
         v11_ff_t& frame = v11_ff.frame;  // src: GUESS (low)
-        Struct_1406d85d0_outRef* outRef;  // src: GUESS (low)
+        Actor* outRef;  // src: GUESS (low)
         ActionInput_ctor((ActionInput*)&req, 2, self, form, nullptr);
         ActionOutput_ctor(name);
         flag = 0;
@@ -78,13 +61,13 @@ extern "C" void sub_1406d85d0(Actor* self /* src: GUESS (medium) */) {
             char* handle = (char*)self->currentProcess->GetCommandingActor((unsigned*)&frame);  // src: GUESS (low)
             outRef = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(handle, &outRef);
-            Struct_1406d85d0_outRef* ref = outRef;  // src: GUESS (low)
+            Actor* ref = outRef;  // src: GUESS (low)
             if (outRef)
-                self->InitCommandedActor((Actor*)outRef, nullptr);
+                self->InitCommandedActor(outRef, nullptr);
             if (ref) {
-                long newCount = _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) - 1;  // src: GUESS (medium)
+                long newCount = _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) - 1;  // src: GUESS (medium)
                 if ((newCount & 0x3FF) == 0)
-                    ((NiRefObject*)&ref->handleRefObject)->DeleteThis();
+                    ((NiRefObject*)&static_cast<BSHandleRefObject&>(*ref))->DeleteThis();
             }
         }
         base[0] = (long long)BGSActionData_vftable;

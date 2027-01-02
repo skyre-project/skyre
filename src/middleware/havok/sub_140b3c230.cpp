@@ -1,6 +1,7 @@
 // name: hkpGroupFilter::isCollisionEnabled  // src: HAVOK_SDK (slot of the vtable at +24 of hkpGroupFilter; the class has there hkpGroupFilter::isCollisionEnabled there (same slot count); `this` is the subobject at that offset)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b3c230: vtable index lookup + flag-walk over node chain, then dispatch to sub_140b3c490.
+#include "types/hkpCollidable.h"
 
 namespace {
 // Struct_140b3c230_input_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -47,15 +48,6 @@ static_assert(sizeof(Struct_140b3c230_last) == 0x30, "Struct_140b3c230_last layo
 }
 
 namespace {
-// Struct_140b3c230_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b3c230_v12 {
-    unsigned char _pad_0[0x2C];
-    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b3c230_v12) == 0x30, "Struct_140b3c230_v12 layout");
-}
-
-namespace {
 // Struct_140b3c230_a4_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140b3c230_a4::unk00; class not known)
 struct Struct_140b3c230_a4_unk00 {
     unsigned char _pad_0[0x18];
@@ -88,10 +80,10 @@ extern "C" char* sub_140b3c230(char* self, char* out /* src: GUESS (medium) */, 
 
     unk2C = (*(unsigned int (**)(void*, unsigned int))(*(char**)container + 0x20))(container, key);
     if (unk2C == 0xFFFFFFFFu) {
-        Struct_140b3c230_v12* copy = (Struct_140b3c230_v12*)chain;
+        hkpCollidable* copy = (hkpCollidable*)chain;
         for (Struct_140b3c230_i* i = (Struct_140b3c230_i*)chain->parent; i; i = (Struct_140b3c230_i*)i->parent)
-            copy = (Struct_140b3c230_v12*)i;
-        unk2C = copy->collisionFilterInfo;
+            copy = (hkpCollidable*)i;
+        unk2C = copy->broadPhaseHandle.collisionFilterInfo;
     }
 
     containerPtr = (char**)&object->parent;

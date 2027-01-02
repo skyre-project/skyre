@@ -3,15 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141307f30_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141307f30_rc {
-    unsigned char _pad_0[0xC];
-    int weakCount;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141307f30_rc) == 0x10, "Struct_141307f30_rc layout");
-}
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_141307f30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -88,7 +80,7 @@ extern "C" void* sub_141307f30(Struct_141307f30_self* self) {
     if (fn2)
         fn2(self->unk20);
     self->unk20 = nullptr;
-    Struct_141307f30_rc* rc = (Struct_141307f30_rc*)self->control;
+    std__Ref_count_base* rc = (std__Ref_count_base*)self->control;
     if (rc) {
         if (_InterlockedExchangeAdd((volatile long*)&rc->weakCount, -1) == 1)
             (*(void (**)(void*))(*(char**)rc + 8))(rc);

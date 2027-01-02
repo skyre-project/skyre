@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "polymorphic_object.h"
 
 namespace {
 
@@ -93,16 +94,8 @@ struct Struct_1414606c0_owned {
 };
 static_assert(sizeof(Struct_1414606c0_owned) == 0x10, "Struct_1414606c0_owned layout");
 
-struct Struct_1414606c0_source {
-    void** vtbl;  // 00
-};
-
-struct Struct_1414606c0_sink {
-    void** vtbl;  // 00
-};
-
-typedef void (*CloneFn)(Struct_1414606c0_source* self, void* out);
-typedef void (*SinkFn)(Struct_1414606c0_sink* self, Struct_1414606c0_owned* owned);
+typedef void (*CloneFn)(PolymorphicObject* self, void* out);
+typedef void (*SinkFn)(PolymorphicObject* self, Struct_1414606c0_owned* owned);
 
 }  // namespace
 
@@ -119,13 +112,13 @@ extern "C" void bnet_CriticalSection_Lock(void* criticalSection);  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock(void* criticalSection);  // 1412ed4a0
 
 extern "C" Struct_1414606c0_self* sub_1414606c0(Struct_1414606c0_self* self /* src: GUESS (high) */, void* settings /* src: GUESS (low) */,
-                                                Struct_1414606c0_sink* sink /* src: GUESS (medium) */, const unsigned long long* value /* src: GUESS (low) */,
-                                                Struct_1414606c0_source* source /* src: GUESS (low) */) {
+                                                PolymorphicObject* sink /* src: GUESS (medium) */, const unsigned long long* value /* src: GUESS (low) */,
+                                                PolymorphicObject* source /* src: GUESS (low) */) {
     self->ref.object = nullptr;
     self->ref.owner = nullptr;
     self->ref.extra = nullptr;
     self->unk18 = *value;
-    ((CloneFn)source->vtbl[3])(source, self->clonedCallable);
+    ((CloneFn)(*(void ***)source)[3])(source, self->clonedCallable);
 
     void* reserved = nullptr;
     void* memory = g_bnet_ModDetails_dtor_pItem(0x2290);
@@ -198,6 +191,6 @@ extern "C" Struct_1414606c0_self* sub_1414606c0(Struct_1414606c0_self* self /* s
     moved.deleter = owned.deleter;
     owned.client = nullptr;
     owned.deleter = nullptr;
-    ((SinkFn)sink->vtbl[0])(sink, &moved);
+    ((SinkFn)(*(void ***)sink)[0])(sink, &moved);
     return self;
 }

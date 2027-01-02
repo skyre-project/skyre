@@ -2,20 +2,12 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412a6360: bnet::VCCS::Wallet::GetBalance wrapper
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412a6360_aCallback: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412a6360_aCallback {
-    unsigned char _pad_0[0x38];
-    void* callable;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412a6360_aCallback) == 0x40, "Struct_1412a6360_aCallback layout");
-}
 
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" unsigned char bnet_Account_IsLoggedIn(void* a);  // 1412904a0
@@ -64,7 +56,7 @@ struct CallbackObj {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long sub_1412a6360(void** owner /* src: GUESS (medium) */, Struct_1412a6360_aCallback* aCallback /* name src: FO4_PDB */) {
+extern "C" unsigned long long sub_1412a6360(void** owner /* src: GUESS (medium) */, std__function* aCallback /* name src: FO4_PDB */) {
     unsigned long long handle = 0xFFFFFFFFFFFFFFFFULL;
     if (*owner && *((unsigned char*)*owner + 0xA) && bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
         CallbackObj cb;
@@ -108,10 +100,10 @@ extern "C" unsigned long long sub_1412a6360(void** owner /* src: GUESS (medium) 
             BSPlatform_BSAsyncRequestMap_SetRequestName((void*)handle, "bnet::VCCS::Wallet::GetBalance", 0, 0);
         }
     }
-    void* unk38 = aCallback->callable;
+    void* unk38 = aCallback->impl;
     if (unk38) {
         (*(void (**)(void*, bool))(*(uint64_t*)unk38 + 0x20))(unk38, unk38 != (void*)aCallback);
-        aCallback->callable = nullptr;
+        aCallback->impl = nullptr;
     }
     return handle;
 }

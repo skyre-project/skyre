@@ -1,20 +1,11 @@
 // name: Papyrus_ObjectReference_Reset  // src: EXE (Papyrus native registration "ObjectReference"."Reset")
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/SkyrimVM.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
-
-namespace {
-// Struct_140a484c0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a484c0_held {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a484c0_held) == 0x10, "Struct_140a484c0_held layout");
-}
 
 namespace {
 // Struct_140a484c0_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -66,7 +57,7 @@ extern "C" bool sub_140a484c0(BSScript__Internal__VirtualMachine* self /* src: G
     if (functor)
         _InterlockedIncrement((volatile long*)&functor->refCount);
     bool dispatched = GameVM_pInstance->QueuePostRenderCall(key);  // src: GUESS (medium)
-    Struct_140a484c0_held* held = (Struct_140a484c0_held*)key[0];  // src: GUESS (medium)
+    CountedObject* held = (CountedObject*)key[0];  // src: GUESS (medium)
     if (held && _InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
         ((PolymorphicObject*)held)->DeletingDtor(1);
     return dispatched;  // src: GUESS (low)

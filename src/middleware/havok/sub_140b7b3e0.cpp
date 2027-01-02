@@ -1,15 +1,7 @@
 // name: hkpPhantomBroadPhaseListener::removeCollisionPair  // src: HAVOK_SDK (slot of the vtable at +16 of hkpPhantomBroadPhaseListener; the class has there hkpPhantomBroadPhaseListener::removeCollisionPair there (same slot count); `this` is the subobject at that offset)
 // Dispatch vtbl+0x50 on two relatively-addressed objects from a2[0]/a2[1]; second call is a tail jump.
 #include "types/hkpPhantomBroadPhaseListener.h"
-
-namespace {
-// Struct_140b7b3e0_rax: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b7b3e0_rax {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7b3e0_rax) == 0x21, "Struct_140b7b3e0_rax layout");
-}
+#include "types/hkpCollidable.h"
 
 namespace {
 // Struct_140b7b3e0_r8: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -53,7 +45,7 @@ extern "C" __int64 sub_140b7b3e0(hkpPhantomBroadPhaseListener* a1 /* src: LE_MAP
     Struct_140b7b3e0_rcx* rcx = (Struct_140b7b3e0_rcx*)pairIn->handleA;
     __int64 result;
     if (((char*)rcx)[4] == 2) {
-        Struct_140b7b3e0_rax* rax = (Struct_140b7b3e0_rax*)((char*)rcx + rcx->collidableOffset);
+        hkpCollidable* rax = (hkpCollidable*)((char*)rcx + rcx->collidableOffset);
         char* obj = (char*)rax + rax->ownerOffset;
         Struct_140b7b3e0_r8* r8 = (Struct_140b7b3e0_r8*)pairIn->rightRec;
         char* arg = (char*)r8 + r8->collidableOffset;
@@ -61,7 +53,7 @@ extern "C" __int64 sub_140b7b3e0(hkpPhantomBroadPhaseListener* a1 /* src: LE_MAP
     }
     Struct_140b7b3e0_v5* rightRec = (Struct_140b7b3e0_v5*)pairIn->rightRec;
     if (rightRec->handleType == 2) {
-        Struct_140b7b3e0_rax* rax = (Struct_140b7b3e0_rax*)((char*)rightRec + rightRec->collidableOffset);
+        hkpCollidable* rax = (hkpCollidable*)((char*)rightRec + rightRec->collidableOffset);
         char* obj = (char*)rax + rax->ownerOffset;
         Struct_140b7b3e0_r8* r8 = (Struct_140b7b3e0_r8*)pairIn->handleA;
         char* arg = (char*)r8 + r8->collidableOffset;

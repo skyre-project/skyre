@@ -1,17 +1,9 @@
 // name: std::_Func_impl_no_alloc::New_141334610  // src: GUESS (confidence: medium) (Allocates and initialises a 0x50-byte _Func_impl_no_alloc holding a cloned callback and a copied context pointer)
 // Allocates and initialises a 0x50-byte _Func_impl_no_alloc holding a cloned callback and a copied context pointer.
 #include "types/MemoryManager.h"
+#include "types/bnet__CallbackBase.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141334610_rdi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141334610_rdi {
-    char* unk00;                        // 00
-    unsigned char callable[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141334610_rdi) == 0x10, "Struct_141334610_rdi layout");
-}
 
 namespace {
 // Struct_141334610_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -38,10 +30,10 @@ extern "C" char DAT_141aefb70[];
 
 extern "C" void* sub_141334610(Struct_141334610_a1* source /* src: GUESS (medium) */) {
     void* p = MemoryManager::Instance().Allocate(0x50, 0, false);
-    Struct_141334610_rdi* rdi = (Struct_141334610_rdi*)p;
+    bnet__CallbackBase* rdi = (bnet__CallbackBase*)p;
     char* result;
     try {
-        rdi->unk00 = std_Func_impl_no_alloc_lambda_9a7616d9a37f73ea5291ed72e5e157d5_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
+        rdi->vtbl = (void *)std_Func_impl_no_alloc_lambda_9a7616d9a37f73ea5291ed72e5e157d5_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
         Struct_141334610_rbx* rbx = (Struct_141334610_rbx*)&rdi->callable;
         rbx->callback = 0;
         char* obj = source->callback;

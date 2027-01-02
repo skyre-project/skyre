@@ -4,15 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14138a3d0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14138a3d0_v10 {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14138a3d0_v10) == 0x1A78, "Struct_14138a3d0_v10 layout");
-}
+#include "types/bnet__GlobalContext.h"
 
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" const char* bnet_User_GetText_Locked_05590(void* self);  // 141305590
@@ -74,8 +66,8 @@ extern "C" void* sub_14138a3d0(void* out /* src: GUESS (medium) */, int64_t* ses
     arg3Obj.v18 = 0;
     arg3Obj.v19 = 0;
 
-    Struct_14138a3d0_v10* globalContext = (Struct_14138a3d0_v10*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(globalContext->network, out, &requestPair);
+    bnet__GlobalContext* globalContext = (bnet__GlobalContext*)bnet_GetGlobalContext();
+    bnet_Network_StartRequest((char *)globalContext->network, out, &requestPair);
 
     return out;
 }

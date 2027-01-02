@@ -6,15 +6,7 @@
 // font is missing or no glyph yields a non-zero height, log the "No hinting chars" warning through the log object at
 // a2+0x18 (when a2 is given) and store 0xFFFF in both slots. Returns the second height / 0xFFFFFFFF.
 #include "types/GFxFontResource.h"
-
-namespace {
-// Struct_140e1f620_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e1f620_a2 {
-    unsigned char _pad_0[0x18];
-    unsigned char logBase[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e1f620_a2) == 0x20, "Struct_140e1f620_a2 layout");
-}
+#include "types/GFxLog.h"
 
 namespace {
 // Struct_140e1f620_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -28,7 +20,7 @@ static_assert(sizeof(Struct_140e1f620_v14) == 0x20, "Struct_140e1f620_v14 layout
 }
 extern "C" long long GFxLogBase_GFxLog_LogWarning(long long self, const char* fmt, ...);  // 140d816c0
 
-extern "C" unsigned int sub_140e1f620(GFxFontResource* self, Struct_140e1f620_a2* log) {
+extern "C" unsigned int sub_140e1f620(GFxFontResource* self, GFxLog* log) {
     char upperLetters[16] = {'H', 'E', 'F', 'T', 'U', 'V', 'W', 'X', 'Z', 0};
     char lowerLetters[8] = {'z', 'x', 'v', 'w', 'y', 0};
     int unk52 = 0;
@@ -77,7 +69,7 @@ extern "C" unsigned int sub_140e1f620(GFxFontResource* self, Struct_140e1f620_a2
             if ((*(unsigned int*)&unk18->fontFlags >> 1) & 1)
                 boldText = " Bold";
             const char* fontName = ((const char* (*)(void*))((void**)unk18->unk00)[0x78 / 8])(unk18);
-            GFxLogBase_GFxLog_LogWarning((long long)&log->logBase,
+            GFxLogBase_GFxLog_LogWarning((long long)&log->__vftable_GFxLogBase,
                                          "Warning: Font '%s%s%s': No hinting chars (any of 'HEFTUVWXZ' and 'zxvwy'). Auto-Hinting is "
                                          "disabled\n",
                                          fontName, boldText, italicText);

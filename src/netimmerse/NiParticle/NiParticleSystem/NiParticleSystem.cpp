@@ -242,8 +242,6 @@ struct Struct_140f99d30_rtti {
 };
 static_assert(sizeof(Struct_140f99d30_rtti) == 0x10, "Struct_140f99d30_rtti layout");
 }
-// Opaque_140f99d30_child: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f99d30_child;
 extern "C" char DAT_14331f120[];
 extern "C" void NiParticleSystem_FindMinBeginKeyTimeRecursive(BSGeometry* obj /* src: GUESS (low) */, float* minValue /* src: GUESS (medium) */);  // 140f99d30
 namespace {
@@ -735,9 +733,9 @@ void NiParticleSystem::FindMinBeginKeyTimeRecursive(BSGeometry* pkObject /* name
             // Not a match: recurse into children of a node.
             if (((unsigned char (*)(void*))(*(const BSGeometry_vtbl**)(self))->AsNode)(pkObject)) {
                 for (unsigned int i = 0; i < ((Struct_140f99d30_pkObject*)pkObject)->childCount; i = i + 1) {  // src: GUESS (medium)
-                    Opaque_140f99d30_child* child = (Opaque_140f99d30_child*)*(void**)(*(char**)&pkObject->modelBound.center.z + 8 * i);  // src: GUESS (medium)
+                    BSGeometry* child = (BSGeometry*)*(void**)(*(char**)&pkObject->modelBound.center.z + 8 * i);  // src: GUESS (medium)
                     if (child)
-                        NiParticleSystem_FindMinBeginKeyTimeRecursive((BSGeometry*)child, fMinTime);
+                        NiParticleSystem_FindMinBeginKeyTimeRecursive(child, fMinTime);
                 }
             }
         }

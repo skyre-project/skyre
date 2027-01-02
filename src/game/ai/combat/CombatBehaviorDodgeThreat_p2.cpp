@@ -2,6 +2,8 @@
 // Layout: types/CombatBehaviorDodgeThreat.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatBehaviorDodgeThreat.cpp.
 #include "types/CombatBehaviorDodgeThreat.h"
+#include "tls_block.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/MemoryManager.h"
 #include "types/Actor.h"
 #include "types/Struct_140809ee0.h"
@@ -37,14 +39,6 @@ struct Struct_14087dcb0_DAT_143254a78 {
 };
 static_assert(sizeof(Struct_14087dcb0_DAT_143254a78) == 0x30, "Struct_14087dcb0_DAT_143254a78 layout");
 }
-namespace {
-// Struct_14087dcb0_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14087dcb0_unk6A0 {
-    unsigned char _pad_0[0x158];
-    char* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14087dcb0_unk6A0) == 0x160, "Struct_14087dcb0_unk6A0 layout");
-}
 // CombatController in sub_14087dcb0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_14087dcb0_curTlsObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -65,14 +59,6 @@ struct Struct_14087dcb0_combatSub {
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_14087dcb0_combatSub) == 0x68, "Struct_14087dcb0_combatSub layout");
-}
-namespace {
-// Struct_14087dcb0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14087dcb0_tls {
-    unsigned char _pad_0[0x6A0];
-    void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_14087dcb0_tls) == 0x6A8, "Struct_14087dcb0_tls layout");
 }
 struct Actor;
 struct ScrapArray;
@@ -225,7 +211,7 @@ struct HandlePair {
 // sub_14087dcb0: updates actor combat evade/flank movement target and pathing request
 void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
     SKD_FN(14087dcb0);
-    Struct_14087dcb0_tls* tls = (Struct_14087dcb0_tls*)((char**)__readgsqword(0x58))[_tls_index];
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_14087dcb0_curTlsObj* tlsObj = (Struct_14087dcb0_curTlsObj*)tls->currentThread;
     CombatController* mgr = (CombatController*)(tlsObj->behaviorController)->unk20;
 
@@ -353,7 +339,7 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
                     float checkRadius = kFloat_Neg1;
 
                     for (unsigned int iter = 0; iter < 2; ++iter) {
-                        CombatController* curMgr = (CombatController*)(*(char**)(((Struct_14087dcb0_unk6A0*)tls->currentThread)->behaviorController + 0x20));
+                        CombatController* curMgr = (CombatController*)(*(char**)((char *)((CombatBehaviorThread*)tls->currentThread)->controller + 0x20));
                         float* curCand = &candPos[side * 3];
                         if (CombatController_CheckStraightPath(curMgr, curCand, dists[side], checkRadius)) {
                             Vec3 delta;
@@ -410,7 +396,7 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
                         Struct_140809ee0* mem = (Struct_140809ee0*)MemoryManager::Instance().Allocate(0x48, 0, false);
                         RefObj* newGoal = nullptr;
                         if (mem) {
-                            CombatController* aimOwner = (CombatController*)*(char**)(((Struct_14087dcb0_unk6A0*)tls->currentThread)->behaviorController + 0x20);
+                            CombatController* aimOwner = (CombatController*)*(char**)((char *)((CombatBehaviorThread*)tls->currentThread)->controller + 0x20);
                             newGoal = (RefObj*)CombatAimController_ctor_09ee0(mem, aimOwner, 1);
                         }
                         AssignRefObj((RefObj**)&((uint64_t*)((CombatBehaviorDodgeThreat*)this))[2], newGoal);

@@ -20,26 +20,8 @@
 #include "types/PlayerCharacter.h"
 #include "placeholder_slots.h"
 
-namespace {
-// Struct_1407b8f70_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407b8f70_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407b8f70_unk20) == 0x10, "Struct_1407b8f70_unk20 layout");
-}
-
 struct PlayerCharacter;
 
-namespace {
-// Struct_1407b8f70_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407b8f70_refObj {
-    unsigned char _pad_0[0x20];
-    Struct_1407b8f70_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b8f70_refObj) == 0x30, "Struct_1407b8f70_refObj layout");
-}
 extern "C" void DialoguePackage_dtor_b8f10(DialoguePackage*);  // 1407b8f10
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
@@ -149,7 +131,7 @@ void DialoguePackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer /* name src: 
     unsigned actorHandle1;  // src: GUESS (medium) copy of unk0E8 (ActorHandle)
     unsigned actorHandle2;  // src: GUESS (medium) copy of unk0EC (ActorHandle)
     unsigned refHandle;  // src: GUESS (medium) copy of unk0E4 (ObjectRefHandle)
-    Struct_1407b8f70_refObj* refObj;  // src: GUESS (medium) ref-counted object taken from refOut
+    TESObjectREFR* refObj;  // src: GUESS (medium) ref-counted object taken from refOut
     refOut[1] = (char*)(long long)-2;
     this->TESPackage::SaveGame(apSaveGameBuffer);
     actorHandle1 = this->actorHandle;
@@ -159,13 +141,13 @@ void DialoguePackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer /* name src: 
     refHandle = this->genericSecondLocHandle;
     refOut[0] = 0;
     BSPointerHandleManagerInterface_GetSmartPointer(&refHandle, refOut);
-    refObj = (Struct_1407b8f70_refObj*)refOut[0];
+    refObj = (TESObjectREFR*)refOut[0];
     apSaveGameBuffer->WriteTag3((unsigned long long)refObj);
     if (refObj) {
         // Drop our reference; destroy the object when the count reaches a multiple of 0x400.
-        long newRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) - 1;  // src: GUESS (low)
+        long newRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) - 1;  // src: GUESS (low)
         if ((newRefCount & 0x3ff) == 0)
-            ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refObj))->DeleteThis();
     }
     apSaveGameBuffer->SaveDataEndian((unsigned*)this + 0x3C, 1u);
     apSaveGameBuffer->SaveDataEndian((char*)this + 0xF1, 1u);

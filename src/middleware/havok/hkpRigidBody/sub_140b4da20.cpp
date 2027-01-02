@@ -1,6 +1,7 @@
 // name: hkpRigidBody::checkPerformance  // src: GUESS (confidence: medium) (says no for shape and motion types that are costly together (declared in hkpRigidBody.h))
 // sub_140b4da20: check entity shape complexity threshold
 #include <stdint.h>
+#include "types/hkpEntity.h"
 
 namespace {
 // Struct_140b4da20_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -21,20 +22,8 @@ struct Struct_140b4da20_a1_unk20 {
 static_assert(sizeof(Struct_140b4da20_a1_unk20) == 0x28, "Struct_140b4da20_a1_unk20 layout");
 }
 
-namespace {
-// Struct_140b4da20_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b4da20_a1 {
-    unsigned char _pad_0[0x20];
-    Struct_140b4da20_a1_unk20* shape;  // 20  src: GUESS (low)
-    unsigned char _pad_28[0x138];
-    unsigned char motionType;  // 160  src: GUESS (low)
-    unsigned char _pad_161[0x7];
-};
-static_assert(sizeof(Struct_140b4da20_a1) == 0x168, "Struct_140b4da20_a1 layout");
-}
-
-extern "C" bool* sub_140b4da20(Struct_140b4da20_a1* self /* src: GUESS (medium) */, bool* outRes /* src: GUESS (medium) */) {
-    Struct_140b4da20_shape* shape = (Struct_140b4da20_shape*)self->shape;
+extern "C" bool* sub_140b4da20(hkpEntity* self /* src: GUESS (medium) */, bool* outRes /* src: GUESS (medium) */) {
+    Struct_140b4da20_shape* shape = (Struct_140b4da20_shape*)self->collidable.shape;
     if (!shape) {
         *outRes = false;
         return outRes;
@@ -42,7 +31,7 @@ extern "C" bool* sub_140b4da20(Struct_140b4da20_a1* self /* src: GUESS (medium) 
 
     bool res = true;
     int type = *(int*)&shape->shapeType;
-    uint8_t motionType = self->motionType;
+    uint8_t motionType = self->motion.type;
 
     if (static_cast<uint8_t>(motionType - 4) > 1u && ((type - 8) & ~2) == 0) {
         char* child = (*reinterpret_cast<char* (**)(char*)>(*reinterpret_cast<char**>(shape) + 0x20))((char*)shape);
@@ -51,7 +40,7 @@ extern "C" bool* sub_140b4da20(Struct_140b4da20_a1* self /* src: GUESS (medium) 
     }
 
     if (type == 0x18 || type == 7) {
-        char* target = (char*)&self->shape->unk20;
+        char* target = (char*)&((Struct_140b4da20_a1_unk20 *)self->collidable.shape)->unk20;
         int count = (*reinterpret_cast<int (**)(char*)>(*reinterpret_cast<char**>(target) + 0x8))(target);
         if (count > 100)
             res = false;

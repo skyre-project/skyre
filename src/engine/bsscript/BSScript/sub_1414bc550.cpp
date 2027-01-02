@@ -1,6 +1,10 @@
 // name: BSScript::Internal::VirtualMachine::AttemptObjectReset  // src: LE_MAP (order: between 1414bb8b0 and 1414bc6b0, callees or strings agree)
 // sub_1414bc550: conditional ref-held update of object at *a2 (calls 141488850/14148f680/vfunc+0x50), returns 1 or 0.
 #include "types/MemoryManager.h"
+#include "types/BSScript__Internal__VirtualMachine.h"
+#include "types/BSScript__IVMObjectBindInterface.h"
+#include "types/BSScript__ObjectTypeInfo.h"
+#include "types/BSScript__Object.h"
 #include "types/ScrapHeap.h"
 #include <windows.h>
 #include <intrin.h>
@@ -28,42 +32,11 @@ static_assert(sizeof(Struct_1414bc550_unk10) == 0x58, "Struct_1414bc550_unk10 la
 }
 
 namespace {
-// Struct_1414bc550_refBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414bc550_refBlock {
-    unsigned char _pad_0[0x8];
-    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414bc550_refBlock) == 0x10, "Struct_1414bc550_refBlock layout");
-}
-
-namespace {
-// Struct_1414bc550_target_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1414bc550_target::unk00; class not known)
-struct Struct_1414bc550_target_unk00 {
-    unsigned char _pad_0[0x8];
-    void* unk08;  // 08
-    unsigned char _pad_10[0x8];
-    unsigned long long lockStructure;  // 18  // src: FO4_PDB (confidence: medium) (BSScript::Object::pLockStructure)
-};
-static_assert(sizeof(Struct_1414bc550_target_unk00) == 0x20, "Struct_1414bc550_target_unk00 layout");
-}
-
-namespace {
 // Struct_1414bc550_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414bc550_target {
-    Struct_1414bc550_target_unk00* ptr;  // 00  // src: FO4_PDB (confidence: high) (BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>::pPtr)
+    BSScript__Object* ptr;  // 00  // src: FO4_PDB (confidence: high) (BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>::pPtr)
 };
 static_assert(sizeof(Struct_1414bc550_target) == 0x8, "Struct_1414bc550_target layout");
-}
-
-namespace {
-// Struct_1414bc550_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414bc550_self {
-    unsigned char _pad_0[0x10];
-    Struct_1414bc550_unk10* unk10;  // 10
-    unsigned char _pad_18[0x80];
-    void* objectBindPolicy;  // 98  // src: FO4_PDB (confidence: medium) (BSScript::Internal::VirtualMachine::rkObjectBindPolicy)
-};
-static_assert(sizeof(Struct_1414bc550_self) == 0xA0, "Struct_1414bc550_self layout");
 }
 
 extern "C" void* BSScript_Object_GetHandle(BSScript__Object* self);  // 14148e250
@@ -84,15 +57,15 @@ struct Guard9 {
 };
 }
 
-extern "C" char sub_1414bc550(Struct_1414bc550_self* self /* src: GUESS (medium) */, Struct_1414bc550_target* target /* src: GUESS (medium) */) {
-    if ((target->ptr->lockStructure & 0xFFFFFFFFFFFFFFFEULL) != 0)
+extern "C" char sub_1414bc550(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, Struct_1414bc550_target* target /* src: GUESS (medium) */) {
+    if ((((unsigned long long)target->ptr->lockStructure) & 0xFFFFFFFFFFFFFFFEULL) != 0)
         return 0;
-    char* handle = (char*)BSScript_Object_GetHandle((BSScript__Object*)target->ptr);  // src: GUESS (medium) (GetHandle result)
-    Struct_1414bc550_refBlock* refBlock = 0;  // src: GUESS (medium) (refcount block pointer, bumped below)
+    char* handle = (char*)BSScript_Object_GetHandle(target->ptr);  // src: GUESS (medium) (GetHandle result)
+    BSScript__ObjectTypeInfo* refBlock = 0;  // src: GUESS (medium) (refcount block pointer, bumped below)
     volatile long* refHeld = nullptr;  // src: GUESS (medium) (kept for release at end)
-    volatile long* refCount = (volatile long*)target->ptr->unk08;  // src: GUESS (medium)
+    volatile long* refCount = (volatile long*)target->ptr->type;  // src: GUESS (medium)
     if (refCount) {
-        refBlock = (Struct_1414bc550_refBlock*)refCount;
+        refBlock = (BSScript__ObjectTypeInfo*)refCount;
         _InterlockedIncrement(refCount);
         refHeld = refCount;
     }
@@ -113,7 +86,7 @@ extern "C" char sub_1414bc550(Struct_1414bc550_self* self /* src: GUESS (medium)
     char* const objBuf = obj;  // src: GUESS (medium) (request object base)
     BSScript_ObjectBindPolicy_GetInitialPropertyValues(self->objectBindPolicy, handle, &refBlock->name, objBuf, &initOut);
     BSScript_Object_Reset(target->ptr, (int)spanPair - (int)(spanPair >> 32));
-    (*(void (**)(void*, void*, void*, int))(self->unk10)->unk50)(&self->unk10, target, objBuf, 0);
+    (*(void (**)(void*, void*, void*, int))((*(Struct_1414bc550_unk10 **)&static_cast<BSScript__IVMObjectBindInterface&>(*self)))->unk50)((Struct_1414bc550_unk10 **)&static_cast<BSScript__IVMObjectBindInterface&>(*self), target, objBuf, 0);
     {
         Guard9 g = {obj + 8};
         BSScript_Object_UnlockForReset(target->ptr);

@@ -4,6 +4,7 @@
 // (0x18-byte elements). The name is looked up in the event-name table of a2+0x200 (scatter table); when it is not
 // found, the part before the first '.' is looked up and the remainder is attached as the event payload.
 #include "types/BShkbHkxDB__ProjectDBData.h"
+#include "types/BGSKeyword.h"
 #include "types/NiTextKeyExtraData.h"
 #include "types/BGSGamebryoSequenceGeneratorHolderSingleton.h"
 #include "types/NiControllerSequence.h"
@@ -68,12 +69,6 @@ struct Struct_14054cad0_record {
 };
 static_assert(sizeof(Struct_14054cad0_record) == 0x18, "Struct_14054cad0_record layout");
 }
-
-// Opaque_14054cad0_evRecord: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14054cad0_evRecord;
-
-// Opaque_14054cad0_payloadEvent: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14054cad0_payloadEvent;
 
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -152,7 +147,7 @@ extern "C" void sub_14054cad0(BGSGamebryoSequenceGeneratorHolderSingleton* self 
         BSFixedString_ctor_b1040((void**)&eventKey, (void* const*)entry);
         char record[0x18];  // src: GUESS (medium) hkb event record being built
         if (Lookup((char*)eventTable, (unsigned long long)eventKey, &hash, &eventId)) {
-            Opaque_14054cad0_evRecord* evRecord = (Opaque_14054cad0_evRecord*)sub_140baf1d0(record, ((Struct_14054cad0_entry*)entry)[-1].time, eventId);  // src: GUESS (low)
+            BGSKeyword* evRecord = (BGSKeyword*)sub_140baf1d0(record, ((Struct_14054cad0_entry*)entry)[-1].time, eventId);  // src: GUESS (low)
             Append(outEvents, (char*)evRecord);
             if (((Struct_14054cad0_record*)record)->payload)
                 hkReferencedObject_RemoveReference(((Struct_14054cad0_record*)record)->payload);
@@ -166,7 +161,7 @@ extern "C" void sub_14054cad0(BGSGamebryoSequenceGeneratorHolderSingleton* self 
                 BSFixedString_ctor_b0f90(&prefixKey, prefix);
                 unsigned prefixHash;  // src: GUESS (low) scatter hash output
                 if (Lookup((char*)eventTable, (unsigned long long)prefixKey, &prefixHash, &eventId)) {
-                    Opaque_14054cad0_payloadEvent* payloadEvent = (Opaque_14054cad0_payloadEvent*)hkbClipTrigger_hkbClipTrigger_WithPayload(record, ((Struct_14054cad0_entry*)entry)[-1].time, eventId, dotPos + 1);  // src: GUESS (low)
+                    BGSKeyword* payloadEvent = (BGSKeyword*)hkbClipTrigger_hkbClipTrigger_WithPayload(record, ((Struct_14054cad0_entry*)entry)[-1].time, eventId, dotPos + 1);  // src: GUESS (low)
                     Append(outEvents, (char*)payloadEvent);
                     if (((Struct_14054cad0_record*)record)->payload)
                         hkReferencedObject_RemoveReference(((Struct_14054cad0_record*)record)->payload);

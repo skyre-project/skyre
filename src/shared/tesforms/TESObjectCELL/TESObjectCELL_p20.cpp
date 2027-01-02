@@ -38,14 +38,6 @@ extern "C" long long TESWorldSpace_GetWaterType(TESWorldSpace*);
 extern "C" void ExtraDataList_SetWaterType(void* self, void* v);
 struct TESObjectREFR;
 namespace {
-// Struct_1402c06a0_refBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402c06a0_refBase {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402c06a0_refBase) == 0x2C, "Struct_1402c06a0_refBase layout");
-}
-namespace {
 // Struct_1402c06a0_handleSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402c06a0_handleSlot {
     unsigned int slotFlags;  // 00  src: GUESS (low)
@@ -68,14 +60,6 @@ extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);
 extern "C" void TESObjectREFR_AddWaterRefToWaterSystem(TESObjectREFR* self);
 extern "C" HandleListNode* sub_1402da3b0(void* self);
 extern "C" char DAT_1421a4280[];
-namespace {
-// Struct_1402c0820_refBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402c0820_refBase {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402c0820_refBase) == 0x2C, "Struct_1402c0820_refBase layout");
-}
 namespace {
 // Struct_1402c0820_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402c0820_entry {
@@ -341,9 +325,9 @@ int TESObjectCELL::RegisterAllWaterRefs() {
                 unsigned handleClass = nodeKey & 0x3f00000;  // src: GUESS (medium)
                 Struct_1402c06a0_handleSlot* handleSlot = (Struct_1402c06a0_handleSlot*)(BSPointerHandleManager_5_HandleEntries + (size_t)handleIndex * 16);  // src: GUESS (medium)
                 char* refObj = (char*)handleSlot->refObject;  // src: GUESS (medium)
-                Struct_1402c06a0_refBase* refBase = (Struct_1402c06a0_refBase*)(refObj ? refObj - 0x20 : 0);  // src: GUESS (medium)
+                TESObjectREFR* refBase = (TESObjectREFR*)(refObj ? refObj - 0x20 : 0);  // src: GUESS (medium)
                 if (refBase) {
-                    _InterlockedIncrement((volatile long*)&refBase->refCount);
+                    _InterlockedIncrement((volatile long*)&refBase->_refCount);
                     heldRef = (Struct_1402c06a0_heldRef*)refBase;
                 }
                 unsigned slotFlags = handleSlot->slotFlags;  // src: GUESS (medium)
@@ -404,9 +388,9 @@ int TESObjectCELL::UnregisterAllWaterRefs() {
                 unsigned classBits = entryWord & 0x3f00000;  // src: GUESS (medium) class field
                 Struct_1402c0820_entry* entry = (Struct_1402c0820_entry*)(BSPointerHandleManager_5_HandleEntries + (size_t)index * 16);  // src: GUESS (medium) 16-byte table entry
                 char* obj = (char*)entry->refObject;  // src: GUESS (low) stored object pointer
-                Struct_1402c0820_refBase* refBase = (Struct_1402c0820_refBase*)(obj ? obj - 0x20 : 0);  // src: GUESS (low) object base before header
+                TESObjectREFR* refBase = (TESObjectREFR*)(obj ? obj - 0x20 : 0);  // src: GUESS (low) object base before header
                 if (refBase) {
-                    _InterlockedIncrement((volatile long*)&refBase->refCount);
+                    _InterlockedIncrement((volatile long*)&refBase->_refCount);
                     held = (Struct_1402c0820_held*)refBase;
                 }
                 unsigned flags = entry->flags;  // src: GUESS (medium) entry flags

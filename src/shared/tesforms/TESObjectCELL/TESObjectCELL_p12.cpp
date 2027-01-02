@@ -3,6 +3,7 @@
 // Part 12: methods whose helper headers / declarations cannot share a translation unit with TESObjectCELL.cpp.
 #include "mem_context.h"
 #include "types/DECAL_CREATION_DATA.h"
+#include "types/Script.h"
 #include "types/TESFullName.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESForm.h"
@@ -189,8 +190,6 @@ struct Struct_1402c4a60_unk20 {
 };
 static_assert(sizeof(Struct_1402c4a60_unk20) == 0x28, "Struct_1402c4a60_unk20 layout");
 }
-// Opaque_1402c4a60_boundRefA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402c4a60_boundRefA;
 extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long long typeId);  // 14017e840
 extern "C" unsigned char TESForm_GetFormTypeFromFormString(unsigned sig);  // 1401e5c10
 extern "C" unsigned DAT_142078250;
@@ -408,14 +407,6 @@ struct Struct_1402ca1a0_unk20 {
 };
 static_assert(sizeof(Struct_1402ca1a0_unk20) == 0x10, "Struct_1402ca1a0_unk20 layout");
 }
-namespace {
-// Struct_1402ca1a0_handleObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402ca1a0_handleObj {
-    unsigned char _pad_0[0x20];
-    Struct_1402ca1a0_unk20* handleRef;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402ca1a0_handleObj) == 0x28, "Struct_1402ca1a0_handleObj layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 // 14017ebe0
 namespace {
@@ -604,16 +595,6 @@ struct RefRel {
 };
 }
 struct TESObjectCELL;
-namespace {
-// Struct_1402ce4f0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402ce4f0_refObj {
-    unsigned char _pad_0[0x54];
-    float posX;                        // 54  src: GUESS (low)
-    float posY;                        // 58  src: GUESS (low)
-    unsigned char _pad_5C[0x4];
-};
-static_assert(sizeof(Struct_1402ce4f0_refObj) == 0x60, "Struct_1402ce4f0_refObj layout");
-}
 // 1401b4b50
 namespace {
 struct Entry_1402ce4f0 {
@@ -685,14 +666,6 @@ struct Struct_1402cf840_held {
 };
 static_assert(sizeof(Struct_1402cf840_held) == 0x2C, "Struct_1402cf840_held layout");
 }
-namespace {
-// Struct_1402cf840_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402cf840_ref {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402cf840_ref) == 0x2C, "Struct_1402cf840_ref layout");
-}
 // Opaque_1402cf840_heldPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402cf840_heldPtr;
 namespace {
@@ -727,9 +700,6 @@ extern "C" bool TESFile_GetMaster(TESFile* form /* src: GUESS (low) */);  // 140
 extern "C" void BSTArray_NiPointer_T_push_back(void* self, void* src);  // 1402d3d80
 extern "C" bool TESObjectREFR_GetRefPersists(TESObjectREFR* form /* src: GUESS (low) */);  // 1402e4ac0
 struct Actor;
-namespace {
-struct Struct_1402d2b80_obj;
-}
 // Opaque_1402d2b80_slot380Result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402d2b80_slot380Result;
 namespace {
@@ -743,18 +713,9 @@ static_assert(sizeof(Struct_1402d2b80_captures) == 0x10, "Struct_1402d2b80_captu
 namespace {
 // Struct_1402d2b80_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d2b80_holder {
-    Struct_1402d2b80_obj* reference;  // 00  src: GUESS (medium)
+    TESObjectREFR* reference;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d2b80_holder) == 0x8, "Struct_1402d2b80_holder layout");
-}
-namespace {
-// Struct_1402d2b80_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402d2b80_obj {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x38];
-    unsigned long long typeId;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402d2b80_obj) == 0x48, "Struct_1402d2b80_obj layout");
 }
 typedef long long i64;
 extern "C" bool TESObjectREFR_HasTemp3D(TESObjectREFR* o);  // 1402e4a20
@@ -891,8 +852,6 @@ static __forceinline void ResetByType(TESObjectREFR* reference) {
     }
     }
 }
-// Opaque_1402d8c20_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402d8c20_mem;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char vtbl_1418250f8[];
 extern "C" char vtbl_141825138[];
@@ -1481,7 +1440,7 @@ bool TESObjectCELL::IsDefault() {
     if (reject)
         return false;
     if (!flagBit0) {
-        Opaque_1402c4a60_boundRefA* boundRefA = (Opaque_1402c4a60_boundRefA*)self->worldSpace;  // src: GUESS (medium)
+        TESWorldSpace* boundRefA = self->worldSpace;  // src: GUESS (medium)
         if (boundRefA) {
             if (TESWorldSpace_CantTravelFrom(boundRefA))
                 return false;
@@ -1491,7 +1450,7 @@ bool TESObjectCELL::IsDefault() {
         if ((self->formFlags & 0x80000) != 0)
             return false;
     } else {
-        Opaque_1402c4a60_boundRefA* boundRefB = (Opaque_1402c4a60_boundRefA*)self->worldSpace;  // src: GUESS (medium)
+        TESWorldSpace* boundRefB = self->worldSpace;  // src: GUESS (medium)
         if (boundRefB) {
             if (TESForm_TestFormFlags_0dbf0(boundRefB))
                 return false;
@@ -2201,13 +2160,13 @@ long long TESObjectCELL::AttachObjectToMultibounds(int* formHandle /* src: GUESS
     SKD_FN(1402ca1a0);
     Hold holder;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer(formHandle, &holder.ref);
-    Struct_1402ca1a0_handleObj* handleObj = (Struct_1402ca1a0_handleObj*)holder.ref;  // src: GUESS (medium)
-    this->TestObjectAgainstMultibounds((TESObjectREFR*)handleObj, flagA, flagB);
+    TESObjectREFR* handleObj = (TESObjectREFR*)holder.ref;  // src: GUESS (medium)
+    this->TestObjectAgainstMultibounds(handleObj, flagA, flagB);
     if (handleObj) {
         // Release the handle; on last reference, invoke the object's vtable slot 1.
         unsigned refCount = _InterlockedDecrement((volatile long*)((long long)handleObj + 0x28));  // src: GUESS (medium)
         if ((refCount & 0x3FF) == 0)
-            return ((long long (*)(long long))(*(const NiRefObject_vtbl**)((long long)&handleObj->handleRef))->DeleteThis)((long long)&handleObj->handleRef);
+            return ((long long (*)(long long))(*(const NiRefObject_vtbl**)((long long)&static_cast<BSHandleRefObject&>(*handleObj)))->DeleteThis)((long long)&static_cast<BSHandleRefObject&>(*handleObj));
         return refCount;
     }
     return 0;
@@ -2420,14 +2379,14 @@ unsigned int TESObjectCELL::AssignPersistentRefsToCellsInWorld(char**** ctx /* s
         do {
             {
                 RefGuard guard(cur->ptr);  // keeps the referenced object alive for this iteration (src: GUESS (low))
-                Struct_1402ce4f0_refObj* refObj = (Struct_1402ce4f0_refObj*)guard.p;  // src: GUESS (medium) object from the scatter entry
+                TESObjectREFR* refObj = (TESObjectREFR*)guard.p;  // src: GUESS (medium) object from the scatter entry
                 char*** ctxRef = *ctx;  // src: GUESS (low) indirection into the context
                 if (refObj) {
-                    float posX = refObj->posX;  // src: GUESS (medium) world position X
+                    float posX = refObj->data.location.x;  // src: GUESS (medium) world position X
                     float floorX = RoundDown(posX);  // src: GUESS (medium) truncated X
                     int cellX = (int)floorX >> 12;  // src: GUESS (medium) grid cell X
 
-                    float posY = refObj->posY;  // src: GUESS (medium) world position Y
+                    float posY = refObj->data.location.y;  // src: GUESS (medium) world position Y
                     float floorY = RoundDown(posY);  // src: GUESS (medium) truncated Y
                     unsigned short cellY = (int)floorY >> 12;  // src: GUESS (medium) grid cell Y
 
@@ -2534,10 +2493,10 @@ long long TESObjectCELL::ProcessAddonNodesForRefs(char*** outDesc /* src: GUESS 
         Struct_1402cf840_held* held = 0;  // src: GUESS (medium)
         Opaque_1402cf840_heldPtr* heldPtr = (Opaque_1402cf840_heldPtr*)&held;  // src: GUESS (low)
         do {
-            Struct_1402cf840_ref* ref = (Struct_1402cf840_ref*)*entry;  // src: GUESS (medium)
+            TESObjectREFR* ref = (TESObjectREFR*)*entry;  // src: GUESS (medium)
             held = (Struct_1402cf840_held*)ref;
             if (ref)
-                _InterlockedIncrement((volatile long*)&ref->refCount);
+                _InterlockedIncrement((volatile long*)&ref->_refCount);
             held = (Struct_1402cf840_held*)ref;
             Struct_1402cf840_descEntry* descEntry = (Struct_1402cf840_descEntry*)*outDesc;  // src: GUESS (medium)
             ***outDesc = 0;
@@ -2578,14 +2537,14 @@ int TESObjectCELL::CheckRefWants3D(void* captures__p, void* holder__p) {
     Struct_1402d2b80_captures* captures /* src: GUESS (medium) */ = (Struct_1402d2b80_captures*)captures__p;
     Struct_1402d2b80_holder* holder /* src: GUESS (medium) */ = (Struct_1402d2b80_holder*)holder__p;
     HolderGuard guard = {(char**)holder};  // src: GUESS (medium)
-    Struct_1402d2b80_obj* obj = holder->reference;  // src: GUESS (high)
+    TESObjectREFR* obj = holder->reference;  // src: GUESS (high)
     if (obj != 0) {
-        i64 typeId = obj->typeId;  // src: GUESS (medium)
+        i64 typeId = (long long)obj->data.objectReference;  // src: GUESS (medium)
         if (typeId == pRoomMarker || typeId == pBoundMarker || typeId == pPortalMarker) {
-            Opaque_1402d2b80_slot380Result* slot380Result = (Opaque_1402d2b80_slot380Result*)((char* (*)(void*))(((void**)obj->unk00))[0x380 / 8])(obj);  // src: GUESS (low)
+            Opaque_1402d2b80_slot380Result* slot380Result = (Opaque_1402d2b80_slot380Result*)((char* (*)(void*))(((void**)(*(void **)obj)))[0x380 / 8])(obj);  // src: GUESS (low)
             if (slot380Result != 0) {
-                if (TESObjectREFR_HasTemp3D((TESObjectREFR*)holder->reference) == 0) {
-                    if (sub_1402d42f0((TESForm*)holder->reference, *(unsigned char*)captures->strictPointer) == 0) TESObjectREFR_TrySet3D((TESObjectREFR*)holder->reference, 0, true);
+                if (TESObjectREFR_HasTemp3D(holder->reference) == 0) {
+                    if (sub_1402d42f0((TESForm*)holder->reference, *(unsigned char*)captures->strictPointer) == 0) TESObjectREFR_TrySet3D(holder->reference, 0, true);
                     return true;
                 }
             }
@@ -2600,7 +2559,7 @@ int TESObjectCELL::CheckRefWants3D(void* captures__p, void* holder__p) {
                         if (!notFlagged) return true;
                     }
                 }
-                g_tes->AttachModel((TESObjectREFR*)holder->reference, (TESObjectCELL*)captures->parentCell, 0, false, 0);
+                g_tes->AttachModel(holder->reference, (TESObjectCELL*)captures->parentCell, 0, false, 0);
             }
         }
     }
@@ -2719,7 +2678,7 @@ void TESObjectCELL::PerformQueuedChildAttaches() {
                         *(void**)g_NiTMapBase_Ptr_QUEUED_ATTACH = vtbl_1418250f8;
                         TESObjectCELL_PerformQueuedChildAttaches_static_int = 0x25;
                         TESObjectCELL_PerformQueuedChildAttaches_static_int_2 = 0;
-                        Opaque_1402d8c20_mem* mem = (Opaque_1402d8c20_mem*)crt_NiMalloc(0x128);
+                        Script* mem = (Script*)crt_NiMalloc(0x128);
                         GetQueuedAttachMap_static_pMapItem = mem;
                         memset(mem, 0, (size_t)TESObjectCELL_PerformQueuedChildAttaches_static_int * 8);
                         *(void**)g_NiTMapBase_Ptr_QUEUED_ATTACH = vtbl_141825138;

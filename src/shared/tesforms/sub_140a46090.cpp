@@ -1,5 +1,6 @@
 // name: Papyrus_ObjectReference_IsFurnitureInUse  // src: EXE (Papyrus native registration "ObjectReference"."IsFurnitureInUse")
 #include "types/NiRefObject.h"
+#include "types/BSHandleRefObject.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
@@ -8,15 +9,6 @@ struct ExtraReservedMarkers;
 struct TESFurniture;
 struct TESObjectREFR;
 
-namespace {
-// Struct_140a46090_refHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a46090_refHandle {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a46090_refHandle) == 0x2C, "Struct_140a46090_refHandle layout");
-}
 // sub_140a46090: scan 0x19 slots of a3's bitset under lock a3+0x88; returns true if any slot is set and handled.
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa40(TESObjectREFR* a);  // 1402ffa40
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
@@ -43,7 +35,7 @@ extern "C" bool sub_140a46090(BSScript__Internal__VirtualMachine* unusedArg1 /* 
     bool anyHandled;  // src: GUESS (medium)
     int keepScanning;  // src: GUESS (medium)
     unsigned slot;  // src: GUESS (high)
-    Struct_140a46090_refHandle* refHandle = 0;  // src: GUESS (medium)
+    TESObjectREFR* refHandle = 0;  // src: GUESS (medium)
     unsigned resultBuf[2];  // src: GUESS (low)
     (void)unusedArg1;
     (void)unusedArg2;
@@ -73,8 +65,8 @@ extern "C" bool sub_140a46090(BSScript__Internal__VirtualMachine* unusedArg1 /* 
                     BSPointerHandleManagerInterface_GetSmartPointer_676c0(handleOut, &refHandle);
                     anyHandled = refHandle != 0;
                     if (refHandle) {
-                        char* holder = (char*)&refHandle->handleRefObject;  // src: GUESS (low)
-                        if ((_InterlockedDecrement((volatile long*)&refHandle->refCount) & 0x3FF) == 0)
+                        char* holder = (char*)&static_cast<BSHandleRefObject&>(*refHandle);  // src: GUESS (low)
+                        if ((_InterlockedDecrement((volatile long*)&refHandle->_refCount) & 0x3FF) == 0)
                             ((NiRefObject*)holder)->DeleteThis();
                     }
                 }

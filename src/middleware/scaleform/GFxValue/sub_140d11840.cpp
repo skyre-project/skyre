@@ -5,15 +5,8 @@
 //   pair B (flags byte @+0x18): p08 released unless flags&2, p10 released unless flags&1
 // release(p): if p && (p->count@+0x10 & 0x3ffffff): p->count -= 1; sub_140cf6c80(p).  Slots are nulled afterwards.
 #include "global_names.h"  // global names
+#include "types/GRefCountBaseGC_323.h"
 
-namespace {
-// Struct_140d11840_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d11840_p {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d11840_p) == 0x14, "Struct_140d11840_p layout");
-}
 extern "C" char vtbl_141a28140[];
 struct Alloc {
     void** vt;
@@ -42,11 +35,11 @@ extern "C" void sub_140d11840(Rec* r) {
     }
     unsigned char f = r->flagsA;
     if ((f & 2) == 0) {
-        Struct_140d11840_p* p = (Struct_140d11840_p*)r->p20;
+        GRefCountBaseGC_323* p = (GRefCountBaseGC_323*)r->p20;
         if (p) {
-            unsigned c = p->refCount;
+            unsigned c = p->RefCount;
             if ((c & 0x3ffffff) != 0) {
-                p->refCount = c - 1;
+                p->RefCount = c - 1;
                 GRefCountBaseGC_323_ReleaseInternal(p);
                 f = r->flagsA;
             }
@@ -54,11 +47,11 @@ extern "C" void sub_140d11840(Rec* r) {
     }
     r->p20 = 0;
     if ((f & 1) == 0) {
-        Struct_140d11840_p* p = (Struct_140d11840_p*)r->p28;
+        GRefCountBaseGC_323* p = (GRefCountBaseGC_323*)r->p28;
         if (p) {
-            unsigned c = p->refCount;
+            unsigned c = p->RefCount;
             if ((c & 0x3ffffff) != 0) {
-                p->refCount = c - 1;
+                p->RefCount = c - 1;
                 GRefCountBaseGC_323_ReleaseInternal(p);
             }
         }
@@ -66,11 +59,11 @@ extern "C" void sub_140d11840(Rec* r) {
     r->p28 = 0;
     f = r->flagsB;
     if ((f & 2) == 0) {
-        Struct_140d11840_p* p = (Struct_140d11840_p*)r->p08;
+        GRefCountBaseGC_323* p = (GRefCountBaseGC_323*)r->p08;
         if (p) {
-            unsigned c = p->refCount;
+            unsigned c = p->RefCount;
             if ((c & 0x3ffffff) != 0) {
-                p->refCount = c - 1;
+                p->RefCount = c - 1;
                 GRefCountBaseGC_323_ReleaseInternal(p);
                 f = r->flagsB;
             }
@@ -78,11 +71,11 @@ extern "C" void sub_140d11840(Rec* r) {
     }
     r->p08 = 0;
     if ((f & 1) == 0) {
-        Struct_140d11840_p* p = (Struct_140d11840_p*)r->p10;
+        GRefCountBaseGC_323* p = (GRefCountBaseGC_323*)r->p10;
         if (p) {
-            unsigned c = p->refCount;
+            unsigned c = p->RefCount;
             if ((c & 0x3ffffff) != 0) {
-                p->refCount = c - 1;
+                p->RefCount = c - 1;
                 GRefCountBaseGC_323_ReleaseInternal(p);
             }
         }

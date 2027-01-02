@@ -8,17 +8,6 @@
 #include "global_names.h"  // global names
 #include "ni_point_copy.h"
 
-namespace {
-// Struct_1407643d0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407643d0_p {
-    unsigned char _pad_0[0x54];
-    float positionX;                        // 54  src: GUESS (medium)
-    float positionY;                        // 58  src: GUESS (medium)
-    float positionZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407643d0_p) == 0x60, "Struct_1407643d0_p layout");
-}
-
 struct ProcessLists;
 
 namespace {
@@ -171,9 +160,9 @@ extern "C" void sub_1407643d0() {
     if (handle != BSUntypedPointerHandle_16_10_hNull) {
         ActorRef handleActor;  // src: GUESS (medium) actor behind the handle
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&targetHandle, &handleActor.p);
-        centerPos.x = ((Struct_1407643d0_p*)handleActor.p)->positionX;
-        centerPos.y = ((Struct_1407643d0_p*)handleActor.p)->positionY;
-        centerPos.z = ((Struct_1407643d0_p*)handleActor.p)->positionZ;
+        centerPos.x = ((TESObjectREFR*)handleActor.p)->data.location.x;
+        centerPos.y = ((TESObjectREFR*)handleActor.p)->data.location.y;
+        centerPos.z = ((TESObjectREFR*)handleActor.p)->data.location.z;
     }
 
     ActorScrapArray actors;  // src: GUESS (medium) candidate actors in range

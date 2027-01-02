@@ -2,6 +2,7 @@
 // Layout: types/NiPathController.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPathController.cpp.
 #include "types/NiPosDataKey.h"
+#include "engine_views.h"
 #include "types/NiObject.h"
 #include "types/NiFloatData.h"
 #include "types/NiRefObject.h"
@@ -16,15 +17,6 @@
 #include <math.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140f82170_newObj58: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f82170_newObj58 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f82170_newObj58) == 0xC, "Struct_140f82170_newObj58 layout");
-}
 
 // Opaque_140f82170_newBuffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f82170_newBuffer;
@@ -68,7 +60,7 @@ unsigned int NiPathController::CopyMembers(NiPathController* pkDest /* name src:
     // Refcounted pointer at 0x58: clone the source object, swap it into dst with refcount handling.
     void* srcObj58 = this->pathData;  // this: GUESS (low)
     if (srcObj58) {
-        Struct_140f82170_newObj58* newObj58 = (Struct_140f82170_newObj58*)(*(void* (**)(void*, void*))(*(char**)srcObj58 + 0xB8))(srcObj58, kCloning);  // this: GUESS (low)
+        CountedObject* newObj58 = (CountedObject*)(*(void* (**)(void*, void*))(*(char**)srcObj58 + 0xB8))(srcObj58, kCloning);  // this: GUESS (low)
         NiRefObject* oldObj58 = (NiRefObject*)pkDest->pathData;  // this: GUESS (low)
         if ((volatile long*)oldObj58 != (volatile long*)newObj58) {
             if (newObj58)

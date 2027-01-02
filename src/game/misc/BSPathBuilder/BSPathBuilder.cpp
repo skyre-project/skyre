@@ -2,6 +2,8 @@
 // Layout: types/BSPathBuilder.h
 #include "mem_context.h"
 #include "types/Pathing.h"
+#include "types/NiPoint3.h"
+#include "engine_views.h"
 #include "types/_nested.h"
 #include "types/IPathBuilderTracker.h"
 #include "types/BSPathingDoor.h"
@@ -42,14 +44,6 @@
 #include "types/Struct_1411f6c20.h"
 #include "types/Struct_CombatNavmeshSearchT_unk28_el_2.h"
 #include <string.h>
-
-namespace {
-// Struct_141204570_aspRequest: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141204570_aspRequest {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1404fae40_a0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -171,26 +165,6 @@ struct Struct_141204d70_arr2Data {
     void* door;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141204d70_arr2Data) == 0x8, "Struct_141204d70_arr2Data layout");
-}
-
-namespace {
-// Struct_141208400_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141208400_elem {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141208400_elem) == 0x10, "Struct_141208400_elem layout");
-}
-
-namespace {
-// Struct_141204d70_arr1Data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141204d70_arr1Data {
-    void* startInfo;                        // 00  src: GUESS (medium)
-    void* nextInfo;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141204d70_arr1Data) == 0x10, "Struct_141204d70_arr1Data layout");
 }
 
 namespace {
@@ -716,14 +690,6 @@ struct AStarSolver {
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
-// Struct_141207b30_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141207b30_old {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141207b30_old) == 0xC, "Struct_141207b30_old layout");
-}
-namespace {
 // Struct_141207b30_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141207b30_out {
     unsigned char _pad_0[0x8];
@@ -894,10 +860,6 @@ struct FilterAdapter {
 struct IPathSmootherRayCast;
 struct NiPoint3;
 struct PathSmootherRayCastUsePreferredTris;
-// Opaque_141209dd0_extra2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141209dd0_extra2;
-// Opaque_141209dd0_extra3: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141209dd0_extra3;
 // Opaque_141209dd0_extra4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141209dd0_extra4;
 // Opaque_141209dd0_extra5: an object the code only passes on; src: SHAPE (class not known)
@@ -980,7 +942,7 @@ BSPathBuilder* BSPathBuilder::Construct(PathingRequest** aspRequest /* name src:
     *(void**)this = BSPathBuilder_vftable;
     this->request = *aspRequest;
     if (*aspRequest)
-        _InterlockedIncrement((volatile long*)&((Struct_141204570_aspRequest*)(*aspRequest))->refCount[0]);
+        _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)(*aspRequest))->refCount)[0]);
     *(void**)&this->solution = (void*)*aspSolution;
     if (*aspSolution)
         _InterlockedIncrement(*aspSolution);
@@ -1118,15 +1080,15 @@ bool BSPathBuilder::BuildNavMeshInfoPath(long long a2 /* src: GUESS (low) */, lo
     if (pair.arr1.size >= 2) {
         PathBuilderFlight_AppendWaypoint((char*)this->solution, &this->request->start);
         Struct_141204d70_arr2Data* arr2Data = (Struct_141204d70_arr2Data*)pair.arr2.data;  // src: GUESS (medium) door objects
-        Struct_141204d70_arr1Data* arr1Data = (Struct_141204d70_arr1Data*)pair.arr1.data;  // src: GUESS (medium) door path entries
+        clib::BSSimpleList<void *>* arr1Data = (clib::BSSimpleList<void *>*)pair.arr1.data;  // src: GUESS (medium) door path entries
         if (arr2Data->door) {
             DoorLoc loc1;
             DoorLoc loc2;
             void* door = arr2Data->door;
             unsigned char (**vt)(void*, void*) = *(unsigned char (***)(void*, void*))door;
             if (((unsigned char (*)(void*, void*))((const BSPathingDoor_vtbl*)vt)->GetThisSideDoorLoc)(door, &loc1) && ((unsigned char (*)(void*, void*))((const BSPathingDoor_vtbl*)vt)->GetOtherSideDoorLoc)(door, &loc2)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                sub_14120a2a0((char*)this->solution, arr1Data->startInfo, &loc1, arr2Data);
-                BSPathingSolution_AddVirtualPathingNode((Struct_141204a20 *)this->solution, loc2.buf, arr1Data->nextInfo);
+                sub_14120a2a0((char*)this->solution, arr1Data->item, &loc1, arr2Data);
+                BSPathingSolution_AddVirtualPathingNode((Struct_141204a20 *)this->solution, loc2.buf, arr1Data->next);
             } else {
                 IPathBuilderTracker* errSink = (IPathBuilderTracker*)this->GetNullPathTracker();  // src: GUESS (medium) log sink
                 IPathBuilderTracker_Error((NullPathBuilderTracker*)errSink, "Found an invalid Teleport Door location");
@@ -1901,7 +1863,7 @@ bool BSPathBuilder::CheckClosestEdgeToGoal(unsigned int pointIndex /* src: GUESS
     if (solutionRef->virtualNodeCapacity >= 0)
         elemBase = (char*)solutionRef->virtualNodes;
 
-    Struct_141208400_elem* elem = (Struct_141208400_elem*)&((Struct_1408e0290_a1_el*)elemBase)[(size_t)pointIndex];
+    NiPoint3* elem = (NiPoint3*)&((Struct_1408e0290_a1_el*)elemBase)[(size_t)pointIndex];
     V3_1411df7f0 start;  // src: GUESS (low)
     start.x = elem->x;
     start.y = elem->y;
@@ -2089,7 +2051,7 @@ unsigned BSPathBuilder::BuildPathToValidNavMeshTriangle(char* req /* src: GUESS 
             BSPathingLocation_assign(q.rec2, req);
             q.flag = flagIn ^ 1u;
             PathingRequest* np = this->request;  // src: GUESS (medium)
-            Struct_141207b30_old* old = (Struct_141207b30_old*)q.ptr;  // src: GUESS (medium)
+            CountedObject* old = (CountedObject*)q.ptr;  // src: GUESS (medium)
             result = 1;
             if ((char*)np != (char*)old) {
                 if (np)
@@ -2240,8 +2202,8 @@ unsigned char BSPathBuilder::TryBuildStraightPath(float* from /* src: GUESS (med
 unsigned char BSPathBuilder::RunPathSmoother(void* extra2__p, void* extra3__p, void* extra4__p, void* extra5__p, void* extra6__p) {
     SKD_FN(141209dd0);
     BSPathBuilder* self /* src: GUESS (medium) */ = this;
-    Opaque_141209dd0_extra2* extra2 /* src: GUESS (low) */ = (Opaque_141209dd0_extra2*)extra2__p;
-    Opaque_141209dd0_extra3* extra3 /* src: GUESS (low) */ = (Opaque_141209dd0_extra3*)extra3__p;
+    NiPoint3* extra2 /* src: GUESS (low) */ = (NiPoint3*)extra2__p;
+    NiPoint3* extra3 /* src: GUESS (low) */ = (NiPoint3*)extra3__p;
     Opaque_141209dd0_extra4* extra4 /* src: GUESS (low) */ = (Opaque_141209dd0_extra4*)extra4__p;
     Opaque_141209dd0_extra5* extra5 /* src: GUESS (low) */ = (Opaque_141209dd0_extra5*)extra5__p;
     Opaque_141209dd0_extra6* extra6 /* src: GUESS (low) */ = (Opaque_141209dd0_extra6*)extra6__p;
@@ -2250,7 +2212,7 @@ unsigned char BSPathBuilder::RunPathSmoother(void* extra2__p, void* extra3__p, v
     ReleaseGuard guard = {temp};  // src: GUESS (high) releases temp on scope exit
     BSPathingRequest_GetSmoothingParameters(self->request, stackArgs);
     PathSmootherRayCastUsePreferredTris_ctor(temp, stackArgs);
-    unsigned char result = BSPathing_PiecewiseSmoothPath((*(void**)&BSPathing_pInstance), (BSPathingRequest*)self->request, self->solution, (IPathSmootherRayCast*)temp, (const NiPoint3*)extra2, (const NiPoint3*)extra3, (long long)extra4, extra5, extra6);  // src: GUESS (medium)
+    unsigned char result = BSPathing_PiecewiseSmoothPath((*(void**)&BSPathing_pInstance), (BSPathingRequest*)self->request, self->solution, (IPathSmootherRayCast*)temp, extra2, extra3, (long long)extra4, extra5, extra6);  // src: GUESS (medium)
     return result;
 }
 

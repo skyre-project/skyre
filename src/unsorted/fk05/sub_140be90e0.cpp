@@ -1,17 +1,9 @@
 // name: ReleaseKeyedHandle  // src: GUESS (confidence: low) (decrements a per-key refcount in an inline slot or heap-like array, freeing at zero; called from Unl)
 // sub_140be90e0: releases or decrements a handle/entry in the inline slot (+0x20) or the array at +0x38
 #include "types/AnimationFileManagerSingleton.h"
+#include "types/BSResourceEntry.h"
 #include <stdint.h>
 #include <intrin.h>
-
-namespace {
-// Struct_140be90e0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140be90e0_v2 {
-    unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
-};
-static_assert(sizeof(Struct_140be90e0_v2) == 0x10, "Struct_140be90e0_v2 layout");
-}
 
 extern "C" void BSResource_DecRefAndRelease(void* a1);  // 140bc8780
 extern "C" unsigned char sub_140bea990(void* a1, void* a2);
@@ -45,7 +37,7 @@ struct Arr {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140be90e0(AnimationFileManagerSingleton* manager /* src: GUESS (low) */, Key* animKey /* src: GUESS (low) */) {
-    Struct_140be90e0_v2* currentHandle = (Struct_140be90e0_v2*)(manager->currentAnimation).unk00;
+    BSResourceEntry* currentHandle = (BSResourceEntry*)(manager->currentAnimation).unk00;
     if (currentHandle && ((Key*)manager->currentAnimation.fileInfo)->Equals(*animKey)) {
         if (--((manager->currentAnimation).counter) == 0) {
             if (currentHandle) {

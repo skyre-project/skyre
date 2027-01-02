@@ -2,18 +2,9 @@
 // Layout: types/BSScript__ILoader.h
 #include "polymorphic_object.h"
 #include "types/BSScript__ILoader.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1409eceb0_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409eceb0_refCounted {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1409eceb0_refCounted) == 0x10, "Struct_1409eceb0_refCounted layout");
-}
 
 namespace {
 // Struct_1409eceb0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -33,7 +24,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 void* BSScript__ILoader::Destruct_1409eceb0() {
     SKD_FN(1409eceb0);
     CompiledScriptLoader_StringTable_dtor(((Struct_1409eceb0_this*)this)->stringTable);
-    Struct_1409eceb0_refCounted* refCounted = (Struct_1409eceb0_refCounted*)((Struct_1409eceb0_this*)this)->heldRef;  // src: GUESS (medium) (refcounted member at +0x10)
+    CountedObject* refCounted = (CountedObject*)((Struct_1409eceb0_this*)this)->heldRef;  // src: GUESS (medium) (refcounted member at +0x10)
     // Drop one reference; the last owner calls vtable slot 0 (destructor).
     if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->refCount, -1) == 1)
         ((PolymorphicObject*)refCounted)->DeletingDtor(1);

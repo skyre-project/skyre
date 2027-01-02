@@ -1,6 +1,7 @@
 // CombatBehaviorTreeValueNodeT: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTreeValueNodeT.h
 #include "types/Struct_14055d960.h"
+#include "tls_block.h"
 #include "types/CombatBehaviorThread.h"
 #include "stored_function.h"
 #include "types/Actor.h"
@@ -136,14 +137,6 @@ struct Opaque_1408b3d70_combatGroup;
 // Opaque_1408c3bb0_inventory: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408c3bb0_inventory;
 
-namespace {
-// Struct_14087d550_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14087d550_tlsBlock {
-    unsigned char _pad_0[0x6A0];
-    void* currentThread;  // 6A0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14087d550_tlsBlock) == 0x6A8, "Struct_14087d550_tlsBlock layout");
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
 struct Ref {
@@ -238,7 +231,7 @@ unsigned int CombatBehaviorTreeValueNodeT::GetValue_UInt_CombatBehaviorEquipCont
     SKD_FN(14087d550);
     unsigned int result = 0;  // src: GUESS (medium)
     char* threadLocal = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    Struct_14087d550_tlsBlock* tlsBlock = (Struct_14087d550_tlsBlock*)((char**)threadLocal)[(unsigned long long)g_tls_index];  // src: GUESS (medium)
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)threadLocal)[(unsigned long long)g_tls_index];  // src: GUESS (medium)
     Struct_14087d4f0_currentThread* btContext = (Struct_14087d4f0_currentThread*)tlsBlock->currentThread;  // TLS slot +0x6a0 holds a POINTER (the current behavior-tree context)  // src: GUESS (medium)
     Pair16 argPair = *(Pair16*)btContext->currentNodeRef;  // src: GUESS (low)
     if (argPair.a) {
@@ -424,7 +417,7 @@ long long CombatBehaviorTreeValueNodeT::GetValue_b7290() {
     SKD_FN(1408b7290);
     unsigned int moduleIndex = g_tls_index;  // src: GUESS (medium) TLS slot index global
     char* threadLocal = (char*)__readgsqword(0x58);  // src: GUESS (medium) TEB->ThreadLocalStoragePointer
-    Struct_14087d550_tlsBlock* tlsBlock = (Struct_14087d550_tlsBlock*)((char**)threadLocal)[(unsigned long long)moduleIndex];  // src: GUESS (medium) per-module TLS block
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)threadLocal)[(unsigned long long)moduleIndex];  // src: GUESS (medium) per-module TLS block
     CombatBehaviorThread* module = (CombatBehaviorThread*)tlsBlock->currentThread;  // src: GUESS (medium) module record
     union {
         __m128i v;

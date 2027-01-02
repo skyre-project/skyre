@@ -4,16 +4,9 @@
 // manager's levels at +0x3e5..+0x3e7), refresh geometry via sub_140b7f270 and, when `grow` is set, try to merge it into a
 // larger free slot (sub_140b62160 / sub_140b5eef0) or swap it with the first active entry when that one is smaller.
 #include "types/hkpSimulationIsland.h"
+#include "types/hkpEntity.h"
 #include "types/hkpWorld.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b5eae0_inactiveSimulationIsland: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140b5eae0_inactiveSimulationIsland {
-    unsigned char _pad_0[0x2C];
-    unsigned short storageIndex;  // 2C  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140b5eae0_c_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -37,34 +30,6 @@ struct Struct_140b5eae0_c {
 static_assert(sizeof(Struct_140b5eae0_c) == 0x178, "Struct_140b5eae0_c layout");
 }
 
-namespace {
-// Struct_140b5eae0_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b5eae0_first {
-    unsigned char _pad_0[0x130];
-    char* island;  // 130  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b5eae0_first) == 0x138, "Struct_140b5eae0_first layout");
-}
-
-namespace {
-// Struct_140b5eae0_lead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b5eae0_lead {
-    unsigned char _pad_0[0x130];
-    char* island;  // 130  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b5eae0_lead) == 0x138, "Struct_140b5eae0_lead layout");
-}
-
-namespace {
-// Struct_140b5eae0_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b5eae0_other {
-    unsigned char _pad_0[0x2C];
-    unsigned short index;  // 2C  src: GUESS (low)
-    unsigned char _pad_2E[0x3A];
-    int entityCount;  // 68  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b5eae0_other) == 0x6C, "Struct_140b5eae0_other layout");
-}
 extern "C" void hkArrayUtil_reserveMore(void*, void*, int);  // 140aa3780
 extern "C" void hkReferencedObject_AddReference(void*);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(void*);  // 140aa2770
@@ -77,7 +42,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void sub_140b5eae0(hkpWorld* self, hkpSimulationIsland* node, char grow) {
     ((long long*)self->inactiveSimulationIslands.data)[(unsigned long long)node->storageIndex] =
         ((long long*)self->inactiveSimulationIslands.data)[(long long)(self->inactiveSimulationIslands.size + -1)];
-    ((Struct_140b5eae0_inactiveSimulationIsland*)(((long long*)self->inactiveSimulationIslands.data)[(unsigned long long)node->storageIndex]))->storageIndex =
+    ((hkpSimulationIsland*)(((long long*)self->inactiveSimulationIslands.data)[(unsigned long long)node->storageIndex]))->storageIndex =
         node->storageIndex;
     self->inactiveSimulationIslands.size = self->inactiveSimulationIslands.size + -1;
     if ((unsigned)self->activeSimulationIslands.size == ((unsigned)self->activeSimulationIslands.capacityAndFlags & 0x3fffffff)) hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &self->activeSimulationIslands, 8);
@@ -109,10 +74,10 @@ extern "C" void sub_140b5eae0(hkpWorld* self, hkpSimulationIsland* node, char gr
         } while ((int)u6 < node->entities.unk08);
     }
     hkpWorldAgentUtil_warpTime(node, *(float*)&node->timeOfDeactivation, self->dynamicsStepInfo.stepInfo.startTime, self->collisionInput);
-    Struct_140b5eae0_first* first = (Struct_140b5eae0_first*)*(long long*)node->entities.unk00;
+    hkpEntity* first = (hkpEntity*)*(long long*)node->entities.unk00;
     hkReferencedObject_AddReference(first);
     hkpWorldCallbackUtil_fireIslandActivated(self, node);
-    if (first->island == (char*)node) {
+    if ((char *)first->simulationIsland == (char*)node) {
         hkReferencedObject_RemoveReference(first);
         if (grow != 0) {
             int a = node->numConstraints + 3;
@@ -121,9 +86,9 @@ extern "C" void sub_140b5eae0(hkpWorld* self, hkpSimulationIsland* node, char gr
             long long hit = hkpWorldOperationUtil_findInactiveIslandToMerge(self, &self->activeSimulationIslands, a, node);
             if (hit != 0) {
                 do {
-                    Struct_140b5eae0_lead* lead = (Struct_140b5eae0_lead*)*(long long*)node->entities.unk00;
+                    hkpEntity* lead = (hkpEntity*)*(long long*)node->entities.unk00;
                     hkpWorldOperationUtil_internalMergeTwoIslands(self, hit, node);
-                    node = (hkpSimulationIsland*)lead->island;
+                    node = lead->simulationIsland;
                     u6 = (int)u8 + 1;
                     u8 = u6;
                     a = node->numConstraints + 3;
@@ -139,10 +104,10 @@ extern "C" void sub_140b5eae0(hkpWorld* self, hkpSimulationIsland* node, char gr
         }
         unsigned short idx = node->storageIndex;
         if (idx != 0) {
-            Struct_140b5eae0_other* other = (Struct_140b5eae0_other*)*(long long*)self->activeSimulationIslands.data;
-            if (other->entityCount < node->entities.unk08) {
+            hkpSimulationIsland* other = (hkpSimulationIsland*)*(long long*)self->activeSimulationIslands.data;
+            if (other->entities.unk08 < node->entities.unk08) {
                 node->storageIndex = 0;
-                other->index = idx;
+                other->storageIndex = idx;
                 *(long long*)self->activeSimulationIslands.data = (long long)node;
                 ((long long*)self->activeSimulationIslands.data)[(unsigned long long)idx] = (long long)other;
                 return;

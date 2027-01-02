@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_1404cdfb0.h"
+#include "types/NavMesh.h"
 #include "types/BSNavmesh.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -69,24 +70,6 @@ struct Struct_1404d5d20_unk10 {
     unsigned int formID;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d5d20_unk10) == 0x14, "Struct_1404d5d20_unk10 layout");
-}
-
-namespace {
-// Struct_1404d5d20_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d5d20_helper {
-    unsigned char _pad_0[0x28];
-    unsigned char refBase[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404d5d20_helper) == 0x30, "Struct_1404d5d20_helper layout");
-}
-
-namespace {
-// Struct_1404d5d20_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d5d20_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404d5d20_newRef) == 0xC, "Struct_1404d5d20_newRef layout");
 }
 
 namespace {
@@ -452,13 +435,13 @@ unsigned int ObstacleTaskData::Process_1404d5d20() {
     tls_memContext = MC_NM_OBSTACLE;
     if (BSNavmeshInfo_GetNavMesh((char*)this->info, (char**)&this->srcMesh)) {
         char* scratchRef = (char*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (low)
-        Struct_1404d5d20_helper* helper = (Struct_1404d5d20_helper*)(scratchRef ? (char*)NavMesh_ctor(scratchRef) : 0);  // src: GUESS (medium)
-        Struct_1404d5d20_newRef* newRef = (Struct_1404d5d20_newRef*)(helper ? (char*)&helper->refBase : 0);  // src: GUESS (medium)
+        NavMesh* helper = (NavMesh*)(scratchRef ? (char*)NavMesh_ctor(scratchRef) : 0);  // src: GUESS (medium)
+        BSNavmesh* newRef = (BSNavmesh*)(helper ? (char*)&helper->__vftable_BSNavmesh_ : 0);  // src: GUESS (medium)
         char* oldRef = (char*)this->newNavMesh;  // src: GUESS (medium)
         if ((char*)newRef != oldRef) {
             if (newRef)
-                _InterlockedIncrement((volatile long*)&newRef->refCount);
-            this->newNavMesh = (BSNavmesh*)newRef;
+                _InterlockedIncrement((volatile long*)&newRef->_refCount);
+            this->newNavMesh = newRef;
             if (oldRef)
                 relObj(oldRef, offsetof(NiRefObject, _refCount));
         }

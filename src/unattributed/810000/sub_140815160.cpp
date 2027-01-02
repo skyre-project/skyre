@@ -1,6 +1,7 @@
 // name: NavMesh::TestTriangleVisibility  // src: GUESS (confidence: low) (navmesh triangle lookup, occlusion and cooldown checks, status code stored to state+0x70)
 // Reconstructs sub_140815160 (navmesh triangle visibility / occlusion & cooldown test).
 #include "types/NiRefObject.h"
+#include "types/NavmeshPathPoint.h"
 #include "types/CombatCoverSearch.h"
 #include <intrin.h>
 #include <stddef.h>
@@ -32,17 +33,6 @@ struct Struct_140815160_DAT_143254a78 {
     char* coverMap;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140815160_DAT_143254a78) == 0x38, "Struct_140815160_DAT_143254a78 layout");
-}
-
-namespace {
-// Struct_140815160_query: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140815160_query {
-    unsigned char _pad_0[0x8];
-    unsigned short triangleIndex;  // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-    unsigned short edgeIndex;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140815160_query) == 0x12, "Struct_140815160_query layout");
 }
 
 namespace {
@@ -128,14 +118,14 @@ struct Vec3 {
 }  // namespace
 
 // name: NavMesh triangle visibility query  // src: GUESS (confidence: low) (occlusion/cooldown flow in body)
-extern "C" bool sub_140815160(Struct_140815160_query* query /* src: GUESS (low) */, CombatCoverSearch* state /* src: GUESS (medium) */) {
+extern "C" bool sub_140815160(NavmeshPathPoint* query /* src: GUESS (low) */, CombatCoverSearch* state /* src: GUESS (medium) */) {
     int32_t status = 0;
     union {
         uint32_t u;
         uint8_t b[4];
     } info;
 
-    uint8_t r = BSNavmesh_GetCoverData(*(char**)query, query->triangleIndex, query->edgeIndex, &info.b[1], &info.b[2]);
+    uint8_t r = BSNavmesh_GetCoverData(*(char**)query, query->triangleIndex, (*(unsigned short*)&query->edgeIndex), &info.b[1], &info.b[2]);
     uint8_t c = r;
     info.b[0] = r;
     info.b[3] = (r == 2);

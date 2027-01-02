@@ -1,19 +1,11 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1408bc220_owner_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408bc220_owner::unk00; class not known)
-struct Struct_1408bc220_owner_unk00 {
-    unsigned char _pad_0[0x14];
-    int unk14;  // 14
-};
-static_assert(sizeof(Struct_1408bc220_owner_unk00) == 0x18, "Struct_1408bc220_owner_unk00 layout");
-}
+#include "types/CombatPath.h"
 
 namespace {
 // Struct_1408bc220_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bc220_owner {
-    Struct_1408bc220_owner_unk00* path;  // 00  src: GUESS (medium)
+    CombatPath* path;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bc220_owner) == 0x8, "Struct_1408bc220_owner layout");
 }
@@ -31,7 +23,7 @@ extern "C" __declspec(thread) void* tls_currentThread;  // the CombatBehaviorThr
 // body: MUDCRAB (unmapped/support/FreeFunction_8bc220.cpp)
 extern "C" void sub_1408bc220(Struct_1408bc220_owner* owner /* src: GUESS (low) */) {
     CombatPath_Update(owner->path);
-    int objType = owner->path->unk14;  // src: GUESS (medium)
+    int objType = owner->path->state;  // src: GUESS (medium)
     if (objType == 5) {
         // Thread-local slot holds the combat behaviour thread at +0x6a0.
         Opaque_1408bc220_thread* thread = (Opaque_1408bc220_thread*)(char*)tls_currentThread;  // src: GUESS (medium)

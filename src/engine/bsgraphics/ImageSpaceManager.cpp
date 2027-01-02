@@ -973,10 +973,6 @@ struct Entry_1414ee590 {
     }
 };
 }
-// Opaque_1414ee6d0_src1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414ee6d0_src1;
-// Opaque_1414ee6d0_src2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414ee6d0_src2;
 // 141554fe0: BSTSmartPointer_Assign
 namespace {
 
@@ -1729,15 +1725,15 @@ void ImageSpaceManager::BSGraphics_BindTargetAndRender(unsigned int index /* src
 void ImageSpaceManager::BindAndDispatchTarget(unsigned int index /* src: GUESS (medium) */, void* src1__p, void* src2__p, int value /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */) {
     SKD_FN(1414ee6d0);
     ImageSpaceManager* self /* src: GUESS (medium) */ = this;
-    Opaque_1414ee6d0_src1* src1 /* src: GUESS (low) */ = (Opaque_1414ee6d0_src1*)src1__p;
-    Opaque_1414ee6d0_src2* src2 /* src: GUESS (low) */ = (Opaque_1414ee6d0_src2*)src2__p;
+    NiSourceTexture* src1 /* src: GUESS (low) */ = (NiSourceTexture*)src1__p;
+    NiSourceTexture* src2 /* src: GUESS (low) */ = (NiSourceTexture*)src2__p;
     AutoMemContext tag(MC_RENDER_IMAGESPACE);  // src: GUESS (low)
     ImageSpaceEffect* target = (ImageSpaceEffect*)*reinterpret_cast<char**>(&((unsigned long long*)self->effects.data)[index]);  // src: GUESS (medium)
     Entry_1414ee6d0 firstEntry;  // src: GUESS (low)
     Entry_1414ee6d0 secondEntry;  // src: GUESS (low)
     Entry_1414ee6d0 targetEntry;  // src: GUESS (low)
-    ((void (*)(void* self, NiSourceTexture* p))BSTSmartPointer_Assign_54fe0)(&firstEntry, (NiSourceTexture*)src1);
-    ((void (*)(void* self, NiSourceTexture* p))BSTSmartPointer_Assign_54fe0)(&secondEntry, (NiSourceTexture*)src2);
+    ((void (*)(void* self, NiSourceTexture* p))BSTSmartPointer_Assign_54fe0)(&firstEntry, src1);
+    ((void (*)(void* self, NiSourceTexture* p))BSTSmartPointer_Assign_54fe0)(&secondEntry, src2);
     ImageSpaceTexture_SetTextureRenderTarget(&targetEntry, value);
     if (target) {
         // Bind the three entries to the target's slots 0..2 before dispatch.

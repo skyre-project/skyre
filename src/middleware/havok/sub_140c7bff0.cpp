@@ -3,30 +3,14 @@
 // pair, then walks the resulting key list and dispatches the narrow-phase function registered for each hit.
 // Havok stat timers (TlsGetValue(dword_14325A8E0) -> {.., cur@+8, ..., end@+0x18}) bracket the phases.
 #include "types/hkpCollisionInput.h"
+#include "types/hkpShape.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/hkpCdBody.h"
 #include "types/hkpBvTreeShape.h"
 #include "types/hkpCdBodyPairCollector.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140c7bff0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c7bff0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140c7bff0_DAT_1420bce08) == 0x28, "Struct_140c7bff0_DAT_1420bce08 layout");
-}
-
-namespace {
-// Struct_140c7bff0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c7bff0_rec {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c7bff0_rec) == 0x1C, "Struct_140c7bff0_rec layout");
-}
 
 namespace {
 // Struct_140c7bff0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -109,7 +93,7 @@ extern "C" void sub_140c7bff0(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdB
             sub, hit, (long long*)input, (char*)bodyA, (char*)bodyB, list, *it);
         if (*r) {
             alignas(16) char tmp[512];  // hkpShapeBuffer
-            Struct_140c7bff0_rec* rec = (Struct_140c7bff0_rec*)(*(long long* (**)(char*, unsigned, char*))(*(char**)list + 0x28))(list, *it, tmp);
+            hkpShape* rec = (hkpShape*)(*(long long* (**)(char*, unsigned, char*))(*(char**)list + 0x28))(list, *it, tmp);
             long long tbl = (long long)input->dispatcher;
             struct {
                 long long p;
@@ -122,7 +106,7 @@ extern "C" void sub_140c7bff0(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdB
             arg.parent = (char*)bodyB;
             arg.k = *it;
             arg.p = (long long)rec;
-            unsigned kind = *(unsigned char*)(0x20 * idx + tbl + rec->shapeType + 0x2b0);
+            unsigned kind = *(unsigned char*)(0x20 * idx + tbl + (int)rec->type + 0x2b0);
             (*(void (**)(char*, void*, long long*, char*))(tbl + 0x28 * kind + 0xab8))((char*)bodyA, &arg, (long long*)input, (char*)collector);
             if (collector->earlyOut)
                 break;
@@ -138,6 +122,6 @@ extern "C" void sub_140c7bff0(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdB
     }
     keys.size = 0;
     if ((int)keys.capFlags >= 0)
-        (*(void (**)(void*, void*, unsigned))((Struct_140c7bff0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(&hkContainerHeapAllocator_s_alloc, keys.data,
+        (*(void (**)(void*, void*, unsigned))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(&hkContainerHeapAllocator_s_alloc, keys.data,
                                                                                                                          (keys.capFlags & 0x3fffffff) * 4);
 }

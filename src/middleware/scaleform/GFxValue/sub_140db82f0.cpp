@@ -2,17 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140db82f0: conditional build of a 16-byte descriptor, call sub_140db8f90, clear flag byte, release refcounted object.
 #include "types/GASEnvironment.h"
+#include "types/GASStringNode.h"
 #include "types/GASFnCall.h"
 
-namespace {
-// Struct_140db82f0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140db82f0_v8 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140db82f0_v8) == 0x18, "Struct_140db82f0_v8 layout");
-}
 struct Obj;
 
 extern "C" char DAT_141a34ad0[];
@@ -50,8 +42,8 @@ extern "C" void sub_140db82f0(GASFnCall* fnCall) {
         unsigned char* resultValue = (unsigned char*)fnCall->Result;
         GASValue_DropRefs(resultValue);
         *resultValue = 0;
-        Struct_140db82f0_v8* eventNode = (Struct_140db82f0_v8*)eventName;
-        if (--eventNode->refCount == 0)
+        GASStringNode* eventNode = (GASStringNode*)eventName;
+        if (--eventNode->RefCount == 0)
             GASStringNode_ReleaseNode((Obj*)eventNode);
     }
 }

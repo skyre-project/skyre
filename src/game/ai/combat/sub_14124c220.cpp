@@ -8,6 +8,7 @@
 // list (mesh+0xf0, count mesh+0x100) and mark the block state = 3.  Always returns 1.
 // no CRT headers: the dllimport _errno/_invalid_parameter_noinfo declarations below must not clash with corecrt.h
 #include "types/_nested.h"
+#include "engine_views.h"
 #include "types/NavMeshKeyTable.h"
 #include "types/BSNavmesh.h"
 #include "types/BSNavmeshObstacleCutter.h"
@@ -69,15 +70,6 @@ struct Struct_14124c220_borders {
     unsigned char otherEdges[0x8];  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14124c220_borders) == 0x20, "Struct_14124c220_borders layout");
-}
-
-namespace {
-// Struct_14124c220_v90: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14124c220_v90 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14124c220_v90) == 0xC, "Struct_14124c220_v90 layout");
 }
 
 namespace {
@@ -490,7 +482,7 @@ extern "C" char sub_14124c220(BSNavmeshObstacleCutter* self_ /* src: GUESS (medi
             unsigned short key = 0;
             if (cur) {
                 key = *(unsigned short*)cur;
-                Struct_14124c220_v90* nodeHold = (Struct_14124c220_v90*)cur->nodeHold;
+                CountedObject* nodeHold = (CountedObject*)cur->nodeHold;
                 if (nodeHold) {
                     releaseHold = (Opaque_14124c220_v104*)nodeHold;
                     _InterlockedIncrement((volatile long*)&nodeHold->refCount);

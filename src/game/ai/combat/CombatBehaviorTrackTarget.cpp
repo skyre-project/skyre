@@ -1,6 +1,8 @@
 // CombatBehaviorTrackTarget: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTrackTarget.h
 #include "types/CombatBehaviorTrackTarget.h"
+#include "types/CombatController.h"
+#include "tls_block.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/CombatTrackTargetAimController.h"
@@ -24,16 +26,6 @@ static_assert(sizeof(Struct_1408baf60_newObj) == 0xC, "Struct_1408baf60_newObj l
 namespace {
 struct Struct_1408baf60_tlsInner;
 struct Struct_1408baf60_tlsSub;
-}
-// Opaque_1408baf60_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408baf60_ctx;
-namespace {
-// Struct_1408baf60_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408baf60_tlsBase {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408baf60_tlsSub* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408baf60_tlsBase) == 0x6A8, "Struct_1408baf60_tlsBase layout");
 }
 namespace {
 // Struct_1408baf60_tlsInner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -74,11 +66,11 @@ long long* CombatBehaviorTrackTarget::Construct_1408baf60(float scale /* src: GU
     CombatTrackTargetAimController* allocated = (CombatTrackTargetAimController*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium) 0x50-byte allocation
     if (allocated) {
         // per-thread slot lookup via the TLS index
-        Struct_1408baf60_tlsBase* tlsBase = (Struct_1408baf60_tlsBase*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low) thread-local base
-        Struct_1408baf60_tlsSub* tlsSub = tlsBase->currentThread;  // src: GUESS (low) TLS sub-object
+        ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low) thread-local base
+        Struct_1408baf60_tlsSub* tlsSub = (Struct_1408baf60_tlsSub *)tlsBase->currentThread;  // src: GUESS (low) TLS sub-object
         Struct_1408baf60_tlsInner* tlsInner = tlsSub->tlsInner;  // src: GUESS (low) inner object
-        Opaque_1408baf60_ctx* ctx = (Opaque_1408baf60_ctx*)tlsInner->context;  // src: GUESS (low) context pointer
-        newObj = allocated->Construct((CombatController*)ctx, 2, scale, flag);
+        CombatController* ctx = (CombatController*)tlsInner->context;  // src: GUESS (low) context pointer
+        newObj = allocated->Construct(ctx, 2, scale, flag);
     }
     NiRefObject* oldObj = (NiRefObject*)(*outPtr);  // src: GUESS (high) previous value of *outPtr
     if ((char*)(*outPtr) != (char*)newObj) {

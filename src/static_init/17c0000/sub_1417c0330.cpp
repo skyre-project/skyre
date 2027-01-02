@@ -2,6 +2,7 @@
 #include "msvc_shared_ptr.h"
 #include <intrin.h>
 #include "public_slots.h"
+#include "types/std__Ref_count_base.h"
 
 extern "C" void* DAT_1433d3720;
 

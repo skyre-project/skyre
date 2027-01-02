@@ -1,6 +1,7 @@
 // name: hkbFootIkModifier::setup  // src: GUESS (confidence: medium) (makes the foot placement solver of each leg from the modifier's leg data and the skeleton; modify calls it)
 // Reconstruct sub_140b0d360: initialize constraint instances from setup array
 #include "types/hkMemoryRouter.h"
+#include "types/hkbFootIkModifierLeg.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkaSkeleton.h"
 #include "types/hkbFootIkModifier.h"
@@ -10,18 +11,6 @@
 #include <stdint.h>
 #include <math.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b0d360_base: the fields this code uses; src: SHAPE (5 accesses, class not known)
-struct Struct_140b0d360_base {
-    unsigned char _pad_0[0x40];
-    unsigned char kneeAxis[0x10];          // 40  src: GUESS (low)
-    unsigned char footEnd[0x40];          // 50  src: GUESS (low)
-    short hipIndex;                        // 90  src: GUESS (medium)
-    short kneeIndex;                        // 92  src: GUESS (medium)
-    short ankleIndex;                        // 94  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140b0d360_base2: the fields this code uses; src: SHAPE (6 accesses, class not known)
@@ -121,17 +110,17 @@ extern "C" void sub_140b0d360(hkbFootIkModifier* self /* src: GUESS (medium) */,
         size_t off20 = 0;
         do {
             char* base = (char*)self->legs.data;
-            int16_t idxA = *(int16_t*)&((Struct_140b0d360_base*)((char*)base + offA0))->hipIndex;
+            int16_t idxA = *(int16_t*)&((hkbFootIkModifierLeg*)((char*)base + offA0))->hipIndex;
             cinfo.idx0 = idxA;
-            int16_t idxB = *(int16_t*)&((Struct_140b0d360_base*)((char*)base + offA0))->kneeIndex;
+            int16_t idxB = *(int16_t*)&((hkbFootIkModifierLeg*)((char*)base + offA0))->kneeIndex;
             cinfo.idx1 = idxB;
-            int16_t idxC = *(int16_t*)&((Struct_140b0d360_base*)((char*)base + offA0))->ankleIndex;
+            int16_t idxC = *(int16_t*)&((hkbFootIkModifierLeg*)((char*)base + offA0))->ankleIndex;
             cinfo.idx2 = idxC;
 
             if (idxA >= 0 && idxB >= 0 && idxC >= 0) {
                 cinfo.ptr0 = skeleton;
-                cinfo.vec10 = *(__m128*)&((Struct_140b0d360_base*)((char*)base + offA0))->kneeAxis[0];
-                cinfo.vec20 = *(__m128*)&((Struct_140b0d360_base*)((char*)base + offA0))->footEnd[0];
+                cinfo.vec10 = *(__m128*)&((unsigned char*)&((hkbFootIkModifierLeg*)((char*)base + offA0))->kneeAxisLS)[0];
+                cinfo.vec20 = *(__m128*)&((unsigned char*)&((hkbFootIkModifierLeg*)((char*)base + offA0))->footEndLS)[0];
 
                 __m128* pVec = hkbContext_getWorldUpWS(context);
                 char* base2 = (char*)self->legs.data;

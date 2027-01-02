@@ -3,6 +3,9 @@
 // session it reports the failure into out. Otherwise it writes a "bundle_view" JSON event and queues the request; returns out.
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
+#include "types/std__Ref_count_base.h"
+#include "polymorphic_object.h"
 
 namespace {
 // shared-pointer control block (MSVC _Ref_count_base shape); src: SHAPE
@@ -10,17 +13,11 @@ struct Struct_1413295b0_ctrlVtbl {
     void (*dispose)(void* self);        // 00
     void (*destroy)(void* self);        // 08
 };
-struct Struct_1413295b0_ctrl {
-    Struct_1413295b0_ctrlVtbl* vtbl;    // 00
-    volatile long uses;                 // 08
-    volatile long weaks;                // 0C
-};
-static_assert(sizeof(Struct_1413295b0_ctrl) == 0x10, "Struct_1413295b0_ctrl layout");
 
 // shared pointer {object, control}; src: SHAPE
 struct Struct_1413295b0_shared {
     void* ptr;                          // 00
-    Struct_1413295b0_ctrl* ctrl;        // 08
+    std__Ref_count_base* ctrl;        // 08
 };
 static_assert(sizeof(Struct_1413295b0_shared) == 0x10, "Struct_1413295b0_shared layout");
 
@@ -50,9 +47,6 @@ static_assert(sizeof(Struct_1413295b0_request) == 0x18, "Struct_1413295b0_reques
 struct Struct_1413295b0_callbackVtbl {
     void* slots[3];
     void (*getHolder)(void* self, Struct_1413295b0_holder* out);  // 18
-};
-struct Struct_1413295b0_callback {
-    Struct_1413295b0_callbackVtbl* vtbl;  // 00
 };
 
 // event source given to the common-fields writer; src: SHAPE
@@ -102,18 +96,13 @@ struct Struct_1413295b0_cleared {
     void* unk8;                         // 08
 };
 
-struct Struct_1413295b0_engine {
-    unsigned char _pad_0[0x1A70];
-    void* network;  // 1A70  // src: GUESS (confidence: medium) (the request queue); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413295b0_engine) == 0x1A78, "Struct_1413295b0_engine layout");
 }
 
 extern "C" void bnet_TextBuffers_Clear(Struct_1413295b0_jsonWriter* self);  // 14128b600
 extern "C" void FixedString_Append_8b8d0(Struct_1413295b0_jsonWriter* self, const char* text);  // 14128b8d0
 extern "C" const char* bnet_TextOrEmpty(void* identifier);  // 14128efa0
 extern "C" char* bnet_MakeErrorResult_0003000000000000_db5d0(void* self, Struct_1413295b0_holder* h);  // 1412db5d0
-extern "C" Struct_1413295b0_engine* bnet_GetGlobalContext();  // 1412fc5f0
+extern "C" bnet__GlobalContext* bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void JsonWriter_ctor_ffec0(Struct_1413295b0_jsonWriter* self);  // 1412ffec0
 extern "C" Struct_1413295b0_escaped* JsonText_FromString(Struct_1413295b0_escaped* out, const char* s);  // 141300150
 extern "C" void JsonWriter_WriteKey(Struct_1413295b0_jsonWriter* self, const char* name);  // 1413005b0
@@ -137,20 +126,20 @@ extern "C" void (*DAT_143356370)(void* p);  // free
 
 namespace {
 __forceinline void ReleaseShared(Struct_1413295b0_shared& sp) {
-    Struct_1413295b0_ctrl* ctrl = sp.ctrl;
+    std__Ref_count_base* ctrl = sp.ctrl;
     if (!ctrl)
         return;
-    if (_InterlockedExchangeAdd(&ctrl->uses, -1) == 1) {
-        ctrl->vtbl->dispose(ctrl);
-        if (_InterlockedExchangeAdd(&ctrl->weaks, -1) == 1)
-            ctrl->vtbl->destroy(ctrl);
+    if (_InterlockedExchangeAdd((long*)&ctrl->useCount, -1) == 1) {
+        ((Struct_1413295b0_ctrlVtbl *)ctrl->vtbl)->dispose(ctrl);
+        if (_InterlockedExchangeAdd((long*)&ctrl->weakCount, -1) == 1)
+            ((Struct_1413295b0_ctrlVtbl *)ctrl->vtbl)->destroy(ctrl);
     }
 }
 
 // copy for a by-value argument: the callee takes over the reference
 __forceinline void CopyShared(Struct_1413295b0_shared& to, const Struct_1413295b0_shared& from) {
     if (from.ctrl)
-        _InterlockedIncrement(&from.ctrl->uses);
+        _InterlockedIncrement((long*)&from.ctrl->useCount);
     to = from;
 }
 
@@ -169,7 +158,7 @@ __forceinline void WriteStringField(Struct_1413295b0_jsonWriter& json, const cha
 
 extern "C" void* sub_1413295b0(void* out /* src: GUESS (high) */, void* ctx /* src: GUESS (medium) */,
                                Struct_1413295b0_request* req /* src: GUESS (medium) */,
-                               Struct_1413295b0_callback* cb /* src: GUESS (medium) */) {
+                               PolymorphicObject* cb /* src: GUESS (medium) */) {
     // declared in the order retail keeps them on the stack
     Struct_1413295b0_shared requestSession;
     Struct_1413295b0_shared session;
@@ -183,7 +172,7 @@ extern "C" void* sub_1413295b0(void* out /* src: GUESS (high) */, void* ctx /* s
     Struct_1413295b0_escaped escapedFirst;
     Struct_1413295b0_escaped escapedSecond;
 
-    cb->vtbl->getHolder(cb, &holder);
+    (*(Struct_1413295b0_callbackVtbl **)cb)->getHolder(cb, &holder);
     ((Struct_1413295b0_holderValue*)holder.value)->account = ctx;
 
     bnet_UserRegistry_Find(&session, ctx);
@@ -228,7 +217,7 @@ extern "C" void* sub_1413295b0(void* out /* src: GUESS (high) */, void* ctx /* s
     cleared.unk0 = nullptr;
     cleared.unk8 = nullptr;
 
-    Struct_1413295b0_engine* engine = bnet_GetGlobalContext();
+    bnet__GlobalContext* engine = bnet_GetGlobalContext();
     bnet_Network_StartRequest(engine->network, out, &request);
     if (request.deleter)
         request.deleter(request.ptr);

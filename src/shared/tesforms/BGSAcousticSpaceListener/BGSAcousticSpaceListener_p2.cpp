@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/Struct_1403f6530.h"
+#include "types/Actor.h"
 #include "types/hkpWorldObject.h"
 #include "types/Struct_1403f5fe0.h"
 #include "types/Struct_1403f5e10.h"
@@ -59,15 +60,6 @@ static_assert(sizeof(Struct_1403f60f0_chainNode) == 0x10, "Struct_1403f60f0_chai
 }
 
 namespace {
-// Struct_1403f60f0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403f60f0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403f60f0_unk20) == 0x10, "Struct_1403f60f0_unk20 layout");
-}
-
-namespace {
 // Struct_1403f6530_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f6530_entry {
     unsigned char _pad_0[0x8];
@@ -98,15 +90,6 @@ static_assert(sizeof(Struct_1403f60f0_prev) == 0x10, "Struct_1403f60f0_prev layo
 }
 
 namespace {
-// Struct_1403f6530_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f6530_obj {
-    unsigned char _pad_0[0x40];
-    void* acousticSpace;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f6530_obj) == 0x48, "Struct_1403f6530_obj layout");
-}
-
-namespace {
 // Struct_1403f60f0_outObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f60f0_outObject {
     unsigned char _pad_0[0x20];
@@ -118,17 +101,6 @@ struct Struct_1403f60f0_outObject {
 static_assert(sizeof(Struct_1403f60f0_outObject) == 0x48, "Struct_1403f60f0_outObject layout");
 }
 
-namespace {
-// Struct_1403f60f0_object: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403f60f0_object {
-    unsigned char _pad_0[0x20];
-    Struct_1403f60f0_unk20* handleBase;      // 20  src: GUESS (low)
-    long refCount;                         // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x14];
-    void* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f60f0_object) == 0x48, "Struct_1403f60f0_object layout");
-}
 extern "C" void TESAudio_ClearAcousticSpace(void* p);  // 1405e9880
 extern "C" TESObjectREFR* TESHavokUtilities_FindCollidableRef(char* collidable);  // 140404740
 extern "C" PlayerCharacter* DAT_143230778;
@@ -326,7 +298,7 @@ long long BGSAcousticSpaceListener::Update() {
     Struct_1403f60f0_bucketHead* bucketHead = 0;  // src: GUESS (medium) bucket head for the removed key
     Struct_1403f60f0_prev* prev = 0;  // src: GUESS (medium) predecessor while searching the chain
     char found = 0;  // src: GUESS (high) set when a live entry is located
-    Struct_1403f60f0_object* object = 0;  // src: GUESS (medium) object registered under the key
+    TESObjectREFR* object = 0;  // src: GUESS (medium) object registered under the key
     unsigned key = 0;  // src: GUESS (high) entry key field
     unsigned bucketIndex = 0;  // src: GUESS (medium) hash bucket index from sub_140ce2570
     Struct_1403f60f0_outObject* outObject = 0;  // src: GUESS (medium) out-param filled by sub_14017ebe0
@@ -402,12 +374,12 @@ long long BGSAcousticSpaceListener::Update() {
             }
             outObject = 0;
             BSPointerHandleManagerInterface_GetSmartPointer(&key, (char**)&outObject);
-            object = (Struct_1403f60f0_object*)outObject;
+            object = (TESObjectREFR*)outObject;
             if (object)
-                TESAudio_ClearAcousticSpace(object->baseForm);
+                TESAudio_ClearAcousticSpace(object->data.objectReference);
             if (object) {
-                if ((_InterlockedDecrement(&object->refCount) & 0x3FF) == 0)
-                    ((NiRefObject*)&object->handleBase)->DeleteThis();
+                if ((_InterlockedDecrement((long*)&object->_refCount) & 0x3FF) == 0)
+                    ((NiRefObject*)&static_cast<BSHandleRefObject&>(*object))->DeleteThis();
             }
         }
     }
@@ -430,11 +402,11 @@ void BGSAcousticSpaceListener::ClearAcousticSpaceHandles() {
                 if (entry->next != 0) {
                     unsigned handleId = *(unsigned*)entry;  // src: GUESS (medium) (id resolved through the handle manager)
                     {
-                        Struct_1403f6530_obj* obj = 0;  // src: GUESS (medium) (object returned by GetSmartPointer)
+                        Actor* obj = 0;  // src: GUESS (medium) (object returned by GetSmartPointer)
                         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleId, &obj);
                         SP20 smartPtr;  // src: GUESS (low) (scoped holder for the resolved object)
                         smartPtr.p = (char*)obj;
-                        if (obj) TESAudio_ClearAcousticSpace(obj->acousticSpace);
+                        if (obj) TESAudio_ClearAcousticSpace(obj->data.objectReference);
                     }
                     entry->next = 0;  // clear the entry once it has been handled
                 }

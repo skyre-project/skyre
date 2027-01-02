@@ -22,15 +22,6 @@ static_assert(sizeof(Struct_14035f190_npcBase) == 0x38, "Struct_14035f190_npcBas
 }
 
 namespace {
-// Struct_14035f190_parsedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14035f190_parsedRef {
-    unsigned char _pad_0[0x40];
-    void* baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14035f190_parsedRef) == 0x48, "Struct_14035f190_parsedRef layout");
-}
-
-namespace {
 // Struct_14035f190_npc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14035f190_npc {
     void* unk00;  // 00
@@ -48,7 +39,7 @@ extern "C" char DAT_1420dba80[];
 extern "C" char DAT_1420df758[];
 
 extern "C" char sub_14035f190(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* scriptData /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, Script* scriptObj /* src: GUESS (medium) */, ScriptLocals* locals /* src: GUESS (medium) */, double* a7, unsigned* scriptOff /* src: GUESS (medium) */) {
-    Struct_14035f190_parsedRef* parsedRef = 0;  // src: GUESS (low) out-param filled by ParseParameters
+    TESObjectREFR* parsedRef = 0;  // src: GUESS (low) out-param filled by ParseParameters
     char result = Script_ParseParameters(self, (char*)scriptData, scriptOff, form, secondRef, scriptObj, locals, &parsedRef);
     if (result) {
         if (form) {
@@ -58,7 +49,7 @@ extern "C" char sub_14035f190(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             if (npc) {
                 if (parsedRef) {
                     Struct_14035f190_npcBase* npcBase = (Struct_14035f190_npcBase*)RTDynamicCast_a97da(npc->data.objectReference, 0, TESBoundObject_TypeDescriptor, TESNPC_TypeDescriptor, 0);  // src: GUESS (medium) cast of +0x40 base
-                    TESNPC* otherBase = (TESNPC*)RTDynamicCast_a97da(parsedRef->baseObject, 0, TESBoundObject_TypeDescriptor, TESNPC_TypeDescriptor, 0);  // src: GUESS (medium) same cast on parsed ref
+                    TESNPC* otherBase = (TESNPC*)RTDynamicCast_a97da(parsedRef->data.objectReference, 0, TESBoundObject_TypeDescriptor, TESNPC_TypeDescriptor, 0);  // src: GUESS (medium) same cast on parsed ref
                     TESNPC* otherData = otherBase;  // src: GUESS (low)
                     if (npcBase) {
                         if (otherBase) {

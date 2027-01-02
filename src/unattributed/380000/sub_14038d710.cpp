@@ -2,6 +2,7 @@
 // Multiplicative ActorValue perk entry handler
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/TESForm.h"
 
 namespace {
 // Struct_14038d710_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -10,15 +11,6 @@ struct Struct_14038d710_unk00 {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14038d710_unk00) == 0x10, "Struct_14038d710_unk00 layout");
-}
-
-namespace {
-// Struct_14038d710_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14038d710_target {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14038d710_target) == 0x1B, "Struct_14038d710_target layout");
 }
 
 namespace {
@@ -33,7 +25,7 @@ static_assert(sizeof(Struct_14038d710_entry) == 0x10, "Struct_14038d710_entry la
 
 extern "C" uint32_t DAT_14209a1f0;
 
-extern "C" void sub_14038d710(Struct_14038d710_target* target /* src: GUESS (medium) */, int reserved /* src: GUESS (low) */, uint8_t count /* src: GUESS (medium) */, float** inputs /* src: GUESS (medium) */, Struct_14038d710_entry* entry /* src: GUESS (medium) */) {
+extern "C" void sub_14038d710(TESForm* target /* src: GUESS (medium) */, int reserved /* src: GUESS (low) */, uint8_t count /* src: GUESS (medium) */, float** inputs /* src: GUESS (medium) */, Struct_14038d710_entry* entry /* src: GUESS (medium) */) {
     if (reserved != 0 || BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount != count)
         return;
 

@@ -1,6 +1,7 @@
 // name: TESObjectCELL::FindRefInRadius  // src: GUESS (confidence: low) (scans handle table, squared-distance radius test vs FLT_MAX sentinel, filter callback, returns early)
 // Scans a handle table for entries within a radius of a query point, applying an optional filter callback.
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 
@@ -42,17 +43,6 @@ struct Struct_140297790_query {
 static_assert(sizeof(Struct_140297790_query) == 0x20, "Struct_140297790_query layout");
 }
 
-namespace {
-// Struct_140297790_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140297790_table {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140297790_table) == 0x28, "Struct_140297790_table layout");
-}
-
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 
 namespace {
@@ -65,7 +55,7 @@ struct RelGuard {
 };
 }
 
-extern "C" unsigned int sub_140297790(Struct_140297790_table* table /* src: GUESS (medium) */, Struct_140297790_query* query /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_140297790(clib::BSTScatterTableBody* table /* src: GUESS (medium) */, Struct_140297790_query* query /* src: GUESS (medium) */) {
     unsigned maxBits = 0x7F7FFFFF;  // bit pattern of FLT_MAX, used as the "no radius" sentinel (src: GUESS (low))
     float maxFloat = *(float*)&maxBits;  // src: GUESS (high)
     Struct_140297790_cur* cur = 0;  // src: GUESS (medium)

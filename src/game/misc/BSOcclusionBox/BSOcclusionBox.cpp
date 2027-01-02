@@ -1,6 +1,7 @@
 // BSOcclusionBox: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSOcclusionBox.h
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "types/BSOcclusionBox.h"
 #include <windows.h>
 #include <intrin.h>
@@ -60,17 +61,6 @@ struct Struct_140fe7840_this_el {
 }
 
 namespace {
-// Struct_140fe5aa0_frustum: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
-struct Struct_140fe5aa0_frustum {
-    unsigned char _pad_0[0x60];
-    unsigned int activePlanes;                 // 60  src: GUESS (medium)
-    unsigned int unk64;                 // 64
-    unsigned char _pad_68[0x8];
-};
-static_assert(sizeof(Struct_140fe5aa0_frustum) == 0x70, "Struct_140fe5aa0_frustum layout");
-}
-
-namespace {
 // Struct_140fe5e90_boundsIn: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fe5e90_boundsIn {
     unsigned char _pad_0[0x10];
@@ -78,26 +68,6 @@ struct Struct_140fe5e90_boundsIn {
     int rotationLast;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fe5e90_boundsIn) == 0x24, "Struct_140fe5e90_boundsIn layout");
-}
-
-namespace {
-// Struct_140fe5e90_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
-struct Struct_140fe5e90_entry {
-    unsigned char _pad_0[0x60];
-    int activePlanes;                          // 60  src: GUESS (medium)
-    int basePlaneStates;                          // 64  src: GUESS (medium)
-    unsigned char _pad_68[0x8];
-};
-static_assert(sizeof(Struct_140fe5e90_entry) == 0x70, "Struct_140fe5e90_entry layout");
-}
-
-namespace {
-// Struct_140fe6d90_fr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fe6d90_fr {
-    unsigned char _pad_0[0x60];
-    unsigned int activePlanes;  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fe6d90_fr) == 0x64, "Struct_140fe6d90_fr layout");
 }
 
 namespace {
@@ -325,7 +295,7 @@ BSOcclusionBox* BSOcclusionBox::CreateClone(void* cloning__p /* src: GUESS (medi
         *(unsigned long long*)&clone->size.x = 0;
         *(unsigned int*)&clone->size.z = 0;
         int frustumSet = 2;  // src: GUESS (low)
-        Struct_140fe5aa0_frustum* frustum = (Struct_140fe5aa0_frustum*)&clone->frustumPlanes[0];  // src: GUESS (low)
+        clib::NiFrustumPlanes* frustum = &clone->frustumPlanes[0];  // src: GUESS (low)
         do {
             --frustumSet;
             char* plane = (char*)frustum;  // src: GUESS (low)
@@ -336,7 +306,7 @@ BSOcclusionBox* BSOcclusionBox::CreateClone(void* cloning__p /* src: GUESS (medi
                 --planeIdx;
             } while (planeIdx);
             frustum->activePlanes = 0x3F;
-            frustum->unk64 = 0x3F;
+            frustum->basePlaneStates = 0x3F;
             ++frustum;
         } while (frustumSet);
         *(unsigned long long*)&clone->cachedVertices[0].x = 0;
@@ -397,7 +367,7 @@ void* BSOcclusionBox::Construct_140fe5e90(int* posA /* src: GUESS (low) */, int*
     self->sizeY = posB[1];
     self->sizeZ = posB[2];
     int outer = 2;  // src: GUESS (medium)
-    Struct_140fe5e90_entry* entry = (Struct_140fe5e90_entry*)&self->frustumPlanes;  // src: GUESS (medium)
+    clib::NiFrustumPlanes* entry = (clib::NiFrustumPlanes*)&self->frustumPlanes;  // src: GUESS (medium)
     do {
         --outer;
         char* q = (char*)entry;  // src: GUESS (low)
@@ -452,7 +422,7 @@ bool BSOcclusionBox::WithinFrustum(NiCamera* obj /* src: GUESS (medium) */, char
     unsigned i = 0;  // src: GUESS (medium)
     do {
         if (!ok) return ok;
-        if ((((Struct_140fe6d90_fr*)fr)->activePlanes & bit) != 0) {
+        if ((((clib::NiFrustumPlanes*)fr)->activePlanes & bit) != 0) {
             ok = true;
             float* q = &this->cachedVertices[0].z;  // src: GUESS (low)
             unsigned j = 0;  // src: GUESS (medium)

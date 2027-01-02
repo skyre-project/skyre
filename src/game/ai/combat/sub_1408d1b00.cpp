@@ -1,6 +1,7 @@
 // name: CombatBinding_UpdateCachedFloat  // src: GUESS (confidence: low) (writes float at +0x98 of a bound object from a looked-up value, sets flag 0x400, releases a refcount)
 // Updates a bound object's float field (+0x98) from a looked-up value and releases a refcounted temp.
 #include "types/NiRefObject.h"
+#include "tls_block.h"
 #include "types/Actor.h"
 #include "types/CombatInventoryItemMagicT.h"
 #include "types/_nested.h"
@@ -51,15 +52,6 @@ static_assert(sizeof(Struct_1408d1b00_ctxC) == 0x30, "Struct_1408d1b00_ctxC layo
 }
 
 namespace {
-// Struct_1408d1b00_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d1b00_threadCtx {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408d1b00_ctxB* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408d1b00_threadCtx) == 0x6A8, "Struct_1408d1b00_threadCtx layout");
-}
-
-namespace {
 // Struct_1408d1b00_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d1b00_src {
     unsigned char _pad_0[0x28];
@@ -104,7 +96,7 @@ extern "C" float sub_1406d9310(void* a, int b);
 extern "C" clib::CombatBehaviorStack__ObjectPtr* sub_1408d1b00(void** base /* src: GUESS (low) */, clib::CombatBehaviorStack__ObjectPtr* entry /* src: GUESS (low) */, void** (**resolver)(void*)/* src: GUESS (low) */) {
     ByteBuffer_ReserveAdvance(base, entry, 0x28);  // src: GUESS (low)
     Struct_1408d1b00_target* target = (Struct_1408d1b00_target*)((char*)*base + entry->pos);  // src: GUESS (medium)
-    Struct_1408d1b00_threadCtx* threadCtx = (Struct_1408d1b00_threadCtx*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
+    ModuleTlsBlock* threadCtx = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     __m128i loaded = _mm_loadu_si128((__m128i*)((Struct_1408d1b00_unk6A0*)threadCtx->currentThread)->currentContext);  // src: GUESS (medium)
     unsigned key[6];  // src: GUESS (low)
     _mm_storeu_si128((__m128i*)key, loaded);
@@ -119,7 +111,7 @@ extern "C" clib::CombatBehaviorStack__ObjectPtr* sub_1408d1b00(void** base /* sr
     CombatBehaviorContextMagic_ctor(target, node);
     target->shout = node->item;
     if (target->shoutState) {
-        Struct_1408d1b00_ctxB* ctxB = threadCtx->currentThread;  // src: GUESS (low)
+        Struct_1408d1b00_ctxB* ctxB = (Struct_1408d1b00_ctxB *)threadCtx->currentThread;  // src: GUESS (low)
         Struct_1408d1b00_ctxC* ctxC = ctxB->ctxC;  // src: GUESS (low)
         Struct_1408d1b00_src* src = (Struct_1408d1b00_src*)ctxC->combatController;  // src: GUESS (low)
         unsigned keyLo;  // src: GUESS (low)

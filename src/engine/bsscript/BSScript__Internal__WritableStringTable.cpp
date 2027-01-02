@@ -1,6 +1,8 @@
 // BSScript__Internal__WritableStringTable: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__WritableStringTable.h
 #include "types/BSScript__Internal__WritableStringTable.h"
+#include "types/BSFixedString.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include "types/Struct_1414ab550.h"
 #include "types/SaveStorageWrapper.h"
@@ -46,8 +48,6 @@ static_assert(sizeof(Struct_1414ab550_node) == 0x18, "Struct_1414ab550_node layo
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
 extern "C" int Stream_WriteU16(void* self, unsigned short v);
 extern "C" int BSStream_WriteUInt32(void* self, unsigned int v);
-// Opaque_1414ab680_tmp: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414ab680_tmp;
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
 extern "C" void BSFixedString_Release(void* str);
 extern "C" bool BSScript_Internal_WritableStringTable_WriteString(Struct_1414ab550* self, SaveStorageWrapper* a2, void** key);
@@ -79,11 +79,7 @@ struct OldRelease {
     }
 };
 }
-// Opaque_1414ab270_built: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414ab270_built;
 extern "C" unsigned long long BSScriptHashTable_FindOrInsert(void* a1, void* key);
-// Opaque_1414ab620_tmp: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414ab620_tmp;
 namespace {
 struct Tmp {
     void* v;
@@ -190,7 +186,7 @@ notfound:
 bool BSScript__Internal__WritableStringTable::WriteStringCI(SaveStorageWrapper* context /* src: GUESS (low) */, void* const* source /* src: GUESS (medium) */) {
     SKD_FN(1414ab680);
     TmpGuard guard;  // src: GUESS (low)
-    Opaque_1414ab680_tmp* tmp = (Opaque_1414ab680_tmp*)BSFixedString_ctor_b1040(&guard.v, (void*)source);  // src: GUESS (medium) temp slot filled from source
+    BSFixedString* tmp = (BSFixedString*)BSFixedString_ctor_b1040(&guard.v, (void*)source);  // src: GUESS (medium) temp slot filled from source
     bool result = BSScript_Internal_WritableStringTable_WriteString((Struct_1414ab550*)this, context, (void**)tmp);  // src: GUESS (medium) call result
     return result;
 }
@@ -243,7 +239,7 @@ void BSScript__Internal__WritableStringTable::AddToStringTable(void* const* name
     SKD_FN(1414ab270);
     BSScript__Internal__WritableStringTable* out /* src: GUESS (low) */ = (BSScript__Internal__WritableStringTable*)this;
     void* temp;  // src: GUESS (medium) temp string built from name, freed below
-    Opaque_1414ab270_built* built = (Opaque_1414ab270_built*)BSFixedString_ctor_b1040(&temp, (void*)name);  // src: GUESS (medium) returned temp handle
+    BSFixedString* built = (BSFixedString*)BSFixedString_ctor_b1040(&temp, (void*)name);  // src: GUESS (medium) returned temp handle
     BSScriptHashTable_FindOrInsert(out, built);
     BSFixedString_Release(&temp);  // retail 0x1414ab29e: rcx = &temp (rsp+0x50)
 }
@@ -253,7 +249,7 @@ void BSScript__Internal__WritableStringTable::AddToStringTable(void* const* name
 unsigned char BSScript__Internal__WritableStringTable::WriteString_1414ab620(SaveStorageWrapper* storage /* src: GUESS (low) */, void* const* src /* src: GUESS (medium) */) {
     SKD_FN(1414ab620);
     Tmp t;
-    Opaque_1414ab620_tmp* tmp = (Opaque_1414ab620_tmp*)BSFixedString_ctor_b1040(&t.v, (void*)src);  // src: GUESS (medium)
+    BSFixedString* tmp = (BSFixedString*)BSFixedString_ctor_b1040(&t.v, (void*)src);  // src: GUESS (medium)
     unsigned char result = ((unsigned char (*)(Struct_1414ab550* a1, SaveStorageWrapper* a2, void* a3))BSScript_Internal_WritableStringTable_WriteString)((Struct_1414ab550*)this, storage, tmp);  // src: GUESS (medium)
     return result;
 }

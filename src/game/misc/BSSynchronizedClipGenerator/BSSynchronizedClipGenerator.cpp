@@ -83,9 +83,6 @@ struct Opaque_140bb0910_skelBinding;
 // Opaque_140bb0e80_cls: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bb0e80_cls;
 
-// Opaque_140bb11f0_ref11: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140bb11f0_ref11;
-
 namespace {
 // Struct_140bb0810_ownedBuf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb0810_ownedBuf {
@@ -103,15 +100,6 @@ struct Struct_140bb0810_tls {
     void* unk58;  // 58
 };
 static_assert(sizeof(Struct_140bb0810_tls) == 0x60, "Struct_140bb0810_tls layout");
-}
-
-namespace {
-// Struct_140bb0910_animData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb0910_animData {
-    unsigned char _pad_0[0x88];
-    Struct_140bb0910_ctrlData* animationControl;  // 88  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140bb0910_animData) == 0x90, "Struct_140bb0910_animData layout");
 }
 
 namespace {
@@ -327,7 +315,7 @@ void BSSynchronizedClipGenerator::Destruct() {
 // sub_140bb0910: BSSynchronizedClipGenerator::activate
 void BSSynchronizedClipGenerator::Activate(void** ctxRef /* src: GUESS (low) */) {
     SKD_FN(140bb0910);
-    Struct_140bb0910_animData* animData;  // src: GUESS (low)
+    hkbClipGenerator* animData;  // src: GUESS (low)
     Struct_140bb0910_ctrlData* ctrlData;  // src: GUESS (low)
     Opaque_140bb0910_binding* binding;  // src: GUESS (low)
     Opaque_140bb0910_skelBinding* skelBinding;  // src: GUESS (low)
@@ -335,7 +323,7 @@ void BSSynchronizedClipGenerator::Activate(void** ctxRef /* src: GUESS (low) */)
     char* skeleton;  // src: GUESS (low)
     Opaque_140bb0910_owner* owner;  // src: GUESS (low)
     char* rigidBody;  // src: GUESS (low)
-    if ((*ctxRef) && (animData = (Struct_140bb0910_animData*)*(char**)((char*)*ctxRef + 0x58)) != nullptr && (ctrlData = animData->animationControl) != nullptr)
+    if ((*ctxRef) && (animData = (hkbClipGenerator*)*(char**)((char*)*ctxRef + 0x58)) != nullptr && (ctrlData = (Struct_140bb0910_ctrlData *)animData->animationControl) != nullptr)
         binding = (Opaque_140bb0910_binding*)ctrlData->binding;
     else
         binding = nullptr;
@@ -623,7 +611,7 @@ long long BSSynchronizedClipGenerator::Generate(BSSynchronizedClipGenerator** ow
     *(unsigned*)&savedRef = 0;
     Struct_140bb11f0_clipGen* clipGen = (Struct_140bb11f0_clipGen*)(*ownerPtr)->clipGenerator;  // src: GUESS (medium) (object at +0x50 of owner)
     if (clipGen) {
-        Opaque_140bb11f0_ref11* ref11 = (Opaque_140bb11f0_ref11*)clipGen->unk20;  // src: GUESS (medium) (referenced object at +0x20)
+        hkReferencedObject* ref11 = (hkReferencedObject*)clipGen->unk20;  // src: GUESS (medium) (referenced object at +0x20)
         if (ref11)
             hkReferencedObject_AddReference((char*)ref11);
         ref12 = (char*)clipGen->unk20;

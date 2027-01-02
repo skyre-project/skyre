@@ -1,6 +1,8 @@
 // PathingRequestFlyLand: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathingRequestFlyLand.h
 #include "types/NiRefObject.h"
+#include "types/Actor.h"
+#include "types/BSHandleRefObject.h"
 #include "types/BSPathingStreamWrite.h"
 #include "types/BSPathingStreamRead.h"
 #include "types/TESObjectREFR.h"
@@ -12,40 +14,6 @@
 #include "skd_ints.h"
 #include "field_vcall_fixed_strings_ref.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1404f6f10_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404f6f10_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1404f6f10_unk20) == 0x10, "Struct_1404f6f10_unk20 layout");
-}
-
-namespace {
-// Struct_1404f6f10_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404f6f10_resolved {
-    unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
-    unsigned char _pad_18[0x8];
-    void* handleRefObject;                        // 20  src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_1404f6f10_resolved) == 0x30, "Struct_1404f6f10_resolved layout");
-}
-
-namespace {
-// Struct_1404f6f10_smartPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404f6f10_smartPtr {
-    unsigned char _pad_0[0x14];
-    unsigned int formId;  // 14  src: GUESS (low)
-    unsigned char _pad_18[0x8];
-    Struct_1404f6f10_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    long refCount;                         // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404f6f10_smartPtr) == 0x30, "Struct_1404f6f10_smartPtr layout");
-}
 
 extern "C" char vtbl_1418df8d0[];
 extern "C" float DAT_14331c458;
@@ -122,18 +90,18 @@ __int64 PathingRequestFlyLand::Visit(BSPathingStreamWrite* visitor /* src: FO4_P
     (*(void (**)(void*, float))((char*)*visObj + 0x8))(visObj, this->searchRadius);
     (*(void (**)(void*, unsigned int))((char*)*visObj + 0x50))(visObj, this->searchOverrideGoalAngle);
     unsigned formId = 0;  // src: GUESS (low) id read from the resolved object
-    Struct_1404f6f10_resolved* resolved = 0;  // src: GUESS (medium) object resolved from the handle at +0x128
+    Actor* resolved = 0;  // src: GUESS (medium) object resolved from the handle at +0x128
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&this->landingRefHandle, (char**)&resolved);
-    Struct_1404f6f10_smartPtr* smartPtr = (Struct_1404f6f10_smartPtr*)resolved;  // src: GUESS (medium) ref-counted holder of the resolved object
+    TESObjectREFR* smartPtr = (TESObjectREFR*)resolved;  // src: GUESS (medium) ref-counted holder of the resolved object
     if (smartPtr)
-        formId = smartPtr->formId;
+        formId = smartPtr->formID;
     __int64 result = (*(__int64 (**)(void*, unsigned))((char*)*visObj + 0x58))(visObj, formId);
     if (smartPtr) {
-        long* refCount = &smartPtr->refCount;  // src: GUESS (medium) intrusive refcount
+        long* refCount = (long*)&smartPtr->_refCount;  // src: GUESS (medium) intrusive refcount
         unsigned remaining = _InterlockedExchangeAdd(refCount, -1) - 1;  // src: GUESS (medium)
         result = remaining;
         if ((remaining & 0x3ff) == 0)
-            ((NiRefObject*)&smartPtr->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*smartPtr))->DeleteThis();
     }
     return result;
 }

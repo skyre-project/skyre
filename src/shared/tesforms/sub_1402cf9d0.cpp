@@ -8,6 +8,7 @@
 //   else: sub_140301750(form)
 // then drops the ref (release at +0x20 vfunc 1 when the low 10 count bits hit 0). Returns 1.
 #include "types/TESBoundObject.h"
+#include "types/_nested.h"
 #include "types/Actor.h"
 #include "types/_enums.h"
 #include "types/TESForm.h"
@@ -31,28 +32,17 @@ struct Struct_1402cf9d0_table {
 struct Actor;
 struct TESObjectREFR;
 
-namespace {
-// Struct_1402cf9d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402cf9d0_self {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* table;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402cf9d0_self) == 0x28, "Struct_1402cf9d0_self layout");
-}
-
 extern "C" bool TESObjectREFR_GetRefPersists(TESObjectREFR* obj /* src: GUESS (low) */);  // 1402e4ac0
 extern "C" unsigned char TESObjectREFR_GetRefRespawns(TESObjectREFR* self);  // 1402f3830
 extern "C" bool TESObjectREFR_GetEditorDead(TESObjectREFR* form);  // 1402e3c90
 extern "C" unsigned char Actor_ShouldReset_Thunk(Actor* self, unsigned int id, char flag);  // 1406761e0
 extern "C" char Actor_RecalcLeveledActor(Actor* self, unsigned int a2);  // 140678a50
 
-extern "C" int sub_1402cf9d0(Struct_1402cf9d0_self* self, unsigned*** pctx /* src: GUESS (medium) */) {
+extern "C" int sub_1402cf9d0(clib::BSTScatterTableBody* self, unsigned*** pctx /* src: GUESS (medium) */) {
     long long* entry = nullptr;  // src: GUESS (medium)
     unsigned long long tableEnd = 0;  // src: GUESS (medium)
     long long* last;  // src: GUESS (medium)
-    long long* table = (long long*)self->table;  // src: GUESS (medium)
+    long long* table = (long long*)self->entries;  // src: GUESS (medium)
     if (table) {
         tableEnd = (unsigned long long)&((Struct_1402cf9d0_table_el*)table)[(unsigned long long)self->capacity];
         entry = table;

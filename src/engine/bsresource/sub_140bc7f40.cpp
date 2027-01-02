@@ -27,15 +27,6 @@ struct Struct_140bc7f40_queue_el {
 };
 }
 
-namespace {
-// Struct_140bc7f40_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bc7f40_first {
-    unsigned char _pad_0[0x18];
-    long long next;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bc7f40_first) == 0x20, "Struct_140bc7f40_first layout");
-}
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" char DrainStripedWorkQueue(void* queue);  // 140bc7e30
 extern "C" long long BSResource_EntryDB_RemoveEntry_c87e0(void* queue, BSResourceEntry* node, int idx);  // 140bc87e0
@@ -62,10 +53,10 @@ extern "C" char sub_140bc7f40(char* self /* src: GUESS (medium) queue owner */, 
             while (_InterlockedCompareExchange((volatile long*)&((Struct_140bc7f40_queue_el*)((Struct_140bc7f40_queue_h*)queue)->lanes)[idx], 1, 0))
                 Sleep(0);
             _mm_mfence();
-            Struct_140bc7f40_first* first = (Struct_140bc7f40_first*)(*head);  // src: GUESS (medium) first node in the stripe
+            BSResourceEntry* first = (BSResourceEntry*)(*head);  // src: GUESS (medium) first node in the stripe
             if (first) {
-                node = (BSResourceEntry*)first;
-                *head = first->next;
+                node = first;
+                *head = (long long)first->next;
                 popped = 1;
                 first->next = 0;
                 if (!*head)

@@ -2,6 +2,7 @@
 // Layout: types/AIProcess.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
 #include "types/TESRace.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/AIPackageListNode.h"
 #include "types/TESObjectCELL.h"
@@ -60,14 +61,6 @@ struct Struct_140715c20_listItems {
     float radius;                        // 18  src: GUESS (medium)
     float secondRadius;                        // 1C  src: GUESS (low)
     unsigned int unk20;                 // 20
-};
-}
-
-namespace {
-// Struct_140715c20_newTarget: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140715c20_newTarget {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -799,7 +792,7 @@ void AIProcess::ProcessBumpReaction_High(Actor* actor /* src: GUESS (high) */) {
         char* newTarget = moveRef.p;  // src: GUESS (medium)
         if (newTarget != (char*)oldTarget) {
             if (newTarget) {
-                _InterlockedIncrement((volatile long*)&((Struct_140715c20_newTarget*)newTarget)->refCount[0]);
+                _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)newTarget)->refCount)[0]);
             }
             *(char**)&pathState3->defaultParameters = newTarget;
             if (oldTarget && _InterlockedExchangeAdd((volatile long*)&oldTarget->_refCount, -1) == 1) {

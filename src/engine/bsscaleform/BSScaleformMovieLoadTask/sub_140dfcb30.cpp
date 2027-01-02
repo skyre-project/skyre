@@ -1,6 +1,7 @@
 // name: FindOrInsertCacheEntry  // src: GUESS (confidence: low) (hashes a refcounted key, probes a bucket chain, compares fields, inserts via sub_140dfcf90 on miss)
 // sub_140dfcb30: refcounted hash-table lookup/insert keyed on hash of object at *a3 (char __fastcall).
 #include "types/GFxTextParagraphFormat.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GMemoryHeap.h"
 #include <intrin.h>
 #include "skd_ints.h"
@@ -22,15 +23,6 @@ struct Struct_140dfcb30_tb_3 {
     unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dfcb30_tb_3) == 0x18, "Struct_140dfcb30_tb_3 layout");
-}
-
-namespace {
-// Struct_140dfcb30_tb_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dfcb30_tb_2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dfcb30_tb_2) == 0x10, "Struct_140dfcb30_tb_2 layout");
 }
 
 namespace {
@@ -87,7 +79,7 @@ extern "C" char sub_140dfcb30(Struct_140dfcb30_table* table /* src: GUESS (mediu
     unsigned long long hashResult;  // src: GUESS (medium)
     char* keyPtr;  // src: GUESS (medium)
     u64 hash;  // src: GUESS (medium)
-    Struct_140dfcb30_tb_2* tb;  // src: GUESS (medium)
+    GHashSetBase__TableType* tb;  // src: GUESS (medium)
     unsigned long long bucket;  // src: GUESS (medium)
     long long idx;  // src: GUESS (medium)
     unsigned long long byteOff;  // src: GUESS (medium)
@@ -100,9 +92,9 @@ extern "C" char sub_140dfcb30(Struct_140dfcb30_table* table /* src: GUESS (mediu
     hashResult = GFxTextFormatPtrWrapper_HashFunctor_operator(&hashResult, &keyPtr);
     if (obj) relRC(obj);
     hash = hashResult;
-    tb = (Struct_140dfcb30_tb_2*)table->hashTable;
+    tb = (GHashSetBase__TableType*)table->hashTable;
     if (!tb) goto fail;
-    bucket = hash & tb->sizeMask;
+    bucket = hash & tb->SizeMask;
     idx = bucket;
     byteOff = 0x18 * bucket;
     e = (Struct_140dfcb30_e*)((char*)((Struct_140dfcb30_tb_3*)tb)->entries + byteOff);
@@ -123,7 +115,7 @@ extern "C" char sub_140dfcb30(Struct_140dfcb30_table* table /* src: GUESS (mediu
     }
     if (idx < 0) goto fail;
     if (found) ++found->rc;
-    tb = (Struct_140dfcb30_tb_2*)table->hashTable;
+    tb = (GHashSetBase__TableType*)table->hashTable;
     if (found) ++found->rc;
     {
         RC* old = *(RC**)&((Struct_140dfcb30_tb_b*)((char*)tb + byteOff))->paragraphFormat;  // src: GUESS (medium)

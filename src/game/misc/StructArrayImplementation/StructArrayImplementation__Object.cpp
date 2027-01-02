@@ -78,9 +78,6 @@ struct Opaque_140c61780_ctx;
 // Opaque_140c5ec50_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c5ec50_owner;
 
-// Opaque_140c5fc80_p: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140c5fc80_p;
-
 namespace {
 // Struct_140c5e0e0_tlsSlots: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5e0e0_tlsSlots {
@@ -241,7 +238,7 @@ long long StructArrayImplementation__Object::SetValueByKey(long long key /* src:
     StructArrayImplementation* o = this->impl;  // src: GUESS (medium)
     long long i = idx;  // src: GUESS (medium)
     // table entry at memberDataData + 16*i + 8 holds the target pointer
-    Opaque_140c5fc80_p* p = (Opaque_140c5fc80_p*)*(void**)((char*)o->memberDataData + 0x10 * i + 8);  // src: GUESS (low)
+    hkDataArrayImpl* p = (hkDataArrayImpl*)*(void**)((char*)o->memberDataData + 0x10 * i + 8);  // src: GUESS (low)
     return hkDataArrayImpl_set(p, n, &v);
 }
 

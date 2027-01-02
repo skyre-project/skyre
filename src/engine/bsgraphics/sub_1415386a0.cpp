@@ -1,6 +1,7 @@
 // name: FirstListAccumulationJob  // src: COMMUNITY (CrashLogger; the code agrees: job queued for index 0; does extra culling passes)
 // sub_1415386a0: swaps a refcounted handle from a1+0x10 into a local, emits two state-update calls, then releases temporaries.
 #include "types/Struct_14152bad0.h"
+#include "engine_views.h"
 #include "types/BSPortalGraph.h"
 #include "types/BSPortalGraphEntry.h"
 #include "types/NiRefObject.h"
@@ -9,15 +10,6 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 #include "types/BSCullingProcess.h"
-
-namespace {
-// Struct_1415386a0_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415386a0_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415386a0_newRef) == 0xC, "Struct_1415386a0_newRef layout");
-}
 
 extern "C" void* sub_14152bad0(void* self);
 extern "C" long long FlushAlphaGroupQueueJob(void* self /* src: GUESS (low) */);  // 14152bb40
@@ -63,7 +55,7 @@ extern "C" void sub_1415386a0(Struct_14152bad0* self /* src: GUESS (medium) */) 
     FlushAlphaGroupQueueJob(self);
     *(long long*)&((BSCullingProcess*)(*(char**)g_pBSCullingProcess))->compoundFrustum = 0;
     BSCullingProcess_CullingContext_ctor(&loc);
-    Struct_1415386a0_newRef* newRef = (Struct_1415386a0_newRef*)self->unk10;  // src: GUESS (medium)
+    CountedObject* newRef = (CountedObject*)self->unk10;  // src: GUESS (medium)
     char* oldRef = loc.p2;  // src: GUESS (medium)
     if (oldRef != (char*)newRef) {
         if (newRef)

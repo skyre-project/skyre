@@ -4,6 +4,8 @@
 #include "engine_slots.h"
 struct BipedAnim;
 #include "types/PackageTarget.h"
+#include "types/NiPoint3.h"
+#include "types/BSGeometry.h"
 #include "types/_nested.h"
 #include "types/NiSkinData.h"
 #include "types/NiSkinInstance.h"
@@ -77,15 +79,6 @@ struct Slot {
     float v;
     char tail[8];
 };
-}
-namespace {
-// Struct_1406a7bd0_posA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a7bd0_posA {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1406a7bd0_posA) == 0x10, "Struct_1406a7bd0_posA layout");
 }
 extern "C" PlayerCharacter* DAT_143230778;
 namespace {
@@ -310,13 +303,6 @@ struct LockG {
     }
 };
 }
-namespace {
-// Struct_1406add70_animHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406add70_animHolder {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_1406add70_animHolder) == 0x8, "Struct_1406add70_animHolder layout");
-}
 extern "C" float DAT_1418121c8;
 extern "C" unsigned char sub_140701360(char* a);
 extern "C" unsigned char sub_1407013a0(char* a);
@@ -381,15 +367,6 @@ struct PlayerControls;
 struct BSStringPool__Entry;
 extern "C" void ActorState_DoSetMoveModeBits(char* a, char* b);  // 1406e14b0
 extern "C" PlayerControls* DAT_1431a5698;
-namespace {
-// Struct_1406aeff0_vec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406aeff0_vec {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1406aeff0_vec) == 0x10, "Struct_1406aeff0_vec layout");
-}
 extern "C" char DAT_143350af0[];
 extern "C" char DAT_143350b18[];
 namespace {
@@ -484,29 +461,9 @@ extern "C" void sub_14071fe60(void*);
 extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR*, void*, int);  // 14017fcd0
 extern "C" void* DAT_143242650;
 extern "C" char* AIProcess_GetDamageNode(AIProcess*, int);  // 140727420
-namespace {
-// Struct_140697330_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140697330_obj {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x128];
-    void* skinInstance;  // 130  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140697330_obj) == 0x138, "Struct_140697330_obj layout");
-}
-namespace {
-// Struct_140697330_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140697330_node {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140697330_node) == 0x128, "Struct_140697330_node layout");
-}
 extern "C" unsigned DAT_143242fa0;
 extern "C" void* DAT_1432427a0[];
-extern "C" char Actor_IsSkinnedToLimb(Actor* self, Struct_140697330_obj* obj, NiNode* ctxC);
+extern "C" char Actor_IsSkinnedToLimb(Actor* self, BSGeometry* obj, NiNode* ctxC);
 extern "C" void TaskQueueInterface_QueueRefTask_68d60(void*, Actor*, bool, bool);  // 140668d60
 extern "C" float AIProcess_GetVoiceTimer(AIProcess*);  // 1407025a0
 extern "C" void AIProcess_SetHigh_VoiceTimer(void*, float);  // 140702580
@@ -640,8 +597,8 @@ float Actor::CalculateCachedEyeLevel() {
     float scale;  // src: GUESS (medium) height-style scale result
     int useScale = ((int (*)(void*))(*(const Actor_vtbl**)this)->GetActorType)(this);  // src: GUESS (medium) vslot 0x630 flag
     if (useScale == 0) {
-        Struct_1406a7bd0_posA* posA = (Struct_1406a7bd0_posA*)this->GetBoundMax((void*)outA);  // src: GUESS (low)
-        Struct_1406a7bd0_posA* posB = (Struct_1406a7bd0_posA*)this->GetBoundMin((float*)outB);  // src: GUESS (low)
+        NiPoint3* posA = (NiPoint3*)this->GetBoundMax((void*)outA);  // src: GUESS (low)
+        NiPoint3* posB = (NiPoint3*)this->GetBoundMin((float*)outB);  // src: GUESS (low)
         scale = (posA->z - posB->z) * 0.75f;
     } else {
         float factor = g_pPlayer->eyeHeight;  // src: GUESS (low) global tuning value
@@ -1262,11 +1219,11 @@ float Actor::GetAimLooking() {
     TESObjectREFR* self = this;
     bool queryFlag = false;  // src: GUESS (medium)
     float value = 0.0f;  // src: GUESS (medium)
-    Struct_1406add70_animHolder* animHolder = (Struct_1406add70_animHolder*)&static_cast<IAnimationGraphManagerHolder&>(*self);  // src: GUESS (medium)
+    IAnimationGraphManagerHolder* animHolder = &static_cast<IAnimationGraphManagerHolder&>(*self);  // src: GUESS (medium)
     // Sub-object at +0x38 is the animation graph manager holder; vfn[18] fills the flag.
-    ((IAnimationGraphManagerHolder*)animHolder)->GetGraphVariableImpl3((void*)&FixedStrings_GetSingleton()->bAimActive, (void*)&queryFlag);  // class: GUESS (confidence: medium) (read, not recorded)
+    animHolder->GetGraphVariableImpl3((void*)&FixedStrings_GetSingleton()->bAimActive, (void*)&queryFlag);  // class: GUESS (confidence: medium) (read, not recorded)
     if (queryFlag != false) {
-        ((IAnimationGraphManagerHolder*)animHolder)->GetGraphVariableImpl1((long long*)&FixedStrings_GetSingleton()->aimPitchCurrent, (int*)&value);  // class: GUESS (confidence: medium) (read, not recorded)
+        animHolder->GetGraphVariableImpl1((long long*)&FixedStrings_GetSingleton()->aimPitchCurrent, (int*)&value);  // class: GUESS (confidence: medium) (read, not recorded)
         return -value;
     }
     return self->data.angle.x;
@@ -1578,7 +1535,7 @@ bool Actor::GetTurning() {
     if (iface != 0) {
         iface = ((long long* (*)(void*, void*))(*(const IMovementQueryDeltas_vtbl**)iface)->GetRotationSpeed)(iface, IMovementQueryDeltas_TypeString);
         if (iface != 0) {
-            Struct_1406aeff0_vec* vec = (Struct_1406aeff0_vec*)((long long (*)(void*))(*(const IMovementQueryDeltas_vtbl**)iface)->GetRotationSpeed)(iface);  // src: GUESS (low) (pointer to a vector-like struct)
+            NiPoint3* vec = (NiPoint3*)((long long (*)(void*))(*(const IMovementQueryDeltas_vtbl**)iface)->GetRotationSpeed)(iface);  // src: GUESS (low) (pointer to a vector-like struct)
             return 0.017453292f <= fabsf(vec->z);  // compares the +8 component against 1 degree in radians
         }
     }
@@ -1859,19 +1816,19 @@ int Actor::GetDamageLocation(NiNode* candidate /* src: GUESS (medium) */) {
 // sub_140697330  name: Actor::IsSkinnedToLimb  // src: LE_MAP (matched by reading the code, confidence: high: recursive skin bone test against FillBoneArray's table; LE map signature boolNiAVObject, NiNode fits, unlike 140697b20)
 char Actor::IsSkinnedToLimb_97330(void* obj__p, NiNode* ctxC /* src: GUESS (low) */) {
     SKD_FN(140697330);
-    Struct_140697330_obj* obj /* src: GUESS (low) */ = (Struct_140697330_obj*)obj__p;
+    BSGeometry* obj /* src: GUESS (low) */ = (BSGeometry*)obj__p;
     if (obj) {
         if (((void* (*)(void*))VSLOT(obj, 0x38))(obj) == 0) {
-            Struct_140697330_node* node = (Struct_140697330_node*)((char* (*)(void*))VSLOT(obj, 0x18))(obj);  // src: GUESS (low)
+            NiNode* node = (NiNode*)((char* (*)(void*))VSLOT(obj, 0x18))(obj);  // src: GUESS (low)
             if (node && ((void* (*)(void*))VSLOT(obj, 0x28))(obj) == 0) {
-                unsigned short childCount = node->childCount;  // src: GUESS (medium)
+                unsigned short childCount = node->children.freeIdx;  // src: GUESS (medium)
                 if (childCount != 0) {
                     unsigned childIdx = 0;  // src: GUESS (medium)
                     // recurse into each child node until one reports an excluded entry
                     do {
-                        if (Actor_IsSkinnedToLimb(this, (Struct_140697330_obj*)(((char**)node->children)[childIdx]), ctxC)) return 1;
+                        if (Actor_IsSkinnedToLimb(this, (BSGeometry*)(((char**)node->children.data)[childIdx]), ctxC)) return 1;
                         ++childIdx;
-                    } while (childIdx < node->childCount);
+                    } while (childIdx < node->children.freeIdx);
                 }
             }
         } else {

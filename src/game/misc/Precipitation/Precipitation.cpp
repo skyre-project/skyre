@@ -48,8 +48,6 @@ struct Struct_14040f6f0_transformBlock {
 static_assert(sizeof(Struct_14040f6f0_transformBlock) == 0xF04, "Struct_14040f6f0_transformBlock layout");
 }
 
-// Opaque_14040f530_slot58: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14040f530_slot58;
 extern "C" char DAT_141868be8[];
 extern "C" void Precipitation_OcclusionMapData_ctor(void*);  // 14040ffe0
 extern "C" char DAT_14209e578;
@@ -157,10 +155,10 @@ void Precipitation::SetupMask() {
 
     void* cullingProcess[14];  // src: GUESS (medium) 0x70 culling-process object (retail rsp+0x30..0xa0); initialised below
     BSCullingProcess_CullingContext_ctor(cullingProcess);  // BSCullingProcess::CullingContext::CullingContext
-    Opaque_14040f530_slot58* slot58 = (Opaque_14040f530_slot58*)self->occlusionData.accumulator;  // src: GUESS (low)
+    NiCamera* slot58 = (NiCamera*)self->occlusionData.accumulator;  // src: GUESS (low)
     if (cullingProcess[0] != slot58) {
         void* old = cullingProcess[0];  // src: GUESS (low)
-        if (slot58) _InterlockedIncrement((volatile long*)&((NiCamera*)slot58)->_refCount);
+        if (slot58) _InterlockedIncrement((volatile long*)&slot58->_refCount);
         cullingProcess[0] = slot58;
         decref_obj(old);
     }

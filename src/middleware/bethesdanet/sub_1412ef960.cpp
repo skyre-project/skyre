@@ -2,15 +2,7 @@
 // Reconstructs sub_1412ef960: allocate 0x23050-byte request object, construct, and submit to manager +0x1A70.
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412ef960_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412ef960_mgr {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412ef960_mgr) == 0x1A78, "Struct_1412ef960_mgr layout");
-}
+#include "types/bnet__GlobalContext.h"
 
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_FileDownloadRequest_ctor_78260(char* self, void* download, char* a3, char* fileWriter, char* callback);  // 141378260
@@ -34,7 +26,7 @@ extern "C" void* sub_1412ef960(void* self /* src: GUESS (medium) */, void* downl
     ScopedPtr sp;
     sp.ptr = bnet_FileDownloadRequest_ctor_78260(mem, download, a3, fileWriter, callback);
     sp.del = &bnet_DeleteObject_ede90;
-    Struct_1412ef960_mgr* mgr = (Struct_1412ef960_mgr*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(mgr->network, self, &sp);
+    bnet__GlobalContext* mgr = (bnet__GlobalContext*)bnet_GetGlobalContext();
+    bnet_Network_StartRequest((char *)mgr->network, self, &sp);
     return self;
 }

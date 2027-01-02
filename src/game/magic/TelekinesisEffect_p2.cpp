@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TelekinesisEffect.cpp.
 #include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
+#include "types/BSHandleRefObject.h"
 #include "types/hkpWorldObject.h"
 #include "types/bhkWorldObject.h"
 #include "types/bhkRefObject.h"
@@ -35,15 +36,6 @@ struct Struct_1405e6450_bhkWorld_2 {
     float position;  // 1A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e6450_bhkWorld_2) == 0x1A4, "Struct_1405e6450_bhkWorld_2 layout");
-}
-
-namespace {
-// Struct_1405e6450_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e6450_actor {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRef[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e6450_actor) == 0x28, "Struct_1405e6450_actor layout");
 }
 
 namespace {
@@ -373,11 +365,11 @@ unsigned char TelekinesisEffect::TryGrabTarget() {
 
     int count = 1;
     TESObjectREFR* obj = (TESObjectREFR*)ref1.p;
-    Struct_1405e6450_actor* actor = (Struct_1405e6450_actor*)ref2.p;
+    TESObjectREFR* actor = (TESObjectREFR*)ref2.p;
     bool ok = (actor != nullptr) && MagicUtilities_IsValidTelekinesisRef(obj);
 
     if (actor) {
-        NiRefObject* base = (NiRefObject*)&actor->handleRef;
+        NiRefObject* base = (NiRefObject*)&static_cast<BSHandleRefObject&>(*actor);
         if (((_InterlockedExchangeAdd((volatile long*)&base->_refCount, -1) - 1) & 0x3FF) == 0) {
             base->DeleteThis();
         }

@@ -1,18 +1,9 @@
 // VCombatPathingSearchPolicyStandard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/VCombatPathingSearchPolicyStandard.h
 #include "types/VCombatPathingSearchPolicyStandard.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include <intrin.h>
-namespace {
-// Struct_140860a70_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140860a70_refObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140860a70_refObj) == 0xC, "Struct_140860a70_refObj layout");
-}
-namespace {
-}
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* arr);
 extern "C" void BSTArrayBase_dtor_e0ca0(void* count);
@@ -50,7 +41,7 @@ void VCombatPathingSearchPolicyStandard::Destruct_140860a70() {
     BSTArrayHeapAllocator_dtor(&self->entries);
     BSPathingLocation_dtor_b6ab0(&self->unk38);
     BSPathingLocation_dtor_b6ab0(&self->unk08);
-    Struct_140860a70_refObj* refObj = (Struct_140860a70_refObj*)self->unk00;  // src: GUESS (medium) refcounted pointer at +0
+    CountedObject* refObj = (CountedObject*)self->unk00;  // src: GUESS (medium) refcounted pointer at +0
     if (refObj) {
         if (_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
             ((PolymorphicObject*)refObj)->DeletingDtor(1);

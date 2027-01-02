@@ -52,30 +52,6 @@ struct Struct_1404aa630_children {
 };
 static_assert(sizeof(Struct_1404aa630_children) == 0x10, "Struct_1404aa630_children layout");
 }
-namespace {
-// Struct_1404aa630_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404aa630_container {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (low)
-    unsigned char _pad_120[0x2];
-    short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1404aa630_container) == 0x128, "Struct_1404aa630_container layout");
-}
-namespace {
-// Struct_1404aa630_matched: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404aa630_matched {
-    unsigned char _pad_0[0x40];
-    void* collisionObject;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0xD0];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1404aa630_matched) == 0x128, "Struct_1404aa630_matched layout");
-}
 extern "C" char DAT_1433d3c88[];
 extern "C" bhkWorld* TESObjectCELL_GetbhkWorld(TESObjectCELL*);
 extern "C" bool bhkWorld_SetCollisionGroup(NiAVObject*, int, unsigned char, char);
@@ -260,7 +236,7 @@ BSTempEffectDebris* BSTempEffectDebris::DeletingDtor(unsigned int deleteFlags /*
 // sub_1404aa630 -- resolve a target via virtual getter (+0x148), walking RTTI-style chain for a known class tag; pick a child ref (walk through owner objects), then notify a manager (+0x1b0) with it.
 void BSTempEffectDebris::InitHavok(Actor* tagStr /* src: GUESS (low) */) {
     SKD_FN(1404aa630);
-    Struct_1404aa630_matched* target = (Struct_1404aa630_matched*)vcall1(this, 0x148);  // src: GUESS (medium)
+    BSFadeNode* target = (BSFadeNode*)vcall1(this, 0x148);  // src: GUESS (medium)
     if (!target) return;
     BSFadeNode* childRef;  // src: GUESS (low)
     void** node = (void**)vcall1(target, 0x10);  // src: GUESS (low)
@@ -271,18 +247,18 @@ void BSTempEffectDebris::InitHavok(Actor* tagStr /* src: GUESS (low) */) {
             break;
         }
     }
-    Struct_1404aa630_matched* matched = 0;  // src: GUESS (low)
+    BSFadeNode* matched = 0;  // src: GUESS (low)
     if (found) matched = target;
     if (matched == 0) {
-        Struct_1404aa630_container* container = (Struct_1404aa630_container*)vcall1(target, 0x18);  // src: GUESS (low)
-        childRef = (BSFadeNode*)target;
-        if (((target->collisionObject == 0 || vcall1(target->collisionObject, 0x90) == 0) && container) && container->childCount != 0) {
-            Struct_1404aa630_children* children = (Struct_1404aa630_children*)container->children;  // src: GUESS (low)
+        NiNode* container = (NiNode*)vcall1(target, 0x18);  // src: GUESS (low)
+        childRef = target;
+        if (((target->collisionObject == 0 || vcall1(target->collisionObject, 0x90) == 0) && container) && container->children.freeIdx != 0) {
+            Struct_1404aa630_children* children = (Struct_1404aa630_children*)container->children.data;  // src: GUESS (low)
             BSFadeNode* first = (BSFadeNode*)children->firstChild;  // src: GUESS (low)
             if (first) {
                 childRef = first;
                 if (first->collisionObject == nullptr || vcall1(first->collisionObject, 0x90) == 0) {
-                    if ((unsigned short)container->childCount > 1) {
+                    if ((unsigned short)container->children.freeIdx > 1) {
                         BSFadeNode* second = (BSFadeNode*)children->secondChild;  // src: GUESS (low)
                         if (second) childRef = second;
                     }
@@ -290,8 +266,8 @@ void BSTempEffectDebris::InitHavok(Actor* tagStr /* src: GUESS (low) */) {
             }
         }
     } else {
-        if (matched->childCount == 0) return;
-        childRef = (BSFadeNode*)(((void**)matched->children))[0];
+        if (matched->children.freeIdx == 0) return;
+        childRef = (BSFadeNode*)(((void**)matched->children.data))[0];
     }
     if (childRef && ((void**)this)[3]) {
         bhkWorld* manager = TESObjectCELL_GetbhkWorld((TESObjectCELL*)((void**)this)[3]);  // src: GUESS (medium)

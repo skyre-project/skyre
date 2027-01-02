@@ -59,16 +59,6 @@ extern "C" char DAT_1420de278[];
 extern "C" void TESForm_Revert();  // 1401e5850
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
-// Struct_140267410_vtbl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140267410_vtbl {
-    unsigned char _pad_0[0x50];
-    void* unk50;                        // 50
-    void* unk58;                        // 58
-};
-static_assert(sizeof(Struct_140267410_vtbl) == 0x60, "Struct_140267410_vtbl layout");
-}
-
-namespace {
 // The base class: destroyed again when the rest of the constructor throws.
 struct ConstructedActivator {
     __forceinline ConstructedActivator() { ((TESObjectACTI*)this)->TESObjectACTI::Construct(); }
@@ -251,11 +241,11 @@ void BGSTalkingActivator::SetTempRef(void* a2__p) {
     TESObjectREFR* tempRef = (TESObjectREFR*)a2__p;
     if (!tempRef || (*(unsigned char*)&tempRef->formType == 0x3E ? (void*)tempRef : nullptr) != nullptr) {
         this->tempRef = tempRef;
-        Struct_140267410_vtbl* vtbl = (Struct_140267410_vtbl*)*(void**)this;
+        BGSTalkingActivator_vtbl* vtbl = (BGSTalkingActivator_vtbl*)*(void**)this;
         if (tempRef)
-            (((void (*)(void*, uint32_t))vtbl->unk50))(this, 0x800000);
+            (((void (*)(void*, uint32_t))vtbl->AddChange))(this, 0x800000);
         else
-            (((void (*)(void*, uint32_t))vtbl->unk58))(this, 0x800000);
+            (((void (*)(void*, uint32_t))vtbl->RemoveChange))(this, 0x800000);
     }
 }
 

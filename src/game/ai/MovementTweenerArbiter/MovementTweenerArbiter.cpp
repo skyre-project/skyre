@@ -56,15 +56,6 @@ static_assert(sizeof(Struct_141231110_b) == 0x30, "Struct_141231110_b layout");
 }
 
 namespace {
-// Struct_1412312a0_targetVtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1412312a0_targetVtbl {
-    unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1412312a0_targetVtbl) == 0x20, "Struct_1412312a0_targetVtbl layout");
-}
-
-namespace {
 // Struct_141230990_subobj90: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141230990_subobj90 {
     unsigned char _pad_0[0x2C];
@@ -76,7 +67,7 @@ static_assert(sizeof(Struct_141230990_subobj90) == 0x30, "Struct_141230990_subob
 namespace {
 // Struct_1412312a0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412312a0_target {
-    Struct_1412312a0_targetVtbl* unk00;  // 00
+    MovementAgent_vtbl* unk00;  // 00
 };
 static_assert(sizeof(Struct_1412312a0_target) == 0x8, "Struct_1412312a0_target layout");
 }
@@ -433,9 +424,9 @@ bool MovementTweenerArbiter::RemoveAgent(void** listenerRef /* src: GUESS (mediu
     if (!target)
         return false;
 
-    Struct_1412312a0_targetVtbl* targetVtbl = target->unk00;  // src: GUESS (medium) listener's vtable
+    MovementAgent_vtbl* targetVtbl = target->unk00;  // src: GUESS (medium) listener's vtable
     Opaque_1412312a0_key* key = (Opaque_1412312a0_key*)((void* (*)(char*))(*(const MovementTweenerArbiter_vtbl**)this)->GetPipelineStage)((char*)this);  // src: GUESS (low) lookup key from this
-    Opaque_1412312a0_iface* iface = (Opaque_1412312a0_iface*)((void* (*)(void*, void*))((const MovementAgent_vtbl*)targetVtbl)->GetPipelineStageInterface)(target, key);  // src: GUESS (medium) queried interface; class: RECORDED (receiver seen in the original game)
+    Opaque_1412312a0_iface* iface = (Opaque_1412312a0_iface*)((void* (*)(void*, void*))targetVtbl->GetPipelineStageInterface)(target, key);  // src: GUESS (medium) queried interface; class: RECORDED (receiver seen in the original game)
     bool ok = (iface != nullptr);  // src: GUESS (medium) found-interface flag, also the return value
     if (!iface)
         return ok;

@@ -1,6 +1,7 @@
 // name: GFxMovieRoot::ActionQueueType::AddToFreeList  // src: SCALEFORM_SDK (called from a matched function 0.729, 1 matched callees agree; declared void GFxMovieRoot::ActionQueueType::AddToFreeList(GFxMovieRoot::ActionEntry *))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GFxMovieRoot__ActionQueueType.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/Struct_140d42df0.h"
 #include "types/Struct_140d40980.h"
 #include <windows.h>
@@ -12,16 +13,6 @@ struct Struct_140d42df0_a2 {
     unsigned char params[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d42df0_a2) == 0x58, "Struct_140d42df0_a2 layout");
-}
-
-namespace {
-// Struct_140d42df0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d42df0_v9 {
-    unsigned char _pad_0[0x10];
-    int frameRefs;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d42df0_v9) == 0x18, "Struct_140d42df0_v9 layout");
 }
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
@@ -53,11 +44,11 @@ extern "C" __int64 sub_140d42df0(GFxMovieRoot__ActionQueueType* self, Struct_140
     }
     object->function = 0;
     if ((unk40 & 1) == 0) {
-        Struct_140d42df0_v9* unk38 = (Struct_140d42df0_v9*)object->localFrame;
+        GRefCountBaseGC_323* unk38 = (GRefCountBaseGC_323*)object->localFrame;
         if (unk38) {
-            int frameRefs = unk38->frameRefs;
+            int frameRefs = unk38->RefCount;
             if ((frameRefs & 0x3FFFFFF) != 0) {
-                unk38->frameRefs = frameRefs - 1;
+                unk38->RefCount = frameRefs - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk38);
             }
         }

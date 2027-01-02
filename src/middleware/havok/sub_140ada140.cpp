@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ada140: per-frame dispatch over a1's child list with TLS-tagged result handling.
 #include "types/hkMemoryRouter.h"
+#include "types/hkaSkeleton.h"
+#include "types/hkaRagdollInstance.h"
 #include "types/hkbCharacterData.h"
 #include "types/hkbCharacter.h"
 #include "types/hkbBehaviorGraph.h"
@@ -9,22 +11,6 @@
 #include <stdint.h>
 #include "types/hkbCharacterSetup.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140ada140_ragdollDriver: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ada140_ragdollDriver {
-    unsigned char _pad_0[0x40];
-    char* skeleton;  // 40  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140ada140_x40: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ada140_x40 {
-    unsigned char _pad_0[0x30];
-    int boneCount;  // 30  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140ada140_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -106,7 +92,7 @@ extern "C" unsigned long long sub_140ada140(Struct_140ada140_a1* self, hkbCharac
             unk30 = ((int*)(*(char**)&character->setup->data->numBonesPerLod.data))[(long long)currentLod];
         int numPoses;
         if (character->ragdollDriver && hkbRagdollDriver_getRagdoll((char*)character->ragdollDriver)) {
-            numPoses = ((Struct_140ada140_x40*)(((Struct_140ada140_ragdollDriver*)(hkbRagdollDriver_getRagdoll((char*)character->ragdollDriver)))->skeleton))->boneCount;
+            numPoses = ((hkaRagdollInstance*)(hkbRagdollDriver_getRagdoll((char*)character->ragdollDriver)))->skeleton->bones.size;
         } else {
             numPoses = 0;
         }

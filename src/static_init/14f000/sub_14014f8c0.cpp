@@ -1,6 +1,7 @@
 // name: BSTScatterTable::Insert  // src: GUESS (confidence: medium) (open-addressing set with free count, probe cursor, chain sentinel, rehash-on-full; looks like a Beth)
 // Adds a key to the set, which grows when it is full.
 #include "hash_map.h"
+#include "types/_nested.h"
 
 extern "C" void BSTScatterTable_Grow_4fd90(void* map);  // 14014fd90
 

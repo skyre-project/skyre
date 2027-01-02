@@ -2,6 +2,7 @@
 // Layout: types/ImageSpaceModifierInstanceRB.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ImageSpaceModifierInstanceRB.cpp.
 #include "types/MemoryManager.h"
+#include "tls_block.h"
 #include "types/NiRefObject.h"
 #include "types/ImageSpaceModifierInstanceRB.h"
 #include <windows.h>
@@ -9,15 +10,6 @@
 #include "types/TES.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-namespace {
-// Struct_1402a4e20_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a4e20_tls {
-    unsigned char _pad_0[0x768];
-    int memContext;  // 768  // src: LE_MAP (etMemContextS)
-    unsigned char _pad_76C[0x4];
-};
-static_assert(sizeof(Struct_1402a4e20_tls) == 0x770, "Struct_1402a4e20_tls layout");
-}
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 extern "C" TES* DAT_1432303b8;
@@ -29,7 +21,7 @@ extern "C" float DAT_14181ee4c;
 volatile long* ImageSpaceModifierInstanceRB::Trigger_1402a4e20(float posX /* src: GUESS (low) */, float posY /* src: GUESS (low) */, float posZ /* src: GUESS (low) */, float posW /* src: GUESS (low) */, int mode /* src: GUESS (low) */, long long refHandle /* src: GUESS (low) */, int extra /* src: GUESS (low) */) {
     SKD_FN(1402a4e20);
     long long outRec = 0;  // src: GUESS (medium)
-    Struct_1402a4e20_tls* tls = (Struct_1402a4e20_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     int prevTag = tls->memContext;  // src: GUESS (medium)
     tls->memContext = 0x21;
     ImageSpaceModifierInstanceRB* obj = (ImageSpaceModifierInstanceRB*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium)

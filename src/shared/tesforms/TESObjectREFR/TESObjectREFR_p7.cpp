@@ -170,14 +170,6 @@ struct Struct_1402edbb0_hmem {
 static_assert(sizeof(Struct_1402edbb0_hmem) == 0x10, "Struct_1402edbb0_hmem layout");
 }
 namespace {
-// Struct_1402edbb0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402edbb0_ref {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402edbb0_ref) == 0xF8, "Struct_1402edbb0_ref layout");
-}
-namespace {
 // Struct_1402edbb0_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402edbb0_shape {
     unsigned char _pad_0[0x18];
@@ -185,17 +177,6 @@ struct Struct_1402edbb0_shape {
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1402edbb0_shape) == 0x20, "Struct_1402edbb0_shape layout");
-}
-namespace {
-// Struct_1402edbb0_grp: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402edbb0_grp {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1402edbb0_grp) == 0x128, "Struct_1402edbb0_grp layout");
 }
 namespace {
 // Struct_1402edbb0_phantom: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -463,12 +444,12 @@ void TESObjectREFR::InitHavokForWaterfall() {
                             ExtraDataList_ClearWaterCurrentActionArray(&this->extraList);
                         blk = (BSCurrent__ActionArray*)ExtraDataList_GetWaterCurrentActionArray(&this->extraList, 1, 4 * count);
                         for (unsigned i = 0; i < count; ++i) {
-                            Struct_1402edbb0_ref* ref = (Struct_1402edbb0_ref*)(*(char***)planes)[i];
+                            NiAVObject* ref = (NiAVObject*)(*(char***)planes)[i];
                             ref->flags |= 1;
                             float* p = CallSlot<float*>(&NiAVObject_vtbl::AsTriShape, ref);  // class: GUESS (confidence: medium) (read, not recorded)
                             if (!p) {
-                                Struct_1402edbb0_grp* grp = (Struct_1402edbb0_grp*)CallSlot<char*>(&NiAVObject_vtbl::AsNode, ref);  // class: GUESS (confidence: medium) (read, not recorded)
-                                Opaque_1402edbb0_first* first = (Opaque_1402edbb0_first*)((grp && grp->childCount) ? *(char**)grp->children : 0);
+                                NiNode* grp = (NiNode*)CallSlot<char*>(&NiAVObject_vtbl::AsNode, ref);  // class: GUESS (confidence: medium) (read, not recorded)
+                                Opaque_1402edbb0_first* first = (Opaque_1402edbb0_first*)((grp && grp->children.freeIdx) ? *(char**)grp->children.data : 0);
                                 if (first)
                                     p = CallSlot<float*>(&NiAVObject_vtbl::AsTriShape, first);  // class: GUESS (confidence: medium) (read, not recorded)
                             }

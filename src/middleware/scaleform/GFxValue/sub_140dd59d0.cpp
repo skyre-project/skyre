@@ -2,6 +2,7 @@
 // sub_140dd59d0: if a1->+0x30 is non-null, resolve via sub_140d0c7f0/0ead0, then release refcount and call sub_140d0a7e0 on zero.
 #include "gfx_fn_call.h"
 #include "types/GASFnCall.h"
+#include "types/GASStringNode.h"
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
 

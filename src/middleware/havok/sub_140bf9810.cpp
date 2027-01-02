@@ -1,6 +1,8 @@
 // name: hkJobQueue::finishJob  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.364, 2 matched callees agree; declared void hkJobQueue::finishJob(hkJobQueue::JobQueueEntry const *,hkJobQueue::FinishJobFlag))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/hkJobQueue__DynamicData.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkJobQueue__JobQueueEntry.h"
 #include <intrin.h>
 // sub_140bf9810: TLS-traced job-finish dispatch under a critical section.
@@ -24,50 +26,6 @@ struct Struct_140bf9810_cs {
 static_assert(sizeof(Struct_140bf9810_cs) == 0x40, "Struct_140bf9810_cs layout");
 }
 
-namespace {
-// Struct_140bf9810_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bf9810_v15 {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bf9810_v15) == 0x18, "Struct_140bf9810_v15 layout");
-}
-
-namespace {
-// Struct_140bf9810_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bf9810_v8 {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bf9810_v8) == 0x18, "Struct_140bf9810_v8 layout");
-}
-
-namespace {
-// Struct_140bf9810_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bf9810_Value {
-    unsigned char _pad_0[0x8];
-    unsigned long long queueData;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bf9810_Value) == 0x20, "Struct_140bf9810_Value layout");
-}
-
-namespace {
-// Struct_140bf9810_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bf9810_result {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bf9810_result) == 0x20, "Struct_140bf9810_result layout");
-}
-
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_141a0a048[];
 extern "C" char DAT_1419c09c0[];
@@ -84,13 +42,13 @@ extern "C" unsigned long long* sub_140bf9810(LPCRITICAL_SECTION cs, hkJobQueue__
     int jobStatus[4];
     char job[256];
     char dynamicDataStorage[688];
-    Struct_140bf9810_Value* Value = (Struct_140bf9810_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bf9810_v8* queueData = (Struct_140bf9810_v8*)Value->queueData;
-    if ((unsigned long long)queueData < Value->streamEnd) {
-        queueData->timerName = str_TtfinishJob;
+    hkMonitorStream* Value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* queueData = (hkMonitorStream__TimerCommand*)Value->end;
+    if ((unsigned long long)queueData < ((unsigned long long)Value->capacityMinusPadding)) {
+        queueData->name = (const char *)str_TtfinishJob;
         unsigned long long t = __rdtsc();
         queueData->timeStamp = t;
-        Value->queueData = (unsigned long long)&queueData->nextCommand;
+        Value->end = (char *)(unsigned long long)&queueData->next;
     }
     char* lockedQueue = (char*)hkJobQueue_lockQueue(cs, dynamicDataStorage);
     if (!((unsigned int (*)(void*, void*, void*, int*))(((Struct_140bf9810_cs*)cs)->finishDispatch))(cs, lockedQueue, oldJob, jobStatus)) {
@@ -104,14 +62,14 @@ extern "C" unsigned long long* sub_140bf9810(LPCRITICAL_SECTION cs, hkJobQueue__
     if (!flag)
         --((unsigned short*)lockedQueue)[(unsigned char)(char)oldJob->jobType];
     ((void (*)(void*, void*))hkJobQueue_unlockQueue)(cs, lockedQueue);
-    Struct_140bf9810_result* result = (Struct_140bf9810_result*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bf9810_result* savedResult = result;
-    Struct_140bf9810_v15* unk08 = (Struct_140bf9810_v15*)result->streamCursor;
-    if ((unsigned long long)unk08 < result->streamEnd) {
-        unk08->timerName = str_Et;
+    hkMonitorStream* result = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream* savedResult = result;
+    hkMonitorStream__TimerCommand* unk08 = (hkMonitorStream__TimerCommand*)result->end;
+    if ((unsigned long long)unk08 < ((unsigned long long)result->capacityMinusPadding)) {
+        unk08->name = (const char *)str_Et;
         unsigned long long t = __rdtsc();
         unk08->timeStamp = t;
-        savedResult->streamCursor = (unsigned long long)&unk08->nextCommand;
+        savedResult->end = (char *)(unsigned long long)&unk08->next;
     }
     return (unsigned long long*)result;
 }

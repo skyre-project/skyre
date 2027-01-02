@@ -1,22 +1,10 @@
 // name: Actor::GetEquippedFormOfTypeAndValue  // src: GUESS (confidence: low) (scans container entries for a formType byte at +0x1a, adds modifier list values to outValue, returns)
 // Scans a keyed record table for type a2 and writes an accumulated int to *a3; returns the matching record or 0.
 #include "types/TESBoundObject.h"
+#include "types/_nested.h"
 #include "types/TESContainer.h"
 #include "types/InventoryChanges.h"
 #include "types/TESObjectREFR.h"
-
-namespace {
-struct Struct_140234d10_node;
-}
-
-namespace {
-// Struct_140234d10_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140234d10_node {
-    void* nodeItem;                        // 00  src: GUESS (low)
-    Struct_140234d10_node* next;       // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140234d10_node) == 0x10, "Struct_140234d10_node layout");
-}
 
 namespace {
 // Struct_140234d10_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -59,10 +47,10 @@ extern "C" long long sub_140234d10(Struct_140234d10_table* table /* src: GUESS (
         Struct_140234d10_entry* entry = (Struct_140234d10_entry*)*(char**)(entries + 8 * (unsigned long long)idx);  // src: GUESS (low)
         form = (TESBoundObject*)entry->form;
         if (form && form->formType == formType) {
-            Struct_140234d10_node* node = (Struct_140234d10_node*)table->entryList;  // src: GUESS (medium)
+            clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)table->entryList;  // src: GUESS (medium)
             TESBoundObject* match = 0;  // src: GUESS (medium)
             while (node) {
-                TESBoundObject* item = (TESBoundObject*)node->nodeItem;  // src: GUESS (low)
+                TESBoundObject* item = (TESBoundObject*)node->item;  // src: GUESS (low)
                 if (item && *(char**)item == (char*)form) {
                     match = item;
                     break;
@@ -78,12 +66,12 @@ extern "C" long long sub_140234d10(Struct_140234d10_table* table /* src: GUESS (
             form = 0;
         }
     }
-    Struct_140234d10_node* node2 = (Struct_140234d10_node*)table->entryList;  // src: GUESS (medium) (second pass over the same keyed chain)
+    clib::BSSimpleList<void *>* node2 = (clib::BSSimpleList<void *>*)table->entryList;  // src: GUESS (medium) (second pass over the same keyed chain)
     if (node2) {
         do {
             if (form)
                 break;
-            Struct_140234d10_nodeItem* nodeItem = (Struct_140234d10_nodeItem*)node2->nodeItem;  // src: GUESS (low)
+            Struct_140234d10_nodeItem* nodeItem = (Struct_140234d10_nodeItem*)node2->item;  // src: GUESS (low)
             if (!nodeItem)
                 break;
             form = (TESBoundObject*)nodeItem->form;

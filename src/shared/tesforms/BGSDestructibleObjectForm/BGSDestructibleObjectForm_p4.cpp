@@ -88,22 +88,6 @@ struct BipedAnim;
 #include "types/_nested.h"
 
 namespace {
-// Struct_1401d5820_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401d5820_i {
-    unsigned char _pad_0[0x20];
-    void* replacementModel;  // 20  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1401d5820_i_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401d5820_i_b {
-    unsigned char _pad_0[0x20];
-    void* replacementModel;  // 20  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1401d5820_sourceFiles_array: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401d5820_sourceFiles_array {
     unsigned char _pad_0[0x8];
@@ -127,16 +111,6 @@ namespace {
 struct Struct_1401d4ae0_p_1401d4ae0 {
     unsigned char _pad_0[0x8];
     Struct_1401d4ae0_p_1401d4ae0* next;  // 08  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1401d4ae0_l: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401d4ae0_l {
-    unsigned char _pad_0[0x118];
-    void* childArray;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
 };
 }
 extern "C" char DAT_14332e1a0[];
@@ -360,14 +334,14 @@ void BGSDestructibleObjectForm::UpdateDamageStageNodes(TESObjectREFR* self, unsi
                 break;
             }
         }
-        Struct_1401d4ae0_l* l = (Struct_1401d4ae0_l*)((void* (*)(void*))(*(const NiObject_vtbl**)self)->AsNode)(self);  // src: GUESS (medium) child-list owner from vslot 0x18; class: GUESS (confidence: medium) (read, not recorded)
-        if (l != 0 && l->childCount != 0) {
+        NiNode* l = (NiNode*)((void* (*)(void*))(*(const NiObject_vtbl**)self)->AsNode)(self);  // src: GUESS (medium) child-list owner from vslot 0x18; class: GUESS (confidence: medium) (read, not recorded)
+        if (l != 0 && l->children.freeIdx != 0) {
             unsigned int i = 0;  // src: GUESS (high) loop index over child count
             do {
-                TESObjectREFR* child = (TESObjectREFR*)(((void**)l->childArray)[i]);  // src: GUESS (medium) child array entry
+                TESObjectREFR* child = (TESObjectREFR*)(((void**)l->children.data)[i]);  // src: GUESS (medium) child array entry
                 BGSDestructibleObjectForm::UpdateDamageStageNodes(child, flag);
                 i = i + 1;
-            } while (i < l->childCount);
+            } while (i < l->children.freeIdx);
         }
     }
 }
@@ -492,7 +466,7 @@ void BGSDestructibleObjectForm::QueueFiles(TESBoundObject* ctx /* src: GUESS (lo
     if (hdr->stageCount) {
         do {
             char** arr = (char**)hdr->stages;  // src: GUESS (medium) (entry pointer array)
-            if (((Struct_1401d5820_i*)arr[i])->replacementModel) {
+            if (((DestructibleObjectStage*)arr[i])->replacementModel) {
                 Params p;  // src: GUESS (low) (argument block passed to sub_1401d1790)
                 p.a = TES_GetLODMult((char*)ctx);
                 p.b = 3;
@@ -516,7 +490,7 @@ void BGSDestructibleObjectForm::QueueFiles(TESBoundObject* ctx /* src: GUESS (lo
                         A.ptr = (char*)o;
                     }
                 }
-                TESModelDB_TESQueuedHandles_AddRequest(held, ((Struct_1401d5820_i_b*)((((Struct_1401d5820_sourceFiles_array*)self_->sourceFiles.array)->stages)[i]))->replacementModel, &p);
+                TESModelDB_TESQueuedHandles_AddRequest(held, ((DestructibleObjectStage*)((((Struct_1401d5820_sourceFiles_array*)self_->sourceFiles.array)->stages)[i]))->replacementModel, &p);
             }
             hdr = (Struct_1401d5820_hdr*)*(char**)&self_->sourceFiles.array;
             BGSExplosion* sub8 = (BGSExplosion*)((DestructibleObjectStage*)(((char**)hdr->stages)[i]))->explosion;  // src: GUESS (medium) (sub-record at +8)

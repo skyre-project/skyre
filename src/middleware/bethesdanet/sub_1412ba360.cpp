@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds a bnet Mods::Telemetry collection-enable callback, dispatches it, and releases the optional at a2+0x38.
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -29,15 +30,6 @@ struct Struct_1412ba360_cbuf {
 static_assert(sizeof(Struct_1412ba360_cbuf) == 0x4B0, "Struct_1412ba360_cbuf layout");
 }
 
-namespace {
-// Struct_1412ba360_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412ba360_a2 {
-    unsigned char _pad_0[0x38];
-    void* impl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412ba360_a2) == 0x40, "Struct_1412ba360_a2 layout");
-}
-
 extern "C" char DAT_1431e0138[];
 extern "C" char DAT_141adde58[];
 extern "C" char DAT_141ad4928[];
@@ -53,7 +45,7 @@ extern "C" void DestroyObject_bd550(void*** a);  // 1412bd550
 extern "C" void bnet_Telemetry_SendCollectionEnabled(void* out, void* a, void* args, void* cbp);  // 141329900
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_1412ba360(unsigned long long* inputs /* src: GUESS (medium) */, Struct_1412ba360_a2* object /* src: GUESS (low) */) {
+extern "C" long long sub_1412ba360(unsigned long long* inputs /* src: GUESS (medium) */, std__function* object /* src: GUESS (low) */) {
     long long result = -1;
     unsigned long long args[3];
     unsigned long long res[3];

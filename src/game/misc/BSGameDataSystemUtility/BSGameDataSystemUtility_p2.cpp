@@ -8,14 +8,6 @@
 #include "global_names.h"  // global names
 #include "skd_ints.h"
 
-namespace {
-// Struct_141599c70_vtable: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141599c70_vtable {
-    unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141599c70_vtable) == 0x30, "Struct_141599c70_vtable layout");
-}
 struct BSStringPool__Entry;
 extern "C" void SKD_MAY_THROW(14159f040)(void* utility) throw(...);  // BSWin32GameDataSystemUtility()
 extern "C" void BSWin32GameDataSystemUtility_dtor_9f070(void* utility);  // 14159f070
@@ -90,7 +82,7 @@ void BSGameDataSystemUtility::ProcessGuarded() {
     SKD_FN(141599c70);
     // byte at offset 9 is not in the inferred header, so it is accessed through a char cast
     if (!((char*)this)[9]) {
-        Struct_141599c70_vtable* vtable = (Struct_141599c70_vtable*)*(void**)this;  // src: GUESS (high) (vtable pointer at offset 0)
+        BSGameDataSystemUtility_vtbl* vtable = (BSGameDataSystemUtility_vtbl*)*(void**)this;  // src: GUESS (high) (vtable pointer at offset 0)
         ((char*)this)[9] = 1;
         this->vf5();
         ((char*)this)[9] = 0;

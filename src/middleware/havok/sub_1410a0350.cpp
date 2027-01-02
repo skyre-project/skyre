@@ -1,18 +1,10 @@
 // name: hkpSafeEaseConstraintsAction::hkpSafeEaseConstraintsAction  // src: EXE (constructor, RTTI: sets the vtable of hkpSafeEaseConstraintsAction)
 // sub_1410a0350: constructor of the "safe" ease-constraints action (registers its listener on each entity).
 #include "types/hkpEaseConstraintsAction.h"
+#include "types/hkpConstraintListener.h"
 #include "types/hkpConstraintInstance.h"
 #include "types/hkpSafeEaseConstraintsAction.h"
 #include <stdint.h>
-
-namespace {
-// Struct_1410a0350_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410a0350_self {
-    unsigned char _pad_0[0x68];
-    unsigned char constraintListener[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410a0350_self) == 0x70, "Struct_1410a0350_self layout");
-}
 
 extern "C" void* hkpConstraintInstance_addConstraintListener(hkpConstraintInstance* self, void* listener);  // 140b63b30
 
@@ -23,7 +15,7 @@ struct Opaque_1410a0350_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_1410a0350_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" hkpSafeEaseConstraintsAction* sub_1410a0350(hkpSafeEaseConstraintsAction* self, Opaque_1410a0350_a2* ctorArgA /* src: GUESS (low) */, Opaque_1410a0350_a3* ctorArgB /* src: GUESS (low) */) {
     self->ctor(ctorArgA, ctorArgB);
-    void* listener = ((Struct_1410a0350_self*)self)->constraintListener;
+    void* listener = &static_cast<hkpConstraintListener&>(*(self));
     *(void**)self = vtbl_141a8aaa8;
     *(void**)listener = vtbl_141a8aaf0;
     int i = 0;

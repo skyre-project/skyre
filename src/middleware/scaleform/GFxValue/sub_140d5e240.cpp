@@ -6,6 +6,7 @@
 // kind 0 = full place via sub_140d5b9b0. Each command node carries up to 9 sub-command objects whose
 // vfunc +0x40 fills a 0x78-byte PlaceObject-info record; duplicates are filled once and shared.
 #include "types/GFxCharacterHandle.h"
+#include "types/GASStringNode.h"
 #include "types/GFxMovieDefImpl.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxSprite.h"
@@ -65,41 +66,12 @@ struct Struct_LookupName_LookupName {
 }
 
 namespace {
-// Struct_140d5e240_v104: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d5e240_v104 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    unsigned int length;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d5e240_v104) == 0x1C, "Struct_140d5e240_v104 layout");
-}
-
-namespace {
 // Struct_140d5e240_v41: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d5e240_v41 {
     unsigned char _pad_0[0x30];
     unsigned long long parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5e240_v41) == 0x38, "Struct_140d5e240_v41 layout");
-}
-
-namespace {
-// Struct_140d5e240_v38: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d5e240_v38 {
-    unsigned char _pad_0[0x18];
-    void* targetPathNode;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d5e240_v38) == 0x20, "Struct_140d5e240_v38 layout");
-}
-
-namespace {
-// Struct_140d5e240_v106: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d5e240_v106 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d5e240_v106) == 0x14, "Struct_140d5e240_v106 layout");
 }
 
 namespace {
@@ -328,7 +300,7 @@ extern "C" u64* sub_140d5e240(GFxSprite* self, Struct_140d5e240_a2* psnapshot) {
                 rid = main.d58;
                 Struct_140d5e240_v40* ch = (Struct_140d5e240_v40*)((char* (*)(long long, char*, int*, long long))(*(char***)createInfo[0])[0x48 / 8])(
                     createInfo[0], (char*)self, &rid, createInfo[1]);
-                if (((Struct_140d5e240_v104*)nameNode)->length)
+                if (((GASStringNode*)nameNode)->Size)
                     ((void (*)(char*, u64*))((char**)ch->unk00)[0x50 / 8])((char*)ch, &nameNode);
                 u64 unk30 = ch->parent;
                 while (unk30) {
@@ -341,7 +313,7 @@ extern "C" u64* sub_140d5e240(GFxSprite* self, Struct_140d5e240_a2* psnapshot) {
                     unk30 = ((Struct_140d5e240_v41*)unk30)->parent;
                 }
                 GFxDisplayList_ReplaceDisplayObject(&self->DisplayList_DisplayObjectArray, &main, ch);
-                if (((Struct_140d5e240_v104*)nameNode)->length && *(char*)&ch->characterFlags < 0) {
+                if (((GASStringNode*)nameNode)->Size && *(char*)&ch->characterFlags < 0) {
                     long long movieRoot = ((long long (*)(char*))(*(char***)self)[0xa8 / 8])((char*)self);
                     GFxMovieRoot_ResolveStickyVariables(movieRoot, (long long*)ch);
                 }
@@ -354,9 +326,9 @@ extern "C" u64* sub_140d5e240(GFxSprite* self, Struct_140d5e240_a2* psnapshot) {
                 if (!characterHandle)
                     characterHandle = (u64)GFxASCharacter_CreateCharacterHandle((char*)self);
                 GFxLogBase_GFxCharacter_LogError((char*)&self->unk18, "%s, Sprite::ReplaceDisplayObject(): unknown cid = %d\n",
-                                                 *(const char**)((Struct_140d5e240_v38*)characterHandle)->targetPathNode, characterId);
+                                                 *(const char**)((GFxCharacterHandle*)characterHandle)->NamePath, characterId);
             }
-            if (--((Struct_140d5e240_v104*)nameNode)->refCount == 0)
+            if (--(*(unsigned int*)&((GASStringNode*)nameNode)->RefCount) == 0)
                 GASStringNode_ReleaseNode((void*)nameNode);
             HeapFree((void*)main.s0);
             break;
@@ -365,7 +337,7 @@ extern "C" u64* sub_140d5e240(GFxSprite* self, Struct_140d5e240_a2* psnapshot) {
             BuildInfo((char*)unk50, &main);
             u64 placedName = LookupName((char*)self, &main);
             GFxSprite_AddDisplayObject(self, &main, &placedName, main.f60, 0, unk50->createFrame, ((u8)unk50->elementFlags & 2) | 4, 0, 0);
-            if (--((Struct_140d5e240_v106*)placedName)->refCount == 0)
+            if (--(*(unsigned int*)&((GASStringNode*)placedName)->RefCount) == 0)
                 GASStringNode_ReleaseNode((void*)placedName);
             HeapFree((void*)main.s0);
             break;

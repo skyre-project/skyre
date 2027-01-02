@@ -4,6 +4,8 @@
 #include <cstdint>
 #include <cstddef>
 #include "global_names.h"  // global names
+#include "types/GFxPathData__EdgesIterator.h"
+#include "types/GRect_float.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
@@ -47,23 +49,6 @@ static_assert(offsetof(Struct_140e20220_paths, store) == 0x10, "store");
 static_assert(offsetof(Struct_140e20220_paths, index) == 0x28, "index");
 static_assert(sizeof(Struct_140e20220_paths) == 0x38, "Struct_140e20220_paths layout");
 
-// Struct_140e20220_edges: GFxPathData::EdgesIterator; src: SHAPE
-struct Struct_140e20220_edges {
-    std::uint8_t _pad_0[0x8];
-    std::uint32_t curEdge;              // 08  // src: GUESS (confidence: high)
-    std::uint32_t numEdges;             // 0C  // src: GUESS (confidence: high)
-    std::int32_t moveX;                 // 10  // src: GUESS (confidence: high)
-    std::int32_t moveY;                 // 14  // src: GUESS (confidence: high)
-    std::uint8_t _pad_18[0x8];
-    std::uint8_t* pageEnd;                // 20  path end in this page  src: GUESS (medium)
-    std::uint8_t* pathEnd;                // 28  path end otherwise  src: GUESS (medium)
-    float scale;                        // 30  // src: GUESS (confidence: high)
-    std::uint8_t _pad_34[0x4];
-};
-static_assert(offsetof(Struct_140e20220_edges, moveX) == 0x10, "moveX");
-static_assert(offsetof(Struct_140e20220_edges, pageEnd) == 0x20, "unk20");
-static_assert(offsetof(Struct_140e20220_edges, scale) == 0x30, "scale");
-static_assert(sizeof(Struct_140e20220_edges) == 0x38, "Struct_140e20220_edges layout");
 
 // Struct_140e20220_edge: one decoded edge; src: SHAPE
 struct Struct_140e20220_edge {
@@ -77,14 +62,6 @@ struct Struct_140e20220_edge {
 static_assert(offsetof(Struct_140e20220_edge, curve) == 0x10, "curve");
 static_assert(sizeof(Struct_140e20220_edge) == 0x18, "Struct_140e20220_edge layout");
 
-// Struct_140e20220_rect: GRectF; src: SHAPE
-struct Struct_140e20220_rect {
-    float left;                         // 00
-    float top;                          // 04
-    float right;                        // 08
-    float bottom;                       // 0C
-};
-static_assert(sizeof(Struct_140e20220_rect) == 0x10, "Struct_140e20220_rect layout");
 }
 
 extern "C" void* GFxPathData_EdgesIterator_ctor(void* edges, void* paths);  // 140e24520
@@ -114,11 +91,11 @@ __forceinline float QuadPoint(float p0, float p1, float p2, float t) {
 }
 }
 
-extern "C" void sub_140e20220(Struct_140e20220_shape* shape /* src: GUESS (medium) */, Struct_140e20220_rect* bound /* src: GUESS (high) */) {
-    bound->left = 1e10f;
-    bound->top = 1e10f;
-    bound->right = -1e10f;
-    bound->bottom = -1e10f;
+extern "C" void sub_140e20220(Struct_140e20220_shape* shape /* src: GUESS (medium) */, GRect_float* bound /* src: GUESS (high) */) {
+    bound->Left = 1e10f;
+    bound->Top = 1e10f;
+    bound->Right = -1e10f;
+    bound->Bottom = -1e10f;
 
     Struct_140e20220_paths paths;
     paths.store = shape->paths;
@@ -136,24 +113,24 @@ extern "C" void sub_140e20220(Struct_140e20220_shape* shape /* src: GUESS (mediu
     std::uint16_t pageOffset = paths.store.pageOffset;
     while (index < count) {
         if (*cur & 7) {
-            Struct_140e20220_edges edges;
+            GFxPathData__EdgesIterator edges;
             GFxPathData_EdgesIterator_ctor(&edges, &paths);
-            float left = bound->left;
-            float top = bound->top;
-            float right = bound->right;
-            float bottom = bound->bottom;
-            float x = (float)edges.moveX * edges.scale;
-            float y = (float)edges.moveY * edges.scale;
+            float left = bound->Left;
+            float top = bound->Top;
+            float right = bound->Right;
+            float bottom = bound->Bottom;
+            float x = (float)edges.MoveX * edges.Sfactor;
+            float y = (float)edges.MoveY * edges.Sfactor;
             left = Min(left, x);
             right = Max(right, x);
             top = Min(top, y);
             bottom = Max(bottom, y);
-            bound->left = left;
-            bound->right = right;
-            bound->top = top;
-            bound->bottom = bottom;
+            bound->Left = left;
+            bound->Right = right;
+            bound->Top = top;
+            bound->Bottom = bottom;
 
-            while (edges.curEdge < edges.numEdges) {
+            while (edges.EdgeIndex < edges.EdgesCount) {
                 Struct_140e20220_edge edge;
                 GFxPathData_PathsIterator_EdgesIterator_GetEdge(&edges, &edge, 0);
                 if (edge.curve) {
@@ -182,12 +159,12 @@ extern "C" void sub_140e20220(Struct_140e20220_shape* shape /* src: GUESS (mediu
                 top = Min(top, y);
                 right = Max(right, x);
                 bottom = Max(bottom, y);
-                bound->left = left;
-                bound->top = top;
-                bound->right = right;
-                bound->bottom = bottom;
+                bound->Left = left;
+                bound->Top = top;
+                bound->Right = right;
+                bound->Bottom = bottom;
             }
-            cur = edges.pageEnd ? edges.pageEnd : edges.pathEnd;
+            cur = edges.pVertices16 ? ((std::uint8_t *)edges.pVertices16) : ((std::uint8_t *)edges.pVertices32);
         } else {
             if (index >= count)
                 return;

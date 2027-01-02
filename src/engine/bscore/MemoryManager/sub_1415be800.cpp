@@ -1,6 +1,7 @@
 // name: GetOrCreateNamedRecord  // src: GUESS (confidence: medium) (std::map string lookup, inserts a new 0xF8 record under the key if missing, returns the record)
 // sub_1415be800: find-or-create lookup in the global name -> record registry (std::map<std::string, Rec*> at DAT_14369ad10).
 #include "types/Struct_1415bf9b0.h"
+#include "msvc_std.h"
 #include "types/NamedObjectRecord.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
@@ -10,14 +11,6 @@
 #include "free_global_block.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
-
-namespace {
-// Struct_1415be800_namePtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415be800_namePtr {
-    void* buffer;  // 00  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415be800_namePtr) == 0x8, "Struct_1415be800_namePtr layout");
-}
 
 namespace {
 struct BSStr {
@@ -109,8 +102,8 @@ struct BSStrGuard {
 };
 }  // namespace
 
-extern "C" NamedObjectRecord* sub_1415be800(Struct_1415be800_namePtr* namePtr /* src: GUESS (medium) */) {
-    const char* src = namePtr->buffer ? (char*)namePtr->buffer : str_Empty_19;
+extern "C" NamedObjectRecord* sub_1415be800(msvc::String* namePtr /* src: GUESS (medium) */) {
+    const char* src = namePtr->heapChars ? (char*)namePtr->heapChars : str_Empty_19;
     Struct_1415bf9b0* res;
     {
         KeyGuard kg(src);
@@ -161,7 +154,7 @@ extern "C" NamedObjectRecord* sub_1415be800(Struct_1415be800_namePtr* namePtr /*
         } else {
             Struct_1415bf9b0* rec = (Struct_1415bf9b0*)MemoryManager::Instance().Allocate(0xF8, 0, false);  // src: GUESS (medium)
             if (rec) {
-                BSStrGuard tmp(namePtr->buffer ? (char*)namePtr->buffer : str_Empty_19);
+                BSStrGuard tmp(namePtr->heapChars ? (char*)namePtr->heapChars : str_Empty_19);
                 rec->title.size = 0;
                 rec->title.capacity = 0xF;
                 rec->title.inlineChars[0] = 0;
@@ -240,10 +233,10 @@ extern "C" NamedObjectRecord* sub_1415be800(Struct_1415be800_namePtr* namePtr /*
             where2->val = res;
         }
     }
-    char* buf = (char*)namePtr->buffer;
+    char* buf = (char*)namePtr->heapChars;
     if (buf) {
         FreeGameBlock(buf);
-        namePtr->buffer = nullptr;
+        namePtr->heapChars = nullptr;
     }
     return (NamedObjectRecord*)res;
 }

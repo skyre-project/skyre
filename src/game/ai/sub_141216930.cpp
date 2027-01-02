@@ -1,16 +1,7 @@
 // name: BSTSmallArray<MovementControllerAI::ActiveAgentSmartPtr,1>::~BSTSmallArray  // src: LE_MAP (matched by reading the code, confidence: high: releases tagged counted pointers and frees the controller's agent array; one inline slot; LE map type)
 #include "polymorphic_object.h"
+#include "engine_views.h"
 #include <intrin.h>
-
-namespace {
-// Struct_141216930_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141216930_obj {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141216930_obj) == 0x10, "Struct_141216930_obj layout");
-}
 
 namespace {
 // Struct_141216930_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -42,7 +33,7 @@ extern "C" void sub_141216930(int* self /* src: GUESS (medium) */) {
                 unsigned long long* tagged = (unsigned long long*)elem;  // src: GUESS (medium) (low bit is a tag flag)
                 bool wasUntagged = (*tagged & ~1ULL) == 0;  // src: GUESS (medium) (true when no pointer is held)
                 *tagged &= ~1ULL;
-                Struct_141216930_obj* obj = (Struct_141216930_obj*)*(char**)elem;  // src: GUESS (medium) (refcounted object)
+                CountedObject* obj = (CountedObject*)*(char**)elem;  // src: GUESS (medium) (refcounted object)
                 // release the reference; free when the count drops to zero
                 if (!wasUntagged && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                     ((PolymorphicObject*)obj)->DeletingDtor(1);

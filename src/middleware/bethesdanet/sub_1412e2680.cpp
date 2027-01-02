@@ -4,15 +4,7 @@
 #include <stddef.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412e2680_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412e2680_ctx {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412e2680_ctx) == 0x1A78, "Struct_1412e2680_ctx layout");
-}
+#include "types/bnet__GlobalContext.h"
 
 extern "C" void* bnet_FixedVector_FixedVector_Copy_6be60(void* dest, void* other);  // 14126be60
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
@@ -89,8 +81,8 @@ extern "C" long long sub_1412e2680(long long self /* src: GUESS (medium) */, uns
             Guard g1;
             g1.p = t;
             g1.del = bnet_DeleteObject_d7280;
-            Struct_1412e2680_ctx* ctx = (Struct_1412e2680_ctx*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(ctx->network, (void*)self, &g1);
+            bnet__GlobalContext* ctx = (bnet__GlobalContext*)bnet_GetGlobalContext();
+            bnet_Network_StartRequest((char *)ctx->network, (void*)self, &g1);
             if (g1.del) {
                 g1.del(g1.p);
             }

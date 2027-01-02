@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Destructor-like teardown: member cleanups, list node release, vtable install.
 #include "types/GFxFontCacheManagerImpl.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GMemoryHeap.h"
 #include <windows.h>
 #include <stddef.h>
@@ -33,30 +34,12 @@ static_assert(sizeof(Struct_140e6dd20_v12) == 0xFE8, "Struct_140e6dd20_v12 layou
 }
 
 namespace {
-// Struct_140e6dd20_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e6dd20_v2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e6dd20_v2) == 0x10, "Struct_140e6dd20_v2 layout");
-}
-
-namespace {
 // Struct_140e6dd20_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e6dd20_v6 {
     unsigned char _pad_0[0x13D8];
     void* next;  // 13D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6dd20_v6) == 0x13E0, "Struct_140e6dd20_v6 layout");
-}
-
-namespace {
-// Struct_140e6dd20_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e6dd20_v8 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e6dd20_v8) == 0x10, "Struct_140e6dd20_v8 layout");
 }
 
 extern "C" void GFxFontCacheManagerImpl_Clear(GFxFontCacheManagerImpl*);  // 140e6e9e0
@@ -78,10 +61,10 @@ extern "C" void* sub_140e6dd20(GFxFontCacheManagerImpl* self) {
     GArrayPagedBase_ClearAndRelease_25250((unsigned long long*)&self->TmpShape1_Paths_Size);
     GArrayPagedBase_ClearAndRelease_251c0((unsigned long long*)&self->TmpShape1_Vertices_Size);
     GArrayPagedBase_ClearAndRelease_26fc0((long long*)&self->Stroker_Path_Path_Size);
-    Struct_140e6dd20_v2* unkD60 = (Struct_140e6dd20_v2*)self->VectorGlyphCache;
+    GHashSetBase__TableType* unkD60 = (GHashSetBase__TableType*)self->VectorGlyphCache;
     if (unkD60) {
         long long offset = 0;
-        unsigned long long remaining = unkD60->sizeMask + 1;
+        unsigned long long remaining = unkD60->SizeMask + 1;
         do {
             char* fontEntries = (char*)self->VectorGlyphCache;
             if (((Struct_140e6dd20_fontEntries*)((char*)fontEntries + offset))->nextIndex != 0xFFFFFFFFFFFFFFFEull)
@@ -103,10 +86,10 @@ extern "C" void* sub_140e6dd20(GFxFontCacheManagerImpl* self) {
             unkD28 = (Struct_140e6dd20_v6*)unk13D8;
         } while (unk13D8);
     }
-    Struct_140e6dd20_v8* unkD20 = (Struct_140e6dd20_v8*)self->KnownFonts;
+    GHashSetBase__TableType* unkD20 = (GHashSetBase__TableType*)self->KnownFonts;
     if (unkD20) {
         long long batchOffset = 0;
-        unsigned long long remaining = unkD20->sizeMask + 1;
+        unsigned long long remaining = unkD20->SizeMask + 1;
         do {
             char* batchEntries = (char*)self->KnownFonts;
             if (((Struct_140e6dd20_batchEntries*)((char*)batchEntries + batchOffset))->nextIndex != 0xFFFFFFFFFFFFFFFEull)

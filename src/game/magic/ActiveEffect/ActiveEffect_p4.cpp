@@ -4,6 +4,8 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/_nested.h"
 #include "types/MagicItem.h"
 #include "types/Effect.h"
@@ -28,15 +30,6 @@ struct Struct_HandleRef_p {
 };
 }
 
-namespace {
-// Struct_1405bca60_casterRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405bca60_casterRec {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405bca60_casterRec) == 0x2C, "Struct_1405bca60_casterRec layout");
-}
 extern "C" unsigned char EffectItem_IsHostile(char* a);  // 1401489c0
 extern "C" float MagicFormulas_CalcDualCastingEffectivenessMult(char* a, float b);  // 1404221a0
 extern "C" bool Actor_GetIsDualCasting(Actor* p);  // 1406d6b30
@@ -326,12 +319,12 @@ bool ActiveEffect::InRange(float* otherRec /* src: GUESS (low) */) {
         targetRec = nullptr;
     if (!otherRec) {
         unsigned casterHandle = this->caster;  // src: GUESS (low)
-        Struct_1405bca60_casterRec* casterRec = nullptr;  // src: GUESS (medium)
+        TESObjectREFR* casterRec = nullptr;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&casterHandle, &casterRec);  // src: GUESS (low)
         otherRec = (float*)casterRec;
         if (casterRec) {
-            char* vtblObj = (char*)&casterRec->handleRefObject;  // src: GUESS (low)
-            if ((_InterlockedExchangeAdd((volatile long*)&casterRec->refCount, -1) - 1 & 0x3FF) == 0)
+            char* vtblObj = (char*)&static_cast<BSHandleRefObject&>(*casterRec);  // src: GUESS (low)
+            if ((_InterlockedExchangeAdd((volatile long*)&casterRec->_refCount, -1) - 1 & 0x3FF) == 0)
                 ((NiRefObject*)vtblObj)->DeleteThis();
         }
     }

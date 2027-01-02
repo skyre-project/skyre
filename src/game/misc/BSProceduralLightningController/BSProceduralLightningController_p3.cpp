@@ -25,14 +25,6 @@ struct Struct_140ffdc30_this {
 static_assert(sizeof(Struct_140ffdc30_this) == 0x160, "Struct_140ffdc30_this layout");
 }
 
-namespace {
-// Struct_140ffdc30_sub0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ffdc30_sub0 {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_140ffdc30_sub0) == 0x8, "Struct_140ffdc30_sub0 layout");
-}
-
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -51,18 +43,18 @@ void BSProceduralLightningController::UpdateSubObjects(float time /* src: GUESS 
     SKD_FN(140ffdc30);
     // Output slots at +0x158..+0x168 fall inside the unkA0 storage, which the header does not name.
     typedef void (*Fn)(void*, float, int, void*);
-    Struct_140ffdc30_sub0* sub0 = (Struct_140ffdc30_sub0*)*(void**)&this->unkA0[18];  // src: GUESS (low) sub-object at +0x130
+    NiInterpolator* sub0 = (NiInterpolator*)*(void**)&this->unkA0[18];  // src: GUESS (low) sub-object at +0x130
     if (sub0)
-        ((NiInterpolator*)sub0)->Update5(time, nullptr, (void*)&this->unkA0[23]);
-    Struct_140ffdc30_sub0* sub1 = (Struct_140ffdc30_sub0*)*(void**)&this->unkA0[19];  // src: GUESS (low) sub-object at +0x138
+        sub0->Update5(time, nullptr, (void*)&this->unkA0[23]);
+    NiInterpolator* sub1 = (NiInterpolator*)*(void**)&this->unkA0[19];  // src: GUESS (low) sub-object at +0x138
     if (sub1)
-        ((NiInterpolator*)sub1)->Update5(time, nullptr, (void*)((Struct_140ffdc30_this*)this)->unk15C);
-    Struct_140ffdc30_sub0* sub2 = (Struct_140ffdc30_sub0*)*(void**)&this->unkA0[20];  // src: GUESS (low) sub-object at +0x140
+        sub1->Update5(time, nullptr, (void*)((Struct_140ffdc30_this*)this)->unk15C);
+    NiInterpolator* sub2 = (NiInterpolator*)*(void**)&this->unkA0[20];  // src: GUESS (low) sub-object at +0x140
     if (sub2)
-        ((NiInterpolator*)sub2)->Update5(time, nullptr, (void*)&this->unkA0[24]);
-    Struct_140ffdc30_sub0* sub3 = (Struct_140ffdc30_sub0*)*(void**)&this->unkA0[21];  // src: GUESS (low) sub-object at +0x148
+        sub2->Update5(time, nullptr, (void*)&this->unkA0[24]);
+    NiInterpolator* sub3 = (NiInterpolator*)*(void**)&this->unkA0[21];  // src: GUESS (low) sub-object at +0x148
     if (sub3)
-        ((NiInterpolator*)sub3)->Update5(time, nullptr, (void*)&this->unkA0[25]);
+        sub3->Update5(time, nullptr, (void*)&this->unkA0[25]);
 }
 
 // sub_140ffdf10  name: BSProceduralLightningController::SetOwnedObject  // src: GUESS (confidence: low) (member of BSProceduralLightningController; releases old object via vtbl[0] then stores new)

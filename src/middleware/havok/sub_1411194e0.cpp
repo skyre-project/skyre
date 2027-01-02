@@ -3,15 +3,9 @@
 // vertex into the unit cube: (v - centre) scaled per axis by 1/extent (axes thinner than the epsilon are left unscaled).
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
-// Struct_1411194e0_vertices: an hkArray<hkVector4> as this function uses it; src: SHAPE (unk<offset>)
-struct Struct_1411194e0_vertices {
-    __m128* data;                       // 00  // src: GUESS (confidence: high) (indexed by i * 0x10, read and written as vectors)
-    int size;                           // 08  // src: GUESS (confidence: high) (loop bound)
-    int capacity;                       // 0C  // src: GUESS (confidence: medium) (hkArray layout)
-};
-static_assert(sizeof(Struct_1411194e0_vertices) == 0x10, "Struct_1411194e0_vertices layout");
 
 // Struct_1411194e0_aabb: the box sub_1411193e0 fills; src: SHAPE
 struct alignas(16) Struct_1411194e0_aabb {
@@ -32,7 +26,7 @@ static __forceinline __m128 SetVector(__m128 a, __m128 b, __m128 c, __m128 d) {
 }
 }  // namespace
 
-extern "C" void CalcAabbFromVertices(Struct_1411194e0_vertices* vertices, Struct_1411194e0_aabb* aabbOut);  // 1411193e0
+extern "C" void CalcAabbFromVertices(clib::hkArray* vertices, Struct_1411194e0_aabb* aabbOut);  // 1411193e0
 extern "C" void hkMatrix3_mul_ab1a0(__m128* self, void* x);  // 140aab1a0: hkMatrix3f::mul (FO4 match)
 
 extern "C" __m128 DAT_1419ba490;  // lane 0: half
@@ -42,7 +36,7 @@ extern "C" float DAT_1419ba670;
 extern "C" float DAT_1419ba674;
 extern "C" float DAT_1419ba678;
 
-extern "C" void sub_1411194e0(Struct_1411194e0_vertices* vertices /* src: GUESS (high) */,
+extern "C" void sub_1411194e0(clib::hkArray* vertices /* src: GUESS (high) */,
                               __m128* extents /* src: GUESS (high) */,
                               __m128* aabbCenter /* src: GUESS (high) */) {
     Struct_1411194e0_aabb aabb;
@@ -75,7 +69,7 @@ extern "C" void sub_1411194e0(Struct_1411194e0_vertices* vertices /* src: GUESS 
     for (int i = 0; i < vertices->size; ++i) {
         const __m128 zero = _mm_setzero_ps();
         const __m128 c0 = _mm_set_ss(kVec4_Zero_copy2);
-        const __m128 offset = _mm_sub_ps(vertices->data[i], *aabbCenter);
+        const __m128 offset = _mm_sub_ps(((__m128 *)vertices->data)[i], *aabbCenter);
 
         Struct_1411194e0_matrix3 m;
         m.col[0] = SetVector(offset, c0, c0, zero);
@@ -86,7 +80,7 @@ extern "C" void sub_1411194e0(Struct_1411194e0_vertices* vertices /* src: GUESS 
 
         hkMatrix3_mul_ab1a0(m.col, &scale);
 
-        vertices->data[i] = SetVector(_mm_set_ss(m.col[0].m128_f32[0]), _mm_set_ss(m.col[1].m128_f32[0]),
+        ((__m128 *)vertices->data)[i] = SetVector(_mm_set_ss(m.col[0].m128_f32[0]), _mm_set_ss(m.col[1].m128_f32[0]),
                                       _mm_set_ss(m.col[2].m128_f32[0]), _mm_setzero_ps());
     }
 }

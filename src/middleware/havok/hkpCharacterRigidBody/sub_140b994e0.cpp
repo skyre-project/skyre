@@ -2,6 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b994e0: TLS-timed "TtgetGround" trace record; accumulates per-element vec/float sums, normalises averages.
 #include "types/ahkpCharacterRigidBody.h"
+#include "types/hkpEntity.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
@@ -28,116 +32,49 @@ struct Struct_140b994e0_a4 {
 static_assert(sizeof(Struct_140b994e0_a4) == 0x38, "Struct_140b994e0_a4 layout");
 }
 
-namespace {
-// Struct_140b994e0_v14: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b994e0_v14 {
-    unsigned char _pad_0[0x160];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-    unsigned char _pad_161[0x5F];
-    unsigned char centerOfMass[0x70];         // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char linearVelocity[0x10];         // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char angularVelocity[0x8];          // 240  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b994e0_v14) == 0x248, "Struct_140b994e0_v14 layout");
-}
-
-namespace {
-// Struct_140b994e0_v31: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b994e0_v31 {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b994e0_v31) == 0x18, "Struct_140b994e0_v31 layout");
-}
-
-namespace {
-// Struct_140b994e0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b994e0_v8 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b994e0_v8) == 0x18, "Struct_140b994e0_v8 layout");
-}
-
-namespace {
-// Struct_140b994e0_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b994e0_Value {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b994e0_Value) == 0x20, "Struct_140b994e0_Value layout");
-}
-
-namespace {
-// Struct_140b994e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b994e0_a2 {
-    void* points;                        // 00  src: GUESS (medium)
-    int pointCount;                          // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140b994e0_a2) == 0x10, "Struct_140b994e0_a2 layout");
-}
-
-namespace {
-// Struct_140b994e0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b994e0_result {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCommand;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b994e0_result) == 0x20, "Struct_140b994e0_result layout");
-}
-
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_1419c09c0[];
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" void* sub_140b994e0(ahkpCharacterRigidBody* self, Struct_140b994e0_a2* contactPoints /* src: GUESS (medium) */, char usesFixedBodies /* src: GUESS (medium) */, __m128* surfaceInfo /* src: GUESS (medium) */) {
-    Struct_140b994e0_Value* Value = (Struct_140b994e0_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b994e0_v8* unk08 = (Struct_140b994e0_v8*)Value->writeCursor;
-    if ((unsigned long long)unk08 < Value->bufferEnd) {
-        unk08->timerName = "TtgetGround";
+extern "C" void* sub_140b994e0(ahkpCharacterRigidBody* self, clib::hkArray* contactPoints /* src: GUESS (medium) */, char usesFixedBodies /* src: GUESS (medium) */, __m128* surfaceInfo /* src: GUESS (medium) */) {
+    hkMonitorStream* Value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* unk08 = (hkMonitorStream__TimerCommand*)Value->end;
+    if ((unsigned long long)unk08 < ((unsigned long long)Value->capacityMinusPadding)) {
+        unk08->name = "TtgetGround";
         unsigned long long timeStamp = __rdtsc();
         unk08->timeStamp = timeStamp;
-        Value->writeCursor = (unsigned long long)&unk08->nextRecord;
+        Value->end = (char *)(unsigned long long)&unk08->next;
     }
     long long offset = 0;
     surfaceInfo[2] = _mm_setzero_ps();
     surfaceInfo[1] = _mm_setzero_ps();
     *(int*)&((Struct_140b994e0_a4*)surfaceInfo)->distance = 0;
     *((char*)((Struct_140b994e0_a4*)surfaceInfo)->isDynamic) = 0;
-    int pointCount = contactPoints->pointCount;
+    int pointCount = contactPoints->size;
     long long remaining = pointCount;
     if (pointCount > 0) {
         do {
-            char* unk00 = (char*)contactPoints->points;
+            char* unk00 = (char*)contactPoints->data;
             surfaceInfo[1] = _mm_add_ps(*(__m128*)&((Struct_140b994e0_unk00*)((char*)unk00 + offset))->normal[0], surfaceInfo[1]);
             ((Struct_140b994e0_a4*)surfaceInfo)->distance = ((Struct_140b994e0_unk00*)((char*)unk00 + offset))->distance + ((Struct_140b994e0_a4*)surfaceInfo)->distance;
-            Struct_140b994e0_v14* supportMotion = (Struct_140b994e0_v14*)((Struct_140b994e0_unk00*)((char*)unk00 + offset))->body;
-            int unk160 = supportMotion->motionType;
+            hkpEntity* supportMotion = (hkpEntity*)((Struct_140b994e0_unk00*)((char*)unk00 + offset))->body;
+            int unk160 = supportMotion->motion.type;
             if (unk160 != 4) {
                 if (unk160 == 5)
                     goto LABEL_9;
                 *((char*)((Struct_140b994e0_a4*)surfaceInfo)->isDynamic) = 1;
                 if (!usesFixedBodies)
                     goto LABEL_9;
-                supportMotion = (Struct_140b994e0_v14*)((Struct_140b994e0_unk00*)((char*)unk00 + offset))->body;
+                supportMotion = (hkpEntity*)((Struct_140b994e0_unk00*)((char*)unk00 + offset))->body;
             }
             {
-                __m128 leverArm = _mm_sub_ps(*(__m128*)(unk00 + offset), *(__m128*)supportMotion->centerOfMass);
+                __m128 leverArm = _mm_sub_ps(*(__m128*)(unk00 + offset), *(__m128*)&supportMotion->motion.motionState.sweptTransform.centerOfMass1);
                 surfaceInfo[2] = _mm_add_ps(
                     _mm_add_ps(
                         _mm_sub_ps(
-                            _mm_mul_ps(_mm_shuffle_ps(leverArm, leverArm, 0xD2), _mm_shuffle_ps(*(__m128*)supportMotion->angularVelocity, *(__m128*)supportMotion->angularVelocity, 0xC9)),
-                            _mm_mul_ps(_mm_shuffle_ps(leverArm, leverArm, 0xC9), _mm_shuffle_ps(*(__m128*)supportMotion->angularVelocity, *(__m128*)supportMotion->angularVelocity, 0xD2))),
-                        *(__m128*)supportMotion->linearVelocity),
+                            _mm_mul_ps(_mm_shuffle_ps(leverArm, leverArm, 0xD2), _mm_shuffle_ps(*(__m128*)&supportMotion->motion.angularVelocity, *(__m128*)&supportMotion->motion.angularVelocity, 0xC9)),
+                            _mm_mul_ps(_mm_shuffle_ps(leverArm, leverArm, 0xC9), _mm_shuffle_ps(*(__m128*)&supportMotion->motion.angularVelocity, *(__m128*)&supportMotion->motion.angularVelocity, 0xD2))),
+                        *(__m128*)&supportMotion->motion.linearVelocity),
                     surfaceInfo[2]);
             }
         LABEL_9:
@@ -165,13 +102,13 @@ extern "C" void* sub_140b994e0(ahkpCharacterRigidBody* self, Struct_140b994e0_a2
         ((Struct_140b994e0_a4*)surfaceInfo)->distance = unk30 - self->hardSupportDistance;
     else
         *(int*)&((Struct_140b994e0_a4*)surfaceInfo)->distance = 0x3C23D70A;
-    Struct_140b994e0_result* result = (Struct_140b994e0_result*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b994e0_v31* timerCommand = (Struct_140b994e0_v31*)result->timerCommand;
-    if ((unsigned long long)timerCommand < result->bufferEnd) {
-        timerCommand->timerName = str_Et;
+    hkMonitorStream* result = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* timerCommand = (hkMonitorStream__TimerCommand*)result->end;
+    if ((unsigned long long)timerCommand < ((unsigned long long)result->capacityMinusPadding)) {
+        timerCommand->name = (const char *)str_Et;
         unsigned long long t = __rdtsc();
-        timerCommand->timestamp = t;
-        result->timerCommand = (unsigned long long)&timerCommand->nextRecord;
+        timerCommand->timeStamp = t;
+        result->end = (char *)(unsigned long long)&timerCommand->next;
     }
     return result;
 }

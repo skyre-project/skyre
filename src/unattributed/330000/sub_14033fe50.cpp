@@ -1,6 +1,7 @@
 // name: IsPlayerInRegion_Condition  // src: EXE (script command table entry 142080f20 "IsPlayerInRegion": its condition function)
 // Walks region list from global, sets *out to 1.0 if found, logs when TLS debug flag set; returns true.
 #include "types/TESObjectCELL.h"
+#include "types/_nested.h"
 #include "types/PlayerCharacter.h"
 #include "types/TESRegion.h"
 #include "types/TESObjectREFR.h"
@@ -10,14 +11,6 @@
 // Opaque_14033fe50_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14033fe50_arg3;
 
-namespace {
-// Struct_14033fe50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14033fe50_node {
-    void* region;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14033fe50_node) == 0x10, "Struct_14033fe50_node layout");
-}
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void* DAT_1431dfb70;
 extern "C" unsigned int DAT_14369a278;
@@ -28,7 +21,7 @@ extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 
 extern "C" char sub_14033fe50(TESObjectREFR* self /* src: GUESS (low) */, TESRegion* target /* src: GUESS (medium) */, Opaque_14033fe50_arg3* arg3 /* src: GUESS (low) */, double* found /* src: GUESS (medium) */) {
     void** regionList;  // src: GUESS (medium)
-    Struct_14033fe50_node* node;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node;  // src: GUESS (medium)
     PlayerCharacter* global;  // src: GUESS (medium)
     TESObjectCELL* cell;  // src: GUESS (medium)
     char* tls;  // src: GUESS (medium)
@@ -42,11 +35,11 @@ extern "C" char sub_14033fe50(TESObjectREFR* self /* src: GUESS (low) */, TESReg
                 // region list of the current cell
                 regionList = (void**)cell->GetRegionList(0);
                 if (regionList) {
-                    node = (Struct_14033fe50_node*)(regionList + 1);
+                    node = (clib::BSSimpleList<void *>*)(regionList + 1);
                     if (node) {
                         // linear scan of the list for target
-                        while (node->region != target) {
-                            node = (Struct_14033fe50_node*)node->next;
+                        while (node->item != target) {
+                            node = node->next;
                             if (!node)
                                 goto LABEL_11;
                         }

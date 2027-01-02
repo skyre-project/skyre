@@ -6,29 +6,14 @@
 // (rsp+0x58) apart from the name pointer (rsp+0x50), so the new clip got a garbage depth and the call returned
 // undefined (MapMenu: WorldMap.MarkerContainer stayed undefined, no markers were ever created).
 #include "types/GASValue.h"
+#include "types/GASStringNode.h"
+#include "types/GFxSprite.h"
 #include "types/GASFnCall.h"
 #include "types/GMemoryHeap.h"
 #include <string.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140d56880_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d56880_v11 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d56880_v11) == 0xC, "Struct_140d56880_v11 layout");
-}
-
-namespace {
-// Struct_140d56880_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d56880_v12 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d56880_v12) == 0x14, "Struct_140d56880_v12 layout");
-}
 struct Obj;
 struct Val;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
@@ -104,11 +89,11 @@ extern "C" long long sub_140d56880(GASFnCall* fnCall) {
             long long environment = (long long)fnCall->Env;
             char* nameArgument = GASFnCall_Arg((char*)fnCall, 0);
             GASValue_ToStringImpl(nameArgument, &nm.name, environment, -1, 0);
-            Struct_140d56880_v11* newClip = (Struct_140d56880_v11*)GFxSprite_AddDisplayObject(targetSprite, &rec, &nm, 0, 0, -1, 1, 0, 0);
+            GFxSprite* newClip = (GFxSprite*)GFxSprite_AddDisplayObject(targetSprite, &rec, &nm, 0, 0, -1, 1, 0, 0);
             if (newClip)
-                ++newClip->refCount;
-            Struct_140d56880_v12* name = (Struct_140d56880_v12*)nm.name;
-            if (--name->refCount == 0)
+                ++newClip->RefCount;
+            GASStringNode* name = (GASStringNode*)nm.name;
+            if (--name->RefCount == 0)
                 GASStringNode_ReleaseNode((Obj*)name);
             if (newClip) {
                 (*(void (**)(char*, long long))(*(char**)newClip + 0x40))((char*)newClip, 0);

@@ -1,6 +1,7 @@
 // BGSMaterialType: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSMaterialType.h
 #include "types/MemoryManager.h"
+#include "types/BSFixedString.h"
 #include "types/TESForm.h"
 #include "types/BGSMaterialType.h"
 #include "scatter_table_erase.h"
@@ -33,8 +34,6 @@ struct Struct_140322a60_arr {
 static_assert(sizeof(Struct_140322a60_arr) == 0x20, "Struct_140322a60_arr layout");
 }
 
-// Opaque_140322250_p: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140322250_p;
 extern "C" char DAT_1418329c0[];
 extern "C" long long DAT_1420cee50;
 extern "C" unsigned int DAT_1420cee58;
@@ -82,7 +81,7 @@ unsigned long long BGSMaterialType::InitializeData_140322250() {
     unsigned int t;
     {
         Tmp tmpName;
-        Opaque_140322250_p* p = (Opaque_140322250_p*)BSFixedString_ctor_b0f90((char**)&tmpName, 0);
+        BSFixedString* p = (BSFixedString*)BSFixedString_ctor_b0f90((char**)&tmpName, 0);
         BSFixedString_MoveAssign((char*)&this->materialName, (char*)p);
     }
     this->parentType = nullptr;

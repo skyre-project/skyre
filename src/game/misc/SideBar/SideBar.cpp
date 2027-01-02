@@ -1,6 +1,7 @@
 // SideBar: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SideBar.h
 #include "types/Struct_1415faf70.h"
+#include "msvc_std.h"
 #include "types/UI_bottomBar.h"
 #include "types/Struct_1415fae50.h"
 #include "types/Struct_1415fad30.h"
@@ -369,15 +370,6 @@ struct Struct_1415fb8b0_menuEntry {
     Struct_1415fb8b0_menuEntry_unk00* category;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415fb8b0_menuEntry) == 0x8, "Struct_1415fb8b0_menuEntry layout");
-}
-namespace {
-// Struct_1415fb8b0_nameObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415fb8b0_nameObj {
-    void* strData;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x10];
-    unsigned long long capacity;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415fb8b0_nameObj) == 0x20, "Struct_1415fb8b0_nameObj layout");
 }
 extern "C" void* std_vector_void_Emplace_reallocate_2f7e0(void* vec, void* pos, void* val);  // 14012f7e0
 extern "C" void UIPageManager_NavigateToPage(const void* a, int n, void* vec, bool z);  // 1415ee050
@@ -981,10 +973,10 @@ void SideBar::OpenSelectedCategory() {
     VecPtrs vec;  // src: GUESS (medium) pointer vector built from menu entry strings
     Opaque_1415fb8b0_item* item;  // src: GUESS (low) scratch slot holding one pushed value
     Struct_1415fb8b0_menuEntry* menuEntry = (Struct_1415fb8b0_menuEntry*)((char**)this->itemsBegin)[this->selectedIndex];  // src: GUESS (medium) entry chosen by index unk9C
-    Struct_1415fb8b0_nameObj* nameObj = (Struct_1415fb8b0_nameObj*)&menuEntry->category->unk58;  // src: GUESS (medium) string member at entry vtbl-relative 0x58
+    msvc::String* nameObj = (msvc::String*)&menuEntry->category->unk58;  // src: GUESS (medium) string member at entry vtbl-relative 0x58
     char* strData = (char*)nameObj;  // src: GUESS (medium) inline or heap buffer of the string
     if (nameObj->capacity >= 0x10)  // long strings keep a heap pointer
-        strData = (char*)nameObj->strData;
+        strData = (char*)nameObj->heapChars;
     item = (Opaque_1415fb8b0_item*)strData;
     std_vector_void_Emplace_reallocate_2f7e0(&vec, nullptr, &item);  // vector emplace-reallocate (first element)
     *(unsigned char*)&item = 0;

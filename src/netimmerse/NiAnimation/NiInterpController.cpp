@@ -32,8 +32,6 @@ struct Struct_140f5f870_rtti2 {
 };
 static_assert(sizeof(Struct_140f5f870_rtti2) == 0x10, "Struct_140f5f870_rtti2 layout");
 }
-// Opaque_140f5f870_child: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f5f870_child;
 extern "C" char DAT_14331ddd8[];
 extern "C" __int64 NiInterpController_GuaranteeTimeRange(NiAVObject* self /* src: GUESS (medium) */, float timeStep /* src: GUESS (low) */, float scale /* src: GUESS (low) */);
 extern "C" long long NiTimeController_CopyMembers(void*, void*, void*);  // 140ef7cf0
@@ -133,9 +131,9 @@ __int64 NiInterpController::GuaranteeTimeRange_140f5f870(void* self__p, float ti
     NiNode* parent = (NiNode*)retval;  // src: GUESS (medium)
     if (retval && parent->children.freeIdx) {
         do {
-            Opaque_140f5f870_child* child = (Opaque_140f5f870_child*)((char**)parent->children.data)[(__int64)i];  // src: GUESS (medium)
+            NiAVObject* child = (NiAVObject*)((char**)parent->children.data)[(__int64)i];  // src: GUESS (medium)
             if (child)
-                NiInterpController_GuaranteeTimeRange((NiAVObject*)child, timeStep, scale);
+                NiInterpController_GuaranteeTimeRange(child, timeStep, scale);
             retval = parent->children.freeIdx;
             ++i;
         } while (i < (unsigned)retval);

@@ -7,15 +7,6 @@
 #include <string.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140e60010_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e60010_a1 {
-    unsigned char _pad_0[0x38];
-    unsigned long long childCount;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e60010_a1) == 0x40, "Struct_140e60010_a1 layout");
-}
-
 extern "C" void Scaleform_StringBuffer_AppendString(long long* buffer, const void* src, unsigned long long byteCount);  // 140cfdf30
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
 extern "C" void GMsgFormat_dtor(char* self);  // 140d70780
@@ -81,12 +72,12 @@ extern "C" long long sub_140e60010(GFxAmpMemItem* self, GStringBuffer* report, u
         GMsgFormat_dtor(formatStorage);
     }
     GStringBuffer_AppendChar((long long*)report, 0xA);
-    if (((Struct_140e60010_a1*)self)->childCount) {
+    if (self->childCount) {
         childIndent = indentWidth + 4;
         do {
             sub_140e60010((GFxAmpMemItem*)(((char**)(*(char**)&self->Children))[index]), report, childIndent);
             index++;
-        } while (index < ((Struct_140e60010_a1*)self)->childCount);
+        } while (index < self->childCount);
     }
     GMemoryHeap* obj = GMemory_pGlobalHeap;
     long long ret = ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(obj, padBuffer);

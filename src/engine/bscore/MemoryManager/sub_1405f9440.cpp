@@ -1,6 +1,7 @@
 // name: ModList::CreateAndQueueRequest  // src: GUESS (confidence: low) (allocates 0x60-byte ref-counted object from record, fills fields, inserts into list+0x48 via sub_140)
 // Builds a ref-counted ModListRequest object (0x60 bytes) from a request record, links it into a1+0x48, and releases its references on exit.
 #include "types/Struct_1405fbd30.h"
+#include "types/BNETRequester.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
@@ -8,15 +9,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-
-namespace {
-// Struct_1405f9440_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f9440_list {
-    unsigned char _pad_0[0x48];
-    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f9440_list) == 0x50, "Struct_1405f9440_list layout");
-}
 
 namespace {
 // Struct_1405f9440_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -78,7 +70,7 @@ struct PairRef {
 };  // src: GUESS (low)
 }
 
-extern "C" void sub_1405f9440(Struct_1405f9440_list* list /* src: GUESS (medium) */,
+extern "C" void sub_1405f9440(BNETRequester* list /* src: GUESS (medium) */,
                               int kind /* src: GUESS (medium) */,
                               Struct_1405f9440_record* record /* src: GUESS (medium) */,
                               Struct_1405fbd30* srcLink /* src: GUESS (low) */) {

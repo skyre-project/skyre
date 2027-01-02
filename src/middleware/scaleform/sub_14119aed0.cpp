@@ -3,15 +3,6 @@
 #include "types/png_info.h"
 #include <stdint.h>
 
-namespace {
-// Struct_14119aed0_b: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14119aed0_b {
-    unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14119aed0_b) == 0x58, "Struct_14119aed0_b layout");
-}
-
 extern "C" void sub_1411a7690(char* a);
 extern "C" void sub_1411a7730(char* a);
 extern "C" void sub_1411a7740(char* a);
@@ -33,7 +24,7 @@ extern "C" void sub_14119aed0(char* a, png_info* b, unsigned int c) {
         if ((c & 0x20) != 0)
             sub_1411a7740(a);
         if ((c & 0x40) != 0 && (*(unsigned char*)&b->valid & 2) != 0)
-            sub_1411a7790(a, (char*)((Struct_14119aed0_b*)b)->unk50);
+            sub_1411a7790(a, (char*)&b->sig_bit);
         if ((c & 4) != 0)
             sub_1411a7750(a);
         if ((c & 0x100) != 0)

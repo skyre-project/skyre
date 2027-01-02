@@ -3,6 +3,7 @@
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
 #include "types/CombatPathingRequestGeneric.h"
+#include "types/BSHandleRefObject.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/CombatPath.h"
@@ -85,15 +86,6 @@ struct Struct_1408ccbd0_obj {
 static_assert(sizeof(Struct_1408ccbd0_obj) == 0x48, "Struct_1408ccbd0_obj layout");
 }
 
-namespace {
-// Struct_1408cc7c0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408cc7c0_refObj {
-    unsigned char _pad_0[0x20];
-    CombatPathingRequest* handleRefObject;        // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408cc7c0_refObj) == 0x30, "Struct_1408cc7c0_refObj layout");
-}
 namespace {
 // Struct_1408cca50_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408cca50_src {
@@ -220,9 +212,9 @@ unsigned int CombatPathT_Generic_SearchWander_Standard_None::RefreshDestination(
     static_assert(sizeof(slf_v8_t1) <= 0x4, "splitlocal_fix: v9 overruns its retail slot");
     handleState = 0;
     handle = this->actor;
-    Struct_1408cc7c0_refObj* refObj = 0;  // src: GUESS (medium) object resolved from the handle
+    Actor* refObj = 0;  // src: GUESS (medium) object resolved from the handle
     unsigned char result;  // src: GUESS (medium) success flag
-    Struct_1408cc7c0_refObj* refObjCopy;  // src: GUESS (low)
+    Actor* refObjCopy;  // src: GUESS (low)
     char* refHolder;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&handle, (char**)&refObj);
     refObjCopy = refObj;
@@ -238,7 +230,7 @@ unsigned int CombatPathT_Generic_SearchWander_Standard_None::RefreshDestination(
     }
     hasRef = 1;
     handleState = 1;
-    if (Actor_SetPathfindingGoal_a56b0((Actor*)refObjCopy, &refHolder))
+    if (Actor_SetPathfindingGoal_a56b0(refObjCopy, &refHolder))
         result = 1;
     else
     LABEL_6:
@@ -252,9 +244,9 @@ unsigned int CombatPathT_Generic_SearchWander_Standard_None::RefreshDestination(
         }
     }
     if (refObjCopy) {
-        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&refObjCopy->refCount, -1);  // src: GUESS (medium)
+        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&refObjCopy->_refCount, -1);  // src: GUESS (medium)
         if (((oldRefCount - 1) & 0x3FF) == 0)
-            ((NiRefObject*)&refObjCopy->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refObjCopy))->DeleteThis();
     }
     return (unsigned int)(unsigned char)(result);
 }

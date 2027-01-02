@@ -19,15 +19,6 @@ struct DetectionCollector;
 struct MagicTarget;
 struct TESObjectREFR;
 
-namespace {
-// Struct_1405c61e0_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405c61e0_refPtr {
-    unsigned char _pad_0[0xA0];
-    unsigned char magicTarget[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405c61e0_refPtr) == 0xA8, "Struct_1405c61e0_refPtr layout");
-}
-
 struct Obj;
 extern "C" void* DetectionCollector_ctor(DetectionCollector* self, int n);  // 1407c4d10
 extern "C" Actor* MagicTarget_GetTargetAsActor(MagicTarget* p);  // 1405d26e0
@@ -87,12 +78,12 @@ DisguiseEffect__DetectionChecker* DisguiseEffect__DetectionChecker::DetectionChe
 void DisguiseEffect__DetectionChecker::UpdateDetectionState() {
     SKD_FN(1405c61e0);
     if (!this->disguiseEffect) {
-        Struct_1405c61e0_refPtr* refPtr = nullptr;  // src: GUESS (medium)
+        Actor* refPtr = nullptr;  // src: GUESS (medium)
         // BSPointerHandleManagerInterface::GetSmartPointer resolves the handle at +0x38
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->effectTarget, &refPtr);
         RefGuard g{(char*)refPtr};  // src: GUESS (medium)
         if (refPtr)
-            this->disguiseEffect = (DisguiseEffect*)MagicTarget_FindEffect_d2da0(&refPtr->magicTarget, 0x2c, true);
+            this->disguiseEffect = (DisguiseEffect*)MagicTarget_FindEffect_d2da0(&static_cast<MagicTarget&>(*refPtr), 0x2c, true);
     }
     Struct_1405c61e0* holder = (Struct_1405c61e0*)this->disguiseEffect;  // src: GUESS (low)
     if (holder) {

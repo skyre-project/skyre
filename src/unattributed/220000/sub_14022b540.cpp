@@ -1,27 +1,16 @@
 // name: IsItemWornInList  // src: GUESS (confidence: low) (walks a linked list via a visitor vfunc, returns the visitor's worn-flag result byte)
 // sub_14022b540: walk list nodes calling IsWornVisitor vfunc[1]; return visitor result byte.
 #include "global_names.h"  // global names
-
-namespace {
-struct Struct_14022b540_node;
-}
+#include "types/_nested.h"
 
 namespace {
 // Struct_14022b540_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14022b540_list {
-    Struct_14022b540_node* head;  // 00  src: GUESS (medium)
+    clib::BSSimpleList<void *>* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14022b540_list) == 0x8, "Struct_14022b540_list layout");
 }
 
-namespace {
-// Struct_14022b540_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14022b540_node {
-    void* entry;                        // 00  src: GUESS (medium)
-    Struct_14022b540_node* next;       // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14022b540_node) == 0x10, "Struct_14022b540_node layout");
-}
 extern "C" char DAT_141805ac0[];
 
 namespace {
@@ -37,9 +26,9 @@ extern "C" unsigned char sub_14022b540(Struct_14022b540_list* list /* src: GUESS
     visitor.vt = InventoryUtils_IsWornVisitor_vftable;
     visitor.val = value;
     visitor.res = 0;
-    Struct_14022b540_node* node = list->head;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node = list->head;  // src: GUESS (medium)
     while (node) {
-        if (!node->entry)
+        if (!node->item)
             break;
         node = node->next;
         void** vtbl = (void**)InventoryUtils_IsWornVisitor_vftable;  // src: GUESS (medium)

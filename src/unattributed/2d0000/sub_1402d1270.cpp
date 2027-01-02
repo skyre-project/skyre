@@ -1,20 +1,13 @@
 // name: BSScatterTable::Clear  // src: GUESS (confidence: medium) (iterates entries releasing refcounted keys, frees the entries array via MemoryManager::Deallocate, t)
 // Scatter table clear and deallocate for refcounted pointer keys
 #include "types/MemoryManager.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/NiRefObject.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "free_global_block.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1402d1270_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402d1270_key {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402d1270_key) == 0x28, "Struct_1402d1270_key layout");
-}
 
 extern "C" void EmptyFunction_d49d0(void*, void*);  // 1402d49d0
 
@@ -51,10 +44,10 @@ extern "C" void sub_1402d1270(Table* self) {
                 if (entry->next) {
                     reinterpret_cast<void (*)(Entry*, Entry*)>(&EmptyFunction_d49d0)(entry, entry);
                     entry->next = nullptr;
-                    Struct_1402d1270_key* key = (Struct_1402d1270_key*)entry->key;  // src: GUESS (medium)
+                    TESObjectREFR* key = (TESObjectREFR*)entry->key;  // src: GUESS (medium)
                     if (key) {
                         // refcount release at +8 of the object at key+0x20; destroy when low bits reach zero
-                        NiRefObject* refObj = (NiRefObject*)&key->handleRefObject;  // src: GUESS (medium)
+                        NiRefObject* refObj = (NiRefObject*)&static_cast<BSHandleRefObject&>(*key);  // src: GUESS (medium)
                         if (((_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) - 1) & 0x3FF) == 0) {
                             refObj->DeleteThis();
                         }

@@ -1,6 +1,7 @@
 // name: hkMapBase::insert_140c78550  // src: GUESS (confidence: high) (stores a 24-byte value for a 32-bit key; the table grows when more than half full)
 // sub_140c78550: insert or overwrite 32-bit key and 24-byte value in hash table
 #include <stdint.h>
+#include "types/hkMemoryAllocator.h"
 
 namespace {
 // Struct_140c78550_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -37,8 +38,7 @@ struct Val24 {
 
 extern "C" __int64 hkMapBase_int_resizeTable(void* self, void* allocator, int wantedSlots);  // 140c78d10
 
-struct Opaque_140c78550_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" uint32_t sub_140c78550(Struct_140c78550_a1* map /* src: GUESS (low) */, Opaque_140c78550_a2* allocator /* src: GUESS (medium) */, uint32_t hashKey /* src: GUESS (medium) */, const Val24* key /* src: GUESS (low) */) {
+extern "C" uint32_t sub_140c78550(Struct_140c78550_a1* map /* src: GUESS (low) */, hkMemoryAllocator* allocator /* src: GUESS (medium) */, uint32_t hashKey /* src: GUESS (medium) */, const Val24* key /* src: GUESS (low) */) {
     int count = map->elementCount & 0x7FFFFFFF;
     int mask = map->mask;
     if (count * 2 > mask) {

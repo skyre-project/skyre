@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <emmintrin.h>
 #include "types/MemoryManager.h"
+#include "types/BSPlatform__BSAsyncRequestBase.h"
 #include "global_names.h"  // global names
 
 struct Handle;  // src: SHAPE (opaque, only passed on)
@@ -103,12 +104,6 @@ struct Struct_14129f380_pending {
 static_assert(sizeof(Struct_14129f380_pending) == 0x28, "Struct_14129f380_pending layout");
 
 // BSPlatform::BSAsyncRequest<std::function<...>>; src: SHAPE (unk<offset>)
-struct Struct_14129f380_request {
-    void* vtbl;                         // 00
-    unsigned char _pad_8[0x78];         // 08
-    unsigned long long unk80;           // 80
-};
-static_assert(sizeof(Struct_14129f380_request) == 0x88, "Struct_14129f380_request layout");
 }
 
 extern "C" bool sub_1412a3830(Session* session);
@@ -206,10 +201,10 @@ extern "C" Handle* sub_14129f380(Struct_14129f380_service* self /* src: GUESS (h
 
     const unsigned long long requestId = pending.requestId;
     if (requestId != 0xFFFFFFFFFFFFFFFFull) {
-        Struct_14129f380_request* request = (Struct_14129f380_request*)MemoryManager::Instance().Allocate(0x88, 0, false);
+        BSPlatform__BSAsyncRequestBase* request = (BSPlatform__BSAsyncRequestBase*)MemoryManager::Instance().Allocate(0x88, 0, false);
         if (request) {
             BSAsyncRequestBase_ctor((void**)request, (void**)&pending);
-            request->vtbl = vtbl_141ad47d8;
+            (*(void **)request) = vtbl_141ad47d8;
             request->unk80 = 0;
         }
         BSPlatform_BSAsyncRequestMap_Add(requestId, request);

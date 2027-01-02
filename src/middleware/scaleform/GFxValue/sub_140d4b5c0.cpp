@@ -1,6 +1,7 @@
 // name: GFxMovieRoot::IsFocused  // src: GUESS (confidence: medium) (whether a character has the focus in any focus group)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GFxMovieRoot.h"
+#include "engine_views.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 
@@ -11,26 +12,6 @@ struct Struct_140d4b5c0_a1_el {
     unsigned char _pad_8[0x48];
 };
 static_assert(sizeof(Struct_140d4b5c0_a1_el) == 0x50, "Struct_140d4b5c0_a1_el layout");
-}
-
-namespace {
-// Struct_140d4b5c0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d4b5c0_v9 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140d4b5c0_v9) == 0x10, "Struct_140d4b5c0_v9 layout");
-}
-
-namespace {
-// Struct_140d4b5c0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d4b5c0_v5 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140d4b5c0_v5) == 0x10, "Struct_140d4b5c0_v5 layout");
 }
 
 namespace {
@@ -51,14 +32,14 @@ extern "C" char sub_140d4b5c0(GFxMovieRoot* self, char* ch /* src: GUESS (medium
     if (!self->FocusGroupsCnt)
         return 0;
     for (;;) {
-        Struct_140d4b5c0_v5* focusedCharacter = 0;
+        CountedObject* focusedCharacter = 0;
         unsigned long long idx = (unsigned long long)i + 0x7b;
         char** slot = (char**)((Struct_140d4b5c0_a1_el*)self)[idx].focusedProxy;
         Struct_140d4b5c0_v8* weakProxy = (Struct_140d4b5c0_v8*)*slot;
         if (weakProxy) {
-            Struct_140d4b5c0_v9* unk08 = (Struct_140d4b5c0_v9*)weakProxy->character;
+            CountedObject* unk08 = (CountedObject*)weakProxy->character;
             if (unk08) {
-                focusedCharacter = (Struct_140d4b5c0_v5*)unk08;
+                focusedCharacter = unk08;
                 focusedCharacter->refCount = unk08->refCount + 1;
                 focusedCharacter->refCount = focusedCharacter->refCount + 1;
                 GRefCountNTSImpl_Release(focusedCharacter);

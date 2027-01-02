@@ -3,6 +3,8 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatInventory.cpp.
 #include "default_objects.h"
 #include "types/CombatInventory.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/TESRace.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
@@ -66,15 +68,6 @@ extern "C" char DAT_1420a3370[];
 extern "C" char DAT_1420a33a0[];
 extern "C" char DAT_1420a33b8[];
 extern "C" char DAT_1420a34c0[];
-namespace {
-// Struct_140824bb0_actorRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140824bb0_actorRef {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;                        // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140824bb0_actorRef) == 0x30, "Struct_140824bb0_actorRef layout");
-}
 extern "C" float DAT_1420a3478;
 extern "C" float DAT_1420a3490;
 extern "C" char vtbl_141947440[];
@@ -454,7 +447,7 @@ CombatInventoryItem* CombatInventory::FindCurrentMaximumRangeItem(int listKind /
         actorHandle = controller->attackerHandle;
         actor = 0;
     }
-    Struct_140824bb0_actorRef* actorRef = 0;  // src: GUESS (medium)
+    TESObjectREFR* actorRef = 0;  // src: GUESS (medium)
     if (actorHandle) {
         ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&actorHandle, (char**)&actorRef);
         actor = (char*)actorRef;
@@ -494,8 +487,8 @@ CombatInventoryItem* CombatInventory::FindCurrentMaximumRangeItem(int listKind /
         budget.size18 = 0;
     }
     BSTArrayBase_dtor_e0ca0(&budget.size18);
-    if (actorRef && (_InterlockedDecrement((volatile long*)&actorRef->refCount) & 0x3ff) == 0)
-        ((NiRefObject*)&actorRef->handleRefObject)->DeleteThis();
+    if (actorRef && (_InterlockedDecrement((volatile long*)&actorRef->_refCount) & 0x3ff) == 0)
+        ((NiRefObject*)&static_cast<BSHandleRefObject&>(*actorRef))->DeleteThis();
     if ((int)sorted.hdr < 0 || sorted.heap) {
         BSTSmallArrayHeapAllocatorCore_Deallocate(&sorted);
         sorted.size = 0;

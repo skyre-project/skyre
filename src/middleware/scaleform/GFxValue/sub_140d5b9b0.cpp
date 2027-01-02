@@ -4,6 +4,11 @@
 // placement record a2 at depth a2+0x54 / character id a2+0x58, wire up events/clip actions, queue the
 // initialisation/construct actions and register it in the display list.
 #include "types/GString__DataDesc.h"
+#include "types/GFxCharacter.h"
+#include "types/GASMovieClipProto.h"
+#include "types/GASStringNode.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASEnvironment.h"
 #include "types/GFxCharacterHandle.h"
 #include "types/GFxMovieDefImpl.h"
 #include "types/Struct_140d5df40.h"
@@ -17,34 +22,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140d5b9b0_environment: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d5b9b0_environment {
-    unsigned char _pad_0[0xF0];
-    char* globalContext;  // F0  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_dropRef_a0_2: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_dropRef_a0_2 {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
-};
-}
-
-namespace {
-// Struct_140d5b9b0_name: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140d5b9b0_name {
-    unsigned char _pad_0[0x18];
-    unsigned int length;  // 18  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140d5b9b0_clipObject: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d5b9b0_clipObject {
-    unsigned char _pad_0[0x72];
-    unsigned char hasButtonHandlers;  // 72  src: GUESS (low)
 };
 }
 
@@ -57,39 +38,11 @@ struct Struct_140d5b9b0_resourceOwner {
 }
 
 namespace {
-// Struct_140d5b9b0_xF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d5b9b0_xF0 {
-    unsigned char _pad_0[0x4F8];
-    char* stringManager;  // 4F8  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140d5b9b0_x258: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d5b9b0_x258 {
     unsigned char _pad_0[0x448];
     char* hitAreaName;  // 448  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140d5b9b0_v120: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d5b9b0_v120 {
-    unsigned char _pad_0[0x2510];
-    unsigned char actionQueue[0x8];  // 2510  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_2518[0x98];
-    int currentSessionId;  // 25B0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d5b9b0_v120) == 0x25B4, "Struct_140d5b9b0_v120 layout");
-}
-
-namespace {
-// Struct_140d5b9b0_v64: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d5b9b0_v64 {
-    unsigned char _pad_0[0xF0];
-    unsigned char stringContext[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d5b9b0_v64) == 0xF8, "Struct_140d5b9b0_v64 layout");
 }
 
 namespace {
@@ -121,30 +74,12 @@ static_assert(sizeof(Struct_140d5b9b0_node) == 0x60, "Struct_140d5b9b0_node layo
 }
 
 namespace {
-// Struct_140d5b9b0_v22: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d5b9b0_v22 {
-    unsigned char _pad_0[0x38];
-    unsigned char colorTransform[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d5b9b0_v22) == 0x40, "Struct_140d5b9b0_v22 layout");
-}
-
-namespace {
 // Struct_140d5b9b0_v51: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d5b9b0_v51 {
     unsigned char _pad_0[0x20];
     unsigned char eventId[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5b9b0_v51) == 0x28, "Struct_140d5b9b0_v51 layout");
-}
-
-namespace {
-// Struct_140d5b9b0_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d5b9b0_v17 {
-    unsigned char _pad_0[0x18];
-    void* namePath;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d5b9b0_v17) == 0x20, "Struct_140d5b9b0_v17 layout");
 }
 
 namespace {
@@ -177,18 +112,6 @@ struct Struct_140d5b9b0_v116 {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d5b9b0_v116) == 0x18, "Struct_140d5b9b0_v116 layout");
-}
-
-namespace {
-// Struct_140d5b9b0_v26: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d5b9b0_v26 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    unsigned int length;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140d5b9b0_v26) == 0x20, "Struct_140d5b9b0_v26 layout");
 }
 
 namespace {
@@ -350,10 +273,10 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
     rec[1] = characterCreateInfo[1];
     char* resourceOwner = (char*)rec[0];
     if (!resourceOwner) {
-        Struct_140d5b9b0_v17* characterHandle = (Struct_140d5b9b0_v17*)self->pNameHandle;
+        GFxCharacterHandle* characterHandle = self->pNameHandle;
         int missingId = *(unsigned short*)&position->rid;
-        if (!characterHandle) characterHandle = (Struct_140d5b9b0_v17*)GFxASCharacter_CreateCharacterHandle((char*)self);
-        GFxLogBase_GFxCharacter_LogError((char*)&self->unk18, "%s, GFxSprite::AddDisplayObject(): unknown cid = %d\n", *(const char**)characterHandle->namePath,
+        if (!characterHandle) characterHandle = GFxASCharacter_CreateCharacterHandle((char*)self);
+        GFxLogBase_GFxCharacter_LogError((char*)&self->unk18, "%s, GFxSprite::AddDisplayObject(): unknown cid = %d\n", *(const char**)characterHandle->NamePath,
                                          missingId);
         return 0;
     }
@@ -391,18 +314,18 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
                     v25pp = (char*)((Struct_140d5b9b0_unk258*)self->ASEnvironment_StringContext_pContext)->emptyString;
                 else
                     v25pp = (char*)GFxASCharacter_GetOriginalName((char*)character);
-                Struct_140d5b9b0_v26* object = (Struct_140d5b9b0_v26*)*(char**)v25pp;
-                int unk10 = object->refCount;
-                object->refCount = unk10 + 1;
+                GASStringNode* object = (GASStringNode*)*(char**)v25pp;
+                int unk10 = object->RefCount;
+                object->RefCount = unk10 + 1;
                 bool to28 = false, to45 = false;
                 if ((signed char)character->characterFlags >= 0) {
                     to28 = true;
-                } else if (*(unsigned*)&((Struct_140d5b9b0_name*)(*(char**)name))->length) {
+                } else if (*(unsigned*)&((GASStringNode*)(*(char**)name))->Size) {
                     if ((char*)object != *(char**)name)
                         to45 = true;
                     else
                         to28 = true;
-                } else if (!object->length || (character->unkE8 & 0x4000) != 0) {
+                } else if (!object->Size || (character->unkE8 & 0x4000) != 0) {
                     to28 = true;
                 } else {
                     to45 = true;
@@ -436,19 +359,19 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
                             node[0x5F] |= 0x80;
                             node[0x5E] = 0;
                         }
-                        if ((position->placeFlags & 8) == 0 && !GRenderer_Cxform_IsIdentity((char*)((Struct_140d5b9b0_v22*)character)->colorTransform)) {
+                        if ((position->placeFlags & 8) == 0 && !GRenderer_Cxform_IsIdentity((char*)((GFxCharacter*)character)->ColorTransform)) {
                             node[0x5F] |= 8;
                             sub_140d6e9b0((char*)&((Struct_140d5b9b0_node*)node)->colorMultiply[0]);
                         }
                         GFxDisplayList_MoveDisplayObject(&self->DisplayList_DisplayObjectArray, node);
                         self->pRoot->Flags |= 0x400;
                         freeBlock((void*)*(unsigned long long*)node);
-                        if (--object->refCount == 0) GASStringNode_ReleaseNode(object);
+                        if (--object->RefCount == 0) GASStringNode_ReleaseNode(object);
                         return 0;
                     }
                 }
                 if (to45) {
-                    object->refCount = unk10;
+                    object->RefCount = unk10;
                     if (!unk10) GASStringNode_ReleaseNode(object);
                 }
             }
@@ -483,7 +406,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
         }
     }
     if (pcharacter) {
-        if (*(unsigned*)&((Struct_140d5b9b0_name*)(*(char**)name))->length) {
+        if (*(unsigned*)&((GASStringNode*)(*(char**)name))->Size) {
             ((void (*)(void*, void*))VT(ch, 0x58))(ch, name);
             isSprite = 1;
         }
@@ -498,7 +421,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
     if (createFrame == -1) reloadedCurrentFrame = self->CurrentFrame;
     ch->CreateFrame = reloadedCurrentFrame;
     bool needsConstruct = true;
-    Struct_140d5b9b0_v120* movieRoot = (Struct_140d5b9b0_v120*)((char* (*)(void*))VT(self, 0xA8))(self);
+    GFxMovieRoot* movieRoot = (GFxMovieRoot*)((char* (*)(void*))VT(self, 0xA8))(self);
     if (pcharacter && peventHandlers) {
         unsigned long long index = 0;
         if (peventHandlers[1]) {
@@ -509,7 +432,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
                 if (v40) {
                     if ((U32(((char**)peventHandlers[0])[index], 0) & 0xFBFC00) != 0) {
                         char* movieClipASObject = (char*)GFxSprite_GetMovieClipASObject(v40);
-                        if (movieClipASObject) ((Struct_140d5b9b0_clipObject*)movieClipASObject)->hasButtonHandlers = 1;
+                        if (movieClipASObject) ((GASMovieClipProto*)movieClipASObject)->HasButtonHandlers = 1;
                     }
                 }
                 if (isSet) {
@@ -519,7 +442,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
                         if (unk10) {
                             if (unk10->codeLength) {
                                 if (*(unsigned char*)unk10->code) {
-                                    Struct_140d5df40* queuedAction = (Struct_140d5df40*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->actionQueue, 1);
+                                    Struct_140d5df40* queuedAction = (Struct_140d5df40*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->ActionQueue, 1);
                                     if (queuedAction) {
                                         queuedAction->actionType = 2;
                                         int refCount = pcharacter->RefCount + 1;
@@ -562,20 +485,20 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
         int rid = ((Struct_140d5b9b0_resourceOwner*)resourceOwner)->resourceId;
         long long ownerDefinition = ((long long (*)(void*))VT(ch, 0xB8))(ch);
         Struct_140d5b9b0* exportedName = (Struct_140d5b9b0*)GFxMovieDefImpl_GetNameOfExportedResource(ownerDefinition, (unsigned char*)&rid);
-        unk2510 = (char*)&movieRoot->actionQueue;
-        v117lo = GFxMovieRoot_ActionQueueType_StartNewSession((char*)&movieRoot->actionQueue, &v125);
+        unk2510 = (char*)&movieRoot->ActionQueue;
+        v117lo = GFxMovieRoot_ActionQueueType_StartNewSession((char*)&movieRoot->ActionQueue, &v125);
         hasSession = 0;
         hasQueuedInit = 0;
         if (exportedName) {
             char* environment = ((char* (*)(void*))VT(self, 0xE0))(self);
             GString__DataDesc* nameNode = (GString__DataDesc*)(exportedName->unk00 & ~3ULL);
-            className = (Struct_140d5b9b0_v116*)GASStringManager_CreateStringNode_0a130((long long)((Struct_140d5b9b0_xF0*)(((Struct_140d5b9b0_environment*)environment)->globalContext))->stringManager, (char*)&nameNode->Data[0],
+            className = (Struct_140d5b9b0_v116*)GASStringManager_CreateStringNode_0a130((long long)((GASEnvironment*)environment)->StringContext_pContext->StringManager, (char*)&nameNode->Data[0],
                                                                                         nameNode->Size & 0x7FFFFFFFFFFFFFFFULL);
             ++className->refCount;
-            Struct_140d5b9b0_v64* spriteEnvironment = (Struct_140d5b9b0_v64*)((char* (*)(void*))VT(self, 0xE0))(self);
+            GASEnvironment* spriteEnvironment = (GASEnvironment*)((char* (*)(void*))VT(self, 0xE0))(self);
             unsigned long long* arr;
             unsigned long long arrA[3];
-            if (GASGlobalContext_FindRegisteredClass(globalContext, (char*)&spriteEnvironment->stringContext, (long long)&className, (long long*)&pctorFunction)) {
+            if (GASGlobalContext_FindRegisteredClass(globalContext, (char*)&spriteEnvironment->StringContext_pContext, (long long)&className, (long long*)&pctorFunction)) {
                 arrA[0] = arrA[1] = arrA[2] = 0;
                 GFxMovieRoot__ActionEntry* constructAction = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry(unk2510, 1);
                 Val v145;
@@ -734,7 +657,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
             GArray_GASValue_2_GArrayDefaultPolicy_dtor(arrC);
         }
         proot = (char*)movieRoot;
-        movieRoot->currentSessionId = v125;
+        movieRoot->ActionQueue.CurrentSessionId = v125;
         destroyPair(pctorFunction);
     }
 

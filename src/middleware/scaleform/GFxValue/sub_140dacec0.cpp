@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds a "rectangle" shape from a3's bounds, swaps cached refs in a1, and releases temporaries.
 #include "types/GImageInfoBase.h"
+#include "types/GASStringNode.h"
 #include "types/GFxMovieDef.h"
 #include "types/GASObject.h"
 #include "types/GASGlobalContext.h"
@@ -29,14 +30,6 @@ struct Struct_140dacec0_unkF0 {
 static_assert(sizeof(Struct_140dacec0_unkF0) == 0x530, "Struct_140dacec0_unkF0 layout");
 }
 
-namespace {
-// Struct_140dacec0_v23: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dacec0_v23 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dacec0_v23) == 0x14, "Struct_140dacec0_v23 layout");
-}
 struct Obj;
 extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
@@ -108,12 +101,12 @@ extern "C" void sub_140dacec0(void** self, GASEnvironment* environment, GFxImage
     GASGlobalContext* globalContext = (GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext);
     f.v20[0] = 4;
     f.v23 = (unsigned long long)GASStringManager_CreateConstStringNode((char*)globalContext->StringManager, "rectangle", 9, 0);
-    ++((Struct_140dacec0_v23*)f.v23)->refCount;
+    ++((GASStringNode*)f.v23)->RefCount;
     char* objectVtable = (char*)self[4];
     unsigned char* value = GASValue_ctor_0bb00(f.v21, (char*)object);
     (*(void (**)(void*, void*, void*, unsigned char*, unsigned char*))(objectVtable + 0x50))(
         self + 4, (void**)&environment->StringContext_pContext, &f.v23, value, f.v20);
-    int* rc = &((Struct_140dacec0_v23*)f.v23)->refCount;
+    int* rc = &((GASStringNode*)f.v23)->RefCount;
     if (--*rc == 0)
         GASStringNode_ReleaseNode((Obj*)f.v23);
     GASValue_dtor((char*)f.v21);

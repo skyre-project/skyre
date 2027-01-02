@@ -2,6 +2,7 @@
 // Layout: types/BSOcclusionBox.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSOcclusionBox.cpp.
 #include "types/BSOcclusionShape.h"
+#include "types/_nested.h"
 #include "types/BSOcclusionBox.h"
 #include <intrin.h>
 #include <windows.h>
@@ -9,16 +10,6 @@
 #include "global_names.h"  // global names
 struct BSOcclusionShape;
 
-namespace {
-// Struct_140fe5cf0_planeSetPtr: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
-struct Struct_140fe5cf0_planeSetPtr {
-    unsigned char _pad_0[0x60];
-    int activePlanes;                          // 60  src: GUESS (medium)
-    int unk64;                          // 64
-    unsigned char _pad_68[0x8];
-};
-static_assert(sizeof(Struct_140fe5cf0_planeSetPtr) == 0x70, "Struct_140fe5cf0_planeSetPtr layout");
-}
 extern "C" char DAT_141a6dbd8[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -37,7 +28,7 @@ BSOcclusionBox* BSOcclusionBox::Construct_140fe5cf0() {
     *(long long*)&this->size.x = 0;
     *(int*)&this->size.z = 0;
     int planeSet = 2;  // src: GUESS (medium) (two frustum plane sets)
-    Struct_140fe5cf0_planeSetPtr* planeSetPtr = (Struct_140fe5cf0_planeSetPtr*)this->frustumPlanes;  // src: GUESS (medium) (frustumPlanes[0])
+    clib::NiFrustumPlanes* planeSetPtr = (clib::NiFrustumPlanes*)this->frustumPlanes;  // src: GUESS (medium) (frustumPlanes[0])
     do {
         --planeSet;
         char* planePtr = (char*)planeSetPtr;  // src: GUESS (low)
@@ -48,7 +39,7 @@ BSOcclusionBox* BSOcclusionBox::Construct_140fe5cf0() {
             --planeIdx;
         } while (planeIdx);
         planeSetPtr->activePlanes = 0x3f;
-        planeSetPtr->unk64 = 0x3f;
+        planeSetPtr->basePlaneStates = 0x3f;
         ++planeSetPtr;
     } while (planeSet);
     *(long long*)&this->cachedVertices[0].x = 0;

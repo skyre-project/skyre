@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Conditional virtual-call result via sub_1412a5cf0, then release other->+0x38 (EH frame via RAII temp).
 #include <windows.h>
+#include "types/std__function.h"
 
 namespace {
 // Struct_141253ee0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -14,15 +15,6 @@ struct Struct_141253ee0_a1 {
 static_assert(sizeof(Struct_141253ee0_a1) == 0x40, "Struct_141253ee0_a1 layout");
 }
 
-namespace {
-// Struct_141253ee0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141253ee0_a2 {
-    unsigned char _pad_0[0x38];
-    void* callback;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141253ee0_a2) == 0x40, "Struct_141253ee0_a2 layout");
-}
-
 extern "C" long long BSPlatform_Entitlements_List(void* a, void* b);  // 1412a5cf0
 
 namespace {
@@ -32,7 +24,7 @@ struct Tmp64 {  // (fix 2026-10-27 split-local: retail buf @rsp+0x28 size 0x40 a
 };
 }
 
-extern "C" long long sub_141253ee0(Struct_141253ee0_a1* self /* src: GUESS (medium) */, Struct_141253ee0_a2* object /* src: GUESS (low) */) {
+extern "C" long long sub_141253ee0(Struct_141253ee0_a1* self /* src: GUESS (medium) */, std__function* object /* src: GUESS (low) */) {
     long long result = -1;
     if (self->isEnabled) {
         void* p = self->platform;
@@ -40,17 +32,17 @@ extern "C" long long sub_141253ee0(Struct_141253ee0_a1* self /* src: GUESS (medi
             Tmp64 t;
             long long& copy = *reinterpret_cast<long long*>(t.d + 0x38);
             copy = 0;
-            void* q = object->callback;
+            void* q = object->impl;
             if (q) {
                 copy = (*(long long (**)(void*, void*))(*(char**)q))(q, t.d);
             }
             result = BSPlatform_Entitlements_List(self->platform, t.d);
         }
     }
-    void* unk38 = object->callback;
+    void* unk38 = object->impl;
     if (unk38) {
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (void*)object);
-        object->callback = 0;
+        object->impl = 0;
     }
     return result;
 }

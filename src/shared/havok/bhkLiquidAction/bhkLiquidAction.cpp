@@ -2,6 +2,7 @@
 // Layout: types/bhkLiquidAction.h
 #include "mem_context.h"
 #include "types/hkpConstraintData.h"
+#include "types/_nested.h"
 #include "types/NiNode.h"
 #include "types/NiAVObject.h"
 #include "types/MemoryManager.h"
@@ -43,19 +44,6 @@ struct Struct_1410bdfe0_unk00 {
     unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1410bdfe0_unk00) == 0x60, "Struct_1410bdfe0_unk00 layout");
-}
-
-namespace {
-// Struct_1410bdfe0_DAT_1420d2510: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410bdfe0_DAT_1420d2510 {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    char* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    char* entries;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410bdfe0_DAT_1420d2510) == 0x30, "Struct_1410bdfe0_DAT_1420d2510 layout");
 }
 
 namespace {
@@ -531,15 +519,15 @@ void bhkLiquidAction::Update(float dt /* src: GUESS (medium) */) {
         unsigned long long key = (unsigned long long)this->targetObject;  // src: GUESS (low)
         unsigned hash;  // src: GUESS (low)
         BSCRC32_CRC_8Bytes(&hash, key);
-        char* ents = ((Struct_1410bdfe0_DAT_1420d2510*)g_bhkLiquidAction_Update_data)->entries;  // src: GUESS (low)
+        char* ents = (char *)((clib::BSTScatterTable*)g_bhkLiquidAction_Update_data)->entries;  // src: GUESS (low)
         if (ents) {
-            Struct_1410bdfe0_e* e = (Struct_1410bdfe0_e*)(ents + (unsigned long long)((((Struct_1410bdfe0_DAT_1420d2510*)g_bhkLiquidAction_Update_data)->capacity - 1) & hash) * 0x18);  // src: GUESS (low)
+            Struct_1410bdfe0_e* e = (Struct_1410bdfe0_e*)(ents + (unsigned long long)((((clib::BSTScatterTable*)g_bhkLiquidAction_Update_data)->capacity - 1) & hash) * 0x18);  // src: GUESS (low)
             if (e->next) {
                 for (;;) {
                     if (e->key == key)
                         break;
                     e = (Struct_1410bdfe0_e*)e->next;
-                    if ((char*)e == ((Struct_1410bdfe0_DAT_1420d2510*)g_bhkLiquidAction_Update_data)->sentinel) {
+                    if ((char*)e == (char *)((clib::BSTScatterTable*)g_bhkLiquidAction_Update_data)->sentinel) {
                         e = 0;
                         break;
                     }

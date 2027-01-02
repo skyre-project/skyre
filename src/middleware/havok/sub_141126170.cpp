@@ -3,6 +3,9 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/hkMonitorStream.h"
+#include "types/hkJobQueue.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 
 namespace {
 // Struct_141126170_rec: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
@@ -31,50 +34,6 @@ struct Struct_141126170_a2 {
 static_assert(sizeof(Struct_141126170_a2) == 0x58, "Struct_141126170_a2 layout");
 }
 
-namespace {
-// Struct_141126170_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141126170_cur {
-    void* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_141126170_cur) == 0x18, "Struct_141126170_cur layout");
-}
-
-namespace {
-// Struct_141126170_cur2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141126170_cur2 {
-    void* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_141126170_cur2) == 0x18, "Struct_141126170_cur2 layout");
-}
-
-namespace {
-// Struct_141126170_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141126170_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCurrent;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141126170_tls) == 0x20, "Struct_141126170_tls layout");
-}
-
-namespace {
-// Struct_141126170_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141126170_tls2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCurrent;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141126170_tls2) == 0x20, "Struct_141126170_tls2 layout");
-}
-
 extern "C" DWORD DAT_14325a8e0;
 extern "C" char DAT_141a987c8[];
 extern "C" char DAT_1419c09c0[];
@@ -84,15 +43,14 @@ extern "C" int hkAabbTree_queryAabb_3b8a0(void* obj, char* rec, void* pv, unsign
 extern "C" int hkKdTreeAabbQueryUtils_queryAabbIterative(void* obj, char* rec, void* pv, unsigned n);  // 14115aab0
 extern "C" int hkJobQueue_finishJobAndGetNextJob(void* a, void* b, void* c, int d);  // 140bf9980
 
-struct Opaque_141126170_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int sub_141126170(Opaque_141126170_a1* lpCriticalSection /* src: GUESS (medium) */, Struct_141126170_a2* aabbJob /* src: GUESS (medium) */) {
-    Struct_141126170_tls* tls = (Struct_141126170_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141126170_cur* cur = (Struct_141126170_cur*)tls->streamCurrent;
-    if ((unsigned long long)cur < tls->streamEnd) {
-        cur->name = str_TtCpuAabbTreeAabb;
-        cur->timestamp = __rdtsc();
-        tls->streamCurrent = (unsigned long long)&cur->nextCommand;
+extern "C" int sub_141126170(hkJobQueue* lpCriticalSection /* src: GUESS (medium) */, Struct_141126170_a2* aabbJob /* src: GUESS (medium) */) {
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((unsigned long long)cur < ((unsigned long long)tls->capacityMinusPadding)) {
+        cur->name = (const char *)str_TtCpuAabbTreeAabb;
+        cur->timeStamp = __rdtsc();
+        tls->end = (char *)(unsigned long long)&cur->next;
     }
     int count = aabbJob->count;
     Struct_141126170_rec* rec = (Struct_141126170_rec*)aabbJob->commands;
@@ -122,12 +80,12 @@ extern "C" int sub_141126170(Opaque_141126170_a1* lpCriticalSection /* src: GUES
             --n;
         } while (n);
     }
-    Struct_141126170_tls2* tls2 = (Struct_141126170_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141126170_cur2* cur2 = (Struct_141126170_cur2*)tls2->streamCurrent;
-    if ((unsigned long long)cur2 < tls2->streamEnd) {
-        cur2->name = str_Et;
-        cur2->timestamp = __rdtsc();
-        tls2->streamCurrent = (unsigned long long)&cur2->nextCommand;
+    hkMonitorStream* tls2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur2 = (hkMonitorStream__TimerCommand*)tls2->end;
+    if ((unsigned long long)cur2 < ((unsigned long long)tls2->capacityMinusPadding)) {
+        cur2->name = (const char *)str_Et;
+        cur2->timeStamp = __rdtsc();
+        tls2->end = (char *)(unsigned long long)&cur2->next;
     }
     return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, aabbJob, aabbJob, 0);
 }

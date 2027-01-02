@@ -8,6 +8,7 @@
 // (DAT_143260380) a new 0x30-byte record is appended first and the children get their slot index.
 // Returns the record index for a2 (first one found in the subtree when a2 has none).
 #include "types/hkMemoryAllocator.h"
+#include "types/hkbStateMachineTransitionInfo.h"
 #include "types/hkbStateMachine__TransitionInfoArray.h"
 #include "types/hkbStateMachine.h"
 #include "types/hkbBehaviorGraph.h"
@@ -43,14 +44,6 @@ namespace {
 struct Struct_140ad03a0_unk10 {
     unsigned char _pad_0[0x42];
     unsigned short flags;  // 42  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140ad03a0_rec_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140ad03a0_rec_b {
-    unsigned char _pad_0[0xA0];
-    char* wildcardTransitions;  // A0  src: GUESS (medium)
 };
 }
 
@@ -136,18 +129,6 @@ struct Struct_140ad03a0_gen {
     Struct_140ad03a0_tr* transitions;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad03a0_gen) == 0x58, "Struct_140ad03a0_gen layout");
-}
-
-namespace {
-// Struct_140ad03a0_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ad03a0_it {
-    unsigned char _pad_0[0x30];
-    int eventId;  // 30  src: GUESS (medium)
-    unsigned char _pad_34[0xC];
-    short priority;                        // 40  src: GUESS (medium)
-    unsigned short flags;               // 42  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ad03a0_it) == 0x44, "Struct_140ad03a0_it layout");
 }
 
 namespace {
@@ -410,7 +391,7 @@ extern "C" int sub_140ad03a0(hkbBehaviorGraph* a1, hkbStateMachine* machine /* s
                 int m = list->size;
                 Struct_140ad03a0_rec* rec = (Struct_140ad03a0_rec*)((Struct_140ad03a0_data_el*)recs->data)[(long long)result].unk00;
                 for (int i = 0; i < m; ++i) {
-                    Struct_140ad03a0_it* it = (Struct_140ad03a0_it*)((Struct_140ad03a0_data_el_2*)list->data)[(long long)i].unk00;
+                    hkbStateMachineTransitionInfo* it = (hkbStateMachineTransitionInfo*)((Struct_140ad03a0_data_el_2*)list->data)[(long long)i].unk00;
                     *hasWildcard = (*hasWildcard || (it->flags & 0x3000)) ? 1 : 0;
                     if (!(it->flags & 0x400)) continue;
                     int id = it->eventId;
@@ -435,7 +416,7 @@ extern "C" int sub_140ad03a0(hkbBehaviorGraph* a1, hkbStateMachine* machine /* s
                             short w = it->priority;
                             long long q = 0;
                             for (;;) {
-                                char* ea = ((Struct_140ad03a0_rec_b*)(*(char**)rec))->wildcardTransitions;
+                                char* ea = (char *)((hkbStateMachine*)(*(char**)rec))->wildcardTransitions;
                                 HkArr* el = 0;
                                 if (ea) el = (HkArr*)(ea + 0x10);
                                 if (w > ((Struct_140ad03a0_data_el_3*)el->data)[(long long)*s].priority) {
@@ -474,7 +455,7 @@ extern "C" int sub_140ad03a0(hkbBehaviorGraph* a1, hkbStateMachine* machine /* s
                     if (sl == (short)-1) {
                         other = 0;
                     } else {
-                        char* ea = ((Struct_140ad03a0_rec_b*)(*(char**)rec))->wildcardTransitions;
+                        char* ea = (char *)((hkbStateMachine*)(*(char**)rec))->wildcardTransitions;
                         HkArr* el = 0;
                         if (ea) el = (HkArr*)(ea + 0x10);
                         other = (Struct_140ad03a0_other*)((Struct_140ad03a0_data_el_2*)el->data)[(long long)sl].unk00;

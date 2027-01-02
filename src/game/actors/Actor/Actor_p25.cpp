@@ -3,6 +3,9 @@
 // Part 25: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "mem_context.h"
 #include "types/_nested.h"
+#include "types/PathingRequestFlyAction.h"
+#include "types/InventoryChanges.h"
+#include "engine_views.h"
 #include "types/TESActorBase.h"
 #include "types/CachedValues.h"
 #include "types/PackageTarget.h"
@@ -327,14 +330,6 @@ struct ProcessObj {
 
 }
 namespace {
-// Struct_14067c380_animGraphRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14067c380_animGraphRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14067c380_animGraphRef) == 0xC, "Struct_14067c380_animGraphRef layout");
-}
-namespace {
 // Struct_14067c380_r14: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14067c380_r14 {
     unsigned char _pad_0[0x110];
@@ -363,17 +358,6 @@ struct Struct_14067c380_rbx {
     float positionZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14067c380_rbx) == 0x60, "Struct_14067c380_rbx layout");
-}
-namespace {
-// Struct_14067c380_riderRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14067c380_riderRec {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0xF0];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    char* defaultParameters;                        // F8  src: GUESS (low) (field of BSPathingRequest)
-    unsigned char _pad_100[0x2C];
-    unsigned char targetHandle[0x4];  // 12C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14067c380_riderRec) == 0x130, "Struct_14067c380_riderRec layout");
 }
 // Opaque_14067c380_h: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14067c380_h;
@@ -721,14 +705,6 @@ extern "C" long long TESCustomPackageData_BuildKeepAnEyeOnProcedureTree(TESCusto
 extern "C" long long TESCustomPackageData_InitKeepAnEyeOnPackageData(TESCustomPackageData* self, TESObjectREFR* a2, void* a3, void* a4);  // 14049f440
 extern "C" void AIProcess_SetActionHeadtrackTarget(AIProcess* a, Actor* b);  // 1406fe6b0
 // 1406fe6b0
-namespace {
-// Struct_1406816a0_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406816a0_threadCtx {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-};
-static_assert(sizeof(Struct_1406816a0_threadCtx) == 0x76C, "Struct_1406816a0_threadCtx layout");
-}
 extern "C" void ExtraDataList_AddFollower(void* list, const void* key, float value);  // 1401628a0
 extern "C" unsigned int* TESObjectREFR_GetHandle_f60c0(TESObjectREFR* src, void* out);  // 1402f60c0
 extern "C" void TESCustomPackageData_CreateEscortFollowerPackage(TESCustomPackageData* a, void* b, void* c, float d, float e, unsigned char f, unsigned char g);  // 14049f9a0
@@ -1782,8 +1758,6 @@ struct Struct_1406d95d0_dobj {
 };
 static_assert(sizeof(Struct_1406d95d0_dobj) == 0x28, "Struct_1406d95d0_dobj layout");
 }
-// Opaque_1406d95d0_changes: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406d95d0_changes;
 namespace {
 // Struct_1406d95d0_gem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406d95d0_gem {
@@ -2166,8 +2140,8 @@ void Actor::UpdateMovement_Primary(float dt) {
     float A[3], B[3], C[4], D[4], E[3], F[3], G[3], P[3], Q[9], R3[3], M[16], rot[3];
     float graphSpeed, sk, bl, bh;
     unsigned char isSynced, b150, tweenReady;
-    Struct_14067c380_animGraphRef* animGraphRef;  // [rbp-0x48]: counted ref (+8) filled by the animation graph vfunc +0x10  // src: GUESS (medium)
-    Struct_14067c380_riderRec* riderRec;  // [rsp+0x40]  // src: GUESS (medium)
+    CountedObject* animGraphRef;  // [rbp-0x48]: counted ref (+8) filled by the animation graph vfunc +0x10  // src: GUESS (medium)
+    PathingRequestFlyAction* riderRec;  // [rsp+0x40]  // src: GUESS (medium)
     Struct_14067c380_mountedBy* mountedBy;  // [rbp-0x78]  // src: GUESS (medium)
     Actor* rsi;
     Struct_14067c380_rbx* rbx;
@@ -2416,7 +2390,7 @@ L9e3:
     // (fallthrough to the release of the riding record)
 L9e8:
     if (riderRec) {
-        if (_InterlockedExchangeAdd((volatile long*)&riderRec->refCount, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&riderRec->_refCount, -1) == 1)
             ((PolymorphicObject*)(riderRec))->DeletingDtor(1);
     }
 La05:
@@ -2927,7 +2901,7 @@ void Actor::InitiateKeepAnEyeOnPackage(Actor* target /* src: GUESS (low) */, BGS
 TESPackage* Actor::InitiateEscortFollowerPackage(TESForm* targetForm /* src: GUESS (medium) */, BGSPackageDataLocation* extraData /* src: GUESS (low) */, TESPackage* sourcePackage /* src: GUESS (medium) */, float distA /* src: GUESS (low) */, float distB /* src: GUESS (low) */, unsigned char flagA /* src: GUESS (low) */, unsigned char flagB /* src: GUESS (low) */) {
     SKD_FN(1406816a0);
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (high)
-    Struct_1406816a0_threadCtx* threadCtx = (Struct_1406816a0_threadCtx*)tlsBlock[(*(unsigned int*)&g_tls_index)];  // src: GUESS (medium)
+    ModuleTlsBlock* threadCtx = tlsBlock[(*(unsigned int*)&g_tls_index)];  // src: GUESS (medium)
     TagScope_1406816a0 tag(&threadCtx->memContext, 0x70);  // src: GUESS (low)
     AIProcess* ownerProcess = this->currentProcess;  // src: GUESS (medium)
     TESPackage* childPackage = 0;  // src: GUESS (medium)
@@ -4132,7 +4106,7 @@ bool Actor::TrapSoul(Actor* target /* src: GUESS (medium) */) {
 
         if (TESSoulGem_GetSoulLevelValue(soulLevel)) {
             bool isPlayer = (self == TESObjectREFR_pPlayerRefr);  // src: GUESS (high)
-            Opaque_1406d95d0_changes* changes = (Opaque_1406d95d0_changes*)ExtraDataList_GetInventoryChanges(&self->extraList);  // src: GUESS (medium)
+            InventoryChanges* changes = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&self->extraList);  // src: GUESS (medium)
             if (changes) {
                 SoulGemVisitor visitor(target);  // src: GUESS (medium)
                 InventoryChanges_VisitInventory((void**)changes, &visitor);

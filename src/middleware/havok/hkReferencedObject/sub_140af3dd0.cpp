@@ -20,17 +20,6 @@ struct Struct_140af3dd0_v10 {
 static_assert(sizeof(Struct_140af3dd0_v10) == 0x10, "Struct_140af3dd0_v10 layout");
 }
 
-namespace {
-// Struct_140af3dd0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140af3dd0_v9 {
-    unsigned char _pad_0[0x10];
-    Struct_140af3dd0_v10* events;        // 10  src: GUESS (medium)
-    int eventCount;                          // 18  src: GUESS (medium)
-    unsigned int capacityAndFlags;                 // 1C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140af3dd0_v9) == 0x20, "Struct_140af3dd0_v9 layout");
-}
-
 struct RefObj;
 struct ArrData;
 
@@ -57,10 +46,10 @@ extern "C" void sub_140af3dd0(hkbStateMachine__StateInfo* self, int eventId, hkR
     }
     if (eventPayload)
         eventPayload->AddReference();
-    Struct_140af3dd0_v9* notifyEvents = (Struct_140af3dd0_v9*)self->exitNotifyEvents;
-    if (notifyEvents->eventCount == (int)(notifyEvents->capacityAndFlags & 0x3FFFFFFF))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&notifyEvents->events, 0x10);
-    Struct_140af3dd0_v10* newEvent = &notifyEvents->events[(long long)notifyEvents->eventCount];
+    hkbStateMachine__EventPropertyArray* notifyEvents = self->exitNotifyEvents;
+    if (notifyEvents->events.size == (int)(notifyEvents->events.capacityAndFlags & 0x3FFFFFFF))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&notifyEvents->events.data, 0x10);
+    Struct_140af3dd0_v10* newEvent = &((Struct_140af3dd0_v10 *)notifyEvents->events.data)[(long long)notifyEvents->events.size];
     if (newEvent) {
         newEvent->eventId = eventId;
         newEvent->eventPayload = 0;
@@ -71,7 +60,7 @@ extern "C" void sub_140af3dd0(hkbStateMachine__StateInfo* self, int eventId, hkR
             hkReferencedObject_RemoveReference(unk08);
         newEvent->eventPayload = eventPayload;
     }
-    ++notifyEvents->eventCount;
+    ++notifyEvents->events.size;
     if (eventPayload)
         hkReferencedObject_RemoveReference(eventPayload);
 }

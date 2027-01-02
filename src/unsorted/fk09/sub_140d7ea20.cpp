@@ -7,14 +7,6 @@ struct Struct_140d7ea20_p;
 }
 
 namespace {
-// Struct_140d7ea20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d7ea20_a1 {
-    Struct_140d7ea20_p* table;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d7ea20_a1) == 0x8, "Struct_140d7ea20_a1 layout");
-}
-
-namespace {
 // Struct_140d7ea20_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7ea20_p {
     unsigned long long count;           // 00  src: GUESS (medium)
@@ -24,8 +16,8 @@ static_assert(sizeof(Struct_140d7ea20_p) == 0x10, "Struct_140d7ea20_p layout");
 }
 extern "C" void BSTScatterTable_Resize_84290(void* tableRef, void* a2, unsigned long long requestedCount);  // 140d84290
 
-extern "C" void sub_140d7ea20(Struct_140d7ea20_a1* object /* src: GUESS (low) */, GStringDH* heap /* src: GUESS (low) */) {
-    Struct_140d7ea20_p* p = object->table;
+extern "C" void sub_140d7ea20(GStringDH* object /* src: GUESS (low) */, GStringDH* heap /* src: GUESS (low) */) {
+    Struct_140d7ea20_p* p = (Struct_140d7ea20_p *)object->HeapTypeBits;
     if (!p) {
         BSTScatterTable_Resize_84290(object, heap, 8);
         return;

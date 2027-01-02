@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ContainerMenu.cpp.
 #include "mem_context.h"
 #include "types/GFxMovieView.h"
+#include "types/BSHandleRefObject.h"
 #include "types/ActorValueOwner.h"
 #include "types/MagicCaster.h"
 #include "types/AlchemyItem.h"
@@ -56,30 +57,12 @@
 #include "types/InventoryChanges.h"
 
 namespace {
-// Struct_14090ff70_v30_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14090ff70_v30_2 {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14090ff70_v30_2) == 0x28, "Struct_14090ff70_v30_2 layout");
-}
-
-namespace {
 // Struct_14090ff70_v38p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090ff70_v38p {
     unsigned char _pad_0[0x10];
     unsigned char itemCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090ff70_v38p) == 0x18, "Struct_14090ff70_v38p layout");
-}
-
-namespace {
-// Struct_14090ff70_v30: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14090ff70_v30 {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14090ff70_v30) == 0x1B, "Struct_14090ff70_v30 layout");
 }
 
 // Opaque_14090ff70_o: an object the code only passes on; src: SHAPE (class not known)
@@ -634,8 +617,6 @@ struct RefGuard_1409126e0 {
 }
 struct Inventory3DManager;
 extern "C" void Inventory3DManager_LoadInventoryItem_3ddd0(Inventory3DManager* p, InventoryEntryData* x);  // 14093ddd0
-// Opaque_140912a80_pPlayer: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140912a80_pPlayer;
 namespace {
 struct Provider_140912a80;
 }
@@ -732,15 +713,6 @@ struct Provider_140912a80 {
 }
 struct TESContainer;
 struct TESObjectREFR;
-namespace {
-// Struct_140913020_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140913020_form {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140913020_form) == 0x30, "Struct_140913020_form layout");
-}
 namespace {
 // ContainerMenu: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of ContainerMenu at the same offsets
@@ -911,13 +883,13 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
         if ((ContainerMenu_eMode) == 2) {
             char* arrayField = 0;
             BSPointerHandleManagerInterface_GetSmartPointer(&(ContainerMenu_hContainerRef), &arrayField);
-            Struct_14090ff70_v30* savedArrayField = (Struct_14090ff70_v30*)arrayField;
+            TESForm* savedArrayField = (TESForm*)arrayField;
             char* targetRef = 0;
             if (savedArrayField && savedArrayField->formType == 0x3E)
                 targetRef = (char*)savedArrayField;
             for (uint32_t i = 0; i < this->plantedPoisons.size; ++i) {
                 char** arr = (char**)this->plantedPoisons.data;
-                Struct_14090ff70_v30* poisonItem = (Struct_14090ff70_v30*)arr[i];
+                TESForm* poisonItem = (TESForm*)arr[i];
                 if (poisonItem && poisonItem->formType == 0x2E && targetRef &&
                     ((unsigned char (*)(char*))(*(const AlchemyItem_vtbl**)((char*)poisonItem))->IsPoison)((char*)poisonItem)) {  // class: GUESS (confidence: medium) (read, not recorded)
                     PlayerCharacter* player = (PlayerCharacter*)g_pPlayer;
@@ -929,7 +901,7 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
                 }
             }
             if (savedArrayField) {
-                NiRefObject* ref = (NiRefObject*)((Struct_14090ff70_v30_2*)savedArrayField)->handleRefObject;
+                NiRefObject* ref = (NiRefObject*)&static_cast<BSHandleRefObject&>(*((TESObjectREFR*)savedArrayField));
                 if (((_InterlockedExchangeAdd(&ref->_refCount, -1) - 1) & 0x3FF) == 0) {
                     ref->DeleteThis();
                 }
@@ -1675,7 +1647,7 @@ void ContainerMenu::RefreshItemList() {
 
         ItemList_ClearItems((char*)menu->itemList);
         ctx.isContainer = 0;
-        Opaque_140912a80_pPlayer* pPlayer = (Opaque_140912a80_pPlayer*)TESObjectREFR_GetInventoryChanges(g_pPlayer);  // src: GUESS (medium)
+        InventoryChanges* pPlayer = (InventoryChanges*)TESObjectREFR_GetInventoryChanges(g_pPlayer);  // src: GUESS (medium)
         InventoryListUtils_AddAllItems((*(void**)&menu->itemList), pPlayer, &ctx);
         ctx.isContainer = 1;
         InventoryChanges* pCont = TESObjectREFR_MakeInventoryChanges((long long)refForm);  // src: GUESS (medium)
@@ -1881,10 +1853,10 @@ long long ContainerMenu::AttemptPickpocket() {
     InventoryChanges* inventoryChanges = TESObjectREFR_MakeInventoryChanges((long long)form);  // src: GUESS (medium)
     long long result = ((long long (*)(char* a, void* b, void* c))InventoryListUtils_AddAllItems)((char*)menu->itemList, inventoryChanges, &rec);  // src: GUESS (low)
     if (form) {
-        unsigned refCount = _InterlockedExchangeAdd((volatile long*)((Struct_140913020_form*)form)->refCount, -1) - 1;  // src: GUESS (medium)
+        unsigned refCount = _InterlockedExchangeAdd((volatile long*)&((TESObjectREFR*)form)->_refCount, -1) - 1;  // src: GUESS (medium)
         result = refCount;
         if ((refCount & 0x3ff) == 0) {
-            char* obj = (char*)((Struct_140913020_form*)form)->handleRefObject;  // src: GUESS (low)
+            char* obj = (char*)&static_cast<BSHandleRefObject&>(*((TESObjectREFR*)form));  // src: GUESS (low)
             return ((long long (*)(char*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);
         }
     }

@@ -3,17 +3,9 @@
 // grow the array via sub_140ce0a20, store the new element, bump its refcount, then sift it up by key.
 // Returns true if the array grew. The null checks are MSVC checked-iterator guards (errno=EINVAL).
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1409f1c30_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409f1c30_refPtr {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409f1c30_refPtr) == 0xC, "Struct_1409f1c30_refPtr layout");
-}
 
 namespace {
 // Struct_1409f1c30_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -29,7 +21,7 @@ namespace {
 struct Struct_1409f1c30_newSlot {
     unsigned int priority;                 // 00  src: GUESS (medium)
     unsigned int unk04;                 // 04
-    Struct_1409f1c30_refPtr* item;     // 08  src: GUESS (medium)
+    CountedObject* item;     // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409f1c30_newSlot) == 0x10, "Struct_1409f1c30_newSlot layout");
 }
@@ -65,7 +57,7 @@ extern "C" bool sub_1409f1c30(clib::BSTArray<void>* heap /* src: GUESS (medium) 
         newSlot->priority = elem->priority;
         newSlot->unk04 = elem->unk04;
         newSlot->item = elem->item;
-        Struct_1409f1c30_refPtr* refPtr = elem->item;  // src: GUESS (medium) intrusive refcounted object
+        CountedObject* refPtr = elem->item;  // src: GUESS (medium) intrusive refcounted object
         if (refPtr)
             _InterlockedIncrement((volatile long*)&refPtr->refCount);
     }

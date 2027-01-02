@@ -41,15 +41,6 @@ static_assert(sizeof(Struct_14094dde0_DAT_1420bb020) == 0xC, "Struct_14094dde0_D
 }
 
 namespace {
-// Struct_14094f0c0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14094f0c0_vtbl {
-    unsigned char _pad_0[0x7B8];
-    unsigned char unk7B8[0x8];  // 7B8  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14094f0c0_vtbl) == 0x7C0, "Struct_14094f0c0_vtbl layout");
-}
-
-namespace {
 // Struct_14094fad0_DAT_1432580c8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14094fad0_DAT_1432580c8 {
     unsigned char _pad_0[0x4];
@@ -715,9 +706,9 @@ void LockpickingMenu::OnLockOpen() {
         // First-time setup: bump the counter once and notify the global handler.
         if (*(int*)((char*)(LockpickingMenu_pLockTarget_S)->GetLock() + 0x18) == 0) {
             PlayerCharacter* playerObj = g_pPlayer;  // src: GUESS (low)
-            Struct_14094f0c0_vtbl* vtbl = (Struct_14094f0c0_vtbl*)*(void**)playerObj;  // src: GUESS (low)
+            PlayerCharacter_vtbl* vtbl = (PlayerCharacter_vtbl*)*(void**)playerObj;  // src: GUESS (low)
             float lockLevelChance = LockpickingMenu_GetSkillUsage(LockpickingMenu_eLockLevel_S);  // src: GUESS (low)
-            (*(void (**)(void*, unsigned, float, void*, int))vtbl->unk7B8)(playerObj, 0xE, lockLevelChance, LockpickingMenu_pLockTarget_S, 3);
+            (*(void (**)(void*, unsigned, float, void*, int))&vtbl->UseSkill)(playerObj, 0xE, lockLevelChance, LockpickingMenu_pLockTarget_S, 3);
             int* counter = (int*)((char*)(LockpickingMenu_pLockTarget_S)->GetLock() + 0x18);  // src: GUESS (low)
             ++*counter;
             (LockpickingMenu_pLockTarget_S)->AddLockChange();

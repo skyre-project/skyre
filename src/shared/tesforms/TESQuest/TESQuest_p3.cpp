@@ -2,6 +2,9 @@
 // Layout: types/TESQuest.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESQuest.cpp.
 #include "types/ScriptEventSourceHolder.h"
+#include "types/SpectatorThreatInfo.h"
+#include "types/BSHandleRefObject.h"
+#include "types/TESQuestStage.h"
 #include "types/UI.h"
 #include "mem_context.h"
 struct TESObjectREFR;
@@ -100,16 +103,6 @@ struct Struct_1403cfa80_find16_e {
     char* unk08;  // 08
 };
 static_assert(sizeof(Struct_1403cfa80_find16_e) == 0x10, "Struct_1403cfa80_find16_e layout");
-}
-
-namespace {
-// Struct_1403d5c70_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403d5c70_entry {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403d5c70_entry) == 0x2C, "Struct_1403d5c70_entry layout");
 }
 
 namespace {
@@ -243,16 +236,6 @@ struct Opaque_1403d7b90_base;
 struct Opaque_1403d7b90_ref66;
 
 namespace {
-// Struct_1403d04d0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403d04d0_item {
-    unsigned char _pad_0[0x2];
-    unsigned char stageFlags;  // 02  src: GUESS (medium)
-    unsigned char _pad_3[0x5];
-};
-static_assert(sizeof(Struct_1403d04d0_item) == 0x8, "Struct_1403d04d0_item layout");
-}
-
-namespace {
 // Struct_1403d0970_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d0970_node {
     Struct_1403d0970_node* next;  // 00  src: GUESS (medium)
@@ -285,15 +268,6 @@ struct Struct_1403d3d10_e {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1403d3d10_e) == 0x10, "Struct_1403d3d10_e layout");
-}
-
-namespace {
-// Struct_1403d3d10_e2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403d3d10_e2 {
-    unsigned char _pad_0[0x4];
-    unsigned int targetHandle;  // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403d3d10_e2) == 0x8, "Struct_1403d3d10_e2 layout");
 }
 
 namespace {
@@ -397,15 +371,6 @@ extern "C" char* TESConditionItem_ctor(Struct_1404a7390* a);
 extern "C" void TESConditionItem_Copy(char* a, void* b, int c);  // 1404a7690
 extern "C" void AppendNodeToList_a6c10(char* a, char* b);  // 1404a6c10
 extern "C" BGSQuestObjective* TESQuestStage_GetStageItem(void*, unsigned char);  // 1403e1610
-namespace {
-// Struct_1403d0b20_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403d0b20_entry {
-    unsigned short currentStage;               // 00  src: GUESS (medium)
-    unsigned char stageFlags;                // 02  src: GUESS (medium)
-    unsigned char _pad_3[0x5];
-};
-static_assert(sizeof(Struct_1403d0b20_entry) == 0x8, "Struct_1403d0b20_entry layout");
-}
 extern "C" unsigned char TESQuestStage_SetDone(unsigned short* linkHeader, TESForm* form, unsigned char handlerArg);  // 1403e19b0
 extern "C" char BGSScene_RestartActiveActionForAlias(char* self, unsigned key);  // 1403a8830
 namespace {
@@ -1248,7 +1213,7 @@ char TESQuest::CalcKeepInstance() {
         if (node2) {
             do {
                 if (!(*(void **)&node2->next) && !(*(void **)&node2->item)) break;
-                Struct_1403d04d0_item* item = (Struct_1403d04d0_item*)(*(void **)&node2->item);  // src: GUESS (low) (list payload)
+                TESQuestStage* item = (TESQuestStage*)(*(void **)&node2->item);  // src: GUESS (low) (list payload)
                 node2 = (clib::BSSimpleList<BGSQuestObjective *>*)(*(void **)&node2->next);
                 result = ((item->stageFlags) & 9) == 9;
             } while (node2);
@@ -1358,12 +1323,12 @@ void TESQuest::ProcessPendingStages() {
         do {
             if (!(*(void **)&cursor->next) && !(*(void **)&cursor->item))
                 break;
-            Struct_1403d0b20_entry* entry = (Struct_1403d0b20_entry*)(*(void **)&cursor->item);  // src: GUESS (medium) -- current list entry
+            TESQuestStage* entry = (TESQuestStage*)(*(void **)&cursor->item);  // src: GUESS (medium) -- current list entry
             cursor = (clib::BSSimpleList<BGSQuestObjective *>*)(*(void **)&cursor->next);
             if ((entry->stageFlags & 2) != 0) {
                 TESQuestStage_SetDone((unsigned short*)entry, this, 0);
-                if (entry->currentStage > this->currentStage)
-                    this->currentStage = entry->currentStage;
+                if (entry->dataWord > this->currentStage)
+                    this->currentStage = entry->dataWord;
                 anyProcessed = 1;
             }
         } while (cursor);
@@ -2248,7 +2213,7 @@ unsigned char TESQuest::FillAliases(unsigned long long eventRec /* src: GUESS (l
                                         cur = (BSUntypedPointerHandle_16_10_hNull);
                                         unsigned hashNarrow;
                                         BSCRC32_CRC_4Bytes(&hashNarrow, id);
-                                        Struct_1403d3d10_e2* entryHit = (Struct_1403d3d10_e2*)find16((char*)this->refAliasMap.entries, this->refAliasMap.capacity, (char*)this->refAliasMap.sentinel, hashNarrow, id);
+                                        SpectatorThreatInfo* entryHit = (SpectatorThreatInfo*)find16((char*)this->refAliasMap.entries, this->refAliasMap.capacity, (char*)this->refAliasMap.sentinel, hashNarrow, id);
                                         if (entryHit) cur = entryHit->targetHandle;
                                         if (lock) BSReadWriteLock_UnlockForRead(lock);
                                     }
@@ -2804,13 +2769,13 @@ bool TESQuest::HasAliasWithFormID(int formID /* src: GUESS (medium) */) {
         do {
             ++cursor;
         } while ((char*)cursor < end && !cursor->next);
-        Struct_1403d5c70_entry* entry = 0;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&refID, (TESObjectREFR**)&entry);
+        TESObjectREFR* entry = 0;  // src: GUESS (medium)
+        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&refID, &entry);
         if (entry) {
             if (((TESForm*)entry)->formID == formID) found = true;
-            NiRefObject* holder = (NiRefObject*)&entry->handleRefObject;  // src: GUESS (low)
+            NiRefObject* holder = (NiRefObject*)&static_cast<BSHandleRefObject&>(*entry);  // src: GUESS (low)
             // Drop the intrusive ref count; release the holder when it reaches zero.
-            if (((_InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) - 1) & 0x3FF) == 0)
+            if (((_InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) - 1) & 0x3FF) == 0)
                 ((NiRefObject*)holder)->DeleteThis();
         }
     }

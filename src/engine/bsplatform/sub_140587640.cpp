@@ -5,6 +5,8 @@
 // records, adds those the event needs from elsewhere (0x28, 0x29, 0x32), and tells the listeners the event with the
 // request id and the records. With onlyValid, contents with no valid name that are not marked are skipped.
 #include "msvc_std.h"
+#include "types/_nested.h"
+#include "polymorphic_object.h"
 #include "msvc_shared_ptr.h"
 #include "global_names.h"  // global names
 
@@ -25,12 +27,8 @@ struct Struct_140587640_name {  // the part of a user content its name comes fro
 };
 static_assert(sizeof(Struct_140587640_name) == 0x28, "Struct_140587640_name layout");
 
-struct Struct_140587640_ready;  // the object a content shares; its first virtual says whether it is ready
 struct Struct_140587640_readyVtbl {
-    bool (*IsReady)(Struct_140587640_ready* self);  // 00
-};
-struct Struct_140587640_ready {
-    const Struct_140587640_readyVtbl* vtbl;
+    bool (*IsReady)(PolymorphicObject* self);  // 00
 };
 
 struct Struct_140587640_userContent {  // BSPlatform::BSUserContent  src: OTHER_BUILD (RTTI name)
@@ -40,7 +38,7 @@ struct Struct_140587640_userContent {  // BSPlatform::BSUserContent  src: OTHER_
     unsigned char flag104;              // 104
     unsigned char flag105;              // 105
     unsigned char _pad_106[0x9A];
-    Struct_140587640_ready* ready;      // 1A0 std::shared_ptr
+    PolymorphicObject* ready;      // 1A0 std::shared_ptr
     msvc::RefCount* readyCount;         // 1A8
     unsigned char _pad_1b0[0xA9];
     unsigned char marked;  // 259
@@ -50,13 +48,6 @@ struct Struct_140587640_userContent {  // BSPlatform::BSUserContent  src: OTHER_
 };
 static_assert(sizeof(Struct_140587640_userContent) == 0x2A8, "Struct_140587640_userContent layout");
 
-struct Struct_140587640_contents {  // BSTArray<BSPlatform::BSUserContent>
-    Struct_140587640_userContent* data;  // 00
-    unsigned int capacity;               // 08
-    unsigned int _pad_0C;
-    unsigned int size;  // 10
-};
-
 struct Struct_140587640_shared {  // what sub_14058c5e0 finds or makes for a content  src: GUESS (confidence: low)
     unsigned char _pad_00[0x88];
     unsigned char marked;  // 88
@@ -64,7 +55,7 @@ struct Struct_140587640_shared {  // what sub_14058c5e0 finds or makes for a con
     unsigned char flag8A;               // 8A
     unsigned char flag8B;               // 8B
     unsigned char _pad_8c[0x2C];
-    Struct_140587640_ready* ready;      // B8 std::shared_ptr
+    PolymorphicObject* ready;      // B8 std::shared_ptr
     msvc::RefCount* readyCount;         // C0
 };
 static_assert(sizeof(Struct_140587640_shared) == 0xC8, "Struct_140587640_shared layout");
@@ -76,14 +67,6 @@ struct Struct_140587640_record {  // MarketplaceContent, built on the stack  src
 };
 static_assert(sizeof(Struct_140587640_record) == 0x170, "Struct_140587640_record layout");
 
-struct Struct_140587640_names {  // BSTArray<BSString> with its allocator and size made apart
-    Struct_140587640_string* data;      // 00 allocator
-    unsigned int capacity;              // 08
-    unsigned int _pad_0C;
-    unsigned int size;  // 10
-    unsigned int _pad_14;
-};
-static_assert(sizeof(Struct_140587640_names) == 0x18, "Struct_140587640_names layout");
 
 typedef Struct_140587640_string Str;
 typedef Struct_140587640_name Name;
@@ -122,13 +105,13 @@ extern "C" Record* MarketplaceContent_ctor(Record* self, const Record* other);  
 extern "C" void DestroyElementVector_Thunk(Records* self);  // 14011cbe0: ~vector
 extern "C" void BSPlatform_DispatchListenerEvent(unsigned int event, Arguments* arguments, unsigned int unused);  // 1415bb460: tells the listeners
 extern "C" const char* sub_1415bd020(unsigned int id);
-extern "C" void BSTArrayHeapAllocator_ctor(Struct_140587640_names* self);  // 140ce0cb0: BSTArrayHeapAllocator()
+extern "C" void BSTArrayHeapAllocator_ctor(clib::BSTArray<void>* self);  // 140ce0cb0: BSTArrayHeapAllocator()
 extern "C" void BSTArrayBase_ctor(unsigned int* size);  // 140ce0970
-extern "C" void BSTArrayHeapAllocator_Deallocate(Struct_140587640_names* self);  // 140ce0ed0: BSTArrayHeapAllocator::Deallocate
+extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* self);  // 140ce0ed0: BSTArrayHeapAllocator::Deallocate
 extern "C" void BSTArrayBase_dtor_e0ca0(unsigned int* size);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_dtor(Struct_140587640_names* self);  // 140ce0f30: ~BSTArrayHeapAllocator
-extern "C" void sub_141256100(void* platform, const char* name, Struct_140587640_names* result);
-extern "C" void GetMarketplaceContentMatchingNames(Records* self, const Struct_140587640_names* names);  // 14058cb80
+extern "C" void BSTArrayHeapAllocator_dtor(clib::BSTArray<void>* self);  // 140ce0f30: ~BSTArrayHeapAllocator
+extern "C" void sub_141256100(void* platform, const char* name, clib::BSTArray<void>* result);
+extern "C" void GetMarketplaceContentMatchingNames(Records* self, const clib::BSTArray<void>* names);  // 14058cb80
 extern "C" void MarketplaceContent_GatherUniqueContent(Records* self);  // 14058ce10
 extern "C" void MarketplaceContent_GetUniqueActiveEntries(Records* self);  // 14058cfe0
 
@@ -155,13 +138,13 @@ inline void NotifyRecord(unsigned int event, Record* record) {
 }
 }  // namespace
 
-extern "C" void sub_140587640(unsigned int event /* src: GUESS (high) */, Struct_140587640_contents* contents /* src: GUESS (high) */,
+extern "C" void sub_140587640(unsigned int event /* src: GUESS (high) */, clib::BSTArray<void>* contents /* src: GUESS (high) */,
                               unsigned int id /* src: GUESS (medium) */, bool onlyValid /* src: GUESS (medium) */) {
     Records records = {};
-    UserContent* it = contents->size ? contents->data : nullptr;
+    UserContent* it = contents->size ? ((Struct_140587640_userContent *)contents->data) : nullptr;
     for (;;) {
         unsigned int size = contents->size;
-        if (it == (size ? contents->data + size : nullptr))
+        if (it == (size ? (Struct_140587640_userContent *)contents->data + size : nullptr))
             break;
         alignas(16) UserContent content;
         BSPlatform_BSUserContent_ctor_84ba0(&content, it);
@@ -200,15 +183,15 @@ extern "C" void sub_140587640(unsigned int event /* src: GUESS (high) */, Struct
             _InterlockedIncrement(&sharedCount->uses);
             sharedCount = shared->readyCount;
         }
-        Struct_140587640_ready* sharedReady = shared->ready;
-        if (sharedReady && sharedReady->vtbl->IsReady(sharedReady)) {
+        PolymorphicObject* sharedReady = shared->ready;
+        if (sharedReady && (*(const Struct_140587640_readyVtbl **)sharedReady)->IsReady(sharedReady)) {
             msvc::RefCount* ownCount = content.readyCount;
             if (ownCount) {
                 _InterlockedIncrement(&ownCount->uses);
                 ownCount = content.readyCount;
             }
-            Struct_140587640_ready* ownReady = content.ready;
-            if (!ownReady || !ownReady->vtbl->IsReady(ownReady)) {
+            PolymorphicObject* ownReady = content.ready;
+            if (!ownReady || !(*(const Struct_140587640_readyVtbl **)ownReady)->IsReady(ownReady)) {
                 // the error text: 'B' and the content's name
                 msvc::String error;
                 error.size = 0;
@@ -273,12 +256,12 @@ extern "C" void sub_140587640(unsigned int event /* src: GUESS (high) */, Struct
 
     if (event == 0x32) {
         if (const char* name = sub_1415bd020(id)) {
-            Struct_140587640_names names;
+            clib::BSTArray<void> names;
             BSTArrayHeapAllocator_ctor(&names);
             BSTArrayBase_ctor(&names.size);
             sub_141256100(g_pBSPlatform_BSBethesdaPlatform, name, &names);
             GetMarketplaceContentMatchingNames(&records, &names);
-            if (Str* entry = names.data) {
+            if (Str* entry = (Struct_140587640_string *)names.data) {
                 for (unsigned long long left = names.size; left; --left) {
                     FreeBlockAndNull(entry);
                     ++entry;

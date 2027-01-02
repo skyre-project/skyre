@@ -1,5 +1,6 @@
 // name: GASTextFieldCtorFunction::GetFontList::FontsVisitor::Visit  // src: COMMUNITY (CrashLogger; the code agrees: visitor adds font resource names to a string set)
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -11,15 +12,6 @@ struct Struct_140d9e970_unk00 {
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d9e970_unk00) == 0x18, "Struct_140d9e970_unk00 layout");
-}
-
-namespace {
-// Struct_140d9e970_bucketArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d9e970_bucketArr {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d9e970_bucketArr) == 0x10, "Struct_140d9e970_bucketArr layout");
 }
 
 // Opaque_140d9e970_unusedArg: an object the code only passes on; src: SHAPE (class not known)
@@ -68,7 +60,7 @@ extern "C" long long sub_140d9e970(Struct_140d9e970_table* table /* src: GUESS (
     s64* buckets;  // src: GUESS (medium)
     unsigned long long hash;  // src: GUESS (medium)
     long long hashVal;  // src: GUESS (medium)
-    Struct_140d9e970_bucketArr* bucketArr;  // src: GUESS (medium)
+    GHashSetBase__TableType* bucketArr;  // src: GUESS (medium)
     unsigned long long index;  // src: GUESS (medium)
     long long idx;  // src: GUESS (medium)
     Struct_140d9e970_entry* entry;  // src: GUESS (medium)
@@ -98,10 +90,10 @@ extern "C" long long sub_140d9e970(Struct_140d9e970_table* table /* src: GUESS (
                                             *(unsigned long long*)(keyStr & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL,
                                             0x1505u);
     hashVal = hash;
-    bucketArr = (Struct_140d9e970_bucketArr*)*buckets;
+    bucketArr = (GHashSetBase__TableType*)*buckets;
     if (!bucketArr)
         goto LABEL_14;
-    index = hash & bucketArr->sizeMask;
+    index = hash & bucketArr->SizeMask;
     idx = index;
     entry = (Struct_140d9e970_entry*)((long long)bucketArr + 0x10 + (idx << 5));
     if (entry->index == -2LL || entry->homeSlot != (long long)index)

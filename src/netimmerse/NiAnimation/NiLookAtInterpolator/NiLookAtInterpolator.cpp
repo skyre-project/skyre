@@ -5,6 +5,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiAVObjectPalette.h"
+#include "types/BSFixedString.h"
 #include "ref_release.h"
 #include "module_tls.h"
 #include <stddef.h>
@@ -37,9 +38,6 @@ struct Struct_140f80f90_newRef {
 };
 static_assert(sizeof(Struct_140f80f90_newRef) == 0xC, "Struct_140f80f90_newRef layout");
 }
-
-// Opaque_140f80e10_resolved: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f80e10_resolved;
 
 namespace {
 // Struct_140f80cf0_dest: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -435,7 +433,7 @@ bool NiLookAtInterpolator::SetUpDependencies() {
     const char* str = (const char*)this->pkLookAt->name.data;  // src: GUESS (medium) interpolator name string
     if (str) {
         char* tmp;  // src: GUESS (low) temporary string handle, released below
-        Opaque_140f80e10_resolved* resolved = (Opaque_140f80e10_resolved*)BSFixedString_ctor_b0f90(&tmp, (char*)str);  // src: GUESS (medium) resolved entry
+        BSFixedString* resolved = (BSFixedString*)BSFixedString_ctor_b0f90(&tmp, (char*)str);  // src: GUESS (medium) resolved entry
         BSFixedString_assign_b11e0((char**)&this->lookAtName, (char**)resolved);
         BSFixedString_Release((clib::BSFixedString*)&tmp);
         this->pkLookAt = 0;

@@ -2,11 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e13d50: lazy-init singleton (alloc'd object + critical section + mutex/semaphore + thread id), then wait-lock and dispatch.
 #include "types/GMemoryHeap.h"
+#include "types/GWaitConditionImpl.h"
 #include "types/GThread.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-// Opaque_140e13d50_v11: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e13d50_v11;
 
 namespace {
 // Struct_140e13d50_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -34,17 +33,6 @@ struct Struct_140e13d50_v5 {
     void* waitable;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e13d50_v5) == 0x20, "Struct_140e13d50_v5 layout");
-}
-
-namespace {
-// Struct_140e13d50_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e13d50_v7 {
-    unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-};
-static_assert(sizeof(Struct_140e13d50_v7) == 0x40, "Struct_140e13d50_v7 layout");
 }
 
 extern "C" void* GLock_ctor(void* cs, unsigned spin);  // 140d6eb10
@@ -82,12 +70,12 @@ extern "C" long long sub_140e13d50(GThread* thread /* src: GUESS (medium) */) {
                 mutexMemory = 0;
             }
             p->mutexMemory = mutexMemory;
-            Struct_140e13d50_v7* unk30 = (Struct_140e13d50_v7*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x40, 0);
+            GWaitConditionImpl* unk30 = (GWaitConditionImpl*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x40, 0);
             if (unk30) {
                 GLock_ctor(unk30, 0);
-                unk30->unk28 = 0;
+                unk30->freeEvents = 0;
                 unk30->unk38 = 0;
-                unk30->unk30 = 0;
+                unk30->queueHead = 0;
                 p->handlers = unk30;
             } else {
                 p->handlers = 0;
@@ -99,7 +87,7 @@ extern "C" long long sub_140e13d50(GThread* thread /* src: GUESS (medium) */) {
         GThreadList_pRunningThreads = newList;
     }
     Struct_140e13d50_p* object = (Struct_140e13d50_p*)GThreadList_pRunningThreads;
-    Opaque_140e13d50_v11* threadRef = (Opaque_140e13d50_v11*)((void*)thread);
+    GThread* threadRef = thread;
     Struct_140e13d50_v5* unk28 = (Struct_140e13d50_v5*)(char*)object->mutexMemory;
     if (!WaitForSingleObject((HANDLE)unk28->handle, 0xFFFFFFFF))
         ++unk28->lockCount;

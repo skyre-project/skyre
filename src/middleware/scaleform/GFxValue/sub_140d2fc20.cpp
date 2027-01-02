@@ -5,6 +5,7 @@
 // the squatter is relinked from its own chain and the new entry starts a chain. The value is copy-constructed
 // with sub_140d30250 into fresh slots and assigned with sub_140d30b60 over a live one.
 #include <string.h>
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140d2fc20_base_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -25,30 +26,12 @@ static_assert(sizeof(Struct_140d2fc20_base_el) == 0x38, "Struct_140d2fc20_base_e
 }
 
 namespace {
-// Struct_140d2fc20_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d2fc20_base {
-    unsigned char _pad_0[0x8];
-    unsigned long long mask;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d2fc20_base) == 0x10, "Struct_140d2fc20_base layout");
-}
-
-namespace {
 // Struct_140d2fc20_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2fc20_a3 {
     unsigned char _pad_0[0x10];
     unsigned char valueArray[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2fc20_a3) == 0x18, "Struct_140d2fc20_a3 layout");
-}
-
-namespace {
-// Struct_140d2fc20_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d2fc20_table {
-    unsigned long long entryCount;           // 00  src: GUESS (medium)
-    unsigned long long mask;           // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d2fc20_table) == 0x10, "Struct_140d2fc20_table layout");
 }
 
 extern "C" void GHashSetBase_GHashNode_setRawCapacity(void* a, void* b, unsigned long long n);  // 140d3a2f0
@@ -67,18 +50,18 @@ struct Entry {  // 0x38 bytes, laid over table + index * 0x38 (the first 0x10 by
 
 extern "C" void sub_140d2fc20(void** tableRef /* src: GUESS (high) */, void* heapOwner /* src: GUESS (low) */, Struct_140d2fc20_a3* node /* src: GUESS (low) */, unsigned long long hash /* src: GUESS (low) */) {
     void** self = tableRef;
-    Struct_140d2fc20_table* table = (Struct_140d2fc20_table*)(*self);
+    GHashSetBase__TableType* table = (GHashSetBase__TableType*)(*self);
     if (!table) {
         GHashSetBase_GHashNode_setRawCapacity(tableRef, heapOwner, 8);
     } else {
-        unsigned long long mask = table->mask;
-        if (table->entryCount * 5 > mask * 4 + 4)
+        unsigned long long mask = table->SizeMask;
+        if (((unsigned long long)table->EntryCount) * 5 > mask * 4 + 4)
             GHashSetBase_GHashNode_setRawCapacity(tableRef, heapOwner, mask * 2 + 2);
     }
-    table = (Struct_140d2fc20_table*)(*self);
-    unsigned long long home = hash & table->mask;
-    ++table->entryCount;
-    Struct_140d2fc20_base* base = (Struct_140d2fc20_base*)*self;
+    table = (GHashSetBase__TableType*)(*self);
+    unsigned long long home = hash & table->SizeMask;
+    ++table->EntryCount;
+    GHashSetBase__TableType* base = (GHashSetBase__TableType*)*self;
     Entry* nat = (Entry*)((Struct_140d2fc20_base_el*)base)[home].unk00;
     long long next = nat->next;
     if (next == -2) {
@@ -88,7 +71,7 @@ extern "C" void sub_140d2fc20(void** tableRef /* src: GUESS (high) */, void* hea
         nat->home = home;
         return;
     }
-    unsigned long long mask = base->mask;
+    unsigned long long mask = base->SizeMask;
     unsigned long long freeIdx = home;
     do {
         freeIdx = (freeIdx + 1) & mask;

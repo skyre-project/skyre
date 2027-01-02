@@ -1,6 +1,7 @@
 // name: GFxMorphCharacterDef::DefPointTestLocal  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.618, 4 matched callees agree; declared bool GFxMorphCharacterDef::DefPointTestLocal(GPoint<float> const &,bool,GFxCharacter const *)const)
 // sub_140e78a20: Scaleform shape / path hit-test against a 2D point
 #include "types/GFxScale9GridInfo.h"
+#include "types/GFxRenderGen.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxMorphCharacterDef.h"
 #include "types/GFxMorphCharacterDef__Path.h"
@@ -27,34 +28,6 @@ static_assert(sizeof(Struct_140e78a20_obj_2) == 0x70, "Struct_140e78a20_obj_2 la
 }
 
 // GFxMorphCharacterDef::Path in sub_140e78a20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-
-namespace {
-// Struct_140e78a20_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e78a20_obj {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    unsigned int refCount;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int curveTolerance;                 // 10  src: GUESS (low)
-    unsigned int unk14;                 // 14
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
-    unsigned char _pad_6C[0x8];
-    unsigned int unk74;                 // 74
-    unsigned char unk78;                // 78
-    unsigned char _pad_79[0x7];
-};
-static_assert(sizeof(Struct_140e78a20_obj) == 0x80, "Struct_140e78a20_obj layout");
-}
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char vtbl_1418ef390[];
@@ -134,33 +107,33 @@ extern "C" unsigned int sub_140e78a20(GFxMorphCharacterDef* morph /* src: GUESS 
                 res = true;
             } else {
                 GMemoryHeap* heap = GMemory_pGlobalHeap;
-                Struct_140e78a20_obj* obj = (Struct_140e78a20_obj*)heap->vtbl->Alloc_A(heap, 0x80, 0);
+                GFxRenderGen* obj = (GFxRenderGen*)heap->vtbl->Alloc_A(heap, 0x80, 0);
                 if (obj) {
-                    obj->vtbl = vtbl_1418ef390;
-                    obj->vtbl = vtbl_141a3ff90;
-                    obj->refCount = 1;
-                    obj->curveTolerance = 0x3F800000;
-                    obj->unk14 = 0x3D800000;
-                    obj->unk18 = 0;
-                    obj->unk20 = 0;
-                    obj->unk28 = 0;
-                    obj->unk30 = 0;
-                    obj->unk38 = 0;
-                    obj->unk40 = 0;
-                    obj->unk48 = 0;
-                    obj->unk50 = 0;
-                    obj->unk58 = 0;
-                    obj->unk60 = 0x7FFFFFFF;
-                    obj->unk64 = 0x80000001;
-                    obj->unk68 = 0x3F800000;
+                    obj->__vftable = vtbl_1418ef390;
+                    obj->__vftable = vtbl_141a3ff90;
+                    obj->RefCount = 1;
+                    obj->Shape1.CurveTolerance = 1.0f;
+                    obj->Shape1.ToleranceSquare = 0.0625f;
+                    obj->Shape1.Vertices.size = 0;
+                    obj->Shape1.Vertices.numPages = 0;
+                    obj->Shape1.Vertices.maxPages = 0;
+                    obj->Shape1.Vertices.pages = 0;
+                    obj->Shape1.Paths.size = 0;
+                    obj->Shape1.Paths.numPages = 0;
+                    obj->Shape1.Paths.maxPages = 0;
+                    obj->Shape1.Paths.pages = 0;
+                    obj->Shape1.CurrPath = 0;
+                    obj->Shape1.MinStyle = 0x7FFFFFFF;
+                    obj->Shape1.MaxStyle = 0x80000001;
+                    obj->Shape1.MinX = 1.0f;
                     *(uint64_t*)((Struct_140e78a20_obj_2*)obj)->unk6C = 0x3F800000ULL;
-                    obj->unk74 = 0;
-                    obj->unk78 = 0;
+                    obj->Shape1.MaxY = 0.0f;
+                    obj->Shape1.NonZeroFill = 0;
                 } else {
                     obj = nullptr;
                 }
 
-                GCompoundShape_SetCurveTolerance(&obj->curveTolerance, 10.0f);
+                GCompoundShape_SetCurveTolerance(&obj->Shape1, 10.0f);
 
                 if ((uint64_t)morph->Paths_Size > 0) {
                     uint32_t i = 0;
@@ -169,14 +142,14 @@ extern "C" unsigned int sub_140e78a20(GFxMorphCharacterDef* morph /* src: GUESS 
                         GFxMorphCharacterDef__Path* elem = (GFxMorphCharacterDef__Path*)((Struct_140e78a20_unk160_el*)morph->Paths)[idx].path;
                         if (elem->NewShape != 0) {
                             if (scaleGrid)
-                                GFxShapeBase_ApplyScale9Grid((char*)&obj->curveTolerance, scaleGrid);
-                            if (GCompoundShape_PointInShape(&obj->curveTolerance, point[0], point[1], nullptr)) {
+                                GFxShapeBase_ApplyScale9Grid((char*)&obj->Shape1, scaleGrid);
+                            if (GCompoundShape_PointInShape(&obj->Shape1, point[0], point[1], nullptr)) {
                                 res = true;
                                 goto cleanup;
                             }
-                            GCompoundShape_ctor((char*)&obj->curveTolerance);
+                            GCompoundShape_ctor((char*)&obj->Shape1);
                         } else {
-                            GFxMorphCharacterDef_Path_AddForTessellation((char*)elem, &obj->curveTolerance);
+                            GFxMorphCharacterDef_Path_AddForTessellation((char*)elem, &obj->Shape1);
                         }
                         ++i;
                         idx = i;
@@ -184,8 +157,8 @@ extern "C" unsigned int sub_140e78a20(GFxMorphCharacterDef* morph /* src: GUESS 
                 }
 
                 if (scaleGrid)
-                    GFxShapeBase_ApplyScale9Grid((char*)&obj->curveTolerance, scaleGrid);
-                res = GCompoundShape_PointInShape(&obj->curveTolerance, point[0], point[1], nullptr);
+                    GFxShapeBase_ApplyScale9Grid((char*)&obj->Shape1, scaleGrid);
+                res = GCompoundShape_PointInShape(&obj->Shape1, point[0], point[1], nullptr);
 
             cleanup:
                 if (obj)

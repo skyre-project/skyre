@@ -1,6 +1,7 @@
 // name: CombatPathingRequest::MakeUniqueCopy  // src: GUESS (confidence: medium) (allocates 0x118 bytes, copy-constructs from *handle, swaps into refcounted slot, releases old ref)
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include "types/CombatPathingRequest.h"
 #include <windows.h>
 #include <intrin.h>
@@ -9,13 +10,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1408f1840_oldObj: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408f1840_oldObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 struct MemoryManager;
 
 extern "C" char DAT_141968808[];
@@ -43,7 +37,7 @@ extern "C" __int64 sub_1408f1840(s64* handle /* src: GUESS (medium) */) {
     if (!oldObj)
         return (__int64)obj;  // src: GUESS (low)
     // drop the old reference; destroy when it was the last one
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_1408f1840_oldObj*)oldObj)->refCount[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)oldObj)->refCount)[0], -1) == 1)
         ((PolymorphicObject*)oldObj)->DeletingDtor(1);
     return *handle;  // src: GUESS (low)
 }

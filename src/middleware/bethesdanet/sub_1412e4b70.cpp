@@ -4,6 +4,8 @@
 #include <cstddef>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/std__Ref_count_base.h"
+#include "polymorphic_object.h"
 
 namespace {
 // OwnedPointer: an object pointer together with the function that frees it; src: SHAPE (class not known)
@@ -14,19 +16,11 @@ struct Struct_1412e4b70_owned {
 static_assert(sizeof(Struct_1412e4b70_owned) == 0x10, "Struct_1412e4b70_owned layout");
 
 // shared pointer control block; src: SHAPE (vtbl[0] destroys the object, vtbl[1] deletes the block)
-struct Struct_1412e4b70_control {
-    void** vtbl;                        // 00
-    volatile long uses;                 // 08
-    volatile long weaks;                // 0C
-};
-static_assert(sizeof(Struct_1412e4b70_control) == 0x10, "Struct_1412e4b70_control layout");
-static_assert(offsetof(Struct_1412e4b70_control, uses) == 0x8, "uses");
-static_assert(offsetof(Struct_1412e4b70_control, weaks) == 0xC, "weaks");
 
 // shared pointer (object, control block); src: SHAPE
 struct alignas(16) Struct_1412e4b70_shared {
     void* object;                       // 00
-    Struct_1412e4b70_control* control;  // 08
+    std__Ref_count_base* control;  // 08
 };
 static_assert(sizeof(Struct_1412e4b70_shared) == 0x10, "Struct_1412e4b70_shared layout");
 
@@ -45,9 +39,6 @@ struct Struct_1412e4b70_engine {
 static_assert(offsetof(Struct_1412e4b70_engine, requestQueue) == 0x1A70, "requestQueue");
 
 // the caller's context source; slot 3 copies the context into an OwnedPointer; src: SHAPE
-struct Struct_1412e4b70_source {
-    void** vtbl;  // 00
-};
 }
 
 extern "C" bool bnet_Library_IsRunning(void* a);  // 1412fce70
@@ -62,10 +53,10 @@ extern "C" void* bnet_Network_StartRequest(void* queue, void* result, Struct_141
 extern "C" void* (*DAT_143356368)(unsigned long long size);  // allocator
 
 namespace {
-typedef void* (*CopyContextFn)(Struct_1412e4b70_source* self, Struct_1412e4b70_owned* out);
+typedef void* (*CopyContextFn)(PolymorphicObject* self, Struct_1412e4b70_owned* out);
 
-static __forceinline void* CopyContext(Struct_1412e4b70_source* source, Struct_1412e4b70_owned* out) {
-    return ((CopyContextFn)source->vtbl[3])(source, out);
+static __forceinline void* CopyContext(PolymorphicObject* source, Struct_1412e4b70_owned* out) {
+    return ((CopyContextFn)(*(void ***)source)[3])(source, out);
 }
 
 static __forceinline void DestroyOwned(Struct_1412e4b70_owned& owned) {
@@ -77,24 +68,24 @@ static __forceinline void CopyShared(Struct_1412e4b70_shared& to, const Struct_1
     to.object = nullptr;
     to.control = nullptr;
     if (from.control)
-        _InterlockedIncrement(&from.control->uses);
+        _InterlockedIncrement((long*)&from.control->useCount);
     to = from;
 }
 
 static __forceinline void ReleaseShared(Struct_1412e4b70_shared& shared) {
-    Struct_1412e4b70_control* control = shared.control;
+    std__Ref_count_base* control = shared.control;
     if (!control)
         return;
-    if (_InterlockedExchangeAdd(&control->uses, -1) == 1) {
-        ((void (*)(Struct_1412e4b70_control*))control->vtbl[0])(control);
-        if (_InterlockedExchangeAdd(&control->weaks, -1) == 1)
-            ((void (*)(Struct_1412e4b70_control*))control->vtbl[1])(control);
+    if (_InterlockedExchangeAdd((long*)&control->useCount, -1) == 1) {
+        ((void (*)(std__Ref_count_base*))((void **)control->vtbl)[0])(control);
+        if (_InterlockedExchangeAdd((long*)&control->weakCount, -1) == 1)
+            ((void (*)(std__Ref_count_base*))((void **)control->vtbl)[1])(control);
     }
 }
 }
 
 extern "C" void* sub_1412e4b70(void* result /* src: GUESS (high) */, unsigned long long account /* src: GUESS (medium) */,
-                               void* argument /* src: GUESS (low) */, Struct_1412e4b70_source* source /* src: GUESS (medium) */) {
+                               void* argument /* src: GUESS (low) */, PolymorphicObject* source /* src: GUESS (medium) */) {
     if (!bnet_Library_IsRunning(result)) {
         Struct_1412e4b70_owned copy;
         void* data = CopyContext(source, &copy);

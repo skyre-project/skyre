@@ -3,6 +3,10 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
 #include "mem_context.h"
 #include "types/hkpMotion.h"
+#include "engine_views.h"
+#include "types/BSISoundOutputModel.h"
+#include "types/BSHandleRefObject.h"
+#include "types/BGSSoundOutput.h"
 #include "types/FORM.h"
 #include "ref_release.h"
 #include "types/IMovementQueryPathFollowing.h"
@@ -122,14 +126,6 @@ struct Struct_14086aca0_form_el {
 }
 
 namespace {
-// Struct_140a56910_refHolder: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140a56910_refHolder {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1401e6260_IsUsable_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401e6260_IsUsable_base {
     unsigned char _pad_0[0x110];
@@ -150,31 +146,12 @@ static_assert(sizeof(Struct_1402f3830_owner) == 0xBC, "Struct_1402f3830_owner la
 }
 
 namespace {
-// Struct_1402e6af0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402e6af0_node {
-    unsigned char _pad_0[0x20];
-    unsigned char outputModel[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402e6af0_node) == 0x28, "Struct_1402e6af0_node layout");
-}
-
-namespace {
 // Struct_1408ed620_controller: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ed620_controller {
     unsigned char _pad_0[0x48];
     unsigned char goal[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ed620_controller) == 0x50, "Struct_1408ed620_controller layout");
-}
-
-namespace {
-// Struct_140a56910_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a56910_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a56910_refObj) == 0x10, "Struct_140a56910_refObj layout");
 }
 
 namespace {
@@ -278,17 +255,6 @@ struct Struct_1408ed620_request {
 static_assert(sizeof(Struct_1408ed620_request) == 0x68, "Struct_1408ed620_request layout");
 }
 
-namespace {
-// Struct_140a564c0_believedContainer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a564c0_believedContainer {
-    unsigned char _pad_0[0x14];
-    int believedFormID;  // 14  src: GUESS (low)
-    unsigned char _pad_18[0x8];
-    char* handleRef;                        // 20  src: GUESS (medium)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140a564c0_believedContainer) == 0x30, "Struct_140a564c0_believedContainer layout");
-}
 struct BGSSaveLoadGame;
 struct Pathing;
 struct TES;
@@ -323,15 +289,6 @@ struct Opaque_140a56710_eventArg;
 
 // Opaque_140a56910_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a56910_arg;
-
-namespace {
-// Struct_1402e6af0_descriptor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402e6af0_descriptor {
-    unsigned char _pad_0[0x14];
-    unsigned int formId;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402e6af0_descriptor) == 0x18, "Struct_1402e6af0_descriptor layout");
-}
 
 namespace {
 // Struct_140869190_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1261,7 +1218,7 @@ char TESObjectREFR::UpdateInDialogue(char* record__p /* src: GUESS (high) */) {
             this->SetSayToTopicInfo(audioOwner);
             extraRec = (ExtraSayToTopicInfo*)ExtraDataList_GetExtraDataByType(&this->extraList);
         }
-        Struct_1402e6af0_descriptor* descriptor = (Struct_1402e6af0_descriptor*)record->unk30;  // src: GUESS (medium) record's sound descriptor
+        TESForm* descriptor = (TESForm*)record->unk30;  // src: GUESS (medium) record's sound descriptor
         Handle handle2;  // src: GUESS (medium) second sound handle, attached to the 3D node
         // one 16-byte scratch object (rsp+0x40): the first handle, later reused by sub_140ed3e80/sub_140ccb170
         union {
@@ -1269,7 +1226,7 @@ char TESObjectREFR::UpdateInDialogue(char* record__p /* src: GUESS (high) */) {
             char raw[16];
         } handle1;  // src: GUESS (medium) first sound handle
         if (descriptor) {
-            unsigned formId = descriptor->formId;  // src: GUESS (medium) sound id from descriptor
+            unsigned formId = descriptor->formID;  // src: GUESS (medium) sound id from descriptor
             handle1.h.id = 0xffffffffu;
             handle1.h.flag = 0;
             handle1.h.state = 0;
@@ -1303,16 +1260,16 @@ char TESObjectREFR::UpdateInDialogue(char* record__p /* src: GUESS (high) */) {
         handle2.state = 0;
         this->StopCurrentDialogue();
         char* fileName = (char*)record->unk18;  // src: GUESS (medium) sound file name
-        Struct_1402e6af0_node* node = (Struct_1402e6af0_node*)BSTHashMap_Find_f2930(topicInfo);  // src: GUESS (low) attachment node
+        BGSSoundOutput* node = (BGSSoundOutput*)BSTHashMap_Find_f2930(topicInfo);  // src: GUESS (low) attachment node
         if (fileName) {
             if (!node)
-                node = (Struct_1402e6af0_node*)BGSDefaultObjectManager_GetDefaultObject(0x93);
+                node = (BGSSoundOutput*)BGSDefaultObjectManager_GetDefaultObject(0x93);
             char pathBuf[264];  // src: GUESS (low)
             char* path = BSResource_PrepareName(pathBuf, 0x104, fileName, str_Sound);  // src: GUESS (medium) "sound\<name>" path
             BSResource_ID_ctor(&handle1, path);
             BSAudioManager_GetSoundHandleByFile(BSAudioManager_GetSingleton_ca610(), &handle2, &handle1, 0x91, 0x80, fileName);
             BSSoundHandle_CloneState(&handle2, 0x40);
-            BSSoundHandle_SetOutputModel(&handle2, node ? &node->outputModel : nullptr);
+            BSSoundHandle_SetOutputModel(&handle2, node ? (unsigned char(*)[8])&static_cast<BSISoundOutputModel&>(*node) : nullptr);
             NiAVObject* obj3D = this->Get3D2();  // src: GUESS (medium) 3D object of the reference
             BSSoundHandle_SetObjectToFollow(&handle2, obj3D);
             BSSoundHandle_Play(&handle2);
@@ -2417,7 +2374,7 @@ float TESObjectREFR::ScoreCombatTarget(Actor* target /* src: GUESS (low) */) {
 void TESObjectREFR::RemoveFromContainer(TESObjectREFR* self /* src: GUESS (medium) */, bool forceNotify /* src: GUESS (low) */, unsigned extraArg /* src: GUESS (low) */, void* vmObj__p) {
     SKD_FN(140a564c0);
     VObj* vmObj /* src: GUESS (low) */ = (VObj*)vmObj__p;
-    Struct_140a564c0_believedContainer* believedContainer;  // src: GUESS (medium)
+    TESObjectREFR* believedContainer;  // src: GUESS (medium)
     long long believedRef;  // src: GUESS (low)
     int believedFormID;  // src: GUESS (medium)
     const char* believedName;  // src: GUESS (medium)
@@ -2449,7 +2406,7 @@ void TESObjectREFR::RemoveFromContainer(TESObjectREFR* self /* src: GUESS (mediu
     ExtraDataList_GetContainerReferenceHandle(&self->extraList, &listHandle);
     believedSlot[0] = 0;
     BSPointerHandleManagerInterface_GetSmartPointer(&listHandle, (char**)&believedSlot[0]);
-    believedContainer = (Struct_140a564c0_believedContainer*)believedSlot[0];
+    believedContainer = (TESObjectREFR*)believedSlot[0];
     if (believedSlot[0] == (long long)this)
         goto LABEL_18;
     if (!believedSlot[0])
@@ -2457,7 +2414,7 @@ void TESObjectREFR::RemoveFromContainer(TESObjectREFR* self /* src: GUESS (mediu
     believedRef = ((long long (*)(char* a))TESObjectREFR_GetInventoryChanges)((char*)believedSlot[0]);
     if (!believedRef || !InventoryChanges_RemoveReference((long long**)believedRef, self, (long long)this, 0)) {
         if ((self->formFlags & 0x20) != 0) {
-            believedFormID = believedContainer->believedFormID;
+            believedFormID = believedContainer->formID;
             believedName = ((TESForm*)believedContainer)->GetFormEditorID();
             crt_sprintf_s_18990(message, 0x400u, "failed to find in believed container '%s' (%08X).", believedName, believedFormID);
             SkyrimScript_LogFormError(self, message, (BSScript__Internal__VirtualMachine*)vmObj, extraArg, 1);
@@ -2490,9 +2447,9 @@ LABEL_17:
     SendUIMessage_SendInventoryUpdateMessage(((char*)this), 0);
 LABEL_18:
     if (believedContainer) {
-        int oldRefCount = _InterlockedExchangeAdd(&((TESObjectREFR*)believedContainer)->_refCount, -1);  // src: GUESS (medium)
+        int oldRefCount = _InterlockedExchangeAdd(&believedContainer->_refCount, -1);  // src: GUESS (medium)
         if (((oldRefCount - 1) & 0x3ff) == 0)
-            ((NiRefObject*)&believedContainer->handleRef)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*believedContainer))->DeleteThis();
     }
 }
 
@@ -2642,11 +2599,11 @@ char TESObjectREFR::Enable(char enable /* src: GUESS (medium) */, char notify /*
     }
     refHolder[0] = refHolder[2];
     if (refHolder[0])
-        _InterlockedIncrement((volatile long*)&((Struct_140a56910_refHolder*)refHolder[0])->refCount[0]);
+        _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)refHolder[0])->refCount)[0]);
     {
         // Queue the functor for dispatch via SkyrimVM::QueuePostRenderCall.
         bool result = GameVM_pInstance->QueuePostRenderCall(refHolder);  // src: GUESS (medium)
-        Struct_140a56910_refObj* refObj = (Struct_140a56910_refObj*)refHolder[0];  // src: GUESS (low)
+        CountedObject* refObj = (CountedObject*)refHolder[0];  // src: GUESS (low)
         if (refHolder[0] && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
             ((PolymorphicObject*)refObj)->DeletingDtor(1);
         return result;

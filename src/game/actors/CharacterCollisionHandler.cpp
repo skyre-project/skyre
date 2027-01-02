@@ -2,6 +2,8 @@
 // Layout: types/CharacterCollisionHandler.h
 #include "polymorphic_object.h"
 #include "types/IMovementMessageInterface.h"
+#include "engine_views.h"
+#include "types/MovementMessageActorCollision.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "types/hkpWorldObject.h"
 #include "types/bhkCharacterController.h"
@@ -16,36 +18,11 @@
 #include <stddef.h>
 #include <new>
 
-namespace {
-// Struct_1407931d0_v17: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407931d0_v17 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 extern "C" unsigned Actor_GetDesiredProcessLevel(Actor* self);  // 140688e40
 extern "C" char* Actor_QMovementControllerNPC(char* a);  // 1406a51b0
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1407931d0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407931d0_v12 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407931d0_v12) == 0xC, "Struct_1407931d0_v12 layout");
-}
-
-namespace {
-// Struct_1407931d0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407931d0_v8 {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1407931d0_v8) == 0x10, "Struct_1407931d0_v8 layout");
-}
 extern "C" char* MovementMessageActorCollision_ctor(char* a, char* b);  // 1407a6ad0
 extern "C" unsigned long long hkpWorldObject_GetProperty_668a0(int key, hkpWorldObject* obj);  // 1410668a0
 extern "C" char DAT_143350a40[];
@@ -95,12 +72,12 @@ void CharacterCollisionHandler::ProcessCollisionPair(bhkCharacterController* arF
     hkpWorldObject* secondBody;
     Character* firstObj;  // src: GUESS (low)
     TESForm* secondObj;  // src: GUESS (low)
-    Struct_1407931d0_v8* collisionMsg = 0;
+    MovementMessageActorCollision* collisionMsg = 0;
     Character* firstActor = 0;  // src: GUESS (low)
     Actor* secondActor = 0;  // src: GUESS (low)
     char* handlerObj;  // src: GUESS (low)
     char* allocated;  // src: GUESS (low)
-    Struct_1407931d0_v12* moveCtrl;
+    CountedObject* moveCtrl;
     volatile long* resultRef;  // src: GUESS (medium)
     unsigned actorHandleOut;
     // splitlocal_fix: retail stack record rsp+0x20..0x38 {postedMsgs +0x0, postedMsgPtr +0x10} as ONE object (were separate locals)
@@ -122,7 +99,7 @@ void CharacterCollisionHandler::ProcessCollisionPair(bhkCharacterController* arF
         if (firstActor && secondActor && !Actor_GetDesiredProcessLevel(secondActor)) {
             unsigned flags = secondActor->boolBits;  // src: GUESS (low)
             if ((flags & 0x200) == 0 && (secondActor->formFlags & 0x200000) == 0 && (flags & 2) != 0 && secondActor->currentProcess) {
-                moveCtrl = (Struct_1407931d0_v12*)*(char**)Actor_QMovementControllerNPC((char*)secondActor);
+                moveCtrl = (CountedObject*)*(char**)Actor_QMovementControllerNPC((char*)secondActor);
                 resultRef = (volatile long*)moveCtrl;
                 if (moveCtrl) _InterlockedIncrement((volatile long*)&moveCtrl->refCount);
                 if (resultRef) {
@@ -132,16 +109,16 @@ void CharacterCollisionHandler::ProcessCollisionPair(bhkCharacterController* arF
                         postedMsgPtr = allocated;
                         if (allocated) {
                             unsigned* firstActorHandle = ((Actor*)firstActor)->GetActorHandle(&actorHandleOut);
-                            collisionMsg = (Struct_1407931d0_v8*)MovementMessageActorCollision_ctor(allocated, (char*)firstActorHandle);
+                            collisionMsg = (MovementMessageActorCollision*)MovementMessageActorCollision_ctor(allocated, (char*)firstActorHandle);
                         }
                         postedMsgPtr = (char*)collisionMsg;
-                        if (collisionMsg) _InterlockedIncrement((volatile long*)&collisionMsg->refCount);
+                        if (collisionMsg) _InterlockedIncrement((volatile long*)&collisionMsg->_refCount);
                         postedMsgs[0] = (char*)collisionMsg;
-                        if (collisionMsg) _InterlockedIncrement((volatile long*)&collisionMsg->refCount);
+                        if (collisionMsg) _InterlockedIncrement((volatile long*)&collisionMsg->_refCount);
                         ((IMovementMessageInterface*)handlerObj)->PostMessage(postedMsgs);
-                        if (postedMsgs[0] && _InterlockedExchangeAdd((volatile long*)&((Struct_1407931d0_v17*)postedMsgs[0])->refCount[0], -1) == 1)
+                        if (postedMsgs[0] && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)postedMsgs[0])->refCount)[0], -1) == 1)
                             ((PolymorphicObject*)postedMsgs[0])->DeletingDtor(1);
-                        if (collisionMsg && _InterlockedExchangeAdd((volatile long*)&collisionMsg->refCount, -1) == 1)
+                        if (collisionMsg && _InterlockedExchangeAdd((volatile long*)&collisionMsg->_refCount, -1) == 1)
                             ((PolymorphicObject*)collisionMsg)->DeletingDtor(1);
                     }
                 }

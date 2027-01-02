@@ -190,12 +190,6 @@ extern "C" __declspec(thread) uint64_t tls_lastScriptLocals;
 // slot as a double and clears the slot; otherwise it returns -1.0. Returns false only when no form record is available.
 namespace {
 // FormRecord: the two fields this function reads from a form record; src: SHAPE (class not known)
-struct Struct_14034ceb0_form {
-    unsigned char _pad_0[0x10];
-    unsigned int flags;                 // 10  bit 14 set = use the fallback record instead
-    unsigned int formId;                // 14
-};
-static_assert(sizeof(Struct_14034ceb0_form) == 0x18, "Struct_14034ceb0_form layout");
 }
 extern "C" unsigned char DAT_14207e510;
 extern "C" unsigned int DAT_1431dfb80;
@@ -327,15 +321,6 @@ static_assert(sizeof(Struct_14035b5a0_linkedRefData) == 0x18, "Struct_14035b5a0_
 }
 extern "C" TESObjectREFR* TESObjectREFR_GetLinkedRef(TESObjectREFR*, void*);  // 140302050
 extern "C" unsigned int Script_PutNumericIDInFloat(const void* a, void* b);  // 140345810
-namespace {
-// Struct_140360820_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140360820_tlsData {
-    unsigned char _pad_0[0x600];
-    unsigned char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
-    unsigned char _pad_601[0x7];
-};
-static_assert(sizeof(Struct_140360820_tlsData) == 0x608, "Struct_140360820_tlsData layout");
-}
 // Opaque_140338940_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140338940_a3;
 // Opaque_140338940_a2: an object the code only passes on; src: SHAPE (class not known)
@@ -404,15 +389,6 @@ __forceinline void ForgetDetection(unsigned int handle) {
 }
 }
 extern "C" void ProcessLists_TurnOffMovementinHigh(void* p);  // 140780f20
-namespace {
-// Struct_140370e70_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140370e70_tlsBlock {
-    unsigned char _pad_0[0x600];
-    unsigned char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
-    unsigned char _pad_601[0x7];
-};
-static_assert(sizeof(Struct_140370e70_tlsBlock) == 0x608, "Struct_140370e70_tlsBlock layout");
-}
 struct AIProcess;
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
 extern "C" int Actor_GetCurrentProcessType(Actor* actor);  // 140675520
@@ -1513,15 +1489,15 @@ void Script::ClearOptimizations() {
 // static
 bool Script::GetButtonPressedFunction(void* a1 /* src: GUESS (high) (unused) */, void* a2 /* src: GUESS (high) (unused) */, void* form__p, void* a4 /* src: GUESS (high) (unused) */, void* fallback__p, void* a6 /* src: GUESS (high) (unused) */, double* out /* src: GUESS (medium) (receives the cached slot or -1.0) */) {
     SKD_FN(14034ceb0);
-    Struct_14034ceb0_form* form /* src: GUESS (medium) (form whose id is looked up first) */ = (Struct_14034ceb0_form*)form__p;
-    Struct_14034ceb0_form* fallback /* src: GUESS (medium) (form used when the first one is missing or flagged) */ = (Struct_14034ceb0_form*)fallback__p;
+    TESForm* form /* src: GUESS (medium) (form whose id is looked up first) */ = (TESForm*)form__p;
+    TESForm* fallback /* src: GUESS (medium) (form used when the first one is missing or flagged) */ = (TESForm*)fallback__p;
     unsigned int id;
-    if (form && !((form->flags >> 14) & 1)) {
-        id = form->formId;
+    if (form && !((form->formFlags >> 14) & 1)) {
+        id = form->formID;
     } else {
         if (!fallback)
             return false;
-        id = fallback->formId;
+        id = fallback->formID;
     }
 
     // The slot counts as held only when its signed value is not negative (0xFF means empty).
@@ -1952,7 +1928,7 @@ char Script::GetLinkedRefFunction(SCRIPT_PARAMETER* self /* src: GUESS (medium) 
 char Script::GetHitLocationFunction(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* unusedA2 /* src: GUESS (low) */, TESObjectREFR* hitSource /* src: GUESS (low) */, TESObjectREFR* unusedA4 /* src: GUESS (low) */, Script* unusedA5 /* src: GUESS (low) */, ScriptLocals* unusedA6 /* src: GUESS (low) */, double* hitPos /* src: GUESS (medium) */) {
     SKD_FN(140360820);
     GetHitLocation_Condition(hitSource, 0, 0, hitPos);
-    Struct_140360820_tlsData* tlsData = (Struct_140360820_tlsData*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
+    ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
     if (tlsData->systemOutput) {  // debug flag in TLS block
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "GetHitLocation >> %0.2f", *hitPos);
     }
@@ -2103,7 +2079,7 @@ char Script::ToggleMiddleLowProcess() {
     SKD_FN(140370e70);
     ProcessLists* middleLowState = (*(ProcessLists**)&ProcessLists_pInstance);  // src: GUESS (low)
     middleLowState->processMLow = (unsigned char)((unsigned char)middleLowState->processMLow == 0);  // flip the enable flag
-    Struct_140370e70_tlsBlock* tlsBlock = (Struct_140370e70_tlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
     if (tlsBlock->systemOutput) {  // TLS debug byte gates logging
         const char* stateText = "Off";  // src: GUESS (high)
         if (middleLowState->processMLow)

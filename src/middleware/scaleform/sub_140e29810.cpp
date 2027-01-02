@@ -10,6 +10,7 @@
 //   tag: SWF tag code (0x4b = DefineFont3: coordinates in 1/20 units), len: byte length of the shape data
 //   fills / lines: style arrays {data, u64 count} (0x38 / 0x20-byte entries), heap: allocator (default ctx heap)
 #include "types/Struct_140e279d0.h"
+#include "types/GFxConstShapeWithStyles.h"
 #include "types/GFxMovieDataDef__LoadTaskData.h"
 #include "types/GFxLoadProcess.h"
 #include "types/GFxStream.h"
@@ -73,17 +74,6 @@ struct Struct_140e29810_fills {
 static_assert(sizeof(Struct_140e29810_fills) == 0x10, "Struct_140e29810_fills layout");
 }
 
-namespace {
-// Struct_140e29810_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e29810_self {
-    Struct_140e29810_unk00* vtbl;      // 00  src: GUESS (medium)
-    unsigned char bounds[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char shapeFlags;                // 38  src: GUESS (medium)
-    unsigned char _pad_39[0x7];
-    void* buffer;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e29810_self) == 0x48, "Struct_140e29810_self layout");
-}
 extern "C" void GFxLogBase_LogParse_634c0(void*, void*, ...);  // 140d634c0: parse log
 extern "C" void GFxLogBase_LogParseShape(void*, const char*, ...);  // 140e291c0: shape-parse log
 extern "C" long long GFxLogBase_GFxStream_LogWarning(char* self, long long format, ...);  // 140d81700: error log
@@ -109,7 +99,7 @@ inline int tell(char* s) { return *(unsigned*)&((GFxStream*)s)->Pos + *(unsigned
 inline double sc(int v, float s) { return (float)v * s; }
 }
 
-extern "C" void sub_140e29810(Struct_140e29810_self* self, GFxLoadProcess* ctx, int tag, int len, char withStyles, Struct_140e29810_fills* fills, Struct_140e279d0* lines,
+extern "C" void sub_140e29810(GFxConstShapeWithStyles* self, GFxLoadProcess* ctx, int tag, int len, char withStyles, Struct_140e29810_fills* fills, Struct_140e279d0* lines,
                               char* heap) {
     if (!heap) heap = (char *)ctx->pLoadData->pPathAllocator;
     GFxStream* parent = ctx->pAltStream;
@@ -118,14 +108,14 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, GFxLoadProcess* ctx, 
     int consumed = 0;
     if (withStyles) {
         int start = tell((char*)parent);
-        self->shapeFlags |= 0x10;
-        GFxStream_ReadRect((char*)parent, (float*)&self->bounds);
+        self->Flags |= 0x10;
+        GFxStream_ReadRect((char*)parent, (float*)&self->Bound);
         if (((unsigned)(tag - 0x4b) & ~8u) != 0) {
-            (*(void (**)(char*, void*))(self->vtbl)->unk10)((char*)self, &self->bounds);
+            (*(void (**)(char*, void*))((*(Struct_140e29810_unk00 **)self))->unk10)((char*)self, (unsigned char(*)[48])&self->Bound);
         } else {  // DefineShape4 / DefineFont3 style: an edge-bounds RECT and a flags byte follow
             alignas(16) float r[4] = {0, 0, 0, 0};
             GFxStream_ReadRect((char*)parent, r);
-            (*(void (**)(char*, void*))(self->vtbl)->unk10)((char*)self, r);
+            (*(void (**)(char*, void*))((*(Struct_140e29810_unk00 **)self))->unk10)((char*)self, r);
             unsigned p = parent->Pos;
             parent->UnusedBits = 0;
             if ((int)((unsigned int)parent->DataSize - p) < 1) {
@@ -180,7 +170,7 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, GFxLoadProcess* ctx, 
     float scale = 1.0f;
     if (tag == 0x4b) {
         scale = 0.05f;
-        self->shapeFlags |= 2;
+        self->Flags |= 2;
     }
     void* file = parent->pParseControl;
     void* heap38 = ctx->pLoadData->pHeap;
@@ -371,21 +361,21 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, GFxLoadProcess* ctx, 
         if (total > 6) GFxPathAllocator_ReallocLastBlock(heap, (long long)buf, total, 6);
     }
 
-    self->buffer = buf;
+    self->pPaths = (const uint8_t *)buf;
     ctx->pAltStream = nullptr;
-    unsigned char fl = self->shapeFlags & 0xfe;
-    self->shapeFlags = fl;
+    unsigned char fl = self->Flags & 0xfe;
+    self->Flags = fl;
     if (fills) {
         unsigned long long n = fills->styleCount;
         const char* e = fills->styles;
         for (unsigned long long i = 0; i < n; ++i, e += 0x38) {
             if (*e) {
-                self->shapeFlags = fl | 1;
+                self->Flags = fl | 1;
                 break;
             }
         }
     }
-    if (self->shapeFlags & 0x40) {  // track the widest line style
+    if (self->Flags & 0x40) {  // track the widest line style
         float mw = 1.0f;
         if (lines) {
             unsigned long long n = lines->lineStyleCount;
@@ -395,7 +385,7 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, GFxLoadProcess* ctx, 
                 mw = mw > v ? mw : v;
             }
         }
-        (*(void (**)(char*, float))(self->vtbl)->unk68)((char*)self, mw);
+        (*(void (**)(char*, float))((*(Struct_140e29810_unk00 **)self))->unk68)((char*)self, mw);
     }
     GFxStream_dtor(strm);
 }

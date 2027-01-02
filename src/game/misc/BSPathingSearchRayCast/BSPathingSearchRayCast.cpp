@@ -1,6 +1,7 @@
 // BSPathingSearchRayCast: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathingSearchRayCast.h
 #include "types/BSPathingRequest.h"
+#include "engine_views.h"
 #include "types/NiAVObject.h"
 #include "types/BSNavmesh.h"
 #include "ni_math.h"
@@ -35,14 +36,6 @@ struct Struct_MovedInwards_a0 {
     void* unk10;                        // 10
     unsigned char _pad_18[0x10];
     unsigned short* unk28;              // 28
-};
-}
-
-namespace {
-// Struct_14123fe30_pathingRequest: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14123fe30_pathingRequest {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];           // 08  src: GUESS (medium)
 };
 }
 
@@ -94,14 +87,6 @@ __forceinline float mx(float a, float b) { return _mm_cvtss_f32(_mm_max_ss(_mm_s
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* DAT_1433511e8;
-namespace {
-// Struct_141241130_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141241130_prev {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141241130_prev) == 0x10, "Struct_141241130_prev layout");
-}
 // sub_141241130: swap global singleton (release old, allocate+construct 0x128-byte object, store with refcount).
 struct Node;
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940
@@ -234,7 +219,7 @@ unsigned BSPathingSearchRayCast::BuildPath(Struct_14123fe30* castRequest /* src:
     this->type = request.mode;
     char* const old = (char*)this->request;
     if (request.pathingRequest != old) {
-        if (request.pathingRequest) _InterlockedIncrement((volatile long*)&((Struct_14123fe30_pathingRequest*)request.pathingRequest)->refCount[0]);
+        if (request.pathingRequest) _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)request.pathingRequest)->refCount)[0]);
         *(char**)&this->request = request.pathingRequest;
         Release(old);
     }
@@ -516,7 +501,7 @@ void* BSPathingSearchRayCast::CreateDebugGeometryRoot() {
   NiNode* allocated = (NiNode*)MemoryManager::Instance().Allocate(0x128, 0, 0);  // src: GUESS (medium) raw 0x128-byte allocation
   if (allocated)
     newObj = (NiNode*)NiNode_Ctor((Node*)allocated, 0);  // src: GUESS (low)
-  Struct_141241130_prev* prev = (Struct_141241130_prev*)g_BSPathingSearchRayCast_pNiAVObject;  // src: GUESS (medium) singleton value before store
+  CountedObject* prev = (CountedObject*)g_BSPathingSearchRayCast_pNiAVObject;  // src: GUESS (medium) singleton value before store
   if ((char*)prev != (char*)newObj) {
     // Take the new reference before publishing it to the global.
     if (newObj)

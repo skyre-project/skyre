@@ -1,6 +1,7 @@
 // name: BSPlatform::BSBethesdaPlatform::RequestDetailsFromAll  // src: GUESS (confidence: medium) (when the platform is enabled, passes the call and a copy of the callback on to BSPlatform::BNet::UserContentManager::RequestDetailsFromAll; -1 otherwise)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141254ce0: conditional virtual-dispatch helper; returns sub_1412bfa00 result or -1.
+#include "types/std__function.h"
 
 namespace {
 // Struct_141254ce0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -11,21 +12,13 @@ struct Struct_141254ce0_a1 {
 static_assert(sizeof(Struct_141254ce0_a1) == 0xD0, "Struct_141254ce0_a1 layout");
 }
 
-namespace {
-// Struct_141254ce0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141254ce0_a3 {
-    unsigned char _pad_0[0x38];
-    char* function;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141254ce0_a3) == 0x40, "Struct_141254ce0_a3 layout");
-}
 struct Rec;
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" long long BSPlatform_BNet_UserContentManager_RequestDetailsFromAll(void* self, Rec* a, void* out, bool b, long long c);  // 1412bfa00
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_141254ce0(Struct_141254ce0_a1* self /* src: GUESS (medium) */, Rec* object /* src: GUESS (low) */, Struct_141254ce0_a3* callbackHolder /* src: GUESS (medium) */) {
+extern "C" long long sub_141254ce0(Struct_141254ce0_a1* self /* src: GUESS (medium) */, Rec* object /* src: GUESS (low) */, std__function* callbackHolder /* src: GUESS (medium) */) {
     long long result = -1;
     if (((char*)self)[9] && self->userContentManager) {
         char buffer[40];
@@ -35,18 +28,18 @@ extern "C" long long sub_141254ce0(Struct_141254ce0_a1* self /* src: GUESS (medi
         typedef void* v15_ff_t;
         v15_ff_t& copy = *reinterpret_cast<v15_ff_t*>(v14_ff + 0x38);
         copy = 0;
-        char* unk38 = callbackHolder->function;
+        char* unk38 = (char *)callbackHolder->impl;
         if (unk38)
             copy = (*(void* (**)(void*, void*))(*(char**)unk38))(unk38, resultBuffer);
         Rec* contentCopy = BSPlatform_ContentId_ContentId_Copy((Rec*)buffer, object);
         result = BSPlatform_BNet_UserContentManager_RequestDetailsFromAll(self->userContentManager, contentCopy, resultBuffer, true, -2LL);
     }
     BSPlatform_ContentId_dtor((char*)object);
-    char* function = callbackHolder->function;
+    char* function = (char *)callbackHolder->impl;
     if (function) {
         bool isHeapFunction = (function != (char*)callbackHolder);
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, isHeapFunction);
-        callbackHolder->function = 0;
+        callbackHolder->impl = 0;
     }
     return result;
 }

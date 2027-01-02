@@ -7,6 +7,7 @@
 // whole update under the recursive lock acquired by sub_140199fa0.
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_14063f650_node: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -26,19 +27,6 @@ struct Struct_14063f650_form {
     int formKey;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14063f650_form) == 0x18, "Struct_14063f650_form layout");
-}
-
-namespace {
-// Struct_14063f650_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14063f650_table {
-    unsigned char _pad_0[0x4];
-    int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    void* sentinel;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    long long entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14063f650_table) == 0x28, "Struct_14063f650_table layout");
 }
 
 namespace {
@@ -84,13 +72,13 @@ extern "C" void sub_14063f650(long long owner /* src: GUESS (medium) */, Struct_
     char altTable = (*(VF*)(*(long long*)form + 0x308))((long long*)form);  // src: GUESS (medium) (vfunc 0x308 selects table)
     long long tableOffset = altTable != '\0' ? 0x70 : 0x40;  // src: GUESS (medium) (0x40 or 0x70 table selector)
     int formKey = form->formKey;  // src: GUESS (high) (form key used as hash input)
-    Struct_14063f650_table* table = (Struct_14063f650_table*)(tableOffset + owner);  // src: GUESS (medium) (selected scatter table)
+    clib::BSTScatterTableBody* table = (clib::BSTScatterTableBody*)(tableOffset + owner);  // src: GUESS (medium) (selected scatter table)
     BSCRC32_CRC_4Bytes(hashOut, formKey);
 
     bool removed = false;
     if (table->entries != 0) {
-        cursor = (int*)((unsigned long long)(table->capacity - 1U & hashOut[0]) * 0x20 +
-                        table->entries);
+        cursor = (int*)((unsigned long long)((int)table->capacity - 1U & hashOut[0]) * 0x20 +
+                        (long long)table->entries);
         bool atEnd = *(long long*)(cursor + 6) == 0;  // src: GUESS (low)
         while (!atEnd) {
             if (*cursor == formKey) {
@@ -100,7 +88,7 @@ extern "C" void sub_14063f650(long long owner /* src: GUESS (medium) */, Struct_
                 if (formKey == 0) {
                     formKey = form->formKey;
                     BSCRC32_CRC_4Bytes(hashOut2, formKey);
-                    table = (Struct_14063f650_table*)*(long long*)(tableOffset + 0x20 + owner);
+                    table = (clib::BSTScatterTableBody*)*(long long*)(tableOffset + 0x20 + owner);
                     prevNode = 0;
                     if (table == 0 ||
                         (cursor = (int*)((unsigned long long)(*(int*)(tableOffset + 4 + owner) - 1U & hashOut2[0]) * 0x20 + (long long)table),

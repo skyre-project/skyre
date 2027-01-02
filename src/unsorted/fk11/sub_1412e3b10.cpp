@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
 namespace {
 // Struct_1412e3b10_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -40,15 +41,6 @@ struct Struct_1412e3b10_a4 {
     Struct_1412e3b10_vtbl* unk00;  // 00
 };
 static_assert(sizeof(Struct_1412e3b10_a4) == 0x8, "Struct_1412e3b10_a4 layout");
-}
-
-namespace {
-// Struct_1412e3b10_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412e3b10_ctx {
-    unsigned char _pad_0[0x1A70];
-    void* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412e3b10_ctx) == 0x1A78, "Struct_1412e3b10_ctx layout");
 }
 
 namespace {
@@ -160,7 +152,7 @@ extern "C" void* sub_1412e3b10(Opaque_1412e3b10_a1* operation /* src: GUESS (low
             tp.pad0 = nullptr;
             tp.pad1 = nullptr;
 
-            Struct_1412e3b10_ctx* ctx = (Struct_1412e3b10_ctx*)bnet_GetGlobalContext();
+            bnet__GlobalContext* ctx = (bnet__GlobalContext*)bnet_GetGlobalContext();
             bnet_Network_StartRequest(ctx->network, operation, &tp);
         }
     }

@@ -3,6 +3,7 @@
 // the capsule-triangle test (with the agent's cached triangle plane) gives up to three contacts, the nearer of the
 // first two is taken when it lies within the tolerance, the triangle may weld its normal, and it goes to the collector.
 #include "types/hkpCapsuleTriangleAgent.h"
+#include "types/hkpCollisionInput.h"
 #include "havok_simd.h"
 #include "havok_timer.h"
 #include "types/hkpCdBody.h"
@@ -63,13 +64,6 @@ struct Struct_140c84f40_triangle {  // hkpTriangleShape's data
 };
 static_assert(sizeof(Struct_140c84f40_triangle) == 0x60, "Struct_140c84f40_triangle layout");
 
-struct Struct_140c84f40_input {  // hkpCollisionInput
-    unsigned char _pad_0[0x8];
-    int weldClosestPoints;              // 08  src: HAVOK_SDK (m_weldClosestPoints)
-    int forceAcceptContactPoints;       // 0C  src: HAVOK_SDK (m_forceAcceptContactPoints)
-    float tolerance;                    // 10
-};
-static_assert(sizeof(Struct_140c84f40_input) == 0x14, "Struct_140c84f40_input layout");
 
 struct Struct_140c84f40_collector {  // hkpCdPointCollector
     virtual void vf0();
@@ -84,7 +78,7 @@ extern "C" void hkCollideCapsuleUtilCapsVsTri(const __m128* capsule, float capsu
                                               float tolerance, int edgeMode, Struct_140c84f40_contact* contacts, Struct_140c84f40_feature* features);  // hkCollideCapsuleUtilCapsVsTri
 
 extern "C" void sub_140c84f40(hkpCapsuleTriangleAgent* self /* src: GUESS (high) */, const hkpCdBody* bodyA /* src: GUESS (high) */, const hkpCdBody* bodyB /* src: GUESS (high) */,
-                              const Struct_140c84f40_input* input /* src: GUESS (high) */, Struct_140c84f40_collector* collector /* src: GUESS (high) */) {
+                              const hkpCollisionInput* input /* src: GUESS (high) */, Struct_140c84f40_collector* collector /* src: GUESS (high) */) {
     havok::TimerScope timer("TtCapsTriangle");
     const Struct_140c84f40_capsule* capsule = (const Struct_140c84f40_capsule*)bodyA->shape;
     const Struct_140c84f40_triangle* triangle = (const Struct_140c84f40_triangle*)bodyB->shape;

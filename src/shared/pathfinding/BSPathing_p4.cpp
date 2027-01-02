@@ -3,6 +3,7 @@
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with BSPathing.cpp.
 #include "mem_context.h"
 #include "types/BSPathing.h"
+#include "types/NiPoint3.h"
 #include "types/_nested.h"
 #include "types/BSPathingSolution.h"
 #include "types/BSPathingLocation.h"
@@ -13,22 +14,6 @@
 #include <stddef.h>
 #include <new>
 #include "global_names.h"  // global names
-namespace {
-// Struct_1411be0f0_base: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1411be0f0_base {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1411be0f0_base_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1411be0f0_base_b {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-}
 namespace {
 // Struct_1411be0f0_arr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411be0f0_arr_el {
@@ -151,9 +136,9 @@ bool BSPathing::MakeSimplePathFromPoints(void* nodes__p, void* splineSlot__p) {
 
             // finite-difference tangent (next - prev) scaled by constant
             float scale = fStaticPathTangentSmoothingFactor_Pathfinding;  // src: GUESS (medium)
-            float dx = (((Struct_1411be0f0_base*)(&((unsigned long long*)base)[nextOff]))->x - ((Struct_1411be0f0_base_b*)(&((unsigned long long*)base)[prevOff]))->x) * scale;  // src: GUESS (medium)
-            float dy = (((Struct_1411be0f0_base*)(&((unsigned long long*)base)[nextOff]))->y - ((Struct_1411be0f0_base_b*)(&((unsigned long long*)base)[prevOff]))->y) * scale;  // src: GUESS (medium)
-            float dz = (((Struct_1411be0f0_base*)(&((unsigned long long*)base)[nextOff]))->z - ((Struct_1411be0f0_base_b*)(&((unsigned long long*)base)[prevOff]))->z) * scale;  // src: GUESS (medium)
+            float dx = (((NiPoint3*)(&((unsigned long long*)base)[nextOff]))->x - ((NiPoint3*)(&((unsigned long long*)base)[prevOff]))->x) * scale;  // src: GUESS (medium)
+            float dy = (((NiPoint3*)(&((unsigned long long*)base)[nextOff]))->y - ((NiPoint3*)(&((unsigned long long*)base)[prevOff]))->y) * scale;  // src: GUESS (medium)
+            float dz = (((NiPoint3*)(&((unsigned long long*)base)[nextOff]))->z - ((NiPoint3*)(&((unsigned long long*)base)[prevOff]))->z) * scale;  // src: GUESS (medium)
 
             BSPathingSolution* obj = (BSPathingSolution*)*splineSlot;  // src: GUESS (medium)
             NodeTemp sourceNode(base + offset);  // src: GUESS (medium)

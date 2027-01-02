@@ -14,9 +14,6 @@
 #include <new>
 #include "global_names.h"  // global names
 
-// Opaque_1410ad080_raw: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410ad080_raw;
-
 namespace {
 // Struct_1410ad080_init: a record only this function uses (the init data: child shape at +8, transform from +0x10); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1410ad080_init {
@@ -65,7 +62,7 @@ void bhkConvexTransformShape::CreateHavokShape(char* initData /* src: GUESS (low
     SKD_FN(1410ad080);
     AutoMemContext scope(MC_HAVOK_SHAPE);  // src: GUESS (medium)
 
-    Opaque_1410ad080_raw* raw = (Opaque_1410ad080_raw*)HkObj::operator new(0x80);  // src: GUESS (high)
+    hkpConvexTransformShape* raw = (hkpConvexTransformShape*)HkObj::operator new(0x80);  // src: GUESS (high)
     RefObj* obj = (RefObj*)hkpConvexTransformShape_ctor(raw, ((Struct_1410ad080_init*)initData)->childShape, ((Struct_1410ad080_init*)initData)->transform, 1);  // src: GUESS (high)
 
     this->SetReferencedObject((hkReferencedObject*)obj);

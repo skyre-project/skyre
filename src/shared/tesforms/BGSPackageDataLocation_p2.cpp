@@ -2,6 +2,7 @@
 // retail proves their `this` is a BGSPackageDataLocation (it reaches members BGSPackageDataLocation has beyond its BGSPackageDataPointerTemplate part, or passes
 // `this` to such a method). Methods of BGSPackageDataPointerTemplate's class files keep their address tags and SKD_FN markers.
 #include "types/Struct_14044e470.h"
+#include "types/BGSProcedureActivateExecState.h"
 #include "types/Struct_14044f630.h"
 #include "types/MemoryManager.h"
 #include "types/PackageLocation.h"
@@ -23,12 +24,6 @@ struct Struct_14044f3e0_castA {
     unsigned long long name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044f3e0_castA) == 0x18, "Struct_14044f3e0_castA layout");
-// Struct_14044f3e0_castB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14044f3e0_castB {
-    unsigned char _pad_0[0x18];
-    unsigned long long location;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14044f3e0_castB) == 0x20, "Struct_14044f3e0_castB layout");
 }
 extern "C" void* RTDynamicCast_a97da(void* obj, long, void* from, void* to, int);  // 1415a97da
 extern "C" char* PackageLocation_ctor_a3370(char* a);  // 1404a3370
@@ -84,10 +79,10 @@ char BGSPackageDataLocation::IsNotEqual(IPackageData* other) {
     if ((*(unsigned long long*)&self->_pad_10 ^ castA->name) & 0xFFFFFFFFFFFFFFFCull)
         return 1;
     // second cast of other, used for the value comparison
-    Struct_14044f3e0_castB* castB = (Struct_14044f3e0_castB*)RTDynamicCast_a97da(other, 0, desc_1420ee670, desc_1420ed530, 0);  // src: GUESS (low)
+    BGSProcedureActivateExecState* castB = (BGSProcedureActivateExecState*)RTDynamicCast_a97da(other, 0, desc_1420ee670, desc_1420ed530, 0);  // src: GUESS (low)
     if (!castB)
         return 1;
-    char diff = PackageLocation_Compare((unsigned long long)self->packageLocation, castB->location);  // src: GUESS (medium)
+    char diff = PackageLocation_Compare((unsigned long long)self->packageLocation, (unsigned long long)castB->location);  // src: GUESS (medium)
     if (diff)
         return 1;
     return diff;  // src: GUESS (low)

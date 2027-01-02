@@ -3,6 +3,7 @@
 // name (or the prefix before its first '.') is looked up in the name->index map a4 and appended as
 // {weight, index, ref-counted name object}.
 #include "types/hkMemoryAllocator.h"
+#include "types/hkbCharacter.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkbStringEventPayload.h"
 #include "global_names.h"  // global names
@@ -44,15 +45,6 @@ struct Struct_140bdff30_v14_el {
     unsigned int nameCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];         // 14
 };
-}
-
-namespace {
-// Struct_140bdff30_v34: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bdff30_v34 {
-    unsigned char _pad_0[0x10];
-    unsigned long long text;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bdff30_v34) == 0x18, "Struct_140bdff30_v34 layout");
 }
 
 namespace {
@@ -170,9 +162,8 @@ inline bool lookup(char* map, unsigned long long key, unsigned hash, unsigned* o
 }
 }
 
-struct Opaque_140bdff30_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140bdff30(Opaque_140bdff30_a1* cont /* src: GUESS (low) */, int bindingIndex /* src: GUESS (medium) */, long long rootContainer /* src: GUESS (medium) */, char* table /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
+extern "C" long long sub_140bdff30(hkbCharacter* cont /* src: GUESS (low) */, int bindingIndex /* src: GUESS (medium) */, long long rootContainer /* src: GUESS (medium) */, char* table /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     long long result = (long long)hkbCharacter_accessAnimationBindingSet(cont);
     Struct_140bdff30_v9* binding;
     if (result) {
@@ -249,8 +240,8 @@ extern "C" long long sub_140bdff30(Opaque_140bdff30_a1* cont /* src: GUESS (low)
                         char* alloc = (char*)tls->heap;
                         hkbStringEventPayload* obj = (hkbStringEventPayload*)(char*)((hkMemoryAllocator*)alloc)->blockAlloc(0x18);
                         obj->memSizeAndFlags = 0x18;
-                        Struct_140bdff30_v34* payload = (Struct_140bdff30_v34*)hkbStringEventPayload_ctor(obj);
-                        hkStringPtr_ctor_a77f0((unsigned long long*)&payload->text, (unsigned long long)(dot + 1), 0);
+                        hkbStringEventPayload* payload = (hkbStringEventPayload*)hkbStringEventPayload_ctor(obj);
+                        hkStringPtr_ctor_a77f0((unsigned long long*)&payload->data, (unsigned long long)(dot + 1), 0);
                         // temporary entry: ref held by two smart pointers, then one released
                         int w = nameEntry->eventId;
                         if (payload) hkReferencedObject_AddReference(payload);

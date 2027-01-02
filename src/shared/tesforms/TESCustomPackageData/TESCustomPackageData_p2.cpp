@@ -2,6 +2,7 @@
 // Layout: types/TESCustomPackageData.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESCustomPackageData.cpp.
 #include "types/IProcedureTreeItem.h"
+#include "types/BGSPackageDataNameMap.h"
 #include "types/PackageLocation.h"
 #include <intrin.h>
 #include "types/TESCustomPackageData.h"
@@ -20,15 +21,6 @@ struct Struct_14049fcf0_dataList {
 static_assert(sizeof(Struct_14049fcf0_dataList) == 0x18, "Struct_14049fcf0_dataList layout");
 }
 
-namespace {
-// Struct_14049ee70_nameMapRefCount: a record only this function uses, as far as it is known; src: SHAPE (used as BGSPackageDataNameMap by the code it comes from or goes to, field names from there)
-struct Struct_14049ee70_nameMapRefCount {
-    long refCount;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    unsigned char nameMap[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14049ee70_nameMapRefCount) == 0x10, "Struct_14049ee70_nameMapRefCount layout");
-}
 extern "C" char DAT_1418d5930[];
 extern "C" char DAT_1418d5730[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -79,8 +71,8 @@ void* TESCustomPackageData::Destruct() {
             ((void (*)(void*, int))(*(IProcedureTreeItem_vtbl**)(procedureTree))->__vecDelDtor)(procedureTree, 1);
     }
     // Drop our reference on the name map; the last release frees it.
-    volatile Struct_14049ee70_nameMapRefCount* nameMapRefCount = (Struct_14049ee70_nameMapRefCount*)this->nameMap;  // src: GUESS (medium)
-    if (nameMapRefCount && _InterlockedExchangeAdd(&nameMapRefCount->refCount, -1) == 1) {
+    volatile BGSPackageDataNameMap* nameMapRefCount = this->nameMap;  // src: GUESS (medium)
+    if (nameMapRefCount && _InterlockedExchangeAdd((volatile long*)&nameMapRefCount->unk00, -1) == 1) {
         BSTArray_dtor_9fd40((void*)&nameMapRefCount->nameMap);
         operator_delete_sized((void*)nameMapRefCount, 0x20);
     }

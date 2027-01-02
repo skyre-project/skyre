@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BSShaderProperty__ForEachVisitor.h"
+#include "engine_views.h"
 #include "types/BSRenderPass.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -27,15 +28,6 @@
 
 MADE_BY(BSSkyShaderProperty, 0xC8, 141553390);
 
-namespace {
-// Struct_141552f50_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141552f50_newRef {
-    int unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141552f50_newRef) == 0xC, "Struct_141552f50_newRef layout");
-}
 struct BSSkyShader;
 
 // Opaque_141553300_stateObj: an object the code only passes on; src: SHAPE (class not known)
@@ -92,7 +84,7 @@ NiObject* BSSkyShaderProperty::CreateClone(NiCloningProcess* cloning__p /* src: 
     remaining = 3;
     do {
         NiRefObject* oldRef = (NiRefObject*)*slot;  // src: GUESS (medium)
-        volatile Struct_141552f50_newRef* newRef = (Struct_141552f50_newRef*)*(volatile int**)((char*)slot + ((char*)clone - ((char*)this)));  // src: GUESS (medium)
+        volatile CountedObject* newRef = (CountedObject*)*(volatile int**)((char*)slot + ((char*)clone - ((char*)this)));  // src: GUESS (medium)
         if (*slot != (char*)newRef) {
             if (newRef)
                 _InterlockedIncrement((volatile long*)&newRef->refCount);

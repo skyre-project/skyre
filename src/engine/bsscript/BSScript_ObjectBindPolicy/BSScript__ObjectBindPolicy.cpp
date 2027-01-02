@@ -79,15 +79,6 @@ static_assert(sizeof(Struct_141489380_node) == 0x20, "Struct_141489380_node layo
 }
 
 namespace {
-// Struct_141489380_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141489380_prev {
-    unsigned char _pad_0[0x18];
-    char* sentinel;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141489380_prev) == 0x20, "Struct_141489380_prev layout");
-}
-
-namespace {
 // Struct_14148a0c0_t8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148a0c0_t8 {
     void* unk00;  // 00
@@ -729,9 +720,9 @@ void BSScript__ObjectBindPolicy::RemoveAttachedScript(unsigned long long key /* 
             if (table) {
                 Struct_141489380_node* node = &((Struct_141489380_node*)table)[(hash & (self->attachedScripts.capacity - 1))];  // src: GUESS (medium)
                 if (node->next) {
-                    Struct_141489380_prev* prev = nullptr;  // src: GUESS (medium)
+                    clib::BSTScatterTable* prev = nullptr;  // src: GUESS (medium)
                     while (node->handle != key) {
-                        prev = (Struct_141489380_prev*)node;
+                        prev = (clib::BSTScatterTable*)node;
                         node = (Struct_141489380_node*)node->next;
                         if ((char*)node == (char*)self->attachedScripts.sentinel) {
                             goto done;
@@ -743,7 +734,7 @@ void BSScript__ObjectBindPolicy::RemoveAttachedScript(unsigned long long key /* 
                     char* sentinel = (char*)self->attachedScripts.sentinel;
                     if ((char*)next == sentinel) {
                         if (prev) {
-                            prev->sentinel = sentinel;
+                            prev->sentinel = (void *)sentinel;
                         }
                         node->next = 0;
                         if (node->typeTag == 1) {

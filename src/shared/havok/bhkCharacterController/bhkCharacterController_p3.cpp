@@ -2,6 +2,7 @@
 // Layout: types/bhkCharacterController.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with bhkCharacterController.cpp.
 #include "types/MemoryManager.h"
+#include "types/hkpEntity.h"
 #include "game_memory.h"
 #include "types/bhkCharacterController.h"
 #include "types/NiRefObject.h"
@@ -17,14 +18,6 @@ namespace {
 // The flags the compiler passes to a deleting destructor
 const unsigned int kDelete_Free = 1;
 const unsigned int kDelete_Global = 4;
-}
-namespace {
-// Struct_141066c60_p10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141066c60_p10 {
-    unsigned char _pad_0[0x230];
-    unsigned char linearVelocity[0x8];  // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141066c60_p10) == 0x238, "Struct_141066c60_p10 layout");
 }
 extern "C" float DAT_1417f423c;
 extern "C" __m128 DAT_1419ba670;
@@ -111,8 +104,8 @@ void bhkCharacterController::ProcessHurtfulBody(hkpWorldObject* hurtBody /* src:
         return;
     }
 
-    Struct_141066c60_p10* ownerState = (Struct_141066c60_p10*)obj->pad10;
-    const __m128* srcVec = ownerState ? (const __m128*)&ownerState->linearVelocity : &kVec4_Zero_copy2;
+    hkpEntity* ownerState = (hkpEntity*)obj->pad10;
+    const __m128* srcVec = ownerState ? (const __m128*)&ownerState->motion.linearVelocity : &kVec4_Zero_copy2;
     __m128 srcVel = *srcVec;
 
     volatile float savedX, s1, s2;

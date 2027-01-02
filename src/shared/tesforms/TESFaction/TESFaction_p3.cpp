@@ -208,14 +208,6 @@ struct Rd {
     void vec3(char* a3, unsigned off) { TESFileChunkBuffer_ReadPoint3(this, (unsigned*)(a3 + off)); }
 };
 }
-namespace {
-// Struct_1403b4780_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403b4780_vtbl {
-    unsigned char _pad_0[0x450];
-    unsigned char unk450[0x8];  // 450  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403b4780_vtbl) == 0x458, "Struct_1403b4780_vtbl layout");
-}
 extern "C" unsigned int Calendar_GetDaysPassed(void* p);  // 140646000
 extern "C" unsigned char TESObjectREFR_GetRefRespawns(TESObjectREFR* self);  // 1402f3830
 extern "C" void* DAT_1421a05d0;
@@ -558,9 +550,9 @@ void TESFaction::TryResetVendorContainer() {
         if (lastTime == 0xFFFFFFFFu || now - lastTime >= iDaysToRespawnVendor) {
             TESObjectREFR* notifier = this->vendorData.merchantContainer;  // src: GUESS (medium)
             this->vendorData.lastDayReset = now;
-            Struct_1403b4780_vtbl* vtbl = (Struct_1403b4780_vtbl*)*(void***)notifier;  // src: GUESS (medium)
+            TESObjectREFR_vtbl* vtbl = (TESObjectREFR_vtbl*)*(void***)notifier;  // src: GUESS (medium)
             bool isZero = TESObjectREFR_GetRefRespawns(notifier) == 0;  // src: GUESS (low)
-            ((void (*)(void*, bool))((const TESObjectREFR_vtbl*)vtbl)->ResetInventory)(this->vendorData.merchantContainer, isZero);
+            ((void (*)(void*, bool))vtbl->ResetInventory)(this->vendorData.merchantContainer, isZero);
         }
     }
 }

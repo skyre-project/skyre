@@ -6,19 +6,12 @@
 // +0x58: big heap blocks carry their real pointer at p[-1] and are validated before the sized
 // delete), then tail-calls the UI base destructor sub_14160a9a0.
 #include "types/UI_element2.h"
+#include "engine_views.h"
 #include "types/UI_Text2.h"
 #include <intrin.h>
 #include <stdlib.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1416088d0_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1416088d0_blk {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1416088d0_blk) == 0xC, "Struct_1416088d0_blk layout");
-}
 extern "C" char vtbl_141b5abe8[];
 extern "C" void** DAT_143275ae0;
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
@@ -53,7 +46,7 @@ extern "C" void sub_1416088d0(UI_Text2* self) noexcept {
     if (self->debugText) GRefCountNTSImpl_Release(self->debugText);
     self->debugText = 0;
     unsigned long long tag = self->unkB0;  // src: GUESS (medium)
-    Struct_1416088d0_blk* blk = (Struct_1416088d0_blk*)(tag & 0xfffffffffffffffcULL);  // src: GUESS (medium)
+    CountedObject* blk = (CountedObject*)(tag & 0xfffffffffffffffcULL);  // src: GUESS (medium)
     if (_InterlockedExchangeAdd((volatile long*)&blk->refCount, -1) == 1)
         ((void (*)(void*, void*))(*(void***)GMemory_pGlobalHeap)[12])(GMemory_pGlobalHeap, blk);
     StrFree((char*)&self->upperCaseText);

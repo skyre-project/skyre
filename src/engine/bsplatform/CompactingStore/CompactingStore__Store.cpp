@@ -1,6 +1,7 @@
 // CompactingStore__Store: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CompactingStore__Store.h
 #include "types/CompactingStore__Store.h"
+#include "engine_views.h"
 #include "types/CompactingStore__Accessor.h"
 #include <windows.h>
 #include <string.h>
@@ -48,13 +49,6 @@ struct Struct_140ce5450_block {
 }
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" void CompactingStore_Store_ProcessBatchDeallocate(void*, void*);  // 140ce61d0
-namespace {
-// Struct_140ce5660_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ce5660_owner {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId();
 extern "C" __declspec(dllimport) void Sleep(unsigned long ms);
 extern "C" void CompactingStore_Store_DeallocateBlock(CompactingStore__Store* self, void* ctx, unsigned char flags, void* owner);  // 140ce5fd0
@@ -482,7 +476,7 @@ void CompactingStore__Store::DeallocatePinned(void* ctx /* src: GUESS (low) */, 
         _mm_mfence();
         self->currentThread = GetCurrentThreadId();
         // slot points just past an object header; the owner's refcount sits at +8
-        Struct_140ce5660_owner* owner = (Struct_140ce5660_owner*)*(char**)((char*)slot - 8);  // src: GUESS (medium)
+        CountedObject* owner = (CountedObject*)*(char**)((char*)slot - 8);  // src: GUESS (medium)
         _InterlockedDecrement((long volatile*)&owner->refCount);
         CompactingStore_Store_DeallocateBlock(self, ctx, flags, owner);
         self->currentThread = 0;

@@ -2,6 +2,7 @@
 // Layout: types/TeleportDoorSearch.h
 #include "scatter_table_erase.h"
 #include "types/BSTObjectArena.h"
+#include "types/TESObjectREFR.h"
 #include "types/TESWorldSpace.h"
 #include "polymorphic_object.h"
 #include "types/AStarSearch.h"
@@ -125,22 +126,6 @@ struct Struct_1404e4cf0_next {
     unsigned long long prev;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e4cf0_next) == 0x50, "Struct_1404e4cf0_next layout");
-}
-
-namespace {
-// Struct_1404e4cf0_door: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404e4cf0_door {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;                 // 10  src: GUESS (medium)
-    int formID;                          // 14  src: GUESS (medium)
-    unsigned char _pad_18[0x28];
-    void* baseForm;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0xC];
-    float positionX;                        // 54  src: GUESS (medium)
-    float positionY;                        // 58  src: GUESS (medium)
-    float positionZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404e4cf0_door) == 0x60, "Struct_1404e4cf0_door layout");
 }
 
 namespace {
@@ -566,7 +551,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
         unsigned int idx = 0;
         if (this->spaceDoors.size > 0) {
             do {
-                Struct_1404e4cf0_door* door = (Struct_1404e4cf0_door*)((char**)*arr)[idx];
+                TESObjectREFR* door = (TESObjectREFR*)((char**)*arr)[idx];
                 if ((door->formFlags >> 11) & 1) {
                     continue;
                 }
@@ -592,7 +577,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                 }
 
                 {
-                    TempPathingDoor tempDoor(door->formID);
+                    TempPathingDoor tempDoor((int)door->formID);
                     DoorPtr doorPtr(&tempDoor);
 
                     float costPenalty = 0.0f;
@@ -609,13 +594,13 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                         }
                     }
 
-                    if (TESObjectDOOR_TestFlagsBit3((char*)door->baseForm) && this->doorLockDisposition != 3) {
+                    if (TESObjectDOOR_TestFlagsBit3((char*)door->data.objectReference) && this->doorLockDisposition != 3) {
                         costPenalty = fMinimalUsePathingCost_Pathfinding;
                     }
 
-                    float dx = door->positionX;
-                    float dy = door->positionY;
-                    float dz = door->positionZ;
+                    float dx = door->data.location.x;
+                    float dy = door->data.location.y;
+                    float dz = door->data.location.z;
                     float vx, vy, vz;
                     if (ctx->unk40) {
                         vz = ctx->unk30 - dz;

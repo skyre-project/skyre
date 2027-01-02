@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // one half edge of the hull; src: SHAPE (8-byte record, fields as this function uses them)
@@ -39,12 +40,6 @@ static_assert(offsetof(Struct_14111e500_tolerances, planeTolerance) == 0xC, "pla
 static_assert(sizeof(Struct_14111e500_tolerances) == 0x10, "Struct_14111e500_tolerances layout");
 
 // hkArray header; src: SHAPE (data, size, capacity and flags)
-struct Struct_14111e500_array {
-    void* data;                         // 00
-    int size;                           // 08
-    int capacityAndFlags;               // 0C
-};
-static_assert(sizeof(Struct_14111e500_array) == 0x10, "Struct_14111e500_array layout");
 }
 
 extern "C" void hkArrayUtil_reserveMore(void* alloc, void* arr, int elemSize);  // 140aa3780
@@ -90,7 +85,7 @@ static __forceinline __m128 Normalized(__m128 v, float three, float half) {
     return _mm_mul_ps(v, _mm_set1_ps(scale));
 }
 
-static __forceinline void ClearArray(Struct_14111e500_array& arr, int elemSize) {
+static __forceinline void ClearArray(clib::hkArray& arr, int elemSize) {
     arr.size = 0;
     if (arr.capacityAndFlags >= 0)
         ((FreeFn)hkContainerHeapAllocator_s_alloc[4])(&hkContainerHeapAllocator_s_alloc, arr.data, (arr.capacityAndFlags & 0x3FFFFFFF) * elemSize);
@@ -98,7 +93,7 @@ static __forceinline void ClearArray(Struct_14111e500_array& arr, int elemSize) 
     arr.capacityAndFlags = kDontDeallocate;
 }
 
-static __forceinline void PushIndex(Struct_14111e500_array& arr, int value) {
+static __forceinline void PushIndex(clib::hkArray& arr, int value) {
     if (arr.size == (arr.capacityAndFlags & 0x3FFFFFFF))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &arr, 4);
     ((int*)arr.data)[arr.size] = value;
@@ -141,7 +136,7 @@ extern "C" void sub_14111e500(Struct_14111e500_hull* hull /* src: GUESS (high) *
         float maxT = Dot3(dir, dir);
         int lowIndex = start;
         int highIndex = end;
-        Struct_14111e500_array between = {nullptr, 0, kDontDeallocate};
+        clib::hkArray between = {nullptr, 0, kDontDeallocate};
 
         if (end != start && IsZeroW(((float*)&vertices[start])[3]) && IsZeroW(((float*)&vertices[end])[3])) {
             for (int j = first; j < last + 1; ++j) {
@@ -190,7 +185,7 @@ extern "C" void sub_14111e500(Struct_14111e500_hull* hull /* src: GUESS (high) *
     for (int i = first; i < last + 1; ++i, w += 4) {
         if (!IsZeroW(*w))
             continue;
-        Struct_14111e500_array normals = {nullptr, 0, kDontDeallocate};
+        clib::hkArray normals = {nullptr, 0, kDontDeallocate};
         for (int e = 0; e < hull->numEdges; ++e) {
             Struct_14111e500_edge& edge = hull->edges[e];
             if (edge.visited == 1 || edge.vertex != i)

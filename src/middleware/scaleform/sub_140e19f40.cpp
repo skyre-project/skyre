@@ -2,6 +2,7 @@
 // sub_140e19f40: walks the hash set of char codes at +0x48 and merges consecutive codes into ranges.
 // It sorts the ranges, writes them as a string into the result and frees the temporary array.
 #include "types/GFxFontData.h"
+#include "polymorphic_object.h"
 #include <cstddef>
 #include "global_names.h"  // global names
 
@@ -39,16 +40,13 @@ struct Struct_140e19f40_rangeArray {
 static_assert(sizeof(Struct_140e19f40_rangeArray) == 0x18, "Struct_140e19f40_rangeArray layout");
 
 // the global memory heap; src: SHAPE (slot 12 frees a block)
-struct Struct_140e19f40_heap {
-    void** vtbl;
-};
 }
 
 extern "C" void G_QuickSortSliced_GArray_CharRange(void* arr, unsigned long long start, unsigned long long end);  // 140e164f0
 extern "C" void BuildStringFromRanges(void* result, void* ranges);  // 140e19640
 extern "C" void GArrayDataBase_Reserve_1edd0(void** array, void* heapOwner, unsigned long long capacity, unsigned unused);  // 140e1edd0
 
-extern "C" Struct_140e19f40_heap* DAT_143275ae0;
+extern "C" PolymorphicObject* DAT_143275ae0;
 
 namespace {
 static __forceinline void PushRange(Struct_140e19f40_rangeArray* ranges, Struct_140e19f40_range range, unsigned code) {
@@ -124,6 +122,6 @@ extern "C" void* sub_140e19f40(GFxFontData* self /* src: GUESS (high) */, void* 
 
     G_QuickSortSliced_GArray_CharRange(&ranges, 0, ranges.size);
     BuildStringFromRanges(result, &ranges);
-    ((void (*)(Struct_140e19f40_heap*, void*))GMemory_pGlobalHeap->vtbl[0x60 / 8])(GMemory_pGlobalHeap, ranges.data);
+    ((void (*)(PolymorphicObject*, void*))(*(void ***)GMemory_pGlobalHeap)[0x60 / 8])(GMemory_pGlobalHeap, ranges.data);
     return result;
 }

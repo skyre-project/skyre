@@ -1,6 +1,8 @@
 // PlayerCharacter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCharacter.h
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/Crime.h"
 #include "types/Character.h"
 #include "types/TESFaction.h"
@@ -13,25 +15,6 @@
 #include <math.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140772a90_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140772a90_obj {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140772a90_obj) == 0x30, "Struct_140772a90_obj layout");
-}
-
-namespace {
-// Struct_140772a90_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140772a90_p {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140772a90_p) == 0x30, "Struct_140772a90_p layout");
-}
 
 namespace {
 // Struct_140776290_DAT_1431e0b70: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -127,13 +110,13 @@ int PlayerCharacter::SetGrabbedObjectRef(void** refSlot /* src: GUESS (medium) *
     Opaque_140772a90_obj* obj = (Opaque_140772a90_obj*)*refSlot;  // src: GUESS (medium)
     tmp.p = obj;
     if (obj)
-        _InterlockedIncrement((volatile long*)((Struct_140772a90_obj*)obj)->refCount);
+        _InterlockedIncrement((volatile long*)&((TESObjectREFR*)obj)->_refCount);
     tmp.p = obj;
     tmp.b = flag;
     int ret = BSTEventSource_Notify_6dd70(&this->questLog, &tmp);  // src: GUESS (medium)
     if (tmp.p) {
-        NiRefObject* refBase = (NiRefObject*)((Struct_140772a90_p*)tmp.p)->handleRefObject;  // src: GUESS (medium)
-        ret = _InterlockedExchangeAdd((volatile long*)((Struct_140772a90_p*)tmp.p)->refCount, -1) - 1;
+        NiRefObject* refBase = (NiRefObject*)&static_cast<BSHandleRefObject&>(*((TESObjectREFR*)tmp.p));  // src: GUESS (medium)
+        ret = _InterlockedExchangeAdd((volatile long*)&((TESObjectREFR*)tmp.p)->_refCount, -1) - 1;
         if ((ret & 0x3FF) == 0)
             return ((int (*)(void*))(*(const NiRefObject_vtbl**)refBase)->DeleteThis)(refBase);
     }

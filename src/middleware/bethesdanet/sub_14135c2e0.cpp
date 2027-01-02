@@ -5,17 +5,8 @@
 #include <intrin.h>
 #include <string.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14135c2e0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14135c2e0_v10 {
-    long unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int refCount;                          // 08  src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14135c2e0_v10) == 0x10, "Struct_14135c2e0_v10 layout");
-}
+#include "types/std__Ref_count_base.h"
+#include "engine_views.h"
 
 namespace {
 // Struct_14135c2e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -52,15 +43,6 @@ struct Struct_14135c2e0_v7 {
     unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135c2e0_v7) == 0x28, "Struct_14135c2e0_v7 layout");
-}
-
-namespace {
-// Struct_14135c2e0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14135c2e0_v9 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14135c2e0_v9) == 0xC, "Struct_14135c2e0_v9 layout");
 }
 
 struct Client;
@@ -118,17 +100,17 @@ extern "C" char* sub_14135c2e0(Struct_14135c2e0_a1* self, void** session /* src:
     SP sessionToken;
     sessionToken.p = 0;
     sessionToken.c = 0;
-    Struct_14135c2e0_v9* sessionBlock = (Struct_14135c2e0_v9*)session[1];
+    CountedObject* sessionBlock = (CountedObject*)session[1];
     if (sessionBlock) {
         _InterlockedIncrement((volatile long*)&sessionBlock->refCount);
-        sessionBlock = (Struct_14135c2e0_v9*)session[1];
+        sessionBlock = (CountedObject*)session[1];
     }
     sessionToken.p = session[0];
     sessionToken.c = (volatile long*)sessionBlock;
     bnet_Request_AddSessionToken((Client*)self, sessionToken, false);
-    volatile Struct_14135c2e0_v10* releasedBlock = (Struct_14135c2e0_v10*)session[1];
+    volatile std__Ref_count_base* releasedBlock = (std__Ref_count_base*)session[1];
     if (releasedBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->refCount, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->useCount, -1) == 1) {
             void** vt = *(void***)releasedBlock;
             ((void (*)(void*))vt[0])((void*)releasedBlock);
             if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->weakCount, -1) == 1) {

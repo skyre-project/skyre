@@ -1,5 +1,6 @@
 // name: FindNthMatchingSceneNode  // src: GUESS (confidence: medium) (recursive child walk with skip counter, filters on node name prefixes "Decal" and "Block ", returns )
 #include <string.h>
+#include "types/NiNode.h"
 #include <stdint.h>
 
 namespace {
@@ -10,18 +11,6 @@ struct Struct_1402263c0_unk00 {
     unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1402263c0_unk00) == 0x50, "Struct_1402263c0_unk00 layout");
-}
-
-namespace {
-// Struct_1402263c0_childList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402263c0_childList {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1402263c0_childList) == 0x128, "Struct_1402263c0_childList layout");
 }
 
 namespace {
@@ -50,20 +39,20 @@ extern "C" __int64 sub_1402263c0(Struct_1402263c0_base* self /* src: GUESS (medi
             --*skipCount;
         }
     }
-    Struct_1402263c0_childList* childList = (Struct_1402263c0_childList*)(*(FnI*)(self->unk00)->unk18)(self);  // src: GUESS (low)
-    Struct_1402263c0_childList* node = childList;  // src: GUESS (low)
+    NiNode* childList = (NiNode*)(*(FnI*)(self->unk00)->unk18)(self);  // src: GUESS (low)
+    NiNode* node = childList;  // src: GUESS (low)
     if (!childList)
         return 0;
     unsigned int index = 0;  // src: GUESS (medium)
-    if (!node->childCount)
+    if (!node->children.freeIdx)
         return 0;
     __int64 result;  // src: GUESS (medium) (first non-zero recursive hit)
     while (1) {
-        result = sub_1402263c0((Struct_1402263c0_base*)(*(void**)((char*)node->children + 8 * index)), skipCount, filterDecal, filterBlock);
+        result = sub_1402263c0((Struct_1402263c0_base*)(*(void**)((char*)node->children.data + 8 * index)), skipCount, filterDecal, filterBlock);
         if (result)
             break;
         index = index + 1;
-        if (index >= node->childCount)
+        if (index >= node->children.freeIdx)
             return 0;
     }
     return result;

@@ -2,6 +2,7 @@
 // Layout: types/BSTerrainEffect.h
 #include "polymorphic_object.h"
 #include "types/_nested.h"
+#include "engine_views.h"
 #include "types/BSHandleRefObject.h"
 #include "types/NiTimeController.h"
 #include "types/Actor.h"
@@ -27,15 +28,6 @@
 #include <cstddef>
 #include <emmintrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1404b7590_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404b7590_inner {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404b7590_inner) == 0xC, "Struct_1404b7590_inner layout");
-}
 
 namespace {
 // Struct_1404b7170_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -467,13 +459,13 @@ char BSTerrainEffect::SetFollowNode(volatile long* newRef /* src: GUESS (medium)
             if (*slotRef) {
                 if (Actor_GetCurrentProcessType((char*)target) == 0) {
                     Struct_1404b7590_resolved* resolved = (Struct_1404b7590_resolved*)Actor_QMovementControllerNPC((char*)target);  // src: GUESS (medium)
-                    Struct_1404b7590_inner* inner = (Struct_1404b7590_inner*)resolved->movementController;  // src: GUESS (medium)
+                    CountedObject* inner = (CountedObject*)resolved->movementController;  // src: GUESS (medium)
                     volatile long* innerCount = (volatile long*)&inner->refCount;  // src: GUESS (medium)
                     char* innerObj = (char*)inner;  // src: GUESS (medium)
                     if (inner) {
                         _InterlockedIncrement(innerCount);
                         candidate = tempRef;
-                        inner = (Struct_1404b7590_inner*)innerObj;
+                        inner = (CountedObject*)innerObj;
                     }
                     volatile long* countPtr = innerCount;  // src: GUESS (low)
                     if (inner) {

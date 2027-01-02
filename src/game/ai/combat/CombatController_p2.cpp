@@ -70,22 +70,6 @@ struct Struct_ControllerObj_k {
 };
 }
 
-namespace {
-// Struct_1405610f0_resolvedB: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405610f0_resolvedB {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1405610f0_resolvedA: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405610f0_resolvedA {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
 extern "C" float DAT_14324430c;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
@@ -139,23 +123,6 @@ struct LookupPair {
     __forceinline ~LookupPair() {}
 };
 }
-namespace {
-// Struct_1405609e0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405609e0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405609e0_unk20) == 0x10, "Struct_1405609e0_unk20 layout");
-}
-namespace {
-// Struct_1405609e0_heldA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405609e0_heldA {
-    unsigned char _pad_0[0x20];
-    Struct_1405609e0_unk20* refObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405609e0_heldA) == 0x30, "Struct_1405609e0_heldA layout");
-}
 extern "C" void Actor_IsPathing();  // 1406a6980
 extern "C" BGSEncounterZone* TESObjectREFR_GetLocationEncounterZone(void* p);  // 140300b20
 extern "C" bool CombatUtilities_CheckEncounterZoneBoundary(void* a, void* b);  // 14086ac60
@@ -163,24 +130,6 @@ extern "C" bool CombatController_SetCombatTarget(CombatController* self, Actor* 
 extern "C" void CombatState_UpdateLow(void* p);  // 140856070
 extern "C" void ExtraDataList_AddBadPositionExtra(char* self);  // 140169a90
 extern "C" char DAT_1420b9d80;
-namespace {
-// Struct_1405610f0_smartA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405610f0_smartA {
-    unsigned char _pad_0[0x20];
-    unsigned char refObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405610f0_smartA) == 0x2C, "Struct_1405610f0_smartA layout");
-}
-namespace {
-// Struct_1405610f0_smartB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405610f0_smartB {
-    unsigned char _pad_0[0x20];
-    unsigned char refObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405610f0_smartB) == 0x2C, "Struct_1405610f0_smartB layout");
-}
 namespace {
 struct Pk {
     unsigned a;
@@ -217,16 +166,6 @@ struct RefGuard {
 __forceinline bool not_bit1(unsigned v /* src: GUESS (low) */) {
     return (~(unsigned char)(v >> 1)) & 1;
 }
-}
-namespace {
-// Struct_140561900_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140561900_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140561900_arr) == 0x18, "Struct_140561900_arr layout");
 }
 extern "C" unsigned BSTArrayBase_AddUninitialized(void* a, void* functor, unsigned n, int sz);  // 140ce0a20
 namespace {
@@ -449,14 +388,6 @@ struct Struct_140562620_recursiveLock {
 static_assert(sizeof(Struct_140562620_recursiveLock) == 0x8, "Struct_140562620_recursiveLock layout");
 }
 extern "C" void CombatController_UpdateCurrentCombatStyle(CombatController* self) throw(...);  // 140561a40
-namespace {
-// Struct_140562800_lockRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140562800_lockRecord {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140562800_lockRecord) == 0x8, "Struct_140562800_lockRecord layout");
-}
 extern "C" char DAT_1417e16e8[];
 struct IAllocatorFunctor;
 namespace {
@@ -488,25 +419,8 @@ __forceinline void RemoveFast(clib::BSTArray<CombatAimController*>& array, const
     }
 }
 }
-namespace {
-// Struct_140563320_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140563320_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140563320_unk20) == 0x10, "Struct_140563320_unk20 layout");
-}
 // Opaque_140563320_keyPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140563320_keyPtr;
-namespace {
-// Struct_140563320_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140563320_refHolder {
-    unsigned char _pad_0[0x20];
-    Struct_140563320_unk20* handleRefObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140563320_refHolder) == 0x30, "Struct_140563320_refHolder layout");
-}
 // Opaque_140563320_newData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140563320_newData;
 namespace {
@@ -551,14 +465,6 @@ struct RefRelease {
         }
     }
 };
-}
-namespace {
-// Struct_140563980_guardCopy: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140563980_guardCopy {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140563980_guardCopy) == 0x8, "Struct_140563980_guardCopy layout");
 }
 namespace {
 // Struct_140563b50_curEntry3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1262,7 +1168,7 @@ char CombatController::UpdateLow() {
             handleA = this->attackerHandle;
             refA = 0;
         }
-        Struct_1405609e0_heldA* heldA = 0;  // src: GUESS (medium)
+        TESObjectREFR* heldA = 0;  // src: GUESS (medium)
         // splitlocal_fix: retail stack record rsp+0x28..0x38 {heldRefA +0x0, refAOut +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v12[0x8 + 0x10];  // src: GUESS (low)
         using slf_v12_t0 = char*;  // src: GUESS (low)
@@ -1274,7 +1180,7 @@ char CombatController::UpdateLow() {
         heldRefA = 0;
         if (handleA) {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleA, &heldRefA);
-            heldA = (Struct_1405609e0_heldA*)heldRefA;
+            heldA = (TESObjectREFR*)heldRefA;
             refA = (TESObjectREFR*)heldRefA;
             refAOut = heldRefA;
             altMode = this->cacheCount;
@@ -1290,12 +1196,12 @@ char CombatController::UpdateLow() {
             handleB = this->targetHandle;
             refB = 0;
         }
-        Struct_1405609e0_heldA* heldB = 0;  // src: GUESS (medium)
+        TESObjectREFR* heldB = 0;  // src: GUESS (medium)
         char* refBSlots[2];  // src: GUESS (low)
         refBSlots[0] = 0;
         if (handleB) {
             ok = BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleB, refBSlots);
-            heldB = (Struct_1405609e0_heldA*)refBSlots[0];
+            heldB = (TESObjectREFR*)refBSlots[0];
             refB = refBSlots[0];
         }
         refBSlots[1] = refB;
@@ -1325,15 +1231,15 @@ char CombatController::UpdateLow() {
             this->updateTimer.targetTime = 1.0f;
         }
         if (heldB) {
-            long remainingB = _InterlockedExchangeAdd((volatile long*)&heldB->refCount, -1) - 1;  // src: GUESS (medium)
+            long remainingB = _InterlockedExchangeAdd((volatile long*)&heldB->_refCount, -1) - 1;  // src: GUESS (medium)
             if (((unsigned)remainingB & 0x3FF) == 0)
-                ((NiRefObject*)&heldB->refObject)->DeleteThis();
-            heldA = (Struct_1405609e0_heldA*)heldRefA;
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*heldB))->DeleteThis();
+            heldA = (TESObjectREFR*)heldRefA;
         }
         if (heldA) {
-            long remainingA = _InterlockedExchangeAdd((volatile long*)&heldA->refCount, -1) - 1;  // src: GUESS (medium)
+            long remainingA = _InterlockedExchangeAdd((volatile long*)&heldA->_refCount, -1) - 1;  // src: GUESS (medium)
             if (((unsigned)remainingA & 0x3FF) == 0)
-                ((NiRefObject*)&heldA->refObject)->DeleteThis();
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*heldA))->DeleteThis();
         }
     }
     return ok;
@@ -1361,8 +1267,8 @@ void CombatController::UpdateTrackedReferencePair() {
     Pk handlePairB;  // src: GUESS (medium)
     unsigned outA;  // src: GUESS (low)
     unsigned outB;  // src: GUESS (low)
-    Struct_1405610f0_smartB* smartB;  // src: GUESS (low)
-    Struct_1405610f0_smartA* smartA;  // src: GUESS (low)
+    TESObjectREFR* smartB;  // src: GUESS (low)
+    TESObjectREFR* smartA;  // src: GUESS (low)
 
     CombatState_DoInitialUpdate(this->state);
     CombatInventory_Init(this->inventory);
@@ -1411,25 +1317,25 @@ void CombatController::UpdateTrackedReferencePair() {
             sourceHolder = (HighProcessData*)ScriptEventSourceHolder::GetSingleton();
             ScriptEventSourceHolder_SendCombatEvent(sourceHolder, (char**)&smartB, (char**)&smartA, countB);
             if (smartB) {
-                char* obj = (char*)&smartB->refObject;  // src: GUESS (medium)
-                if ((_InterlockedDecrement((volatile long*)&smartB->refCount) & 0x3ff) == 0)
+                char* obj = (char*)&static_cast<BSHandleRefObject&>(*smartB);  // src: GUESS (medium)
+                if ((_InterlockedDecrement((volatile long*)&smartB->_refCount) & 0x3ff) == 0)
                     ((BSHandleRefObject*)obj)->DeleteThis();
             }
             if (smartA) {
-                char* obj = (char*)&smartA->refObject;  // src: GUESS (medium)
-                if ((_InterlockedDecrement((volatile long*)&smartA->refCount) & 0x3ff) == 0)
+                char* obj = (char*)&static_cast<BSHandleRefObject&>(*smartA);  // src: GUESS (medium)
+                if ((_InterlockedDecrement((volatile long*)&smartA->_refCount) & 0x3ff) == 0)
                     ((BSHandleRefObject*)obj)->DeleteThis();
             }
         }
         if (resolvedB[0]) {
             char* obj = resolvedB[0] + 0x20;  // src: GUESS (medium)
-            if ((_InterlockedDecrement((volatile long*)&((Struct_1405610f0_resolvedB*)resolvedB[0])->refCount[0]) & 0x3ff) == 0)
+            if ((_InterlockedDecrement((volatile long*)&((unsigned char*)&((TESObjectREFR*)resolvedB[0])->_refCount)[0]) & 0x3ff) == 0)
                 ((BSHandleRefObject*)obj)->DeleteThis();
         }
     }
     if (resolvedA[0]) {
         char* obj = resolvedA[0] + 0x20;  // src: GUESS (medium)
-        if ((_InterlockedDecrement((volatile long*)&((Struct_1405610f0_resolvedA*)resolvedA[0])->refCount[0]) & 0x3ff) == 0)
+        if ((_InterlockedDecrement((volatile long*)&((unsigned char*)&((TESObjectREFR*)resolvedA[0])->_refCount)[0]) & 0x3ff) == 0)
             ((BSHandleRefObject*)obj)->DeleteThis();
     }
 }
@@ -1683,13 +1589,13 @@ unsigned CombatController::AddAimController(CombatAimController* apAimController
     unsigned slotIndex = BSTArrayBase_AddUninitialized(&array->size, &allocator, array->capacity, 8);  // src: GUESS (medium)
     if (slotIndex != 0xFFFFFFFFu)
         ((void**)(*(char**)array))[(unsigned long long)slotIndex] = apAimController;
-    Struct_140562800_lockRecord* lockRecord = (Struct_140562800_lockRecord*)lockHold.g;  // src: GUESS (low) (recursive lock record)
+    clib::BSSpinLock* lockRecord = (clib::BSSpinLock*)lockHold.g;  // src: GUESS (low) (recursive lock record)
     if (lockRecord) {
         _mm_lfence();
         slotIndex = GetCurrentThreadId();
-        if (lockRecord->ownerThread == slotIndex) {
+        if (lockRecord->owningThread == slotIndex) {
             if (lockRecord->lockCount == 1) {
-                lockRecord->ownerThread = 0;
+                lockRecord->owningThread = 0;
                 _mm_mfence();
                 return _InterlockedCompareExchange(&lockRecord->lockCount, 0, 1);
             } else {
@@ -1760,7 +1666,7 @@ unsigned* CombatController::GetAimTarget(unsigned* out /* src: GUESS (medium) */
 bool CombatController::SetupPath(float slotValue /* src: GUESS (medium) */) {
     SKD_FN(140563320);
     bool result = true;  // src: GUESS (medium)
-    Struct_140563320_refHolder* refHolder = 0;  // src: GUESS (medium)
+    TESObjectREFR* refHolder = 0;  // src: GUESS (medium)
     TESObjectREFR* owner;  // src: GUESS (medium) [retyped owner -> TESObjectREFR: GUESS (confidence: medium), read off the code]
     unsigned ownerHandle;  // src: GUESS (medium)
     if (this->cacheCount) {
@@ -1776,7 +1682,7 @@ bool CombatController::SetupPath(float slotValue /* src: GUESS (medium) */) {
     outRef[0] = 0;
     if (ownerHandle) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleCopy, outRef);
-        refHolder = (Struct_140563320_refHolder*)outRef[0];
+        refHolder = (TESObjectREFR*)outRef[0];
         owner = (TESObjectREFR*)outRef[0];
     }
     outRef[1] = (char*)owner;
@@ -1828,8 +1734,8 @@ bool CombatController::SetupPath(float slotValue /* src: GUESS (medium) */) {
         result = false;
     }
     // Drop the extra reference taken on refHolder; release it when the count hits zero.
-    if (refHolder && ((_InterlockedExchangeAdd((volatile long*)&refHolder->refCount, -1) - 1) & 0x3FF) == 0)
-        ((NiRefObject*)&refHolder->handleRefObject)->DeleteThis();
+    if (refHolder && ((_InterlockedExchangeAdd((volatile long*)&refHolder->_refCount, -1) - 1) & 0x3FF) == 0)
+        ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refHolder))->DeleteThis();
     return result;
 }
 
@@ -1881,11 +1787,11 @@ bool CombatController::IsTargetReachable(float threshold /* src: GUESS (medium) 
 // sub_140563980  name: CombatController::UpdateAimControllers  // src: LE_MAP (?UpdateAimControllers@CombatController@@IAEXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.4, 2.1 above the next one)
 unsigned int CombatController::UpdateAimControllers() {
     SKD_FN(140563980);
-    Struct_140563980_guardCopy* guard;  // src: GUESS (medium)
+    clib::BSSpinLock* guard;  // src: GUESS (medium)
     unsigned int i;  // src: GUESS (high)
     unsigned int result;  // src: GUESS (medium)
     CombatAimController* entry;  // src: GUESS (medium)
-    Struct_140563980_guardCopy* guardCopy;  // src: GUESS (medium)
+    clib::BSSpinLock* guardCopy;  // src: GUESS (medium)
 
     BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&this->aimControllerLock);
     for (i = 0; i < this->aimControllers.size; ++i) {
@@ -1899,10 +1805,10 @@ unsigned int CombatController::UpdateAimControllers() {
     if (guardCopy) {
         _mm_lfence();
         result = GetCurrentThreadId();
-        if (guardCopy->ownerThread == result) {
+        if (guardCopy->owningThread == result) {
             // Last recursion level: clear owner, fence, then release the lock count.
             if (guardCopy->lockCount == 1) {
-                guardCopy->ownerThread = 0;
+                guardCopy->owningThread = 0;
                 _mm_mfence();
                 return _InterlockedCompareExchange(&guardCopy->lockCount, 0, 1);
             } else {

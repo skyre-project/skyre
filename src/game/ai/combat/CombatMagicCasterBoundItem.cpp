@@ -2,6 +2,8 @@
 // Layout: types/CombatMagicCasterBoundItem.h
 #include "static_name_hash.h"
 #include "types/CombatInventoryItemMagic.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/CombatController.h"
 #include "types/MagicItem.h"
 #include "types/CombatMagicCasterBoundItem.h"
@@ -50,23 +52,6 @@ struct CombatInventoryItemMagicT;
 struct TESAmmo;
 struct TESForm;
 struct TESObjectREFR;
-namespace {
-// Struct_140836c00_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140836c00_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140836c00_unk20) == 0x10, "Struct_140836c00_unk20 layout");
-}
-namespace {
-// Struct_140836c00_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140836c00_heldRef {
-    unsigned char _pad_0[0x20];
-    Struct_140836c00_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140836c00_heldRef) == 0x30, "Struct_140836c00_heldRef layout");
-}
 extern "C" unsigned int CombatController_IsFleeing(void* a);  // 140561300
 extern "C" char CombatMagicCaster_CheckCost(void* a, CombatInventoryItemMagicT* b);  // 140833660
 extern "C" TESAmmo* sub_140825150(void* a);
@@ -180,7 +165,7 @@ bool CombatMagicCasterBoundItem::CheckShouldEquip(CombatController* apCombatCont
         }
         unsigned handleIdCopy = handleId;  // src: GUESS (low)
         Actor* handleTargetCopy = handleTarget;  // src: GUESS (low)
-        Struct_140836c00_heldRef* heldRef = 0;  // src: GUESS (medium)
+        TESObjectREFR* heldRef = 0;  // src: GUESS (medium)
         // splitlocal_fix: retail stack record rsp+0x38..0x48 {resolvedObj +0x0, targetCopy +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v17[0x8 + 0x10];
         using slf_v17_t0 = long long;
@@ -192,7 +177,7 @@ bool CombatMagicCasterBoundItem::CheckShouldEquip(CombatController* apCombatCont
         resolvedObj = 0;
         if (handleId) {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleIdCopy, &resolvedObj);
-            heldRef = (Struct_140836c00_heldRef*)resolvedObj;
+            heldRef = (TESObjectREFR*)resolvedObj;
             handleTarget = (Actor*)resolvedObj;
         }
         targetCopy = (long long)handleTarget;
@@ -222,8 +207,8 @@ bool CombatMagicCasterBoundItem::CheckShouldEquip(CombatController* apCombatCont
                 }
             }
         }
-        if (heldRef && ((_InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1) - 1) & 0x3FF) == 0)
-            ((NiRefObject*)&heldRef->handleRefObject)->DeleteThis();
+        if (heldRef && ((_InterlockedExchangeAdd((volatile long*)&heldRef->_refCount, -1) - 1) & 0x3FF) == 0)
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*heldRef))->DeleteThis();
     }
     return result;
 }

@@ -7,15 +7,6 @@
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14033b490_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14033b490_unk20 {
-    unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14033b490_unk20) == 0x30, "Struct_14033b490_unk20 layout");
-}
-
 // Opaque_14033b490_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14033b490_arg3;
 
@@ -23,7 +14,7 @@ namespace {
 // Struct_14033b490_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14033b490_resolved {
     unsigned char _pad_0[0x20];
-    Struct_14033b490_unk20* fullName;  // 20  src: GUESS (medium)
+    TESFullName* fullName;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14033b490_resolved) == 0x28, "Struct_14033b490_resolved layout");
 }

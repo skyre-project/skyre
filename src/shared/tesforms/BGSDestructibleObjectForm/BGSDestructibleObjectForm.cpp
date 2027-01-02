@@ -3,6 +3,7 @@
 #include "array_element.h"
 #include "polymorphic_object.h"
 #include "types/ActorValueOwner.h"
+#include "engine_views.h"
 #include "types/Struct_1401d5ac0.h"
 #include "types/Struct_1401d2af0.h"
 #include "types/TESModel.h"
@@ -180,15 +181,6 @@ extern "C" float ExtraDataList_GetObjectHealth(void* list);  // 140170dc0
 extern "C" void BGSDestructibleObjectForm_UpdateDamageStageNodes(void** obj, unsigned int flag);  // 1401d4ae0
 extern "C" char DAT_1417f7c50[];
 extern "C" char DAT_1417df548[];
-namespace {
-// Struct_1401d5ac0_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401d5ac0_oldObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1401d5ac0_oldObj) == 0x10, "Struct_1401d5ac0_oldObj layout");
-}
 extern "C" QueuedFile* QueuedFile_ctor(char* self, unsigned char prio, void* arg);  // 140fc7900
 extern "C" int QueuedFile_GetChildCount(void* self);  // 140fc7a10
 extern "C" void BGSDestructibleObjectForm_QueueFiles(TESForm* self, TESBoundObject* a2, unsigned int prio, void* obj);  // 1401d5820
@@ -352,7 +344,7 @@ void BGSDestructibleObjectForm::CopyComponent(BaseFormComponent* rhs) {
     DestructibleObjectData* t = this->data;
     if (!t->numStages)
         return;
-    this->data->stagesArray = BGSDestructibleObjectForm_AllocateStages(this, (*(char*)&this->data->numStages));
+    this->data->stagesArray = (DestructibleObjectStage**)BGSDestructibleObjectForm_AllocateStages(this, (*(char*)&this->data->numStages));
     unsigned stageIdx = 0;  // src: GUESS (medium)
     DestructibleObjectData* dstTable = this->data;  // src: GUESS (medium)
     if (!dstTable->numStages)
@@ -514,7 +506,7 @@ void* BGSDestructibleObjectForm::PreloadReplacementModels(TESObjectACTI* owner /
             if (fresh)
                 fresh = QueuedFile_ctor((char*)fresh, 5, 0);
             Struct_1401d3420* slotReload = (Struct_1401d3420*)*(char**)&(*(TESFileArray**)&this->data);  // src: GUESS (low) re-read of holder node
-            Struct_1401d5ac0_oldObj* oldObj = (Struct_1401d5ac0_oldObj*)slotReload->unk18;  // src: GUESS (medium) previously held object
+            CountedObject* oldObj = (CountedObject*)slotReload->unk18;  // src: GUESS (medium) previously held object
             if ((char*)oldObj != (char*)fresh) {
                 if (fresh)
                     _InterlockedIncrement((volatile long*)&fresh->refCount);

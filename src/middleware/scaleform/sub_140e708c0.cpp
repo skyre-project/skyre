@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e708c0: scan a2's record list, unlink matching entries into a1+0xB60 list, return 1 on full scan.
 #include "types/GFxDisplayContext.h"
+#include "types/GFxRenderConfig.h"
 #include "types/Struct_140e708c0.h"
 #include "types/Struct_140e6f050.h"
 #include "global_names.h"
@@ -31,15 +32,6 @@ struct Struct_140e708c0_unk20_el {
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_140e708c0_unk20_el) == 0x30, "Struct_140e708c0_unk20_el layout");
-}
-
-namespace {
-// Struct_140e708c0_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e708c0_unk68 {
-    unsigned char _pad_0[0x18];
-    char* renderer;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e708c0_unk68) == 0x20, "Struct_140e708c0_unk68 layout");
 }
 
 namespace {
@@ -117,7 +109,7 @@ extern "C" unsigned int DAT_1420ce7f4[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140e708c0(Struct_140e708c0_a1* self, Struct_140e708c0* object /* src: GUESS (low) */, GFxDisplayContext* context /* src: GUESS (medium) */, float heightRatio /* src: GUESS (medium) */) {
-    GFxFontCacheManagerImpl_setRenderer((char*)self, ((Struct_140e708c0_unk68*)(void*)context->pRenderConfig)->renderer);
+    GFxFontCacheManagerImpl_setRenderer((char*)self, (char *)context->pRenderConfig->pRenderer);
     if (!object || (char*)object->unk18 != (char*)self)
         return 0;
     Struct_140e6f050* unk10 = object->unk10;

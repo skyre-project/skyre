@@ -37,15 +37,6 @@ static_assert(sizeof(Struct_14054b280_link) == 0x18, "Struct_14054b280_link layo
 }
 
 namespace {
-// Struct_14054b280_lockObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14054b280_lockObj {
-    unsigned char _pad_0[0x430];
-    void* havokWorld;  // 430  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14054b280_lockObj) == 0x438, "Struct_14054b280_lockObj layout");
-}
-
-namespace {
 // Struct_14054b280_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054b280_state {
     unsigned char _pad_0[0x108];
@@ -330,8 +321,8 @@ void CachedRaycastData::ExtractCastInfo(unsigned* refHandle /* src: GUESS (high)
                 if (collObj) {
                     bhkWorldObject* world = collObj->body;  // src: GUESS (medium) body / world object
                     if (world) {
-                        Struct_14054b280_lockObj* lockObj = (Struct_14054b280_lockObj*)((char* (*)(char*))(*(bhkWorldObject_vtbl**)world)->GetWorld1)((char*)world);  // src: GUESS (low) lock owner
-                        *(char**)&this->world = lockObj ? (char*)lockObj->havokWorld : nullptr;
+                        ahkpWorld* lockObj = (ahkpWorld*)((char* (*)(char*))(*(bhkWorldObject_vtbl**)world)->GetWorld1)((char*)world);  // src: GUESS (low) lock owner
+                        *(char**)&this->world = lockObj ? (char*)lockObj->userData : nullptr;
                         hkpWorldObject* data = (hkpWorldObject*)world->referencedObject;  // src: GUESS (low) body data
                         hkpLinkedCollidable* dataHdr = (hkpLinkedCollidable*)(data ? (char*)&data->collidable : nullptr);  // src: GUESS (low) data header
                         unsigned int result = 0;  // src: GUESS (low) high half of header flags

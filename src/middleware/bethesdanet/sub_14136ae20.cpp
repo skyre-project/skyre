@@ -2,19 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds the /ugcmods/v2/upload/initiate request object: sets vtables, moves the SP payload from a5, adds headers, and releases a2's control block.
 #include "bnet_request_object.h"
+#include "types/std__Ref_count_base.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"
-
-namespace {
-// Struct_14136ae20_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14136ae20_v11 {
-    char* vtbl;                        // 00  src: GUESS (medium)
-    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14136ae20_v11) == 0x10, "Struct_14136ae20_v11 layout");
-}
 
 namespace {
 // Struct_14136ae20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -28,15 +20,6 @@ struct Struct_14136ae20_a1 {
     void* error;                     // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14136ae20_a1) == 0x23040, "Struct_14136ae20_a1 layout");
-}
-
-namespace {
-// Struct_14136ae20_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14136ae20_v10 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14136ae20_v10) == 0xC, "Struct_14136ae20_v10 layout");
 }
 
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
@@ -57,8 +40,8 @@ extern "C" char str_141af2398[];
 
 extern "C" char* sub_14136ae20(bnet::JsonRequest* self, void** session /* src: GUESS (low) */, void* contentId /* src: GUESS (medium) */, void* upload /* src: GUESS (medium) */, void* callback /* src: GUESS (low) */) {
     void* copy[2];
-    Struct_14136ae20_v10* sessionBlock;
-    Struct_14136ae20_v11* releasedBlock;
+    CountedObject* sessionBlock;
+    std__Ref_count_base* releasedBlock;
 
     bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2UploadInitiate, 1, 0, 0);
     bnet::SetVtbl(self, bnet_Mods_StartUploadRequest_Base_vftable);
@@ -81,10 +64,10 @@ extern "C" char* sub_14136ae20(bnet::JsonRequest* self, void** session /* src: G
 
     copy[0] = 0;
     copy[1] = 0;
-    sessionBlock = (Struct_14136ae20_v10*)session[1];
+    sessionBlock = (CountedObject*)session[1];
     if (sessionBlock) {
         _InterlockedIncrement((volatile long*)&sessionBlock->refCount);
-        sessionBlock = (Struct_14136ae20_v10*)session[1];
+        sessionBlock = (CountedObject*)session[1];
     }
     copy[0] = session[0];
     copy[1] = sessionBlock;
@@ -92,12 +75,12 @@ extern "C" char* sub_14136ae20(bnet::JsonRequest* self, void** session /* src: G
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     bnet_InitiateUploadRequest_WriteBody(self, contentId, upload);
 
-    releasedBlock = (Struct_14136ae20_v11*)session[1];
+    releasedBlock = (std__Ref_count_base*)session[1];
     if (releasedBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->refCount, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->useCount, -1) == 1) {
             (*(void (**)(void*))(releasedBlock->vtbl))(releasedBlock);
             if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->weakCount, -1) == 1)
-                (*(void (**)(void*))(releasedBlock->vtbl + 8))(releasedBlock);
+                (*(void (**)(void*))((char *)releasedBlock->vtbl + 8))(releasedBlock);
         }
     }
     return (char*)self;

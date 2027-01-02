@@ -1,6 +1,7 @@
 // GFxTextFormat: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GFxTextFormat.h
 #include "types/GFxTextFormat.h"
+#include "types/GFxTextHTMLImageTagDesc.h"
 #include "types/GFxTextFormatRecord.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -13,14 +14,6 @@
 #include "types/GFxTextFormat.h"
 #include "global_names.h"  // global names
 #include "types/GFxTextFormat.h"
-namespace {
-// Struct_140d8e400_r: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d8e400_r {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d8e400_r) == 0x10, "Struct_140d8e400_r layout");
-}
 namespace {
 // GFxTextFormat: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxTextFormat at the same offsets
@@ -215,9 +208,9 @@ char* GFxTextFormat::sub_140d8e400(GFxTextFormatRecord* src /* src: GUESS (high)
     self->urlHeap = s->urlHeap;
     // take a reference on the source's +0x28 object before releasing the destination's
     if (char* r = (char*)s->imageDesc) {  // src: GUESS (medium)
-        int rc = *(volatile int*)((Struct_140d8e400_r*)r)->refCount;  // src: GUESS (medium)
+        int rc = *(volatile int*)&((GFxTextHTMLImageTagDesc*)r)->RefCount;  // src: GUESS (medium)
         rc++;
-        *(volatile int*)((Struct_140d8e400_r*)r)->refCount = rc;
+        *(volatile int*)&((GFxTextHTMLImageTagDesc*)r)->RefCount = rc;
     }
     if ((self->pImageDesc))
         ((void (*)(void* p))GRefCountNTSImpl_Release)((self->pImageDesc));

@@ -2,6 +2,7 @@
 // Layout: types/SynchronizedMap.h
 #include "mem_context.h"
 #include "types/_nested.h"
+#include "engine_views.h"
 #include "types/BSTask.h"
 #include "polymorphic_object.h"
 #include "types/Struct_140fc3e90.h"
@@ -41,15 +42,6 @@ struct Struct_140fc57d0_held {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140fc57d0_held) == 0x10, "Struct_140fc57d0_held layout");
-}
-
-namespace {
-// Struct_140fc57d0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fc57d0_item {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fc57d0_item) == 0xC, "Struct_140fc57d0_item layout");
 }
 
 // Opaque_140fc4e70_key: an object the code only passes on; src: SHAPE (class not known)
@@ -353,7 +345,7 @@ unsigned int SynchronizedMap::ForEach(void** handle /* src: GUESS (low) */) {
     void* arg = 0;  // src: GUESS (low) temp passed to the callback by address
     for (unsigned index = 0; index < this->unk10; ++index) {  // src: GUESS (medium) index
         if (result) break;
-        Struct_140fc57d0_item* item = (Struct_140fc57d0_item*)*handle;  // src: GUESS (medium) current entry
+        CountedObject* item = (CountedObject*)*handle;  // src: GUESS (medium) current entry
         arg = item;
         // AddRef the entry while the callback uses it
         if (item) _InterlockedIncrement((volatile long*)&item->refCount);

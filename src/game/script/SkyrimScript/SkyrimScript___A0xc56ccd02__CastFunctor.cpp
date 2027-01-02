@@ -2,6 +2,7 @@
 // Layout: types/SkyrimScript___A0xc56ccd02__CastFunctor.h
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
+#include "types/Actor.h"
 #include "types/MagicCaster.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/MagicItem.h"
@@ -41,15 +42,6 @@ struct Struct_140a329d0_vtbl {
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140a329d0_vtbl) == 0x18, "Struct_140a329d0_vtbl layout");
-}
-
-namespace {
-// Struct_140a32c80_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a32c80_refPtr {
-    unsigned char _pad_0[0x14];
-    unsigned int refValue;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140a32c80_refPtr) == 0x18, "Struct_140a32c80_refPtr layout");
 }
 
 // Opaque_140a329d0_blame: an object the code only passes on; src: SHAPE (class not known)
@@ -194,12 +186,12 @@ unsigned int SkyrimScript___A0xc56ccd02__CastFunctor::IsValidFor(SaveStorageWrap
     if (child)
         level = child->formID;
     bool passedChecks = firstOk && GameScript_WriteFormIDToSave(target, level) && SkyrimScript_SaveObjectReferenceHandle(target, (int*)&this->casterHandle[0]) && SkyrimScript_SaveObjectReferenceHandle(target, (int*)&this->targetHandle[0]);  // src: GUESS (medium)
-    Struct_140a32c80_refPtr* refPtr = 0;  // src: GUESS (medium)
+    Actor* refPtr = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->blameActorHandle, (char**)&refPtr);
     hold.p = (char*)refPtr;
     unsigned refValue = 0;  // src: GUESS (low)
     if (refPtr)
-        refValue = refPtr->refValue;
+        refValue = refPtr->formID;
     bool finalOk = passedChecks && GameScript_WriteFormIDToSave(target, refValue);  // src: GUESS (medium)
     return (unsigned int)(bool)(finalOk);
 }

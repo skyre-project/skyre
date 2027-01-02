@@ -22,15 +22,6 @@
 #include "types/BSStorage.h"
 
 namespace {
-// Struct_1409e7bb0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409e7bb0_cur {
-    void* functor;                        // 00  src: GUESS (medium)
-    char* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409e7bb0_cur) == 0x10, "Struct_1409e7bb0_cur layout");
-}
-
-namespace {
 // Struct_1409e7bb0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e7bb0_node {
     unsigned char _pad_0[0x8];
@@ -541,11 +532,11 @@ bool SkyrimVM::sub_1409e7bb0(void* stream__p, BSTCommonLLMessageQueue* list /* s
     // Relock and visit each node; the callback returning false stops the walk.
     while (_InterlockedCompareExchange((volatile long*)&list->lock, 1, 0));
     _mm_mfence();
-    Struct_1409e7bb0_cur* cur = (Struct_1409e7bb0_cur*)list->head;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* cur = (clib::BSSimpleList<void *>*)list->head;  // src: GUESS (medium)
     if (cur) {
         success = true;
-        while (((SkyrimScript__DelayFunctor*)cur->functor)->SaveImpl(stream)) {
-            cur = (Struct_1409e7bb0_cur*)cur->next;
+        while (((SkyrimScript__DelayFunctor*)cur->item)->SaveImpl(stream)) {
+            cur = cur->next;
             if (!cur)
                 goto done;
         }

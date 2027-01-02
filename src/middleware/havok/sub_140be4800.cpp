@@ -1,6 +1,7 @@
 // name: BShkbUtils::LoadAnimationsOfGraph  // src: GUESS (confidence: low) (walks the behaviour graph, collects its clip generators and runs the event mapping functor on them)
 // sub_140be4800: populates animation graph event array from traversal and runs MapEventFindFunctor
 #include "types/hkMemoryRouter.h"
+#include "types/hkbCharacter.h"
 #include "types/hkReferencedObject.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkbAnimationBindingSet.h"
@@ -212,9 +213,8 @@ struct MapEventFindFunctor {
 
 }  // namespace
 
-struct Opaque_140be4800_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" bool sub_140be4800(hkbBehaviorGraph* behaviorGraph /* src: GUESS (medium) */, Opaque_140be4800_a2* character /* src: GUESS (medium) */, void* eventMap /* src: GUESS (medium) */) {
+extern "C" bool sub_140be4800(hkbBehaviorGraph* behaviorGraph /* src: GUESS (medium) */, hkbCharacter* character /* src: GUESS (medium) */, void* eventMap /* src: GUESS (medium) */) {
     hkbAnimationBindingSet* bindingSet = (hkbAnimationBindingSet*)hkbCharacter_accessAnimationBindingSet(character);
     bool hasBindings = bindingSet != nullptr;
     if (bindingSet) {

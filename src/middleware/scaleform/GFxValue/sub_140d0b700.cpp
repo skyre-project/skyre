@@ -6,6 +6,7 @@
 //   8/0xc value+sub-field, 9 qword+masked-inc. Returns dst.
 // No EH frame in retail -> explicit cleanup, no /EH.
 #include "types/GASValue.h"
+#include "types/GASObject.h"
 
 namespace {
 // Struct_140d0b700_v: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -14,24 +15,6 @@ struct Struct_140d0b700_v {
     unsigned int unk10;  // 10
 };
 static_assert(sizeof(Struct_140d0b700_v) == 0x14, "Struct_140d0b700_v layout");
-}
-
-namespace {
-// Struct_140d0b700_inv: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d0b700_inv {
-    unsigned char _pad_0[0x20];
-    void* objectInterface;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0b700_inv) == 0x28, "Struct_140d0b700_inv layout");
-}
-
-namespace {
-// Struct_140d0b700_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d0b700_o {
-    unsigned char _pad_0[0x20];
-    void* objectInterface;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0b700_o) == 0x28, "Struct_140d0b700_o layout");
 }
 
 namespace {
@@ -89,18 +72,18 @@ extern "C" void* sub_140d0b700(GASValue* dst /* src: GUESS (medium) */, Struct_1
         *(int*)(long long*)&dst->payload = *(int*)&src->inv;
         return dst;
     case 6: {
-        Struct_140d0b700_o* o = (Struct_140d0b700_o*)src->inv;
+        GASObject* o = (GASObject*)src->inv;
         if (o == 0) {
             *(long long*)&dst->payload = 0;
             return dst;
         }
-        int tc = ((VfType)((void**)o->objectInterface)[0x10 / 8])(&o->objectInterface);
+        int tc = ((VfType)((void**)o->objectInterfaceVtable)[0x10 / 8])(&o->objectInterfaceVtable);
         if (tc == 0x17) {
             *(char*)dst = 8;
             Out out;
-            Struct_140d0b700_inv* inv = (Struct_140d0b700_inv*)src->inv;
+            GASObject* inv = (GASObject*)src->inv;
             Struct_140d0b700_inner* inner =
-                (Struct_140d0b700_inner*)((VfFetch)((void**)inv->objectInterface)[0x60 / 8])(&inv->objectInterface, &out);
+                (Struct_140d0b700_inner*)((VfFetch)((void**)inv->objectInterfaceVtable)[0x60 / 8])(&inv->objectInterfaceVtable, &out);
             ((char*)dst)[0x18] = 0;
             Struct_140d0b700_v* v = inner->unk00;
             *(long long*)&dst->payload = (long long)v;

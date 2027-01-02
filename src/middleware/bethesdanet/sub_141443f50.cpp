@@ -3,6 +3,7 @@
 // character and appends the given text to it.
 
 #include <cstddef>
+#include "types/bnet__Request.h"
 
 namespace {
 // Struct_141443f50_text: the text buffer at offset 2B0 of the holder; src: SHAPE (buffer view, no class identity; the appended-to class is FixedString per sub_141328a50)
@@ -24,13 +25,6 @@ struct Struct_141443f50_holder {
 static_assert(sizeof(Struct_141443f50_holder) == 0x2C8, "Struct_141443f50_holder layout");
 static_assert(offsetof(Struct_141443f50_holder, text) == 0x2B0, "text offset");
 
-// Struct_141443f50_owner: the object the function is given; its holder pointer is at 23028; src: SHAPE (view, no class identity)
-struct Struct_141443f50_owner {
-    unsigned char _pad_0[0x23028];
-    Struct_141443f50_holder* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141443f50_owner) == 0x23030, "Struct_141443f50_owner layout");
-static_assert(offsetof(Struct_141443f50_owner, callback) == 0x23028, "holder offset");
 
 // Clear: empties the buffer (length and first character); src: GUESS (confidence: medium) (both writes always come together before the append)
 static __forceinline void Clear(Struct_141443f50_text* buffer) {
@@ -42,8 +36,8 @@ static __forceinline void Clear(Struct_141443f50_text* buffer) {
 // FixedString::Append: adds a text up to its terminator; src: GUESS (confidence: high) (the messages name the class FixedString)
 extern "C" void FixedString_Append_28a50(Struct_141443f50_text* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */);  // 141328a50
 
-extern "C" void sub_141443f50(Struct_141443f50_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_141443f50_holder* holder = owner->callback;
+extern "C" void sub_141443f50(bnet__Request* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
+    Struct_141443f50_holder* holder = (Struct_141443f50_holder *)owner->callback;
     if (holder->text.length != 0)
         return;
     Struct_141443f50_text* buffer = &holder->text;

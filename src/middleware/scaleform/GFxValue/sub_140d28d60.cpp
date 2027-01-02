@@ -49,15 +49,6 @@ struct Struct_RegClassLast_namePtr {
 }
 
 namespace {
-// Struct_140d28d60_fn: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d28d60_fn {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d28d60_fn) == 0x28, "Struct_140d28d60_fn layout");
-}
-
-namespace {
 // Struct_140d28d60_gFinal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d28d60_gFinal {
     unsigned char _pad_0[0x10];
@@ -341,9 +332,9 @@ extern "C" void sub_140d28d60(GASGlobalContext* self /* src: GUESS (medium) */, 
     void* mem4 = (*(AllocFn*)((char*)*heap + 0x50))(heap, 0xA8, 0);
     funcProto = mem4 ? GASFunctionProto_ctor((char*)mem4, (long long**)&regCtx, prototype, &functionCtor, 1) : nullptr;
 
-    char* fn1Target = (char*)((Struct_140d28d60_fn*)objectCtor.fn)->objectInterface;
+    char* fn1Target = (char*)&((GASObject*)objectCtor.fn)->objectInterfaceVtable;
     (*(Init68Fn1*)(*(char**)fn1Target + 0x68))(fn1Target, &regCtx, funcProto);
-    char* fn2Target = (char*)((Struct_140d28d60_fn*)functionCtor.fn)->objectInterface;
+    char* fn2Target = (char*)&((GASObject*)functionCtor.fn)->objectInterfaceVtable;
     (*(Init68Fn1*)(*(char**)fn2Target + 0x68))(fn2Target, &regCtx, funcProto);
 
     regKey = 1;

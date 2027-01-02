@@ -4,6 +4,8 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BSGraphics__Renderer.h"
+#include "types/BSGraphics__RendererData.h"
+#include "engine_views.h"
 #include "public_slots.h"
 #include "d3d11_slots.h"
 #include <windows.h>
@@ -242,15 +244,6 @@ struct Opaque_14100bac0_buf2;
 extern "C" unsigned int DAT_14369a278;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 // 140cde250
-namespace {
-// Struct_14100d7e0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14100d7e0_result {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14100d7e0_result) == 0x10, "Struct_14100d7e0_result layout");
-}
 struct Opaque_14100d7e0_context;
 namespace {
 struct Blob {
@@ -259,14 +252,6 @@ struct Blob {
     long long c;
     long long d;
 };
-}
-namespace {
-// Struct_14100e6d0_DAT_143330198: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14100e6d0_DAT_143330198 {
-    unsigned char _pad_0[0x18];
-    char* swapChain;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14100e6d0_DAT_143330198) == 0x20, "Struct_14100e6d0_DAT_143330198 layout");
 }
 namespace {
 // Struct_14100e6d0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -935,7 +920,7 @@ void* BSGraphics__Renderer::CreateIndexBuffer_0d7e0(int scale /* src: GUESS (low
     Opaque_14100d7e0_context* ctx = context;  // src: GUESS (low) copy passed by address to the callee
     blob.b = 0;
     blob.d = 0;
-    Struct_14100d7e0_result* result = (Struct_14100d7e0_result*)MemoryManager::Instance().Allocate(0x10u, 0, 0);  // src: GUESS (medium) allocated 0x10-byte object
+    CountedObject* result = (CountedObject*)MemoryManager::Instance().Allocate(0x10u, 0, 0);  // src: GUESS (medium) allocated 0x10-byte object
     char* target = (char*)self->device;  // src: GUESS (low) object whose vtable is dispatched
     ((void (*)(void*, void*, void*, void*))(*(ID3D11Device_vtbl**)target)->CreateBuffer)(target, &blob, &ctx, result);
     result->refCount = 1;
@@ -954,7 +939,7 @@ __int64 BSGraphics__Renderer::SaveRenderTargetToFile(ptrdiff_t index /* src: GUE
         result = (Opaque_14100e6d0_result*)renderTarget;
     } else {
         // index 0: fetch the manager and ask its virtual getter for the target
-        Struct_14100e6d0_manager* manager = (Struct_14100e6d0_manager*)((Struct_14100e6d0_DAT_143330198*)BSGraphics_pCurrentRenderWindow)->swapChain;  // src: GUESS (medium)
+        Struct_14100e6d0_manager* manager = (Struct_14100e6d0_manager*)((BSGraphics__RendererWindow*)BSGraphics_pCurrentRenderWindow)->swapChain;  // src: GUESS (medium)
         Struct_14100e6d0_vtbl* vtbl = (Struct_14100e6d0_vtbl*)manager->unk00;  // src: GUESS (medium)
         (*(void (**)(void*, long long, void*, void**))vtbl->unk48)(manager, index, desc_141a74388, (void**)&result);
         renderTarget = result;

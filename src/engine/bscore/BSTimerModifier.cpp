@@ -1,6 +1,7 @@
 // BSTimerModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTimerModifier.h
 #include "types/hkMemoryRouter.h"
+#include "types/hkbEventPayload.h"
 #include "types/hkMemoryAllocator.h"
 #include <windows.h>
 #include "types/BSTimerModifier.h"
@@ -42,10 +43,6 @@ struct Struct_140bbbd30_owner {
 };
 static_assert(sizeof(Struct_140bbbd30_owner) == 0x28, "Struct_140bbbd30_owner layout");
 }
-
-// Opaque_140bbbf00_held: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140bbbf00_held;
-
 
 namespace {
 // Struct_140bbbcd0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -198,7 +195,7 @@ void BSTimerModifier::Update(void** ctx /* src: GUESS (low) */, float dt /* src:
 // sub_140bbbf00: release a1+0x60 object, reset slot, run sub_140ad1a70, then flag-driven dispose / TLS vtable dispatch
 BSTimerModifier* BSTimerModifier::DeletingDtor(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140bbbf00);
-    Opaque_140bbbf00_held* held = (Opaque_140bbbf00_held*)this->alarmEventPayload;  // src: GUESS (medium) object owned at +0x60
+    hkbEventPayload* held = (hkbEventPayload*)this->alarmEventPayload;  // src: GUESS (medium) object owned at +0x60
     if (held)
         hkReferencedObject_RemoveReference((hkReferencedObject*)held);
     this->alarmEventPayload = 0;

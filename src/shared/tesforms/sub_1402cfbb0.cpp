@@ -1,5 +1,6 @@
 // name: TESObjectCELL::QueueRefModelsForLoad  // src: GUESS (confidence: low) (walks a 16-byte live-entry table, refs each, queues models via FindOrCreateQueuedModel)
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
 #include "types/Actor.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
@@ -44,17 +45,6 @@ static_assert(sizeof(Struct_1402cfbb0_entry) == 0x48, "Struct_1402cfbb0_entry la
 }
 
 namespace {
-// Struct_1402cfbb0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402cfbb0_container {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    long long table;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402cfbb0_container) == 0x28, "Struct_1402cfbb0_container layout");
-}
-
-namespace {
 // Struct_1402cfbb0_ctxData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cfbb0_ctxData {
     void* unk00;                        // 00
@@ -88,11 +78,11 @@ struct Hold {
 };
 }
 
-extern "C" long long sub_1402cfbb0(Struct_1402cfbb0_container* container /* src: GUESS (low) */, s64* ctx /* src: GUESS (low) */) {
+extern "C" long long sub_1402cfbb0(clib::BSTScatterTableBody* container /* src: GUESS (low) */, s64* ctx /* src: GUESS (low) */) {
     s64* ctxPtr = ctx;  // src: GUESS (low)
     long long* cursor = 0;  // src: GUESS (medium)
     unsigned long long end = 0;  // src: GUESS (medium)
-    long long table = container->table;  // src: GUESS (medium)
+    long long table = (long long)container->entries;  // src: GUESS (medium)
     long long* tableEnd;  // src: GUESS (medium)
     if (table) {
         end = table + 0x10ull * container->capacity;

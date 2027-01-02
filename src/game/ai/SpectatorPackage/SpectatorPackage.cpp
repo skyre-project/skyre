@@ -1,6 +1,8 @@
 // SpectatorPackage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SpectatorPackage.h
 #include "types/NiNode.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/NiAVObject.h"
 #include "ref_release.h"
 #include "types/Struct_1407c0990.h"
@@ -51,15 +53,6 @@ struct Struct_1407c2210_entry {
 static_assert(sizeof(Struct_1407c2210_entry) == 0x38, "Struct_1407c2210_entry layout");
 }
 
-namespace {
-// Struct_1407c1890_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407c1890_refA {
-    unsigned char _pad_0[0x20];
-    NiAVObject* handleRefObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407c1890_refA) == 0x30, "Struct_1407c1890_refA layout");
-}
 extern "C" char vtbl_141936e20[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" float DAT_14331c458, DAT_14331c45c, DAT_14331c460;
@@ -242,8 +235,8 @@ void SpectatorPackage::RemoveActorAsThreatSourceOrTarget(char* target /* src: GU
             unsigned handleB = entry[1];  // src: GUESS (medium)
             refB.p = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleB, &refB.p);
-            Struct_1407c1890_refA* refBPtr = (Struct_1407c1890_refA*)refB.p;  // src: GUESS (medium)
-            Struct_1407c1890_refA* refAPtr = (Struct_1407c1890_refA*)refA;  // src: GUESS (medium)
+            TESObjectREFR* refBPtr = (TESObjectREFR*)refB.p;  // src: GUESS (medium)
+            TESObjectREFR* refAPtr = (TESObjectREFR*)refA;  // src: GUESS (medium)
             if (refA == target || refB.p == target) {
                 int shift = 1;  // src: GUESS (medium) number of trailing entries moved
                 if (entries->formFlags - (int)index == 1)
@@ -255,13 +248,13 @@ void SpectatorPackage::RemoveActorAsThreatSourceOrTarget(char* target /* src: GU
                 --index;
             }
             if (refBPtr) {
-                if (((_InterlockedExchangeAdd((volatile long*)&refBPtr->refCount, -1) - 1) & 0x3FF) == 0)
-                    ((NiRefObject*)&refBPtr->handleRefObject)->DeleteThis();
-                refAPtr = (Struct_1407c1890_refA*)refA;
+                if (((_InterlockedExchangeAdd((volatile long*)&refBPtr->_refCount, -1) - 1) & 0x3FF) == 0)
+                    ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refBPtr))->DeleteThis();
+                refAPtr = (TESObjectREFR*)refA;
             }
             if (refAPtr) {
-                if (((_InterlockedExchangeAdd((volatile long*)&refAPtr->refCount, -1) - 1) & 0x3FF) == 0)
-                    ((NiRefObject*)&refAPtr->handleRefObject)->DeleteThis();
+                if (((_InterlockedExchangeAdd((volatile long*)&refAPtr->_refCount, -1) - 1) & 0x3FF) == 0)
+                    ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refAPtr))->DeleteThis();
             }
             ++index;
         } while ((int)index < count);

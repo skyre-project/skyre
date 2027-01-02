@@ -123,18 +123,9 @@ static_assert(sizeof(Struct_140879280_subObj) == 0x20, "Struct_140879280_subObj 
 }
 
 namespace {
-// Struct_1408893a0_tlsCtx_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408893a0_tlsCtx::unk00; class not known)
-struct Struct_1408893a0_tlsCtx_unk00 {
-    unsigned char _pad_0[0x94];
-    unsigned char unk94;  // 94
-};
-static_assert(sizeof(Struct_1408893a0_tlsCtx_unk00) == 0x95, "Struct_1408893a0_tlsCtx_unk00 layout");
-}
-
-namespace {
 // Struct_1408893a0_tlsCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408893a0_tlsCtx {
-    Struct_1408893a0_tlsCtx_unk00* currentThread;  // 00  src: GUESS (medium)
+    CombatBehaviorThread* currentThread;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408893a0_tlsCtx) == 0x8, "Struct_1408893a0_tlsCtx layout");
 }
@@ -167,39 +158,12 @@ static_assert(sizeof(Struct_1408a7440_ctx) == 0x160, "Struct_1408a7440_ctx layou
 }
 
 namespace {
-// Struct_1408a7440_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408a7440_tlsBlock {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408a7440_ctx* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408a7440_tlsBlock) == 0x6A8, "Struct_1408a7440_tlsBlock layout");
-}
-
-namespace {
 // Struct_1408b0710_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b0710_manager {
     unsigned char _pad_0[0x158];
     CombatBehaviorController* sceneRoot;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b0710_manager) == 0x160, "Struct_1408b0710_manager layout");
-}
-
-namespace {
-// Struct_1408b0710_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408b0710_tlsBase {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408b0710_manager* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408b0710_tlsBase) == 0x6A8, "Struct_1408b0710_tlsBase layout");
-}
-
-namespace {
-// Struct_1408cf370_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408cf370_blk {
-    unsigned char _pad_0[0x6A0];
-    void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408cf370_blk) == 0x6A8, "Struct_1408cf370_blk layout");
 }
 
 namespace {
@@ -745,8 +709,8 @@ void CombatBehaviorTreeNodeObject::Enter_ValueChildSelector(char* apThread /* na
     // Per-thread context lives in the TLS block at slot +0x6a0.
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high)
     Struct_1408893a0_tlsCtx* slot = (Struct_1408893a0_tlsCtx*)&tlsBase->currentThread;  // src: GUESS (high)
-    unsigned int matchIndex = ValueChildSelector_SelectChild(namePtr + 1, ((CombatBehaviorThread*)slot->currentThread)->currentNode, 0xFFFFFFFFu);  // src: GUESS (medium)
-    CombatBehaviorThread* threadCtx = (CombatBehaviorThread*)slot->currentThread;  // src: GUESS (medium)
+    unsigned int matchIndex = ValueChildSelector_SelectChild(namePtr + 1, slot->currentThread->currentNode, 0xFFFFFFFFu);  // src: GUESS (medium)
+    CombatBehaviorThread* threadCtx = slot->currentThread;  // src: GUESS (medium)
     if (matchIndex != 0xFFFFFFFFu) {
         CombatBehaviorThread_Descend((char*)threadCtx, (char*)(uintptr_t)matchIndex);
         return;
@@ -1021,7 +985,7 @@ void CombatBehaviorTreeNodeObject::Enter_ConditionalChildSelector(char* apThread
     ByteBuffer_ReserveAdvance((void**)apThread, (clib::CombatBehaviorStack__ObjectPtr*)&reserveOut, 1);
     char* state = *(char**)apThread + ((CombatBehaviorThread*)apThread)->stackPos;  // src: GUESS (medium) this state slot in the tree buffer
     Struct_1408893a0_tlsCtx* tlsCtx = (Struct_1408893a0_tlsCtx*)&tls_currentThread;  // src: GUESS (medium) thread context pointer
-    int childIndex = ConditionalChildSelector_SelectChild(state + 1, (char *)((CombatBehaviorThread*)tlsCtx->currentThread)->currentNode, -1);  // src: GUESS (medium) child lookup result
+    int childIndex = ConditionalChildSelector_SelectChild(state + 1, (char *)tlsCtx->currentThread->currentNode, -1);  // src: GUESS (medium) child lookup result
     if (childIndex != -1) {
         ((void (*)(char* ctx /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */))CombatBehaviorThread_Descend)((char*)tlsCtx->currentThread, childIndex);
         return;
@@ -1044,8 +1008,8 @@ void CombatBehaviorTreeNodeObject::Enter_RandomValueChildSelector(void** owner /
     ((Struct_140889430_owner*)((char*)owner[0] + slot.off))->unk04 = 0;
     Struct_140889430_base* base = (Struct_140889430_base*)((char*)owner[0] + ((CombatBehaviorThread*)owner)->stackPos);  // src: GUESS (medium)
     Struct_1408893a0_tlsCtx* tls = (Struct_1408893a0_tlsCtx*)(((char**)__readgsqword(0x58))[(g_tls_index)] + 0x6a0);  // src: GUESS (medium)
-    unsigned int idx = CombatBehaviorTreeNode_SelectWeightedChild(&base->childSelector, ((CombatBehaviorThread*)tls->currentThread)->currentNode, 0xFFFFFFFFu);  // src: GUESS (low)
-    CombatBehaviorThread* thread = (CombatBehaviorThread*)tls->currentThread;  // src: GUESS (low)
+    unsigned int idx = CombatBehaviorTreeNode_SelectWeightedChild(&base->childSelector, tls->currentThread->currentNode, 0xFFFFFFFFu);  // src: GUESS (low)
+    CombatBehaviorThread* thread = tls->currentThread;  // src: GUESS (low)
     if (idx != 0xFFFFFFFFu)
         return CombatBehaviorThread_Descend((char*)thread, (char*)(unsigned long long)idx);
     CombatBehaviorThread_SetStatus((char*)thread, (char*)1);
@@ -1493,8 +1457,8 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorHide(void** apThread /* n
     cmdDst->timerStart = AITimer_fTimer;
     cmdDst->unk0C = 0x3f800000;
 
-    Struct_1408a7440_tlsBlock* tlsBlock /* src: GUESS (low) */ = (Struct_1408a7440_tlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_1408a7440_ctx* ctx = tlsBlock->currentThread;  // src: GUESS (low) per-thread AI context
+    ModuleTlsBlock* tlsBlock /* src: GUESS (low) */ = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
+    Struct_1408a7440_ctx* ctx = (Struct_1408a7440_ctx *)tlsBlock->currentThread;  // src: GUESS (low) per-thread AI context
     CombatController* aiState /* src: GUESS (low) */ = (CombatController*)ctx->controller->unk20;  // src: GUESS (confidence: low) (read off the code: member Struct_1408a7440_ctx_unk158::unk20 (char*, 8 bytes at +0x20))
 
     char* target;  // src: GUESS (medium) move target object
@@ -1515,7 +1479,7 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorHide(void** apThread /* n
     if (handle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp.h, &guard.p);
         target = guard.p;
-        ctx = tlsBlock->currentThread;
+        ctx = (Struct_1408a7440_ctx *)tlsBlock->currentThread;
     }
     guard.p2 = target;
 
@@ -1528,7 +1492,7 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorHide(void** apThread /* n
         p_item = (Struct_1408893a0_tlsCtx*)((char*)base_ptr->currentThread + itemOffset);
     }
 
-    if (p_item->currentThread && (p_item->currentThread->unk94 & 1) != 0) {
+    if (p_item->currentThread && (p_item->currentThread->stackFrames.local[124] & 1) != 0) {
         CombatController* arg = (CombatController*)ctx->controller->unk20;  // src: GUESS (low) AI state argument
         CombatController_ForceStance((char*)arg, 1);
     }
@@ -1814,8 +1778,8 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorTakeoff(void* apThread /*
     void* outRefs[4];  // src: GUESS (low)
     ByteBuffer_ReserveAdvance((void**)apThread, (clib::CombatBehaviorStack__ObjectPtr*)outRefs, 1);  // src: GUESS (low)
     unsigned idx = (g_tls_index);
-    Struct_1408b0710_tlsBase* tlsBase = (Struct_1408b0710_tlsBase*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (low)
-    Struct_1408b0710_manager* manager = tlsBase->currentThread;  // src: GUESS (low)
+    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (low)
+    Struct_1408b0710_manager* manager = (Struct_1408b0710_manager *)tlsBase->currentThread;  // src: GUESS (low)
     CombatBehaviorController* sceneRoot = manager->sceneRoot;  // src: GUESS (low)
     CombatController* node = sceneRoot->combatController;  // src: GUESS (low)
     char* queryPtr;  // src: GUESS (low)
@@ -2152,7 +2116,7 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorForceFail(void** apThread
     void* out[3];  // src: GUESS (low) scratch buffer filled by sub_14055f110
     ByteBuffer_ReserveAdvance(apThread, (clib::CombatBehaviorStack__ObjectPtr*)out, 1);
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block array
-    Struct_1408cf370_blk* blk = (Struct_1408cf370_blk*)tls[(g_tls_index)];  // src: GUESS (medium) per-thread slot block
+    ModuleTlsBlock* blk = tls[(g_tls_index)];  // src: GUESS (medium) per-thread slot block
     Opaque_1408cf370_thread* thread = (Opaque_1408cf370_thread*)blk->currentThread;  // src: GUESS (medium) CombatBehaviorThread instance
     ((void (*)(char* a /* src: GUESS (low) */, char* b /* src: GUESS (low) */))CombatBehaviorThread_SetStatus)((char*)thread, (char*)1);
     return CombatBehaviorThread_Ascend((char*)thread);

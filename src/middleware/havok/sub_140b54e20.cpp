@@ -7,6 +7,10 @@
 // scrap array, add the agents (sub_140c04200), run the added callbacks and leave the world,
 // flushing pending work when the nesting count returns to zero.
 #include "types/hkMemoryAllocator.h"
+#include "types/_nested.h"
+#include "types/hkpRigidBody.h"
+#include "types/hkpCollisionFilter.h"
+#include "types/hkpCollidableCollidableFilter.h"
 #include "types/hkpBroadPhase.h"
 #include "types/hkpSimulationIsland.h"
 #include "types/hkpWorld.h"
@@ -42,68 +46,6 @@ struct Struct_140b54e20_data_el {
 };
 }
 
-namespace {
-// Struct_140b54e20_e_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b54e20_e_2 {
-    unsigned char _pad_0[0x44];
-    unsigned char broadPhaseHandle[0x12C];         // 44  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char motionState[0x8];          // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b54e20_e_2) == 0x178, "Struct_140b54e20_e_2 layout");
-}
-
-namespace {
-// Struct_140b54e20_x: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b54e20_x {
-    unsigned char _pad_0[0x10];
-    unsigned char collidableFilter[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b54e20_x) == 0x18, "Struct_140b54e20_x layout");
-}
-
-namespace {
-// Struct_140b54e20_e: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkpEntity, field names from there)
-struct Struct_140b54e20_e {
-    unsigned char _pad_0[0x10];
-    char* world;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    char* shape;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x8];
-    long long transform;  // 30  src: GUESS (medium)
-    unsigned char _pad_38[0x18];
-    int unk50;  // 50
-    unsigned char _pad_54[0xC];
-    int unk60;  // 60
-    unsigned char _pad_64[0xD8];
-    int uid;  // 13C
-    unsigned char _pad_140[0x22];
-    unsigned short unk162;              // 162
-    unsigned short unk164;              // 164
-    unsigned char _pad_166[0x2];
-};
-static_assert(sizeof(Struct_140b54e20_e) == 0x168, "Struct_140b54e20_e layout");
-}
-
-namespace {
-// Struct_140b54e20_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b54e20_arr {
-    char* entries;                        // 00  src: GUESS (medium)
-    int count;                          // 08  src: GUESS (medium)
-    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b54e20_arr) == 0x10, "Struct_140b54e20_arr layout");
-}
-
-namespace {
-// Struct_140b54e20_hv: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b54e20_hv {
-    unsigned char _pad_0[0x60];
-    unsigned char entities[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpSimulationIsland)
-    int entityCount;                          // 68  src: GUESS (medium)
-    unsigned int entityCapacity;                 // 6C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b54e20_hv) == 0x70, "Struct_140b54e20_hv layout");
-}
 extern "C" char* DAT_1420bce00;
 extern "C" unsigned DAT_14325a8e0;
 extern "C" char str_1419f5118[];
@@ -191,9 +133,9 @@ extern "C" void sub_140b54e20(hkpWorld* self, long long* ents, int n, int mode) 
     bool anyOther = false;
     hkpSimulationIsland* node = 0;
     if ((char)self->wantSimulationIslands == 0) {
-        Struct_140b54e20_hv* hv = (Struct_140b54e20_hv*)*(char**)self->activeSimulationIslands.data;
-        int cap = hv->entityCapacity & 0x3fffffff;
-        int need = hv->entityCount + n;
+        hkpSimulationIsland* hv = (hkpSimulationIsland*)*(char**)self->activeSimulationIslands.data;
+        int cap = hv->entities.unk0C & 0x3fffffff;
+        int need = hv->entities.unk08 + n;
         if (cap < need) {
             int dbl = cap * 2;
             if (need < dbl) need = dbl;
@@ -219,24 +161,24 @@ extern "C" void sub_140b54e20(hkpWorld* self, long long* ents, int n, int mode) 
     long long* ep = ents;
     long long cnt = n;
     do {
-        Struct_140b54e20_e* e = (Struct_140b54e20_e*)*ep;
+        hkpRigidBody* e = (hkpRigidBody*)*ep;
         *(int*)&self->lastEntityUID += 1;
         e->uid = self->lastEntityUID;
         hkReferencedObject_AddReference(e);
-        if (e->transform == 0) e->transform = (*(long long (**)(void*))(*(char**)e + 0x28))(e);
-        sub_140c02fc0(0.0f, 0.0f, ((Struct_140b54e20_e_2*)e)->motionState);
-        *(unsigned*)&e->unk162 = 0;
-        e->world = (char*)self;
+        if (e->collidable.motion == 0) e->collidable.motion = (void *)(*(long long (**)(void*))(*(char**)e + 0x28))(e);
+        sub_140c02fc0(0.0f, 0.0f, &e->motion.motionState);
+        *(unsigned*)&e->motion.deactivationNumInactiveFrames = 0;
+        e->world = (hkpWorld *)(char*)self;
         unsigned solverCount = (unsigned char)(char)self->dynamicsStepInfo.solverInfo.deactivationIntegrateCounter;
         unsigned b1 = (unsigned char)((char*)e)[0x161];
         unsigned f5 = (unsigned char)(char)self->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[0];
         unsigned f6 = (unsigned char)(char)self->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[1];
         if ((solverCount & 3) < (b1 & 3)) f5 = ~f5;
         if ((int)solverCount < (int)b1) f6 = ~f6;
-        e->unk162 &= 0x3fff;
-        e->unk164 &= 0x3fff;
-        e->unk162 |= (unsigned short)(f5 << 0xe);
-        e->unk164 |= (unsigned short)(f6 << 0xe);
+        e->motion.deactivationNumInactiveFrames[0] &= 0x3fff;
+        e->motion.deactivationNumInactiveFrames[1] &= 0x3fff;
+        e->motion.deactivationNumInactiveFrames[0] |= (unsigned short)(f5 << 0xe);
+        e->motion.deactivationNumInactiveFrames[1] |= (unsigned short)(f6 << 0xe);
         hkpSimulationIsland* tgt;
         if (((char*)e)[0x160] == 5) {
             tgt = self->fixedIsland;
@@ -245,15 +187,15 @@ extern "C" void sub_140b54e20(hkpWorld* self, long long* ents, int n, int mode) 
             tgt = node;
         }
         hkpSimulationIsland_internalAddEntity(tgt, e);
-        char* owner = e->shape;
-        e->unk50 = 1;
-        e->unk60 = 0;
+        char* owner = (char *)e->collidable.shape;
+        e->collidable.boundingVolumeData.min[0] = 1;
+        e->collidable.boundingVolumeData.max[0] = 0;
         if (owner) {
             long long idx = aabbs.size;
             aabbs.size = (int)idx + 1;
-            char* o2 = e->shape;
-            (*(void (**)(void*, void*, float, void*))(*(char**)o2 + 0x38))(o2, (void*)e->transform, cull, (char*)&((Struct_140b54e20_data_el*)aabbs.data)[idx]);
-            ((char**)handles.data)[handles.size] = (char*)((Struct_140b54e20_e_2*)e)->broadPhaseHandle;
+            char* o2 = (char *)e->collidable.shape;
+            (*(void (**)(void*, void*, float, void*))(*(char**)o2 + 0x38))(o2, (void*)e->collidable.motion, cull, (char*)&((Struct_140b54e20_data_el*)aabbs.data)[idx]);
+            ((char**)handles.data)[handles.size] = (char*)&e->collidable.broadPhaseHandle;
             handles.size++;
             hkpEntity_setCachedShapeData(e, self, owner);
         }
@@ -263,11 +205,11 @@ extern "C" void sub_140b54e20(hkpWorld* self, long long* ents, int n, int mode) 
     if ((char)self->wantSimulationIslands != 0) {
         if (anyOther) {
             node->splitCheckFrameCounter = (*(char**)(node->entities.unk00))[0x13c];
-            Struct_140b54e20_arr* arr = (Struct_140b54e20_arr*)&self->activeSimulationIslands;
-            if (mode != 1) arr = (Struct_140b54e20_arr*)&self->inactiveSimulationIslands;
-            if (arr->count == (int)(arr->capacityAndFlags & 0x3fffffff)) hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);
-            ((char**)arr->entries)[arr->count] = (char*)node;
-            arr->count += 1;
+            clib::hkArray* arr = (clib::hkArray*)&self->activeSimulationIslands;
+            if (mode != 1) arr = (clib::hkArray*)&self->inactiveSimulationIslands;
+            if (arr->size == (int)(arr->capacityAndFlags & 0x3fffffff)) hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);
+            ((char**)arr->data)[arr->size] = (char*)node;
+            arr->size += 1;
         } else {
             ((void (*)(void*, int))(*(hkpSimulationIsland_vtbl**)node)->__vecDelDtor)(node, 1);
         }
@@ -277,8 +219,8 @@ extern "C" void sub_140b54e20(hkpWorld* self, long long* ents, int n, int mode) 
     hkpBroadPhase* bp = self->broadPhase;
     bp->addObjectBatch(&handles, &aabbs, &scrap);
     Zone(str_StCreateAgents);
-    Struct_140b54e20_x* x = (Struct_140b54e20_x*)self->collisionFilter;
-    hkpTypedBroadPhaseDispatcher_addPairs(self->broadPhaseDispatcher, scrap.data, scrap.size, x ? (char*)&x->collidableFilter : 0);
+    hkpCollisionFilter* x = self->collisionFilter;
+    hkpTypedBroadPhaseDispatcher_addPairs(self->broadPhaseDispatcher, scrap.data, scrap.size, x ? (char*)&static_cast<hkpCollidableCollidableFilter&>(*x) : 0);
     Zone(str_StAddedCb);
     long long* q = ents;
     long long k = n;

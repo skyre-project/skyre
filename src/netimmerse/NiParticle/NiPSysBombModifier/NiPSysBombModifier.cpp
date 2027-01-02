@@ -2,6 +2,7 @@
 // Layout: types/NiPSysBombModifier.h
 #include "mem_context.h"
 #include "types/NiCloningProcess.h"
+#include "types/_nested.h"
 #include "types/NiParticleInfo.h"
 #include "types/NiParticleSystem.h"
 #include "ni_stream_binary.h"
@@ -116,16 +117,6 @@ struct TagGuard {
     ~TagGuard() { *slot = old; }
 };
 }
-namespace {
-// Struct_140fa7930_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fa7930_p {
-    unsigned char _pad_0[0x44];
-    unsigned char unk44[0x8];           // 44  src: SHAPE (embedded object: address only)
-    unsigned char unk4C[0x4];           // 4C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140fa7930_p) == 0x50, "Struct_140fa7930_p layout");
-}
-
 // sub_140fa6b80  name: NiPSysBombModifier::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a61d98 (RTTI NiPSysBombModifier) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // NiPSysBombModifier::CreateClone
 NiObject* NiPSysBombModifier::CreateClone(void* cloning__p /* src: GUESS (low) */) {
@@ -484,17 +475,17 @@ NiPSysBombModifier* NiPSysBombModifier::CreateObject() {
 NiPSysBombModifier* NiPSysBombModifier::Create() {
     SKD_FN(140fa7930);
     TagGuard g((unsigned*)&tls_memContext);
-    Struct_140fa7930_p* p = (Struct_140fa7930_p*)MemoryManager::Instance().Allocate(0x58, 0, 0);
+    NiPSysBombModifier* p = (NiPSysBombModifier*)MemoryManager::Instance().Allocate(0x58, 0, 0);
     if (p) {
         ((NiPSysModifier * (*)(NiPSysModifier * self)) NiPSysModifier_ctor_a12b0)((NiPSysModifier*)p);
         *(void**)p = NiPSysBombModifier_vftable;
-        ((NiPSysBombModifier*)p)->bombObj = nullptr;
-        ((NiPSysBombModifier*)p)->bombAxis.x = g_BSCubeMapCamera_SetFace_float;  // src: GUESS (confidence: medium) (read off the code: member NiPSysBombModifier)
-        ((NiPSysBombModifier*)p)->bombAxis.y = g_BSCubeMapCamera_SetFace_float_2;
-        ((NiPSysBombModifier*)p)->bombAxis.z = g_BSCubeMapCamera_SetFace_float_3;
-        *(unsigned long long*)p->unk44 = 0;
-        *(unsigned long long*)p->unk4C = 0;
-        return (NiPSysBombModifier*)p;
+        p->bombObj = nullptr;
+        p->bombAxis.x = g_BSCubeMapCamera_SetFace_float;  // src: GUESS (confidence: medium) (read off the code: member NiPSysBombModifier)
+        p->bombAxis.y = g_BSCubeMapCamera_SetFace_float_2;
+        p->bombAxis.z = g_BSCubeMapCamera_SetFace_float_3;
+        *(unsigned long long*)&p->decay = 0;
+        *(unsigned long long*)&p->decayType = 0;
+        return p;
     }
     return nullptr;
 }

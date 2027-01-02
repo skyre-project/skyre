@@ -1,22 +1,13 @@
 // name: `anonymous namespace'::hkpTiltPreventAction::applyAction  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of hkpAction; the LE vtable of the class has the same number of slots and this function there; 8 of 9 other sourced functions in this slot have the name; CommonLib: ApplyAction)
 // sub_1403fa010 -- rigid-body orientation fixup: from the quaternion at body+0x1e0 (body = *(a1+0x30)) build a
 #include "types/hkpMotion.h"
+#include "types/hkpEntity.h"
 #include <math.h>
 // rotated vector; when it is far off-axis (|x| > 0.71 or z < 0) rebuild it with a 500-unit axis kick (sign by x),
 // store it and push it through the motion object at body+0x150 (vfunc +0xa8) after sub_140b4aff0.
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
 extern "C" float DAT_14209e030;
-
-namespace {
-// Struct_1403fa010_body: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpEntity, field names from there)
-struct Struct_1403fa010_body {
-    unsigned char _pad_0[0x150];
-    unsigned char motion[0x90];         // 150  src: SHAPE (embedded object: address only)
-    unsigned char rotation[0x8];          // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403fa010_body) == 0x1E8, "Struct_1403fa010_body layout");
-}
 
 namespace {
 // Struct_1403fa010_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -30,10 +21,10 @@ static_assert(sizeof(Struct_1403fa010_self) == 0x38, "Struct_1403fa010_self layo
 extern "C" void hkpEntity_Activate(void* body);  // 140b4aff0
 
 extern "C" void sub_1403fa010(Struct_1403fa010_self* self /* src: GUESS (medium) */) {
-    Struct_1403fa010_body* body = (Struct_1403fa010_body*)self->body;  // src: GUESS (medium) (object at self+0x30, per header comment)
+    hkpEntity* body = (hkpEntity*)self->body;  // src: GUESS (medium) (object at self+0x30, per header comment)
     const __m128 axisMask = _mm_set_ps(0.0f, 1.0f, 0.0f, 0.0f);  // src: GUESS (low) (lane mask with y = 1)
     const __m128 halfNeg = _mm_set1_ps(-0.5f);  // src: GUESS (low) (constant -0.5 broadcast)
-    __m128 quat = _mm_loadu_ps((const float*)&body->rotation);  // src: GUESS (high) (quaternion loaded from body+0x1e0)
+    __m128 quat = _mm_loadu_ps((const float*)&body->motion.motionState.sweptTransform.rotation1);  // src: GUESS (high) (quaternion loaded from body+0x1e0)
     __m128 scaledQuat = _mm_mul_ps(quat, axisMask);  // src: GUESS (medium) (quaternion masked to y lane)
     __m128 quatW = _mm_shuffle_ps(quat, quat, 0xFF);  // src: GUESS (medium) (w component broadcast)
     __m128 quatShufA = _mm_shuffle_ps(quat, quat, 0xD2);  // src: GUESS (low) (permuted quaternion)

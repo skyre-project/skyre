@@ -1,6 +1,8 @@
 // CombatBehaviorOrbit: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorOrbit.h
 #include "types/CombatBehaviorOrbit.h"
+#include "tls_block.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/CombatThreadContext.h"
 #include "types/CombatController.h"
 #include "types/CombatPathT.h"
@@ -20,31 +22,12 @@ struct Actor;
 struct CombatPathT;
 struct TESObjectREFR;
 namespace {
-struct Struct_1408aa590_aiCtx;
-}
-namespace {
 // Struct_1408aa590_aiCtx_unk158: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408aa590_aiCtx::unk158; class not known)
 struct Struct_1408aa590_aiCtx_unk158 {
     unsigned char _pad_0[0x20];
     char* unk20;  // 20
 };
 static_assert(sizeof(Struct_1408aa590_aiCtx_unk158) == 0x28, "Struct_1408aa590_aiCtx_unk158 layout");
-}
-namespace {
-// Struct_1408aa590_aiCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408aa590_aiCtx {
-    unsigned char _pad_0[0x158];
-    Struct_1408aa590_aiCtx_unk158* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408aa590_aiCtx) == 0x160, "Struct_1408aa590_aiCtx layout");
-}
-namespace {
-// Struct_1408aa590_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408aa590_threadCtx {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408aa590_aiCtx* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408aa590_threadCtx) == 0x6A8, "Struct_1408aa590_threadCtx layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" unsigned int* TESObjectREFR_GetWorldLocation(TESObjectREFR* self, void* out);  // 1402f0b70
@@ -80,31 +63,12 @@ struct Struct_1408aa760_unk158 {
 static_assert(sizeof(Struct_1408aa760_unk158) == 0x28, "Struct_1408aa760_unk158 layout");
 }
 namespace {
-struct Struct_1408aa760_manager;
-}
-namespace {
-// Struct_1408aa760_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408aa760_manager {
-    unsigned char _pad_0[0x158];
-    Struct_1408aa760_unk158* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408aa760_manager) == 0x160, "Struct_1408aa760_manager layout");
-}
-namespace {
 // Struct_1408aa760_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408aa760_owner {
     unsigned char _pad_0[0x14];
     unsigned int state;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aa760_owner) == 0x18, "Struct_1408aa760_owner layout");
-}
-namespace {
-// Struct_1408aa760_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408aa760_tls {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408aa760_manager* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408aa760_tls) == 0x6A8, "Struct_1408aa760_tls layout");
 }
 extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
 extern "C" void CombatPath_Update(void* s);  // 1408d8da0
@@ -165,9 +129,9 @@ void CombatBehaviorOrbit::Enter() {
     char outBuf[40];  // src: GUESS (low)
 
     char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    Struct_1408aa590_threadCtx* threadCtx = (Struct_1408aa590_threadCtx*)*(char**)(tlsBase + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    Struct_1408aa590_aiCtx* aiCtx = threadCtx->currentThread;  // src: GUESS (low)
-    CombatController* ctxData = (CombatController*)aiCtx->behaviorController->unk20;  // src: GUESS (low)
+    ModuleTlsBlock* threadCtx = (ModuleTlsBlock*)*(char**)(tlsBase + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
+    CombatBehaviorThread* aiCtx = (CombatBehaviorThread *)threadCtx->currentThread;  // src: GUESS (low)
+    CombatController* ctxData = (CombatController*)((Struct_1408aa590_aiCtx_unk158 *)aiCtx->controller)->unk20;  // src: GUESS (low)
     if (ctxData->cacheCount) {
         handle1.b = (long long)ctxData->cachedAttacker;
         handle1.a = 0;
@@ -182,8 +146,8 @@ void CombatBehaviorOrbit::Enter() {
     // path) -- only a looked-up reference is released at the end (cover3, 2026-11-22: ours used the empty lookup slot
     // -> null target / sub_1402f0b70(null) read 0x60 in the dragon fight)
     Actor* target = (Actor*)(handle1.a ? ref17.p : (char*)handle1.b);  // src: GUESS (low)
-    aiCtx = threadCtx->currentThread;
-    CombatController* ctxData2 = (CombatController*)aiCtx->behaviorController->unk20;  // src: GUESS (low)
+    aiCtx = (CombatBehaviorThread *)threadCtx->currentThread;
+    CombatController* ctxData2 = (CombatController*)((Struct_1408aa590_aiCtx_unk158 *)aiCtx->controller)->unk20;  // src: GUESS (low)
     if (ctxData2->cacheCount) {
         handle2.b = (long long)ctxData2->cachedTarget;
         handle2.a = 0;
@@ -226,9 +190,9 @@ int CombatBehaviorOrbit::Update() {
     } else {
         // threshold test on entry[2]/entry[3] gates the release path
         if (AITimer_fTimer - entry[2] > entry[3]) {
-            Struct_1408aa760_tls* tls = (Struct_1408aa760_tls*)tls_block();  // src: GUESS (medium)
-            Struct_1408aa760_manager* manager = tls->currentThread;  // src: GUESS (medium)
-            CombatThreadContext* ctx = (manager->controller)->unk20;  // src: GUESS (low)
+            ModuleTlsBlock* tls = (ModuleTlsBlock*)tls_block();  // src: GUESS (medium)
+            CombatBehaviorThread* manager = (CombatBehaviorThread *)tls->currentThread;  // src: GUESS (medium)
+            CombatThreadContext* ctx = (((Struct_1408aa760_unk158 *)manager->controller))->unk20;  // src: GUESS (low)
             RelGuard g;  // src: GUESS (low) (scope guard releasing ref at exit)
             g.p = 0;
             Actor* target;  // src: GUESS (low)

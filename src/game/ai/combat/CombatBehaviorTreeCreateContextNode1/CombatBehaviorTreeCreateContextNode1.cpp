@@ -2,6 +2,7 @@
 // Layout: types/CombatBehaviorTreeCreateContextNode1.h
 #include "stored_function.h"
 #include "types/_nested.h"
+#include "types/CombatBehaviorContextMagic.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorTreeCreateContextNode1.h"
 #include <intrin.h>
@@ -101,9 +102,6 @@ struct Opaque_14055f2f0_dstPtr;
 
 // Opaque_14055f2f0_srcPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14055f2f0_srcPtr;
-
-// Opaque_1408b6c10_arrBase: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408b6c10_arrBase;
 
 // Opaque_1408b6c10_slotPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408b6c10_slotPtr;
@@ -256,7 +254,7 @@ void CombatBehaviorTreeCreateContextNode1::Enter_CombatBehaviorContextMagic(char
     __m128i* dest = 0;  // src: GUESS (low) destination written with slot
 
     ByteBuffer_ReserveAdvance((void**)self, (void**)&savedSlot, 0x20);
-    Opaque_1408b6c10_arrBase* arrBase = (Opaque_1408b6c10_arrBase*)(*(char**)self + ((Struct_1408b6c10_savedSlot*)(&savedSlot))->offset);  // src: GUESS (low) base pointer into self's array
+    CombatBehaviorContextMagic* arrBase = (CombatBehaviorContextMagic*)(*(char**)self + ((Struct_1408b6c10_savedSlot*)(&savedSlot))->offset);  // src: GUESS (low) base pointer into self's array
 
     ModuleTlsBlock* threadLocal = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium) per-thread data
     Struct_14055f2f0_threadState* mgr = (Struct_14055f2f0_threadState*)threadLocal->currentThread;  // src: GUESS (low) manager object in TLS block

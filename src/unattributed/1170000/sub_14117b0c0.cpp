@@ -1,6 +1,7 @@
 // name: BSTHashMapBase::Clear  // src: GUESS (confidence: low) (walks 0x28-byte slots, skips empty sentinel -2, releases refcounted payloads, frees array, nulls the)
 // sub_14117b0c0: walk 0x28-byte records (skip state==-2), release each refcounted entry, free array via allocator vfunc +0x60, clear *a1.
 #include "types/Struct_14117acc0.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "types/GMemoryHeap.h"
@@ -22,14 +23,6 @@ struct Struct_14117b0c0_recordOffset {
     unsigned char _pad_18[0x8];
     long long name;                    // 20  src: GUESS (medium)
     long long payload;                    // 28  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14117b0c0___int64: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14117b0c0___int64 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -58,7 +51,7 @@ extern "C" __int64 sub_14117b0c0(Struct_14117acc0* recordArray /* src: GUESS (me
                 if (payload)
                     RefCountImpl_Release((void*)payload);
                 // drop one reference on the tagged pointer held at +0x20 (low bits are flags)
-                if (_InterlockedExchangeAdd((volatile long*)&((Struct_14117b0c0___int64*)(((Struct_14117b0c0_recordOffset_b*)((char*)recordOffset + records))->name & ~(__int64)3))->refCount[0], -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(((Struct_14117b0c0_recordOffset_b*)((char*)recordOffset + records))->name & ~(__int64)3))->refCount)[0], -1) == 1) {
                     // last reference dropped: free the refcounted object via the allocator
                     void* obj = GMemory_pGlobalHeap;  // src: GUESS (high)
                     ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, (void*)(((Struct_14117b0c0_recordOffset*)((char*)recordOffset + records))->name & ~(__int64)3));

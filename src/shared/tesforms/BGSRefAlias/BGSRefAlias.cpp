@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/TESContainer.h"
+#include "types/BSTScatterTableEntry_64_64.h"
 #include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
@@ -835,29 +836,11 @@ __forceinline void CountDown(volatile long* counter) {
 }
 }
 namespace {
-// Struct_1406db560_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406db560_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long unk08;           // 08
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406db560_node) == 0x18, "Struct_1406db560_node layout");
-}
-namespace {
 // Struct_1403a0210_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a0210_node {
     unsigned char _pad_0[0x8];
     char* mappedList;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1403a0210_listA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403a0210_listA {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
 };
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
@@ -1298,17 +1281,17 @@ unsigned long long BGSRefAlias::Find() {
     const void* key = this;
     unsigned int hash;  // src: GUESS (medium) hash of key from sub_140ce25f0
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
-    Struct_1406db560_node* table = (Struct_1406db560_node*)g_BGSRefAlias_ptr_2;  // 24-byte nodes
+    BSTScatterTableEntry_64_64* table = (BSTScatterTableEntry_64_64*)g_BGSRefAlias_ptr_2;  // 24-byte nodes
     if (table) {
-        Struct_1406db560_node* node = &table[hash & (g_BGSRefAlias_int_2 - 1)];
+        BSTScatterTableEntry_64_64* node = &table[hash & (g_BGSRefAlias_int_2 - 1)];
         if (node->next) {
             bool found = false;
             do {
                 if (node->key == (unsigned long long)key) {
-                    result = node->unk08;
+                    result = node->value;
                     found = true;
                 } else {
-                    node = (Struct_1406db560_node*)node->next;
+                    node = (BSTScatterTableEntry_64_64*)node->next;
                 }
             } while (!found && (void*)node != (void*)g_BGSRefAlias_pScatterEntry_2);
         }
@@ -1343,10 +1326,10 @@ long long BGSRefAlias::RemoveFromRef(int* refHandle /* src: GUESS (medium) */) {
                         if ((void*)node == g_BGSRefAlias_pScatterEntry_3)
                             goto L13;
                     }
-                    Struct_1403a0210_listA* listA = (Struct_1403a0210_listA*)node->mappedList;  // src: GUESS (low)
+                    clib::BSTArray<void>* listA = (clib::BSTArray<void>*)node->mappedList;  // src: GUESS (low)
                     if (listA) {
-                        for (unsigned int i = 0; i < listA->count; ++i)
-                            ((void (*)(void* a, void* b, unsigned char c))Actor_SetFactionRank)(actor, ((void**)listA->entries)[i], 0xFF);
+                        for (unsigned int i = 0; i < listA->size; ++i)
+                            ((void (*)(void* a, void* b, unsigned char c))Actor_SetFactionRank)(actor, ((void**)listA->data)[i], 0xFF);
                     }
                 }
             }
@@ -1360,10 +1343,10 @@ long long BGSRefAlias::RemoveFromRef(int* refHandle /* src: GUESS (medium) */) {
                         if ((void*)node == g_BGSRefAlias_pScatterEntry_2)
                             goto L21;
                     }
-                    Struct_1403a0210_listA* listB = (Struct_1403a0210_listA*)node->mappedList;  // src: GUESS (low)
+                    clib::BSTArray<void>* listB = (clib::BSTArray<void>*)node->mappedList;  // src: GUESS (low)
                     if (listB) {
-                        for (unsigned int j = 0; j < listB->count; ++j)
-                            Actor_RemoveSpell(actor, ((void**)listB->entries)[j]);
+                        for (unsigned int j = 0; j < listB->size; ++j)
+                            Actor_RemoveSpell(actor, ((void**)listB->data)[j]);
                     }
                 }
             }

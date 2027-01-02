@@ -4,6 +4,7 @@
 // property id of the member name (sub_140d35390) and writes the property value into the result value a4.
 // Unknown names fall back to the object's own members, then the parent chain, then "_global".
 #include "types/GASValue.h"
+#include "types/GASObject.h"
 #include "types/GASStringNode.h"
 #include "types/GString__DataDesc.h"
 #include "types/GASEnvironment.h"
@@ -35,14 +36,6 @@ namespace {
 struct Struct_140d92930_x10 {
     unsigned char _pad_0[0x38];
     char* defaultFormat;  // 38  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140d92930_o: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140d92930_o {
-    unsigned char _pad_0[0xF0];
-    char* globalContext;  // F0  src: GUESS (medium)
 };
 }
 
@@ -115,14 +108,6 @@ struct Struct_140d92930_x80 {
     unsigned char unk1C5;               // 1C5
     unsigned char viewFlags;               // 1C6  src: GUESS (medium)
     unsigned char extraViewFlags;               // 1C7  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140d92930_unkA0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d92930_unkA0 {
-    unsigned char _pad_0[0x18];
-    unsigned int length;  // 18  src: GUESS (medium)
 };
 }
 
@@ -222,24 +207,6 @@ struct Struct_140d92930_a1 {
     char* memberDelegate;  // 110  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d92930_a1) == 0x118, "Struct_140d92930_a1 layout");
-}
-
-namespace {
-// Struct_140d92930_v82: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d92930_v82 {
-    unsigned char _pad_0[0x20];
-    void* objectInterface;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d92930_v82) == 0x28, "Struct_140d92930_v82 layout");
-}
-
-namespace {
-// Struct_140d92930_v83: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d92930_v83 {
-    unsigned char _pad_0[0x20];
-    void* objectInterface;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d92930_v83) == 0x28, "Struct_140d92930_v83 layout");
 }
 
 namespace {
@@ -523,7 +490,7 @@ extern "C" char sub_140d92930(char* self /* src: GUESS (medium) */, char* a2, lo
         return 1;
     case 0x32: {
         long long* v35 = (long long*)&((Struct_140d92930_a1*)self)->unkA0;
-        if (*(unsigned*)&((Struct_140d92930_unkA0*)(((Struct_140d92930_a1*)self)->unkA0))->length) {
+        if (*(unsigned*)&((GASStringNode*)(((Struct_140d92930_a1*)self)->unkA0))->Size) {
             GASValue_SetString((unsigned char*)object, v35);
             return 1;
         }
@@ -636,14 +603,14 @@ extern "C" char sub_140d92930(char* self /* src: GUESS (medium) */, char* a2, lo
         return 1;
     case 0x45: {
         char* o = ((char* (*)(void*))VT(textField, 0xE0))(textField);
-        if (((Struct_140d92930_xF0_b*)(((Struct_140d92930_o*)o)->globalContext))->isExtensionsEnabled != 1) goto L211;
+        if (((Struct_140d92930_xF0_b*)(((GASEnvironment*)o)->StringContext_pContext))->isExtensionsEnabled != 1) goto L211;
         int shiftedBits = ((Struct_140d92930_a1*)self)->characterFlags >> 0xB;
         setBool((unsigned char*)object, shiftedBits & 1);
         return 1;
     }
     case 0x46: {
         char* o = ((char* (*)(void*))VT(textField, 0xE0))(textField);
-        if (((Struct_140d92930_xF0_b*)(((Struct_140d92930_o*)o)->globalContext))->isExtensionsEnabled != 1) goto L211;
+        if (((Struct_140d92930_xF0_b*)(((GASEnvironment*)o)->StringContext_pContext))->isExtensionsEnabled != 1) goto L211;
         setBool((unsigned char*)object, (((Struct_140d92930_a1*)self)->textFieldFlags >> 3) & 1);
         return 1;
     }
@@ -884,14 +851,14 @@ extern "C" char sub_140d92930(char* self /* src: GUESS (medium) */, char* a2, lo
     }
 
 L211: {
-    Struct_140d92930_v82* memberObject = (Struct_140d92930_v82*)(((Struct_140d92930_a1*)self)->memberDelegate);
-    if (memberObject) return ((char (*)(void*, void*, void*, void*))(((void**)memberObject->objectInterface)[0x20 / 8]))(&memberObject->objectInterface, a2, newname, object);
+    GASObject* memberObject = (GASObject*)(((Struct_140d92930_a1*)self)->memberDelegate);
+    if (memberObject) return ((char (*)(void*, void*, void*, void*))(((void**)memberObject->objectInterfaceVtable)[0x20 / 8]))(&memberObject->objectInterfaceVtable, a2, newname, object);
     if (a2 && *newname == ((Struct_140d92930_xF0*)(*(char**)&((GASEnvironment*)a2)->StringContext_pContext))->protoName) {
         v58v = (long long)((Struct_140d92930_a1*)self)->proto;
         goto L96;
     }
-    Struct_140d92930_v83* memberPrototype = (Struct_140d92930_v83*)(((Struct_140d92930_a1*)self)->proto);
-    if (memberPrototype && ((char (*)(void*, void*, void*, void*))(((void**)memberPrototype->objectInterface)[0x20 / 8]))(&memberPrototype->objectInterface, a2, newname, object)) return 1;
+    GASObject* memberPrototype = (GASObject*)(((Struct_140d92930_a1*)self)->proto);
+    if (memberPrototype && ((char (*)(void*, void*, void*, void*))(((void**)memberPrototype->objectInterfaceVtable)[0x20 / 8]))(&memberPrototype->objectInterfaceVtable, a2, newname, object)) return 1;
     const char* g = "_global";
     do {
         unsigned char ch = *(unsigned char*)(*(char**)*newname + index++);

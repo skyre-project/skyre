@@ -1,18 +1,10 @@
 // name: ScriptEventQueue::PushEntry  // src: GUESS (confidence: medium) (reserves a 0x18-byte array slot via ReserveSlot, copies the record fields, then addrefs the payload )
 // sub_1409cb240: reserve a 0x18-byte array slot via allocator functor, copy record from a2, addref payload.
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1409cb240_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409cb240_payload {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409cb240_payload) == 0x10, "Struct_1409cb240_payload layout");
-}
 
 // Opaque_1409cb240_payload: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409cb240_payload;
@@ -55,6 +47,6 @@ extern "C" unsigned sub_1409cb240(clib::BSTArray<void>* array /* src: GUESS (med
     entry->payload = record->payload;
     Opaque_1409cb240_payload* payload = (Opaque_1409cb240_payload*)record->payload;  // src: GUESS (low)
     if (payload)
-        _InterlockedIncrement((volatile long*)((Struct_1409cb240_payload*)payload)->refCount);
+        _InterlockedIncrement((volatile long*)&((CountedObject*)payload)->refCount);
     return index;  // src: GUESS (low)
 }

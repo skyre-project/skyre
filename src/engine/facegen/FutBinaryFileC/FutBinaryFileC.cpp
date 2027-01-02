@@ -4,6 +4,7 @@
 #include "record_of.h"
 #include "field_vcall_ref_extra_handle.h"
 #include "types/FutBinaryFileC.h"
+#include "msvc_std.h"
 #include "types/Struct_14159ff60.h"
 #include <string.h>
 #include "skd_ints.h"
@@ -50,16 +51,6 @@ struct Struct_14159fbf0_a_fileId {
 };
 static_assert(sizeof(Struct_14159fbf0_a_fileId) == 0x20, "Struct_14159fbf0_a_fileId layout");
 }
-namespace {
-// Struct_14159fbf0_s2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14159fbf0_s2 {
-    char* tailPtr;                        // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    long long length;                    // 10  src: GUESS (medium)
-    long long capacity;                    // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14159fbf0_s2) == 0x20, "Struct_14159fbf0_s2 layout");
-}
 extern "C" long long* std_string_assign_0d1b0(void* dst, const void* p, unsigned long long n) throw(...);
 extern "C" void EmptyFunction_a6bb0(const void* file, int line) throw(...);
 namespace {
@@ -78,25 +69,6 @@ struct Struct_14159fcb0_strBuf_unk00 {
 };
 static_assert(sizeof(Struct_14159fcb0_strBuf_unk00) == 0x6, "Struct_14159fcb0_strBuf_unk00 layout");
 }
-namespace {
-// Struct_14159fcb0_strBuf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14159fcb0_strBuf {
-    Struct_14159fcb0_strBuf_unk00* heapChars; // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];
-    unsigned long long capacity;           // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14159fcb0_strBuf) == 0x20, "Struct_14159fcb0_strBuf layout");
-}
-namespace {
-// Struct_14159fcb0_other: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14159fcb0_other {
-    unsigned long long heapChars;           // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned long long length;           // 10  src: GUESS (medium)
-    unsigned long long capacity;           // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14159fcb0_other) == 0x20, "Struct_14159fcb0_other layout");
-}
 extern "C" char DAT_141b532a0[];
 // Opaque_14159ff60_s: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14159ff60_s;
@@ -109,16 +81,6 @@ struct Struct_14159ff60_name {
     unsigned long long unk18;           // 18
 };
 static_assert(sizeof(Struct_14159ff60_name) == 0x20, "Struct_14159ff60_name layout");
-}
-namespace {
-// Struct_14159ff60_tag: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14159ff60_tag {
-    void* heapChars;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    long long tagLength;                    // 10  src: GUESS (low)
-    long long capacity;                    // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14159ff60_tag) == 0x20, "Struct_14159ff60_tag layout");
 }
 extern "C" unsigned long long* std_string_ctor_0cbc0(unsigned long long* self, unsigned long long* other);
 extern "C" void futSetLastError(int code, void* msg);
@@ -242,24 +204,24 @@ FutBinaryFileC* FutBinaryFileC::Construct_14159fbf0(char* a_fileId /* name src: 
 // sub_14159fcb0: FaceGen binaryfile check/assign helper (size-8 check, optional copy into a1+0x28, set byte +5 = '0').
 long long* FutBinaryFileC::changeFileId(void* other__p) {
     SKD_FN(14159fcb0);
-    Struct_14159fcb0_other* other /* src: GUESS (low) */ = (Struct_14159fcb0_other*)other__p;
+    msvc::String* other /* src: GUESS (low) */ = (msvc::String*)other__p;
     long long* result = 0;  // src: GUESS (medium) return value, null unless the copy path runs
-    if (other->length != 8)
+    if (other->size != 8)
         EmptyFunction_a6bb0(str_EBuildagentWorkF683c548f9575350Scripts_copy5, 0x2c);
     if (this->fptr)
         EmptyFunction_a6bb0(str_EBuildagentWorkF683c548f9575350Scripts_copy5, 0x2d);
-    Struct_14159fcb0_strBuf* strBuf = (Struct_14159fcb0_strBuf*)&this->fileId;  // src: GUESS (medium) inline string member at +0x28 (within padding)
+    msvc::String* strBuf = (msvc::String*)&this->fileId;  // src: GUESS (medium) inline string member at +0x28 (within padding)
     if ((unsigned long long*)strBuf != (unsigned long long*)other) {
         const void* src = other;  // src: GUESS (medium) source pointer, the inline buffer if the string is long
         if (other->capacity >= 0x10u)
             src = (const void*)other->heapChars;
-        result = std_string_assign_0d1b0(strBuf, src, other->length);
+        result = std_string_assign_0d1b0(strBuf, src, other->size);
     }
     if (strBuf->capacity < 0x10u) {
         ((Struct_14159fcb0_strBuf_2*)strBuf)->versionChar = 0x30;
     } else {
         result = (long long*)strBuf->heapChars;
-        strBuf->heapChars->unk05 = 0x30;
+        ((Struct_14159fcb0_strBuf_unk00 *)strBuf->heapChars)->unk05 = 0x30;
     }
     return result;
 }
@@ -317,7 +279,7 @@ bool FutBinaryFileC::openForRead(Struct_14159ff60* a_fname /* name src: FO4_PDB 
             memmove(copy, buf, cn);
         }
 
-        Struct_14159ff60_tag* tag = (Struct_14159ff60_tag*)((long long*)this + 5);                              // std::string at +0x28
+        msvc::String* tag = (msvc::String*)((long long*)this + 5);                              // std::string at +0x28
         char* tagData = (char*)tag;                             // src: GUESS (medium)
         if ((unsigned long long)tag->capacity >= 0x10) tagData = (char*)tag->heapChars;
         copy[5] = tagData[5];
@@ -328,7 +290,7 @@ bool FutBinaryFileC::openForRead(Struct_14159ff60* a_fname /* name src: FO4_PDB 
 
         const char* cmp = (const char*)tag;                     // src: GUESS (medium)
         if ((unsigned long long)tag->capacity >= 0x10) cmp = (const char*)tag->heapChars;
-        unsigned long long tagLen = tag->tagLength; // src: GUESS (medium)
+        unsigned long long tagLen = tag->size; // src: GUESS (medium)
         int err = 0;                                            // src: GUESS (medium)
         if (tagLen == len && memcmp(cmp, copy, tagLen) == 0) {
             signed char ver = buf[5];              // src: GUESS (medium)

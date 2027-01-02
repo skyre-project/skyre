@@ -35,19 +35,6 @@ struct Struct_1408919f0_it {
 static_assert(sizeof(Struct_1408919f0_it) == 0x30, "Struct_1408919f0_it layout");
 }
 
-namespace {
-// Struct_1408919f0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408919f0_table {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;                 // 04  src: GUESS (medium)
-    unsigned int freeCount;                 // 08  src: GUESS (medium)
-    unsigned int lastFreeIndex;                 // 0C  src: GUESS (medium)
-    void* sentinel;                        // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    void* entries;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408919f0_table) == 0x28, "Struct_1408919f0_table layout");
-}
 extern "C" char DAT_1420b9ea0[];
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -56,7 +43,7 @@ extern "C" char BSTScatterTable_Insert_91550(void* table, void* key, void* value
 
 extern "C" char* sub_1408919f0(char* dst /* src: GUESS (high) */, clib::BSTScatterTable* src /* src: GUESS (high) */) {
     unsigned used = src->capacity - src->free;  // src: GUESS (medium) (used = capacity - free)
-    Struct_1408919f0_table* table = (Struct_1408919f0_table*)(dst + 8);  // src: GUESS (medium) (scatter table embedded at dst+8)
+    clib::BSTScatterTableBody* table = (clib::BSTScatterTableBody*)(dst + 8);  // src: GUESS (medium) (scatter table embedded at dst+8)
     char* tableRef = (char*)table;  // src: GUESS (medium) (passed by address to the insert helper)
     unsigned cap;  // src: GUESS (medium) (power-of-two capacity)
     if (used) {
@@ -71,8 +58,8 @@ extern "C" char* sub_1408919f0(char* dst /* src: GUESS (high) */, clib::BSTScatt
         cap = 0;
     }
     table->capacity = cap;
-    table->freeCount = cap;
-    table->lastFreeIndex = cap;
+    table->free = cap;
+    table->good = cap;
     table->sentinel = g_CombatBehaviorFindAttackLocation_Enter_data;  // empty-slot sentinel, not a real entry
     Struct_1408919f0_entries* entries;  // src: GUESS (medium) (new entry array, null when empty)
     if (used) {

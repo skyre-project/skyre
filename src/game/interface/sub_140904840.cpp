@@ -1,6 +1,8 @@
 // name: InventoryEntryData::RemoveUnownedItems  // src: GUESS (confidence: medium) (walks container[1] list, removes nodes failing IsOwnedBy_Impl, then adjusts count via sub_14022a560)
 // Walks a linked list at a2[1], removes matched nodes via sub_1401c6f30, and adjusts a count via sub_14022a560.
 #include "types/TESBoundObject.h"
+#include "types/TESFaction.h"
+#include "types/Actor.h"
 #include "types/_nested.h"
 #include "types/PlayerCharacter.h"
 #include "types/InventoryEntryData.h"
@@ -9,31 +11,13 @@
 #include "types/ItemChange.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140904840_owner: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140904840_owner {
-    unsigned char _pad_0[0xB0];
-    signed char unkB0;  // B0
-};
-static_assert(sizeof(Struct_140904840_owner) == 0xB1, "Struct_140904840_owner layout");
-}
-
 struct Actor;
 struct TESForm;
 
 namespace {
-// Struct_140904840_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140904840_unk00 {
-    unsigned char _pad_0[0x168];
-    char* unk168;  // 168
-};
-static_assert(sizeof(Struct_140904840_unk00) == 0x170, "Struct_140904840_unk00 layout");
-}
-
-namespace {
 // Struct_140904840_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140904840_ctx {
-    Struct_140904840_unk00* merchant;      // 00  src: GUESS (medium)
+    Actor* merchant;      // 00  src: GUESS (medium)
     char unk08;                         // 08
     char unk09;                         // 09
     char unk0A;                         // 0A
@@ -57,10 +41,10 @@ extern "C" char sub_140904840(Struct_140904840_ctx* ctx /* src: GUESS (medium) *
         return 0;
     if (((ItemChange*)container)->IsQuestObject())
         return 0;
-    if (!Actor_CalculateSellsBuysObject((Actor*)ctx->merchant, entry, ctx->unk08 == 0, 0, 1, ctx->unk0A))
+    if (!Actor_CalculateSellsBuysObject(ctx->merchant, entry, ctx->unk08 == 0, 0, 1, ctx->unk0A))
         return 0;
-    Struct_140904840_owner* owner = (Struct_140904840_owner*)ctx->merchant->unk168;  // src: GUESS (medium)
-    if (!owner || owner->unkB0 || ctx->unk09)
+    TESFaction* owner = ctx->merchant->vendorFaction;  // src: GUESS (medium)
+    if (!owner || owner->vendorData.vendorValues.buysStolen || ctx->unk09)
         return 1;
     clib::BSSimpleList<ExtraDataList*>* node = (clib::BSSimpleList<ExtraDataList*>*)container->extraLists;  // src: GUESS (medium)
     int removedCount = 0;  // src: GUESS (medium)

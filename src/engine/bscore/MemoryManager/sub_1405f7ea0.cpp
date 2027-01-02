@@ -1,17 +1,9 @@
 // name: BNETRequester::QueueResponse  // src: GUESS (confidence: medium) (under a lock appends the shared response to the queue at +48; every request callback ends here)
 // sub_1405f7ea0: lock a1+8, copy (ptr,refobj) pair with AddRef, call sub_1405fce10, leave, release refobj.
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_1405f7ea0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405f7ea0_refObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f7ea0_refObj) == 0x10, "Struct_1405f7ea0_refObj layout");
-}
 
 namespace {
 // Struct_1405f7ea0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -48,7 +40,7 @@ extern "C" void sub_1405f7ea0(Struct_1405f7ea0_self* self /* src: GUESS (low) */
     pairCopy.x = _mm_setzero_si128();
     Opaque_1405f7ea0_refObj* refObj = (Opaque_1405f7ea0_refObj*)pair->refObjToRelease;  // src: GUESS (medium) refcounted object
     if (refObj) {
-        _InterlockedIncrement((volatile long*)((Struct_1405f7ea0_refObj*)refObj)->refCount);  // AddRef
+        _InterlockedIncrement((volatile long*)&((CountedObject*)refObj)->refCount);  // AddRef
         refObj = (Opaque_1405f7ea0_refObj*)pair->refObjToRelease;
         lock = lockCopy;
     }

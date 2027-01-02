@@ -160,16 +160,6 @@ struct MemoryManager;
 struct Opaque_1411e5ef0_ctxC;
 
 namespace {
-// Struct_14124b440_arrA8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14124b440_arrA8 {
-    unsigned long long entries;           // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14124b440_arrA8) == 0x10, "Struct_14124b440_arrA8 layout");
-}
-
-namespace {
 // Struct_14124b440_itemA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124b440_itemA {
     unsigned char _pad_0[0x2];
@@ -419,8 +409,8 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
     pool1->unk28 = 0;
     pool1->readCursor = 0;
 
-    Struct_14124b440_arrA8* arr5 = (Struct_14124b440_arrA8*)((uint64_t*)cutBuilder + 5);
-    if (arr5->entries)
+    clib::BSTArray<void>* arr5 = (clib::BSTArray<void>*)((uint64_t*)cutBuilder + 5);
+    if (arr5->data)
         cutBuilder->edgeCount = 0;
 
     // Allocate the 0xC0-byte undo record and initialise its two allocator arrays
@@ -570,7 +560,7 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
                             unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)arr5 + 4, &fn, arr5->capacity, 8);
                             fn.vtbl = vtbl_1417e1408;
                             if (idx != 0xFFFFFFFFu) {
-                                ((char**)arr5->entries)[idx] = created;
+                                ((char**)arr5->data)[idx] = created;
                             }
                         }
                     }
@@ -603,7 +593,7 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
 
         // Unlink shared edges between the two triangles of each edge record
         for (uint32_t k = 0; k < cutBuilder->edgeCount; ++k) {
-            uint16_t* edge = ((uint16_t**)arr5->entries)[k];
+            uint16_t* edge = ((uint16_t**)arr5->data)[k];
             uint16_t firstTriangle = edge[8];
             if (firstTriangle != 0xFFFF) {
                 uint16_t secondTriangle = edge[9];
@@ -614,7 +604,7 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
                     ((uint16_t*)((Struct_14124b440_tri0_h*)tri0)->edgeLinks)[firstEdge] = 0xFFFF;
                     ((uint16_t*)((Struct_14124b440_tri0_h*)tri0)->edgeLinks)[firstEdge] = secondTriangle;
 
-                    uint16_t* edge2 = ((uint16_t**)arr5->entries)[k];
+                    uint16_t* edge2 = ((uint16_t**)arr5->data)[k];
                     uint16_t t0_2 = edge2[8];
                     uint16_t secondEdge = edge2[11];
                     Struct_14124b440_tri1* tri1 = (Struct_14124b440_tri1*)((unsigned long long)((BSNavmesh*)cutBuilder->navmesh)->triangles.data + ((uint64_t)edge2[9] << 4));
@@ -778,21 +768,21 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
         for (uint32_t i = 0; i < cutBuilder->cutVertexCount; ++i) {
             uint16_t* item = ((uint16_t**)cutBuilder->cutVertices)[i];
             if (((Struct_14124b440_item*)item)->isBlocked) {
-                Struct_14124b440_arrA8* arrF0 = (Struct_14124b440_arrA8*)(cutBuilder->navmesh + 0xF0);
+                clib::BSTArray<void>* arrF0 = (clib::BSTArray<void>*)(cutBuilder->navmesh + 0xF0);
                 IAllocatorFunctor triangleAllocator = {vtbl_1417e16e8, (void*)arrF0};
                 unsigned idx1 = BSTArrayBase_AddUninitialized((unsigned*)((uint64_t)arrF0 + 0x10), &triangleAllocator, arrF0->capacity, 2);
                 triangleAllocator.vtbl = vtbl_1417e1408;
                 if (idx1 != 0xFFFFFFFFu) {
-                    ((uint16_t*)arrF0->entries)[idx1] = *item;
+                    ((uint16_t*)arrF0->data)[idx1] = *item;
                 }
 
                 uint16_t* item2 = ((uint16_t**)cutBuilder->cutVertices)[i];
-                Struct_14124b440_arrA8* arrA8 = (Struct_14124b440_arrA8*)&cutBuilder->undoData->addedDisabledLinks.data;
+                clib::BSTArray<void>* arrA8 = (clib::BSTArray<void>*)&cutBuilder->undoData->addedDisabledLinks.data;
                 IAllocatorFunctor linkAllocator = {vtbl_1417e16e8, (void*)arrA8};
                 unsigned idx2 = BSTArrayBase_AddUninitialized((unsigned*)((uint64_t)arrA8 + 0x10), &linkAllocator, arrA8->capacity, 2);
                 linkAllocator.vtbl = vtbl_1417e1408;
                 if (idx2 != 0xFFFFFFFFu) {
-                    ((uint16_t*)arrA8->entries)[idx2] = *item2;
+                    ((uint16_t*)arrA8->data)[idx2] = *item2;
                 }
             }
         }

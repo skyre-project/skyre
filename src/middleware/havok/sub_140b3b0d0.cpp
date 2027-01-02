@@ -15,24 +15,6 @@ static_assert(sizeof(Struct_140b3b0d0_a1) == 0x20, "Struct_140b3b0d0_a1 layout")
 }
 
 namespace {
-// Struct_140b3b0d0_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b3b0d0_i {
-    unsigned char _pad_0[0x18];
-    Struct_140b3b0d0_i* parent;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b3b0d0_i) == 0x20, "Struct_140b3b0d0_i layout");
-}
-
-namespace {
-// Struct_140b3b0d0_j: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b3b0d0_j {
-    unsigned char _pad_0[0x18];
-    Struct_140b3b0d0_j* parent;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b3b0d0_j) == 0x20, "Struct_140b3b0d0_j layout");
-}
-
-namespace {
 struct Struct_140b3b0d0_v7;
 }
 namespace {
@@ -70,14 +52,14 @@ extern "C" unsigned long long sub_140b3b0d0(bhkFilteredCdBodyCollector* self, hk
     long long idx = unk10->index;
     Struct_140b3b0d0_v7* newPair = &unk10->entries[idx];
     unk10->index = (int)idx + 1;
-    Struct_140b3b0d0_i* i;
-    for (i = (Struct_140b3b0d0_i*)bodyA->parent; i; i = i->parent)
+    hkpCdBody* i;
+    for (i = bodyA->parent; i; i = i->parent)
         unk00 = (char*)i;
     newPair->rootA = unk00;
     char* rootB = (char*)bodyB;
     newPair->shapeKey = bodyA->shapeKey;
-    Struct_140b3b0d0_j* j;
-    for (j = (Struct_140b3b0d0_j*)bodyB->parent; j; j = j->parent)
+    hkpCdBody* j;
+    for (j = bodyB->parent; j; j = j->parent)
         rootB = (char*)j;
     newPair->rootB = rootB;
     unsigned int result = bodyB->shapeKey;

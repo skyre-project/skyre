@@ -2,15 +2,8 @@
 // sub_140abe2d0: find-or-create a keyed node in the table at a1. If the key exists, update its int tag;
 // otherwise take a node from the free list / bump pool (a1+0xB8), construct it, and register it in the hash at +0x140.
 #include "types/hkTrackerTypeTreeCache.h"
+#include "types/hkTrackerTypeTreeNode.h"
 
-namespace {
-// Struct_140abe2d0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140abe2d0_v9 {
-    unsigned char _pad_0[0x8];
-    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkTrackerTypeTreeNode)
-};
-static_assert(sizeof(Struct_140abe2d0_v9) == 0x10, "Struct_140abe2d0_v9 layout");
-}
 extern "C" void hkCachedHashMap_insert_b5b10(char* t, char* key, void* val);  // 140ab5b10
 extern "C" char* hkTrackerTypeTreeNode_ctor(char* a, int tag);  // 140abb950
 extern "C" char* hkTrackerTypeTreeCache_getNamedNode(char* a, char* b);  // 140abe3c0
@@ -53,9 +46,9 @@ extern "C" int* sub_140abe2d0(hkTrackerTypeTreeCache* cache /* src: GUESS (high)
                 v8 = hkFreeList_addSpace((char*)pool);
             }
         }
-        Struct_140abe2d0_v9* newNode;
+        hkTrackerTypeTreeNode* newNode;
         if (v8)
-            newNode = (Struct_140abe2d0_v9*)hkTrackerTypeTreeNode_ctor(v8, type);
+            newNode = (hkTrackerTypeTreeNode*)hkTrackerTypeTreeNode_ctor(v8, type);
         else
             newNode = 0;
         if (allocName)

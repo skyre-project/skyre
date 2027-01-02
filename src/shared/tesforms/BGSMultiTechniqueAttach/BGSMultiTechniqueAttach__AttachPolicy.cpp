@@ -1,6 +1,7 @@
 // BGSMultiTechniqueAttach__AttachPolicy: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSMultiTechniqueAttach__AttachPolicy.h
 #include "types/NiObject.h"
+#include "types/_nested.h"
 #include "types/Struct_1401f8320.h"
 #include "types/NiAVObject.h"
 #include "types/NiNode.h"
@@ -30,17 +31,6 @@ struct Struct_1401f8320_info {
     int attachType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f8320_info) == 0x1C, "Struct_1401f8320_info layout");
-}
-
-namespace {
-// Struct_1401f8320_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401f8320_list {
-    void* items;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1401f8320_list) == 0x18, "Struct_1401f8320_list layout");
 }
 
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -113,13 +103,13 @@ bool BGSMultiTechniqueAttach__AttachPolicy::Attach(char** arpAttachObjsA /* name
         }
         *arpAttachObjsA = newObj;
         BGSMultiTechniqueAttach_PerformMultiAttach(newObj, (char*)arData);
-        Struct_1401f8320_list* list = (Struct_1401f8320_list*)*arpAttachObjsA;  // src: GUESS (medium)
+        clib::BSTArray<void>* list = (clib::BSTArray<void>*)*arpAttachObjsA;  // src: GUESS (medium)
         char** it = 0;  // src: GUESS (low)
-        if (list->count)
-            it = (char**)list->items;
+        if (list->size)
+            it = (char**)list->data;
         for (;;) {
-            unsigned long long count = (unsigned int)list->count;  // src: GUESS (low)
-            char** end = count ? (char**)list->items + count : 0;  // src: GUESS (low)
+            unsigned long long count = (unsigned int)list->size;  // src: GUESS (low)
+            char** end = count ? (char**)list->data + count : 0;  // src: GUESS (low)
             if (it == end)
                 break;
             NiAVObject* child = (NiAVObject*)*(char**)it;  // src: GUESS (medium)

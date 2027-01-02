@@ -1,6 +1,7 @@
 // name: enumerateAllActionsInWorld  // src: GUESS (confidence: medium) (adds each action of the active and inactive islands to the physics system; getWorldAsOneSystem calls it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b5cf30: for each entry in two pointer tables on a1, call sub_140b7af40(a2, entry) over that entry's sub-array.
+#include "types/hkpPhysicsSystem.h"
 
 namespace {
 // Struct_140b5cf30_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -39,9 +40,8 @@ static_assert(sizeof(Struct_140b5cf30_v5) == 0x58, "Struct_140b5cf30_v5 layout")
 }
 extern "C" void hkpPhysicsSystem_addAction(void* a, void* b);  // 140b7af40
 
-struct Opaque_140b5cf30_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_140b5cf30(Struct_140b5cf30_p* world /* src: GUESS (medium) */, Opaque_140b5cf30_a2* object /* src: GUESS (low) */) {
+extern "C" __int64 sub_140b5cf30(Struct_140b5cf30_p* world /* src: GUESS (medium) */, hkpPhysicsSystem* object /* src: GUESS (low) */) {
     Struct_140b5cf30_p* p = world;
     void** unk40 = (void**)p->activeIslands;
     if (unk40 != unk40 + p->activeIslandCount) {

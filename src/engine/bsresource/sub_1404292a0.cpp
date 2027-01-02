@@ -2,6 +2,7 @@
 // sub_1404292a0: loads a BSResourceFaceGenBinaryFile and constructs its heap record
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/BSResourceNiBinaryStream.h"
 #include "types/BSResourceFaceGenBinaryFile.h"
 #include <intrin.h>
 #include <stddef.h>
@@ -10,7 +11,6 @@
 #include "global_names.h"  // global names
 struct BSResourceFaceGenBinaryFile;
 struct MemoryManager;
-struct Opaque_1404292a0_ctx;
 struct Opaque_1404292a0_initArg;
 
 // Opaque_1404292a0_result: an object the code only passes on; src: SHAPE (class not known)
@@ -127,7 +127,7 @@ struct FaceGenNode {
 
 }  // namespace
 
-extern "C" void* sub_1404292a0(Opaque_1404292a0_ctx* ctx /* src: GUESS (low) */, const char* path /* src: GUESS (medium) */, Opaque_1404292a0_initArg* initArg /* src: GUESS (low) */) {
+extern "C" void* sub_1404292a0(BSResourceNiBinaryStream* ctx /* src: GUESS (low) */, const char* path /* src: GUESS (medium) */, Opaque_1404292a0_initArg* initArg /* src: GUESS (low) */) {
     AutoMemContext tag(MC_FG_SYSTEM);
     Opaque_1404292a0_result* result = nullptr;
     FaceGenFile file(initArg);

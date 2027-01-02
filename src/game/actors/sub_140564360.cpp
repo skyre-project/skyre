@@ -1,6 +1,7 @@
 // name: BSTHashMap::InsertOrUpdate  // src: GUESS (confidence: medium) (hashes 64-bit key, probes bucket chain, inserts via BSTHashMap::Insert, writes *valuePtr into slot a)
 // sub_140564360: hash-map lookup/insert of key a2 in table at a1; stores *a3 into the slot value array and returns it.
 #include "types/MemoryManager.h"
+#include "types/CombatBlackboard.h"
 #include <windows.h>
 #include <stddef.h>
 #include "skd_ints.h"
@@ -19,23 +20,6 @@ struct Struct_140564360_bucket {
 static_assert(sizeof(Struct_140564360_bucket) == 0x18, "Struct_140564360_bucket layout");
 }
 
-namespace {
-// Struct_140564360_table: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTHashMap (confidence: medium), field names from there)
-struct Struct_140564360_table {
-    unsigned char _pad_0[0x8];
-    unsigned char slotMap[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int good;                 // 0C
-    unsigned char _pad_10[0x8];
-    unsigned long long sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    unsigned long long buckets;           // 28  src: GUESS (low)
-    void* slots;                        // 30  src: GUESS (medium)
-    unsigned int capacity;                 // 38  src: GUESS (low)
-    unsigned int usedBytes;                 // 3C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140564360_table) == 0x40, "Struct_140564360_table layout");
-}
-
 
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -44,7 +28,7 @@ extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const 
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSTHashMap_Insert_644c0(void* self, unsigned long long* pk, unsigned* pv, unsigned* pidx, unsigned long long state);  // 1405644c0
 
-extern "C" unsigned int sub_140564360(Struct_140564360_table* table /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */, unsigned int* valuePtr /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_140564360(CombatBlackboard* table /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */, unsigned int* valuePtr /* src: GUESS (medium) */) {
     unsigned hash;  // src: GUESS (low) hash of key from sub_140ce25f0
     unsigned oldCount;  // src: GUESS (low) previous element count
     u64 keyCopy;  // src: GUESS (low) copy of key passed to insert
@@ -56,11 +40,11 @@ extern "C" unsigned int sub_140564360(Struct_140564360_table* table /* src: GUES
 
     // Hash the key, then walk the bucket chain looking for an exact key match.
     BSCRC32_CRC_8Bytes(&hash, key);
-    buckets = table->buckets;
+    buckets = (unsigned long long)table->mapEntries;
     if (buckets) {
-        bucket = &((Struct_140564360_bucket*)buckets)[(hash & (unsigned)(table->good - 1))];
+        bucket = &((Struct_140564360_bucket*)buckets)[(hash & (unsigned)(table->mapCapacity - 1))];
         for (atEnd = bucket->next == 0; !atEnd;
-             atEnd = (unsigned long long)bucket == table->sentinel) {
+             atEnd = (unsigned long long)bucket == (unsigned long long)table->mapSentinel) {
             if (bucket->key == key) {
                 slotIdx = bucket->slotIndex;
                 goto LABEL_17;  // key already present: reuse its slot
@@ -70,33 +54,33 @@ extern "C" unsigned int sub_140564360(Struct_140564360_table* table /* src: GUES
     }
 
     // Key not found: grow the slot array if the new count exceeds capacity.
-    newCount = table->usedBytes + 4;
-    if (newCount > table->capacity) {
-        Opaque_140564360_newSlots* oldSlots = (Opaque_140564360_newSlots*)table->slots;  // src: GUESS (low) old slot array, freed below
+    newCount = table->stackSize + 4;
+    if (newCount > table->stackBufferSize) {
+        Opaque_140564360_newSlots* oldSlots = (Opaque_140564360_newSlots*)table->stackBuffer;  // src: GUESS (low) old slot array, freed below
         u64 newCapacity = 0x10;  // src: GUESS (low) minimum capacity
         if (2 * newCount > 0x10)
             newCapacity = 2 * newCount;
-        table->capacity = newCapacity;
+        table->stackBufferSize = newCapacity;
         Opaque_140564360_newSlots* newSlots = (Opaque_140564360_newSlots*)MemoryManager::Instance().Allocate(newCapacity, 0, 0);  // src: GUESS (low) reallocated slot array
-        table->slots = newSlots;
+        table->stackBuffer = newSlots;
         if (oldSlots) {
-            crt_memcpy_s_0c240(newSlots, table->capacity, oldSlots, table->usedBytes);
+            crt_memcpy_s_0c240(newSlots, table->stackBufferSize, oldSlots, table->stackSize);
             MemoryManager::Instance().Deallocate(oldSlots, 0);
         }
     }
 
     // Insert the new key through BSTHashMap::Insert.
-    slotIdx = table->usedBytes;
-    table->usedBytes = newCount;
+    slotIdx = table->stackSize;
+    table->stackSize = newCount;
     oldCount = slotIdx;
     keyCopy = key;
-    BSTHashMap_Insert_644c0(&table->slotMap, &keyCopy, &oldCount, &hash, 0xFFFFFFFFFFFFFFFEULL);
+    BSTHashMap_Insert_644c0(&table->map, &keyCopy, &oldCount, &hash, 0xFFFFFFFFFFFFFFFEULL);
 
 LABEL_17:
     // Store the value into the slot and return it.
     {
         unsigned int result = *valuePtr;
-        *(unsigned*)((char*)table->slots + slotIdx) = result;
+        *(unsigned*)((char*)table->stackBuffer + slotIdx) = result;
         return result;
     }
 }

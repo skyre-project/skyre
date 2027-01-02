@@ -2,18 +2,10 @@
 // sub_140789df0: cloned from sub_1407c5fb0 (same instruction shape; address references re-pointed by shapeclone.py)
 // BSTArray append-with-addref: reserve capacity in a2 for a1's elements, then copy and IncRef each.
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140789df0_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140789df0_elem {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140789df0_elem) == 0x10, "Struct_140789df0_elem layout");
-}
 
 // Opaque_140789df0_elem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140789df0_elem;
@@ -71,7 +63,7 @@ extern "C" char sub_140789df0(clib::BSTArray<void>* src /* src: GUESS (low) */, 
                 dstElem->element = *it;
                 Opaque_140789df0_elem* elem = (Opaque_140789df0_elem*)*it;  // src: GUESS (medium) (element pointer)
                 if (elem)
-                    _InterlockedIncrement((volatile long*)((Struct_140789df0_elem*)elem)->refCount);  // addref the element
+                    _InterlockedIncrement((volatile long*)&((CountedObject*)elem)->refCount);  // addref the element
                 dstElem->element = elem;
             }
         }

@@ -2,6 +2,7 @@
 // Layout: types/DescriptionBox.h
 #include "polymorphic_object.h"
 #include "types/Struct_1415e8cb0.h"
+#include "types/UI_image3.h"
 #include "types/UI_image.h"
 #include "types/TagField.h"
 #include "types/MemoryManager.h"
@@ -168,16 +169,6 @@ struct Struct_1415eb390_tex10_a {
     float height;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415eb390_tex10_a) == 0x10, "Struct_1415eb390_tex10_a layout");
-}
-
-namespace {
-// Struct_1415eb390_btn80_img: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415eb390_btn80_img {
-    UI_image* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0xA8];
-    void* texture;  // B0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415eb390_btn80_img) == 0xB8, "Struct_1415eb390_btn80_img layout");
 }
 
 namespace {
@@ -893,9 +884,9 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     }
 
     UI_Button3_SetText((char*)this->downButton, str_Empty_19);
-    Struct_1415eb390_btn80_img* btn80_img = (Struct_1415eb390_btn80_img*)new UIImage3(nullptr);  // src: GUESS (medium)
+    UI_image3* btn80_img = (UI_image3*)new UIImage3(nullptr);  // src: GUESS (medium)
     Struct_1415eb390_tex10_a* tex28_a = (Struct_1415eb390_tex10_a*)find_tex(0x1c);  // src: GUESS (medium)
-    btn80_img->texture = tex28_a;
+    btn80_img->picture = (UIImageTextureSlot *)tex28_a;
     w = defSz;
     h = defSz;
     if (tex28_a) {
@@ -904,7 +895,7 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     }
     {
         V4 r = {0.0f, 0.0f, w, h};  // src: GUESS (low)
-        (*(void (**)(void*, V4*))&(btn80_img->vtbl)->childrenEnd)(btn80_img, &r);
+        (*(void (**)(void*, V4*))&((*(UI_image **)btn80_img))->childrenEnd)(btn80_img, &r);
     }
     UIContainer_SetContent((long long*)this->downButton, (long long)btn80_img);
     {
@@ -941,9 +932,9 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     }
 
     UI_Button3_SetText((char*)this->upButton, str_Empty_19);
-    Struct_1415eb390_btn80_img* btn90_img = (Struct_1415eb390_btn80_img*)new UIImage3(nullptr);  // src: GUESS (medium)
+    UI_image3* btn90_img = (UI_image3*)new UIImage3(nullptr);  // src: GUESS (medium)
     Struct_1415eb390_tex10_a* tex28_b = (Struct_1415eb390_tex10_a*)find_tex(0x1c);  // src: GUESS (medium)
-    btn90_img->texture = tex28_b;
+    btn90_img->picture = (UIImageTextureSlot *)tex28_b;
     w = defSz;
     h = defSz;
     if (tex28_b) {
@@ -952,7 +943,7 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     }
     {
         V4 r = {0.0f, 0.0f, w, h};  // src: GUESS (low)
-        (*(void (**)(void*, V4*))&(btn90_img->vtbl)->childrenEnd)(btn90_img, &r);
+        (*(void (**)(void*, V4*))&((*(UI_image **)btn90_img))->childrenEnd)(btn90_img, &r);
     }
     UIContainer_SetContent((long long*)this->upButton, (long long)btn90_img);
     {

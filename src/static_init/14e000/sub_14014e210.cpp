@@ -11,21 +11,13 @@ struct Struct_14014e210_o {
 static_assert(sizeof(Struct_14014e210_o) == 0x8, "Struct_14014e210_o layout");
 }
 
-namespace {
-// Struct_14014e210_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14014e210_self {
-    unsigned char _pad_0[0x9C];
-    int chargeOverride;                          // 9C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14014e210_self) == 0xA0, "Struct_14014e210_self layout");
-}
 extern "C" float MagicItem_CalculateTotalGoldValue(void** self, void* p);  // 140151780
 extern "C" float MagicFormulas_GetEnchantmentCharge(float a);  // 140421e60
 
-extern "C" int sub_14014e210(Struct_14014e210_self* self) {
-    Struct_14014e210_o* o = (Struct_14014e210_o*)((EnchantmentItem*)self)->GetData1();
+extern "C" int sub_14014e210(EnchantmentItem* self) {
+    Struct_14014e210_o* o = (Struct_14014e210_o*)self->GetData1();
     if ((*(char*)&o->flags & 1) != 0)
-        return self->chargeOverride;
+        return self->data.chargeOverride;
     MagicItem_CalculateTotalGoldValue((void**)self, (void*)0);
     return (int)MagicFormulas_GetEnchantmentCharge(MagicItem_CalculateTotalGoldValue((void**)self, (void*)0));
 }

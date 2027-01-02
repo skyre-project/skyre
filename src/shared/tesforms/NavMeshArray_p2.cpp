@@ -20,8 +20,6 @@ struct Struct_1404c2530_unk50_el {
 };
 static_assert(sizeof(Struct_1404c2530_unk50_el) == 0x10, "Struct_1404c2530_unk50_el layout");
 }
-// Opaque_1404c2530_entryData: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404c2530_entryData;
 namespace {
 // Struct_1404c2530_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404c2530_entry {
@@ -79,8 +77,8 @@ unsigned int NavMeshArray::FindClosestNavmeshAndTriangleForPoint(float* point /*
         do {
             unsigned short subIdx = 0xFFFF;  // src: GUESS (medium)
             char hasPlaneHit = 0;  // src: GUESS (low)
-            Opaque_1404c2530_entryData* entryData = (Opaque_1404c2530_entryData*)(((char**)candidates->navMeshes.data)[(size_t)i] + 0x28);  // src: GUESS (low)
-            if (((BSNavmesh*)entryData)->FindClosestTriangleForLocation(point, &subIdx, &hasPlaneHit)) {
+            BSNavmesh* entryData = (BSNavmesh*)(((char**)candidates->navMeshes.data)[(size_t)i] + 0x28);  // src: GUESS (low)
+            if (entryData->FindClosestTriangleForLocation(point, &subIdx, &hasPlaneHit)) {
                 if (hasPlaneHit) {
                     float hitZ = point[2];  // src: GUESS (low)
                     BSNavmesh_ComputeTriangleZForLocation((BSNavmesh*)(((long long*)candidates->navMeshes.data)[(size_t)i] + 0x28), subIdx, point, &hitZ);

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiExtraData.h"
@@ -15,15 +16,6 @@
 #include "types/MemoryManager.h"
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14109d9f0_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14109d9f0_newObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14109d9f0_newObj) == 0x10, "Struct_14109d9f0_newObj layout");
-}
 
 // Opaque_14109d9f0_newObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14109d9f0_newObj;
@@ -107,7 +99,7 @@ void bhkRagdollTemplate::RefreshSlots(NiStream* stream /* src: GUESS (high) */) 
         NiRefObject* oldRef = (NiRefObject*)*(volatile long**)(slots + 8 * i);  // src: GUESS (medium) (currently held slot object)
         if ((volatile long*)oldRef != (volatile long*)newObj) {
             if (newObj)
-                _InterlockedIncrement((volatile long*)((Struct_14109d9f0_newObj*)newObj)->refCount);
+                _InterlockedIncrement((volatile long*)&((CountedObject*)newObj)->refCount);
             *(void**)(slots + 8 * i) = newObj;
             // Release the replaced object; the last reference frees it via its vtable slot 1.
             if (oldRef) {

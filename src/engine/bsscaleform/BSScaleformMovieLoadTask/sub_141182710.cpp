@@ -1,5 +1,6 @@
 // name: MeasureTextExtents  // src: GUESS (confidence: medium) (builds a text config, creates a widget and applies style, then writes width/height scaled /20, +4 in)
 #include "types/Struct_141181d70.h"
+#include "types/GFxTextDocView.h"
 #include <intrin.h>
 #include <stddef.h>
 #include "types/GMemoryHeap.h"
@@ -30,9 +31,6 @@ struct Struct_141182710_cfgSrc {
 };
 static_assert(sizeof(Struct_141182710_cfgSrc) == 0x34, "Struct_141182710_cfgSrc layout");
 }
-
-// Opaque_141182710_cacheRec: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141182710_cacheRec;
 
 // sub_141182710: builds a config/cache record from owner state, computes a 2-float result into a2, and releases its refcounted temporaries.
 extern "C" void GFxDrawTextManager_CheckFontStatesChange(void* self);  // 141180f60
@@ -90,7 +88,7 @@ extern "C" float* sub_141182710(Struct_141181d70* self /* src: GUESS (high) */,
     Loc L;
     unsigned long long ownerHandle;  // src: GUESS (low)
     Struct_141182710_cfgSrc* cfgSrc;  // src: GUESS (medium)
-    Opaque_141182710_cacheRec* cacheRec;  // src: GUESS (medium)
+    GFxTextDocView* cacheRec;  // src: GUESS (medium)
     float heightRaw;  // src: GUESS (low)
 
     GFxDrawTextManager_CheckFontStatesChange(self);
@@ -124,15 +122,15 @@ extern "C" float* sub_141182710(Struct_141181d70* self /* src: GUESS (high) */,
     L.v22 = cfgSrc->unk28;
     L.v23 = cfgSrc->unk2C;
     L.v24 = cfgSrc->unk30;
-    cacheRec = (Opaque_141182710_cacheRec*)GFxDrawTextManager_CreateTempDoc(self, L.v17, &L.v25, &L.v13, scale * 20.0f, 0.0f);
+    cacheRec = (GFxTextDocView*)GFxDrawTextManager_CreateTempDoc(self, L.v17, &L.v25, &L.v13, scale * 20.0f, 0.0f);
     *(unsigned short*)L.v20 = 0;
-    ApplyTextStyle(self, (GFxTextDocView*)cacheRec, L.v17, &L.v25, &L.v13);
+    ApplyTextStyle(self, cacheRec, L.v17, &L.v25, &L.v13);
     {
         typedef void (*F3)(char*, unsigned long long, unsigned long long);
         ((F3)(void*)GFxTextDocView_SetText_4ffd0)((char*)cacheRec, (*refPtr & 0xFFFFFFFFFFFFFFFCull) + 0xC, 0xFFFFFFFFFFFFFFFFull);
     }
     heightRaw = GFxTextDocView_GetTextHeight(cacheRec);
-    *outXY = (GFxTextDocView_GetTextWidth((GFxTextDocView*)cacheRec) / 20.0f) + 4.0f;  // src: GUESS (low)
+    *outXY = (GFxTextDocView_GetTextWidth(cacheRec) / 20.0f) + 4.0f;  // src: GUESS (low)
     outXY[1] = (heightRaw / 20.0f) + 4.0f;
     if (cacheRec)
         GRefCountNTSImpl_Release(cacheRec);

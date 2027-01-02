@@ -2,6 +2,7 @@
 // Layout: types/BSPathEventManager.h
 #include "record_of.h"
 #include "types/BSPathEventManager.h"
+#include "types/_nested.h"
 #include <stdint.h>
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
@@ -159,16 +160,6 @@ struct EntryObj {
 };
 }
 struct MemoryManager;
-namespace {
-// Struct_141211840_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141211840_entry {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141211840_entry) == 0x18, "Struct_141211840_entry layout");
-}
 // Opaque_141211750_entries: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141211750_entries;
 namespace {
@@ -293,7 +284,7 @@ unsigned BSPathEventManager::AddRequest(unsigned long long hashKey /* src: GUESS
     SKD_FN(141211840);
     unsigned long long key = hashKey;  // src: GUESS (medium)
     Struct_141211840_newEntry* slot;  // src: GUESS (medium)
-    Struct_141211840_entry* entry;  // src: GUESS (medium)
+    clib::BSTArray<void>* entry;  // src: GUESS (medium)
     unsigned index;  // src: GUESS (medium)
     unsigned counterValue;  // src: GUESS (low)
 
@@ -306,7 +297,7 @@ unsigned BSPathEventManager::AddRequest(unsigned long long hashKey /* src: GUESS
         bool atEnd = bucket->next == 0;  // src: GUESS (medium)
         while (!atEnd) {
             if (bucket->key == hashKey) {
-                entry = (Struct_141211840_entry*)bucket->requestIds;
+                entry = (clib::BSTArray<void>*)bucket->requestIds;
                 if (entry)
                     goto LABEL_14;
                 break;
@@ -315,15 +306,15 @@ unsigned BSPathEventManager::AddRequest(unsigned long long hashKey /* src: GUESS
             atEnd = (char*)bucket == (char*)this->pathingCallbacks.sentinel;
         }
     }
-    entry = (Struct_141211840_entry*)MemoryManager::Instance().Allocate(0x18, 0, 0);
+    entry = (clib::BSTArray<void>*)MemoryManager::Instance().Allocate(0x18, 0, 0);
     slot = (Struct_141211840_newEntry*)entry;
     if (entry) {
         ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(entry);
-        ((char* (*)(void* a))BSTArrayBase_ctor)(&entry->count);
+        ((char* (*)(void* a))BSTArrayBase_ctor)((unsigned char(*)[8])&entry->size);
         AllocFunctor allocFn;  // src: GUESS (low)
         allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFn.data = entry;
-        BSTArrayBase_InitialReserve(&entry->count, &allocFn, 1, 4);
+        BSTArrayBase_InitialReserve(&entry->size, &allocFn, 1, 4);
     } else {
         entry = 0;
     }
@@ -338,7 +329,7 @@ LABEL_14:
         AllocFunctor allocFn2;  // src: GUESS (low)
         allocFn2.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFn2.data = entry;
-        index = BSTArrayBase_AddUninitialized(&entry->count, &allocFn2, entry->capacity, 4);
+        index = BSTArrayBase_AddUninitialized(&entry->size, &allocFn2, entry->capacity, 4);
     }
     if (index != 0xFFFFFFFFu)
         *(unsigned*)(*(char**)entry + 4 * (uint64_t)index) = counterValue;

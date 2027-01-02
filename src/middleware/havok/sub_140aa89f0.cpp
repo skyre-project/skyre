@@ -5,6 +5,7 @@
 // object at a1 (field offset = u16 at descriptor+0x1E) into the writer a3 (vtable slot 0x30 = begin-element,
 // 0x38 = end-element). Members flagged 0x200 (+0x1C) are skipped.
 #include "types/hkStatisticsCollector.h"
+#include "types/_nested.h"
 #include "types/Struct_140aa89f0.h"
 
 namespace {
@@ -13,16 +14,6 @@ struct Struct_140aa89f0_object {
     unsigned char _pad_0[0x8];
     unsigned long long elementClass;  // 08  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140aa89f0_f: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140aa89f0_f {
-    unsigned long long elements;           // 00  src: GUESS (medium)
-    unsigned int elementCount;                 // 08  src: GUESS (medium)
-    int capacityAndFlags;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140aa89f0_f) == 0x10, "Struct_140aa89f0_f layout");
 }
 
 namespace {
@@ -84,10 +75,10 @@ extern "C" void sub_140aa89f0(char* object, Opaque_140aa89f0_a2* classData, hkSt
             }
             break;
         case 0x16: {
-            Struct_140aa89f0_f* f = (Struct_140aa89f0_f*)(object + m->memberOffset);
+            clib::hkArray* f = (clib::hkArray*)(object + m->memberOffset);
             int unk0C = f->capacityAndFlags;
             if (unk0C >= 0 || collector->includeUnmanagedArrayMemory) {
-                unsigned unk08 = f->elementCount;
+                unsigned unk08 = f->size;
                 int capacity = unk0C & 0x3FFFFFFF;
                 int objSize = hkClassMember_getArrayMemberSize_a9460((char*)m);
                 if (objSize >= 0) {
@@ -100,8 +91,8 @@ extern "C" void sub_140aa89f0(char* object, Opaque_140aa89f0_a2* classData, hkSt
                         nm = name;
                     }
                     if (capacity > 0) {
-                        hkStatisticsCollectorUtil_addArrayData(nm, f->elements, unk08, capacity, objSize, (char*)collector);
-                        hkStatisticsCollectorUtil_addArrayContents((char*)m, f->elements, unk08, (char*)collector);
+                        hkStatisticsCollectorUtil_addArrayData(nm, (unsigned long long)f->data, unk08, capacity, objSize, (char*)collector);
+                        hkStatisticsCollectorUtil_addArrayContents((char*)m, (unsigned long long)f->data, unk08, (char*)collector);
                     }
                     if (isArr) wrEnd((char*)collector);
                 }

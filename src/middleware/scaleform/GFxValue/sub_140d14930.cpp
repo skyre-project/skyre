@@ -5,6 +5,7 @@
 // entry. Flags a4: 1 = also recurse into the parent (a1+0x10) via its vslot 0x40, 4 = include flagged-hidden entries,
 // 8 = skip resolving type-0xa (getter) values. a5 = optional "this" override for the getter call.
 #include "types/GASObject.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GASStringContext.h"
 #include "types/GASObjectInterface__MemberVisitor.h"
 #include "types/GASObjectInterface.h"
@@ -23,14 +24,6 @@ struct Struct_140d14930_140d14930_el {
     unsigned char unk00[0x10];          // 00
     unsigned char nextInChain[0x8];           // 10  src: GUESS (low)
     unsigned char memberName[0x18];          // 18  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140d14930_holder: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d14930_holder {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -151,7 +144,7 @@ extern "C" void sub_140d14930(GASObject* self, GASStringContext* stringContext, 
             }
             curSelf = 0;
         }
-        unsigned long long sizeMask = ((Struct_140d14930_holder*)(*holder))->sizeMask;
+        unsigned long long sizeMask = ((GHashSetBase__TableType*)(*holder))->SizeMask;
         if (idx <= (long long)sizeMask && (unsigned long long)++idx <= sizeMask) {
             unsigned long long* cursor = (unsigned long long*)&((Struct_140d14930_140d14930_el*)(*holder))[idx].nextInChain[0];
             do {

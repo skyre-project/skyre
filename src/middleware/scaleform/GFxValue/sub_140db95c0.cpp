@@ -2,16 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140db95c0: null-check a2, register via sub_140d1d920, vtable-dispatch allocation/callback with scratch guard, release refcount on v5.
 #include "types/GASArrayObject.h"
+#include "types/GASGlobalContext.h"
 #include <windows.h>
 #include "global_names.h"
-
-namespace {
-// Struct_140db95c0_stringContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140db95c0_stringContext {
-    unsigned char _pad_0[0x520];
-    char* heap;  // 520  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140db95c0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -32,7 +25,7 @@ extern "C" char sub_140db95c0(long long* stringContext /* src: GUESS (medium) */
     if (!pobj)
         return 0;
     GASNameFunction_AddConstMembers((void**)pobj, stringContext, (long long*)GASAsBroadcaster_FunctionTable, 1);
-    char* obj = ((Struct_140db95c0_stringContext*)(*stringContext))->heap;
+    char* obj = (char *)((GASGlobalContext*)(*stringContext))->pHeap;
     char* arrayMemory = (*(char* (**)(void*, unsigned int, int))(*(char**)obj + 0x50))(obj, 0x98, 0);
     GASArrayObject* arrayObject;
     if (arrayMemory)

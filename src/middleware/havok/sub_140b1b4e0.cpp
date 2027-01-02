@@ -2,51 +2,10 @@
 // sub_140b1b4e0: hkbVariableSequencedData::sampleIntOrBoolVariable
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b1b4e0_p0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b1b4e0_p0 {
-    unsigned char _pad_0[0x58];
-    unsigned char behaviorGraph[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b1b4e0_p0) == 0x60, "Struct_140b1b4e0_p0 layout");
-}
-
-namespace {
-// Struct_140b1b4e0_p0_2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b1b4e0_p0_2 {
-    unsigned char _pad_0[0x58];
-    unsigned char behaviorGraph[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b1b4e0_p0_2) == 0x60, "Struct_140b1b4e0_p0_2 layout");
-}
-
-namespace {
-// Struct_140b1b4e0_p58: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b1b4e0_p58 {
-    unsigned char _pad_0[0xC8];
-    unsigned char variableIdMap[0x8];  // C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b1b4e0_p58) == 0xD0, "Struct_140b1b4e0_p58 layout");
-}
-
-namespace {
-// Struct_140b1b4e0_p58_2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b1b4e0_p58_2 {
-    unsigned char _pad_0[0xD8];
-    unsigned char variableValueSet[0x8];  // D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b1b4e0_p58_2) == 0xE0, "Struct_140b1b4e0_p58_2 layout");
-}
-
-namespace {
-// Struct_140b1b4e0_pd8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b1b4e0_pd8 {
-    unsigned char _pad_0[0x10];
-    unsigned char wordVariableValues[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b1b4e0_pd8) == 0x18, "Struct_140b1b4e0_pd8 layout");
-}
+#include "types/hkbBehaviorGraph.h"
+#include "types/hkbVariableValueSet.h"
+#include "types/hkbSymbolIdMap.h"
+#include "types/hkbCharacter.h"
 
 extern "C" int hkbSymbolIdMap_translateId(void* from, void* to, int id);  // 140af0420
 extern "C" float DAT_141b5be14;
@@ -67,7 +26,6 @@ struct hkbIntVariableSequencedData {
 };
 }
 
-struct Opaque_140b1b4e0_a6;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b1b4e0(
     hkbIntVariableSequencedData* self,
@@ -75,7 +33,7 @@ extern "C" void sub_140b1b4e0(
     void*** targetRef /* src: GUESS (medium) */,
     float time,
     int a5,
-    Opaque_140b1b4e0_a6* from /* src: GUESS (medium) */,
+    hkbSymbolIdMap* from /* src: GUESS (medium) */,
     int32_t* nextSampleIndex) {
     int32_t count = self->numSamples;
     if (!count) {
@@ -109,14 +67,14 @@ extern "C" void sub_140b1b4e0(
         }
     }
 
-    Struct_140b1b4e0_p0* targetRoot = (Struct_140b1b4e0_p0*)(*targetRef);
-    Struct_140b1b4e0_p58* targetCtx = (Struct_140b1b4e0_p58*)*(char**)&targetRoot->behaviorGraph;
-    void* map = *(void**)&targetCtx->variableIdMap;
+    hkbCharacter* targetRoot = (hkbCharacter*)(*targetRef);
+    hkbBehaviorGraph* targetCtx = targetRoot->behaviorGraph;
+    void* map = *(void**)&targetCtx->variableIDMap;
     int32_t wordIdx = hkbSymbolIdMap_translateId(from, map, self->variableIndex);
     if (wordIdx != -1) {
-        Struct_140b1b4e0_p0_2* p0_2 = (Struct_140b1b4e0_p0_2*)(*targetRef);
-        Struct_140b1b4e0_p58_2* p58_2 = (Struct_140b1b4e0_p58_2*)*(char**)&p0_2->behaviorGraph;
-        Struct_140b1b4e0_pd8* pd8 = (Struct_140b1b4e0_pd8*)*(char**)&p58_2->variableValueSet;
+        hkbCharacter* p0_2 = (hkbCharacter*)(*targetRef);
+        hkbBehaviorGraph* p58_2 = p0_2->behaviorGraph;
+        hkbVariableValueSet* pd8 = (hkbVariableValueSet*)*(char**)&p58_2->variableValueSet;
         int32_t* values = *(int32_t**)&pd8->wordVariableValues;
         values[wordIdx] = val;
     }

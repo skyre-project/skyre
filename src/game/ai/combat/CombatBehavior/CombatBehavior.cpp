@@ -87,17 +87,6 @@ struct Struct_14086d770_table {
 };
 static_assert(sizeof(Struct_14086d770_table) == 0x20, "Struct_14086d770_table layout");
 }
-namespace {
-// Struct_14086d770_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14086d770_child {
-    unsigned char _pad_0[0x140];
-    void* table;                       // 140  src: GUESS (low)
-    int status;                         // 148  src: GUESS (low)
-    unsigned char _pad_14C[0xC];
-    void* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14086d770_child) == 0x160, "Struct_14086d770_child layout");
-}
 extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" char* CombatBehaviorThread_ctor(char* self, long long a, char* rec);  // 140872ae0
 struct CombatBehaviorThread;
@@ -133,14 +122,6 @@ struct Struct_14086d870_v6 {
 };
 static_assert(sizeof(Struct_14086d870_v6) == 0x20, "Struct_14086d870_v6 layout");
 }
-namespace {
-// Struct_14086d870_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14086d870_threadBlock {
-    unsigned char _pad_0[0x6A0];
-    Struct_14086d870_unk6A0* currentThread;  // 6A0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14086d870_threadBlock) == 0x6A8, "Struct_14086d870_threadBlock layout");
-}
 struct CombatBehaviorThread_1408aff80;
 struct CombatBehaviorTreeNode;
 namespace {
@@ -151,8 +132,6 @@ struct Struct_1408aff80_self {
 };
 static_assert(sizeof(Struct_1408aff80_self) == 0x8, "Struct_1408aff80_self layout");
 }
-// Opaque_1408aff80_thread: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408aff80_thread;
 extern "C" int ConditionalChildSelector_SelectChild(void* self, const CombatBehaviorTreeNode* list, int startIndex);
 extern "C" CombatBehaviorThread_1408aff80* CombatBehavior_CreateChildThread(void* a, unsigned int b, char c);
 extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);
@@ -182,13 +161,13 @@ char* CombatBehavior::CreateChildThread(unsigned index /* src: GUESS (high) */, 
     CombatChildThreadSlot* owner /* src: GUESS (low) */ = (CombatChildThreadSlot*)this;
     Struct_14086d770_slot* slot = (Struct_14086d770_slot*)&tls_currentThread;  // src: GUESS (medium) TLS current-record slot
     char* rec = (char*)slot->thread;  // src: GUESS (medium) current record
-    Struct_14086d770_child* child = (Struct_14086d770_child*)new Obj(rec);  // src: GUESS (medium) newly constructed child thread
+    CombatBehaviorThread* child = (CombatBehaviorThread*)new Obj(rec);  // src: GUESS (medium) newly constructed child thread
     Struct_14086d770_table* table = (slot->thread)->unk138;  // src: GUESS (medium) record's binding table
     child->status = 0;
     CombatBehaviorThread_SetCurrentNode(child, ((char**)table->children)[(unsigned long long)index]);  // src: GUESS (low)
-    child->table = table;
+    child->previousNode = (CombatBehaviorTreeNode *)table;
     if (registerChild)
-        CombatBehaviorController_AddThread(child->controller, (CombatBehaviorThread*)child);  // src: GUESS (low)
+        CombatBehaviorController_AddThread(child->controller, child);  // src: GUESS (low)
     return (char*)child;  // src: GUESS (low)
 }
 
@@ -198,8 +177,8 @@ long long CombatBehavior::StartChildThread(CombatBehaviorThread* context /* src:
     char* unused /* src: GUESS (high) */ = (char*)this;
     (void)unused;
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    Struct_14086d870_threadBlock* threadBlock = (Struct_14086d870_threadBlock*)tls[g_tls_index];  // src: GUESS (medium)
-    Struct_14086d870_v6* oldNode = (threadBlock->currentThread)->unk138;  // src: GUESS (low)
+    ModuleTlsBlock* threadBlock = tls[g_tls_index];  // src: GUESS (medium)
+    Struct_14086d870_v6* oldNode = (((Struct_14086d870_unk6A0 *)threadBlock->currentThread))->unk138;  // src: GUESS (low)
     // Clear the context's counter before wiring it to the shared table.
     context->status = 0;
     CombatBehaviorThread_SetCurrentNode(context, ((char**)oldNode->children)[index]);
@@ -225,7 +204,7 @@ void CombatBehavior::ResolveChildThread() {
         self->childThread = CombatBehavior_CreateChildThread(self, index, true);
         return;
     }
-    Opaque_1408aff80_thread* thread = (Opaque_1408aff80_thread*)*threadSlot;  // src: GUESS (medium) thread object used for cleanup
+    CombatBehavior* thread = (CombatBehavior*)*threadSlot;  // src: GUESS (medium) thread object used for cleanup
     CombatBehaviorThread_SetStatus(thread, (char*)1);
     // known name: sub_140872fa0 = CombatBehaviorThread_1408aff80::Ascend
     CombatBehaviorThread_Ascend(thread);

@@ -1,6 +1,8 @@
 // IMovementState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/IMovementState.h
 #include "types/IMovementQueryState.h"
+#include "types/BSPathingFaceTarget.h"
+#include "types/NiPoint3.h"
 #include "types/Struct_141227060.h"
 #include "types/Struct_141226ed0.h"
 #include "types/Struct_1411d69f0.h"
@@ -28,27 +30,6 @@ struct Struct_1411d6760_out {
 };
 }
 
-namespace {
-// Struct_1411d66f0_t: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1411d66f0_t {
-    unsigned char _pad_0[0x4];
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1411d6760_vtable: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411d6760_vtable {
-    unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1411d6760_vtable) == 0x48, "Struct_1411d6760_vtable layout");
-}
-
-// Opaque_141226ed0_ownerObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141226ed0_ownerObj;
-
 // Opaque_141227060_probeResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141227060_probeResult;
 extern "C" char DAT_14191b448[];
@@ -68,14 +49,6 @@ extern "C" unsigned char MovementUtils_CanStrafe(char* a);  // 14120eb60
 extern "C" bool BSPathingFaceTarget_HasFaceTarget(char* a);  // 1412442c0
 extern "C" float IMovementState_DenormalizeRotationSpeed(void* self /* src: GUESS (low) */, float speed /* src: GUESS (low) */);  // 1411d6ba0
 extern "C" float IMovementState_DenormalizeTurnWhileMovingSpeed(void* self /* src: GUESS (low) */, float speed /* src: GUESS (low) */);  // 1411d6d60
-namespace {
-// Struct_1411d5f80_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411d5f80_vtbl {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-};
-}
 extern "C" const float DAT_14331c45c;
 extern "C" const float DAT_14331c460;
 extern "C" long long MovementUtils_ComputeDirectionVector(void*, void*, long long, unsigned char);  // 14120ed50
@@ -90,9 +63,6 @@ struct Struct_1411d67b0_words {
     unsigned char _pad_0[0x14];
     float maxSpeed;  // 14  src: GUESS (medium)
 };
-}
-namespace {
-static_assert(sizeof(Struct_1411d5f80_vtbl) == 0x40, "Struct_1411d5f80_vtbl layout");
 }
 namespace {
 static_assert(sizeof(Struct_1411d67b0_words) == 0x18, "Struct_1411d67b0_words layout");
@@ -216,10 +186,10 @@ float IMovementState::GetMinSpeed() {
         _ReadWriteBarrier();
         --remaining;
     } while (remaining);
-    Struct_1411d6760_vtable* vtable = (Struct_1411d6760_vtable*)*(void**)this;  // src: GUESS (high) first qword of obj is the vtable pointer
+    IMovementState_vtbl* vtable = (IMovementState_vtbl*)*(void**)this;  // src: GUESS (high) first qword of obj is the vtable pointer
     out.flag = 0;
     // vtable slot +0x40 fills 'out'; a zero return means failure
-    if (!((unsigned char (*)(void*, void*))((const IMovementState_vtbl*)vtable)->DoGetCurrentMaxSpeeds)(this, &out))
+    if (!((unsigned char (*)(void*, void*))vtable->DoGetCurrentMaxSpeeds)(this, &out))
         return 0.0f;
     return ((Struct_1411d6760_out*)(&out))->minSpeed;
 }
@@ -391,7 +361,7 @@ float* IMovementState::ComputeAccelerationDeceleration(MovementParameters* scale
     bool queryFlag = MovementUtils_CanStrafe((char*)limits) != 0;  // src: GUESS (low)
     bool ownerFlag = false;  // src: GUESS (low)
     if (owner) {
-        Opaque_141226ed0_ownerObj* ownerObj = (Opaque_141226ed0_ownerObj*)(char*)((IMovementQueryState*)owner)->QFaceTarget();  // src: GUESS (low)
+        BSPathingFaceTarget* ownerObj = (BSPathingFaceTarget*)(char*)((IMovementQueryState*)owner)->QFaceTarget();  // src: GUESS (low)
         if (BSPathingFaceTarget_HasFaceTarget((char*)ownerObj))
             ownerFlag = true;
     }
@@ -454,12 +424,12 @@ long long IMovementState::GetDirectionVector(long long ctx /* src: GUESS (low) *
     IMovementState* self /* src: GUESS (medium) */ = (IMovementState*)self_1411d5f80;
     Vec3 first;  // src: GUESS (low)
     Vec3 second;  // src: GUESS (low)
-    Struct_1411d5f80_vtbl* vtbl = (Struct_1411d5f80_vtbl*)*(void**)self;  // src: GUESS (medium)
+    IMovementState_vtbl* vtbl = (IMovementState_vtbl*)*(void**)self;  // src: GUESS (medium)
     first.x = (*(const float*)&NiPoint3_ZERO);
     first.y = g_HighProcessData_ctor_float;
     first.z = g_HighProcessData_ctor_float_2;
     ((void (*)(void*, Vec3*))(*(const IMovementState_vtbl**)self)->DoGetEulerAngles)(self, &first);
-    vtbl = (Struct_1411d5f80_vtbl*)*(void**)self;
+    vtbl = (IMovementState_vtbl*)*(void**)self;
     second.x = (*(const float*)&NiPoint3_ZERO);
     second.y = g_HighProcessData_ctor_float;
     second.z = g_HighProcessData_ctor_float_2;
@@ -544,8 +514,8 @@ void IMovementState::GetTransform(void* out__p) {
     t.d = 0;
     ((void (*)(void*, void*))(*(MovementTweenerArbiter_vtbl**)(self))->RegisterWithController)(self, &t);
     float x = *(float*)((char*)&t + 0);  // src: GUESS (medium)
-    float y = ((Struct_1411d66f0_t*)(&t))->y;  // src: GUESS (medium)
-    float z = ((Struct_1411d66f0_t*)(&t))->z;  // src: GUESS (medium)
+    float y = ((NiPoint3*)(&t))->y;  // src: GUESS (medium)
+    float z = ((NiPoint3*)(&t))->z;  // src: GUESS (medium)
     MovementUtils_ComputeRotationFromEulerAngles(z, x, y, out);
     out->scale = 0x3F800000;
 }

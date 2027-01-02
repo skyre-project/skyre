@@ -3,15 +3,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "skd_ints.h"
-
-namespace {
-// Struct_140e5be70_dstMap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e5be70_dstMap {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e5be70_dstMap) == 0x10, "Struct_140e5be70_dstMap layout");
-}
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 struct Struct_140e5be70_node;
@@ -168,7 +160,7 @@ extern "C" void sub_140e5be70(Struct_140e5be70_dst* dst /* src: GUESS (medium) *
         pair.m128i_u64[0] = (unsigned long long)key;
         pair.m128i_u64[1] = (unsigned long long)valPtr;
 
-        Struct_140e5be70_dstMap* dstMap = (Struct_140e5be70_dstMap*)dst->map;  // src: GUESS (medium)
+        GHashSetBase__TableType* dstMap = (GHashSetBase__TableType*)dst->map;  // src: GUESS (medium)
         unsigned long long hash = (unsigned long long)key[0]  // src: GUESS (medium)
                                   + 0x5D02F409D62AEE81ULL * key[6] + 0xD7C3E496A311B1BFULL * key[7] + 0x9B302C28162C613FULL * key[5] + 0x00FC5D1543EC5F01ULL * key[4] + 0x1003FULL * (key[1] + 0x1003FULL * (key[2] + 0x1003FULL * key[3])) - 0x514D9AFBC3E934FBULL;
 
@@ -176,7 +168,7 @@ extern "C" void sub_140e5be70(Struct_140e5be70_dst* dst /* src: GUESS (medium) *
             goto LABEL_40;
 
         {
-            unsigned long long idx = hash & dstMap->sizeMask;  // src: GUESS (medium)
+            unsigned long long idx = hash & dstMap->SizeMask;  // src: GUESS (medium)
             long long idxS = idx;  // src: GUESS (medium)
             Struct_140e5be70_chain* chain = (Struct_140e5be70_chain*)((long long)dstMap + 0x20 * idx + 0x10);  // src: GUESS (medium)
             if ((unsigned long long)chain->idxS == 0xFFFFFFFFFFFFFFFEULL || (unsigned long long)chain->homeBucket != idx)

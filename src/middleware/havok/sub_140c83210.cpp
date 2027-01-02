@@ -5,16 +5,13 @@
 #include "havok_simd.h"
 #include "havok_timer.h"
 #include "types/hkpCdBody.h"
+#include "types/hkpConvexShape.h"
+#include "types/hkpCollisionInput.h"
 #include "types/hkpCdPoint.h"
 
 using namespace hksimd;
 
 namespace {
-struct Struct_140c83210_convexShape {  // hkpConvexShape (the sphere)
-    unsigned char _pad_0[0x20];
-    float radius;  // 20
-};
-static_assert(sizeof(Struct_140c83210_convexShape) == 0x24, "Struct_140c83210_convexShape layout");
 
 struct Struct_140c83210_triangleShape {  // hkpTriangleShape
     unsigned char _pad_0[0x20];
@@ -36,11 +33,6 @@ struct Struct_140c83210_closest {  // hkpCollideTriangleUtil::ClosestPointTriang
 };
 static_assert(sizeof(Struct_140c83210_closest) == 0x20, "Struct_140c83210_closest layout");
 
-struct Struct_140c83210_input {  // hkpCollisionInput
-    unsigned char _pad_0[0x10];
-    float tolerance;  // 10
-};
-
 struct Struct_140c83210_collector {  // hkpCdPointCollector
     virtual void vf0();
     virtual void addCdPoint(const hkpCdPoint& point);  // 08
@@ -50,10 +42,10 @@ struct Struct_140c83210_collector {  // hkpCdPointCollector
 extern "C" int hkpCollideTriangleUtil_closestPointTriangle(const __m128* position, const __m128* triangle, const void* cache, Struct_140c83210_closest* result, void* featureOut);  // 140c93a60: hkpCollideTriangleUtil::closestPointTriangle
 
 extern "C" void sub_140c83210(Struct_140c83210_agent* self /* src: GUESS (high) */, const hkpCdBody* bodyA /* src: GUESS (high) */, const hkpCdBody* bodyB /* src: GUESS (high) */,
-                              const Struct_140c83210_input* input /* src: GUESS (high) */, Struct_140c83210_collector* collector /* src: GUESS (high) */) {
+                              const hkpCollisionInput* input /* src: GUESS (high) */, Struct_140c83210_collector* collector /* src: GUESS (high) */) {
     havok::TimerScope timer("TtSphereTri");
     const Struct_140c83210_triangleShape* triangle = (const Struct_140c83210_triangleShape*)bodyB->shape;
-    const Struct_140c83210_convexShape* sphere = (const Struct_140c83210_convexShape*)bodyA->shape;
+    const hkpConvexShape* sphere = (const hkpConvexShape*)bodyA->shape;
     const clib::hkTransformf& transformA = *(const clib::hkTransformf*)bodyA->motion;
     const clib::hkTransformf& transformB = *(const clib::hkTransformf*)bodyB->motion;
 

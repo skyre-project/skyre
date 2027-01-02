@@ -1,5 +1,6 @@
 // name: GetRecordAt  // src: GUESS (confidence: low) (returns base pointer at this+0x28 plus idx*24; generic indexed table accessor, owner unknown)
 // sub_140ec9580 -- address of element `idx` in a table of 24-byte records whose base pointer lives at this+0x28.
+#include "types/_nested.h"
 
 namespace {
 // Struct_140ec9580_unk28_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -10,14 +11,6 @@ struct Struct_140ec9580_unk28_el {
 static_assert(sizeof(Struct_140ec9580_unk28_el) == 0x18, "Struct_140ec9580_unk28_el layout");
 }
 
-namespace {
-// Struct_140ec9580_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ec9580_self {
-    unsigned char _pad_0[0x28];
-    Struct_140ec9580_unk28_el* entries;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ec9580_self) == 0x30, "Struct_140ec9580_self layout");
-}
-extern "C" void* sub_140ec9580(Struct_140ec9580_self* self, unsigned idx) {
-    return (self->entries)[(unsigned long long)idx].unk00;
+extern "C" void* sub_140ec9580(clib::BSTScatterTable* self, unsigned idx) {
+    return (((Struct_140ec9580_unk28_el *)self->entries))[(unsigned long long)idx].unk00;
 }

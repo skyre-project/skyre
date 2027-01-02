@@ -41,31 +41,6 @@
 #include "placeholder_slots.h"
 
 namespace {
-// Struct_14049c530_packTarg: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14049c530_packTarg {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14049c530_unk40: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14049c530_unk40 {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14049c530_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14049c530_p {
-    unsigned char _pad_0[0x40];
-    char* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14049c530_p) == 0x48, "Struct_14049c530_p layout");
-}
-
-namespace {
 // Struct_1407bab80_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407bab80_this {
     unsigned char _pad_0[0xF0];
@@ -1269,7 +1244,7 @@ void TESPackage::CalculateProcedureType(char* apLinkedRef /* name src: FO4_PDB *
             RefGuard_14049c530 g;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, (long long*)&g.p);
             if (g.p) {
-                TESBoundObject* f = (TESBoundObject*)((Struct_14049c530_p*)g.p)->baseForm;
+                TESBoundObject* f = (TESBoundObject*)((TESObjectREFR*)g.p)->data.objectReference;
                 switch (f->formType) {
                 case 0x18:
                 case 0x1C:
@@ -1325,7 +1300,7 @@ void TESPackage::CalculateProcedureType(char* apLinkedRef /* name src: FO4_PDB *
                 return;
             }
         } else if (targetKind == 3 && apLinkedRef) {
-            TESBoundObject* f = (TESBoundObject*)((Struct_14049c530_p*)apLinkedRef)->baseForm;
+            TESBoundObject* f = (TESBoundObject*)((TESObjectREFR*)apLinkedRef)->data.objectReference;
             switch (f->formType) {
             case 0x18:
             case 0x1C:
@@ -1381,7 +1356,7 @@ void TESPackage::CalculateProcedureType(char* apLinkedRef /* name src: FO4_PDB *
                 RefGuard_14049c530 g;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, (long long*)&g.p);
                 if (g.p) {
-                    char* ownerGroup = ((Struct_14049c530_p*)g.p)->baseForm;
+                    char* ownerGroup = (char *)((TESObjectREFR*)g.p)->data.objectReference;
                     if (ownerGroup && ((TESNPC*)ownerGroup)->formType == 0x2B) {
                         isOwned = true;
                     }
@@ -1393,7 +1368,7 @@ void TESPackage::CalculateProcedureType(char* apLinkedRef /* name src: FO4_PDB *
                 }
             } else if (kindCode == 1) {
                 if (PackageTarget_GetTargObject((char*)this->packTarg) &&
-                    ((Struct_14049c530_packTarg*)(PackageTarget_GetTargObject((char*)this->packTarg)))->formType == 0x2B) {
+                    ((TESForm*)(PackageTarget_GetTargObject((char*)this->packTarg)))->formType == 0x2B) {
                     this->procedureType = 8;
                 } else {
                     this->procedureType = 9;
@@ -1404,8 +1379,8 @@ void TESPackage::CalculateProcedureType(char* apLinkedRef /* name src: FO4_PDB *
                 } else {
                     this->procedureType = 9;
                 }
-            } else if (kindCode == 3 && apLinkedRef && ((Struct_14049c530_p*)apLinkedRef)->baseForm &&
-                       ((Struct_14049c530_unk40*)(((Struct_14049c530_p*)apLinkedRef)->baseForm))->formType == 0x2B) {
+            } else if (kindCode == 3 && apLinkedRef && ((TESObjectREFR*)apLinkedRef)->data.objectReference &&
+                       ((TESForm*)(((TESObjectREFR*)apLinkedRef)->data.objectReference))->formType == 0x2B) {
                 this->procedureType = 8;
             } else {
                 this->procedureType = 9;

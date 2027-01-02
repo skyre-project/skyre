@@ -1,6 +1,7 @@
 // name: GFxEditTextCharacter::~GFxEditTextCharacter  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.903, 5 matched callees agree; declared GFxEditTextCharacter::~GFxEditTextCharacter(void))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GASStringNode.h"
+#include "engine_views.h"
 #include "types/GVClass_141a29f00.h"
 #include "types/Struct_140d8e180.h"
 #include "types/GMemoryHeap.h"
@@ -8,25 +9,6 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d8e180_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d8e180_p {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d8e180_p) == 0xC, "Struct_140d8e180_p layout");
-}
-
-namespace {
-// Struct_140d8e180_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d8e180_v5 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d8e180_v5) == 0x18, "Struct_140d8e180_v5 layout");
-}
 
 namespace {
 // Struct_140d8e180_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -78,8 +60,8 @@ extern "C" long long sub_140d8e180(GFxEditTextCharacter* self) {
     if (unk198) {
         mmfree(unk198->unk28);
         mmfree(unk198->unk10);
-        Struct_140d8e180_v5* unk08 = (Struct_140d8e180_v5*)unk198->unk08;
-        if (--unk08->refCount == 0)
+        GASStringNode* unk08 = (GASStringNode*)unk198->unk08;
+        if (--unk08->RefCount == 0)
             GASStringNode_ReleaseNode((Obj*)unk08);
         mmfree(unk198);
     }
@@ -98,7 +80,7 @@ extern "C" long long sub_140d8e180(GFxEditTextCharacter* self) {
     }
     GRefCountImplCore_dtor_f3100(&self->documentListener);
     GAutoPtr_GFxEditTextCharacter_CSSHolder_dtor(&self->styleSheetHolder);
-    Struct_140d8e180_p* p = (Struct_140d8e180_p*)((uintptr_t)self->originalText & ~(uintptr_t)3);
+    CountedObject* p = (CountedObject*)((uintptr_t)self->originalText & ~(uintptr_t)3);
     if (_InterlockedExchangeAdd((volatile long*)&p->refCount, -1) == 1)
         mmfree(p);
     GASValue_dtor(&self->variableValue);

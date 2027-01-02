@@ -1,6 +1,8 @@
 // hkpCachingShapePhantom: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpCachingShapePhantom.h
 #include "types/hkpCollisionDispatcher.h"
+#include "types/hkpLinearCastInput.h"
+#include "types/hkpCachingShapePhantom__CollisionDetail.h"
 #include "types/hkpShape.h"
 #include "types/hkpCachingShapePhantom.h"
 #include "types/hkpProcessCollisionInput.h"
@@ -18,14 +20,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "skd_ints.h"
-
-namespace {
-// Struct_140b66850_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140b66850_a2 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140b66850_tbl_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -62,14 +56,6 @@ struct Struct_140b66850_buf {
 static_assert(sizeof(Struct_140b66850_buf) == 0x98, "Struct_140b66850_buf layout");
 }
 
-namespace {
-// Struct_140b66850_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b66850_v4 {
-    void* agent;                        // 00  src: GUESS (medium)
-    void* collidable;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b66850_v4) == 0x10, "Struct_140b66850_v4 layout");
-}
 extern "C" hkpShapePhantom* hkpShapePhantom_ctor(hkpShapePhantom* self, hkpShape* shape, const clib::hkTransformf* transform);  // 140b65d80
 extern "C" char DAT_1419f4688[];
 extern "C" void QuickSortRecordsByKey(void* p, unsigned int a, unsigned int b, unsigned char c);  // 140b66d70
@@ -83,35 +69,8 @@ extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned long DAT_14325a844;
 extern "C" void hkpShapePhantom_deallocateInternalArrays();  // 140b66070
-namespace {
-// Struct_140b661d0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b661d0_a1 {
-    unsigned char _pad_0[0x120];
-    unsigned char startPosition[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b661d0_a1) == 0x128, "Struct_140b661d0_a1 layout");
-}
-namespace {
-// Struct_140b661d0_cfg: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b661d0_cfg {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b661d0_cfg) == 0x58, "Struct_140b661d0_cfg layout");
-}
 // Opaque_140b661d0_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140b661d0_arg3;
-namespace {
-// Struct_140b661d0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b661d0_a3 {
-    unsigned char _pad_0[0x10];
-    float maxExtraPenetration;                        // 10  src: GUESS (medium)
-    float startPointTolerance;                        // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b661d0_a3) == 0x18, "Struct_140b661d0_a3 layout");
-}
 extern "C" void hkpPhantom_updateBroadPhase(hkpPhantom* self, void* arg);
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_141829400;
@@ -189,11 +148,11 @@ void hkpCachingShapePhantom::addOverlappingCollidable(void* a2) {
         if (d->n == (int)(d->cap & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, d, 0x10);
         int idx = d->n;
-        Struct_140b66850_v4* record = &((Struct_140b66850_v4*)d->data)[(long long)idx];
+        hkpCachingShapePhantom__CollisionDetail* record = &((hkpCachingShapePhantom__CollisionDetail*)d->data)[(long long)idx];
         d->n = idx + 1;
 
         hkpWorld* obj = self_->world;
-        hkpProcessCollisionInput* src = (hkpProcessCollisionInput*)obj->collisionInput;
+        hkpProcessCollisionInput* src = obj->collisionInput;
         hkpCollisionDispatcher* tbl = src->dispatcher;
         __declspec(align(16)) char buf[0x98];
 
@@ -225,12 +184,12 @@ void hkpCachingShapePhantom::addOverlappingCollidable(void* a2) {
 
         hkpShape* o2 = self->collidable.shape;
         int idx2 = (int)o2->type;
-        int t = ((Struct_140b66850_a2*)(*(char**)a2))->shapeType;
+        int t = ((hkpShape*)(*(char**)a2))->type;
         unsigned char tb = *(unsigned char*)((char*)tbl + ((long long)idx2 << 5) + t + 0x2B0);
         void* fn = ((Struct_140b66850_tbl_el*)&tbl->agent2Func)[(long long)tb].createFunc;
         void* ret = ((void* (*)(void*, void*, void*, void*))fn)((char*)&self->collidable, a2, buf, (void*)0);
-        record->agent = ret;
-        record->collidable = a2;
+        record->agent = (hkpCollisionAgent *)ret;
+        record->collidable = (hkpCollidable *)a2;
 
         *(unsigned char*)&self_->orderDirty = 1;
         long long ctx = ((Struct_140b66850_buf*)buf)->allocatedBuffer;
@@ -267,9 +226,9 @@ void hkpCachingShapePhantom::setPositionAndLinearCast_140b661d0(void* a2__p, voi
     SKD_FN(140b661d0);
     hkpShapePhantom* phantom = (hkpShapePhantom*)this;
     const __m128* startPos = (const __m128*)a2__p;
-    const Struct_140b661d0_a3* endPos = (const Struct_140b661d0_a3*)a3__p;
+    const hkpLinearCastInput* endPos = (const hkpLinearCastInput*)a3__p;
     hkpCachingShapePhantom* const self_ = (hkpCachingShapePhantom*)phantom;
-    *(__m128*)((Struct_140b661d0_a1*)phantom)->startPosition = *startPos;
+    *(__m128*)&phantom->motionState.transform.translation = *startPos;
 
     void* shape = phantom->collidable.shape;
     hkpWorld* unk10 = self_->world;
@@ -288,7 +247,7 @@ void hkpCachingShapePhantom::setPositionAndLinearCast_140b661d0(void* a2__p, voi
     hkpPhantom_updateBroadPhase(self_, &aabb);
 
     CastInput ci;
-    hkpProcessCollisionInput* cfg = (hkpProcessCollisionInput*)(*(char**)&self_->world->collisionInput);
+    hkpProcessCollisionInput* cfg = self_->world->collisionInput;
     ci.maxExtraPenetration = kFloat_1p192093em7;
     ci.f0c = 0;
     ci.f00 = (uint64_t)cfg->dispatcher;
@@ -298,10 +257,10 @@ void hkpCachingShapePhantom::setPositionAndLinearCast_140b661d0(void* a2__p, voi
     ci.f18 = (uint64_t)cfg->filter;
     ci.f20 = (uint64_t)cfg->convexListFilter;
     ci.f28 = cfg->createPredictiveAgents;
-    ci.f30 = *(__m128*)((Struct_140b661d0_cfg*)cfg)->unk30;
-    ci.f40 = *(__m128*)((Struct_140b661d0_cfg*)cfg)->unk40;
+    ci.f30 = *(__m128*)&cfg->aabb32Info;
+    ci.f40 = *(__m128*)&cfg->aabb32Info.bitOffsetHigh;
     float a3_14 = endPos->startPointTolerance;
-    ci.f50 = *(__m128*)((Struct_140b661d0_cfg*)cfg)->unk50;
+    ci.f50 = *(__m128*)&cfg->aabb32Info.bitScale;
     uint64_t cfg90 = (uint64_t)cfg->config;
     ci.path = diff;
     __m128 sq = _mm_mul_ps(diff, diff);

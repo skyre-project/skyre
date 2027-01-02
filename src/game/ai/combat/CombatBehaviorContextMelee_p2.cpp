@@ -2,6 +2,7 @@
 // Layout: types/CombatBehaviorContextMelee.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatBehaviorContextMelee.cpp.
 #include "types/CombatBehaviorContextMelee.h"
+#include "tls_block.h"
 #include "types/CombatThreadContext.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
@@ -44,14 +45,6 @@ struct Struct_1408b8b40_subObj {
 };
 static_assert(sizeof(Struct_1408b8b40_subObj) == 0x160, "Struct_1408b8b40_subObj layout");
 }
-namespace {
-// Struct_1408b8b40_tlsObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408b8b40_tlsObj {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408b8b40_subObj* currentThread;  // 6A0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408b8b40_tlsObj) == 0x6A8, "Struct_1408b8b40_tlsObj layout");
-}
 extern "C" unsigned DAT_14369a278;
 extern "C" float DAT_14324430c;
 extern "C" float DAT_1417f4248;
@@ -78,8 +71,8 @@ void CombatBehaviorContextMelee::FinishedAttack_b8b40() {
     RelGuard g;  // src: GUESS (low) (RAII release of temp reference)
     g.p = 0;
     char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (low)
-    Struct_1408b8b40_tlsObj* tlsObj = (Struct_1408b8b40_tlsObj*)((char**)tlsBase)[(unsigned long long)g_tls_index];  // src: GUESS (low)
-    Struct_1408b8b40_subObj* subObj = tlsObj->currentThread;  // src: GUESS (low)
+    ModuleTlsBlock* tlsObj = (ModuleTlsBlock*)((char**)tlsBase)[(unsigned long long)g_tls_index];  // src: GUESS (low)
+    Struct_1408b8b40_subObj* subObj = (Struct_1408b8b40_subObj *)tlsObj->currentThread;  // src: GUESS (low)
     Struct_1408b8b40_innerObj* innerObj = subObj->innerObj;  // src: GUESS (low)
     CombatThreadContext* stateObj = (CombatThreadContext*)innerObj->stateObj;  // src: GUESS (low)
     char* tempRef = 0;  // src: GUESS (medium) (released by RelGuard)

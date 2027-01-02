@@ -1,6 +1,8 @@
 // CombatMagicItemData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatMagicItemData.h
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/CombatInventoryItemMagic.h"
 #include "stored_function.h"
 #include "types/MagicTarget.h"
@@ -70,15 +72,6 @@ static_assert(sizeof(Struct_140832ed0_bestEffectData) == 0x20, "Struct_140832ed0
 }
 
 namespace {
-// Struct_140832f60_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140832f60_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140832f60_unk20) == 0x10, "Struct_140832f60_unk20 layout");
-}
-
-namespace {
 // Struct_140833090_scorer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140833090_scorer {
     unsigned char _pad_0[0xC];
@@ -122,15 +115,6 @@ struct Struct_140832d20_g {
     unsigned long long unk28;  // 28
 };
 static_assert(sizeof(Struct_140832d20_g) == 0x30, "Struct_140832d20_g layout");
-}
-
-namespace {
-// Struct_140832f60_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140832f60_refCounted {
-    unsigned char _pad_0[0x20];
-    Struct_140832f60_unk20* handleRefObject;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140832f60_refCounted) == 0x28, "Struct_140832f60_refCounted layout");
 }
 
 namespace {
@@ -305,7 +289,7 @@ float CombatMagicItemData::CalculateCost() {
     if (!(long long)this->bestEffect || resourceId == -1)
         return 0.0f;
     Struct_140832b20* item = (Struct_140832b20*)(long long)this->combatController;  // src: GUESS (medium)
-    Struct_140832f60_refCounted* refCounted = 0;  // src: GUESS (low)
+    TESObjectREFR* refCounted = 0;  // src: GUESS (low)
     int useHandle;  // src: GUESS (medium)
     long long resourceObj;  // src: GUESS (medium)
     if (item->cacheCount) {
@@ -328,7 +312,7 @@ float CombatMagicItemData::CalculateCost() {
     handleOut = 0;
     if (useHandle) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleBits, (char**)&handleOut);
-        refCounted = (Struct_140832f60_refCounted*)handleOut;
+        refCounted = (TESObjectREFR*)handleOut;
         resourceObj = handleOut;
         handleSlot = handleOut;
     } else {
@@ -344,7 +328,7 @@ float CombatMagicItemData::CalculateCost() {
         // Release the held reference; the object is freed when the count reaches zero.
         long newRefCount = _InterlockedExchangeAdd((volatile long*)&((Struct_140832b20_unkD0*)refCounted)->unk28[0], -1) - 1;  // src: GUESS (medium)
         if ((newRefCount & 0x3FF) == 0)
-            ((NiRefObject*)&refCounted->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refCounted))->DeleteThis();
     }
     return finalValue;  // src: GUESS (low)
 }

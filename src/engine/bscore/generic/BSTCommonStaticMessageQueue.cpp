@@ -2,6 +2,7 @@
 // Layout: types/BSTCommonStaticMessageQueue.h
 #include "polymorphic_object.h"
 #include "types/BSTCommonStaticMessageQueue.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include <windows.h>
 #include "global_names.h"  // global names
@@ -15,35 +16,6 @@ struct Struct_140bc3dc0_this {
     unsigned int headIndex;  // 418  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc3dc0_this) == 0x41C, "Struct_140bc3dc0_this layout");
-}
-
-namespace {
-// Struct_140bc3dc0_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bc3dc0_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bc3dc0_newRef) == 0xC, "Struct_140bc3dc0_newRef layout");
-}
-
-namespace {
-// Struct_140bc3dc0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bc3dc0_oldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140bc3dc0_oldRef) == 0x10, "Struct_140bc3dc0_oldRef layout");
-}
-
-namespace {
-// Struct_140bc3dc0_slotRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bc3dc0_slotRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140bc3dc0_slotRef) == 0x10, "Struct_140bc3dc0_slotRef layout");
 }
 
 namespace {
@@ -75,8 +47,8 @@ unsigned int BSTCommonStaticMessageQueue::PopInternal_BSAnimationGraphManager(vo
     if (!count)
         return (unsigned int)(bool)(false);
     Struct_140bc3dc0_slot* slot = (Struct_140bc3dc0_slot*)(&((unsigned long long*)this)[(unsigned long long)(((Struct_140bc3dc0_this*)this)->headIndex)]);  // src: GUESS (medium)
-    Struct_140bc3dc0_oldRef* oldRef = (Struct_140bc3dc0_oldRef*)*outRef;  // src: GUESS (medium)
-    Struct_140bc3dc0_newRef* newRef = (Struct_140bc3dc0_newRef*)slot->manager;  // src: GUESS (medium)
+    CountedObject* oldRef = (CountedObject*)*outRef;  // src: GUESS (medium)
+    CountedObject* newRef = (CountedObject*)slot->manager;  // src: GUESS (medium)
     if (newRef != *outRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->refCount);
@@ -85,7 +57,7 @@ unsigned int BSTCommonStaticMessageQueue::PopInternal_BSAnimationGraphManager(vo
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
-    Struct_140bc3dc0_slotRef* slotRef = (Struct_140bc3dc0_slotRef*)slot->manager;  // src: GUESS (medium)
+    CountedObject* slotRef = (CountedObject*)slot->manager;  // src: GUESS (medium)
     if (slotRef) {
         // release the slot's own reference; destroy on last release
         if (_InterlockedExchangeAdd((volatile long*)&slotRef->refCount, -1) == 1)

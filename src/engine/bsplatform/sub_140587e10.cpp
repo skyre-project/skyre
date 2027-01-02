@@ -1,6 +1,7 @@
 // name: BSPlatform::DispatchDeviceListEvent  // src: GUESS (confidence: low) (builds a 0xF8-entry array from a 0x198-stride table, then passes it to DispatchListenerEvent with a )
 // Reconstruct sub_140587e10: builds an array of 0xF8-byte entries from a 0x198-stride table and dispatches via sub_1415bb460.
 #include "types/BSPlatform__BSUserContentCollection.h"
+#include "types/_nested.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
@@ -18,17 +19,6 @@ static_assert(sizeof(Struct_140587e10_v9) == 0xC8, "Struct_140587e10_v9 layout")
 
 // Opaque_140587e10_pstr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140587e10_pstr;
-
-namespace {
-// Struct_140587e10_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140587e10_a2 {
-    BSPlatform__BSUserContentCollection* records;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140587e10_a2) == 0x18, "Struct_140587e10_a2 layout");
-}
 
 namespace {
 struct BSStr {
@@ -221,11 +211,11 @@ struct AutoPtrVec {
 }
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void sub_140587e10(unsigned int eventCode /* src: GUESS (low) */, Struct_140587e10_a2* recordList /* src: GUESS (low) */, int kind /* src: GUESS (low) */) {
+extern "C" void sub_140587e10(unsigned int eventCode /* src: GUESS (low) */, clib::BSTArray<void>* recordList /* src: GUESS (low) */, int kind /* src: GUESS (low) */) {
     AutoVec vec;
 
-    unsigned int count = recordList->count;
-    for (BSPlatform__BSUserContentCollection* item = count ? recordList->records : nullptr; item != (recordList->count ? recordList->records + recordList->count : nullptr); ++item) {
+    unsigned int count = recordList->size;
+    for (BSPlatform__BSUserContentCollection* item = count ? ((BSPlatform__BSUserContentCollection *)recordList->data) : nullptr; item != (recordList->size ? (BSPlatform__BSUserContentCollection *)recordList->data + recordList->size : nullptr); ++item) {
         Struct_140587e10_v9* resolved = (Struct_140587e10_v9*)MarketplaceContentCollection_GetOrCreate(item);
 
         Rec entryRecord;

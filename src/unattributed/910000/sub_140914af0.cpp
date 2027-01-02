@@ -4,14 +4,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140914af0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140914af0_target {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140914af0_target) == 0x1B, "Struct_140914af0_target layout");
-}
 struct PlayerCharacter;
 
 // Opaque_140914af0_entryObj: an object the code only passes on; src: SHAPE (class not known)
@@ -25,15 +17,6 @@ struct Struct_140914af0_candidate {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140914af0_candidate) == 0x18, "Struct_140914af0_candidate layout");
-}
-
-namespace {
-// Struct_140914af0_requiredKey: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140914af0_requiredKey {
-    unsigned char _pad_0[0x14];
-    unsigned int formId;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140914af0_requiredKey) == 0x18, "Struct_140914af0_requiredKey layout");
 }
 
 namespace {
@@ -133,8 +116,8 @@ extern "C" bool sub_140914af0(FilterParams* filter /* src: GUESS (medium) */, En
     }
 
     if (filter->mode == 3 && filter->checkFlag) {
-        Struct_140914af0_target* target = (Struct_140914af0_target*)filter->target;
-        Struct_140914af0_requiredKey* requiredKey /* src: GUESS (low) */ = 0;
+        TESForm* target = (TESForm*)filter->target;
+        TESForm* requiredKey /* src: GUESS (low) */ = 0;
         if (target) {
             uint8_t formType = target->formType;
             char* actorTarget /* src: GUESS (low) */ = (formType == 0x3E) ? (char*)target : nullptr;
@@ -142,7 +125,7 @@ extern "C" bool sub_140914af0(FilterParams* filter /* src: GUESS (medium) */, En
                 char* actorArg /* src: GUESS (low) */ = (formType == 0x3E) ? (char*)target : nullptr;
                 Struct_140914af0_targetData* targetData /* src: GUESS (low) */ = (Struct_140914af0_targetData*)Actor_GetActorBase(actorArg);
                 if (targetData)
-                    requiredKey = (Struct_140914af0_requiredKey*)targetData->requiredKey;
+                    requiredKey = (TESForm*)targetData->requiredKey;
             }
         }
 
@@ -151,7 +134,7 @@ extern "C" bool sub_140914af0(FilterParams* filter /* src: GUESS (medium) */, En
         if (requiredKey) {
             while (node && node->item) {
                 Struct_140914af0_candidate* candidate /* src: GUESS (medium) */ = (Struct_140914af0_candidate*)BaseExtraList_GetExtraByType_0x8e((char*)node->item);
-                if (candidate && candidate->formId == requiredKey->formId) {
+                if (candidate && candidate->formId == requiredKey->formID) {
                     void* item = node->item;
                     int16_t itemCount /* src: GUESS (medium) */ = ExtraDataList_GetCount_648f0(item);
                     SimpleListNode* head = entry->extraList;

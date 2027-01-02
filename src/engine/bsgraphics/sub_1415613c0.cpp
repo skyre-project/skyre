@@ -3,6 +3,7 @@
 // sub_140199fa0 (released afterwards); otherwise (listHead == 0) destroy node via sub_1402166e0 and free it.
 #include "mem_context.h"
 #include "types/BSSimpleListNode.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 
@@ -14,14 +15,6 @@ struct Struct_1415613c0_listHead {
 static_assert(sizeof(Struct_1415613c0_listHead) == 0x8, "Struct_1415613c0_listHead layout");
 }
 
-namespace {
-// Struct_1415613c0_lockRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415613c0_lockRec {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415613c0_lockRec) == 0x8, "Struct_1415613c0_lockRec layout");
-}
 // Opaque_1402166e0_callbackArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402166e0_callbackArg;
 
@@ -34,7 +27,7 @@ extern "C" int sub_1415613c0(BSSimpleListNode* node /* src: GUESS (medium) */, S
     {
         AutoMemContext scope(MC_RENDER_ACCUMULATOR);  // src: GUESS (low) RAII restore of the TLS alloc tag
         if (listHead) {
-            Struct_1415613c0_lockRec* lockRec = 0;  // src: GUESS (medium) lock owner record: +0 thread id, +4 recursion count
+            clib::BSSpinLock* lockRec = 0;  // src: GUESS (medium) lock owner record: +0 thread id, +4 recursion count
             BSAutoLock_BSSpinLock_ctor(&lockRec, (void**)listHead + 1);
             // push node onto the list head while holding the lock
             *(void**)&node->next = listHead->next;
@@ -42,9 +35,9 @@ extern "C" int sub_1415613c0(BSSimpleListNode* node /* src: GUESS (medium) */, S
             if (lockRec) {
                 _mm_lfence();
                 result = GetCurrentThreadId();
-                if (lockRec->ownerThread == (unsigned int)result) {
+                if (lockRec->owningThread == (unsigned int)result) {
                     if (lockRec->lockCount == 1) {
-                        lockRec->ownerThread = 0;
+                        lockRec->owningThread = 0;
                         _mm_mfence();
                         result = _InterlockedCompareExchange((volatile long*)&lockRec->lockCount, 0, 1);
                     } else {

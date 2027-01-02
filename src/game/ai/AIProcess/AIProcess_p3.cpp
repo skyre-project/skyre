@@ -3,6 +3,7 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
 #include "polymorphic_object.h"
 #include "types/BSHandleRefObject.h"
+#include "engine_views.h"
 #include "types/TESObjectREFR.h"
 #include "types/MiddleHighProcessData.h"
 #include "types/Actor.h"
@@ -18,16 +19,6 @@ struct Struct_14071fec0_x1b8 {
     unsigned char _pad_0[0x80];
     long long animationRequest;  // 80  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_14071fec0_pathPackage: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14071fec0_pathPackage {
-    long long unk00;                    // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14071fec0_pathPackage) == 0x10, "Struct_14071fec0_pathPackage layout");
 }
 
 namespace {
@@ -107,12 +98,12 @@ void AIProcess::ClearFurniture(Actor* refr /* src: GUESS (low) */) {
     }
     ((Struct_14071fec0_x1b8*)(*(long long*)&this->middleHigh->subGraphHandles.data))->animationRequest = 0;
 
-    Struct_14071fec0_pathPackage* pathPackage = (Struct_14071fec0_pathPackage*)*(long long**)&this->middleHigh->instantInteractionCallback;  // src: GUESS (medium)
+    CountedObject* pathPackage = (CountedObject*)*(long long**)&this->middleHigh->instantInteractionCallback;  // src: GUESS (medium)
     if (pathPackage != 0) {
         *(long long**)&this->middleHigh->instantInteractionCallback = 0;
         int refCountAfter = _InterlockedExchangeAdd((long*)&pathPackage->refCount, -1);  // src: GUESS (high)
         if (refCountAfter == 1)
-            ((PolymorphicObject*)&pathPackage->unk00)->DeletingDtor(1);
+            ((PolymorphicObject*)&pathPackage->vtable)->DeletingDtor(1);
     }
 
     unsigned threadId;  // src: GUESS (high)

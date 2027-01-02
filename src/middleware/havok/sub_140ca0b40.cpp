@@ -4,30 +4,10 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/hkMemoryAllocator.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140ca0b40_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ca0b40_cur {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ca0b40_cur) == 0x18, "Struct_140ca0b40_cur layout");
-}
-
-namespace {
-// Struct_140ca0b40_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ca0b40_v22 {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ca0b40_v22) == 0x18, "Struct_140ca0b40_v22 layout");
-}
 
 namespace {
 // Struct_140ca0b40_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -38,17 +18,6 @@ struct Struct_140ca0b40_a1 {
     int numShapeKeys;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ca0b40_a1) == 0x18, "Struct_140ca0b40_a1 layout");
-}
-
-namespace {
-// Struct_140ca0b40_v21: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ca0b40_v21 {
-    unsigned char _pad_0[0x8];
-    void* timerCommand;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    void* streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ca0b40_v21) == 0x20, "Struct_140ca0b40_v21 layout");
 }
 
 namespace {
@@ -63,17 +32,6 @@ struct Struct_140ca0b40_v7 {
 static_assert(sizeof(Struct_140ca0b40_v7) == 0x28, "Struct_140ca0b40_v7 layout");
 }
 
-namespace {
-// Struct_140ca0b40_value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ca0b40_value {
-    unsigned char _pad_0[0x8];
-    void* streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ca0b40_value) == 0x20, "Struct_140ca0b40_value layout");
-}
-
 struct Lifo;
 
 extern "C" unsigned long DAT_14325a8e0;
@@ -84,12 +42,12 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 14
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140ca0b40(Struct_140ca0b40_a1* self, int numShapeKeys) {
-    Struct_140ca0b40_value* value = (Struct_140ca0b40_value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ca0b40_cur* cur = (Struct_140ca0b40_cur*)value->streamCursor;
-    if ((char*)cur < (char*)value->streamEnd) {
-        cur->timerName = str_TtReadShapeKeys;
+    hkMonitorStream* value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)value->end;
+    if ((char*)cur < (char*)value->capacityMinusPadding) {
+        cur->name = (const char *)str_TtReadShapeKeys;
         cur->timeStamp = __rdtsc();
-        value->streamCursor = &cur->nextCommand;
+        value->end = (char *)&cur->next;
     }
     self->numShapeKeys = numShapeKeys;
 
@@ -135,12 +93,12 @@ extern "C" void* sub_140ca0b40(Struct_140ca0b40_a1* self, int numShapeKeys) {
     ((int*)current)[numShapeKeys] = -1;
     ((int*)current)[numShapeKeys + 1] = -1;
 
-    Struct_140ca0b40_v21* monitorStream = (Struct_140ca0b40_v21*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ca0b40_v22* timerCommand = (Struct_140ca0b40_v22*)monitorStream->timerCommand;
-    if ((char*)timerCommand < (char*)monitorStream->streamEnd) {
-        timerCommand->timerName = str_Et;
+    hkMonitorStream* monitorStream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* timerCommand = (hkMonitorStream__TimerCommand*)monitorStream->end;
+    if ((char*)timerCommand < (char*)monitorStream->capacityMinusPadding) {
+        timerCommand->name = (const char *)str_Et;
         timerCommand->timeStamp = __rdtsc();
-        monitorStream->timerCommand = &timerCommand->nextCommand;
+        monitorStream->end = (char *)&timerCommand->next;
     }
     return current;
 }

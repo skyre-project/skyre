@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d672c0: lazy-init a1 via vtable slot 0x50 when a1[2] is null, swap a1[2] with a3 (refcounted), then dispatch vtable slot 0x40 on the new object.
 #include "types/GASObject.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/GASMovieClipObject.h"
 #include <windows.h>
 
@@ -15,39 +16,12 @@ static_assert(sizeof(Struct_140d672c0_unk20) == 0x18, "Struct_140d672c0_unk20 la
 }
 
 namespace {
-// Struct_140d672c0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d672c0_unk10 {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d672c0_unk10) == 0x28, "Struct_140d672c0_unk10 layout");
-}
-
-namespace {
 // Struct_140d672c0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d672c0_p {
     unsigned char _pad_0[0x10];
     unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d672c0_p) == 0x14, "Struct_140d672c0_p layout");
-}
-
-namespace {
-// Struct_140d672c0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d672c0_v11 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d672c0_v11) == 0x14, "Struct_140d672c0_v11 layout");
-}
-
-namespace {
-// Struct_140d672c0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d672c0_v8 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCountBits;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d672c0_v8) == 0x14, "Struct_140d672c0_v8 layout");
 }
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
@@ -76,11 +50,11 @@ extern "C" void sub_140d672c0(GASMovieClipObject* self, char* stringContext, GAS
         protoObj->RefCount = (protoObj->RefCount + 1) & 0x8FFFFFFFu;
     }
     {
-        Struct_140d672c0_v8* unk10 = (Struct_140d672c0_v8*)self->RefCount;
+        GRefCountBaseGC_323* unk10 = (GRefCountBaseGC_323*)self->RefCount;
         if (unk10) {
-            unsigned refCountBits = unk10->refCountBits;
+            unsigned refCountBits = unk10->RefCount;
             if (refCountBits & 0x3FFFFFFu) {
-                unk10->refCountBits = refCountBits - 1;
+                unk10->RefCount = refCountBits - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk10);
             }
         }
@@ -96,16 +70,16 @@ extern "C" void sub_140d672c0(GASMovieClipObject* self, char* stringContext, GAS
             curP = (char*)p;
         }
         {
-            char* unk20 = (char*)((Struct_140d672c0_unk10*)self->RefCount)->objectInterface;
+            char* unk20 = (char*)&((GASObject*)self->RefCount)->objectInterfaceVtable;
             curStringContext = stringContext;
             (*(void (**)(char*, char*, char*, int, void*))(*(char**)unk20 + 0x40))(unk20, stringContext, (char*)&ctorSlot, 0xD, nullptr);
         }
         {
-            Struct_140d672c0_v11* object = (Struct_140d672c0_v11*)curP;
+            GRefCountBaseGC_323* object = (GRefCountBaseGC_323*)curP;
             if (object) {
-                unsigned unk10 = object->refCount;
+                unsigned unk10 = object->RefCount;
                 if (unk10 & 0x3FFFFFFu) {
-                    object->refCount = unk10 - 1;
+                    object->RefCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)object);
                 }
             }

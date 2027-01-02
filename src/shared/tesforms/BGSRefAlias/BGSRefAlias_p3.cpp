@@ -1,23 +1,11 @@
 // BGSRefAlias: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSRefAlias.h
 #include "types/BGSRefAlias.h"
+#include "types/BSTScatterTableEntry_64_64.h"
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-namespace {
-struct Struct_1406c0a60_node;
-}
-
-namespace {
-// Struct_1406c0a60_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406c0a60_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long unk08;           // 08
-    Struct_1406c0a60_node* next;       // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406c0a60_node) == 0x18, "Struct_1406c0a60_node layout");
-}
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void* DAT_14209a460;
 extern "C" void* DAT_14209a450;
@@ -60,15 +48,15 @@ unsigned long long BGSRefAlias::sub_1406c0a60() {
     unsigned hash;
     BSCRC32_CRC_8Bytes(&hash, key);
     if (g_BGSRefAlias_pScatterEntry_5) {
-        const Struct_1406c0a60_node* node = &((Struct_1406c0a60_node*)g_BGSRefAlias_pScatterEntry_5)[(hash & (g_BGSRefAlias_int_4 - 1))];  // src: GUESS (medium)
+        const BSTScatterTableEntry_64_64* node = &((BSTScatterTableEntry_64_64*)g_BGSRefAlias_pScatterEntry_5)[(hash & (g_BGSRefAlias_int_4 - 1))];  // src: GUESS (medium)
         if (node->next) {
             bool found = false;
             do {
                 if (node->key == key) {
-                    result = node->unk08;
+                    result = node->value;
                     found = true;
                 } else {
-                    node = node->next;
+                    node = (const BSTScatterTableEntry_64_64 *)node->next;
                 }
             } while (!found && (char*)node != (char*)g_BGSRefAlias_pScatterEntry_4);
         }

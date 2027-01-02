@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b1bab0: hkbGeneratorTransitionEffect / behavior node transition update and blend
 #include "types/hkbBlendingTransitionEffect.h"
+#include "types/hkbCharacter.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -16,14 +17,6 @@ struct Struct_ResolveSlot_base_el {
     unsigned char _pad_6C[0x1D];
     unsigned char unk89;                // 89
     unsigned char _pad_8A[0x6];         // 8A
-};
-}
-
-namespace {
-// Struct_140b1bab0_contextPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140b1bab0_contextPtr {
-    unsigned char _pad_0[0x58];
-    void* behaviorGraph;  // 58  src: GUESS (medium)
 };
 }
 
@@ -137,7 +130,7 @@ __forceinline void LifoFree128(void* p) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140b1bab0(hkbBlendingTransitionEffect* self, void** contextPtr /* src: GUESS (medium) */, char* slotOut /* src: GUESS (low) */) {
-    __int64** graphCtx = *(__int64***)&((Struct_140b1bab0_contextPtr*)(*contextPtr))->behaviorGraph;
+    __int64** graphCtx = *(__int64***)&((hkbCharacter*)(*contextPtr))->behaviorGraph;
     if ((uint8_t)self->applySelfTransition != 0) {
         hkbTransitionEffect_getSelfTransitionMode(self, graphCtx, self->toGenerator);
         self->applySelfTransition = 0;

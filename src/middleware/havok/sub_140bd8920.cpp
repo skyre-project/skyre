@@ -3,29 +3,24 @@
 #include <windows.h>
 #include <stdint.h>
 #include "types/hkMemoryAllocator.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
 // Struct_140bd8920_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of hkArray at the same offsets
-struct Struct_140bd8920_a1 {
-    long long data;                    // 00
-    int size;                          // 08
-    int capacityAndFlags;                          // 0C
-};
-static_assert(sizeof(Struct_140bd8920_a1) == 0x10, "Struct_140bd8920_a1 layout");
 }
 
 extern "C" __int64 hkStringPtr_dtor(void* p);  // 140aa77d0
 extern "C" char DAT_1420bce08[];
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" __int64 sub_140bd8920(Struct_140bd8920_a1* self /* src: GUESS (high) */, __int64 a2, __int64 a3, __int64 a4) throw(...) {
+extern "C" __int64 sub_140bd8920(clib::hkArray* self /* src: GUESS (high) */, __int64 a2, __int64 a3, __int64 a4) throw(...) {
     __int64 result;
     {
         int i = self->size - 1;
         if (i >= 0) {
-            __int64 cursor = self->data + 8LL * i;
+            __int64 cursor = (long long)self->data + 8LL * i;
             do {
                 result = hkStringPtr_dtor((void*)cursor);
                 cursor -= 8;

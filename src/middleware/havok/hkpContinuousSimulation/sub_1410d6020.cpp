@@ -2,6 +2,8 @@
 // sub_1410d6020: hkpContinuousSimulation - pop and process queued TOI events (0x90-byte records at +0x40,
 // count at +0x48) in time/id order, while one is earlier than maxTime. Returns 0, or 3 on abort.
 #include "types/hkpWorld.h"
+#include "types/hkpContactPointRemovedEvent.h"
+#include "types/hkpProcessCollisionInput.h"
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
 
@@ -83,40 +85,12 @@ static_assert(sizeof(Struct_1410d6020_unk10) == 0x140, "Struct_1410d6020_unk10 l
 }
 
 namespace {
-// Struct_1410d6020_w2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410d6020_w2 {
-    unsigned char _pad_0[0x2B0];
-    unsigned char stepInfo[0x8];  // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d6020_w2) == 0x2B8, "Struct_1410d6020_w2 layout");
-}
-
-namespace {
-// Struct_1410d6020_unkC8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410d6020_unkC8 {
-    unsigned char _pad_0[0x60];
-    unsigned char stepInfo[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d6020_unkC8) == 0x68, "Struct_1410d6020_unkC8 layout");
-}
-
-namespace {
 // Struct_1410d6020_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410d6020_rec {
     unsigned char _pad_0[0x8];
     char useSimpleToi;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d6020_rec) == 0x9, "Struct_1410d6020_rec layout");
-}
-
-namespace {
-// Struct_1410d6020_eb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d6020_eb {
-    unsigned char _pad_0[0x10];
-    Struct_1410d6020_unk10* entityA;      // 10  src: GUESS (medium)
-    Struct_1410d6020_unk10* entityB;      // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d6020_eb) == 0x20, "Struct_1410d6020_eb layout");
 }
 
 namespace {
@@ -193,11 +167,11 @@ extern "C" int sub_1410d6020(Struct_1410d6020_self* self, float maxTime) {
                     bool take = t < best;
                     if (!take && t == best && bestL != -1) {
                         base = self->toiEvents;
-                        Struct_1410d6020_eb* eb = (Struct_1410d6020_eb*)&((Struct_1410d6020_unk40_el*)base)[bestL];
+                        hkpContactPointRemovedEvent* eb = (hkpContactPointRemovedEvent*)&((Struct_1410d6020_unk40_el*)base)[bestL];
                         unsigned a = ((Struct_1410d6020_unk10_2*)e->entityA)->uid;
-                        unsigned b = eb->entityA->unk13C;
+                        unsigned b = ((Struct_1410d6020_unk10 *)eb->entityA)->unk13C;
                         take = (a < b) ||
-                               (a == b && ((Struct_1410d6020_unk10_2*)e->entityB)->uid < eb->entityB->unk13C);
+                               (a == b && ((Struct_1410d6020_unk10_2*)e->entityB)->uid < ((Struct_1410d6020_unk10 *)eb->entityB)->unk13C);
                     }
                     if (take) {
                         best = t;
@@ -231,8 +205,8 @@ extern "C" int sub_1410d6020(Struct_1410d6020_self* self, float maxTime) {
                 float inv = (span == 0.0f) ? 0.0f : kFloat_1_copy10 / span;
                 __declspec(align(16)) float timeWindow[4] = {t, endT, span, inv};
                 hkpWorld* w2 = (hkpWorld*)self->world;
-                *(__m128*)((Struct_1410d6020_w2*)w2)->stepInfo = *(__m128*)timeWindow;
-                *(__m128*)((Struct_1410d6020_unkC8*)(void*)w2->collisionInput)->stepInfo = *(__m128*)timeWindow;
+                *(__m128*)&w2->dynamicsStepInfo = *(__m128*)timeWindow;
+                *(__m128*)&w2->collisionInput->stepInfo = *(__m128*)timeWindow;
                 if (((Struct_1410d6020_rec*)rec)->useSimpleToi)
                     hkpContinuousSimulation_handleSimpleToi((char*)self, self->world, rec, self->physicsDeltaTime, toiParam);
                 else

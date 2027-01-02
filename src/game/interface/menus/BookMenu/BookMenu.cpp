@@ -1,6 +1,8 @@
 // BookMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BookMenu.h
 #include "types/ScriptEventSourceHolder.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "mem_context.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/GFxMovieView.h"
@@ -27,16 +29,6 @@
 #include "global_names.h"  // global names
 #include "singletons.h"
 #include "second_base.h"
-
-namespace {
-// Struct_140907d90_v35: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140907d90_v35 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140907d90_v35) == 0x2C, "Struct_140907d90_v35 layout");
-}
 
 namespace {
 // Struct_140907d90_geo: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -485,9 +477,9 @@ void* BookMenu::InitBook() {
 
     this->SetBookText();
 
-    Struct_140907d90_v35* bookReference = (Struct_140907d90_v35*)BookMenu_spBookREFR;
+    TESObjectREFR* bookReference = (TESObjectREFR*)BookMenu_spBookREFR;
     if (bookReference) {
-        _InterlockedIncrement((volatile long*)&bookReference->refCount);
+        _InterlockedIncrement((volatile long*)&bookReference->_refCount);
     }
     char* resolvedRef = (char*)bookReference;
     unsigned int uniqueId = 0;
@@ -499,7 +491,7 @@ void* BookMenu::InitBook() {
             unsigned int refHandle;
             unsigned int* containerHandle = ExtraDataList_GetContainerReferenceHandle(BookMenu_pBookExtraDataList, &refHandle);
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(containerHandle, &resolvedRef);
-            bookReference = (Struct_140907d90_v35*)resolvedRef;
+            bookReference = (TESObjectREFR*)resolvedRef;
         }
         if (!bookReference && !shortId) {
             goto skip_init;
@@ -514,8 +506,8 @@ void* BookMenu::InitBook() {
         HandleData hd;
         hd.ptr = (char*)bookReference;
         if (bookReference) {
-            _InterlockedIncrement((volatile long*)&bookReference->refCount);
-            bookReference = (Struct_140907d90_v35*)resolvedRef;
+            _InterlockedIncrement((volatile long*)&bookReference->_refCount);
+            bookReference = (TESObjectREFR*)resolvedRef;
         }
         hd.ptr = (char*)bookReference;
         hd.v65 = savedUniqueId;
@@ -526,7 +518,7 @@ void* BookMenu::InitBook() {
             if (((_InterlockedExchangeAdd((volatile long*)&hdRefBase->_refCount, -1) - 1) & 0x3FF) == 0) {
                 hdRefBase->DeleteThis();
             }
-            bookReference = (Struct_140907d90_v35*)resolvedRef;
+            bookReference = (TESObjectREFR*)resolvedRef;
         }
     }
 
@@ -592,7 +584,7 @@ skip_init:
     resp.vftable = vtbl_14196f398;
 
     if (bookReference) {
-        NiRefObject* rcx = (NiRefObject*)&bookReference->unk20;
+        NiRefObject* rcx = (NiRefObject*)&static_cast<BSHandleRefObject&>(*bookReference);
         if (((_InterlockedExchangeAdd((volatile long*)&rcx->_refCount, -1) - 1) & 0x3FF) == 0) {
             rcx->DeleteThis();
         }

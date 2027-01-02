@@ -1,5 +1,7 @@
 // name: PlayerCharacter_CollectFlaggedRefsSortedByDistance  // src: GUESS (confidence: medium) (walks a handle set, keeps refs whose base form has flag bit 0 at +0x40, inserts each into a scrap array ordered by distance to the player DAT_143230778)
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
+#include "types/DoorTeleportData.h"
 #include "types/PlayerCharacter.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESForm.h"
@@ -16,26 +18,12 @@ struct Struct_140765490_it {
 static_assert(sizeof(Struct_140765490_it) == 0x10, "Struct_140765490_it layout");
 }
 
-// Opaque_140765490_base: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140765490_base;
-
 namespace {
 // Struct_140765490_arrPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140765490_arrPtr {
     void* references;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140765490_arrPtr) == 0x8, "Struct_140765490_arrPtr layout");
-}
-
-namespace {
-// Struct_140765490_handleSet: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140765490_handleSet {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* entries;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140765490_handleSet) == 0x28, "Struct_140765490_handleSet layout");
 }
 
 namespace {
@@ -81,7 +69,7 @@ struct Functor {
 };
 }
 
-extern "C" int sub_140765490(Struct_140765490_handleSet* handleSet /* src: GUESS (medium) */, Struct_140765490_arrPtr* arrPtr /* src: GUESS (medium) */) {
+extern "C" int sub_140765490(clib::BSTScatterTableBody* handleSet /* src: GUESS (medium) */, Struct_140765490_arrPtr* arrPtr /* src: GUESS (medium) */) {
     Struct_140765490_it* it = nullptr;
     char* last = nullptr;
     char* entries = (char*)handleSet->entries;
@@ -109,7 +97,7 @@ extern "C" int sub_140765490(Struct_140765490_handleSet* handleSet /* src: GUESS
             BSPointerHandleManagerInterface_GetSmartPointer(&handle, &ref.p);
             TESObjectREFR* r = (TESObjectREFR*)(ref.p);
             if (r) {
-                Opaque_140765490_base* base = (Opaque_140765490_base*)TESObjectREFR_GetTeleport((char*)r);
+                DoorTeleportData* base = (DoorTeleportData*)TESObjectREFR_GetTeleport((char*)r);
                 if (base && DoorTeleportData_GetTeleportCell((char*)base) && (*(unsigned char*)(((char*)DoorTeleportData_GetTeleportCell((char*)base)) + 0x40) & 1) != 0) {
                     Struct_140765490_arr* arr = (Struct_140765490_arr*)arrPtr->references;
                     unsigned idx = 0xffffffffu;

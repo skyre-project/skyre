@@ -2,6 +2,7 @@
 // Copy constructor for a structure holding an hkArray of 0x38-byte elements.
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/hkMemoryAllocator.h"
 
 namespace {
 // Struct_1411104e0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -10,15 +11,6 @@ struct Struct_1411104e0_data_el {
     unsigned char _pad_8[0x30];
 };
 static_assert(sizeof(Struct_1411104e0_data_el) == 0x38, "Struct_1411104e0_data_el layout");
-}
-
-namespace {
-// Struct_1411104e0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411104e0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411104e0_DAT_1420bce08) == 0x28, "Struct_1411104e0_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -71,7 +63,7 @@ extern "C" Container* sub_1411104e0(Container* dest /* src: GUESS (medium) */, c
             if (c1 >= 0) {
                 void* buf1 = *(void**)(p - 0xC);
                 unsigned int bytes1 = (unsigned int)(c1 & 0x3FFFFFFF) << 2;
-                (*(void (**)(void***, void*, unsigned int))((Struct_1411104e0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(&hkContainerHeapAllocator_s_alloc, buf1, bytes1);
+                (*(void (**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(&hkContainerHeapAllocator_s_alloc, buf1, bytes1);
             }
             *(void**)(p - 0xC) = nullptr;
             *(int*)p = 0x80000000;
@@ -81,7 +73,7 @@ extern "C" Container* sub_1411104e0(Container* dest /* src: GUESS (medium) */, c
             if (c2 >= 0) {
                 void* buf2 = *(void**)(p - 0x1C);
                 unsigned int bytes2 = (unsigned int)((c2 & 0x3FFFFFFF) * 3) << 3;
-                (*(void (**)(void***, void*, unsigned int))((Struct_1411104e0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(&hkContainerHeapAllocator_s_alloc, buf2, bytes2);
+                (*(void (**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(&hkContainerHeapAllocator_s_alloc, buf2, bytes2);
             }
             *(void**)(p - 0x1C) = nullptr;
             *(int*)(p - 0x10) = 0x80000000;

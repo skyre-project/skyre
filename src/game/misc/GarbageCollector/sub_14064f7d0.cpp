@@ -4,6 +4,7 @@
 // free list 0x1421a426c/0x1421a4270) unless sub_1402e4ac0 keeps it, erases the entry and stops; shrinks the array when it
 // becomes empty. Returns 0 if the array was empty, else 1.
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct TESObjectREFR;
@@ -18,15 +19,6 @@ struct Struct_14064f7d0_self {
 static_assert(sizeof(Struct_14064f7d0_self) == 0x4C, "Struct_14064f7d0_self layout");
 }
 
-namespace {
-// Struct_14064f7d0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14064f7d0_r {
-    unsigned char _pad_0[0x28];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_14064f7d0_r) == 0x30, "Struct_14064f7d0_r layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* outRef);  // 14017ebe0
 extern "C" bool TESObjectREFR_GetRefPersists(TESObjectREFR* ref);  // 1402e4ac0
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
@@ -119,12 +111,12 @@ extern "C" unsigned long long sub_14064f7d0(Struct_14064f7d0_self* self) {
             handle = *cur;
             RefPtr ref;
             BSPointerHandleManagerInterface_GetSmartPointer(&handle, &ref);
-            Struct_14064f7d0_r* r = (Struct_14064f7d0_r*)ref.p;
-            if (r && (r->refCount & 0x3FF) > 2 && !TESObjectREFR_GetRefPersists((TESObjectREFR*)r)) {
+            TESObjectREFR* r = (TESObjectREFR*)ref.p;
+            if (r && (r->_refCount & 0x3FF) > 2 && !TESObjectREFR_GetRefPersists(r)) {
                 ++cur;
             } else {
                 // Release the handle unless the reference is still kept alive elsewhere.
-                if (!r || !TESObjectREFR_GetRefPersists((TESObjectREFR*)r)) {
+                if (!r || !TESObjectREFR_GetRefPersists(r)) {
                     unsigned h = handle;
                     if (h)
                         ReleaseHandle(h);

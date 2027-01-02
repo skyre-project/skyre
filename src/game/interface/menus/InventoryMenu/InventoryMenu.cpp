@@ -448,14 +448,6 @@ struct Struct_140944590_v25 {
 };
 static_assert(sizeof(Struct_140944590_v25) == 0xF0, "Struct_140944590_v25 layout");
 }
-namespace {
-// Struct_140944590_player_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140944590_player_vtbl {
-    unsigned char _pad_0[0x7B8];
-    unsigned char unk7B8[0x8];  // 7B8  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140944590_player_vtbl) == 0x7C0, "Struct_140944590_player_vtbl layout");
-}
 // Opaque_140944590_v17: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140944590_v17;
 // Opaque_140944590_v26: an object the code only passes on; src: SHAPE (class not known)
@@ -1342,9 +1334,9 @@ void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
             ((void (*)(int id_, Obj_140944590* obj, ...))BGSEntryPoint_HandleEntryPoint)(0x31, (Obj_140944590*)(*(PlayerCharacter**)&g_pPlayer), (void*)innerPointer->object, &soulLevel);
             if (soulLevel > 0.0f) {
                 PlayerCharacter* player = (*(PlayerCharacter**)&g_pPlayer);
-                Struct_140944590_player_vtbl* player_vtbl = (Struct_140944590_player_vtbl*)*(void***)player;
+                PlayerCharacter_vtbl* player_vtbl = (PlayerCharacter_vtbl*)*(void***)player;
                 float xp = GamePlayFormulas_GetRechargeSkillUsage(soulLevel);
-                (*(void (**)(char*, int, float, void*, int))player_vtbl->unk7B8)((char*)player, 0x17, xp, nullptr, 0);
+                (*(void (**)(char*, int, float, void*, int))&player_vtbl->UseSkill)((char*)player, 0x17, xp, nullptr, 0);
 
                 float enchantmentChargeF = ((float (*)(InventoryEntryData* a1))ItemChange_GetItemBaseCharge)(innerPointer);
                 float enchantedItemChargePercent = ItemCardUpdater_GetItemCharge(innerPointer, 0);

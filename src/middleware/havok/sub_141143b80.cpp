@@ -1,6 +1,7 @@
 // name: hkgpMesh::rebuildConvexHull  // src: HAVOK_SDK (between matched neighbours of the same object 0.807, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared bool hkgpMesh::rebuildConvexHull(void))
 // sub_141143b80: TLS-backed object setup; returns 1 on success, 0 after releasing the held object.
 #include "types/hkMemoryRouter.h"
+#include "types/hkgpConvexHull.h"
 #include <windows.h>
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
@@ -12,15 +13,6 @@ struct Struct_141143b80_v10 {
     unsigned char unk09[0x7];  // 09  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141143b80_v10) == 0x10, "Struct_141143b80_v10 layout");
-}
-
-namespace {
-// Struct_141143b80_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141143b80_v3 {
-    unsigned char _pad_0[0x8];
-    unsigned short memSize;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141143b80_v3) == 0xA, "Struct_141143b80_v3 layout");
 }
 
 namespace {
@@ -68,8 +60,8 @@ extern "C" char sub_141143b80(Struct_141143b80_a1* mesh /* src: GUESS (medium) *
 
     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tv->heap;
-    Struct_141143b80_v3* hullObj = (Struct_141143b80_v3*)obj->blockAlloc(0x28);
-    hullObj->memSize = 0x28;
+    hkgpConvexHull* hullObj = (hkgpConvexHull*)obj->blockAlloc(0x28);
+    hullObj->memSizeAndFlags = 0x28;
     mesh->hull = hkgpConvexHull_ctor(hullObj);
 
     posData = 0;

@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/BNETRequester.h"
 
 namespace {
 // Struct_1405f4500_tmp: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -14,15 +15,6 @@ struct Struct_1405f4500_tmp {
     char* bodyText;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f4500_tmp) == 0x20, "Struct_1405f4500_tmp layout");
-}
-
-namespace {
-// Struct_1405f4500_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f4500_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f4500_a1) == 0x10, "Struct_1405f4500_a1 layout");
 }
 
 namespace {
@@ -57,7 +49,7 @@ struct Guard {
 }
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" unsigned long long sub_1405f4500(Struct_1405f4500_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, long long srcName /* src: GUESS (medium) */, unsigned requestFlags /* src: GUESS (low) */, Struct_1405f4500_a5* requestFunction /* src: GUESS (medium) */) {
+extern "C" unsigned long long sub_1405f4500(BNETRequester* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, long long srcName /* src: GUESS (medium) */, unsigned requestFlags /* src: GUESS (low) */, Struct_1405f4500_a5* requestFunction /* src: GUESS (medium) */) {
     if (((unsigned char*)BSWin32SystemUtility_func())[0x11f]) {
         union {
             char tmp[0x20];
@@ -101,7 +93,7 @@ extern "C" unsigned long long sub_1405f4500(Struct_1405f4500_a1* self /* src: GU
             if (r == -1)
                 BNETRequester_QueueRequestResponse((long long)self, requestCode, (unsigned char*)srcName, 2);
             else
-                BNETRequestList_Add((char*)&self->requestList, requestCode, (void*)srcName, (void*)r);
+                BNETRequestList_Add((char*)&self->pendingRequests, requestCode, (void*)srcName, (void*)r);
             return result;
         }
     }

@@ -2,16 +2,7 @@
 // sub_140ea5450: ordered-tree insert-unique for a wstring-keyed map. Descends from the root comparing the key
 // against each node key, finds the predecessor on a left turn and inserts when the key is not already present.
 // out = { iterator/node*, inserted }.
-
-namespace {
-// Struct_140ea5450_key: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ea5450_key {
-    unsigned char _pad_0[0x10];
-    unsigned long long klen;           // 10  src: GUESS (low)
-    unsigned long long capacity;           // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ea5450_key) == 0x20, "Struct_140ea5450_key layout");
-}
+#include "msvc_std.h"
 
 namespace {
 // Struct_140ea5450_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -113,7 +104,7 @@ static_assert(sizeof(Struct_140ea5450_where) == 0x20, "Struct_140ea5450_where la
 extern "C" long long* std_map_std_wstring_Insert_node(void* map, void* tmp, int left, long long* where, void* key);  // 140ea51a0
 extern "C" unsigned char std_less_std_wstring_call(void* map, void* a, void* b);  // 140ea5940
 
-extern "C" char* sub_140ea5450(long long* map, Struct_140ea5450_out* out, char noDup, Struct_140ea5450_key* key, char unused) throw(...) {
+extern "C" char* sub_140ea5450(long long* map, Struct_140ea5450_out* out, char noDup, msvc::String* key, char unused) throw(...) {
     long long* mapArg = map;
     long long tmp[6];
     Struct_140ea5450_head* head = (Struct_140ea5450_head*)*map;
@@ -130,7 +121,7 @@ extern "C" char* sub_140ea5450(long long* map, Struct_140ea5450_out* out, char n
                 long long q = (long long)&node->key;
                 if (node->keyCapacity >= 8)
                     q = (long long)node->key;
-                unsigned long long klen = key->klen;
+                unsigned long long klen = key->size;
                 unsigned long long nlen = node->nlen;
                 unsigned long long n = nlen;
                 if (klen < nlen) n = klen;
@@ -161,7 +152,7 @@ extern "C" char* sub_140ea5450(long long* map, Struct_140ea5450_out* out, char n
                 if (key->capacity >= 8)
                     k = *(char**)key;
                 unsigned long long nlen = node->nlen;
-                unsigned long long klen = key->klen;
+                unsigned long long klen = key->size;
                 unsigned long long n = klen;
                 if (nlen < klen) n = nlen;
                 unsigned v;
@@ -179,7 +170,7 @@ extern "C" char* sub_140ea5450(long long* map, Struct_140ea5450_out* out, char n
                 } else {
                 L34:
                     if (klen >= nlen)
-                        v = key->klen > nlen;
+                        v = key->size > nlen;
                     else
                         v = 0xFFFFFFFF;
                 }

@@ -4,6 +4,7 @@
 // override) is multiplied by the caller's float and pushed through sub_140b4cdd0 / vt[3]. Children are folded
 // recursively (early out on 1). Partial: transcribed from the decompiled control flow.
 #include "types/hkpMotion.h"
+#include "types/NiNode.h"
 #include "types/hkpEntity.h"
 #include "skd_ints.h"
 #include "types/bhkCollisionObject.h"
@@ -36,17 +37,6 @@ struct Struct_141054670_owner {
 static_assert(sizeof(Struct_141054670_owner) == 0x48, "Struct_141054670_owner layout");
 }
 
-namespace {
-// Struct_141054670_child_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141054670_child_container {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_141054670_child_container) == 0x128, "Struct_141054670_child_container layout");
-}
 extern "C" char DAT_143337690[];
 extern "C" bhkRigidBody* bhkCollisionObject_func(void* p);  // 1402fa190
 extern "C" hkpMotion* hkpRigidBody_getStoredDynamicMotion(const void* obj);  // 140b4d460
@@ -91,15 +81,15 @@ extern "C" unsigned long long sub_141054670(Struct_141054670_owner* owner /* src
             }
         }
     }
-    Struct_141054670_child_container* child_container = (Struct_141054670_child_container*)((void* (*)(void*))((void**)owner->unk00)[3])(owner);  // src: GUESS (medium) child container
+    NiNode* child_container = (NiNode*)((void* (*)(void*))((void**)owner->unk00)[3])(owner);  // src: GUESS (medium) child container
     if (child_container != 0) {
-        unsigned short child_count = child_container->childCount;  // src: GUESS (medium) number of children
+        unsigned short child_count = child_container->children.freeIdx;  // src: GUESS (medium) number of children
         if (child_count != 0) {
             unsigned int i = 0;  // src: GUESS (high) loop index
             u64 byte_off = 0;  // src: GUESS (high) byte offset into child array
             do {
                 if ((unsigned int)ret == 1) return ret;
-                Opaque_141054670_child_node* child_node = (Opaque_141054670_child_node*)*(void**)((char*)child_container->children + byte_off);  // src: GUESS (medium) child node
+                Opaque_141054670_child_node* child_node = (Opaque_141054670_child_node*)*(void**)((char*)child_container->children.data + byte_off);  // src: GUESS (medium) child node
                 ret = sub_141054670((Struct_141054670_owner*)child_node, scale_ptr);  // src: GUESS (low)
                 byte_off += 8;
                 ++i;

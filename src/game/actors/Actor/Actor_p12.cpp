@@ -3,6 +3,11 @@
 // Part 12: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "mem_context.h"
 #include "types/ActorState.h"
+#include "types/_nested.h"
+#include "types/TESIdleForm.h"
+#include "engine_views.h"
+#include "types/CombatNavmeshSearchState.h"
+#include "types/BSHandleRefObject.h"
 #include "types/PathingRequestFlyLand.h"
 #include "mem_context.h"
 #include "types/CachedValues.h"
@@ -132,15 +137,6 @@ extern "C" char vtbl_1418058f8[];
 extern "C" char vtbl_1418058c0[];
 extern "C" long long DAT_143230a38;
 namespace {
-// Struct_1406a4840_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a4840_heldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1406a4840_heldRef) == 0x10, "Struct_1406a4840_heldRef layout");
-}
-namespace {
 // Struct_1406a4840_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a4840_src {
     unsigned char _pad_0[0x50];
@@ -155,23 +151,6 @@ struct Struct_1406a4840_unk148 {
     unsigned char conditions[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a4840_unk148) == 0x28, "Struct_1406a4840_unk148 layout");
-}
-namespace {
-// Struct_1406a4840_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406a4840_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406a4840_unk20) == 0x10, "Struct_1406a4840_unk20 layout");
-}
-namespace {
-// Struct_1406a4840_ptr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a4840_ptr1 {
-    unsigned char _pad_0[0x20];
-    Struct_1406a4840_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406a4840_ptr1) == 0x30, "Struct_1406a4840_ptr1 layout");
 }
 namespace {
 // Struct_1406a4840_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -196,14 +175,6 @@ extern "C" bool TESCondition_IsTrue_a6e20(void* self, void* p2, void* p3);  // 1
 extern "C" char DAT_1418058f8[];
 extern "C" char DAT_1418058c0[];
 namespace {
-// Struct_1406a4c70_subList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a4c70_subList {
-    unsigned char _pad_0[0x50];
-    unsigned char animEventName[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406a4c70_subList) == 0x58, "Struct_1406a4c70_subList layout");
-}
-namespace {
 // Struct_1406a4c70_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a4c70_v7 {
     unsigned char _pad_0[0x48];
@@ -222,19 +193,10 @@ struct Struct_1406a4c70_unk00 {
 static_assert(sizeof(Struct_1406a4c70_unk00) == 0x10, "Struct_1406a4c70_unk00 layout");
 }
 namespace {
-// Struct_1406a4c70_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a4c70_v18 {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1406a4c70_v18) == 0x10, "Struct_1406a4c70_v18 layout");
-}
-namespace {
 // Struct_1406a4c70_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a4c70_v8 {
     unsigned char _pad_0[0x108];
-    Struct_1406a4c70_subList* subList;  // 108  src: GUESS (low)
+    TESIdleForm* subList;  // 108  src: GUESS (low)
     unsigned char _pad_110[0x18];
     unsigned char tweenPosition[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
@@ -250,15 +212,6 @@ struct Struct_1406a4c70_defaultObjMgr {
     unsigned char _pad_C19[0x7];
 };
 static_assert(sizeof(Struct_1406a4c70_defaultObjMgr) == 0xC20, "Struct_1406a4c70_defaultObjMgr layout");
-}
-namespace {
-// Struct_1406a4c70_o: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406a4c70_o {
-    Struct_1406a4c70_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x100];
-    void* unk108;  // 108
-};
-static_assert(sizeof(Struct_1406a4c70_o) == 0x110, "Struct_1406a4c70_o layout");
 }
 extern "C" float BSPathingGoal_GetZAngle(float* a, float* b);  // 1411cb160
 extern "C" unsigned PathingRequestFlyHover_GetClassType(void);  // 1404f63c0
@@ -291,13 +244,6 @@ static_assert(sizeof(Struct_1406a56b0_unk00) == 0xA0, "Struct_1406a56b0_unk00 la
 }
 namespace {
 struct Struct_1406a56b0_owner;
-}
-namespace {
-// Struct_1406a56b0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a56b0_holder {
-    Struct_1406a56b0_owner* pathingRequest;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406a56b0_holder) == 0x8, "Struct_1406a56b0_holder layout");
 }
 namespace {
 // Struct_1406a56b0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -373,14 +319,6 @@ extern "C" bool ActorMover_IsPathingComplete(ActorMover*);  // 140791800
 extern "C" unsigned char ActorMover_IsWaitingOnPath(ActorMover*);  // 140791b50
 extern "C" bool ActorMover_IsStopping(ActorMover* p);  // 140791cb0
 struct Pathing;
-namespace {
-// Struct_1406a6a40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a6a40_entry {
-    unsigned char _pad_0[0x28];
-    void* entries;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406a6a40_entry) == 0x30, "Struct_1406a6a40_entry layout");
-}
 struct Self;
 struct T;
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
@@ -766,14 +704,14 @@ long long Actor::StartFlightAction() {
     char* target = 0;  // src: GUESS (medium)
     ActorMover* actorData = this->GetCurrentActorMover();  // src: GUESS (low)
     ((bool (*)(ActorMover* self, void** out))ActorMover_GetCurrentRequest)(actorData, (void**)&target);
-    Struct_1406a4840_heldRef* heldRef = (Struct_1406a4840_heldRef*)target;  // src: GUESS (medium)
+    CountedObject* heldRef = (CountedObject*)target;  // src: GUESS (medium)
     if (target) {
         int typeId = (*(int (**)(char*))(*(char**)target + 8))(target);  // src: GUESS (low)
         if (typeId == PathingRequestFlyAction_GetClassType()) {
             Struct_1406a4840_data* data = (Struct_1406a4840_data*)target;  // src: GUESS (medium)
-            Struct_1406a4840_ptr1* smart1 = 0;  // src: GUESS (low)
+            TESObjectREFR* smart1 = 0;  // src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&data->subjectHandle, (char**)&smart1);
-            Struct_1406a4840_ptr1* smart2 = 0;  // src: GUESS (low)
+            TESObjectREFR* smart2 = 0;  // src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&data->targetHandle, (char**)&smart2);
             long long idx = data->index;  // src: GUESS (low)
             TESForm* defaultObjs = BGSDefaultObjectManager_func();  // src: GUESS (low)
@@ -782,7 +720,7 @@ long long Actor::StartFlightAction() {
                 extra = (BGSKeyword*)((void**)defaultObjs)[idx + 4];
             else
                 extra = 0;
-            Struct_1406a4840_ptr1* ptr2 = smart2;  // src: GUESS (low)
+            TESObjectREFR* ptr2 = smart2;  // src: GUESS (low)
             // ONE 0x60 request object (retail: base reqBase with ctor sub_1401f3a20, reqName = +0x28 (sub_14023fea0 inits to
             // +0x54), reqDesc = +0x30, reqFlags = +0x58; sub_14078db80 / sub_1406dfbc0 use it to +0x5c)
             struct {
@@ -801,7 +739,7 @@ long long Actor::StartFlightAction() {
             ((Obj * (*)(Obj * self)) ActionOutput_ctor)((Obj*)reqName);
             reqFlags = 0;
             reqBase[0] = (unsigned long long)TESActionData_vftable;
-            Struct_1406a4840_ptr1* ptr1 = smart1;  // src: GUESS (low)
+            TESObjectREFR* ptr1 = smart1;  // src: GUESS (low)
             Struct_1406a4840_src* src;  // src: GUESS (medium)
             if (TESCondition_IsTrue_a6e20(((Struct_1406a4840_unk148*)data->conditionalAction)->conditions, smart1, smart2))
                 src = (Struct_1406a4840_src*)data->conditionalAction;
@@ -814,18 +752,18 @@ long long Actor::StartFlightAction() {
             BSFixedString_Release(reqName);
             ActionInput_dtor_f3900(&req);
             if (ptr2) {
-                long refs = _InterlockedExchangeAdd((volatile long*)&ptr2->refCount, -1) - 1;  // src: GUESS (low)
+                long refs = _InterlockedExchangeAdd((volatile long*)&ptr2->_refCount, -1) - 1;  // src: GUESS (low)
                 if ((refs & 0x3ff) == 0)
-                    ((NiRefObject*)&ptr2->handleRefObject)->DeleteThis();
+                    ((NiRefObject*)&static_cast<BSHandleRefObject&>(*ptr2))->DeleteThis();
                 ptr1 = smart1;
             }
             if (ptr1) {
-                long refs = _InterlockedExchangeAdd((volatile long*)&ptr1->refCount, -1) - 1;  // src: GUESS (low)
+                long refs = _InterlockedExchangeAdd((volatile long*)&ptr1->_refCount, -1) - 1;  // src: GUESS (low)
                 if ((refs & 0x3ff) == 0)
-                    ((NiRefObject*)&ptr1->handleRefObject)->DeleteThis();
+                    ((NiRefObject*)&static_cast<BSHandleRefObject&>(*ptr1))->DeleteThis();
             }
         }
-        heldRef = (Struct_1406a4840_heldRef*)target;
+        heldRef = (CountedObject*)target;
     }
     if (heldRef) {
         if (_InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1) == 1)
@@ -868,19 +806,19 @@ void Actor::StartHover() {
     slf_v12_t1& tweenAngle = *reinterpret_cast<slf_v12_t1*>(slf_v12 + 0x8 + 0x8);
     static_assert(sizeof(slf_v12_t1) <= 0x4, "splitlocal_fix: tweenAngle overruns its retail slot");
     requestFlags = 0;
-    Struct_1406a4c70_v18* currentRequest = 0;
+    CountedObject* currentRequest = 0;
     ((void (*)(void* buf, int zero, Actor* self, long long defaultRecord, long long pad))ActionInput_ctor)(&req, 0, this, defaultRecord, 0);
     ((Obj * (*)(Obj * self)) ActionOutput_ctor)((Obj*)outputName);
     requestBase[0] = TESActionData_vftable;
     ActorMover* r = this->GetCurrentActorMover();
     ((bool (*)(ActorMover* self, void** out))ActorMover_GetCurrentRequest)(r, (void**)&currentRequest);
     if (currentRequest) {
-        Struct_1406a4c70_o* o = (Struct_1406a4c70_o*)currentRequest;
-        int formTypeId = (*(int (**)(void*))(o->vtbl)->unk08)(o);  // src: GUESS (low) type id compared against sub_1404f63c0
+        PolymorphicObject* o = (PolymorphicObject*)currentRequest;
+        int formTypeId = (*(int (**)(void*))((*(Struct_1406a4c70_unk00 **)o))->unk08)(o);  // src: GUESS (low) type id compared against sub_1404f63c0
         if ((unsigned)formTypeId == PathingRequestFlyHover_GetClassType()) {
             Struct_1406a4c70_v8* flyRequest = (Struct_1406a4c70_v8*)currentRequest;  // src: GUESS (low) object whose +0x108 holds a list pointer
             Struct_1406a4c70_v7* flyGoal = (Struct_1406a4c70_v7*)currentRequest;
-            Struct_1406a4c70_subList* subList = flyRequest->subList;  // src: GUESS (low) sub-list pointer
+            TESIdleForm* subList = flyRequest->subList;  // src: GUESS (low) sub-list pointer
             float f = 0.0f;
             if (subList) {
                 ((char** (*)(char** self, char** other))BSFixedString_assign_b11e0)((char**)outputName, (char**)&subList->animEventName);
@@ -993,14 +931,14 @@ ActorMover* Actor::GetCurrentActorMover() {
 // sub_1406a56b0: Adds the nodes to avoid to the path request and gives the request to the mover.
 bool Actor::SetPathfindingGoal(void* holder__p) {
     SKD_FN(1406a56b0);
-    Struct_1406a56b0_holder* holder /* src: GUESS (low) */ = (Struct_1406a56b0_holder*)holder__p;
+    CombatNavmeshSearchState* holder /* src: GUESS (low) */ = (CombatNavmeshSearchState*)holder__p;
     AutoMemContext scope(MC_NM_PATH);
     if (holder->pathingRequest != nullptr && this->currentProcess != 0) {
         RC* replacement = (RC*)((Struct_1406a56b0_unk00*)holder->pathingRequest)->avoidNodes;  // src: GUESS (medium) (preloaded current object)
         AIProcess_AddAvoidNodesForActor(this->currentProcess, this, &replacement);
         RC* newRef = replacement;  // src: GUESS (medium) (replacement after lookup)
         if (newRef) _InterlockedIncrement(&newRef->rc);
-        Struct_1406a56b0_owner* owner = holder->pathingRequest;  // src: GUESS (medium) (object whose [0x98] slot is refreshed)
+        Struct_1406a56b0_owner* owner = (Struct_1406a56b0_owner *)holder->pathingRequest;  // src: GUESS (medium) (object whose [0x98] slot is refreshed)
         RC* oldRef = (RC*)owner->ref;  // src: GUESS (medium) (previously cached object)
         if (oldRef != newRef) {
             if (newRef) _InterlockedIncrement(&newRef->rc);
@@ -1198,7 +1136,7 @@ unsigned int Actor::IsOnWaterTriangle() {
         Filter filter;  // src: GUESS (low) located-filter object
         FindTriangleForLocationWaterFilter_ctor((char*)&filter, queryValue);
         if (BSPathingLocation_ResolveNavMeshInfo_b70d0(&locResult, &filter) && BSPathingLocation_GetFastNavMeshTriLocation((unsigned*)&locResult, &query.v6)) {  // BSPathingLocation::ResolveTarget, TryAcquireNavmeshRef
-            Struct_1406a6a40_entry* entry = (Struct_1406a6a40_entry*)query.v6;  // src: GUESS (medium) matched entry
+            clib::BSTScatterTable* entry = (clib::BSTScatterTable*)query.v6;  // src: GUESS (medium) matched entry
             char* entries = (char*)entry->entries;  // src: GUESS (low) flags table of the entry
             matched = ((*&((Struct_1406a6a40_entries_el*)entries)[(size_t)query.v7].flags) >> 9) & 1;
         }

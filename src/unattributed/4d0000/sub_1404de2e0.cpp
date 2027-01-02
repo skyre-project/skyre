@@ -2,6 +2,7 @@
 // sub_1404de2e0: hash-map insert-or-update, 8-byte key (two dwords), refcounted value (count at +8, virtual dtor slot 0 on last release); 0x18-byte nodes; grows via sub_1404dfb60 when full; returns 1.
 #include "polymorphic_object.h"
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <intrin.h>
 
 namespace {
@@ -9,15 +10,6 @@ namespace {
 struct Struct_Holder_cap_el {
     unsigned char unk00[0x18];  // 00
 };
-}
-
-namespace {
-// Struct_1404de2e0_oldVal: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404de2e0_oldVal {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404de2e0_oldVal) == 0x10, "Struct_1404de2e0_oldVal layout");
 }
 
 namespace {
@@ -66,15 +58,6 @@ struct Struct_1404de2e0_homeBucket {
     char* freeNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404de2e0_homeBucket) == 0x18, "Struct_1404de2e0_homeBucket layout");
-}
-
-namespace {
-// Struct_1404de2e0_newVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404de2e0_newVal {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404de2e0_newVal) == 0xC, "Struct_1404de2e0_newVal layout");
 }
 
 namespace {
@@ -156,13 +139,13 @@ extern "C" char sub_1404de2e0(clib::BSTScatterTableBody* self /* src: GUESS (med
         node = (Struct_1404de2e0_node*)bucket;
         do {
             if (node->keyLow == (int)key[0] && node->keyHigh == (int)key[1]) {
-                Struct_1404de2e0_newVal* newVal = (Struct_1404de2e0_newVal*)valuePtr->heldRef;  // src: GUESS (low)
+                CountedObject* newVal = (CountedObject*)valuePtr->heldRef;  // src: GUESS (low)
                 void* oldVal = node->heldRef;  // src: GUESS (low)
                 if (valuePtr->heldRef != oldVal) {
                     if (newVal)
                         _InterlockedIncrement((volatile long*)&newVal->refCount);
                     node->heldRef = newVal;
-                    if (oldVal && !_InterlockedDecrement((volatile long*)((Struct_1404de2e0_oldVal*)oldVal)->refCount))
+                    if (oldVal && !_InterlockedDecrement((volatile long*)&((CountedObject*)oldVal)->refCount))
                         ((PolymorphicObject*)oldVal)->DeletingDtor(1);
                 }
                 return 1;

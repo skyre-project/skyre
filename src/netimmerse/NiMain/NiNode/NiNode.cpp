@@ -2,6 +2,7 @@
 // Layout: types/NiNode.h
 #include "mem_context.h"
 #include "types/NiTObjectArray.h"
+#include "types/_nested.h"
 #include "array_functor.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -63,30 +64,6 @@ struct Struct_14025bf70_listNode {
     void* parentRtti;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14025bf70_listNode) == 0x10, "Struct_14025bf70_listNode layout");
-}
-
-namespace {
-// Struct_140ee17b0_object: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ee17b0_object {
-    unsigned char _pad_0[0x118];
-    char* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140ee17b0_object) == 0x128, "Struct_140ee17b0_object layout");
-}
-
-namespace {
-// Struct_140ee24d0_child: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ee24d0_child {
-    unsigned char _pad_0[0xE4];
-    unsigned int centerX;                 // E4  src: GUESS (low)
-    unsigned int centerY;                 // E8  src: GUESS (low)
-    unsigned int centerZ;                 // EC  src: GUESS (low)
-    unsigned int radius;                 // F0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ee24d0_child) == 0xF4, "Struct_140ee24d0_child layout");
 }
 
 namespace {
@@ -154,7 +131,6 @@ struct Struct_1402237f0_child {
 };
 static_assert(sizeof(Struct_1402237f0_child) == 0x18, "Struct_1402237f0_child layout");
 }
-
 
 extern "C" void BSTSmartPointerArray_Shrink(void*);  // 14021fa20
 extern "C" BGSAddonNode* TESDataHandler_GetAddonNode(void* mgr, unsigned int id);  // 1401ba9d0
@@ -528,10 +504,10 @@ bool NiNode::IsEqual(NiObject* object /* src: GUESS (high) */) {
     SKD_FN(140ee17b0);
     if (!NiAVObject_IsEqual(this, object)) return false;
     unsigned n = this->children.freeIdx;  // src: GUESS (medium)
-    if (n != ((Struct_140ee17b0_object*)object)->childCount) return false;
+    if (n != ((NiNode*)object)->children.freeIdx) return false;
     for (unsigned i = 0; i < n; ++i) {
         NiAVObject* x = this->children.data[i];  // src: GUESS (medium)
-        NiObject* y = ((NiObject**)((Struct_140ee17b0_object*)object)->children)[i];  // src: GUESS (medium)
+        NiObject* y = ((NiObject**)((NiNode*)object)->children.data)[i];  // src: GUESS (medium)
         if (x) {
             // vtbl slot 0x1C (offset 0xE0) is IsEqual
             if (!y || !x->IsEqual(y)) return false;
@@ -654,20 +630,20 @@ void NiNode::UpdateDownwardPass(NiUpdateData* ctx__p /* src: GUESS (low) */, uns
     if (!((this->flags >> 13) & 1)) {
         *(unsigned*)&this->worldBound.radius = 0;
         if (!childCount) return;
-        Struct_140ee24d0_child* child;  // src: GUESS (medium)
+        NiAVObject* child;  // src: GUESS (medium)
         for (;;) {
-            child = ((Struct_140ee24d0_child*)this->children.data[childIdx]);
+            child = this->children.data[childIdx];
             if (child) {
-                ((NiAVObject*)child)->UpdateDownwardPass(ctx, childFlags);
-                if (child->radius) break;
+                child->UpdateDownwardPass(ctx, childFlags);
+                if ((*(unsigned int*)&child->worldBound.radius)) break;
             }
             if (++childIdx >= childCount) return;
         }
         ++childIdx;
-        float rad = *(float*)&child->radius;
-        *(unsigned*)&this->worldBound.center.x = child->centerX;
-        *(unsigned*)&this->worldBound.center.y = child->centerY;
-        *(unsigned*)&this->worldBound.center.z = child->centerZ;
+        float rad = *(float*)&child->worldBound.radius;
+        *(unsigned*)&this->worldBound.center.x = (*(unsigned int*)&child->worldBound.center.x);
+        *(unsigned*)&this->worldBound.center.y = (*(unsigned int*)&child->worldBound.center.y);
+        *(unsigned*)&this->worldBound.center.z = (*(unsigned int*)&child->worldBound.center.z);
         this->worldBound.radius = rad;
     }
     if (childIdx < childCount) {
@@ -675,11 +651,11 @@ void NiNode::UpdateDownwardPass(NiUpdateData* ctx__p /* src: GUESS (low) */, uns
         u64 cnt = childCount - childIdx;
         unsigned long long off = 8ull * childIdx;
         do {
-            Struct_140ee24d0_child* child = (Struct_140ee24d0_child*)*(char**)((char*)this->children.data + off);  // src: GUESS (medium)
+            NiAVObject* child = (NiAVObject*)*(char**)((char*)this->children.data + off);  // src: GUESS (medium)
             if (child) {
-                ((NiAVObject*)child)->UpdateDownwardPass(ctx, childFlags);
+                child->UpdateDownwardPass(ctx, childFlags);
                 if (!((this->flags >> 13) & 1)) {
-                    if (child->radius) NiBound_Merge(&this->worldBound, &child->centerX);
+                    if ((*(unsigned int*)&child->worldBound.radius)) NiBound_Merge(&this->worldBound, &child->worldBound);
                 }
             }
             off += 8;

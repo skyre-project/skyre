@@ -1,6 +1,7 @@
 // BSBoneSwitchGenerator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSBoneSwitchGenerator.h
 #include "types/hkbBindableCollector.h"
+#include "types/hkbBoneWeightArray.h"
 #include "types/hkbBindable.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkContainerHeapAllocator__Allocator.h"
@@ -58,15 +59,6 @@ struct Struct_140bb3360_childData {
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140bb3360_childData) == 0x40, "Struct_140bb3360_childData layout");
-}
-
-namespace {
-// Struct_140bb3360_w: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb3360_w {
-    unsigned char _pad_0[0x30];
-    void* boneWeights;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bb3360_w) == 0x38, "Struct_140bb3360_w layout");
 }
 
 namespace {
@@ -245,8 +237,8 @@ bool BSBoneSwitchGenerator::isValid(Opaque_140bb3360_report* report /* src: GUES
                         do {
                             if (hkStringPtr_getLength((char*)report))
                                 break;
-                            Struct_140bb3360_w* w = (Struct_140bb3360_w*)*(char**)(*(char**)(childOffset + (char*)this->childrenAData) + 0x38);
-                            if (((float*)w->boneWeights)[weightOffset] > 0.0f) {
+                            hkbBoneWeightArray* w = (hkbBoneWeightArray*)*(char**)(*(char**)(childOffset + (char*)this->childrenAData) + 0x38);
+                            if (((float*)w->boneWeights.data)[weightOffset] > 0.0f) {
                                 if (arr.data[weightOffset])
                                     hkStringPtr_ctor_a77f0(report, "Two sets of bone weights overlap");
                                 else

@@ -66,17 +66,6 @@ struct Struct_140bdf7c0_extra {
 };
 static_assert(sizeof(Struct_140bdf7c0_extra) == 0x30, "Struct_140bdf7c0_extra layout");
 }
-namespace {
-// Struct_140bdf7c0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bdf7c0_a4 {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140bdf7c0_a4) == 0x18, "Struct_140bdf7c0_a4 layout");
-}
 typedef long long i64;
 struct NiObjectNET;
 struct IAllocatorFunctor;
@@ -176,12 +165,12 @@ BShkbGraphVariableValueTable* BShkbUtils::GetCurrentVariableSetFromGraph(hkbBeha
 // static
 unsigned int BShkbUtils::SetupBoneLODArray(hkaSkeleton* skeleton /* src: GUESS (high) */, NiObjectNET* object /* src: GUESS (high) */, uint16_t cutoff /* src: GUESS (high) */, void* a4__p) {
     SKD_FN(140bdf7c0);
-    Struct_140bdf7c0_a4* lodArray = (Struct_140bdf7c0_a4*)a4__p;
+    clib::BSTArray<void>* lodArray = (clib::BSTArray<void>*)a4__p;
     hkaSkeleton* const self_ = (hkaSkeleton*)skeleton;
     Struct_140bdf7c0_extra* extra = (Struct_140bdf7c0_extra*)object->GetExtraData(&g_strBSBoneLOD);
     unsigned int lo = 0;
     if (extra) {
-        unsigned* pSize = (unsigned*)&lodArray->count;
+        unsigned* pSize = (unsigned*)&lodArray->size;
         {
             ReserveFunctor fn(((char*)lodArray));
             BSTArrayBase_SetAllocSize(pSize, &fn.vftable, lodArray->capacity, extra->lodCount, 8);
@@ -207,7 +196,7 @@ unsigned int BShkbUtils::SetupBoneLODArray(hkaSkeleton* skeleton /* src: GUESS (
                     idx = BSTArrayBase_AddUninitialized(pSize, &fn, lodArray->capacity, 8);
                 }
                 if (idx != 0xFFFFFFFF) {
-                    LodEntry* arr = (LodEntry*)lodArray->entries;
+                    LodEntry* arr = (LodEntry*)lodArray->data;
                     arr[idx].distSq = val * val;
                     arr[idx].index = found;
                     arr[idx].flag = (cutoff <= found);
@@ -216,14 +205,14 @@ unsigned int BShkbUtils::SetupBoneLODArray(hkaSkeleton* skeleton /* src: GUESS (
         }
     }
 
-    unsigned int count = lodArray->count;
+    unsigned int count = lodArray->size;
     if (count > 1) {
         unsigned int last = count - 1;
         if (last) {
             unsigned int hi = last;
-            LodEntry* base = (LodEntry*)lodArray->entries;
+            LodEntry* base = (LodEntry*)lodArray->data;
             for (;;) {
-                LodEntry* data = (LodEntry*)lodArray->entries;
+                LodEntry* data = (LodEntry*)lodArray->data;
                 float pivot = base->distSq;
                 while (pivot < data[hi].distSq) {
                     --hi;
@@ -240,7 +229,7 @@ unsigned int BShkbUtils::SetupBoneLODArray(hkaSkeleton* skeleton /* src: GUESS (
                 *(uint64_t*)&data[hi] = tmp;
             }
         partition_done:
-            LodEntry* data = (LodEntry*)lodArray->entries;
+            LodEntry* data = (LodEntry*)lodArray->data;
             uint64_t tmp = *(uint64_t*)&data[0];
             *(uint64_t*)&data[0] = *(uint64_t*)&data[hi];
             *(uint64_t*)&data[hi] = tmp;
@@ -248,7 +237,7 @@ unsigned int BShkbUtils::SetupBoneLODArray(hkaSkeleton* skeleton /* src: GUESS (
             char cmpDummy;
             if (hi)
                 QuickSortFloatKeyRecords(lodArray, &cmpDummy, 0, hi - 1);
-            count = lodArray->count - 1;
+            count = lodArray->size - 1;
             if (hi < count)
                 return QuickSortFloatKeyRecords(lodArray, &cmpDummy, hi + 1, last);
         }

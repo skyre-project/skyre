@@ -4,6 +4,7 @@
 // the name a3, then register it: sub_140d0d6d0(rec+0x30, a5) and sub_140d42820(a1, rec). If the table at a2+0x98
 // supplies a slot index, the record is built by sub_140d3da60; otherwise it is initialised inline.
 #include "types/GString__DataDesc.h"
+#include "types/GFxSprite.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GASMovieClipLoader.h"
 #include "types/GFxASCharacter.h"
@@ -20,14 +21,6 @@ struct Struct_TempName_ULL {
 };
 }
 
-namespace {
-// Struct_140d41da0_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d41da0_t {
-    unsigned char _pad_0[0x308];
-    int Level;  // 308  src: GUESS (low) (field of GFxSprite)
-};
-static_assert(sizeof(Struct_140d41da0_t) == 0x30C, "Struct_140d41da0_t layout");
-}
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
@@ -56,7 +49,7 @@ struct TempName {
 extern "C" void sub_140d41da0(GFxMovieRoot* self, GFxASCharacter* ptarget, const char* purl, int method, GASMovieClipLoader* pmovieClipLoader) {
     if (!ptarget) return;
     GFxLoadQueueEntry* pentry;
-    Struct_140d41da0_t* t = (Struct_140d41da0_t*)GASObjectInterface_ToSprite_14810(&ptarget->objectInterface);
+    GFxSprite* t = (GFxSprite*)GASObjectInterface_ToSprite_14810(&ptarget->objectInterface);
     int idx;
     if (!t || (idx = t->Level) == -1) {
         char* obj = (char*)(void*)self->pHeap;

@@ -2,26 +2,10 @@
 // sub_1404ea080 -- bucketed (20 buckets) priority list re-sort: pull nodes from the scratch array, relink by key, pop next head
 #include "engine_slots.h"
 #include "types/AStarSearch.h"
+#include "types/NavSearchNodePage.h"
 #include "types/NavMeshSearchContext.h"
 #include "types/NavMeshSearchNode.h"
 #include "skd_ints.h"
-
-namespace {
-// Struct_1404ea080_pp: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404ea080_pp {
-    unsigned char _pad_0[0x58];
-    unsigned long long bucketNext;  // 58  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1404ea080_unk58: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404ea080_unk58 {
-    unsigned char _pad_0[0x50];
-    void* prevLink;  // 50  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404ea080_unk58) == 0x58, "Struct_1404ea080_unk58 layout");
-}
 
 namespace {
 // Struct_1404ea080_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -161,8 +145,8 @@ extern "C" bool sub_1404ea080(NavMeshSearchContext* self) {
             if (cur->bucketNext == 0) {
                 nh = 0;
             } else {
-                ((Struct_1404ea080_unk58*)cur->bucketNext)->prevLink = pp;
-                nh = ((Struct_1404ea080_pp*)(*pp))->bucketNext;
+                ((NavSearchNodePage*)cur->bucketNext)->prevLink = (int64_t)pp;
+                nh = (unsigned long long)((NavMeshSearchNode*)(*pp))->bucketNext;
             }
             *pp = nh;
             cur->prevLink = 0;

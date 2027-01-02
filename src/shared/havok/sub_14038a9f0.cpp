@@ -1,33 +1,14 @@
 // name: ValidateHavokNodeHierarchy  // src: GUESS (confidence: low) (walks root→child→grandchild nodes, checks controller-linked havok properties and returns a bool)
 // sub_14038a9f0: validates a 3-level node/controller hierarchy and checks RTTI/extra-data state
 #include "types/bhkCollisionObject.h"
+#include "types/hkpConstraintInstance.h"
+#include "types/bhkRigidBody.h"
 #include "types/NiNode.h"
 #include "types/BSDismemberSkinInstance.h"
 #include "types/NiAVObject.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct BSDismemberSkinInstance;
-
-namespace {
-// Struct_14038a9f0_ctrl2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14038a9f0_ctrl2 {
-    unsigned char _pad_0[0x28];
-    void* constraints;  // 28  src: GUESS (medium)
-    unsigned char _pad_30[0x8];
-    unsigned int constraintCount;  // 38  src: GUESS (medium)
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_14038a9f0_ctrl2) == 0x40, "Struct_14038a9f0_ctrl2 layout");
-}
-
-namespace {
-// Struct_14038a9f0_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14038a9f0_sub {
-    unsigned char _pad_0[0x18];
-    void* constraintData;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14038a9f0_sub) == 0x20, "Struct_14038a9f0_sub layout");
-}
 
 struct Node1402fa190;
 
@@ -142,21 +123,21 @@ extern "C" bool sub_14038a9f0(NiObj* root /* src: GUESS (medium) */) {
     NiObj* prop3 = CastProp(ctrl3);  // src: GUESS (medium)
 
     void* dummy;  // src: GUESS (low)  // out-param for Virt178
-    if (((Struct_14038a9f0_ctrl2*)ctrl2)->constraintCount != 0) {
-        NiObj* hingeConstraint = (NiObj*)NiDynamicCast(bhkLimitedHingeConstraint_ms_RTTI, *(char**)((Struct_14038a9f0_ctrl2*)ctrl2)->constraints);  // src: GUESS (medium)
+    if (((bhkRigidBody*)ctrl2)->constraints.size != 0) {
+        NiObj* hingeConstraint = (NiObj*)NiDynamicCast(bhkLimitedHingeConstraint_ms_RTTI, *(char**)((bhkRigidBody*)ctrl2)->constraints.data);  // src: GUESS (medium)
         if (hingeConstraint) {
             void** ptr = hingeConstraint->Virt178(&dummy);  // src: GUESS (low)
             if (!ptr)
                 ptr = (void**)8;
             found = *ptr;
-        } else if (((Struct_14038a9f0_ctrl2*)ctrl2)->constraintCount != 0) {
-            NiObj* malleableConstraint = (NiObj*)NiDynamicCast(bhkMalleableConstraint_ms_RTTI, *(char**)((Struct_14038a9f0_ctrl2*)ctrl2)->constraints);  // src: GUESS (medium)
+        } else if (((bhkRigidBody*)ctrl2)->constraints.size != 0) {
+            NiObj* malleableConstraint = (NiObj*)NiDynamicCast(bhkMalleableConstraint_ms_RTTI, *(char**)((bhkRigidBody*)ctrl2)->constraints.data);  // src: GUESS (medium)
             if (malleableConstraint) {
                 void** ptr = malleableConstraint->Virt178(&dummy);  // src: GUESS (low)
                 if (!ptr)
                     ptr = (void**)8;
-                Struct_14038a9f0_sub* sub = (Struct_14038a9f0_sub*)*ptr;  // src: GUESS (low)
-                NiObj* subObj = sub ? (NiObj*)sub->constraintData : nullptr;  // src: GUESS (low)
+                hkpConstraintInstance* sub = (hkpConstraintInstance*)*ptr;  // src: GUESS (low)
+                NiObj* subObj = sub ? (NiObj*)sub->data : nullptr;  // src: GUESS (low)
                 if (subObj && subObj->Virt58() == 2)
                     found = subObj;
             }

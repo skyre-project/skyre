@@ -1,6 +1,8 @@
 // hkDataWorldCloner: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkDataWorldCloner.h
 #include "types/hkDataWorldCloner.h"
+#include "types/hkDataClass.h"
+#include "types/hkDataArray__Value.h"
 #include "types/Struct_140cbdc70.h"
 #include <stdint.h>
 #include "types/hkMemoryAllocator.h"
@@ -42,20 +44,12 @@ struct Struct_140cbdcf0_p {
 };
 static_assert(sizeof(Struct_140cbdcf0_p) == 0x30, "Struct_140cbdcf0_p layout");
 }
-// Opaque_140cbdcf0_a1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140cbdcf0_a1;
 // Opaque_140cbdcf0_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cbdcf0_a2;
 // Opaque_140cbdcf0_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cbdcf0_a3;
-// Opaque_140cbdcf0_d_elem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140cbdcf0_d_elem;
 // Opaque_140cbdcf0_res: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cbdcf0_res;
-// Opaque_140cbdcf0_s_elem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140cbdcf0_s_elem;
-// Opaque_140cbdcf0_v55: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140cbdcf0_v55;
 extern "C" long long hkContainerTempAllocator_Allocator_bufAlloc(long long a1, long long reqNumBytesInOut);  // 140aa3b00
 extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
 extern "C" void hkRefPtr_Release(void* a);  // 140c5aa10
@@ -161,7 +155,7 @@ void hkDataWorldCloner::copyArray(void* a2__p, void* a3__p, int elemCount /* src
     long long sourceSub;
     long long memberRef;
     s64 v54;
-    Opaque_140cbdcf0_v55* dataClass;
+    hkDataClass* dataClass;
     __m128 vecBuf;
     long long destSub;
     long long sourceArrays;
@@ -213,7 +207,7 @@ void hkDataWorldCloner::copyArray(void* a2__p, void* a3__p, int elemCount /* src
         for (int m = 0; m < elemCount; ++m) {
             char* s = hkDataArray_at_const((char*)array, (char*)&vecBuf, (char*)(uintptr_t)m);
             char* str = hkDataArray_Value_asObject(s, (char*)&memberRef);
-            Opaque_140cbdcf0_res* res = (Opaque_140cbdcf0_res*)hkDataWorldCloner_cloneObject((long long*)((Opaque_140cbdcf0_a1*)this), &v54, (long long*)str);
+            Opaque_140cbdcf0_res* res = (Opaque_140cbdcf0_res*)hkDataWorldCloner_cloneObject((long long*)(this), &v54, (long long*)str);
             char* d = hkDataArray_at((char*)dest, (char*)&arr, (char*)(uintptr_t)m);
             hkDataArray_Value_assign(d, res);
             hkRefPtr_Release(&v54);
@@ -292,16 +286,16 @@ void hkDataWorldCloner::copyArray(void* a2__p, void* a3__p, int elemCount /* src
                     int idx = 0;
                     if (elemCount > 0) {
                         do {
-                            Opaque_140cbdcf0_d_elem* d_elem = (Opaque_140cbdcf0_d_elem*)hkDataArray_at((char*)&destArrays, dstIdxSlot, (char*)(uintptr_t)idx);
+                            hkDataArray__Value* d_elem = (hkDataArray__Value*)hkDataArray_at((char*)&destArrays, dstIdxSlot, (char*)(uintptr_t)idx);
                             hkDataArray_Value_asArray((char*)d_elem, (char*)&destSub);
-                            Opaque_140cbdcf0_s_elem* s_elem = (Opaque_140cbdcf0_s_elem*)hkDataArray_at((char*)&sourceArrays, srcIdxSlot, (char*)(uintptr_t)idx);
+                            hkDataArray__Value* s_elem = (hkDataArray__Value*)hkDataArray_at((char*)&sourceArrays, srcIdxSlot, (char*)(uintptr_t)idx);
                             hkDataArray_Value_asArray((char*)s_elem, (char*)&sourceSub);
                             int subCount = call_140c5b160(&sourceSub);
                             for (int ii = 0; ii < subCount; ++ii) {
                                 char* d_sub = hkDataArray_at((char*)&destSub, dstSubSlot, (char*)(uintptr_t)ii);
                                 vecBuf = _mm_loadu_ps((const float*)d_sub);
                                 char* s_sub = hkDataArray_at((char*)&sourceSub, srcSubSlot, (char*)(uintptr_t)ii);
-                                hkDataWorldCloner_cloneArrayItem((char*)((Opaque_140cbdcf0_a1*)this), (char*)&vecBuf, s_sub);
+                                hkDataWorldCloner_cloneArrayItem((char*)(this), (char*)&vecBuf, s_sub);
                             }
                             hkDataArray_dtor(&sourceSub);
                             hkDataArray_dtor(&destSub);
@@ -317,7 +311,7 @@ void hkDataWorldCloner::copyArray(void* a2__p, void* a3__p, int elemCount /* src
                         char* d_sub = hkDataArray_at((char*)&memberRef, dstElemSlot, (char*)(uintptr_t)ii);
                         vecBuf = _mm_loadu_ps((const float*)d_sub);
                         char* s_sub = hkDataArray_at((char*)&sourceMember, srcElemSlot, (char*)(uintptr_t)ii);
-                        hkDataWorldCloner_cloneArrayItem((char*)((Opaque_140cbdcf0_a1*)this), (char*)&vecBuf, s_sub);
+                        hkDataWorldCloner_cloneArrayItem((char*)(this), (char*)&vecBuf, s_sub);
                     }
                     hkDataArray_dtor(&sourceMember);
                     hkDataArray_dtor(&memberRef);

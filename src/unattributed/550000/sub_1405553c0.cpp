@@ -2,20 +2,11 @@
 // Recursive-lock-guarded dispatch via vcall on provider; TLS tag 0x3a scoped around callee; releases lock and refcount.
 #include "polymorphic_object.h"
 #include "types/Struct_140bca010.h"
+#include "engine_views.h"
 #include "types/BShkbAnimationGraph.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1405553c0_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405553c0_heldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1405553c0_heldRef) == 0x10, "Struct_1405553c0_heldRef layout");
-}
 
 // Opaque_1405553c0_inB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405553c0_inB;
@@ -104,7 +95,7 @@ extern "C" unsigned char sub_1405553c0(void* provider /* src: GUESS (low) (vcall
                 result = BShkbAnimationGraph_GetGraphVariableBool(entry, inA, inB);
         }
     }
-    Struct_1405553c0_heldRef* heldRef = (Struct_1405553c0_heldRef*)target;  // src: GUESS (medium) (copy of target for release)
+    CountedObject* heldRef = (CountedObject*)target;  // src: GUESS (medium) (copy of target for release)
     if (heldRef && _InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1) == 1)
         ((PolymorphicObject*)heldRef)->DeletingDtor(1);
     return result;

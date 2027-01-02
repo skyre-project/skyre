@@ -1,6 +1,7 @@
 // NavMeshSearchFlee: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMeshSearchFlee.h
 #include "types/BSTObjectArena.h"
+#include "types/BSPathingAvoidNodeArray.h"
 #include "types/AStarSearch.h"
 #include "polymorphic_object.h"
 #include "types/BSPathingLocation.h"
@@ -96,21 +97,6 @@ struct Struct_1404ed500_data_el {
     unsigned int triangleFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ed500_data_el) == 0x10, "Struct_1404ed500_data_el layout");
-}
-
-namespace {
-// Struct_1404ed500_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404ed500_cursor {
-    unsigned char _pad_0[0x8];
-    char* navmesh;                        // 08  src: GUESS (medium)
-    unsigned short triangleIndex;               // 10  src: GUESS (medium)
-    unsigned char _pad_12[0x6];
-    float x;                        // 18  src: GUESS (medium)
-    float y;                        // 1C  src: GUESS (medium)
-    float z;                        // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_1404ed500_cursor) == 0x28, "Struct_1404ed500_cursor layout");
 }
 
 namespace {
@@ -313,8 +299,6 @@ struct Struct_1404ecf40_prev {
 };
 static_assert(sizeof(Struct_1404ecf40_prev) == 0x8, "Struct_1404ecf40_prev layout");
 }
-// Opaque_1404ecf40_navData: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404ecf40_navData;
 namespace {
 // Struct_1404ecf40_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ecf40_head {
@@ -497,9 +481,9 @@ struct Struct_1404ed500_tris_a {
 // sub_1404ed500: navmesh pathfinding triangle neighbor expansion and A* node cost update
 char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, unsigned int* out_list /* src: GUESS (low) */) {
     SKD_FN(1404ed500);
-    float originX = ((Struct_1404ed500_cursor*)cursor)->x;
-    float originY = ((Struct_1404ed500_cursor*)cursor)->y;
-    float originZ = ((Struct_1404ed500_cursor*)cursor)->z;
+    float originX = ((NavSearchNodePage*)cursor)->pos.x;
+    float originY = ((NavSearchNodePage*)cursor)->pos.y;
+    float originZ = ((NavSearchNodePage*)cursor)->pos.z;
     PathingRequestFlee* ctx = this->currentRequest;
     char* sub_ctx = (char*)(ctx->restrictions).avoidNodeArray;
 
@@ -539,12 +523,12 @@ char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, 
         unsigned short adj_tri = 0;
         unsigned int adj_portal = 0;
 
-        if (BSNavmesh_GetMatchingEdge_dfdd0(((Struct_1404ed500_cursor*)cursor)->navmesh, ((Struct_1404ed500_cursor*)cursor)->triangleIndex, edge, (long long*)&adj_mesh, &adj_tri, &adj_portal)) {
-            Struct_1404ed500_cur_mesh* cur_mesh = (Struct_1404ed500_cur_mesh*)((Struct_1404ed500_cursor*)cursor)->navmesh;
+        if (BSNavmesh_GetMatchingEdge_dfdd0((char *)((NavSearchNodePage*)cursor)->navMesh, ((NavSearchNodePage*)cursor)->triangle, edge, (long long*)&adj_mesh, &adj_tri, &adj_portal)) {
+            Struct_1404ed500_cur_mesh* cur_mesh = (Struct_1404ed500_cur_mesh*)((NavSearchNodePage*)cursor)->navMesh;
             bool skip = false;
             if (edge <= 2) {
                 char* tris = (char*)cur_mesh->tris;
-                unsigned short cur_tri = ((Struct_1404ed500_cursor*)cursor)->triangleIndex;
+                unsigned short cur_tri = ((NavSearchNodePage*)cursor)->triangle;
                 if ((((Struct_1404ed500_tris_a*)tris)->triangleFlags[cur_tri].unk00 & mask) != 0) {
                     unsigned short p_idx = ((Struct_1404ed500_tris_a*)tris)->extraEdgeIndices[(edge_idx + 8ULL * cur_tri)];
                     if (p_idx < cur_mesh->extraEdgeCount) {
@@ -683,8 +667,8 @@ char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, 
                         goto restore_iter;
                     }
 
-                    node->parentNavmesh = (long long)((Struct_1404ed500_cursor*)cursor)->navmesh;
-                    node->parentTriangle = ((Struct_1404ed500_cursor*)cursor)->triangleIndex;
+                    node->parentNavmesh = (long long)((NavSearchNodePage*)cursor)->navMesh;
+                    node->parentTriangle = ((NavSearchNodePage*)cursor)->triangle;
                     node->edge = edge;
 
                     unsigned int alloc_idx;
@@ -725,7 +709,7 @@ bool NavMeshSearchFlee::IsGoalNode(char* node /* src: GUESS (medium) */) {
         RefGuard guard;  // src: GUESS (medium) (holds ref handle, released in destructor)
         unsigned short outIdx;  // src: GUESS (medium) (out param of GetNavMeshAndTriangle)
         char ok = BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)location, &guard.p, &outIdx);  // src: GUESS (medium) (lookup success flag)
-        if (ok && guard.p == ((Struct_1404ed500_cursor*)node)->navmesh && ((Struct_1404ed500_cursor*)node)->triangleIndex == outIdx)
+        if (ok && guard.p == (char *)((NavSearchNodePage*)node)->navMesh && ((NavSearchNodePage*)node)->triangle == outIdx)
             return true;
     }
 
@@ -733,11 +717,11 @@ bool NavMeshSearchFlee::IsGoalNode(char* node /* src: GUESS (medium) */) {
         return false;
 
     float pos[3];  // src: GUESS (medium) (node position vector passed to plane test)
-    float x = ((Struct_1404ed500_cursor*)node)->x;  // src: GUESS (medium) (node position x)
+    float x = ((NavSearchNodePage*)node)->pos.x;  // src: GUESS (medium) (node position x)
     pos[0] = x;
-    float y = ((Struct_1404ed500_cursor*)node)->y;  // src: GUESS (medium) (node position y)
+    float y = ((NavSearchNodePage*)node)->pos.y;  // src: GUESS (medium) (node position y)
     pos[1] = y;
-    float z = ((Struct_1404ed500_cursor*)node)->z;  // src: GUESS (medium) (node position z)
+    float z = ((NavSearchNodePage*)node)->pos.z;  // src: GUESS (medium) (node position z)
     pos[2] = z;
 
     PathingRequestFlee* ctx = this->currentRequest;  // src: GUESS (high) (run-time type from header)
@@ -829,7 +813,7 @@ bool NavMeshSearchFlee::BuildNodePath(s64* goalRef /* src: GUESS (medium) */, vo
 
     self->distanceUpperBound = ((Struct_1404ecf40_goalRef*)(*goalRef))->fleeDistance;
     Struct_1404ecf40_goalObj* curGoal = (Struct_1404ecf40_goalObj*)self->currentRequest;  // src: GUESS (medium)
-    Opaque_1404ecf40_navData* navData = (Opaque_1404ecf40_navData*)curGoal->navData;  // src: GUESS (low)
+    BSPathingAvoidNodeArray* navData = (BSPathingAvoidNodeArray*)curGoal->navData;  // src: GUESS (low)
     if (navData) {
         BSPathingAvoidNodeArray_ComputeCenter((long long*)navData, &pt.x, outPt);
     }

@@ -165,14 +165,6 @@ struct ObjectPtr {
 };
 
 }
-namespace {
-// Struct_1414915c0_fmtVtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414915c0_fmtVtbl {
-    unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1414915c0_fmtVtbl) == 0x60, "Struct_1414915c0_fmtVtbl layout");
-}
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" __declspec(dllimport) int __cdecl strncpy_s(char* dst, unsigned long long size, const char* src,
                                                        unsigned long long count);
@@ -653,9 +645,9 @@ void BSScript__Variable::CastToString(char* buf /* src: GUESS (high) */, unsigne
                 goto copy;
             }
             char* objName = 0;  // src: GUESS (medium)
-            Struct_1414915c0_fmtVtbl* fmtVtbl = (Struct_1414915c0_fmtVtbl*)*(void***)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
+            SkyrimScript__HandlePolicy_vtbl* fmtVtbl = (SkyrimScript__HandlePolicy_vtbl*)*(void***)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
             void* objHandle = BSScript_Object_GetHandle((BSScript__Object*)(*objVar));  // src: GUESS (medium)
-            ((void (*)(void*, void*, char**))((const SkyrimScript__HandlePolicy_vtbl*)fmtVtbl)->ConvertHandleToString)(BSScript_Object_pHandlePolicy, objHandle, &objName);
+            ((void (*)(void*, void*, char**))fmtVtbl->ConvertHandleToString)(BSScript_Object_pHandlePolicy, objHandle, &objName);
             if (nameOnly) {
                 strncpy_s(buf, (unsigned long long)maxIdx + 1, objName, maxIdx);
             } else {

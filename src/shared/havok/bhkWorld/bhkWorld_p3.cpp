@@ -5,6 +5,9 @@
 #include "mem_context.h"
 #include "ref_release.h"
 #include "types/BGSAcousticSpaceListener.h"
+#include "types/hkpWorldObject.h"
+#include "types/hkpSimulationIsland.h"
+#include "types/hkpCollidable.h"
 #include "types/hkpMotion.h"
 #include "types/bhkWorldObject.h"
 #include "types/bhkIWorldStepListener.h"
@@ -47,37 +50,8 @@ struct Struct_14104ac30_violatedConstraintArray {
 };
 }
 
-namespace {
-// Struct_14104ac30_p10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14104ac30_p10 {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14104ac30_p10) == 0x28, "Struct_14104ac30_p10 layout");
-}
-
-namespace {
-// Struct_14104ac30_p20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14104ac30_p20 {
-    unsigned char _pad_0[0x2C];
-    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14104ac30_p20) == 0x30, "Struct_14104ac30_p20 layout");
-}
-
 // Opaque_14104ac30_obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14104ac30_obj;
-
-namespace {
-// Struct_14104ac30_isl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14104ac30_isl {
-    unsigned char _pad_0[0x60];
-    void* entities;                        // 60  src: GUESS (medium)
-    int entityCount;                          // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_14104ac30_isl) == 0x70, "Struct_14104ac30_isl layout");
-}
 
 namespace {
 // Struct_14104ac30_p18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -86,15 +60,6 @@ struct Struct_14104ac30_p18 {
     void* rbInfo;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14104ac30_p18) == 0x18, "Struct_14104ac30_p18 layout");
-}
-
-namespace {
-// Struct_14104ac30_v54: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14104ac30_v54 {
-    unsigned char _pad_0[0x430];
-    void* ownerWorld;  // 430  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14104ac30_v54) == 0x438, "Struct_14104ac30_v54 layout");
 }
 
 namespace {
@@ -242,9 +207,9 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
         this->AddBatchedActions();
     }
     if (*(unsigned char*)&this->toggleCollision && g_UpdateSimulationTimeStep_float > 0.0f && g_bhkWorld_float > 0.0f) {
-        Struct_14104ac30_v54* worldLockOwner = (Struct_14104ac30_v54*)vslot<char* (*)(char*)>(this, SlotOf(bhkWorld, GetWorld2))((char*)this);
+        ahkpWorld* worldLockOwner = (ahkpWorld*)vslot<char* (*)(char*)>(this, SlotOf(bhkWorld, GetWorld2))((char*)this);
         if (worldLockOwner) {
-            char* c = (char*)worldLockOwner->ownerWorld;
+            char* c = (char*)worldLockOwner->userData;
             if (c && bUseWorldLock_HAVOK)
                 BSReadWriteLock_LockForWrite(c + 0xC598);
         }
@@ -378,18 +343,18 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
         // sync inactive rigid bodies of every island
         int nIsl = wrapper->activeSimulationIslands.size;
         for (int i = 0; i < nIsl; ++i) {
-            Struct_14104ac30_isl* isl = (Struct_14104ac30_isl*)((char**)wrapper->activeSimulationIslands.data)[i];
-            for (int j = 0; j < isl->entityCount; ++j) {
-                char* rb = ((char**)isl->entities)[j];
+            hkpSimulationIsland* isl = (hkpSimulationIsland*)((char**)wrapper->activeSimulationIslands.data)[i];
+            for (int j = 0; j < isl->entities.unk08; ++j) {
+                char* rb = ((char**)isl->entities.unk00)[j];
                 if (!rb || ((hkpEntity*)rb)->motion.type != 4)
                     continue;
                 Struct_14104ac30_p18* rbExtra = (Struct_14104ac30_p18*)((hkpEntity*)rb)->userData;
                 if (rbExtra) {
-                    Struct_14104ac30_p10* rbInfo = (Struct_14104ac30_p10*)rbExtra->rbInfo;
-                    Struct_14104ac30_p20* rbFlags = (Struct_14104ac30_p20*)(rbInfo ? (char*)&rbInfo->collidable : 0);
+                    hkpWorldObject* rbInfo = (hkpWorldObject*)rbExtra->rbInfo;
+                    hkpCollidable* rbFlags = (hkpCollidable*)(rbInfo ? (char*)&rbInfo->collidable : 0);
                     unsigned e = 0;
                     if (rbInfo && rbFlags)
-                        e = rbFlags->collisionFilterInfo;
+                        e = rbFlags->broadPhaseHandle.collisionFilterInfo;
                     e &= 0x7F;
                     if (e == 8)
                         continue;
@@ -426,7 +391,7 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
         }
         stepped = 1;
         if (worldLockOwner) {
-            char* c = (char*)worldLockOwner->ownerWorld;
+            char* c = (char*)worldLockOwner->userData;
             if (c && bUseWorldLock_HAVOK)
                 BSReadWriteLock_UnlockForWrite(c + 0xC598);
         }

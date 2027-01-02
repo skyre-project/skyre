@@ -2,6 +2,7 @@
 // sub_1414c2c50: remove the entry with key *a4 from a chained hash table (buckets a2, 0x18 bytes each: {key u32,
 // refcounted value*, next*}; mask = a1->size - 1 at a1+4, chain terminator at a1+0x10, live count at a1+8) and
 // copy its value pointer into **a5 (refcounted assign). Returns 1 when found and removed, else 0.
+#include "types/_nested.h"
 struct BSScript__Stack;
 
 namespace {
@@ -33,17 +34,6 @@ struct Struct_1414c2c50_prev {
 static_assert(sizeof(Struct_1414c2c50_prev) == 0x18, "Struct_1414c2c50_prev layout");
 }
 
-namespace {
-// Struct_1414c2c50_table: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTHashMap (confidence: medium), field names from there)
-struct Struct_1414c2c50_table {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;                 // 04
-    unsigned int freeCount;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* sentinel;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414c2c50_table) == 0x18, "Struct_1414c2c50_table layout");
-}
 extern "C" long _InterlockedExchangeAdd(long volatile*, long);
 extern "C" long _InterlockedIncrement(long volatile*);
 #pragma intrinsic(_InterlockedExchangeAdd, _InterlockedIncrement)
@@ -63,7 +53,7 @@ inline void releaseNode(volatile long* n) {
 }
 }
 
-extern "C" unsigned char sub_1414c2c50(Struct_1414c2c50_table* table /* src: GUESS (medium) */,
+extern "C" unsigned char sub_1414c2c50(clib::BSTScatterTableBody* table /* src: GUESS (medium) */,
                                        char* buckets /* src: GUESS (medium) */,
                                        int hash /* src: GUESS (medium) */,
                                        unsigned int* key /* src: GUESS (medium) */,
@@ -120,6 +110,6 @@ extern "C" unsigned char sub_1414c2c50(Struct_1414c2c50_table* table /* src: GUE
         }
         next->next = 0;
     }
-    ++table->freeCount;
+    ++table->free;
     return found;
 }

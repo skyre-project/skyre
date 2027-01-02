@@ -3,17 +3,13 @@
 // from the library's part at 0x1A0 and the arguments, `result` gets the task's operation, and the task goes to the library's
 // queue, which owns it from then on. Returns `result`.
 #include "bnet_callback.h"
+#include "polymorphic_object.h"
 #include "bnet_library_task.h"
 
 namespace {
-// Struct_14147b200_callback: an object that makes a copy of itself (bnet::Callback); src: SHAPE
-struct Struct_14147b200_callback;
 struct Struct_14147b200_callbackVtbl {
     void* slots00[3];                   // 00
-    bnet::OwnedPointer* (*Clone)(const Struct_14147b200_callback* self, bnet::OwnedPointer* result);  // 18
-};
-struct Struct_14147b200_callback {
-    const Struct_14147b200_callbackVtbl* vtbl;  // 00
+    bnet::OwnedPointer* (*Clone)(const PolymorphicObject* self, bnet::OwnedPointer* result);  // 18
 };
 
 // Struct_14147b200_library: src: SHAPE
@@ -50,11 +46,11 @@ extern "C" void bnet_DeleteObject_78f60(void* task);  // 141478f60: deletes a ta
 
 extern "C" bnet_task::Operation* sub_14147b200(Struct_14147b200_self* self /* src: GUESS (high) */, bnet_task::Operation* result /* src: GUESS (high) */,
                                                unsigned long long unk3 /* src: GUESS (low) */, unsigned short unk4 /* src: GUESS (low) */,
-                                               const unsigned long long* unk5 /* src: GUESS (low) */, const Struct_14147b200_callback* callback /* src: GUESS (medium) */) {
+                                               const unsigned long long* unk5 /* src: GUESS (low) */, const PolymorphicObject* callback /* src: GUESS (medium) */) {
     Struct_14147b200_library* library = *self->library;  // src: GUESS (high)
     {
         bnet::OwnedPointer copy;  // src: GUESS (high)
-        library->callback.TakeFrom(*callback->vtbl->Clone(callback, &copy));
+        library->callback.TakeFrom(*(*(const Struct_14147b200_callbackVtbl *const*)callback)->Clone(callback, &copy));
         copy.Reset();
     }
     Struct_14147b200_owner owner = {library, *unk5};  // src: GUESS (high)

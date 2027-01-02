@@ -1,6 +1,7 @@
 // name: bnet::Mods::SearchDefaultContent  // src: GUESS (confidence: high) (Passes the literal "bnet::Mods::SearchDefaultContent" as the trace name; builds a request, dispatche)
 // sub_14127c200: dispatches bnet::Mods::SearchDefaultContent and wraps the response in BSAsyncRequest
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -63,17 +64,6 @@ struct Struct_14127c200_v10 {
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_14127c200_v10) == 0x18, "Struct_14127c200_v10 layout");
-}
-
-namespace {
-// Struct_14127c200_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14127c200_a2 {
-    void* items;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14127c200_a2) == 0x18, "Struct_14127c200_a2 layout");
 }
 
 namespace {
@@ -210,13 +200,13 @@ struct ResultObj {
 }
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* request /* src: GUESS (low) */, Struct_14127c200_a3* callback /* src: GUESS (low) */) {
+extern "C" uint64_t sub_14127c200(u64 a1, clib::BSTArray<void>* request /* src: GUESS (low) */, Struct_14127c200_a3* callback /* src: GUESS (low) */) {
     (void)a1;
     StdFuncGuard func_guard{(uint64_t)callback};
     uint64_t resultHandle = ~0ULL;
 
     Struct_14127c200_g* g = (Struct_14127c200_g*)g_pBSPlatform_BSBethesdaPlatform;
-    if (!g || !g->isEnabled || request->count == 0)
+    if (!g || !g->isEnabled || request->size == 0)
         return resultHandle;
 
     ReqObj req;
@@ -250,7 +240,7 @@ extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* request /* src: G
     if (!req_base->unk28)
         req_base->unk28 = 1;
 
-    uint32_t count = request->count;
+    uint32_t count = request->size;
     req_base->count = count;
     if (!req_base->unk38)
         req_base->unk38 = 1;
@@ -261,10 +251,10 @@ extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* request /* src: G
     fv.v.end = nullptr;
     fv.v.count = 0;
 
-    uint64_t* cur = count ? (uint64_t*)request->items : nullptr;
+    uint64_t* cur = count ? (uint64_t*)request->data : nullptr;
     while (true) {
-        uint32_t cur_cnt = request->count;
-        uint64_t* end_ptr = cur_cnt ? ((uint64_t*)request->items + cur_cnt) : nullptr;
+        uint32_t cur_cnt = request->size;
+        uint64_t* end_ptr = cur_cnt ? ((uint64_t*)request->data + cur_cnt) : nullptr;
         if (cur == end_ptr)
             break;
 

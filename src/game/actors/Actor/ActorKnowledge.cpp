@@ -69,8 +69,6 @@ struct SmartPtr {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*);  // 14018ff80
 extern "C" unsigned Actor_CalculateFactionFightReaction(void*, void*, int);  // 14069cad0
 BSA33_DEFINE_REFG20()
-// Opaque_1407c42d0_item: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407c42d0_item;
 extern "C" char DAT_1417e16e8[];
 struct IAllocatorFunctor;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -269,7 +267,7 @@ unsigned ActorKnowledge::CalculateFightReaction() {
 // sub_1407c42d0: Adds a detection listener without checking for duplicates.
 long long ActorKnowledge::ForceAddDetectionListener(void* item__p) {
     SKD_FN(1407c42d0);
-    Opaque_1407c42d0_item* item /* src: GUESS (medium) */ = (Opaque_1407c42d0_item*)item__p;
+    DetectionListener* item /* src: GUESS (medium) */ = (DetectionListener*)item__p;
     ArrFunctor arrFunctor;  // src: GUESS (medium)
     arrFunctor.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     arrFunctor.arr = &this->listeners;
@@ -284,7 +282,7 @@ long long ActorKnowledge::ForceAddDetectionListener(void* item__p) {
         arrData[slot] = item;
         // take a reference on the stored object (refcount at +8)
         if (item)
-            _InterlockedIncrement((volatile long*)&((DetectionListener*)item)->_refCount);
+            _InterlockedIncrement((volatile long*)&item->_refCount);
     }
     return result;
 }

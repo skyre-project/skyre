@@ -31,15 +31,6 @@ namespace {
 struct Struct_14071afe0_proc0;
 }
 namespace {
-// Struct_14071afe0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14071afe0_p {
-    unsigned char _pad_0[0xF8];
-    Struct_14071afe0_proc0* currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14071afe0_p) == 0x100, "Struct_14071afe0_p layout");
-}
-
-namespace {
 // Struct_14071afe0_high1b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14071afe0_high1b {
     unsigned char _pad_0[0x2B0];
@@ -151,7 +142,7 @@ extern "C" void sub_14071afe0(ProcessLists* handoffList /* src: GUESS (medium) *
 
         if (!actorGuard.p)
             continue;
-        Struct_14071afe0_proc0* proc0 = ((Struct_14071afe0_p*)actorGuard.p)->currentProcess;
+        Struct_14071afe0_proc0* proc0 = (Struct_14071afe0_proc0 *)((Actor*)actorGuard.p)->currentProcess;
         if (!proc0)
             continue;
 

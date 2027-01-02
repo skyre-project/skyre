@@ -4,6 +4,7 @@
 #include "static_fixed_name.h"
 #include "mem_context.h"
 #include "types/VATS.h"
+#include "types/_nested.h"
 #include "slot_call.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/UI.h"
@@ -113,15 +114,6 @@ struct Struct_1406794c0_handleValid_p {
     unsigned int unk08;  // 08
 };
 static_assert(sizeof(Struct_1406794c0_handleValid_p) == 0xC, "Struct_1406794c0_handleValid_p layout");
-}
-
-namespace {
-// Struct_1406ca640_form: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1406ca640_form {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406ca640_form) == 0x18, "Struct_1406ca640_form layout");
 }
 
 namespace {
@@ -440,14 +432,6 @@ struct Struct_1406ca640_hub {
     unsigned char unk5D8[0x8];  // 5D8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1406ca640_hub) == 0x5E0, "Struct_1406ca640_hub layout");
-}
-namespace {
-// Struct_1406ca640_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406ca640_n {
-    void* limbIndex;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406ca640_n) == 0x10, "Struct_1406ca640_n layout");
 }
 namespace {
 // Struct_1406ca640_h: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1185,8 +1169,8 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
         if (this->currentProcess) AIProcess_SetLastHitData(this->currentProcess, arData);
     }
     ActorPtr aggrP(h->aggressorHandle);  // src: GUESS (medium) (aggressor handle at hit+0x18)
-    Struct_1406ca640_form* form = (Struct_1406ca640_form*)h->form;  // src: GUESS (medium) (source weapon/form at hit+0x30)
-    if (!(char*)form) form = (Struct_1406ca640_form*)pUnarmed;
+    TESForm* form = (TESForm*)h->form;  // src: GUESS (medium) (source weapon/form at hit+0x30)
+    if (!(char*)form) form = (TESForm*)pUnarmed;
     unsigned srcId = form->formID;  // src: GUESS (medium) (form ID of source)
     char selfHandle[4];  // src: GUESS (low) (scratch buffer for ref lookup)
     RefPtr tgt(this->GetHandle((unsigned*)selfHandle), 0);  // src: GUESS (medium) (target ref)
@@ -1271,11 +1255,11 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
             if (e) {
                 BGSBodyPartData* stats = (BGSBodyPartData*)Actor_GetBodyPartData(this);  // src: GUESS (low) (actor stats)
                 if (stats) {
-                    for (Struct_1406ca640_n* n = (Struct_1406ca640_n*)Explosion_GetAffectedLimbArray(e, this); n;) {  // src: GUESS (low) (iterator node)
+                    for (clib::BSSimpleList<void *>* n = (clib::BSSimpleList<void *>*)Explosion_GetAffectedLimbArray(e, this); n;) {  // src: GUESS (low) (iterator node)
                         void** next = (void**)n->next;  // src: GUESS (low) (next node)
-                        if (!next && !n->limbIndex) break;
-                        BGSBodyPart* it = (BGSBodyPart*)stats->GetBodyPart(*(unsigned*)n->limbIndex);  // src: GUESS (low) (matching entry)
-                        n = (Struct_1406ca640_n*)next;
+                        if (!next && !n->item) break;
+                        BGSBodyPart* it = (BGSBodyPart*)stats->GetBodyPart(*(unsigned*)n->item);  // src: GUESS (low) (matching entry)
+                        n = (clib::BSSimpleList<void *>*)next;
                         if (it) {
                             int av = (signed char)(*(char*)&it->actorValue);  // src: GUESS (low) (actor value index)
                             if (av >= 0) {

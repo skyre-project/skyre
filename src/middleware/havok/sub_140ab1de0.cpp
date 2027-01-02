@@ -1,12 +1,12 @@
 // name: hkClass::getDefault  // src: FO4_PDB (order: between 140ab1d80 and 140ab1e10; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 60, here 37)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ab1de0: forwards to sub_140ab23c0; returns *out on zero status, else 0
+#include "types/hkClass.h"
 extern "C" int hkClass_retrieveMember(void* self, void* memberIndex, long long* out, char* flag);  // 140ab23c0
 
-struct Opaque_140ab1de0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ab1de0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140ab1de0(Opaque_140ab1de0_a1* object /* src: GUESS (low) */, Opaque_140ab1de0_a2* memberIndex) {
+extern "C" long long sub_140ab1de0(hkClass* object /* src: GUESS (low) */, Opaque_140ab1de0_a2* memberIndex) {
     long long defaultOut;
     union {
         char flagOut;

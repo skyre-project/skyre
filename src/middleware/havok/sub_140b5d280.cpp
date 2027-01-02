@@ -1,5 +1,6 @@
 // name: enumerateInactiveEntitiesInWorld  // src: GUESS (confidence: medium) (adds the bodies of the fixed and the inactive islands to the physics system and reports whether there were any)
 #include "types/hkpSimulationIsland.h"
+#include "types/hkpPhysicsSystem.h"
 #include "types/hkpWorld.h"
 #include <windows.h>
 
@@ -11,23 +12,11 @@ struct Struct_140b5d280_unk60 {
 };
 }
 
-namespace {
-// Struct_140b5d280_r11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b5d280_r11 {
-    unsigned char _pad_0[0x60];
-    void* entities;                        // 60  src: GUESS (medium)
-    int entityCount;                          // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_140b5d280_r11) == 0x70, "Struct_140b5d280_r11 layout");
-}
-
 extern "C" void hkpPhysicsSystem_addRigidBody(void* a, void* b);  // 140b7ae20
 
-struct Opaque_140b5d280_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char* sub_140b5d280(char* hasAdded /* src: GUESS (low) */, hkpWorld* world /* src: GUESS (low) */, Opaque_140b5d280_a3* system /* src: GUESS (low) */) {
+extern "C" char* sub_140b5d280(char* hasAdded /* src: GUESS (low) */, hkpWorld* world /* src: GUESS (low) */, hkpPhysicsSystem* system /* src: GUESS (low) */) {
     bool bl = false;
-    hkpSimulationIsland* rdi = (hkpSimulationIsland*)(void*)world->fixedIsland;
+    hkpSimulationIsland* rdi = world->fixedIsland;
     if (rdi) {
         int esi = 0;
         if (rdi->entities.unk08 > 0) {
@@ -44,15 +33,15 @@ extern "C" char* sub_140b5d280(char* hasAdded /* src: GUESS (low) */, hkpWorld* 
     char** r14 = (char**)(int64_t)world->inactiveSimulationIslands.data;
     if (r14 != r14 + world->inactiveSimulationIslands.size) {
         do {
-            Struct_140b5d280_r11* r11 = (Struct_140b5d280_r11*)*r14;
+            hkpSimulationIsland* r11 = (hkpSimulationIsland*)*r14;
             int ebp = 0;
-            if (r11->entityCount > 0) {
+            if (r11->entities.unk08 > 0) {
                 long long rsi = 0;
                 do {
-                    hkpPhysicsSystem_addRigidBody(system, *(void**)(rsi + (char*)r11->entities));
+                    hkpPhysicsSystem_addRigidBody(system, *(void**)(rsi + (char*)r11->entities.unk00));
                     ++ebp;
                     rsi += 8;
-                } while (ebp < r11->entityCount);
+                } while (ebp < r11->entities.unk08);
             }
             ++r14;
         } while (r14 != (char**)(int64_t)world->inactiveSimulationIslands.data + world->inactiveSimulationIslands.size);

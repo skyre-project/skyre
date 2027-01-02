@@ -2,6 +2,7 @@
 // Layout: types/ActorMover.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ActorMover.cpp.
 #include "types/MovementControllerAI.h"
+#include "engine_views.h"
 #include "types/IMovementSetState.h"
 #include "types/IMovementQueryPathingState.h"
 #include "polymorphic_object.h"
@@ -10,14 +11,6 @@
 #include "types/IMovementControllerRegisterInterface.h"
 #include "mem_tag_ref20_spin_guards.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140791c00_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140791c00_p {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140790b40_iface: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -70,7 +63,7 @@ bool ActorMover::IsPathing() {
     Ref8 serviceRef;  // src: GUESS (medium)
     serviceRef.p = *((char** (*)(void*))Actor_QMovementControllerNPC)(this->actor);
     if (serviceRef.p) {
-        _InterlockedIncrement((long*)&((Struct_140791c00_p*)serviceRef.p)->refCount[0]);
+        _InterlockedIncrement((long*)&((unsigned char*)&((CountedObject*)serviceRef.p)->refCount)[0]);
         char* iface = (char*)((IMovementControllerRegisterInterface*)serviceRef.p)->GetInterface_3(IMovementQueryPathingState_TypeString);  // src: GUESS (medium)
         if (iface) result = ((bool (*)(void*))(*(const IMovementQueryPathingState_vtbl**)iface)->IsPathing)(iface);
     }

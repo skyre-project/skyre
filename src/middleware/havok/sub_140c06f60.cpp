@@ -1,21 +1,6 @@
 // name: hkAgentNnMachine_CopyAndRelinkAgentEntry  // src: HAVOK_SDK (declared in hkpAgentNnMachine.h; allocates on the other track, copies the entry and corrects both bodies' links)
 #include "types/Struct_140c056d0.h"
-
-namespace {
-// Struct_140c06f60_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c06f60_unk18 {
-    unsigned char _pad_0[0x70];
-    long long collisionEntries;  // 70  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140c06f60_unk20: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c06f60_unk20 {
-    unsigned char _pad_0[0x70];
-    long long collisionEntries;  // 70  src: GUESS (medium)
-};
-}
+#include "types/hkpLinkedCollidable.h"
 
 namespace {
 // Struct_140c06f60_d: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -76,7 +61,7 @@ extern "C" Struct_140c056d0* sub_140c06f60(Struct_140c06f60_a* a, Struct_140c06f
         d = d + 4;
     } while (0 < n);
     unsigned short h = r->unk06;
-    ((Struct_140c06f60_x70_el*)(((Struct_140c06f60_unk18*)r->unk18)->collisionEntries))[(unsigned long long)(unsigned short)r->unk04].agentEntry = (char*)r;
-    ((Struct_140c06f60_x70_el_b*)(((Struct_140c06f60_unk20*)r->unk20)->collisionEntries))[(unsigned long long)h].agentEntry = (char*)r;
+    ((Struct_140c06f60_x70_el*)(((hkpLinkedCollidable*)r->unk18)->collisionEntries.data))[(unsigned long long)(unsigned short)r->unk04].agentEntry = (char*)r;
+    ((Struct_140c06f60_x70_el_b*)(((hkpLinkedCollidable*)r->unk20)->collisionEntries.data))[(unsigned long long)h].agentEntry = (char*)r;
     return r;
 }

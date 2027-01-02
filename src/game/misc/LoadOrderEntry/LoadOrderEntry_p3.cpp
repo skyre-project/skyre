@@ -3,6 +3,7 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with LoadOrderEntry.cpp.
 #include "polymorphic_object.h"
 #include "types/UI_Text3.h"
+#include "engine_views.h"
 #include "types/UIImageTextureSlot.h"
 #include "types/Struct_1415fff20.h"
 #include "types/UIMenuItemNode.h"
@@ -15,16 +16,6 @@
 #include "global_names.h"  // global names
 #include "types/MemoryManager.h"
 #include <new>
-
-namespace {
-// Struct_141600d50_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141600d50_refCounted {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141600d50_refCounted) == 0x10, "Struct_141600d50_refCounted layout");
-}
 
 namespace {
 // Struct_1415fff20_childAt58: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -459,7 +450,7 @@ void LoadOrderEntry::Destruct_141600d50() {
             operator_delete_sized(owned, 0x170);
         }
     }
-    Struct_141600d50_refCounted* refCounted = (Struct_141600d50_refCounted*)this->highlightTexture;  // src: GUESS (low) refcounted object at +0xB0
+    CountedObject* refCounted = (CountedObject*)this->highlightTexture;  // src: GUESS (low) refcounted object at +0xB0
     if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->refCount, -1) == 1)
         ((PolymorphicObject*)refCounted)->DeletingDtor(1);
     this->Destruct();

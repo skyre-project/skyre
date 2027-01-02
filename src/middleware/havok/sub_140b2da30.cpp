@@ -1,6 +1,7 @@
 // name: hkDeepCopier::deepCopy  // src: LE_MAP (?deepCopy@hkDeepCopier@@YAPAXPBXABVhkClass@@PAV?$hkPointerMap@PBXPAXUhkContainerHeapAllocator@@@@PAVhkVtableClassRegistry@@PAVhkTypeInfoRegistry@@V?$hkFlags@W4ObjectCopierFlagBits@hkObjectCopier@@I@@@Z, matched by call graph: the one unmatched caller of a matched callee)
 // Reconstruct sub_140b2da30: serializes an object graph into a contiguous buffer and applies pointer fixups.
 #include "types/hkMemoryRouter.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/hkVtableClassRegistry.h"
 #include "types/hkTypeInfoRegistry.h"
 #include "types/hkClass.h"
@@ -16,15 +17,6 @@ struct Struct_140b2da30_tail_el {
     int itemCount;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];          // 04
 };
-}
-
-namespace {
-// Struct_140b2da30_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b2da30_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b2da30_DAT_1420bce08) == 0x28, "Struct_140b2da30_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -320,7 +312,7 @@ extern "C" char* sub_140b2da30(
     int itemsCap = items.capAndFlags;
     items.size = 0;
     if (itemsCap >= 0) {
-        (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_140b2da30_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc,
             items.data,
             (itemsCap & 0x3FFFFFFF) * 0x18);
@@ -337,7 +329,7 @@ extern "C" char* sub_140b2da30(
     int todoCap = todo.capAndFlags;
     todo.size = 0;
     if (todoCap >= 0) {
-        (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_140b2da30_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc,
             todo.data,
             (todoCap & 0x3FFFFFFF) << 4);
@@ -351,7 +343,7 @@ extern "C" char* sub_140b2da30(
     int outCap = outBuf.capAndFlags;
     outBuf.size = 0;
     if (outCap >= 0) {
-        (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_140b2da30_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc,
             outBuf.data,
             outCap & 0x3FFFFFFF);

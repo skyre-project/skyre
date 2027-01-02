@@ -39,15 +39,6 @@
 #include "types/TrespassPackage.h"
 
 namespace {
-// Struct_140683c70_victim_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140683c70_victim_v {
-    unsigned char _pad_0[0x1A];
-    signed char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140683c70_victim_v) == 0x1B, "Struct_140683c70_victim_v layout");
-}
-
-namespace {
 // Struct_140683c70_WitnessQuery_crime: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140683c70_WitnessQuery_crime {
     unsigned char _pad_0[0x8];
@@ -55,15 +46,6 @@ struct Struct_140683c70_WitnessQuery_crime {
     unsigned int unk0C;                 // 0C
 };
 static_assert(sizeof(Struct_140683c70_WitnessQuery_crime) == 0x10, "Struct_140683c70_WitnessQuery_crime layout");
-}
-
-namespace {
-// Struct_140683c70_victim: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140683c70_victim {
-    unsigned char _pad_0[0x230];
-    char* crimeFaction;  // 230  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140683c70_victim) == 0x238, "Struct_140683c70_victim layout");
 }
 
 namespace {
@@ -520,7 +502,7 @@ void Actor::TrespassAlarm(TESObjectREFR* target /* src: GUESS (medium) */, char*
         Actor* tmpRef = 0;  // src: GUESS (medium)
         if (victim) {
             TESObjectREFR* w;  // src: GUESS (medium) [retyped w -> TESObjectREFR: GUESS (confidence: medium), read off the code]
-            if ((char)((Struct_140683c70_victim_v*)victim)->formType == 0x0b) {
+            if ((char)((TESForm*)victim)->formType == 0x0b) {
                 char tmp[8];  // src: GUESS (low)
                 {
                     ActorPtr pick(ProcessLists_pInstance->GetActorRefInHigh((unsigned*)tmp, (TESFaction*)victim, false, true));  // src: GUESS (medium)
@@ -541,7 +523,7 @@ void Actor::TrespassAlarm(TESObjectREFR* target /* src: GUESS (medium) */, char*
                     w = (TESObjectREFR*)pick.p;
                 }
                 if (!w) {
-                    TESFaction* fac = (TESFaction*)*(char**)&((Struct_140683c70_victim*)victim)->crimeFaction;  // src: GUESS (medium)
+                    TESFaction* fac = (TESFaction*)*(char**)&((TESNPC*)victim)->crimeFaction;  // src: GUESS (medium)
                     if (fac) {
                         unsigned short gold = Actor_CalculateCrimeGold(actor, crime->crimeType, fac, Crime_CalculateValueofStolenItem(crime));  // src: GUESS (medium)
                         crime->crimeGoldAdded = gold;

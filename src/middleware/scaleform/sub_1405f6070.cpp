@@ -4,6 +4,8 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/BNETRequester.h"
+#include "engine_views.h"
 
 namespace {
 // Struct_140573d00_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -11,23 +13,6 @@ struct Struct_140573d00_ret {
     unsigned char _pad_0[0x11F];
     unsigned char unk11F;  // 11F
 };
-}
-
-namespace {
-// Struct_1405f6070_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405f6070_unk08 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1405f6070_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f6070_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f6070_a1) == 0x10, "Struct_1405f6070_a1 layout");
 }
 
 namespace {
@@ -56,7 +41,7 @@ struct FnGuard {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned __int64 sub_1405f6070(Struct_1405f6070_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, long long src /* src: GUESS (medium) */, void* fileRequest /* src: GUESS (medium) */, Struct_1405f6070_a6* object /* src: GUESS (low) */, unsigned requestFlags /* src: GUESS (low) */) {
+extern "C" unsigned __int64 sub_1405f6070(BNETRequester* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, long long src /* src: GUESS (medium) */, void* fileRequest /* src: GUESS (medium) */, Struct_1405f6070_a6* object /* src: GUESS (low) */, unsigned requestFlags /* src: GUESS (low) */) {
     if (((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
         FnGuard f;
         f.d[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int;
@@ -66,16 +51,16 @@ extern "C" unsigned __int64 sub_1405f6070(Struct_1405f6070_a1* self /* src: GUES
         if (result == -1) {
             BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 2);
         } else {
-            BNETRequestList_AddWithText((char*)&self->requestList, requestCode, srcName, (void*)result, (const char*)src);
+            BNETRequestList_AddWithText((char*)&self->pendingRequests, requestCode, srcName, (void*)result, (const char*)src);
             long long cb = object->callback;
             if (cb) {
-                _InterlockedIncrement((volatile long*)&((Struct_1405f6070_unk08*)cb)->refCount[0]);
+                _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)cb)->refCount)[0]);
                 cb = object->callback;
             }
             long long receiver[2];
             receiver[0] = object->receiver;
             receiver[1] = cb;
-            BNETRequestList_SetCallback((char*)&self->requestList, result, receiver);
+            BNETRequestList_SetCallback((char*)&self->pendingRequests, result, receiver);
         }
         volatile long* unk08 = (volatile long*)object->callback;
         if (unk08) {

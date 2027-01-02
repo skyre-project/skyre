@@ -4,17 +4,9 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "types/GMemoryHeap.h"
+#include "engine_views.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140e0b780_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e0b780_node {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e0b780_node) == 0xC, "Struct_140e0b780_node layout");
-}
 
 namespace {
 // Struct_140e0b780_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -74,7 +66,7 @@ extern "C" void sub_140e0b780(Struct_140e0b780_self* self /* src: GUESS (low) */
     } while (count);
 
     // Low two bits of the string handle are tag bits; mask them to get the node.
-    Struct_140e0b780_node* node = (Struct_140e0b780_node*)(strSwdId & ~3ULL);  // src: GUESS (medium) refcounted string node
+    CountedObject* node = (CountedObject*)(strSwdId & ~3ULL);  // src: GUESS (medium) refcounted string node
     if (_InterlockedExchangeAdd((volatile long*)&node->refCount, -1) == 1) {
         // Last reference dropped: hand the node back to the allocator.
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, node);

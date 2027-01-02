@@ -5,6 +5,8 @@
 // geometry cache at *(this+0xd8) (int x/y twips, double xscale/yscale/rotation, original matrix @+0x20).
 // Reconstructed from retail asm (1.7.104.0): float/double conversion points follow the asm (cvtpd2ps etc.).
 #include "types/GString__DataDesc.h"
+#include "types/GASStringNode.h"
+#include "types/GASEnvironment.h"
 #include <intrin.h>
 #include <math.h>
 #include <stddef.h>
@@ -125,14 +127,6 @@ struct Struct_140d388f0_140d388f0 {
 }
 
 namespace {
-// Struct_140d388f0_a1_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d388f0_a1_b {
-    unsigned char _pad_0[0xF0];
-    char* globalContext;  // F0  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140d388f0_g2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d388f0_g2 {
     unsigned char _pad_0[0x8];
@@ -141,26 +135,10 @@ struct Struct_140d388f0_g2 {
 }
 
 namespace {
-// Struct_140d388f0_140d388f0_3: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140d388f0_140d388f0_3 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140d388f0_ret: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d388f0_ret {
     unsigned char _pad_0[0x25E0];
     unsigned int movieFlags;  // 25E0  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140d388f0_a2: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140d388f0_a2 {
-    unsigned char _pad_0[0xF0];
-    char* globalContext;  // F0  src: GUESS (medium)
 };
 }
 
@@ -407,7 +385,7 @@ extern "C" char sub_140d388f0(char* character /* src: GUESS (medium) */, int pro
         Struct_140d388f0_nm* nm = (Struct_140d388f0_nm*)((Struct_140d388f0_a1*)character)->nameHandle;
         if (!nm) {
             nm = (Struct_140d388f0_nm*)GFxASCharacter_CreateCharacterHandle(character);
-            if (!nm) nm = (Struct_140d388f0_nm*)((Struct_140d388f0_a1_b*)(((char* (*)(char*))vfn(character, 0xD8))(character)))->globalContext;
+            if (!nm) nm = (Struct_140d388f0_nm*)((GASEnvironment*)(((char* (*)(char*))vfn(character, 0xD8))(character)))->StringContext_pContext;
         }
         GASEnvironment_LogScriptWarning(env, "Attempt to write read-only property %s.%s, ignored\n", *(const char**)nm->name,
                                         F<const char*>(GFxASCharacter_MemberTable, 0x10 * idx));
@@ -458,7 +436,7 @@ extern "C" char sub_140d388f0(char* character /* src: GUESS (medium) */, int pro
         char* s;
         GASValue_ToStringImpl(val, &s, env, -1, 0);
         ((void (*)(char*, char**))vfn(character, 0x50))(character, &s);
-        if (--((Struct_140d388f0_140d388f0_3*)s)->refCount == 0) GASStringNode_ReleaseNode(s);
+        if (--((GASStringNode*)s)->RefCount == 0) GASStringNode_ReleaseNode(s);
         return 1;
     }
     case 0x10:
@@ -519,13 +497,13 @@ extern "C" char sub_140d388f0(char* character /* src: GUESS (medium) */, int pro
             void* h = *(void**)GMemory_pGlobalHeap;
             ((void (*)(void*, void*))vfn(h, 0x60))(h, (void*)node);
         }
-        if (--((Struct_140d388f0_140d388f0_3*)s)->refCount == 0) GASStringNode_ReleaseNode(s);
+        if (--((GASStringNode*)s)->RefCount == 0) GASStringNode_ReleaseNode(s);
         return 1;
     }
     case 0x19: {  // filters
         Struct_140d388f0_o* o = (Struct_140d388f0_o*)GASValue_ToObject(val, env);
         if (!o) return 1;
-        u64 key = GASGlobalContext_GetPrototype(((Struct_140d388f0_a2*)env)->globalContext, 2);
+        u64 key = GASGlobalContext_GetPrototype((char *)((GASEnvironment*)env)->StringContext_pContext, 2);
         if (!((u8(*)(char*, char*, u64, u8))vfn(&o->objectInterface, 0x90))((char*)&o->objectInterface, env, key, 1)) return 1;
         char* fs = ((Struct_140d388f0_a1*)character)->filters;
         u64 arr[3];  // rbp-0xb8: data, size, cap
@@ -541,7 +519,7 @@ extern "C" char sub_140d388f0(char* character /* src: GUESS (medium) */, int pro
                 if (e) {
                     Struct_140d388f0_f* f = (Struct_140d388f0_f*)GASValue_ToObject(e, env);
                     if (f) {
-                        u64 k2 = GASGlobalContext_GetPrototype(((Struct_140d388f0_a2*)env)->globalContext, 0x25);
+                        u64 k2 = GASGlobalContext_GetPrototype((char *)((GASEnvironment*)env)->StringContext_pContext, 0x25);
                         if (((u8(*)(char*, char*, u64, u8))vfn(&f->objectInterface, 0x90))((char*)&f->objectInterface, env, k2, 1))
                             GArray_GFxFilterDesc_PushBack(arr, (char*)&f->filterDesc);
                     }

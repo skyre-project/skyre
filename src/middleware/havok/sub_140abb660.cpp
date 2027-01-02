@@ -5,15 +5,6 @@
 #include <stdint.h>
 #include "types/hkOstream.h"
 
-namespace {
-// Struct_140abb660_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140abb660_i {
-    unsigned char _pad_0[0x28];
-    Struct_140abb660_i* next;  // 28  src: GUESS (low) (field of hkTrackerTypeTreeNode)
-};
-static_assert(sizeof(Struct_140abb660_i) == 0x30, "Struct_140abb660_i layout");
-}
-
 extern "C" hkOstream* hkOstream_write_char_aefd0(char* self, char ch);  // 140aaefd0
 extern "C" void* hkOstream_write_char_const(char* self, const char* str);  // 140aaf000
 extern "C" hkOstream* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
@@ -25,20 +16,20 @@ extern "C" void sub_140abb660(hkTrackerTypeTreeNode* self, hkOstream* out) {
         hkOstream_write_char_const((char*)out, "(Unknown)");
         break;
     case 1:
-        sub_140abb660((hkTrackerTypeTreeNode*)(void*)self->contains, out);
+        sub_140abb660(self->contains, out);
         hkOstream_write_char_const((char*)out, "*");
         break;
     case 2:
-        sub_140abb660((hkTrackerTypeTreeNode*)(void*)self->contains, out);
+        sub_140abb660(self->contains, out);
         hkOstream_write_char_const((char*)out, "&");
         break;
     case 3:
         write_hkOstream_hkSubString_const((char*)out, (char*)&self->name.start);
         hkOstream_write_char_aefd0((char*)out, '<');
-        for (Struct_140abb660_i* i = (Struct_140abb660_i*)(void*)self->contains; i; i = i->next) {
+        for (hkTrackerTypeTreeNode* i = self->contains; i; i = i->next) {
             if ((char*)i != (char*)(void*)self->contains)
                 hkOstream_write_char_aefd0((char*)out, ',');
-            sub_140abb660((hkTrackerTypeTreeNode*)i, out);
+            sub_140abb660(i, out);
         }
         hkOstream_write_char_aefd0((char*)out, '>');
         break;
@@ -84,7 +75,7 @@ extern "C" void sub_140abb660(hkTrackerTypeTreeNode* self, hkOstream* out) {
         write_hkOstream_hkSubString_const((char*)out, (char*)&self->name.start);
         break;
     case 19: {
-        sub_140abb660((hkTrackerTypeTreeNode*)(void*)self->contains, out);
+        sub_140abb660(self->contains, out);
         char* s1 = (char*)hkOstream_write_char_const((char*)out, "[");
         char* s2 = (char*)hkOstream_write_int(s1, self->dimension);
         hkOstream_write_char_const(s2, "]");

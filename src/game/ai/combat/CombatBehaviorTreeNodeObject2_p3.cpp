@@ -1,6 +1,7 @@
 // CombatBehaviorTreeNodeObject2: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTreeNodeObject2.h
 #include "types/CombatBehaviorTreeNode.h"
+#include "tls_block.h"
 #include "types/CombatBehaviorTreeNodeObject2.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -17,15 +18,6 @@ static_assert(sizeof(Struct_1408d6c50_this) == 0x30, "Struct_1408d6c50_this layo
 
 // Opaque_1408d6c50_tls: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408d6c50_tls;
-
-namespace {
-// Struct_1408d6c50_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d6c50_blk {
-    unsigned char _pad_0[0x6A0];
-    void* currentThread;  // 6A0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d6c50_blk) == 0x6A8, "Struct_1408d6c50_blk layout");
-}
 
 namespace {
 // Struct_1408d6c50_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -68,6 +60,6 @@ void CombatBehaviorTreeNodeObject2::Enter_CombatBehaviorRepeat(void** buf /* src
     dst->repeatDuration = value;
     dst->unk08 = 0;
     Opaque_1408d6c50_tls* tls = (Opaque_1408d6c50_tls*)__readgsqword(0x58);  // src: GUESS (high) TLS block pointer
-    Struct_1408d6c50_blk* blk = (Struct_1408d6c50_blk*)((char**)tls)[g_tls_index];  // src: GUESS (medium) per-thread data block
+    ModuleTlsBlock* blk = (ModuleTlsBlock*)((char**)tls)[g_tls_index];  // src: GUESS (medium) per-thread data block
     CombatBehaviorThread_Descend(blk->currentThread, 0);
 }

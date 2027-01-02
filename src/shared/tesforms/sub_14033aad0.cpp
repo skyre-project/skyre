@@ -1,6 +1,7 @@
 // name: IsInSameCurrentLocAsRefAlias_Condition  // src: EXE (script command table entry 14208a750 "IsInSameCurrentLocAsRefAlias": its condition function)
 // sub_14033aad0: ref-alias same-location check; writes 0/1.0 to *a4, returns true.
 #include "types/NiRefObject.h"
+#include "tls_block.h"
 #include "types/TESObjectREFR.h"
 #include "types/BGSKeyword.h"
 #include "types/TESQuest.h"
@@ -18,26 +19,6 @@ struct Struct_release_ref_a0_11 {
 }
 struct BGSKeyword;
 struct TESObjectREFR;
-
-namespace {
-// Struct_14033aad0_curRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14033aad0_curRef {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14033aad0_curRef) == 0x2C, "Struct_14033aad0_curRef layout");
-}
-
-namespace {
-// Struct_14033aad0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14033aad0_threadData {
-    unsigned char _pad_0[0x600];
-    char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
-    unsigned char _pad_601[0x1F];
-    void* scopeQuest;  // 620  // src: LE_MAP (Script::pScopeQuest)
-};
-static_assert(sizeof(Struct_14033aad0_threadData) == 0x628, "Struct_14033aad0_threadData layout");
-}
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
@@ -68,12 +49,12 @@ extern "C" bool sub_14033aad0(TESObjectREFR* self /* src: GUESS (medium) */, uns
     RefHolder aliasRefHolder;  // src: GUESS (medium) (holds the alias ref resolved below)
     unsigned globalHandle;  // src: GUESS (low)
     unsigned refHandle[2];  // src: GUESS (medium)
-    Struct_14033aad0_curRef* curRef;  // src: GUESS (medium)
+    TESObjectREFR* curRef;  // src: GUESS (medium)
     *((unsigned long long*)outResult) = 0;
     globalHandle = BSUntypedPointerHandle_16_10_hNull;
     aliasRefHolder.p = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&globalHandle, &aliasRefHolder.p);
-    Struct_14033aad0_threadData* threadData = (Struct_14033aad0_threadData*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
+    ModuleTlsBlock* threadData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
     TESQuest* questObj = (TESQuest*)threadData->scopeQuest;  // src: GUESS (low)
     if (questObj) {
         // Resolve the alias handle, then swap the held ref if the quest now points elsewhere.
@@ -83,7 +64,7 @@ extern "C" bool sub_14033aad0(TESObjectREFR* self /* src: GUESS (medium) */, uns
         char* prevRef = aliasRefHolder.p;  // src: GUESS (medium)
         if (prevRef != (char*)curRef) {
             if (curRef)
-                _InterlockedIncrement((volatile long*)&curRef->refCount);
+                _InterlockedIncrement((volatile long*)&curRef->_refCount);
             aliasRefHolder.p = (char*)curRef;
             if (prevRef)
                 release_ref(prevRef);

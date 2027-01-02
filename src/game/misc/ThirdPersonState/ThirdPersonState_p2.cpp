@@ -26,8 +26,6 @@ struct Struct_releaseRef_a0_5 {
 
 struct PlayerCharacter;
 
-// Opaque_1408feb00_cameraState: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408feb00_cameraState;
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void NiQuaternion_ToRotation(float* self, float* rotation);  // 1402fbdf0
 extern "C" long long ThirdPersonState_UpdateTranslation_fe3c0(ThirdPersonState* self, char* data);  // 1408fe3c0
@@ -255,7 +253,7 @@ long long ThirdPersonState::HandleLookInput(const clib::NiPoint2* a_input /* src
     float pitchOffset = 0.0f;  // src: GUESS (medium) accumulated pitch correction
     bool found = reinterpret_cast<unsigned char (*)(char*, char**)>(PlayerCamera_GetCameraTarget)((char*)this->camera, &outRef.p) != 0;  // src: GUESS (medium) out-ref lookup succeeded
     if (found) {
-        Opaque_1408feb00_cameraState* cameraState = (Opaque_1408feb00_cameraState*)outRef.p;  // src: GUESS (medium) camera state from out-ref
+        Actor* cameraState = (Actor*)outRef.p;  // src: GUESS (medium) camera state from out-ref
         if (this->freeRotationEnabled) {
             float inputX = a_input->x;  // src: GUESS (medium) look input x
             float inputY = a_input->y;  // src: GUESS (medium) look input y

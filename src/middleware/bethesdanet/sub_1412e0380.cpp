@@ -4,26 +4,20 @@
 #include <cstddef>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/std__Ref_count_base.h"
+#include "polymorphic_object.h"
 
 namespace {
 // the control block of an MSVC shared_ptr (_Ref_count_base); src: SHAPE (vtable, uses at 08, weaks at 0C)
-struct Struct_1412e0380_refCount;
 struct Struct_1412e0380_refCountVtbl {
-    void (*destroy)(Struct_1412e0380_refCount* self);     // 00  // src: GUESS (high) (called when uses reach 0)
-    void (*deleteThis)(Struct_1412e0380_refCount* self);  // 08  // src: GUESS (high) (called when weaks reach 0)
+    void (*destroy)(std__Ref_count_base* self);     // 00  // src: GUESS (high) (called when uses reach 0)
+    void (*deleteThis)(std__Ref_count_base* self);  // 08  // src: GUESS (high) (called when weaks reach 0)
 };
-struct Struct_1412e0380_refCount {
-    Struct_1412e0380_refCountVtbl* vtbl;  // 00
-    volatile long uses;                   // 08
-    volatile long weaks;                  // 0C
-};
-static_assert(offsetof(Struct_1412e0380_refCount, uses) == 0x8, "uses");
-static_assert(offsetof(Struct_1412e0380_refCount, weaks) == 0xC, "weaks");
 
 // an MSVC shared_ptr as two words; src: SHAPE
 struct Struct_1412e0380_sharedPtr {
     void* ptr;                          // 00
-    Struct_1412e0380_refCount* ctrl;    // 08
+    std__Ref_count_base* ctrl;    // 08
 };
 static_assert(sizeof(Struct_1412e0380_sharedPtr) == 0x10, "Struct_1412e0380_sharedPtr layout");
 
@@ -42,13 +36,9 @@ struct Struct_1412e0380_callback {
 static_assert(offsetof(Struct_1412e0380_callback, account) == 0x4B8, "account");
 
 // the source of the callback; slot 3 moves the callback out into an owned pointer; src: SHAPE
-struct Struct_1412e0380_callbackSource;
 struct Struct_1412e0380_callbackSourceVtbl {
     void* _slots[3];
-    Struct_1412e0380_owned* (*take)(Struct_1412e0380_callbackSource* self, Struct_1412e0380_owned* out);  // 18  // src: GUESS (medium)
-};
-struct Struct_1412e0380_callbackSource {
-    Struct_1412e0380_callbackSourceVtbl* vtbl;  // 00
+    Struct_1412e0380_owned* (*take)(PolymorphicObject* self, Struct_1412e0380_owned* out);  // 18  // src: GUESS (medium)
 };
 
 // the engine object sub_1412fc5f0 returns; src: SHAPE
@@ -83,18 +73,18 @@ static __forceinline void CopyShared(Struct_1412e0380_sharedPtr& dst, const Stru
     dst.ptr = nullptr;
     dst.ctrl = nullptr;
     if (src.ctrl)
-        _InterlockedIncrement(&src.ctrl->uses);
+        _InterlockedIncrement((long*)&src.ctrl->useCount);
     dst = src;
 }
 
 static __forceinline void ReleaseShared(Struct_1412e0380_sharedPtr& sp) {
-    Struct_1412e0380_refCount* ctrl = sp.ctrl;
+    std__Ref_count_base* ctrl = sp.ctrl;
     if (!ctrl)
         return;
-    if (_InterlockedExchangeAdd(&ctrl->uses, -1) == 1) {
-        ctrl->vtbl->destroy(ctrl);
-        if (_InterlockedExchangeAdd(&ctrl->weaks, -1) == 1)
-            ctrl->vtbl->deleteThis(ctrl);
+    if (_InterlockedExchangeAdd((long*)&ctrl->useCount, -1) == 1) {
+        ((Struct_1412e0380_refCountVtbl *)ctrl->vtbl)->destroy(ctrl);
+        if (_InterlockedExchangeAdd((long*)&ctrl->weakCount, -1) == 1)
+            ((Struct_1412e0380_refCountVtbl *)ctrl->vtbl)->deleteThis(ctrl);
     }
 }
 
@@ -106,17 +96,17 @@ static __forceinline void FreeOwned(Struct_1412e0380_owned& owned) {
 
 extern "C" void* sub_1412e0380(void* out /* src: GUESS (high) */, void* account /* src: GUESS (medium) */,
                                const char* collectionId /* src: GUESS (high) */,
-                               Struct_1412e0380_callbackSource* callbackSource /* src: GUESS (medium) */) {
+                               PolymorphicObject* callbackSource /* src: GUESS (medium) */) {
     if (!bnet_Library_IsRunning()) {
         Struct_1412e0380_owned moved;
-        Struct_1412e0380_owned* callback = callbackSource->vtbl->take(callbackSource, &moved);
+        Struct_1412e0380_owned* callback = (*(Struct_1412e0380_callbackSourceVtbl **)callbackSource)->take(callbackSource, &moved);
         bnet_MakeErrorResult_AndQueueCallback_da290(out, 0x1000000000006LL, callback);
         FreeOwned(moved);
         return out;
     }
 
     Struct_1412e0380_owned callback;
-    callbackSource->vtbl->take(callbackSource, &callback);
+    (*(Struct_1412e0380_callbackSourceVtbl **)callbackSource)->take(callbackSource, &callback);
     static_cast<Struct_1412e0380_callback*>(callback.ptr)->account = account;
 
     Struct_1412e0380_sharedPtr user;

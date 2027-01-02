@@ -1,6 +1,7 @@
 // UI_Text: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/UI_Text.h
 #include "types/DebugText.h"
+#include "msvc_std.h"
 #include "types/UI_Text.h"
 #include "ui_element_rect.h"
 #include "skd_ints.h"
@@ -8,15 +9,6 @@
 #include <xmmintrin.h>
 struct DebugText;
 
-namespace {
-// Struct_1415f4760_strField: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415f4760_strField {
-    void* buffer;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];
-    unsigned long long capacity;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415f4760_strField) == 0x20, "Struct_1415f4760_strField layout");
-}
 extern "C" long long PopMenuViewport();  // 1415d3220
 extern "C" unsigned long long PushMenuViewport(void* request /* src: GUESS (medium) */);  // 1415d3280
 extern "C" void GFxDrawTextManager_SetDisplayState();  // 1415d3370
@@ -121,11 +113,11 @@ long long UI_Text::sub_1415f46f0() {
 void UI_Text::sub_1415f4760() {
     SKD_FN(1415f4760);
     if (this->unk68) {
-        Struct_1415f4760_strField* strField = (Struct_1415f4760_strField*)&this->upperText;  // src: GUESS (medium) (string-like field at +0x78, fallback +0x58)
+        msvc::String* strField = (msvc::String*)&this->upperText;  // src: GUESS (medium) (string-like field at +0x78, fallback +0x58)
         if (!this->isUpperCase)
-            strField = (Struct_1415f4760_strField*)&this->plainText;
+            strField = (msvc::String*)&this->plainText;
         // SSO-style string: heap pointer when capacity >= 16, otherwise inline buffer
-        void* keyStr = (strField->capacity >= 0x10ULL) ? strField->buffer : (void*)strField;  // src: GUESS (medium)
+        void* keyStr = (strField->capacity >= 0x10ULL) ? ((void *)strField->heapChars) : (void*)strField;  // src: GUESS (medium)
         DebugText* resolved = CreateTextField_815b0(g_pGFxDrawTextManager, keyStr, &this->left, &this->textColor);  // src: GUESS (medium)
         DebugText* oldResolved = this->debugText;  // src: GUESS (medium)
         DebugText* newResolved = resolved;  // src: GUESS (medium)

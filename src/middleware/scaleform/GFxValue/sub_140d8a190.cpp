@@ -2,17 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d8a190: guarded actor-value/vector update via sub_140e4d140 with /20 scaling; else-path resets state byte.
 #include "types/GASFnCall.h"
+#include "types/GASGlobalContext.h"
 #include <stdint.h>
 #include "types/GASEnvironment.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140d8a190_unkF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d8a190_unkF0 {
-    unsigned char _pad_0[0x520];
-    char* heap;  // 520  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d8a190_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -64,7 +57,7 @@ extern "C" void sub_140d8a190(GASFnCall* self /* src: GUESS (medium) */) {
     if (!textField)
         p = (char*)(uintptr_t)0x118;
     if (Scaleform_Render_Text_DocView_GetExactCharBoundaries(*(char**)p, charRect, indexOfChar)) {
-        char* heap = ((Struct_140d8a190_unkF0*)((GASEnvironment*)self->Env)->StringContext_pContext)->heap;
+        char* heap = (char *)((GASEnvironment*)self->Env)->StringContext_pContext->pHeap;
         char* rectMemory = (*(char* (**)(char*, unsigned int, unsigned int))(*(char**)heap + 0x50))(heap, 0x68u, 0u);
         Struct_140d8a190_v9* rectangleObject;
         if (rectMemory)

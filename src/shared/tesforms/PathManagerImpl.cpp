@@ -1,6 +1,7 @@
 // PathManagerImpl: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathManagerImpl.h
 #include "types/PathManagerImpl.h"
+#include "types/BSJobs__JobList.h"
 #include "polymorphic_object.h"
 #include "types/Struct_140ec3aa0.h"
 #include "types/MemoryManager.h"
@@ -167,8 +168,6 @@ struct Struct_1411f59b0_DAT_143350a08 {
 };
 static_assert(sizeof(Struct_1411f59b0_DAT_143350a08) == 0x10, "Struct_1411f59b0_DAT_143350a08 layout");
 }
-// Opaque_140659a50_arg: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140659a50_arg;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" char* BSTArrayBase_ctor(void* arrayBase);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* arrayBase);  // 140ce0ca0
@@ -455,7 +454,7 @@ char PathManagerImpl::BuildPath(void** taskData /* src: GUESS (low) */, void** t
 void PathManagerImpl::Update(void* pool__p) {
     SKD_FN(1411f59b0);
     Struct_140ec3aa0* self = (Struct_140ec3aa0*)this;
-    Opaque_140659a50_arg* pool = (Opaque_140659a50_arg*)pool__p;
+    BSJobs__JobList* pool = (BSJobs__JobList*)pool__p;
     SpinGuard guard((SpinLock*)&self->updateLock);
     switch (self->pauseState) {
     case 0: {

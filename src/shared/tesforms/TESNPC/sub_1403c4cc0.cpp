@@ -1,6 +1,7 @@
 // name: TESNPC::InitWornItems  // src: GUESS (confidence: medium) (builds InitWornVis visitor, dispatches it over a list, refcounted holder released after)
 // Dispatches InitWornVisitor over a list under a refcounted holder; frees holder on last release.
 #include "types/InventoryChanges.h"
+#include "types/TESObjectREFR.h"
 #include "types/TESRace.h"
 #include <windows.h>
 #include <intrin.h>
@@ -10,15 +11,6 @@ struct InventoryChanges;
 
 // Opaque_1403c4cc0_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403c4cc0_owner;
-
-namespace {
-// Struct_1403c4cc0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403c4cc0_ref {
-    unsigned char _pad_0[0x40];
-    void* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403c4cc0_ref) == 0x48, "Struct_1403c4cc0_ref layout");
-}
 
 extern "C" char DAT_14185f358[];
 extern "C" char DAT_14209c9c0;
@@ -39,12 +31,12 @@ struct InitWornVis {
 };
 }
 
-extern "C" void sub_1403c4cc0(Opaque_1403c4cc0_owner* owner /* src: GUESS (medium) */, Struct_1403c4cc0_ref* ref /* src: GUESS (medium) */, volatile long** rcHolder /* src: GUESS (medium) */, unsigned int visitFlags /* src: GUESS (low) */) {
+extern "C" void sub_1403c4cc0(Opaque_1403c4cc0_owner* owner /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */, volatile long** rcHolder /* src: GUESS (medium) */, unsigned int visitFlags /* src: GUESS (low) */) {
     if (!bDisableGearedUp_General) {
         if (ref) {
             if (*rcHolder) {
                 InventoryChanges* visitList = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)ref);  // src: GUESS (medium)
-                TESRace* ownerData = TESRaceForm_GetFormRace(ref->baseForm);  // src: GUESS (medium)
+                TESRace* ownerData = TESRaceForm_GetFormRace(ref->data.objectReference);  // src: GUESS (medium)
                 if (visitList) {
                     InitWornVis visitor;  // src: GUESS (medium)
                     visitor.vt = InitWornVisitor_vftable;

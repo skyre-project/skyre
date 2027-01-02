@@ -2,6 +2,7 @@
 // Layout: types/BSTreeNode.h
 #include <math.h>
 #include "types/NiCloningProcess.h"
+#include "types/BSResourceLocationTreeNode.h"
 struct NiAVObject;
 #include "skd_ints.h"
 #include "types/MemoryManager.h"
@@ -123,21 +124,6 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long lo
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 struct NiRefObject;
-namespace {
-// Struct_1414e9450_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414e9450_target {
-    unsigned char _pad_0[0x124];
-    unsigned short childCount;  // 124  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414e9450_target) == 0x126, "Struct_1414e9450_target layout");
-}
-namespace {
-// Struct_1414e9450_nodeArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414e9450_nodeArray {
-    void* firstChild;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414e9450_nodeArray) == 0x8, "Struct_1414e9450_nodeArray layout");
-}
 namespace {
 // Struct_1414e9450_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e9450_resolved {
@@ -582,11 +568,11 @@ void BSTreeNode::KillSkinnedTreeData() {
             Struct_1414e9450_resolved* resolved = (Struct_1414e9450_resolved*)(*(char* (**)(char*))(*(char**)firstChild + 0x18))(firstChild);  // src: GUESS (medium) vfunc 0x18 result
             if (resolved) {
                 if (resolved->childCount != 0) {
-                    Struct_1414e9450_nodeArray* nodeArray = (Struct_1414e9450_nodeArray*)resolved->nodeArray;  // src: GUESS (medium) array of nodes
-                    Struct_1414e9450_target* target = (Struct_1414e9450_target*)nodeArray->firstChild;  // src: GUESS (medium) first node in array
+                    BSResourceLocationTreeNode* nodeArray = (BSResourceLocationTreeNode*)resolved->nodeArray;  // src: GUESS (medium) array of nodes
+                    NiNode* target = (NiNode*)nodeArray->firstChild;  // src: GUESS (medium) first node in array
                     *(char**)&this->switchNode = (char*)target;
                     if (target) {
-                        if (target->childCount > 1) {
+                        if (target->children.size > 1) {
                             NiRefObject* firstHolder = 0;  // src: GUESS (medium) refcounted out-value
                             (*(void (**)(char*, unsigned, char**))(*(char**)target + 0x1c8))((char*)target, 0, (char**)&firstHolder);
                             unsigned count = this->switchNode->children.freeIdx;  // src: GUESS (medium) child count

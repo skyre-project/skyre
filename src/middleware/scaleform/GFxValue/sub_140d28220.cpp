@@ -2,6 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d28220: Scaleform AS2 environment GetVariableRaw lookup (scope chain, arguments, super, _global, movieclip props)
 #include "types/GASEnvironment.h"
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GASStringNode.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASEnvironment__GetVarParams.h"
 #include "types/GFxASCharacter.h"
 #include "types/GASObject.h"
@@ -23,25 +26,9 @@ struct Struct_140d28220_withStackData {
 }
 
 namespace {
-// Struct_140d28220_v19: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140d28220_v19 {
-    unsigned char _pad_0[0x520];
-    char* heap;  // 520  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140d28220_unk30_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d28220_unk30_el {
     unsigned char stackValue[0x20];  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140d28220_unk1F8: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d28220_unk1F8 {
-    unsigned char _pad_0[0x8];
-    unsigned long long lowercaseName;  // 08  src: GUESS (medium)
 };
 }
 
@@ -50,14 +37,6 @@ namespace {
 struct Struct_140d28220_stringContextPtr {
     unsigned char _pad_0[0x550];
     char* globalObject;  // 550  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140d28220_unk210: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d28220_unk210 {
-    unsigned char _pad_0[0x8];
-    unsigned long long lowercaseName;  // 08  src: GUESS (medium)
 };
 }
 
@@ -111,24 +90,12 @@ static_assert(sizeof(Struct_140d28220_v37) == 0x38, "Struct_140d28220_v37 layout
 }
 
 namespace {
-struct Struct_140d28220_v39;
-}
-namespace {
 // Struct_140d28220_v38: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d28220_v38 {
     unsigned char _pad_0[0x10];
-    Struct_140d28220_v39* thisObject;  // 10  src: GUESS (low)
+    GASObject* thisObject;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d28220_v38) == 0x18, "Struct_140d28220_v38 layout");
-}
-
-namespace {
-// Struct_140d28220_v48: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d28220_v48 {
-    unsigned char _pad_0[0x10];
-    int functionRefCount;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d28220_v48) == 0x14, "Struct_140d28220_v48 layout");
 }
 
 namespace {
@@ -138,15 +105,6 @@ struct Struct_140d28220_v5 {
     int withCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d28220_v5) == 0xC, "Struct_140d28220_v5 layout");
-}
-
-namespace {
-// Struct_140d28220_v50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d28220_v50 {
-    unsigned char _pad_0[0x10];
-    int prototypeRefCount;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d28220_v50) == 0x14, "Struct_140d28220_v50 layout");
 }
 
 namespace {
@@ -200,19 +158,6 @@ static_assert(sizeof(Struct_140d28220_v25) == 0x40, "Struct_140d28220_v25 layout
 }
 
 namespace {
-// Struct_140d28220_v39: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d28220_v39 {
-    unsigned char _pad_0[0x10];
-    int objectRefCount;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0xC];
-    unsigned long long objectInterface;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x8];
-    void* protoHolder;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d28220_v39) == 0x38, "Struct_140d28220_v39 layout");
-}
-
-namespace {
 // Struct_140d28220_v64: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d28220_v64 {
     unsigned char _pad_0[0x208];
@@ -238,7 +183,7 @@ struct Arg {
 
 struct Val32 {
     uint64_t a;
-    Struct_140d28220_v50* b;
+    GRefCountBaseGC_323* b;
     char c;
     char pad[15];
 };
@@ -340,7 +285,7 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
                 if (unk190) {
                     Struct_140d28220_v21* argumentsFrame = (Struct_140d28220_v21*)*(char**)((uint64_t)self->LocalFrames + unk190 * 8 - 8);
                     if (argumentsFrame) {
-                        char* alloc = ((Struct_140d28220_v19*)(*contextRef))->heap;
+                        char* alloc = (char *)((GASGlobalContext*)(*contextRef))->pHeap;
                         char* stringContext = (*(char*(__fastcall**)(char*, uint64_t, uint64_t))(*(uint64_t*)alloc + 0x50))(alloc, 0x98, 0);
                         GASArrayObject* object = (GASArrayObject*)(stringContext ? (char*)GASArrayObject_ctor_6aaf0(stringContext, (char*)self) : nullptr);
                         GASArrayObject_Resize((char*)object, argumentsFrame->argCount);
@@ -385,24 +330,24 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
                         if (superFrame) {
                             Struct_140d28220_v38* unk30 = superFrame->callInfo;
                             if (unk30) {
-                                Struct_140d28220_v39* unk10 = unk30->thisObject;
+                                GASObject* unk10 = unk30->thisObject;
                                 if (unk10) {
-                                    int newRefCount = unk10->objectRefCount + 1;
+                                    int newRefCount = (int)unk10->RefCount + 1;
                                     buffer[0] = 0;
                                     argRec.f28 = 0;
-                                    unk10->objectRefCount = newRefCount & 0x8FFFFFFF;
+                                    unk10->RefCount = newRefCount & 0x8FFFFFFF;
                                     argRec.f0 = (char*)*contextRef + 0x1F8;
                                     argRec.f8 = buffer;
                                     argRec.f10 = params->pWithStack;
                                     argRec.f18 = 0;
                                     argRec.f20 = 0;
                                     GASEnvironment_FindAndGetVariableRaw(self, &argRec);
-                                    (*(void(__fastcall**)(char*, Val32*, char**))(unk10->objectInterface + 0x70))(
-                                        (char*)&unk10->objectInterface, &scratchVal, (char**)contextRef);
-                                    char* alloc = ((Struct_140d28220_v19*)(*contextRef))->heap;
+                                    (*(void(__fastcall**)(char*, Val32*, char**))((unsigned long long)unk10->objectInterfaceVtable + 0x70))(
+                                        (char*)&unk10->objectInterfaceVtable, &scratchVal, (char**)contextRef);
+                                    char* alloc = (char *)((GASGlobalContext*)(*contextRef))->pHeap;
                                     GVClass_141a288b0* object = (GVClass_141a288b0*)(*(char*(__fastcall**)(char*, uint64_t, uint64_t))(*(uint64_t*)alloc + 0x50))(alloc, 0x98, 0);
                                     if (object) {
-                                        Struct_140d17660* protoHolder = (Struct_140d17660*)unk10->protoHolder;
+                                        Struct_140d17660* protoHolder = (Struct_140d17660*)unk10->pProto;
                                         long long unk78 = GASValue_ToObjectInterface((char*)buffer, (long long)self);
                                         GASObject_ctor_10ed0((char*)object, protoHolder->unk08);
                                         *(void**)object = vtbl_141a288b0;
@@ -436,31 +381,31 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
                                     GASValue_SetAsObject((char*)params->pResult, (char*)object);
                                     GASEnvironment_SetLocal(self, (char*)*contextRef + 0x200, params->pResult);
                                     if ((scratchVal.c & 2) == 0) {
-                                        Struct_140d28220_v48* releasedFunction = (Struct_140d28220_v48*)scratchVal.a;
+                                        GRefCountBaseGC_323* releasedFunction = (GRefCountBaseGC_323*)scratchVal.a;
                                         if (releasedFunction) {
-                                            int functionRefCount = releasedFunction->functionRefCount;
+                                            int functionRefCount = releasedFunction->RefCount;
                                             if ((functionRefCount & 0x3FFFFFF) != 0) {
-                                                releasedFunction->functionRefCount = functionRefCount - 1;
+                                                releasedFunction->RefCount = functionRefCount - 1;
                                                 GRefCountBaseGC_323_ReleaseInternal((char*)releasedFunction);
                                             }
                                         }
                                     }
                                     scratchVal.a = 0;
                                     if ((scratchVal.c & 1) == 0) {
-                                        Struct_140d28220_v50* prevProto = scratchVal.b;
+                                        GRefCountBaseGC_323* prevProto = scratchVal.b;
                                         if (prevProto) {
-                                            int prototypeRefCount = prevProto->prototypeRefCount;
+                                            int prototypeRefCount = prevProto->RefCount;
                                             if ((prototypeRefCount & 0x3FFFFFF) != 0) {
-                                                prevProto->prototypeRefCount = prototypeRefCount - 1;
+                                                prevProto->RefCount = prototypeRefCount - 1;
                                                 GRefCountBaseGC_323_ReleaseInternal((char*)prevProto);
                                             }
                                         }
                                     }
                                     scratchVal.b = 0;
                                     GASValue_dtor((char*)buffer);
-                                    int objectRefCount = unk10->objectRefCount;
+                                    int objectRefCount = unk10->RefCount;
                                     if ((objectRefCount & 0x3FFFFFF) != 0) {
-                                        unk10->objectRefCount = objectRefCount - 1;
+                                        unk10->RefCount = objectRefCount - 1;
                                         GRefCountBaseGC_323_ReleaseInternal((char*)unk10);
                                     }
                                     if (object) {
@@ -490,7 +435,7 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
                 GASString_ResolveLowercase_Impl(nameNode);
                 nameNode = *namePtr;
             }
-            isSet = *(u64*)&((Struct_140d28220_unk1F8*)unkF0->unk1F8)->lowercaseName == nameNode[1];
+            isSet = *(u64*)&((GASStringNode*)unkF0->unk1F8)->pLower == nameNode[1];
         }
         if (isSet) {
             GASValue_SetAsCharacter((unsigned char*)params->pResult, self->Target);
@@ -538,7 +483,7 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
                         GASString_ResolveLowercase_Impl(nameText);
                         nameText = *secondNamePtr;
                     }
-                    if (*(u64*)&((Struct_140d28220_unk210*)stringContext->rootName)->lowercaseName == nameText[1])
+                    if (*(u64*)&((GASStringNode*)stringContext->rootName)->pLower == nameText[1])
                         goto label_root;
                     u64** lowerNamePtr = (u64**)(*(void**)params);
                     Struct_140d28220_v67* lowerContext = (Struct_140d28220_v67*)*stringContextPtr;

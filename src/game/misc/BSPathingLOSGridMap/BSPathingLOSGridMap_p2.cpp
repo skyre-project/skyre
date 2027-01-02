@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSPathingLOSGridMap.cpp.
 #include "array_element.h"
 #include "types/BSNavmeshInfo.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/BSNavmesh.h"
 #include "types/BSPathingLOSGridMap.h"
@@ -68,33 +69,6 @@ struct Struct_141200650_obj {
     void* navMeshInfo;                        // 20  src: GUESS (low) (field of BSPathingLOSGrid)
 };
 static_assert(sizeof(Struct_141200650_obj) == 0x28, "Struct_141200650_obj layout");
-}
-
-namespace {
-// Struct_141200650_got: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141200650_got {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141200650_got) == 0x10, "Struct_141200650_got layout");
-}
-
-namespace {
-// Struct_141200650_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141200650_o {
-    unsigned char _pad_0[0x8];
-    int refCount;                          // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141200650_o) == 0xC, "Struct_141200650_o layout");
-}
-
-namespace {
-// Struct_141200650_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141200650_ref {
-    unsigned char _pad_0[0x8];
-    int refCount;                          // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141200650_ref) == 0xC, "Struct_141200650_ref layout");
 }
 
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
@@ -204,15 +178,6 @@ struct BSPathingLOSGrid {
 }
 extern "C" bool BSPathingLOSGrid_IsLocationSeen(char* entryData /* src: GUESS (low) */, char* keyRef /* src: GUESS (low) */);  // 1412017d0
 struct BSPathingLOSGridMap;
-namespace {
-// Struct_141200530_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141200530_obj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141200530_obj) == 0x10, "Struct_141200530_obj layout");
-}
 // Opaque_141200530_r8v: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141200530_r8v;
 // sub_141200530: resets state at this+0x38/+0x70, runs a locked vcall into a scrap array, then releases the held refs.
@@ -327,8 +292,8 @@ char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** losMapOut /* src: GU
         Struct_141200650_obj* obj = 0;  // src: GUESS (medium) entry object
         if (it)
             obj = (Struct_141200650_obj*)it->grid;
-        Struct_141200650_ref* ref = 0;  // src: GUESS (medium) ref to release after the step
-        Struct_141200650_got* got = 0;  // src: GUESS (medium) acquired ref
+        CountedObject* ref = 0;  // src: GUESS (medium) ref to release after the step
+        CountedObject* got = 0;  // src: GUESS (medium) acquired ref
         if (obj->navMeshInfo) {
             if (BSNavmeshInfo_GetNavMesh((char*)obj->navMeshInfo, (void**)&got)) {
                 Functor g;  // src: GUESS (medium) functor for the index lookup
@@ -340,10 +305,10 @@ char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** losMapOut /* src: GU
                 if (idx != 0xFFFFFFFFu) {
                     ((void**)blk.p1)[idx] = got;
                     if (got)
-                        _InterlockedIncrement((volatile long*)got->refCount);
+                        _InterlockedIncrement((volatile long*)&got->refCount);
                 }
             }
-            ref = (Struct_141200650_ref*)got;
+            ref = got;
         }
         do
             ++it;
@@ -376,14 +341,14 @@ char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** losMapOut /* src: GU
         Struct_141200650_obj* obj = 0;  // src: GUESS (medium) entry object
         if (it)
             obj = (Struct_141200650_obj*)it->grid;
-        Struct_141200650_got* got = 0;  // src: GUESS (medium) acquired ref
+        CountedObject* got = 0;  // src: GUESS (medium) acquired ref
         BSNavmeshInfo* inner = (BSNavmeshInfo*)obj->navMeshInfo;  // src: GUESS (medium) inner ref of the entry
         if (inner && BSNavmeshInfo_GetNavMesh((char*)inner, (void**)&got))
             EH(BSPathingLOSGrid_SetLOSMapFromSeenTriangles(obj, out));
         do
             ++it;
         while ((char*)it < end && !it->next);
-        if (got && _InterlockedExchangeAdd((volatile long*)got->refCount, -1) == 1)
+        if (got && _InterlockedExchangeAdd((volatile long*)&got->refCount, -1) == 1)
             EH(((void (*)(void*, int))(*(const PolymorphicObject_vtbl**)got)->DeletingDtor)(got, 1));
     }
     EH(BSReadWriteLock_UnlockForRead(&this->lock));
@@ -392,7 +357,7 @@ char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** losMapOut /* src: GU
         if (arr[0]) {
             unsigned n = arr[0];  // src: GUESS (medium) remaining element count
             do {
-                Struct_141200650_o* o = (Struct_141200650_o*)q[0];  // src: GUESS (medium) element being released
+                CountedObject* o = (CountedObject*)q[0];  // src: GUESS (medium) element being released
                 if (o && _InterlockedExchangeAdd((volatile long*)&o->refCount, -1) == 1)
                     EH(((void (*)(void*, int))(*(const PolymorphicObject_vtbl**)o)->DeletingDtor)(o, 1));
                 ++q;
@@ -517,7 +482,7 @@ void BSPathingLOSGridMap::ClearAndReleaseRefs() {
     if (scrapCounts[0]) {
       unsigned remaining = scrapCounts[0];  // src: GUESS (medium) (loop counter over held refs)
       do {
-        Struct_141200530_obj* obj = (Struct_141200530_obj*)*refs;  // src: GUESS (medium) (held object, released below)
+        CountedObject* obj = (CountedObject*)*refs;  // src: GUESS (medium) (held object, released below)
         if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
           ((PolymorphicObject*)obj)->DeletingDtor(1);
         ++refs;

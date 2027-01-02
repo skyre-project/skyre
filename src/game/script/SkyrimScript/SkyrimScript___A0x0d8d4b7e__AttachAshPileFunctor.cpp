@@ -1,6 +1,7 @@
 // SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor.h
 #include "types/NiRefObject.h"
+#include "types/Actor.h"
 #include "polymorphic_object.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/SaveStorageWrapper.h"
@@ -16,14 +17,6 @@ struct Actor;
 struct BSStorage;
 struct TESForm;
 
-namespace {
-// Struct_1409ff330_handleObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409ff330_handleObj {
-    unsigned char _pad_0[0x14];
-    unsigned int firstValue;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1409ff330_handleObj) == 0x18, "Struct_1409ff330_handleObj layout");
-}
 extern "C" bool SkyrimScript_DelayFunctor_Save(SkyrimScript__DelayFunctor* a, void* b);  // 1409b2680
 extern "C" bool GameScript_WriteFormIDToSave(BSStorage* a, unsigned int v);  // 1409cf9b0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
@@ -55,11 +48,11 @@ unsigned int SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor::Save(SaveStorageW
     ObjGuard g;
     bool passedFirst = SkyrimScript_DelayFunctor_Save((SkyrimScript__DelayFunctor*)this, other);  // src: GUESS (low)
     unsigned secondValue = 0;  // src: GUESS (low)
-    Struct_1409ff330_handleObj* handleObj = 0;  // src: GUESS (medium)
+    Actor* handleObj = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->targetActorHandle, &handleObj);
     g.p = (char*)handleObj;
     unsigned firstValue = 0;  // src: GUESS (low)
-    if (handleObj) firstValue = handleObj->firstValue;
+    if (handleObj) firstValue = handleObj->formID;
     bool firstPassed = passedFirst && GameScript_WriteFormIDToSave(other, firstValue);  // src: GUESS (low)
     TESForm* secondObj = (TESForm*)this->ashObject;  // src: GUESS (low)
     if (secondObj) secondValue = secondObj->formID;

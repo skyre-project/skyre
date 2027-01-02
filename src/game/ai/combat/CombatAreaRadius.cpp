@@ -2,6 +2,8 @@
 // Layout: types/CombatAreaRadius.h
 #include "static_name_hash.h"
 #include "types/CombatPathingRequest.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/Struct_14080ea70.h"
 #include "types/CombatController.h"
 #include "types/CombatAreaRadius.h"
@@ -13,24 +15,6 @@
 #include "types/NiRefObject.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14080ea70_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14080ea70_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14080ea70_unk20) == 0x10, "Struct_14080ea70_unk20 layout");
-}
-
-namespace {
-// Struct_14080ea70_resolvedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14080ea70_resolvedRef {
-    unsigned char _pad_0[0x20];
-    Struct_14080ea70_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14080ea70_resolvedRef) == 0x30, "Struct_14080ea70_resolvedRef layout");
-}
 extern "C" float MakeSegment_PointAndDelta(char* a, char* b, char* c);  // 1405654d0
 extern "C" bool CombatMathUtilities_CalculateIntersection(char* a, char* b, float* c, float* d);  // 1405666c0
 extern "C" uint32_t DAT_1432049a0;
@@ -143,7 +127,7 @@ unsigned int CombatAreaRadius::CheckStraightLine(const float* from /* src: GUESS
 long long CombatAreaRadius::SetupPathingRequest(Struct_14080ea70* request /* src: GUESS (medium) */) {
     SKD_FN(14080ea70);
     CombatController* inner = this->combatController;  // src: GUESS (low) owner object behind unk10
-    Struct_14080ea70_resolvedRef* resolvedRef = 0;  // src: GUESS (medium) refcounted object to release at the end
+    TESObjectREFR* resolvedRef = 0;  // src: GUESS (medium) refcounted object to release at the end
     Handle h;  // src: GUESS (low) handle passed to the resolver
     // splitlocal_fix: retail stack record rsp+0x28..0x38 {v13 +0x0, v14 +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v13[0x8 + 0x10];
@@ -168,7 +152,7 @@ long long CombatAreaRadius::SetupPathingRequest(Struct_14080ea70* request /* src
     resolveOut = 0;
     if (h.v) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h.v, &resolveOut);
-        resolvedRef = (Struct_14080ea70_resolvedRef*)resolveOut;
+        resolvedRef = (TESObjectREFR*)resolveOut;
         target = resolveOut;
     } else {
         target = h.p;
@@ -184,10 +168,10 @@ long long CombatAreaRadius::SetupPathingRequest(Struct_14080ea70* request /* src
         request->unkAC = adjustedRadius;
     }
     if (resolvedRef) {
-        long prevCount = _InterlockedExchangeAdd((volatile long*)&resolvedRef->refCount, -1);  // src: GUESS (medium) refcount decrement
+        long prevCount = _InterlockedExchangeAdd((volatile long*)&resolvedRef->_refCount, -1);  // src: GUESS (medium) refcount decrement
         retval = (unsigned)(prevCount - 1);
         if ((((unsigned)(prevCount - 1)) & 0x3FF) == 0)
-            ((NiRefObject*)&resolvedRef->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*resolvedRef))->DeleteThis();
     }
     return retval;
 }

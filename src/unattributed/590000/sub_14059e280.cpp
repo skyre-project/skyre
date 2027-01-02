@@ -5,6 +5,7 @@
 #include "types/SynchronizedMapEntry.h"
 #include "types/SynchronizedMap.h"
 #include <windows.h>
+#include "types/SynchronizedQueue.h"
 #include <intrin.h>
 #include "skd_ints.h"
 

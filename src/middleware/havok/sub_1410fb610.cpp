@@ -1,6 +1,7 @@
 // name: hkgpConvexHullImpl::clearHorizon  // src: HAVOK_SDK (between matched neighbours of the same object 0.691; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkgpConvexHullImpl::clearHorizon(hkgpConvexHullImpl::Vertex const &,hkgpConvexHullImpl::Edge const &,hkgpConvexHullImpl::Edge &))
 // sub_1410fb610: recursive hull face pruning and pool page release
 #include "types/Struct_1410f67e0.h"
+#include "types/hkMemoryAllocator.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -43,15 +44,6 @@ struct Struct_1410fb610_uintptr_t_hhh {
     unsigned char _pad_0[0x28];
     unsigned char links[0x8];  // 28  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_1410fb610_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410fb610_DAT_1420bce08 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1410fb610_DAT_1420bce08) == 0x18, "Struct_1410fb610_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -279,7 +271,7 @@ extern "C" void sub_1410fb610(Struct_1410f67e0* hull /* src: GUESS (low) */, int
                 Struct_1410fb610_pNext2* pNext2 = (Struct_1410fb610_pNext2*)page->pNext;
                 if (pNext2)
                     pNext2->pPrev = (char*)page->pPrev;
-                (*(void(__fastcall**)(void*, char*, uint32_t))((Struct_1410fb610_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk10)(
+                (*(void(__fastcall**)(void*, char*, uint32_t))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->blockFree)(
                     &hkContainerHeapAllocator_s_alloc, (char*)page, 0xA20);
             }
         }
@@ -306,7 +298,7 @@ extern "C" void sub_1410fb610(Struct_1410f67e0* hull /* src: GUESS (low) */, int
         Struct_1410fb610_fpNext2* fpNext2 = (Struct_1410fb610_fpNext2*)fPage->fpNext;
         if (fpNext2)
             fpNext2->fpPrev = (char*)fPage->fpPrev;
-        (*(void(__fastcall**)(void*, char*, uint32_t))((Struct_1410fb610_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk10)(
+        (*(void(__fastcall**)(void*, char*, uint32_t))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->blockFree)(
             &hkContainerHeapAllocator_s_alloc, (char*)fPage, 0x1020);
     }
 }

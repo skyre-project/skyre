@@ -2,6 +2,7 @@
 // Layout: types/FilterSideBar.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with FilterSideBar.cpp.
 #include "types/FilterSideBar.h"
+#include "types/SearchResultsPage.h"
 #include "types/MemoryManager.h"
 #include "types/UI_Text3.h"
 #include <stdint.h>
@@ -428,34 +429,18 @@ struct Vec4 {
 }
 struct SearchResultsPage;
 namespace {
-struct Struct_14161d150_record;
-}
-namespace {
 // Struct_14161d150_unk60: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14161d150_unk60 {
     unsigned char _pad_0[0x8];
     long long unk08;  // 08
     unsigned char _pad_10[0x10];
-    Struct_14161d150_record* resultsPage;  // 20  src: GUESS (medium)
+    SearchResultsPage* resultsPage;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x48];
     long long currentPage;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161d150_unk60) == 0x78, "Struct_14161d150_unk60 layout");
 }
 // UI_Text3 in sub_14161d150: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_14161d150_record: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of SearchResultsPage, field names from there)
-struct Struct_14161d150_record {
-    unsigned char _pad_0[0x78];
-    char* category;  // 78  src: GUESS (medium)
-    unsigned char _pad_80[0x28];
-    char* titleText;  // A8  src: GUESS (low)
-    unsigned char _pad_B0[0x18];
-    unsigned int idLow;                 // C8  src: GUESS (low)
-    unsigned int idHigh;                 // CC  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14161d150_record) == 0xD0, "Struct_14161d150_record layout");
-}
 namespace {
 // Struct_14161d150_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14161d150_entry {
@@ -958,15 +943,15 @@ void* FilterSideBar::ApplySelectedSort() {
     Struct_14161d150_entry* entry = (Struct_14161d150_entry*)((char**)this->itemsBegin)[(long long)this->selectedIndex];  // src: GUESS (low)
     unsigned idHigh = entry->idHigh;  // src: GUESS (low)
     unsigned idLow = entry->idLow;  // src: GUESS (low)
-    Struct_14161d150_record* record = ((Struct_14161d150_unk60*)this->pageHost)->resultsPage;  // src: GUESS (medium)
-    record->idLow = idLow;
-    record->idHigh = idHigh;
+    SearchResultsPage* record = ((Struct_14161d150_unk60*)this->pageHost)->resultsPage;  // src: GUESS (medium)
+    record->unkC8 = idLow;
+    record->sortDirection = idHigh;
     if (((char*)record)[0x71]) {
-        SortContentList(idLow, idHigh, record->category + 0x20);
-        char* nameData = record->titleText + 0x58;  // src: GUESS (low)
+        SortContentList(idLow, idHigh, (char *)record->category + 0x20);
+        char* nameData = (char *)record->titleText + 0x58;  // src: GUESS (low)
         if (((UI_Text3*)record->titleText)->textCapacity >= 0x10)
             nameData = *(char**)nameData;
-        SearchResultsPage_SetItems((SearchResultsPage*)record, nameData, record->category + 0x20);
+        SearchResultsPage_SetItems(record, nameData, (char *)record->category + 0x20);
     } else {
         Tmp tmp;  // src: GUESS (low)
         tmp.a = 0;
@@ -974,10 +959,10 @@ void* FilterSideBar::ApplySelectedSort() {
         tmp.c = 0;
         GetSortedSearchResults(idLow, idHigh, &tmp);
         ((char*)record)[0x71] = 0;
-        char* nameData = record->titleText + 0x58;  // src: GUESS (low)
+        char* nameData = (char *)record->titleText + 0x58;  // src: GUESS (low)
         if (((UI_Text3*)record->titleText)->textCapacity >= 0x10)
             nameData = *(char**)nameData;
-        SearchResultsPage_SetItems((SearchResultsPage*)record, nameData, &tmp);
+        SearchResultsPage_SetItems(record, nameData, &tmp);
         long long buf = tmp.a;  // src: GUESS (low)
         if (tmp.a) {
             if (((tmp.c - tmp.a) & 0xFFFFFFFFFFFFFFF8ULL) >= 0x1000) {
@@ -989,7 +974,7 @@ void* FilterSideBar::ApplySelectedSort() {
             ((void (*)(void*, unsigned long long))operator_delete_sized)((void*)buf, bufferSize >= 0x1000 ? bufferSize + 0x27 : bufferSize);  // retail frees (p, size); this was sub_1415a743c() with no arguments
         }
     }
-    SearchResultsPage_UpdateSortLabel((SearchResultsPage*)record, record->idLow, record->idHigh);
+    SearchResultsPage_UpdateSortLabel(record, record->unkC8, record->sortDirection);
     ((Struct_14161d150_unk60*)this->pageHost)->unk08 -= 4;
     ((Struct_14161d150_unk60*)this->pageHost)->currentPage = (long long)((Struct_14161d150_unk60*)this->pageHost)->resultsPage;
     typedef void* (*fn_t)(unsigned, const char*);

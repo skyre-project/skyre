@@ -4,6 +4,8 @@
 #include "array_element.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
+#include "types/BSHandleRefObject.h"
 #include "types/BGSSceneActionPackage.h"
 #include "types/TESCondition.h"
 #include "types/Struct_1403a7970.h"
@@ -62,15 +64,6 @@ static_assert(sizeof(Struct_1403a8320_singleton) == 0xC10, "Struct_1403a8320_sin
 }
 
 namespace {
-// Struct_1403a8060_callback: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403a8060_callback {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403a8060_callback) == 0xC, "Struct_1403a8060_callback layout");
-}
-
-namespace {
 // Struct_1403a8060_menu: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a8060_menu {
     unsigned char _pad_0[0xDC];
@@ -79,24 +72,6 @@ struct Struct_1403a8060_menu {
     long long unk248;  // 248
 };
 static_assert(sizeof(Struct_1403a8060_menu) == 0x250, "Struct_1403a8060_menu layout");
-}
-
-namespace {
-// Struct_1403a8540_refPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403a8540_refPtr {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403a8540_refPtr) == 0x1B, "Struct_1403a8540_refPtr layout");
-}
-
-namespace {
-// Struct_1403a8aa0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403a8aa0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403a8aa0_unk20) == 0x10, "Struct_1403a8aa0_unk20 layout");
 }
 
 namespace {
@@ -109,24 +84,11 @@ static_assert(sizeof(Struct_1403a8bb0_unk00) == 0x48, "Struct_1403a8bb0_unk00 la
 }
 
 namespace {
-// Struct_1403a8320_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403a8320_refObj {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;                        // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403a8320_refObj) == 0x30, "Struct_1403a8320_refObj layout");
-}
-
-namespace {
 struct Struct_1403a6100_vtbl;
 }
 
 // Opaque_1403a7190_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403a7190_entry;
-
-// Opaque_1403a8540_aiCheck: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403a8540_aiCheck;
 
 namespace {
 // Struct_1403a6100_action: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -144,16 +106,6 @@ struct Struct_1403a6100_vtbl {
     unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1403a6100_vtbl) == 0x48, "Struct_1403a6100_vtbl layout");
-}
-
-namespace {
-// Struct_1403a8aa0_outPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403a8aa0_outPtr {
-    unsigned char _pad_0[0x20];
-    Struct_1403a8aa0_unk20* handleRef;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403a8aa0_outPtr) == 0x30, "Struct_1403a8aa0_outPtr layout");
 }
 
 extern "C" long long* TESForm_ctor(long long* self);  // 1401e3020
@@ -459,23 +411,6 @@ struct Ctx {
     unsigned char flag;  // src: GUESS (medium)
 };
 }
-namespace {
-// Struct_1403a8830_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403a8830_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403a8830_unk20) == 0x10, "Struct_1403a8830_unk20 layout");
-}
-namespace {
-// Struct_1403a8830_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403a8830_refCounted {
-    unsigned char _pad_0[0x20];
-    Struct_1403a8830_unk20* handleRef;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403a8830_refCounted) == 0x30, "Struct_1403a8830_refCounted layout");
-}
 extern "C" unsigned* TESQuest_GetAliasedRef(char* self, unsigned* out, unsigned key);  // 1403d8590
 extern "C" bool BGSSceneAction_GetInPhaseRange(char* obj, unsigned id);  // 1403ab0f0
 namespace {
@@ -583,14 +518,6 @@ struct HandleRel {
 };
 }
 struct TESForm;
-namespace {
-// Struct_1403a94b0_ch: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403a94b0_ch {
-    unsigned char _pad_0[0xF8];
-    char* currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403a94b0_ch) == 0x100, "Struct_1403a94b0_ch layout");
-}
 namespace {
 // Struct_1403a94b0_action: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403a94b0_action {
@@ -1242,7 +1169,7 @@ void BGSScene::SetSceneActive(char enable /* src: GUESS (high) */, BGSScene* oth
         evt.kind = 1;
         BSTEventSource_Notify_aa810(scriptHolder + 0xc08, (void**)&evt);
         if (evt.callback != 0) {
-            if (_InterlockedExchangeAdd((long*)&((Struct_1403a8060_callback*)evt.callback)->refCount, -1) == 1)
+            if (_InterlockedExchangeAdd((long*)&((CountedObject*)evt.callback)->refCount, -1) == 1)
                 ((PolymorphicObject*)evt.callback)->DeletingDtor(1);
         }
         bytes->isStopPending = 1;
@@ -1296,7 +1223,7 @@ long long BGSScene::ForceSceneStart() {
     unsigned idx;  // src: GUESS (high)
     unsigned long long handleStorage;
     char* smartPtr;  // src: GUESS (medium)
-    Struct_1403a8320_refObj* refObj;  // src: GUESS (medium)
+    TESObjectREFR* refObj;  // src: GUESS (medium)
     BGSScene* child;  // src: GUESS (low)
     _A0x01a9fa1f__SceneResultsCallBack* callback;  // src: GUESS (medium)
     Struct_1403a8320_singleton* singleton;  // src: GUESS (medium)
@@ -1331,7 +1258,7 @@ long long BGSScene::ForceSceneStart() {
         refHandle = this->parentQuest->GetAliasedRef((unsigned*)&handleStorage, ((unsigned*)this->actors.data)[(size_t)idx]);
         smartPtr = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(refHandle, &smartPtr);
-        refObj = (Struct_1403a8320_refObj*)smartPtr;
+        refObj = (TESObjectREFR*)smartPtr;
         if (smartPtr) {
             child = (BGSScene*)(*(char* (**)(char*))(*(char**)refObj + 0x250))((char*)refObj);
             if (child) {
@@ -1341,9 +1268,9 @@ long long BGSScene::ForceSceneStart() {
             }
         }
         if (refObj) {
-            int prevCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);  // src: GUESS (high)
+            int prevCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1);  // src: GUESS (high)
             if (((prevCount - 1) & 0x3ff) == 0)
-                ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refObj))->DeleteThis();
         }
     }
     if (!self->isPlaying) {
@@ -1422,7 +1349,7 @@ void BGSScene::UpdateRandomScene() {
             RefGuard refGuard(handle);  // src: GUESS (medium)
             if (refGuard.refPtr) {
                 // Only actors with type 0x3E qualify for the scene.
-                Actor* actor = (Actor*)((((Struct_1403a8540_refPtr*)refGuard.refPtr)->formType == 0x3E) ? refGuard.refPtr : nullptr);  // src: GUESS (medium)
+                Actor* actor = (Actor*)((((TESForm*)refGuard.refPtr)->formType == 0x3E) ? refGuard.refPtr : nullptr);  // src: GUESS (medium)
                 if (actor) {
                     if (!actorA) {
                         actorA = actor;
@@ -1470,9 +1397,9 @@ void BGSScene::UpdateRandomScene() {
         }
 
         if (lockedActorB) {
-            AIProcess* actorAi = (AIProcess*)actorA->currentProcess;
+            AIProcess* actorAi = actorA->currentProcess;
             if (actorAi && actorB->currentProcess && actorAi->ComputeCanInitiateDialogueWithNPC(actorB, actorA, 0)) {
-                Opaque_1403a8540_aiCheck* aiCheck = (Opaque_1403a8540_aiCheck*)actorA->currentProcess;  // src: GUESS (medium)
+                AIProcess* aiCheck = actorA->currentProcess;  // src: GUESS (medium)
                 if (aiCheck && sub_1406f7280((char*)aiCheck)) {
                     actorA->InitiateDialogue(actorB, nullptr, nullptr);
                 } else if (actorB->currentProcess) {
@@ -1527,8 +1454,8 @@ unsigned BGSScene::ExecuteActionsForRef(Actor* target /* src: GUESS (medium) */,
     unsigned result = 0;  // src: GUESS (medium)
     int flag = 0;  // src: GUESS (medium)
     Actor* handle = target;  // src: GUESS (medium)
-    Struct_1403a8aa0_outPtr* outPtr;  // src: GUESS (medium)
-    Struct_1403a8aa0_outPtr* ptr;  // src: GUESS (medium)
+    TESObjectREFR* outPtr;  // src: GUESS (medium)
+    TESObjectREFR* ptr;  // src: GUESS (medium)
     unsigned count = this->actions.size;  // src: GUESS (high)
     if (count == 0) {
         *outFlag = 0;
@@ -1553,8 +1480,8 @@ unsigned BGSScene::ExecuteActionsForRef(Actor* target /* src: GUESS (medium) */,
                 flag = ((BGSSceneAction*)action)->GetEmotionValue();
             }
             // drop the smart-pointer reference taken by GetSmartPointer
-            if (ptr && (_InterlockedDecrement((volatile long*)&ptr->refCount) & 0x3FF) == 0)
-                ((NiRefObject*)&ptr->handleRef)->DeleteThis();
+            if (ptr && (_InterlockedDecrement((volatile long*)&ptr->_refCount) & 0x3FF) == 0)
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*ptr))->DeleteThis();
         }
         ++cur;
     } while (cur != end);
@@ -1753,12 +1680,12 @@ long long BGSScene::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium)
 int BGSScene::RestartActiveActionForAlias(unsigned key) {
     SKD_FN(1403a8830);
     unsigned long long resolvedHandle;  // src: GUESS (low)
-    Struct_1403a8830_refCounted* refCounted = 0;  // src: GUESS (medium)
+    TESObjectREFR* refCounted = 0;  // src: GUESS (medium)
     // CreateRefHandleByAliasID
     unsigned* handleOut = TESQuest_GetAliasedRef((char*)this->parentQuest, (unsigned*)&resolvedHandle, key);  // src: GUESS (medium)
     // BSPointerHandleManagerInterface::GetSmartPointer
     char ok = BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handleOut, (char**)&refCounted);  // src: GUESS (medium)
-    Struct_1403a8830_refCounted* refObj = refCounted;  // src: GUESS (medium)
+    TESObjectREFR* refObj = refCounted;  // src: GUESS (medium)
     if (refObj) {
         Ctx_1403a8830 ctx;
         ctx.flag = 1;
@@ -1794,10 +1721,10 @@ int BGSScene::RestartActiveActionForAlias(unsigned key) {
         this->arePhaseActionsComplete = 0;
     }
     if (refObj) {
-        volatile long* rc = (long*)&refObj->refCount;
+        volatile long* rc = (long*)&refObj->_refCount;
         long newCount = _InterlockedExchangeAdd(rc, -1) - 1;  // src: GUESS (medium)
         if ((newCount & 0x3FF) == 0)
-            ((NiRefObject*)&refObj->handleRef)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refObj))->DeleteThis();
     }
     return ok;  // src: GUESS (low)
 }
@@ -2055,7 +1982,7 @@ unsigned int BGSScene::StopAllActions(void* action__p) {
     if (refObj && refObj == (char*)ctx->sourceFiles.array && (action->flags & 1) != 0 &&
         (*(unsigned int (**)(char*))(*(char**)action + 0x38))((char*)action) == ctx->formFlags) {
         if (!(*(bool (**)(char*))(*(char**)action + 0x28))((char*)action)) {
-            Struct_1403a94b0_ch* ch = (Struct_1403a94b0_ch*)((refObj[0x1A] == 0x3E) ? refObj : nullptr);  // src: GUESS (low)
+            Actor* ch = (Actor*)((refObj[0x1A] == 0x3E) ? refObj : nullptr);  // src: GUESS (low)
             if ((*(unsigned int (**)(char*))(*(char**)action + 0x38))((char*)action) != 0 ||
                 !ch ||
                 ch->currentProcess == nullptr ||

@@ -2,6 +2,7 @@
 // Layout: types/ObjectListItem.h
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/BSHandleRefObject.h"
 #include "types/ObjectListItem.h"
 #include <windows.h>
 #include <intrin.h>
@@ -12,15 +13,6 @@
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
 #include "second_base.h"
-
-namespace {
-// Struct_140450f40_fallback: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140450f40_fallback {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140450f40_fallback) == 0x2C, "Struct_140450f40_fallback layout");
-}
 
 namespace {
 // Struct_140451110_candidate: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -40,17 +32,6 @@ struct Struct_140451520_out {
     void* unk10;  // 10
 };
 static_assert(sizeof(Struct_140451520_out) == 0x18, "Struct_140451520_out layout");
-}
-
-namespace {
-// Struct_140451080_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140451080_refObj {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    long long baseObject;                    // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140451080_refObj) == 0x48, "Struct_140451080_refObj layout");
 }
 
 // Opaque_140451110_context: an object the code only passes on; src: SHAPE (class not known)
@@ -173,11 +154,11 @@ unsigned int ObjectListItem::IsRefAtLocation(void** fallbackPtr /* src: GUESS (l
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&this->ref, &ref.p);
     TESObjectREFR* p = (TESObjectREFR*)ref.p;  // src: GUESS (confidence: medium) (read off the code: p -> TESObjectREFR)
     if (!p) {
-        Struct_140450f40_fallback* fallback = (Struct_140450f40_fallback*)*fallbackPtr;
+        TESObjectREFR* fallback = (TESObjectREFR*)*fallbackPtr;
         if (!fallback)
             return (unsigned int)(bool)(result);
-        _InterlockedIncrement((volatile long*)&fallback->refCount);
-        p = (TESObjectREFR*)fallback;
+        _InterlockedIncrement((volatile long*)&fallback->_refCount);
+        p = fallback;
         ref.p = (char*)fallback;
     }
     float radius = this->aiDistanceRadiusMinLocation;  // src: GUESS (low)
@@ -200,13 +181,13 @@ __int64 ObjectListItem::GetAcquireType(__int64 context /* src: GUESS (low) */) {
     if (!result) {
         char tempBuf;  // src: GUESS (low)
         unsigned* handle = (unsigned*)this->GetObjectA((void*)&tempBuf, (void*)context);  // src: GUESS (medium)
-        Struct_140451080_refObj* refObj = 0;  // src: GUESS (low)
+        TESObjectREFR* refObj = 0;  // src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, (char**)&refObj);
         if (refObj) {
-            result = refObj->baseObject;
-            char* refHolder = (char*)&refObj->handleRefObject;  // src: GUESS (low)
+            result = (long long)refObj->data.objectReference;
+            char* refHolder = (char*)&static_cast<BSHandleRefObject&>(*refObj);  // src: GUESS (low)
             // Release the temp ref; the object is freed when the count drops to zero.
-            if ((_InterlockedDecrement((volatile long*)&refObj->refCount) & 0x3FF) == 0)
+            if ((_InterlockedDecrement((volatile long*)&refObj->_refCount) & 0x3FF) == 0)
                 ((NiRefObject*)refHolder)->DeleteThis();
         }
     }

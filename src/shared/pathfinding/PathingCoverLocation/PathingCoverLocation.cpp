@@ -3,6 +3,7 @@
 #include "polymorphic_object.h"
 #include <stddef.h>
 #include "types/PathingCoverLocation.h"
+#include "engine_views.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include "types/TESObjectCELL.h"
@@ -14,25 +15,6 @@
 #include "global_names.h"  // global names
 #include <stdint.h>
 
-namespace {
-// Struct_1404f4520_tempRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404f4520_tempRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404f4520_tempRef) == 0x10, "Struct_1404f4520_tempRef layout");
-}
-
-namespace {
-// Struct_1404f4460_tempRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404f4460_tempRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404f4460_tempRef) == 0x10, "Struct_1404f4460_tempRef layout");
-}
 struct Pathing;
 extern "C" char DAT_1418dce98[];
 extern "C" void BSPathingLocation_dtor_b6ab0(void*);  // 1411b6ab0
@@ -163,7 +145,7 @@ PathingCoverLocation* PathingCoverLocation::Construct_1404f4460(__int64 sourceRe
     SKD_FN(1404f4460);
     PathingCoverLocation* self = this;
     TESObjectREFR* obj = (TESObjectREFR*)sourceRef;
-    Struct_1404f4460_tempRef* tempRef /* src: GUESS (medium) */ = 0;
+    CountedObject* tempRef /* src: GUESS (medium) */ = 0;
     BSPathingLocation_ctor_b65c0(self->location);
     *(void**)self = PathingCoverLocation_vftable;
     // 8-byte stores clear the float pairs at 0x38..0x4F
@@ -198,7 +180,7 @@ PathingCoverLocation* PathingCoverLocation::Construct_1404f4520(__int64 initArg 
     Pathing_GetPathingCell_daf00(Pathing_pInstance, navArg, &resolvedRef);
     BSPathingLocation_SetLocationAndCell((PathingCoverLocation*)((__int64)this + 8), (int*)initArg, &resolvedRef);
     // release the refcounted temp returned by the lookup
-    Struct_1404f4520_tempRef* tempRef = (Struct_1404f4520_tempRef*)resolvedRef;  // src: GUESS (medium)
+    CountedObject* tempRef = (CountedObject*)resolvedRef;  // src: GUESS (medium)
     if (tempRef && _InterlockedExchangeAdd((volatile long*)&tempRef->refCount, -1) == 1)
         ((PolymorphicObject*)tempRef)->DeletingDtor(1);
     return this;

@@ -2,32 +2,13 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Releases owned members of a refcounted object; optionally frees it via MM vtable (flag&1) or sub_141177a80 (flag&4).
 #include "types/Struct_140d77680.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/Struct_140d76e90.h"
 #include "types/Struct_140cf31f0.h"
 #include "types/GMemoryHeap.h"
 #include "types/Struct_140d41ae0.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d76e90_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d76e90_v11 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d76e90_v11) == 0x18, "Struct_140d76e90_v11 layout");
-}
-
-namespace {
-// Struct_140d76e90_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d76e90_v14 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d76e90_v14) == 0x18, "Struct_140d76e90_v14 layout");
-}
 
 struct Obj;
 
@@ -68,11 +49,11 @@ extern "C" Struct_140d41ae0* sub_140d76e90(Struct_140d41ae0* self, char flags) {
     }
     char refFlags = self->ownershipFlags;
     if (!(refFlags & 2)) {
-        Struct_140d76e90_v11* unk00 = (Struct_140d76e90_v11*)self->function;
+        GRefCountBaseGC_323* unk00 = (GRefCountBaseGC_323*)self->function;
         if (unk00) {
-            int unk10 = unk00->refCount;
+            int unk10 = unk00->RefCount;
             if (unk10 & 0x3ffffff) {
-                unk00->refCount = unk10 - 1;
+                unk00->RefCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk00);
             }
         }
@@ -80,11 +61,11 @@ extern "C" Struct_140d41ae0* sub_140d76e90(Struct_140d41ae0* self, char flags) {
     refFlags = self->ownershipFlags;
     self->function = 0;
     if (!(refFlags & 1)) {
-        Struct_140d76e90_v14* unk08 = (Struct_140d76e90_v14*)self->localFrame;
+        GRefCountBaseGC_323* unk08 = (GRefCountBaseGC_323*)self->localFrame;
         if (unk08) {
-            int unk10 = unk08->refCount;
+            int unk10 = unk08->RefCount;
             if (unk10 & 0x3ffffff) {
-                unk08->refCount = unk10 - 1;
+                unk08->RefCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk08);
             }
         }

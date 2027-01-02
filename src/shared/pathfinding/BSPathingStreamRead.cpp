@@ -2,6 +2,7 @@
 // Layout: types/BSPathingStreamRead.h
 #include "array_element.h"
 #include "types/IBSTCreator.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/Struct_1411c6f70.h"
 #include "types/BSPathingCell.h"
@@ -25,17 +26,6 @@ struct Struct_14079af60_rec {
     unsigned char unk3C[0x4];           // 3C  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14079af60_rec) == 0x40, "Struct_14079af60_rec layout");
-}
-
-
-namespace {
-// Struct_1411eb1f0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411eb1f0_elem {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411eb1f0_elem) == 0x10, "Struct_1411eb1f0_elem layout");
 }
 
 
@@ -181,7 +171,7 @@ char BSPathingStreamRead::sub_1411eb1f0(Struct_1411c6f70* scrapArr__p) {
             unsigned refs = arr->count;  // src: GUESS (medium) number of elements to release
             if (refs) {
                 do {
-                    Struct_1411eb1f0_elem* elem = (Struct_1411eb1f0_elem*)*ptrs;  // src: GUESS (medium) refcounted element
+                    CountedObject* elem = (CountedObject*)*ptrs;  // src: GUESS (medium) refcounted element
                     if (elem && _InterlockedExchangeAdd((volatile long*)&elem->refCount, -1) == 1)
                         ((PolymorphicObject*)elem)->DeletingDtor(1);
                     ++ptrs;

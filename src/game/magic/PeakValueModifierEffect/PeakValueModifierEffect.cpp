@@ -2,6 +2,7 @@
 // Layout: types/PeakValueModifierEffect.h
 #include "mem_context.h"
 #include "types/EffectSetting.h"
+#include "types/_nested.h"
 #include "types/MagicItem.h"
 #include "types/Actor.h"
 #include "types/ValueModifierEffect.h"
@@ -15,15 +16,6 @@
 #include "types/Effect.h"
 #include "types/MemoryManager.h"
 #include "new_object.h"
-
-namespace {
-// Struct_1405d9ec0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d9ec0_node {
-    void* activeEffect;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d9ec0_node) == 0x10, "Struct_1405d9ec0_node layout");
-}
 
 namespace {
 // Struct_1405da260_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -93,19 +85,19 @@ long long PeakValueModifierEffect::ClearTargetImpl_1405d9ec0() {
     MagicTarget* target = this->target;
     if (target) {
         // walk the target's effect list and unlink this from any RTTI-matched entry
-        Struct_1405d9ec0_node* node = (Struct_1405d9ec0_node*)target->GetActiveEffectList();  // src: GUESS (low)
+        clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)target->GetActiveEffectList();  // src: GUESS (low)
         PeakValueModifierEffect* matched;  // src: GUESS (low)
         do {
-            if (!node || !node->activeEffect)
+            if (!node || !node->item)
                 break;
-            matched = (PeakValueModifierEffect*)RTDynamicCast_a97da(node->activeEffect, 0, ActiveEffect_TypeDescriptor, PeakValueModifierEffect_TypeDescriptor, 0);  // src: GUESS (low)
+            matched = (PeakValueModifierEffect*)RTDynamicCast_a97da(node->item, 0, ActiveEffect_TypeDescriptor, PeakValueModifierEffect_TypeDescriptor, 0);  // src: GUESS (low)
             if (matched) {
                 if ((char*)matched->next == (char*)this)
                     matched->next = this->next;
                 else
                     matched = 0;
             }
-            node = (Struct_1405d9ec0_node*)node->next;
+            node = node->next;
         } while (!matched);
     }
     return ValueModifierEffect_ClearTargetImpl(this);

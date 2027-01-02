@@ -5,20 +5,18 @@
 // what the client had, the client copies the command's arrays and tells its listeners; they always hear of the new state.
 #include <emmintrin.h>
 #include "havok_object.h"
+#include "types/_nested.h"
+#include "types/hkbVariableValueSet.h"
+#include "types/hkbStateMachineInternalState.h"
+#include "types/hkbStateMachineActiveTransitionInfo.h"
+#include "types/hkbNodeInternalStateInfo.h"
+#include "types/hkbBehaviorGraphData.h"
 #include "havok_stack_memory.h"
 #include "havok_map.h"
 #include "global_names.h"  // global names
 
 namespace {
 // Member names src: HAVOK_SDK (names only; the layouts are what this function reads)
-struct Struct_141106100_variableValues {  // hkbVariableValueSet
-    unsigned char unk00[0x10];          // 00 hkReferencedObject
-    int* wordVariableValues;            // 10
-    int numWordVariableValues;          // 18
-    int wordCapacity;                   // 1C
-    __m128* quadVariableValues;         // 20
-};
-static_assert(offsetof(Struct_141106100_variableValues, quadVariableValues) == 0x20, "Struct_141106100_variableValues layout");
 
 struct Struct_141106100_variableInfo {  // hkbVariableInfo
     short role;                         // 00
@@ -28,42 +26,16 @@ struct Struct_141106100_variableInfo {  // hkbVariableInfo
 };
 static_assert(sizeof(Struct_141106100_variableInfo) == 6, "Struct_141106100_variableInfo layout");
 
-struct Struct_141106100_graphData {  // hkbBehaviorGraphData
-    unsigned char unk00[0x20];                     // 00
-    Struct_141106100_variableInfo* variableInfos;  // 20
-};
-static_assert(offsetof(Struct_141106100_graphData, variableInfos) == 0x20, "Struct_141106100_graphData layout");
 
-struct Struct_141106100_transition {  // hkbStateMachineActiveTransitionInfo
-    unsigned char unk00[0x1C];          // 00
-    int fromStateId;                    // 1C
-    int toStateId;                      // 20
-    unsigned char unk24[0x4];           // 24
-};
-static_assert(sizeof(Struct_141106100_transition) == 0x28, "Struct_141106100_transition layout");
 
-struct Struct_141106100_stateMachineState {  // hkbStateMachineInternalState
-    unsigned char unk00[0x10];                       // 00
-    Struct_141106100_transition* activeTransitions;  // 10
-    int numActiveTransitions;                        // 18
-    unsigned char unk1C[0x3C];                       // 1C
-    int currentStateId;                              // 58
-};
-static_assert(offsetof(Struct_141106100_stateMachineState, currentStateId) == 0x58, "Struct_141106100_stateMachineState layout");
 
-struct Struct_141106100_nodeInfo {  // hkbNodeInternalStateInfo
-    unsigned char unk00[0x68];                          // 00 sync info
-    Struct_141106100_stateMachineState* internalState;  // 68 hkRefPtr<hkReferencedObject>
-    short nodeId;                                       // 70
-};
-static_assert(offsetof(Struct_141106100_nodeInfo, nodeId) == 0x70, "Struct_141106100_nodeInfo layout");
 
 struct Struct_141106100_graphState {  // hkbBehaviorGraphInternalState
     unsigned char unk00[0x10];                           // 00 hkReferencedObject
-    Struct_141106100_nodeInfo** nodeInternalStateInfos;  // 10
+    hkbNodeInternalStateInfo** nodeInternalStateInfos;  // 10
     int numNodeInternalStateInfos;                       // 18
     int nodeCapacity;                                    // 1C
-    Struct_141106100_variableValues* variableValueSet;   // 20
+    hkbVariableValueSet* variableValueSet;   // 20
 };
 static_assert(offsetof(Struct_141106100_graphState, variableValueSet) == 0x20, "Struct_141106100_graphState layout");
 
@@ -74,27 +46,15 @@ struct Struct_141106100_auxiliaryInfo {  // hkbAuxiliaryNodeInfo
 };
 static_assert(offsetof(Struct_141106100_auxiliaryInfo, numSelfTransitionNames) == 0x28, "Struct_141106100_auxiliaryInfo layout");
 
-struct Struct_141106100_shortArray {  // hkArray<hkInt16>
-    short* data;                        // 00
-    int size;                           // 08
-    int capacityAndFlags;               // 0C
-};
-static_assert(sizeof(Struct_141106100_shortArray) == 0x10, "Struct_141106100_shortArray layout");
 
-struct Struct_141106100_infoArray {  // hkArray<hkRefPtr<hkbAuxiliaryNodeInfo>>
-    Struct_141106100_auxiliaryInfo** data;  // 00
-    int size;                               // 08
-    int capacityAndFlags;                   // 0C
-};
-static_assert(sizeof(Struct_141106100_infoArray) == 0x10, "Struct_141106100_infoArray layout");
 
 struct Struct_141106100_character {  // hkbClientCharacterState
     unsigned char unk00[0x40];                           // 00
-    Struct_141106100_infoArray auxiliaryInfo;            // 40
-    Struct_141106100_shortArray activeEventIds;          // 50
-    Struct_141106100_shortArray activeVariableIds;       // 60
+    clib::hkArray auxiliaryInfo;            // 40
+    clib::hkArray activeEventIds;          // 50
+    clib::hkArray activeVariableIds;       // 60
     unsigned char unk70[0x20];                           // 70
-    Struct_141106100_graphData* behaviorData;            // 90
+    hkbBehaviorGraphData* behaviorData;            // 90
     Struct_141106100_graphState* behaviorInternalState;  // 98 hkRefPtr
     void* nodeIdToInternalStateMap;                      // A0
 };
@@ -104,9 +64,9 @@ struct Struct_141106100_command {  // hkbBehaviorGraphInternalStateInfo
     unsigned char unk00[0x10];                      // 00 hkReferencedObject
     unsigned long long characterId;                 // 10
     Struct_141106100_graphState* internalState;     // 18 hkRefPtr
-    Struct_141106100_infoArray auxiliaryNodeInfo;   // 20
-    Struct_141106100_shortArray activeEventIds;     // 30
-    Struct_141106100_shortArray activeVariableIds;  // 40
+    clib::hkArray auxiliaryNodeInfo;   // 20
+    clib::hkArray activeEventIds;     // 30
+    clib::hkArray activeVariableIds;  // 40
 };
 static_assert(offsetof(Struct_141106100_command, activeVariableIds) == 0x40, "Struct_141106100_command layout");
 
@@ -152,12 +112,6 @@ struct Struct_141106100_builtinTypes {  // the registry of built-in types
     virtual Struct_141106100_classRegistry* getVtableClassRegistry();  // 28
 };
 
-struct Struct_141106100_intArray {  // hkLocalArray<int>
-    int* data;                          // 00
-    int size;                           // 08
-    int capacityAndFlags;               // 0C
-};
-static_assert(sizeof(Struct_141106100_intArray) == 0x10, "Struct_141106100_intArray layout");
 
 typedef Struct_141106100_character Character;
 typedef Struct_141106100_command Command;
@@ -209,40 +163,40 @@ __forceinline void Assign(T*& member, T* value) {
 // Tells the listeners of every variable that changed between the two states.
 __forceinline void ReportChangedVariables(Client* client, Character* character, const Command* command, const GraphState* oldState,
                                           const GraphState* newState) {
-    const Struct_141106100_variableValues* oldValues = oldState->variableValueSet;
-    const Struct_141106100_variableValues* newValues = newState->variableValueSet;
-    const int count = oldValues->numWordVariableValues;
-    Struct_141106100_intArray changed;
+    const hkbVariableValueSet* oldValues = oldState->variableValueSet;
+    const hkbVariableValueSet* newValues = newState->variableValueSet;
+    const int count = oldValues->wordVariableValues.size;
+    clib::hkArray changed;
     changed.data = nullptr;
     changed.size = 0;
     changed.capacityAndFlags = havok::kArrayDontFree;
     const int stackBytes = havok::RoundUp(count * (int)sizeof(int), 128);
-    changed.data = count ? (int*)havok::StackAlloc(stackBytes) : nullptr;
+    changed.data = (void *)(count ? (int*)havok::StackAlloc(stackBytes) : nullptr);
     changed.capacityAndFlags = count | havok::kArrayDontFree;
-    int* const stackBlock = changed.data;
+    int* const stackBlock = (int *const)changed.data;
 
     for (int i = 0; i < count; ++i) {
-        const unsigned char type = character->behaviorData->variableInfos[i].type;
-        bool differs = type <= 4 && oldValues->wordVariableValues[i] != newValues->wordVariableValues[i];
+        const unsigned char type = ((Struct_141106100_variableInfo *)character->behaviorData->variableInfos.data)[i].type;
+        bool differs = type <= 4 && ((int *const)oldValues->wordVariableValues.data)[i] != ((int *const)newValues->wordVariableValues.data)[i];
         if (!differs && (unsigned char)(type - 6) <= 2) {
-            const __m128 delta = _mm_sub_ps(oldValues->quadVariableValues[oldValues->wordVariableValues[i]],
-                                            newValues->quadVariableValues[newValues->wordVariableValues[i]]);
+            const __m128 delta = _mm_sub_ps(((__m128 *const)oldValues->quadVariableValues.data)[((int *const)oldValues->wordVariableValues.data)[i]],
+                                            ((__m128 *const)newValues->quadVariableValues.data)[((int *const)newValues->wordVariableValues.data)[i]]);
             const __m128 size = _mm_and_ps(delta, _mm_castsi128_ps(_mm_set1_epi32(0x7FFFFFFF)));
             differs = (_mm_movemask_ps(_mm_cmple_ps(size, _mm_set1_ps(kVectorTolerance))) & 0xF) != 0xF;
         }
         if (differs) {
             havok::ReserveOneMore<(int)sizeof(int)>(changed);
-            changed.data[changed.size] = i;
+            ((int *)changed.data)[changed.size] = i;
             ++changed.size;
         }
     }
 
     for (int l = 0; l < client->numListeners; ++l)
         for (int k = 0; k < changed.size; ++k)
-            client->listeners[l]->variableChanged(client, command->characterId, changed.data[k]);
+            client->listeners[l]->variableChanged(client, command->characterId, ((int *)changed.data)[k]);
 
     // ~hkLocalArray, then ~hkArray
-    if (stackBlock == changed.data)
+    if (stackBlock == (int *)changed.data)
         changed.size = 0;
     havok::StackFree(stackBlock, stackBytes);
     changed.size = 0;
@@ -256,12 +210,12 @@ __forceinline bool NodesDiffer(const GraphState* oldState, const GraphState* new
         return true;
     bool changed = false;
     for (int i = 0; i < oldState->numNodeInternalStateInfos; ++i) {
-        const Struct_141106100_nodeInfo* newNode = newState->nodeInternalStateInfos[i];
-        const Struct_141106100_nodeInfo* oldNode = oldState->nodeInternalStateInfos[i];
+        const hkbNodeInternalStateInfo* newNode = newState->nodeInternalStateInfos[i];
+        const hkbNodeInternalStateInfo* oldNode = oldState->nodeInternalStateInfos[i];
         if (oldNode->nodeId != newNode->nodeId)
             return true;
-        const Struct_141106100_stateMachineState* oldMachine = oldNode->internalState;
-        const Struct_141106100_stateMachineState* newMachine = newNode->internalState;
+        const hkbStateMachineInternalState* oldMachine = (const hkbStateMachineInternalState *)oldNode->internalState;
+        const hkbStateMachineInternalState* newMachine = (const hkbStateMachineInternalState *)newNode->internalState;
         if (!oldMachine) {
             if (newMachine)
                 return true;
@@ -273,12 +227,12 @@ __forceinline bool NodesDiffer(const GraphState* oldState, const GraphState* new
             continue;
         if (oldMachine->currentStateId != newMachine->currentStateId)
             return true;
-        const int transitions = oldMachine->numActiveTransitions;
-        if (transitions != newMachine->numActiveTransitions)
+        const int transitions = oldMachine->activeTransitions.size;
+        if (transitions != newMachine->activeTransitions.size)
             return true;
         for (int k = 0; k < transitions; ++k) {
-            const Struct_141106100_transition& oldTransition = oldMachine->activeTransitions[k];
-            const Struct_141106100_transition& newTransition = newMachine->activeTransitions[k];
+            const hkbStateMachineActiveTransitionInfo& oldTransition = ((hkbStateMachineActiveTransitionInfo *const)oldMachine->activeTransitions.data)[k];
+            const hkbStateMachineActiveTransitionInfo& newTransition = ((hkbStateMachineActiveTransitionInfo *const)newMachine->activeTransitions.data)[k];
             if (oldTransition.toStateId != newTransition.toStateId || oldTransition.fromStateId != newTransition.fromStateId) {
                 changed = true;
                 break;
@@ -291,8 +245,8 @@ __forceinline bool NodesDiffer(const GraphState* oldState, const GraphState* new
 // Whether the self transition names of an auxiliary info differ; only asked when both have as many infos.
 __forceinline bool NamesDiffer(const Character* character, const Command* command) {
     for (int i = 0; i < character->auxiliaryInfo.size; ++i) {
-        const Struct_141106100_auxiliaryInfo* ours = character->auxiliaryInfo.data[i];
-        const Struct_141106100_auxiliaryInfo* theirs = command->auxiliaryNodeInfo.data[i];
+        const Struct_141106100_auxiliaryInfo* ours = ((Struct_141106100_auxiliaryInfo **const)character->auxiliaryInfo.data)[i];
+        const Struct_141106100_auxiliaryInfo* theirs = ((Struct_141106100_auxiliaryInfo **const)command->auxiliaryNodeInfo.data)[i];
         if (ours->numSelfTransitionNames != theirs->numSelfTransitionNames)
             return true;
         for (int k = 0; k < ours->numSelfTransitionNames; ++k) {
@@ -306,39 +260,39 @@ __forceinline bool NamesDiffer(const Character* character, const Command* comman
 }
 
 // hkArray<hkInt16> = other (the old block is freed, not reallocated)
-__forceinline void CopyShorts(Struct_141106100_shortArray& to, const Struct_141106100_shortArray& from) {
+__forceinline void CopyShorts(clib::hkArray& to, const clib::hkArray& from) {
     const int capacity = to.capacityAndFlags & havok::kArrayCapacityMask;
     if (capacity < from.size) {
         if (to.capacityAndFlags >= 0)
             havok::ContainerHeap()->bufFree(to.data, capacity * 2);
         int bytes = 2 * from.size;
-        to.data = (short*)havok::ContainerHeap()->bufAlloc(&bytes);
+        to.data = (void *)(short*)havok::ContainerHeap()->bufAlloc(&bytes);
         to.capacityAndFlags = bytes / 2;
     }
     const int count = from.size;
     to.size = count;
     for (int i = 0; i < count; ++i)
-        to.data[i] = from.data[i];
+        ((short *)to.data)[i] = ((short *const)from.data)[i];
 }
 
 // hkArray<hkRefPtr<hkbAuxiliaryNodeInfo>> = other
-__forceinline void CopyInfos(Struct_141106100_infoArray& to, const Struct_141106100_infoArray& from) {
+__forceinline void CopyInfos(clib::hkArray& to, const clib::hkArray& from) {
     const int oldSize = to.size;
     const int newSize = from.size;
     const int common = newSize > oldSize ? oldSize : newSize;
     const int capacity = to.capacityAndFlags & havok::kArrayCapacityMask;
     if (capacity < newSize)
         hkArrayUtil_reserve(havok::ContainerHeap(), &to, newSize < 2 * capacity ? 2 * capacity : newSize, 8);
-    Struct_141106100_auxiliaryInfo** extra = to.data + newSize;
+    Struct_141106100_auxiliaryInfo** extra = (Struct_141106100_auxiliaryInfo **)to.data + newSize;
     for (long long i = oldSize - newSize - 1; i >= 0; --i) {
         if (extra[i])
             hkReferencedObject_RemoveReference(extra[i]);
         extra[i] = nullptr;
     }
     for (int i = 0; i < common; ++i)
-        Assign(to.data[i], from.data[i]);
-    Struct_141106100_auxiliaryInfo* const* source = from.data + common;
-    Struct_141106100_auxiliaryInfo** target = to.data + common;
+        Assign(((Struct_141106100_auxiliaryInfo **)to.data)[i], ((Struct_141106100_auxiliaryInfo **const)from.data)[i]);
+    Struct_141106100_auxiliaryInfo* const* source = (Struct_141106100_auxiliaryInfo **const)from.data + common;
+    Struct_141106100_auxiliaryInfo** target = (Struct_141106100_auxiliaryInfo **)to.data + common;
     for (long long n = newSize - common; n > 0; --n, ++source, ++target) {
         if (*source)
             hkReferencedObject_AddReference(*source);
@@ -369,7 +323,7 @@ extern "C" void sub_141106100(Client* client /* src: GUESS (high) */, const Comm
     if (newState) {
         const int count = newState->numNodeInternalStateInfos;
         for (int i = 0; i < count; ++i) {
-            const Struct_141106100_nodeInfo* node = newState->nodeInternalStateInfos[i];
+            const hkbNodeInternalStateInfo* node = newState->nodeInternalStateInfos[i];
             hkMapBase_insert_a6a60(character->nodeIdToInternalStateMap, havok::ContainerHeap(), (unsigned long long)(long long)node->nodeId,
                                    (unsigned long long)node->internalState);
         }

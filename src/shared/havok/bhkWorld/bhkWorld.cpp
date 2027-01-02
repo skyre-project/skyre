@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/bhkWorld__bhkConstraintProjector.h"
+#include "engine_views.h"
 #include "types/hkpLinkedCollidable.h"
 #include "types/bhkPhantom.h"
 #include "types/bhkWorldObject.h"
@@ -77,16 +78,6 @@ struct Struct_141048b60_M5_d {
 static_assert(sizeof(Struct_141048b60_M5_d) == 0x10, "Struct_141048b60_M5_d layout");
 }
 
-namespace {
-// Struct_141048e80_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141048e80_ref {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141048e80_ref) == 0x10, "Struct_141048e80_ref layout");
-}
-
 
 
 namespace {
@@ -115,10 +106,6 @@ struct Struct_141048e80_entry {
 static_assert(sizeof(Struct_141048e80_entry) == 0x8, "Struct_141048e80_entry layout");
 }
 
-namespace {
-struct Struct_14104e760_live;
-}
-
 // Opaque_14104e8e0_entry2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14104e8e0_entry2;
 
@@ -126,19 +113,10 @@ struct Opaque_14104e8e0_entry2;
 struct Opaque_14104eca0_arg;
 
 namespace {
-// Struct_14104e760_live: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14104e760_live {
-    unsigned char _pad_0[0x10];
-    long long world;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14104e760_live) == 0x18, "Struct_14104e760_live layout");
-}
-
-namespace {
 // Struct_14104e760_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104e760_slot {
     unsigned char _pad_0[0x20];
-    Struct_14104e760_live* pendingAction;  // 20  src: GUESS (medium)
+    hkpAction* pendingAction;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104e760_slot) == 0x28, "Struct_14104e760_slot layout");
 }
@@ -521,14 +499,6 @@ struct Opaque_14104cdf0_handler;
 extern "C" void* DAT_1420d16d0;
 extern "C" void* DAT_1420d1720;
 namespace {
-// Struct_14104a040_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14104a040_v11 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14104a040_v11) == 0xC, "Struct_14104a040_v11 layout");
-}
-namespace {
 // Struct_14104a040_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14104a040_a2 {
     unsigned char _pad_0[0x20];
@@ -755,9 +725,9 @@ void bhkWorld::Destruct() {
             if (refCount) {
                 u64 remaining = refCount;  // src: GUESS (low)
                 do {
-                    Struct_141048e80_ref* ref = (Struct_141048e80_ref*)*refData;  // src: GUESS (medium)
-                    if (ref && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
-                        ((NiRefObject*)ref)->DeleteThis();
+                    NiRefObject* ref = (NiRefObject*)*refData;  // src: GUESS (medium)
+                    if (ref && _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
+                        ref->DeleteThis();
                     ++refData;
                 } while (--remaining);
             }
@@ -985,8 +955,8 @@ __int64 bhkWorld::Teardown() {
             if (count) {
                 do {
                     Struct_14104e760_slot* slot = (Struct_14104e760_slot*)(&((unsigned long long*)self)[(unsigned long long)i]);  // src: GUESS (medium)
-                    Struct_14104e760_live* obj = slot->pendingAction;  // src: GUESS (medium)
-                    Struct_14104e760_live* live = obj;  // src: GUESS (low)
+                    hkpAction* obj = slot->pendingAction;  // src: GUESS (medium)
+                    hkpAction* live = obj;  // src: GUESS (low)
                     if (obj && obj->world) {
                         hkpWorld_removeAction((char*)ctx, obj);
                         live = slot->pendingAction;
@@ -1427,7 +1397,7 @@ void bhkWorld::AddAction(void* a2__p) {
             hkpWorld_addAction(hkWorld, (long long*)actionObj);
         }
         if (actionObj) {
-            Struct_14104a040_v11* actionUpdater = (Struct_14104a040_v11*)actionObj->actionUpdater;
+            CountedObject* actionUpdater = (CountedObject*)actionObj->actionUpdater;
             if (actionUpdater) {
                 clib::BSTArray<void *>* arr = &self_->updatingActions;  // src: GUESS (confidence: low) (read off the code: member bhkWorld)
                 AllocFunctor fn(((char*)arr));

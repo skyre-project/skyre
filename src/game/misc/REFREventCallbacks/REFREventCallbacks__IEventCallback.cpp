@@ -1,6 +1,8 @@
 // REFREventCallbacks__IEventCallback: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/REFREventCallbacks__IEventCallback.h
 #include "types/SaveStorageWrapper.h"
+#include "msvc_std.h"
+#include "engine_views.h"
 #include "types/REFREventCallbacks__IEventCallback.h"
 #include "global_names.h"  // global names
 #include "polymorphic_object.h"
@@ -20,24 +22,8 @@ static_assert(sizeof(Struct_1402fe870_result) == 0x8, "Struct_1402fe870_result l
 extern "C" int Stream_WriteStringWithLength(void* a, const char* b, bool c);  // 1402fedf0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141829a40[];
-namespace {
-// Struct_1402fe8a0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402fe8a0_oldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1402fe8a0_oldRef) == 0x10, "Struct_1402fe8a0_oldRef layout");
-}
 // Opaque_1402fe8a0_source: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402fe8a0_source;
-namespace {
-// Struct_1402fe8a0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402fe8a0_slot {
-    void* ptr;  // 00  // src: FO4_PDB (confidence: medium) (BSTSmartPointer<REFREventCallbacks::IEventCallback,BSTSmartPointerIntrusiveRefCount>::pPtr)
-};
-static_assert(sizeof(Struct_1402fe8a0_slot) == 0x8, "Struct_1402fe8a0_slot layout");
-}
 extern "C" void* InputEvent_QUserEvent_7eed0(void);
 extern "C" unsigned int BSScript_ReadLengthPrefixedString(void* store, void* out, bool wide);
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
@@ -74,12 +60,12 @@ REFREventCallbacks__IEventCallback* REFREventCallbacks__IEventCallback::Destruct
 // static
 bool REFREventCallbacks__IEventCallback::LoadAndCreate(BSMemStorage* self /* src: GUESS (low) */, void* slot__p) {
     SKD_FN(1402fe8a0);
-    Struct_1402fe8a0_slot* slot /* src: GUESS (medium) */ = (Struct_1402fe8a0_slot*)slot__p;
+    msvc::String* slot /* src: GUESS (medium) */ = (msvc::String*)slot__p;
     StrGuard nameGuard;  // src: GUESS (medium) releases the name string on exit
     void* match = 0;  // src: GUESS (medium) entry whose name matched
-    Struct_1402fe8a0_oldRef* oldRef = (Struct_1402fe8a0_oldRef*)slot->ptr;  // src: GUESS (medium) previous refcounted object in the slot
+    CountedObject* oldRef = (CountedObject*)slot->heapChars;  // src: GUESS (medium) previous refcounted object in the slot
     if (oldRef) {
-        slot->ptr = 0;
+        slot->heapChars = 0;
         // drop the slot's reference; the last holder destroys the object
         if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
@@ -102,10 +88,10 @@ bool REFREventCallbacks__IEventCallback::LoadAndCreate(BSMemStorage* self /* src
         ok = match != 0;
         if (match) {
             (*(void (**)(void*, void**))((*(char**)match) + 8))(match, (void**)slot);
-            if (slot->ptr)
-                ok = ((REFREventCallbacks__IEventCallback*)slot->ptr)->Load(self);
+            if (slot->heapChars)
+                ok = ((REFREventCallbacks__IEventCallback*)slot->heapChars)->Load(self);
         }
     }
-    bool r = ok && slot->ptr != 0;  // src: GUESS (low) combined result
+    bool r = ok && slot->heapChars != 0;  // src: GUESS (low) combined result
     return r;
 }

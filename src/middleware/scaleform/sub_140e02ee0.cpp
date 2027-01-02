@@ -5,19 +5,6 @@
 #include "types/GFxFilterDesc.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
-namespace {
-// Struct_140e02ee0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e02ee0_a2 {
-    unsigned char _pad_0[0xC];
-    float blurX;                        // 0C  src: GUESS (medium)
-    float blurY;                        // 10  src: GUESS (medium)
-    unsigned char _pad_14[0xC];
-    int color;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-    float strength;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e02ee0_a2) == 0x2C, "Struct_140e02ee0_a2 layout");
-}
 extern "C" float crt_cosf(float);  // 1415a98e8
 extern "C" float crt_sinf(float);  // 1415a98ee
 
@@ -32,25 +19,25 @@ extern "C" char sub_140e02ee0(GFxTextFilter* self, GFxFilterDesc* filter) {
     unsigned char flags = (unsigned char)(char)filter->Flags;
     unsigned char al = flags & 0xF;
     if (al == 1) {
-        *(char*)&self->BlurX = (char)clamp_q16(((Struct_140e02ee0_a2*)filter)->blurX);
-        *(char*)&self->BlurY = (char)clamp_q16(((Struct_140e02ee0_a2*)filter)->blurY);
-        float distanceTwips = ((Struct_140e02ee0_a2*)filter)->strength * 16.0f + 0.5f;
+        *(char*)&self->BlurX = (char)clamp_q16(filter->Blur.BlurX);
+        *(char*)&self->BlurY = (char)clamp_q16(filter->Blur.BlurY);
+        float distanceTwips = filter->Blur.Strength * 16.0f + 0.5f;
         long long i10 = distanceTwips;
         *(char*)&self->BlurStrength = (unsigned)i10 < 0xFF ? (char)i10 : (char)0xFF;
         return i10;
     } else if ((al & 0xFD) == 0) {
         if ((*(int*)&self->ShadowColor) == 0 || self->ShadowDistance == 0) {
             self->ShadowFlags = (char)(flags & 0xF0);
-            *(char*)&self->ShadowBlurX = (char)clamp_q16(((Struct_140e02ee0_a2*)filter)->blurX);
-            *(char*)&self->ShadowBlurY = (char)clamp_q16(((Struct_140e02ee0_a2*)filter)->blurY);
-            *(char*)&self->ShadowStrength = (char)clamp_q16(((Struct_140e02ee0_a2*)filter)->strength);
+            *(char*)&self->ShadowBlurX = (char)clamp_q16(filter->Blur.BlurX);
+            *(char*)&self->ShadowBlurY = (char)clamp_q16(filter->Blur.BlurY);
+            *(char*)&self->ShadowStrength = (char)clamp_q16(filter->Blur.Strength);
             self->ShadowAlpha = ((char*)filter)[0x23];
             short angle = filter->Angle;
             self->ShadowAngle = angle;
             short distance = filter->Distance;
             self->ShadowDistance = distance;
             *(int*)&self->ShadowOffsetX = 0;
-            (*(int*)&self->ShadowColor) = ((Struct_140e02ee0_a2*)filter)->color;
+            (*(int*)&self->ShadowColor) = filter->Blur.Color;
             float savedDistance = distance;
             float angleRadians = ((float)angle * 3.1415927f) / 1800.0f;
             self->ShadowOffsetX = (short)(int)(crt_cosf(angleRadians) * savedDistance);
@@ -59,7 +46,7 @@ extern "C" char sub_140e02ee0(GFxTextFilter* self, GFxFilterDesc* filter) {
             return r;
         }
         if (al == 2) {
-            int unk20 = ((Struct_140e02ee0_a2*)filter)->color;
+            int unk20 = filter->Blur.Color;
             (*(int*)&self->GlowColor) = unk20;
             unsigned char x = self->ShadowBlurY;
             unsigned char y = self->ShadowBlurX;

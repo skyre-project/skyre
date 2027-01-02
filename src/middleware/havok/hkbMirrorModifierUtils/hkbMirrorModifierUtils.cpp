@@ -1,6 +1,8 @@
 // hkbMirrorModifierUtils: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkbMirrorModifierUtils.h
 #include "types/hkbMirrorModifierUtils.h"
+#include "types/hkbMirrorModifier.h"
+#include "types/hkMemoryRouter.h"
 #include <cstddef>
 #include <cstdint>
 #include <emmintrin.h>
@@ -8,12 +10,6 @@
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
 namespace {
-// Struct_140b27e90_modifier: the mirror modifier fields this function reads; src: SHAPE (unk<offset>, class not known)
-struct Struct_140b27e90_modifier {
-    unsigned char _pad_0[0x50];
-    unsigned char isAdditive;  // 50  // src: GUESS (confidence: medium) (passed as the additive flag of the bone mirror)
-};
-static_assert(offsetof(Struct_140b27e90_modifier, isAdditive) == 0x50, "Struct_140b27e90_modifier layout");
 
 // Struct_140b27e90_tracks: the tracks header of the generator output; src: SHAPE (unk<offset>, class not known)
 struct Struct_140b27e90_tracks {
@@ -38,19 +34,6 @@ struct Struct_140b27e90_transform {
 };
 static_assert(sizeof(Struct_140b27e90_transform) == 0x30, "Struct_140b27e90_transform layout");
 
-// Struct_140b27e90_lifo: the per-thread scratch allocator as this function uses it; src: SHAPE (unk<offset>, class not known)
-struct Struct_140b27e90_lifo {
-    unsigned char _pad_0[0x10];
-    int slabSize;  // 10  // src: GUESS (confidence: medium) (larger requests go to the slow path)
-    unsigned char _pad_14[0x4];
-    char* cur;                          // 18  // src: GUESS (confidence: medium) (bumped on allocate, reset on free)
-    char* end;                          // 20  // src: GUESS (confidence: medium) (limit of the bump)
-    char* firstNonLifoEnd;              // 28  // src: GUESS (confidence: medium) (a free of this pointer takes the slow path)
-};
-static_assert(offsetof(Struct_140b27e90_lifo, slabSize) == 0x10, "Struct_140b27e90_lifo layout");
-static_assert(offsetof(Struct_140b27e90_lifo, cur) == 0x18, "Struct_140b27e90_lifo layout");
-static_assert(offsetof(Struct_140b27e90_lifo, end) == 0x20, "Struct_140b27e90_lifo layout");
-static_assert(offsetof(Struct_140b27e90_lifo, firstNonLifoEnd) == 0x28, "Struct_140b27e90_lifo layout");
 }
 extern "C" void hkbGeneratorOutput_FillMissingBones(void* output, const void* referencePose);
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* lifo, int size);
@@ -68,8 +51,8 @@ extern "C" __m128 DAT_1419ba680;
 extern "C" __m128 DAT_141864da0;
 // sign flip mask
 namespace {
-__forceinline Struct_140b27e90_lifo* ScratchAllocator() {
-    return (Struct_140b27e90_lifo*)import_TlsGetValue(hkMemoryRouter_s_memoryRouter);
+__forceinline hkMemoryRouter* ScratchAllocator() {
+    return (hkMemoryRouter*)import_TlsGetValue(hkMemoryRouter_s_memoryRouter);
 }
 
 __forceinline Struct_140b27e90_transform* TransformAt(Struct_140b27e90_tracks* tracks, short offset) {
@@ -127,7 +110,7 @@ __forceinline __m128 Reciprocal(__m128 x) {
 // static
 __int64 hkbMirrorModifierUtils::modifyInternal(void* modifier__p, void* skeleton /* src: GUESS (high) */, const void* referencePose /* src: GUESS (high) */, void* frame__p, void* output__p) {
     SKD_FN(140b27e90);
-    Struct_140b27e90_modifier* modifier /* src: GUESS (high) */ = (Struct_140b27e90_modifier*)modifier__p;
+    hkbMirrorModifier* modifier /* src: GUESS (high) */ = (hkbMirrorModifier*)modifier__p;
     Struct_140b27e90_transform* frame /* src: GUESS (medium) */ = (Struct_140b27e90_transform*)frame__p;
     Struct_140b27e90_tracks** output /* src: GUESS (high) */ = (Struct_140b27e90_tracks**)output__p;
     if ((*output)->numTracks > 2) {
@@ -135,14 +118,14 @@ __int64 hkbMirrorModifierUtils::modifyInternal(void* modifier__p, void* skeleton
         if (boneCount > 0) {
             hkbGeneratorOutput_FillMissingBones(output, referencePose);
 
-            Struct_140b27e90_lifo* lifo = ScratchAllocator();
-            char* scratch = lifo->cur;
+            hkMemoryRouter* lifo = ScratchAllocator();
+            char* scratch = (char *)lifo->stack.cur;
             const int scratchSize = (0x30 * boneCount + 0x7F) & ~0x7F;
             char* scratchEnd = scratch + scratchSize;
-            if (scratchSize > lifo->slabSize || scratchEnd > lifo->end)
+            if (scratchSize > lifo->stack.slabSize || scratchEnd > ((char *)lifo->stack.end))
                 scratch = (char*)hkLifoAllocator_allocateFromNewSlab(lifo, scratchSize);
             else
-                lifo->cur = scratchEnd;
+                lifo->stack.cur = (void *)scratchEnd;
 
             Struct_140b27e90_tracks* tracks = *output;
             hkString_memCpy(scratch, TransformAt(tracks, tracks->poseOffset), 0x30 * boneCount);
@@ -159,10 +142,10 @@ __int64 hkbMirrorModifierUtils::modifyInternal(void* modifier__p, void* skeleton
 
             lifo = ScratchAllocator();
             const int freeSize = (scratchSize + 0xF) & ~0xF;
-            if (scratchSize > lifo->slabSize || scratch + freeSize != lifo->cur || lifo->firstNonLifoEnd == scratch)
+            if (scratchSize > lifo->stack.slabSize || scratch + freeSize != (char *)lifo->stack.cur || (char *)lifo->stack.firstNonLifoEnd == scratch)
                 hkLifoAllocator_slowBlockFree(lifo, scratch, freeSize);
             else
-                lifo->cur = scratch;
+                lifo->stack.cur = (void *)scratch;
         }
     }
 

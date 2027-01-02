@@ -3,6 +3,9 @@
 // entries): switch to the last entry's state if its transition requests it, hand the next entry its predecessor's
 // state, release the consumed entries (sub_140aa2770) and compact the remainder to the front.
 #include "types/hkbContext.h"
+#include "types/hkbStateMachine__StateInfo.h"
+#include "types/hkbStateMachineActiveTransitionInfo.h"
+#include "types/hkbCharacter.h"
 #include "types/Struct_140af4600.h"
 #include "types/hkbStateMachine.h"
 #include <intrin.h>
@@ -10,25 +13,9 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140af7730_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140af7730_unk00 {
-    unsigned char _pad_0[0x58];
-    char* behaviorGraph;  // 58  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140af7730_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af7730_data_el {
     unsigned char transitionInfo[0x48];  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140af7730_x50: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140af7730_x50 {
-    unsigned char _pad_0[0x10];
-    char* transitions;  // 10  src: GUESS (medium)
 };
 }
 
@@ -52,22 +39,6 @@ namespace {
 // Struct_140af7730_x10_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af7730_x10_el {
     unsigned char transitionInfo[0x48];  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140af7730_id: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140af7730_id {
-    unsigned char _pad_0[0x58];
-    void* generator;  // 58  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140af7730_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140af7730_data {
-    unsigned char _pad_0[0x1C];
-    int fromStateId;  // 1C  src: GUESS (medium)
 };
 }
 
@@ -154,7 +125,7 @@ extern "C" void sub_140af37a0(char* a);
 
 extern "C" void sub_140af7730(hkbStateMachine* self, int idx, hkbContext* ctx) {
     if (idx < 0) return;
-    Struct_140af4600* graph = (Struct_140af4600*)((Struct_140af7730_unk00*)ctx->character)->behaviorGraph;
+    Struct_140af4600* graph = (Struct_140af4600*)ctx->character->behaviorGraph;
     Arr* arr = (Arr*)&self->activeTransitions;
     char* base = arr->data;
     long long k = idx;
@@ -185,7 +156,7 @@ extern "C" void sub_140af7730(hkbStateMachine* self, int idx, hkbContext* ctx) {
             if (rec[2] != -1) o = (hkbStateMachine*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140af7730_unkB0*)graph->unkB0)->machineMap, rec[2], 0);
             e = (Struct_140af7730_e*)&((Struct_140af7730_data_el*)o->wildcardTransitions->transitions.data)[(long long)rec[1]];
         } else {
-            e = (Struct_140af7730_e*)&((Struct_140af7730_x10_el*)(((Struct_140af7730_x50*)(*(char**)(*(char**)((char*)self->states.data + (long long)rec[0] * 8) + 0x50)))->transitions))[(long long)rec[1]];
+            e = (Struct_140af7730_e*)&((Struct_140af7730_x10_el*)(((hkbStateMachine__TransitionInfoArray*)(*(char**)(*(char**)((char*)self->states.data + (long long)rec[0] * 8) + 0x50)))->transitions.data))[(long long)rec[1]];
         }
         if ((e->transitionFlags & 0x10) != 0)
             hkbStateMachine_setStateInternal((char*)self, ent->toStateId, ent->keepPreviousState != 0, (void**)ctx, false);
@@ -195,8 +166,8 @@ extern "C" void sub_140af7730(hkbStateMachine* self, int idx, hkbContext* ctx) {
         long long ofs = (long long)(j + 1) * 0x28;
         void** obj = *(void***)(ofs + arr->data);
         typedef void (*VFn)(void*, void*);
-        ((VFn)(*(void***)obj)[0xe8 / 8])(obj, ((Struct_140af7730_id*)(((char**)self->states.data)[(long long)id]))->generator);
-        ((Struct_140af7730_data*)((char*)arr->data + ofs))->fromStateId = ent->toStateId;
+        ((VFn)(*(void***)obj)[0xe8 / 8])(obj, (void *)((hkbStateMachine__StateInfo*)(((char**)self->states.data)[(long long)id]))->generator);
+        ((hkbStateMachineActiveTransitionInfo*)((char*)arr->data + ofs))->fromStateId = ent->toStateId;
     }
     long long o2 = 0;
     if (-1 < j) {

@@ -2,6 +2,7 @@
 // Layout: types/MovementTweenerAgentNodeFollower.h
 #include "static_fixed_name.h"
 #include "types/MovementControllerAI.h"
+#include "engine_views.h"
 #include "types/ITweenerNodeFollowerSetup.h"
 #include "types/NiRefObject.h"
 #include "types/MovementTweenerAgent.h"
@@ -14,15 +15,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include "second_base.h"
-
-namespace {
-// Struct_1407ab530_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407ab530_base {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407ab530_base) == 0x10, "Struct_1407ab530_base layout");
-}
 
 extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p);  // 140ce3230
 extern "C" char DAT_141932378[];
@@ -111,7 +103,7 @@ __int64 MovementTweenerAgentNodeFollower::ResolveFormReference() {
         unsigned out;  // src: GUESS (medium)
         _InterlockedIncrement((volatile long*)&r->_refCount);
         this->actor = *((Actor*)r)->GetActorHandle(&out);
-        Struct_1407ab530_base* base = (Struct_1407ab530_base*)&static_cast<BSHandleRefObject&>(*r);  // src: GUESS (medium)
+        CountedObject* base = (CountedObject*)&static_cast<BSHandleRefObject&>(*r);  // src: GUESS (medium)
         long old = _InterlockedExchangeAdd((volatile long*)&base->refCount, -1);  // src: GUESS (medium)
         result = (unsigned)(old - 1);
         if (((unsigned)result & 0x3ff) == 0)

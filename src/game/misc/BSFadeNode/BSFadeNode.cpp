@@ -2,6 +2,7 @@
 // Layout: types/BSFadeNode.h
 #include "mem_context.h"
 #include "types/NiTimeController.h"
+#include "types/_nested.h"
 #include "types/NiCollisionObject.h"
 #include "types/NiObject.h"
 #include "types/MemoryManager.h"
@@ -91,15 +92,6 @@ struct Struct_140ef6820_p {
 static_assert(sizeof(Struct_140ef6820_p) == 0x10, "Struct_140ef6820_p layout");
 }
 
-namespace {
-// Struct_140ef6820_o: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ef6820_o {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x10];
-    void* skinPartition;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ef6820_o) == 0x20, "Struct_140ef6820_o layout");
-}
 extern "C" float* TESObjectREFR_GetBoundMax_ef0c0(float* out, BSFadeNode* obj);  // 1402ef0c0
 extern "C" void sub_1414e69c0(BSFadeNode* obj, float a2, float a3);
 extern "C" float DAT_1420d6778;
@@ -427,8 +419,6 @@ struct FadeNode_1414e6c10 {
     }
 };
 }
-// Opaque_1414e6e20_ownerObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414e6e20_ownerObj;
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 // 1414e5eb0
 namespace {
@@ -497,7 +487,7 @@ void BSFadeNode::EnableAllParts(const char* name /* src: GUESS (medium) */) {
         }
     } else {
         if (this->AsGeometry()) {
-            Struct_140ef6820_o* o = (Struct_140ef6820_o*)*(void**)&this->currentFade;  // src: GUESS (medium) attached object
+            BSDismemberSkinInstance* o = (BSDismemberSkinInstance*)*(void**)&this->currentFade;  // src: GUESS (medium) attached object
             if (o && o->skinPartition) {
                 bool found = false;  // src: GUESS (high)
                 for (Struct_140ef6820_p* p = (Struct_140ef6820_p*)(void**)((NiObject*)o)->GetRTTI(); p; p = p->parent) {  // src: GUESS (low) list iterator; class: GUESS (confidence: medium) (read, not recorded)
@@ -507,7 +497,7 @@ void BSFadeNode::EnableAllParts(const char* name /* src: GUESS (medium) */) {
                     }
                 }
                 BSDismemberSkinInstance* t = 0;  // src: GUESS (medium) skin instance owning the partitions
-                if (found) t = (BSDismemberSkinInstance*)o;
+                if (found) t = o;
                 if (t) {
                     t->visiblePartitions = false;
                     unsigned cnt = t->numPartitions;  // src: GUESS (medium) partition count
@@ -855,7 +845,7 @@ __int64 BSFadeNode::KillSDM() {
         if ((int)ret == 1)
             ret = ((__int64 (*)(void*))(*(NiAlphaProperty_vtbl**)(stateObj))->DeleteThis)(stateObj);
     }
-    Opaque_1414e6e20_ownerObj* ownerObj = (Opaque_1414e6e20_ownerObj*)BSFadeNode_pFadeNodeAnimName;  // src: GUESS (low)
+    clib::BSFixedString* ownerObj = (clib::BSFixedString*)BSFadeNode_pFadeNodeAnimName;  // src: GUESS (low)
     if (ownerObj) {
         BSFixedString_Release(ownerObj);
         ((void (*)(void*, int))operator_delete_sized)(ownerObj, 8);

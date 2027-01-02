@@ -4,10 +4,10 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/NiRotData.h"
+#include "types/NiRotKey.h"
 #include "types/NiRefObject.h"
 #include "types/NiObject.h"
 #include "global_names.h"  // global names
-struct Opaque_140f86940_keys;
 
 // Opaque_140f86ad0_keyBuf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f86ad0_keyBuf;
@@ -34,7 +34,7 @@ struct RefGuard {
 void** NiRotData::Destruct() {
     SKD_FN(140f86940);
     (*(void**)this) = NiRotData_vftable;
-    Opaque_140f86940_keys* keys = (Opaque_140f86940_keys*)(this->pkKeys);  // src: GUESS (low)
+    NiRotKey* keys = this->pkKeys;  // src: GUESS (low)
     if (keys) {
         int idx = this->type;  // src: GUESS (medium) table index from type field
         ((void (*)(void*))g_NiRotData_data[idx])(keys);

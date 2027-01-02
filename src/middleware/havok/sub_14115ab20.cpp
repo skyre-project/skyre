@@ -3,50 +3,8 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14115ab20_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14115ab20_c {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14115ab20_c) == 0x18, "Struct_14115ab20_c layout");
-}
-
-namespace {
-// Struct_14115ab20_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14115ab20_c2 {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14115ab20_c2) == 0x18, "Struct_14115ab20_c2 layout");
-}
-
-namespace {
-// Struct_14115ab20_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14115ab20_r {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14115ab20_r) == 0x20, "Struct_14115ab20_r layout");
-}
-
-namespace {
-// Struct_14115ab20_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14115ab20_v {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14115ab20_v) == 0x20, "Struct_14115ab20_v layout");
-}
+#include "types/hkMonitorStream.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419c09c0[];
@@ -73,13 +31,13 @@ struct Opaque_14115ab20_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_14115ab20_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14115ab20(AabbQuery* query /* src: GUESS (medium) */, Opaque_14115ab20_a2* box /* src: GUESS (medium) */, Opaque_14115ab20_a3* collector /* src: GUESS (medium) */) {
-    Struct_14115ab20_v* v = (Struct_14115ab20_v*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14115ab20_c* c = (Struct_14115ab20_c*)v->streamCursor;
-    if ((unsigned long long)c < v->streamEnd) {
-        c->timerName = "TtqueryAabb";
+    hkMonitorStream* v = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* c = (hkMonitorStream__TimerCommand*)v->end;
+    if ((unsigned long long)c < ((unsigned long long)v->capacityMinusPadding)) {
+        c->name = "TtqueryAabb";
         unsigned long long t = __rdtsc();
         c->timeStamp = t;
-        v->streamCursor = (unsigned long long)&c->nextCommand;
+        v->end = (char *)(unsigned long long)&c->next;
     }
     int n = 0x80;
     unsigned long long primitives = query->q20;
@@ -90,13 +48,13 @@ extern "C" void* sub_14115ab20(AabbQuery* query /* src: GUESS (medium) */, Opaqu
     __m128 boxLo = query->m30;
     __m128 boxExt = sub;
     hkKdTreeAabbQueryUtils_queryAabbInternal(root, (void*)primitives, &boxExt, &boxLo, box, n, 0, collector, 0, 0);
-    Struct_14115ab20_r* r = (Struct_14115ab20_r*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14115ab20_c2* c2 = (Struct_14115ab20_c2*)r->streamCursor;
-    if ((unsigned long long)c2 < r->streamEnd) {
-        c2->timerName = str_Et;
+    hkMonitorStream* r = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* c2 = (hkMonitorStream__TimerCommand*)r->end;
+    if ((unsigned long long)c2 < ((unsigned long long)r->capacityMinusPadding)) {
+        c2->name = (const char *)str_Et;
         unsigned long long t2 = __rdtsc();
         c2->timeStamp = t2;
-        r->streamCursor = (unsigned long long)&c2->nextCommand;
+        r->end = (char *)(unsigned long long)&c2->next;
     }
     return r;
 }

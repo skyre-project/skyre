@@ -1,15 +1,7 @@
 // name: BSTArray_RemoveAndFreeItem  // src: GUESS (confidence: medium) (shifts a pointer array to remove item, decrements count, frees item and its sub-object via sub_1415a)
 #include <intrin.h>
 #include "skd_ints.h"
-
-namespace {
-// Struct_1401e08e0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401e08e0_base {
-    unsigned char _pad_0[0x768];
-    int memContext;  // 768  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401e08e0_base) == 0x76C, "Struct_1401e08e0_base layout");
-}
+#include "tls_block.h"
 
 namespace {
 // Struct_1401e08e0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -37,8 +29,8 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void* sub_1401e08e0(Struct_1401e08e0_list* list /* src: GUESS (medium) */, Struct_1401e08e0_item* item /* src: GUESS (medium) */) {
     void* ret = (void*)__readgsqword(0x58);  // src: GUESS (medium)
     unsigned long long tlsIdx = _tls_index;  // src: GUESS (medium)
-    Struct_1401e08e0_base* base = (Struct_1401e08e0_base*)((char**)ret)[tlsIdx];  // src: GUESS (low)
-    int* tlsFlagSlot = &base->memContext;  // src: GUESS (medium)
+    ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)ret)[tlsIdx];  // src: GUESS (low)
+    int* tlsFlagSlot = (int*)&base->memContext;  // src: GUESS (medium)
     int savedFlag = *tlsFlagSlot;  // src: GUESS (medium)
     *tlsFlagSlot = 0x65;
     if (item) {

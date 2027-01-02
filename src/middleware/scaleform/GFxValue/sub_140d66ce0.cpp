@@ -4,20 +4,14 @@
 // id name table at 0x1420cd0b0), then applies the built-in properties (flag bits 0x348/0x349/0x34a/0xe8, the
 // scale9 rect (0x24, twips = value * 20.0) and the 0x25 mask/clip object).  Returns whether the id was handled.
 #include "types/GASValue.h"
+#include "types/GASStringNode.h"
+#include "types/GASEnvironment.h"
 #include "types/GFxASCharacter.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxSprite.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GASRectangleObject.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d66ce0_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d66ce0_self_b {
-    unsigned char _pad_0[0xF0];
-    char* globalContext;  // F0  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_DAT_1420cd0b0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -63,15 +57,6 @@ static_assert(sizeof(Struct_140d66ce0_h) == 0x60, "Struct_140d66ce0_h layout");
 }
 
 namespace {
-// Struct_140d66ce0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d66ce0_node {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d66ce0_node) == 0x14, "Struct_140d66ce0_node layout");
-}
-
-namespace {
 // Struct_140d66ce0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d66ce0_obj {
     unsigned char _pad_0[0x98];
@@ -82,14 +67,6 @@ static_assert(sizeof(Struct_140d66ce0_obj) == 0xA0, "Struct_140d66ce0_obj layout
 
 // GASRectangleObject in sub_140d66ce0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
-namespace {
-// Struct_140d66ce0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d66ce0_v8 {
-    unsigned char _pad_0[0xF0];
-    Struct_140d66ce0_unkF0* globalContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d66ce0_v8) == 0xF8, "Struct_140d66ce0_v8 layout");
-}
 extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, unsigned long long len, unsigned flags);  // 140d09b20
 extern "C" unsigned char GASObject_InvokeWatchpoint(char* self, char* environment, void* prop, void* newVal, void* resultVal);  // 140d135f0
@@ -114,7 +91,7 @@ extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, un
     GASValue_ctor_0b700((char*)newVal, (char*)val);
     typedef char* (*GetRoot)(char*);
     GetRoot getRoot = (GetRoot)(*(void***)self)[0xe0 / 8];
-    Struct_140d66ce0_v8* environment = (Struct_140d66ce0_v8*)getRoot((char*)self);
+    GASEnvironment* environment = (GASEnvironment*)getRoot((char*)self);
     if (id > 0x15 && environment) {
         Struct_140d66ce0_h* h = (Struct_140d66ce0_h*)self->ASMovieClipObj;
         if (h && h->watchpoints) {
@@ -125,10 +102,10 @@ extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, un
             do
                 ++len;
             while (name[len]);
-            Struct_140d66ce0_node* node = (Struct_140d66ce0_node*)GASStringManager_CreateConstStringNode(environment->globalContext->unk4F8, name, len, 0);
-            ++node->refCount;
+            GASStringNode* node = (GASStringNode*)GASStringManager_CreateConstStringNode(((Struct_140d66ce0_unkF0 *)environment->StringContext_pContext)->unk4F8, name, len, 0);
+            ++node->RefCount;
             unsigned char ok = GASObject_InvokeWatchpoint((char*)self->ASMovieClipObj, (char*)environment, &node, newVal, resultVal);
-            if (--node->refCount == 0)
+            if (--node->RefCount == 0)
                 GASStringNode_ReleaseNode(node);
             if (ok)
                 GASValue_assign(newVal, resultVal);
@@ -223,7 +200,7 @@ extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, un
             break;
         }
         case 0x45: {
-            if (((Struct_140d66ce0_xf0*)(((Struct_140d66ce0_self_b*)(getRoot((char*)self)))->globalContext))->extensionsState != 1) {
+            if (((Struct_140d66ce0_xf0*)(((GASEnvironment*)(getRoot((char*)self)))->StringContext_pContext))->extensionsState != 1) {
                 res = 0;
                 break;
             }

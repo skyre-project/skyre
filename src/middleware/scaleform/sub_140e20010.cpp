@@ -1,6 +1,7 @@
 // name: GHashSetBase<GHashNode<GFxResourceId, GFxResourcePtr<GFxImageResource>, GFixedSizeHash<GFxResourceId> >, GHashNode<GFxResourceId, GFxResourcePtr<GFxImageResource>, GFixedSizeHash<GFxResourceId> >::NodeHashF, GHashNode<GFxResourceId, GFxResourcePtr<GFxImageResource>, GFixedSizeHash<GFxResourceId> >::NodeAltHashF, GAllocatorLH<GFxResourceId, 2>, GHashsetCachedNodeEntry<GHashNode<GFxResourceId, GFxResourcePtr<GFxImageResource>, GFixedSizeHash<GFxResourceId> >, GHashNode<GFxResourceId, GFxResourcePtr<GFxImageResource>, GFixedSizeHash<GFxResourceId> >::NodeHashF> >::setRawCapacity  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.375, 1 matched callees agree; declared void GHashSetBase<GHashNode<GFxResourceId,GFxResourcePtr<GFxImageResource>,GFixedSizeHash<GFxResourceId> >,GHashNode<GFxResourceId,GFxResourcePtr<GFxImageResource>,GFixedSizeHash<GFxResourceId> >::NodeHashF,GHashNode<GFxResourceId,GFxResourcePtr<GFxImageResource>,GFixedSizeHash<GFxResourceId> >::NodeAltHashF,GAllocatorLH<GFxResourceId,2>,GHashsetCachedNodeEntry<GHashNode<GFxResourceId,GFxResourcePtr<GFxImageResource>,GFixedSizeHash<GFxResourceId> >,GHashNode<GFxResourceId,GFxResourcePtr<GFxImageResource>,GFixedSizeHash<GFxResourceId> >::NodeHashF> >::setRawCapacity(void *,unsigned __int64))
 // sub_140e20010: Scaleform hash table SetRawCapacity / rehash
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
 #include <math.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -26,15 +27,6 @@ struct Struct_140e20010_base {
     void* resource;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e20010_base) == 0x38, "Struct_140e20010_base layout");
-}
-
-namespace {
-// Struct_140e20010_newTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e20010_newTable {
-    unsigned long long entryCount;           // 00  src: GUESS (medium)
-    unsigned long long sizeMask;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e20010_newTable) == 0x10, "Struct_140e20010_newTable layout");
 }
 
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -75,10 +67,10 @@ extern "C" void sub_140e20010(void** tableMember /* src: GUESS (low) */, int64_t
     }
 
     int align = 2;
-    Struct_140e20010_newTable* newTable = (Struct_140e20010_newTable*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)heapAddress, newCap * 0x28 + 0x10, &align);
+    GHashSetBase__TableType* newTable = (GHashSetBase__TableType*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)heapAddress, newCap * 0x28 + 0x10, &align);
 
-    newTable->entryCount = 0;
-    newTable->sizeMask = newCap - 1;
+    newTable->EntryCount = 0;
+    newTable->SizeMask = newCap - 1;
     if (newCap) {
         uint64_t offset = 0;
         uint64_t rem = newCap;

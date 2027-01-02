@@ -16,15 +16,6 @@ struct Struct_140407110_newEntries_el {
 static_assert(sizeof(Struct_140407110_newEntries_el) == 0x8, "Struct_140407110_newEntries_el layout");
 }
 
-namespace {
-// Struct_140407110_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140407110_unk10 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140407110_unk10) == 0x10, "Struct_140407110_unk10 layout");
-}
-
 // Opaque_140407110_entries: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140407110_entries;
 
@@ -44,7 +35,7 @@ struct Struct_140407110_keyFlagSet {
     Struct_140407110_newEntries_el* entries;  // 00  src: GUESS (medium)
     int count;                              // 08  src: GUESS (low)
     int capacity;                              // 0C  src: GUESS (medium)
-    Struct_140407110_unk10* nodeAllocator;          // 10  src: GUESS (medium)
+    NiObject_vtbl* nodeAllocator;          // 10  src: GUESS (medium)
     void* head;                            // 18  src: GUESS (medium)
     Struct_140407110_listNode* tail;       // 20  src: GUESS (medium)
     int listCount;                              // 28  src: GUESS (medium)
@@ -121,7 +112,7 @@ LABEL_6:
     node = (int*)MemoryManager::Instance().Allocate(8, 0, 0);
     node[1] = 1;
     *node = formKey;
-    listNode = (Struct_140407110_listNode*)((void*(__fastcall*)(void*))((const NiObject_vtbl*)keyFlagSet->nodeAllocator)->DeleteThis)(&keyFlagSet->nodeAllocator);  // class: GUESS (confidence: medium) (read, not recorded)
+    listNode = (Struct_140407110_listNode*)((void*(__fastcall*)(void*))keyFlagSet->nodeAllocator->DeleteThis)(&keyFlagSet->nodeAllocator);  // class: GUESS (confidence: medium) (read, not recorded)
     listNode->entry = node;
     listNode->listNode = 0;
     listNode->prev = keyFlagSet->tail;

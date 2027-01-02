@@ -3,14 +3,6 @@
 #include "types/hkThreadMemory.h"
 
 namespace {
-// Struct_1410e1540_a1_hh: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1410e1540_a1_hh {
-    unsigned char _pad_0[0x20];
-    unsigned char freeListCounts[0x8];  // 20  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1410e1540_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410e1540_a1_el {
     int numElements;                          // 00  src: GUESS (medium)
@@ -32,7 +24,7 @@ static_assert(sizeof(Struct_1410e1540_rbx) == 0x28, "Struct_1410e1540_rbx layout
 extern "C" long long sub_1410e1540(hkThreadMemory* threadMem /* src: GUESS (medium) */, int rowIdx /* src: GUESS (medium) */) {
     unsigned int rowSize = ((unsigned int*)&threadMem->row_to_size_lut[0])[(long long)rowIdx];
     long long result = 2LL * rowIdx;
-    int edi = ((Struct_1410e1540_a1_el*)((Struct_1410e1540_a1_hh*)threadMem)->freeListCounts)[result].numElements;
+    int edi = ((Struct_1410e1540_a1_el*)&threadMem->free_list[0].numElem)[result].numElements;
     Struct_1410e1540_rbx* rbx = (Struct_1410e1540_rbx*)(&((unsigned long long*)threadMem)[result]);
     if (edi > 0) {
         do {

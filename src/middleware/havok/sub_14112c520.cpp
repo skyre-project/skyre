@@ -3,16 +3,12 @@
 // collects the terminal ids below it, and splits off child chunks while the cost exceeds the chunk limit; returns the code size.
 #include <cstddef>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
+#include "polymorphic_object.h"
 
 namespace {
 
 // hkArray<int> as laid out in memory; src: SHAPE (data, size, capacity|flags)
-struct Struct_14112c520_intArray {
-    int* data;                          // 00
-    int size;                           // 08
-    int capacityAndFlags;               // 0C
-};
-static_assert(sizeof(Struct_14112c520_intArray) == 0x10, "Struct_14112c520_intArray layout");
 
 // one 16-byte entry of the chunk list; src: SHAPE
 struct Struct_14112c520_chunk {
@@ -22,18 +18,13 @@ struct Struct_14112c520_chunk {
 };
 static_assert(sizeof(Struct_14112c520_chunk) == 0x10, "Struct_14112c520_chunk layout");
 
-struct Struct_14112c520_callback;
-
 // vtable of the terminal cost callback; src: SHAPE
 struct Struct_14112c520_callbackVtbl {
     void* slot0;
-    int (*cost)(Struct_14112c520_callback* self, const int* ids, int count);  // 08  // src: GUESS (confidence: low)
+    int (*cost)(PolymorphicObject* self, const int* ids, int count);  // 08  // src: GUESS (confidence: low)
 };
 
 // src: SHAPE (object with a vtable, slot 1 used)
-struct Struct_14112c520_callback {
-    Struct_14112c520_callbackVtbl* vtbl;
-};
 
 // assembler parameters; src: SHAPE (unk<offset>)
 struct Struct_14112c520_params {
@@ -42,7 +33,7 @@ struct Struct_14112c520_params {
     Struct_14112c520_chunk* chunks;       // 18
     int chunkCount;                       // 20
     int chunkCapacityAndFlags;            // 24
-    Struct_14112c520_callback* callback;  // 28
+    PolymorphicObject* callback;  // 28
     int reservedBytes;                            // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
@@ -115,29 +106,29 @@ extern "C" long long hkpMoppDefaultAssembler_initTopDown(Struct_14112c520_assemb
 extern "C" unsigned long long hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(Struct_14112c520_assembler* self, Struct_14112c520_node* node, Struct_14112c520_nodeInfo* parent, Struct_14112c520_nodeInfo* info);  // 14112c2d0
 extern "C" int hkpMoppDefaultAssembler_assembleNonTerminalCommand(Struct_14112c520_assembler* self, Struct_14112c520_node* node, Struct_14112c520_nodeInfo* parent, Struct_14112c520_nodeInfo* info, Struct_14112c520_rescale* rescale);  // 14112c360
 extern "C" long long hkpMoppAssemblerNodeInfo_ctor(Struct_14112c520_nodeInfo* out, Struct_14112c520_nodeInfo* parent, Struct_14112c520_node* child, void* context);  // 14112e7b0
-extern "C" long long hkArrayBase_insertAt_2e990(Struct_14112c520_intArray* array, void*** alloc, int index, const int* data, int count);  // 14112e990
+extern "C" long long hkArrayBase_insertAt_2e990(clib::hkArray* array, void*** alloc, int index, const int* data, int count);  // 14112e990
 
 namespace {
 
 typedef void (*FreeFn)(void*** alloc, void* p, int bytes);
 
-static __forceinline void ClearAndFree(Struct_14112c520_intArray& array) {
+static __forceinline void ClearAndFree(clib::hkArray& array) {
     array.size = 0;
     if (array.capacityAndFlags >= 0)
-        ((FreeFn)hkContainerHeapAllocator_s_alloc[4])(&hkContainerHeapAllocator_s_alloc, array.data, (array.capacityAndFlags & 0x3FFFFFFF) * 4);
+        ((FreeFn)hkContainerHeapAllocator_s_alloc[4])(&hkContainerHeapAllocator_s_alloc, (int *)array.data, (array.capacityAndFlags & 0x3FFFFFFF) * 4);
     array.data = nullptr;
     array.capacityAndFlags = (int)0x80000000;
 }
 
-static __forceinline int CallbackCost(Struct_14112c520_callback* callback, const int* ids, int count) {
-    return callback->vtbl->cost(callback, ids, count);
+static __forceinline int CallbackCost(PolymorphicObject* callback, const int* ids, int count) {
+    return (*(Struct_14112c520_callbackVtbl **)callback)->cost(callback, ids, count);
 }
 
 }  // namespace
 
 extern "C" int sub_14112c520(Struct_14112c520_assembler* self /* src: GUESS (high) */, Struct_14112c520_node* node /* src: GUESS (high) */,
                              Struct_14112c520_nodeInfo* parent /* src: GUESS (high) */, Struct_14112c520_nodeInfo* state /* src: GUESS (high) */,
-                             Struct_14112c520_intArray* terminals /* src: GUESS (medium) */) {
+                             clib::hkArray* terminals /* src: GUESS (medium) */) {
     if (self->params->callback)
         state->terminalId = parent->terminalId;
 
@@ -150,10 +141,10 @@ extern "C" int sub_14112c520(Struct_14112c520_assembler* self /* src: GUESS (hig
         const int* ids = node->terminalIds;
         if (terminals->size == (terminals->capacityAndFlags & 0x3FFFFFFF))
             hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, terminals, 4);
-        terminals->data[terminals->size] = *ids;
+        ((int *)terminals->data)[terminals->size] = *ids;
         terminals->size++;
         int id = *node->terminalIds;
-        Struct_14112c520_callback* callback = self->params->callback;
+        PolymorphicObject* callback = self->params->callback;
         if (callback)
             return CallbackCost(callback, &id, 1) + written;
         return written;
@@ -164,7 +155,7 @@ extern "C" int sub_14112c520(Struct_14112c520_assembler* self /* src: GUESS (hig
     rescale.unk04 = -1;
     hkpMoppDefaultAssembler_initTopDown(self, node, parent, state, &rescale);
 
-    Struct_14112c520_intArray idsB;
+    clib::hkArray idsB;
     idsB.capacityAndFlags = (int)0x80000000;
     state->terminalId = parent->terminalId;
     Struct_14112c520_node* childB = node->childB;
@@ -177,12 +168,12 @@ extern "C" int sub_14112c520(Struct_14112c520_assembler* self /* src: GUESS (hig
     sub_14112c520(self, childB, state, &info, &idsB);
     int sizeB = self->code->size - before;
     int costB = sizeB;
-    Struct_14112c520_callback* callback = self->params->callback;
+    PolymorphicObject* callback = self->params->callback;
     if (callback && idsB.size)
-        costB = CallbackCost(callback, idsB.data, idsB.size) + sizeB;
+        costB = CallbackCost(callback, (int *)idsB.data, idsB.size) + sizeB;
 
     Struct_14112c520_node* childA = node->childA;
-    Struct_14112c520_intArray idsA;
+    clib::hkArray idsA;
     idsA.data = nullptr;
     idsA.size = 0;
     idsA.capacityAndFlags = (int)0x80000000;
@@ -193,23 +184,23 @@ extern "C" int sub_14112c520(Struct_14112c520_assembler* self /* src: GUESS (hig
     int costA = sizeA;
     callback = self->params->callback;
     if (callback && idsA.size)
-        costA = CallbackCost(callback, idsA.data, idsA.size) + sizeA;
+        costA = CallbackCost(callback, (int *)idsA.data, idsA.size) + sizeA;
 
     before = self->code->size;
     hkpMoppDefaultAssembler_assembleNonTerminalCommand(self, node, parent, state, &rescale);
     int sizeSelf = self->code->size - before;
 
-    Struct_14112c520_intArray allIds;
+    clib::hkArray allIds;
     allIds.capacityAndFlags = (int)0x80000000;
     allIds.data = nullptr;
     allIds.size = 0;
-    hkArrayBase_insertAt_2e990(&allIds, &hkContainerHeapAllocator_s_alloc, 0, idsB.data, idsB.size);
-    hkArrayBase_insertAt_2e990(&allIds, &hkContainerHeapAllocator_s_alloc, allIds.size, idsA.data, idsA.size);
+    hkArrayBase_insertAt_2e990(&allIds, &hkContainerHeapAllocator_s_alloc, 0, (int *)idsB.data, idsB.size);
+    hkArrayBase_insertAt_2e990(&allIds, &hkContainerHeapAllocator_s_alloc, allIds.size, (int *)idsA.data, idsA.size);
 
     int total = sizeSelf + sizeA + sizeB;
     callback = self->params->callback;
     if (callback && allIds.size)
-        total += CallbackCost(callback, allIds.data, allIds.size);
+        total += CallbackCost(callback, (int *)allIds.data, allIds.size);
 
     // While the node is too large for one chunk, split off its more expensive child.
     bool splitA = false;
@@ -251,9 +242,9 @@ extern "C" int sub_14112c520(Struct_14112c520_assembler* self /* src: GUESS (hig
 
     terminals->size = 0;
     if (!splitB)
-        hkArrayBase_insertAt_2e990(terminals, &hkContainerHeapAllocator_s_alloc, 0, idsB.data, idsB.size);
+        hkArrayBase_insertAt_2e990(terminals, &hkContainerHeapAllocator_s_alloc, 0, (int *)idsB.data, idsB.size);
     if (!splitA)
-        hkArrayBase_insertAt_2e990(terminals, &hkContainerHeapAllocator_s_alloc, terminals->size, idsA.data, idsA.size);
+        hkArrayBase_insertAt_2e990(terminals, &hkContainerHeapAllocator_s_alloc, terminals->size, (int *)idsA.data, idsA.size);
 
     ClearAndFree(allIds);
     ClearAndFree(idsA);

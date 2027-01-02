@@ -20,14 +20,6 @@
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
 namespace {
-// Struct_1403420d0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403420d0_src {
-    unsigned char _pad_0[0x10];
-    void* actionList;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403420d0_src) == 0x18, "Struct_1403420d0_src layout");
-}
-namespace {
 // Struct_1403420d0_newItem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403420d0_newItem {
     long long unk00;                    // 00
@@ -233,7 +225,7 @@ struct ListOwner {
 // sub_1403420d0: clear dest list (if non-empty), then deep-copy source node chain into dest list via MM allocator.
 void ScriptLocals::CopyActionList(void* pCopy__p) {
     SKD_FN(1403420d0);
-    Struct_1403420d0_src* pCopy /* name src: FO4_PDB */ = (Struct_1403420d0_src*)pCopy__p;
+    ScriptLocals* pCopy /* name src: FO4_PDB */ = (ScriptLocals*)pCopy__p;
     // ClearLinkedList(dest) when dest already holds a list
     if (this->actionList)
         ScriptLocals_ClearActionList((Struct_140341ed0*)this);

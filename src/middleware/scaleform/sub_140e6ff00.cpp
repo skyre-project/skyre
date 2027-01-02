@@ -1,19 +1,11 @@
 // name: GFxFontCacheManagerImpl::InvalidateAll  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.728; declared void GFxFontCacheManagerImpl::InvalidateAll(void))
 // sub_140e6ff00: walk list at +0x80, release per-node buffers via MM vtable, then finalize object (+0x90 helper, +8 vcall).
 #include "types/GFxFontCacheManagerImpl.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GMemoryHeap.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140e6ff00_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e6ff00_base {
-    unsigned char _pad_0[0x8];
-    unsigned long long hashMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e6ff00_base) == 0x10, "Struct_140e6ff00_base layout");
-}
 
 namespace {
 // Struct_140e6ff00_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -50,8 +42,8 @@ extern "C" __int64 sub_140e6ff00(GFxFontCacheManagerImpl* cache /* src: GUESS (m
             mm_free((void*)entry[4]);
             mm_free((void*)entry[1]);
             if (*entry) {
-                Struct_140e6ff00_base* base = (Struct_140e6ff00_base*)*entry;
-                unsigned long long cnt = base->hashMask + 1;
+                GHashSetBase__TableType* base = (GHashSetBase__TableType*)*entry;
+                unsigned long long cnt = base->SizeMask + 1;
                 unsigned long long off = 0;
                 do {
                     unsigned long long* e = (unsigned long long*)((char*)base + off + 0x10);

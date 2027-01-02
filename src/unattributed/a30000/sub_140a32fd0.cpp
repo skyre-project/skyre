@@ -2,6 +2,7 @@
 // Builds a CastFunctor (refcounted, vtable DAT_1419a2ec0) and runs it via sub_1409dad40; returns its bool result.
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include <intrin.h>
 
 namespace {
@@ -12,13 +13,6 @@ struct Struct_140a32fd0_140a32fd0 {
 };
 }
 
-namespace {
-// Struct_140a32fd0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140a32fd0_a0 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 struct SkyrimVM;
 
 namespace {
@@ -79,7 +73,7 @@ extern "C" bool sub_140a32fd0(char* owner /* src: GUESS (low) */,
         functor->casterHandle = *valA;
         functor->owner = owner;
         if (owner)
-            _InterlockedIncrement((volatile long*)&((Struct_140a32fd0_a0*)owner)->refCount[0]);  // owner is held by the functor
+            _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)owner)->refCount)[0]);  // owner is held by the functor
     } else {
         functor = 0;
     }

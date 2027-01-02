@@ -1,6 +1,7 @@
 // CombatBehaviorFindAllyAttackLocation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFindAllyAttackLocation.h
 #include "types/CombatBehaviorFindAllyAttackLocation.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/CombatSearchLocation.h"
 #include "types/CombatPath.h"
 #include "types/NiRefObject.h"
@@ -24,14 +25,6 @@ struct Struct_14088e5b0_unk158 {
     Struct_14088e5b0_ctx* unk20;  // 20
 };
 static_assert(sizeof(Struct_14088e5b0_unk158) == 0x28, "Struct_14088e5b0_unk158 layout");
-}
-namespace {
-// Struct_14088e5b0_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14088e5b0_unk6A0 {
-    unsigned char _pad_0[0x158];
-    char* behaviorContext;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14088e5b0_unk6A0) == 0x160, "Struct_14088e5b0_unk6A0 layout");
 }
 namespace {
 // Struct_14088e5b0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -199,14 +192,6 @@ static_assert(sizeof(Struct_14088ead0_unk158) == 0x28, "Struct_14088ead0_unk158 
 }
 // Opaque_14088ead0_behavior: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14088ead0_behavior;
-namespace {
-// Struct_14088ead0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14088ead0_actor {
-    unsigned char _pad_0[0x158];
-    Struct_14088ead0_unk158* controller;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14088ead0_actor) == 0x160, "Struct_14088ead0_actor layout");
-}
 extern "C" unsigned DAT_14369a278;
 extern "C" void CombatPath_Update(void* s /* src: GUESS (low) */);  // 1408d8da0
 // 1408d8da0
@@ -280,7 +265,7 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
 
     ScrapArrayScope scrap;
 
-    Struct_14088e5b0_ctxChain* ctxChain = (Struct_14088e5b0_ctxChain*)*(char***)(((Struct_14088e5b0_unk6A0*)tls_base->currentThread)->behaviorContext + 0x20);  // src: GUESS (medium)
+    Struct_14088e5b0_ctxChain* ctxChain = (Struct_14088e5b0_ctxChain*)*(char***)((char *)((CombatBehaviorThread*)tls_base->currentThread)->controller + 0x20);  // src: GUESS (medium)
     Struct_14088e5b0_ctxChain* ctxChainSaved = ctxChain;  // src: GUESS (medium)
     Struct_14088e5b0_candidateList* candidateList = ctxChain->list;  // src: GUESS (medium)
 
@@ -313,7 +298,7 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
                         if (attackDistSq <= max_dist * max_dist) {
                             if ((candidateRef->combatController != nullptr && ((char*)ctxChain->unk08)[9] != 0) ||
                                 Actor_Request360LOS(candidateRef, secondaryRef_copy, 1) != 0) {
-                                CombatController* cur_ctx = (CombatController*)(*(char**)(((Struct_14088e5b0_unk6A0*)tls_base->currentThread)->behaviorContext + 0x20));  // src: GUESS (medium)
+                                CombatController* cur_ctx = (CombatController*)(*(char**)((char *)((CombatBehaviorThread*)tls_base->currentThread)->controller + 0x20));  // src: GUESS (medium)
                                 if (cur_ctx->CheckMovement((CombatSearchLocation*)&item_pos, 0.0f) != 0) {
                                     float bonus = fCombatFindAllyAttackLocationAllyRadius;  // src: GUESS (low)
                                     float ix = *(float*)&item_pos.coords[0];  // src: GUESS (low)
@@ -395,8 +380,8 @@ void CombatBehaviorFindAllyAttackLocation::Update() {
     if (stateIdx <= 2) {
         float now = AITimer_fTimer;  // src: GUESS (low)
         if ((AITimer_fTimer - timer[2]) > timer[3]) {
-            Struct_14088ead0_actor* actor = (Struct_14088ead0_actor*)*(char**)(tlsCur() + 0x6A0);  // src: GUESS (low)
-            char* ctx = ((Struct_14088ead0_unk20*)actor->controller->unk20)->unk08;  // src: GUESS (low)
+            CombatBehaviorThread* actor = (CombatBehaviorThread*)*(char**)(tlsCur() + 0x6A0);  // src: GUESS (low)
+            char* ctx = ((Struct_14088ead0_unk20*)((Struct_14088ead0_unk158 *)actor->controller)->unk20)->unk08;  // src: GUESS (low)
             if (*(ctx + 9)) {
                 ((void (*)(void* a /* src: GUESS (low) */))CombatBehaviorThread_Ascend)(actor);
                 now = AITimer_fTimer;

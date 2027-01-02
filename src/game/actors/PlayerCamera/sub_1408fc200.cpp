@@ -2,24 +2,9 @@
 // sub_1408fc200 -- BSTSmallArray<ptr>::push-like: find/grow a slot through the allocator functor
 // (sub_140ce0a20), store the (refcounted) item there and bump its refcount; returns the index.
 #include <intrin.h>
+#include "types/FreeCameraState.h"
+#include "types/_nested.h"
 
-namespace {
-// Struct_1408fc200_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408fc200_item {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408fc200_item) == 0xC, "Struct_1408fc200_item layout");
-}
-
-namespace {
-// Struct_1408fc200_smallArr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408fc200_smallArr {
-    unsigned char _pad_0[0x8];
-    char* dataPtr;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408fc200_smallArr) == 0x10, "Struct_1408fc200_smallArr layout");
-}
 extern "C" char vtbl_14196dc48[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
 namespace {
@@ -28,7 +13,7 @@ struct Functor {
     unsigned* arr;  // src: GUESS (medium)
 };
 }
-extern "C" unsigned sub_1408fc200(Struct_1408fc200_smallArr* smallArr /* src: GUESS (medium) */, Struct_1408fc200_item* item /* src: GUESS (medium) */) throw(...) {
+extern "C" unsigned sub_1408fc200(clib::BV_PlayerCamera_tempReturnStates* smallArr /* src: GUESS (medium) */, FreeCameraState* item /* src: GUESS (medium) */) throw(...) {
     Functor allocFunctor;  // src: GUESS (medium)
     allocFunctor.vt = vtbl_14196dc48;
     allocFunctor.arr = (unsigned*)smallArr;
@@ -38,11 +23,11 @@ extern "C" unsigned sub_1408fc200(Struct_1408fc200_smallArr* smallArr /* src: GU
         char* dataPtr;  // src: GUESS (low)
         // heap-vs-inline storage: sign bit of the header word selects the inline buffer
         if ((int)*(unsigned*)smallArr < 0)
-            dataPtr = (char*)&smallArr->dataPtr;
+            dataPtr = (char*)&smallArr->unk08;
         else
-            dataPtr = smallArr->dataPtr;  // src: GUESS (low)
+            dataPtr = (char *)smallArr->unk08;  // src: GUESS (low)
         *(char**)(dataPtr + (unsigned long long)slotIndex * 8) = (char*)item;
-        if (item != 0) _InterlockedIncrement((long*)&item->refCount);
+        if (item != 0) _InterlockedIncrement((long*)&item->_refCount);
     }
     return slotIndex;  // src: GUESS (low)
 }

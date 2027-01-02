@@ -1,6 +1,8 @@
 // name: bhkWorld::SethkOrigin  // src: LE_MAP (?SethkOrigin@bhkWorld@@QAEXABVhkVector4@@@Z, matched by call graph: the one unmatched caller of a matched callee)
 // sub_1410493b0: Havok world origin shift and entity/phantom AABB overlap update
 #include "types/ahkpWorld.h"
+#include "types/hkpWorldObject.h"
+#include "types/hkpSimulationIsland.h"
 #include "types/hkpShapePhantom.h"
 #include "types/hkpShape.h"
 #include "types/hkpEntity.h"
@@ -20,24 +22,6 @@ struct Struct_1410493b0_LifoArray_DAT_1420bce08 {
     unsigned char unk20[0x8];  // 20
 };
 static_assert(sizeof(Struct_1410493b0_LifoArray_DAT_1420bce08) == 0x28, "Struct_1410493b0_LifoArray_DAT_1420bce08 layout");
-}
-
-namespace {
-// Struct_1410493b0_ph: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410493b0_ph {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410493b0_ph) == 0x28, "Struct_1410493b0_ph layout");
-}
-
-namespace {
-// Struct_1410493b0_world_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410493b0_world_2 {
-    unsigned char _pad_0[0x400];
-    unsigned char extentsMax[0x8];  // 400  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410493b0_world_2) == 0x408, "Struct_1410493b0_world_2 layout");
 }
 
 namespace {
@@ -71,17 +55,6 @@ static_assert(sizeof(Struct_1410493b0_ent3) == 0x28, "Struct_1410493b0_ent3 layo
 }
 
 namespace {
-// Struct_1410493b0_isl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410493b0_isl {
-    unsigned char _pad_0[0x60];
-    void* entities;                        // 60  src: GUESS (medium)
-    int numEnts;                          // 68  src: GUESS (low)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_1410493b0_isl) == 0x70, "Struct_1410493b0_isl layout");
-}
-
-namespace {
 // Struct_1410493b0_ph2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410493b0_ph2 {
     unsigned char _pad_0[0x20];
@@ -95,23 +68,6 @@ static_assert(sizeof(Struct_1410493b0_ph2) == 0x38, "Struct_1410493b0_ph2 layout
 namespace {
 // Struct_1410493b0_world: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of hkpWorld at the same offsets
-struct Struct_1410493b0_world {
-    unsigned char _pad_0[0x30];
-    void* fixedIsland;  // 30
-    unsigned char _pad_38[0x8];
-    void* activeSimulationIslands;                        // 40
-    int numActive;                          // 48  src: GUESS (low)
-    unsigned char _pad_4C[0x4];
-    void* inactiveSimulationIslands;                        // 50
-    int numInactive;                          // 58  src: GUESS (low)
-    unsigned char _pad_5C[0x13C];
-    void* phantoms;                       // 198
-    int numPhantoms;                         // 1A0  src: GUESS (low)
-    unsigned char _pad_1A4[0x4];
-    unsigned char _pad_1A8[0x248];
-    unsigned char extentsMin[0x10];  // 3F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410493b0_world) == 0x400, "Struct_1410493b0_world layout");
 }
 
 namespace {
@@ -273,12 +229,12 @@ extern "C" void sub_1410493b0(__m128* self /* src: GUESS (high) */, __m128* arOr
     __m128 delta = _mm_sub_ps(*arOrigin, self[0xC5B]);
     __m128 outShift = delta;
 
-    Struct_1410493b0_world* world = (Struct_1410493b0_world*)((char*(__fastcall*)(__m128*))((const bhkWorld_vtbl*)(self->m128_u64[0]))->GetWorld1)(self);  // class: GUESS (confidence: medium) (read, not recorded)
+    ahkpWorld* world = (ahkpWorld*)((char*(__fastcall*)(__m128*))((const bhkWorld_vtbl*)(self->m128_u64[0]))->GetWorld1)(self);  // class: GUESS (confidence: medium) (read, not recorded)
     if (world) {
         WorldLockGuard lockGuard((char*)self);
 
         void* first = world->fixedIsland;
-        int totalIslands = world->numActive + 1 + world->numInactive;
+        int totalIslands = world->activeSimulationIslands.size + 1 + world->inactiveSimulationIslands.size;
 
         LifoArray islands(totalIslands);
         int curCap = islands.d.capacityAndFlags & 0x3FFFFFFF;
@@ -295,38 +251,38 @@ extern "C" void sub_1410493b0(__m128* self /* src: GUESS (high) */, __m128* arOr
             crt_memcpy(islands.d.data, srcPtr, hasFirst * 8);
         }
 
-        int numActive = world->numActive;
-        void** activeArr = (void**)world->activeSimulationIslands;
+        int numActive = world->activeSimulationIslands.size;
+        void** activeArr = (void**)world->activeSimulationIslands.data;
         if (numActive > 0) {
             for (intptr_t i = 0; i < numActive; ++i) {
                 islands.d.data[i + hasFirst] = activeArr[i];
             }
-            numActive = world->numActive;
+            numActive = world->activeSimulationIslands.size;
         }
 
-        void** inactiveArr = (void**)world->inactiveSimulationIslands;
-        intptr_t numInactive = world->numInactive;
+        void** inactiveArr = (void**)world->inactiveSimulationIslands.data;
+        intptr_t numInactive = world->inactiveSimulationIslands.size;
         if (numInactive > 0) {
             for (intptr_t j = 0; j < numInactive; ++j) {
                 islands.d.data[j + numActive + hasFirst] = inactiveArr[j];
             }
         }
 
-        __m128 worldMin = (*(__m128*)&world->extentsMin);
-        __m128 worldMax = *(__m128*)((Struct_1410493b0_world_2*)world)->extentsMax;
+        __m128 worldMin = (*(__m128*)&world->broadPhaseExtents);
+        __m128 worldMax = *(__m128*)&world->broadPhaseExtents[1].x;
 
         LifoArray outEntities;
         int islandCount = islands.d.size;
         for (int i = 0; i < islandCount; ++i) {
-            Struct_1410493b0_isl* isl = (Struct_1410493b0_isl*)islands.d.data[i];
-            int numEnts = isl->numEnts;
+            hkpSimulationIsland* isl = (hkpSimulationIsland*)islands.d.data[i];
+            int numEnts = isl->entities.unk08;
             for (int j = 0; j < numEnts; ++j) {
-                Struct_1410493b0_ent* ent = (Struct_1410493b0_ent*)((char**)isl->entities)[j];
+                Struct_1410493b0_ent* ent = (Struct_1410493b0_ent*)((char**)isl->entities.unk00)[j];
                 if ((&ent->shape) != nullptr && ent->shape != nullptr) {
                     if (((void*(__fastcall*)(char*))(*(const hkpEntity_vtbl**)ent)->getMotionState)((char*)ent) != nullptr) {  // class: GUESS (confidence: medium) (read, not recorded)
-                        char* ent2 = ((char**)isl->entities)[j];
+                        char* ent2 = ((char**)isl->entities.unk00)[j];
                         Opaque_1410493b0_arg2* motion = (Opaque_1410493b0_arg2*)((void*(__fastcall*)(char*))(*(const hkpEntity_vtbl**)ent2)->getMotionState)(ent2);  // class: GUESS (confidence: medium) (read, not recorded)
-                        Struct_1410493b0_ent3* ent3 = (Struct_1410493b0_ent3*)((char**)isl->entities)[j];
+                        Struct_1410493b0_ent3* ent3 = (Struct_1410493b0_ent3*)((char**)isl->entities.unk00)[j];
                         void* coll = ent3->coll;
                         __m128 aabb[2];
                         ((void(__fastcall*)(void*, void*, float, __m128*))(*(const hkpShape_vtbl**)coll)->getAabbImpl)(coll, motion, 0.0f, aabb);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -334,7 +290,7 @@ extern "C" void sub_1410493b0(__m128* self /* src: GUESS (high) */, __m128* arOr
                         __m128 cmpMin = _mm_cmple_ps(worldMin, aabb[0]);
                         __m128 cmpMax = _mm_cmple_ps(aabb[1], worldMax);
                         if ((_mm_movemask_ps(_mm_and_ps(cmpMax, cmpMin)) & 7) != 7) {
-                            Opaque_1410493b0_entPush* entPush = (Opaque_1410493b0_entPush*)((void**)isl->entities)[j];
+                            Opaque_1410493b0_entPush* entPush = (Opaque_1410493b0_entPush*)((void**)isl->entities.unk00)[j];
                             outEntities.push_back(entPush);
                         }
                     }
@@ -343,12 +299,12 @@ extern "C" void sub_1410493b0(__m128* self /* src: GUESS (high) */, __m128* arOr
         }
 
         LifoArray outPhantoms;
-        int numPhantoms = world->numPhantoms;
+        int numPhantoms = world->phantoms.size;
         for (int i = 0; i < numPhantoms; ++i) {
-            Struct_1410493b0_ph* ph = (Struct_1410493b0_ph*)((char**)world->phantoms)[i];
-            if ((&ph->collidable) != nullptr) {
+            hkpWorldObject* ph = (hkpWorldObject*)((char**)world->phantoms.data)[i];
+            if (((unsigned char(*)[8])&ph->collidable) != nullptr) {
                 int type = ((int(__fastcall*)(char*))(*(const hkpShapePhantom_vtbl**)ph)->getType)((char*)ph);  // class: GUESS (confidence: medium) (read, not recorded)
-                char** phArr = (char**)world->phantoms;
+                char** phArr = (char**)world->phantoms.data;
                 __m128 aabb[2];
                 if (type == 0) {
                     __m128* phVec = (__m128*)phArr[i];
@@ -368,7 +324,7 @@ extern "C" void sub_1410493b0(__m128* self /* src: GUESS (high) */, __m128* arOr
                 __m128 cmpMin = _mm_cmple_ps(worldMin, aabb[0]);
                 __m128 cmpMax = _mm_cmple_ps(aabb[1], worldMax);
                 if ((_mm_movemask_ps(_mm_and_ps(cmpMax, cmpMin)) & 7) != 7) {
-                    Opaque_1410493b0_phPush* phPush = (Opaque_1410493b0_phPush*)((void**)world->phantoms)[i];
+                    Opaque_1410493b0_phPush* phPush = (Opaque_1410493b0_phPush*)((void**)world->phantoms.data)[i];
                     outPhantoms.push_back(phPush);
                 }
             }

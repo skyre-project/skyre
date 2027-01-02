@@ -1,15 +1,8 @@
 // name: bnet_std::Functional::CopyableCallable::Move_1412fcfe0  // src: GUESS (confidence: medium) (moves the stored value into a new callable, in the caller's buffer when it fits, and returns it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412fcfe0: moves a 16-byte payload out of sub_1412f8490's result into *a2, clears the source, then runs the temp's cleanup fn.
+#include "types/bnet__CapturingCallable.h"
 
-namespace {
-// Struct_1412fcfe0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412fcfe0_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned char capturedState[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1412fcfe0_a1) == 0x10, "Struct_1412fcfe0_a1 layout");
-}
 extern "C" void* bnet_std_Functional_ctor_f8490(void* out, void* self, void* buffer, unsigned long long room);  // 1412f8490
 
 namespace {
@@ -22,7 +15,7 @@ struct Tmp16 {
 };
 }
 
-extern "C" unsigned long long* sub_1412fcfe0(Struct_1412fcfe0_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
+extern "C" unsigned long long* sub_1412fcfe0(bnet__CapturingCallable* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Tmp16 t;
     unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_f8490(&t, &self->capturedState, buffer, room);
     out[0] = functional[0];

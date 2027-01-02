@@ -3,15 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141310190_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141310190_r {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141310190_r) == 0xC, "Struct_141310190_r layout");
-}
+#include "engine_views.h"
 
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" long long MtxPurchaseRequest_ctor(void*, void*, long long, long long);  // 1413a0860
@@ -25,10 +17,10 @@ extern "C" long long sub_141310190(long long* sharedSession /* src: GUESS (mediu
     Pair v;
     v.a = 0;
     v.b = 0;
-    Struct_141310190_r* r = (Struct_141310190_r*)sharedSession[1];
+    CountedObject* r = (CountedObject*)sharedSession[1];
     if (r) {
         _InterlockedIncrement((volatile long*)&r->refCount);
-        r = (Struct_141310190_r*)sharedSession[1];
+        r = (CountedObject*)sharedSession[1];
     }
     long long first = *sharedSession;
     v.b = (long long)r;

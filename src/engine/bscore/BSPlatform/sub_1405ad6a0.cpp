@@ -1,6 +1,7 @@
 // name: BSPlatform::ProcessUserContentRecords  // src: GUESS (confidence: medium) (iterates 0x2A8-byte UserContent elements, then dispatches event 0x40 via DispatchListenerEvent)
 // Builds a PtrVec from a Rec array (callbacks per element), then runs the 0x40 allocator/ dispatch and cleanup.
 #include <windows.h>
+#include "types/_nested.h"
 #include <stdint.h>
 #include <stddef.h>
 struct MarketplaceContentRecord;
@@ -10,17 +11,6 @@ struct Opaque_1405ad6a0_unusedArg;
 
 // Opaque_1405ad6a0_vecRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405ad6a0_vecRef;
-
-namespace {
-// Struct_1405ad6a0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405ad6a0_container {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1405ad6a0_container) == 0x18, "Struct_1405ad6a0_container layout");
-}
 
 struct PtrVec {
     void** b;
@@ -42,7 +32,7 @@ extern "C" long long MarketplaceContent_AddOrUpdate(MarketplaceContentRecord* se
 extern "C" void GetContentIdPath(void* a, void* b);  // 140588950
 extern "C" void _invalid_parameter_noinfo_noreturn();
 
-extern "C" void sub_1405ad6a0(Rec* srcRec /* src: GUESS (medium) */, int doRecords /* src: GUESS (low) */, Opaque_1405ad6a0_unusedArg* unusedArg /* src: GUESS (low) */, Struct_1405ad6a0_container* container /* src: GUESS (medium) */) {
+extern "C" void sub_1405ad6a0(Rec* srcRec /* src: GUESS (medium) */, int doRecords /* src: GUESS (low) */, Opaque_1405ad6a0_unusedArg* unusedArg /* src: GUESS (low) */, clib::BSTArray<void>* container /* src: GUESS (medium) */) {
     alignas(8) char contentBuf[0x2b0];  // UserContent: sub_140584ba0 / sub_14125d0f0 use it to +0x2a8 (retail room 0x2b0)  // src: GUESS (medium)
     char recBuf[0x30];  // src: GUESS (medium)
     struct P11 {
@@ -54,9 +44,9 @@ extern "C" void sub_1405ad6a0(Rec* srcRec /* src: GUESS (medium) */, int doRecor
     unsigned status = 0xfffffff6u;  // src: GUESS (low)
 
     if (!doRecords) {
-        unsigned count = container->count;  // src: GUESS (low)
+        unsigned count = container->size;  // src: GUESS (low)
         if (count) {
-            char* elem = (char*)container->entries;  // src: GUESS (low)
+            char* elem = (char*)container->data;  // src: GUESS (low)
             char* end = elem + 0x2A8ull * count;  // src: GUESS (low)
             if (elem != end) {
                 status = 0;

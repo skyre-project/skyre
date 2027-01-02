@@ -2,6 +2,9 @@
 // Layout: types/Script.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with Script.cpp.
 #include "types/Script.h"
+#include "types/TESPackage.h"
+#include "types/NiUpdateData.h"
+#include "types/bhkCharacterController.h"
 #include "types/BGSListForm.h"
 struct BipedAnim;
 #include "types/NiRefObject.h"
@@ -88,14 +91,6 @@ struct Struct_140337300_ref_h {
 }
 
 namespace {
-// Struct_140334ee0_tlsBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140334ee0_tlsBase {
-    unsigned char _pad_0[0x600];
-    signed char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
-};
-}
-
-namespace {
 // Struct_1403394e0_threadLocal: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403394e0_threadLocal {
     unsigned char _pad_0[0x600];
@@ -103,22 +98,6 @@ struct Struct_1403394e0_threadLocal {
 };
 }
 
-namespace {
-// Struct_140332a40_tls: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_140332a40_tls {
-    unsigned char _pad_0[0x600];
-    signed char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
-};
-static_assert(sizeof(Struct_140332a40_tls) == 0x601, "Struct_140332a40_tls layout");
-}
-
-namespace {
-// Struct_140330120_controller: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140330120_controller {
-    unsigned char _pad_0[0x90];
-    float velocity;  // 90  src: GUESS (medium)
-};
-}
 extern "C" unsigned long long Actor_GetCharController(char* a);  // 140675310
 extern "C" float ConsoleLog_PrintLine(ConsoleLog* self, void* b, ...);  // 14090f1b0
 extern "C" float DAT_1417f423c;
@@ -149,14 +128,6 @@ struct Opaque_140330980_actorValue;
 // Opaque_140330980_unusedArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140330980_unusedArg;
 extern "C" char DAT_141836e58[];
-namespace {
-// Struct_140330ad0_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140330ad0_tlsData {
-    unsigned char _pad_0[0x600];
-    unsigned char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
-    unsigned char _pad_601[0x7];
-};
-}
 // Opaque_1403315d0_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403315d0_unused;
 extern "C" char DAT_141837048[];
@@ -250,14 +221,6 @@ struct Opaque_140335820_arg2;
 struct Opaque_140335820_arg3;
 extern "C" float Actor_GetWalkSpeed_924f0(void* self);  // 1406924f0
 extern "C" char DAT_141836ef0[];
-namespace {
-// Struct_1403358a0_pkg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403358a0_pkg {
-    unsigned char _pad_0[0xD8];
-    int procedureType;  // D8  src: GUESS (medium)
-    unsigned char _pad_DC[0x4];
-};
-}
 extern "C" float DAT_141837920[];
 extern "C" float DAT_141837930[];
 extern "C" int* DAT_1420b7dc0[];
@@ -459,8 +422,6 @@ extern "C" unsigned char Actor_ShouldSkipFallOutBehavior(long long self, unsigne
 extern "C" char str_141839af0[];
 // Opaque_1403508d0_actor: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403508d0_actor;
-// Opaque_1403508d0_zero: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403508d0_zero;
 namespace {
 // Struct_1403508d0_controller: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403508d0_controller {
@@ -491,9 +452,9 @@ bool Script::GetVelocityConditionFunction(TESForm* self_140330120, char axis /* 
             actor = self;
         if (actor) {
             // controller is the velocity block at +0x90 of the object returned by sub_140675310
-            Struct_140330120_controller* controller = (Struct_140330120_controller*)Actor_GetCharController((char*)actor);  // src: GUESS (low)
+            bhkCharacterController* controller = (bhkCharacterController*)Actor_GetCharController((char*)actor);  // src: GUESS (low)
             if (controller) {
-                __m128 velocity = _mm_loadu_ps(&controller->velocity);  // src: GUESS (medium)
+                __m128 velocity = _mm_loadu_ps(&controller->outVelocity.unk00);  // src: GUESS (medium)
                 float scale = kFloat_69p99125;  // src: GUESS (medium)
                 __m128 vy_shuf = _mm_shuffle_ps(velocity, velocity, 0x55);  // src: GUESS (low)
                 __m128 vx_shuf = _mm_shuffle_ps(velocity, velocity, 0x00);  // src: GUESS (low)
@@ -623,7 +584,7 @@ char Script::GetBaseActorValueConditionFunction(TESForm* self_140330ad0, unsigne
     if (!actor)
         return 1;
     float baseValue = ((ActorValueOwner*)&static_cast<ActorValueOwner&>(*actor))->GetBaseActorValue(actorValue);  // src: GUESS (medium)
-    Struct_140330ad0_tlsData* tlsData = (Struct_140330ad0_tlsData*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium)
+    ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium)
     double result = baseValue;  // src: GUESS (medium)
     *outValue = result;
     // only log when the TLS debug flag is enabled
@@ -786,7 +747,7 @@ L9:
     *(unsigned long long*)outValue = 0x3ff0000000000000ULL;
 L10: {
     char* tlsArr = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    Struct_140332a40_tls* tls = (Struct_140332a40_tls*)((char**)tlsArr)[(unsigned __int64)(*(unsigned long*)&g_tls_index)];  // src: GUESS (medium)
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)tlsArr)[(unsigned __int64)(*(unsigned long*)&g_tls_index)];  // src: GUESS (medium)
     // Debug logging only when the TLS debug flag is set and a target exists.
     if (tls->systemOutput && target) {
         const char* logFmt = str_Empty_19;  // src: GUESS (medium)
@@ -881,7 +842,7 @@ char Script::GetKnockStateEnumConditionFunction(TESForm* self_140334ee0, void* a
     Opaque_140334ee0_tls* tls = (Opaque_140334ee0_tls*)__readgsqword(0x58);  // src: GUESS (low) thread-local block pointer
     char* tlsBase = (char*)((void**)tls)[(g_tls_index)];  // src: GUESS (low) per-thread data block
     // debug log gated by a flag in the per-thread block
-    if (((Struct_140334ee0_tlsBase*)tlsBase)->systemOutput)
+    if (((ModuleTlsBlock*)tlsBase)->systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine("Get Knock State (Enum) >> %0.2f", knockState);
     return 1;
 }
@@ -943,7 +904,7 @@ char Script::GetWeaponAnimTypeConditionFunction(TESForm* self_140334ff0, void* p
         }
     }
     char* tls = (char*)__readgsqword(0x58);
-    Struct_140332a40_tls* base = (Struct_140332a40_tls*)((char**)tls)[(unsigned long long)(g_tls_index)];  // src: GUESS (low)
+    ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)tls)[(unsigned long long)(g_tls_index)];  // src: GUESS (low)
     if (base->systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_GetWeaponAnimF, value);
     return 1;
@@ -1125,7 +1086,7 @@ bool Script::GetCurrentAIProcedureConditionFunction(TESForm* self, void* a2, voi
             typedef char* (*GetPkgFn)(char*);
             GetPkgFn getPkg = (GetPkgFn)&Actor_GetCurrentPackage_a15c0;
             if (getPkg((char*)actor)) {
-                Struct_1403358a0_pkg* pkg = (Struct_1403358a0_pkg*)getPkg((char*)actor);  // src: GUESS (medium)
+                TESPackage* pkg = (TESPackage*)getPkg((char*)actor);  // src: GUESS (medium)
                 AIProcess* proc = (AIProcess*)actor->currentProcess;  // src: GUESS (medium)
                 int idx1 = pkg->procedureType;  // src: GUESS (low)
                 int idx2 = proc->GetProcedureIndexRunning();  // src: GUESS (low)
@@ -1411,7 +1372,7 @@ char Script::GetCurrentCastingTypeConditionFunction(TESForm* self_1403370f0, uns
     if (castSource > 3 || !castingType)
         return 0;
     float castingValue = (float)(int)((MagicItem*)castingType)->GetCastingType();  // src: GUESS (medium)
-    Struct_140330ad0_tlsData* tls = (Struct_140330ad0_tlsData*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)(g_tls_index) * 8);  // src: GUESS (medium)
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)(g_tls_index) * 8);  // src: GUESS (medium)
     double value = castingValue;  // src: GUESS (medium)
     *outValue = value;
     if (tls->systemOutput)
@@ -1938,7 +1899,7 @@ char Script::IsDualCastingConditionFunction(TESForm* self, long long unkArg2 /* 
     else
         flag = 0.0;
     Opaque_14033da00_tebTls* tebTls = (Opaque_14033da00_tebTls*)__readgsqword(0x58);  // src: GUESS (medium) current thread TLS block
-    Struct_140332a40_tls* tlsSlotData = (Struct_140332a40_tls*)((void**)tebTls)[(g_tls_index)];  // src: GUESS (medium) per-module TLS data
+    ModuleTlsBlock* tlsSlotData = (ModuleTlsBlock*)((void**)tebTls)[(g_tls_index)];  // src: GUESS (medium) per-module TLS data
     *outValue = flag;
     // debug logging gated by a flag byte in the TLS data
     if (tlsSlotData->systemOutput)
@@ -2127,7 +2088,7 @@ char Script::IsStaggeredConditionFunction(TESForm* self, void* unk2__p, void* un
         *((unsigned long long*)outBits) = 0x3FF0000000000000ULL;
     }
     // per-thread debug flag decides whether the stagger line is logged
-    Struct_140330ad0_tlsData* tlsBlock = (Struct_140330ad0_tlsData*)*(char**)(__readgsqword(0x58) + (unsigned long long)(g_tls_index) * 8);  // src: GUESS (medium)
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(g_tls_index) * 8);  // src: GUESS (medium)
     if (tlsBlock->systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine("IsStaggered >> %0.2f", staggerScale);
     return 1;
@@ -2235,7 +2196,7 @@ void Script::SetAngleBase(TESObjectREFR* self, char axis /* src: GUESS (high) */
         node3D->local.translate.y = pos[1];
         node3D->local.translate.z = pos[2];
         bhkNiCollisionObject_ResetSim(node3D, true);
-        Opaque_1403508d0_zero* zero = 0;  // src: GUESS (low) (out-pointer passed to the refresh call)
+        NiUpdateData* zero = 0;  // src: GUESS (low) (out-pointer passed to the refresh call)
         NiAVObject_Update(node3D, &zero);
     }
 }

@@ -2,6 +2,7 @@
 // Layout: types/BSPlatform__BSMarketplaceImage.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSPlatform__BSMarketplaceImage.cpp.
 #include "types/BSPlatform__BSMarketplaceImage.h"
+#include "types/std__function.h"
 #include "global_names.h"  // global names
 #include "types/MemoryManager.h"
 #include <stdint.h>
@@ -28,14 +29,6 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 struct BSPlatform__BSAsyncRequestBase;
 struct MemoryManager;
-namespace {
-// Struct_1412eacb0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1412eacb0_a4 {
-    unsigned char _pad_0[0x38];
-    unsigned long long callbackImpl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412eacb0_a4) == 0x40, "Struct_1412eacb0_a4 layout");
-}
 extern "C" char vtbl_141ad1568[];
 extern "C" char vtbl_141ae4070[];
 extern "C" char vtbl_141ae3f88[];
@@ -150,7 +143,7 @@ bool BSPlatform__BSMarketplaceImage::ResetPathToDefault() {
 // Reconstructs sub_1412eacb0: bnet::Mods::MediaImageDownload request setup and async dispatch.
 int64_t BSPlatform__BSMarketplaceImage::MediaImageDownload_1412eacb0(int requestWidth /* src: GUESS (medium) */, int requestHeight /* src: GUESS (medium) */, void* a4__p) {
     SKD_FN(1412eacb0);
-    Struct_1412eacb0_a4* doneCallback = (Struct_1412eacb0_a4*)a4__p;
+    std__function* doneCallback = (std__function*)a4__p;
     int64_t handle = -1;
 
     RequestDesc req;
@@ -230,19 +223,19 @@ int64_t BSPlatform__BSMarketplaceImage::MediaImageDownload_1412eacb0(int request
             if (asyncReq) {
                 BSAsyncRequestBase_ctor((BSPlatform__BSAsyncRequestBase*)asyncReq, &res);
                 asyncReq[0] = (uint64_t)vtbl_141ae3f88;
-                Struct_1412eacb0_a4* fnStorage = (Struct_1412eacb0_a4*)(asyncReq + 9);
-                fnStorage->callbackImpl = 0;
-                uintptr_t fnTarget = doneCallback->callbackImpl;
+                std__function* fnStorage = (std__function*)(asyncReq + 9);
+                fnStorage->impl = 0;
+                uintptr_t fnTarget = (unsigned long long)doneCallback->impl;
                 if (fnTarget) {
                     if (fnTarget != (uintptr_t)doneCallback) {
-                        fnStorage->callbackImpl = fnTarget;
-                        doneCallback->callbackImpl = 0;
+                        fnStorage->impl = (void *)fnTarget;
+                        doneCallback->impl = 0;
                     } else {
-                        fnStorage->callbackImpl = (*(uint64_t (**)(uintptr_t, uint64_t*))(*(uintptr_t*)fnTarget + 8))(fnTarget, (uint64_t*)fnStorage);
-                        uintptr_t fnTarget2 = doneCallback->callbackImpl;
+                        fnStorage->impl = (void *)(*(uint64_t (**)(uintptr_t, uint64_t*))(*(uintptr_t*)fnTarget + 8))(fnTarget, (uint64_t*)fnStorage);
+                        uintptr_t fnTarget2 = (unsigned long long)doneCallback->impl;
                         if (fnTarget2) {
                             (*(void (**)(uintptr_t, bool))(*(uintptr_t*)fnTarget2 + 0x20))(fnTarget2, fnTarget2 != (uintptr_t)doneCallback);
-                            doneCallback->callbackImpl = 0;
+                            doneCallback->impl = 0;
                         }
                     }
                 }
@@ -258,10 +251,10 @@ int64_t BSPlatform__BSMarketplaceImage::MediaImageDownload_1412eacb0(int request
         operator_delete_sized(chunk, 0x40);
     }
 
-    uintptr_t fnRem = doneCallback->callbackImpl;
+    uintptr_t fnRem = (unsigned long long)doneCallback->impl;
     if (fnRem) {
         (*(void (**)(uintptr_t, bool))(*(uintptr_t*)fnRem + 0x20))(fnRem, fnRem != (uintptr_t)doneCallback);
-        doneCallback->callbackImpl = 0;
+        doneCallback->impl = 0;
     }
 
     return handle;

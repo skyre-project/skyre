@@ -1,6 +1,7 @@
 // BGSProcedureLock: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureLock.h
 #include "types/ProcedureFactory.h"
+#include "types/BGSVisitProceduresInitActorLocation.h"
 #include "types/BGSProcedureFleeExecState.h"
 #include "types/IBSTCreator.h"
 #include "types/BGSProcessContext.h"
@@ -31,15 +32,6 @@ struct Struct_140476a90_state {
     unsigned char location[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140476a90_state) == 0x10, "Struct_140476a90_state layout");
-}
-
-namespace {
-// Struct_140476a00_arVisitor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140476a00_arVisitor {
-    unsigned char _pad_0[0x1C];
-    unsigned char randomizeLocationInInterior;  // 1C  // src: FO4_PDB (confidence: medium) (BGSVisitProceduresInitActorLocation::bRandomizeLocationInInterior)
-};
-static_assert(sizeof(Struct_140476a00_arVisitor) == 0x1D, "Struct_140476a00_arVisitor layout");
 }
 
 // Opaque_140476b90_mgr: an object the code only passes on; src: SHAPE (class not known)
@@ -80,7 +72,7 @@ void BGSProcedureLock::InitActorLocation(Struct_140476a00* arContext /* name src
     char* childReady = (char*)parent->childReady;  // src: GUESS (low)
     if (childReady && (*(bool (**)(char*))(*(char**)childReady + 0x90))(childReady)) {
         BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, (char*)parent->childReady);
-        ((Struct_140476a00_arVisitor*)arVisitor)->randomizeLocationInInterior = 1;
+        ((BGSVisitProceduresInitActorLocation*)arVisitor)->randomizeLocationInInterior = 1;
     }
 }
 

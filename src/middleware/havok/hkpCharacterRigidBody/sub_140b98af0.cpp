@@ -4,6 +4,9 @@
 // list into lifo-allocated scratch arrays, run the plane solver (sub_140c2cf30), classify the result
 // (0 = unsupported, 1/2 = supported/sliding) and append the surviving contact records to the output array a3.
 #include "types/hkLifoAllocator.h"
+#include "types/hkpPhantomAgent.h"
+#include "types/hkpWorldObject.h"
+#include "types/hkpEntity.h"
 #include "types/hkStepInfo.h"
 #include "types/hkpCharacterRigidBody.h"
 #include <windows.h>
@@ -70,15 +73,6 @@ struct Struct_140b98af0_data {
 }
 
 namespace {
-// Struct_140b98af0_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b98af0_body {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b98af0_body) == 0x28, "Struct_140b98af0_body layout");
-}
-
-namespace {
 // Struct_140b98af0_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b98af0_unk00_el {
     unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
@@ -105,15 +99,6 @@ struct Struct_140b98af0_v34 {
     unsigned char broadPhaseType;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b98af0_v34) == 0x29, "Struct_140b98af0_v34 layout");
-}
-
-namespace {
-// Struct_140b98af0_v36: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b98af0_v36 {
-    unsigned char _pad_0[0x160];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b98af0_v36) == 0x161, "Struct_140b98af0_v36 layout");
 }
 
 namespace {
@@ -181,16 +166,6 @@ struct Struct_140b98af0_v25 {
     void* unk98;  // 98
 };
 static_assert(sizeof(Struct_140b98af0_v25) == 0xA0, "Struct_140b98af0_v25 layout");
-}
-
-namespace {
-// Struct_140b98af0_v32: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b98af0_v32 {
-    unsigned char _pad_0[0x18];
-    Struct_140b98af0_v34* collidableA;        // 18  src: GUESS (medium)
-    Struct_140b98af0_v34* collidableB;        // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b98af0_v32) == 0x28, "Struct_140b98af0_v32 layout");
 }
 
 namespace {
@@ -306,7 +281,7 @@ extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepI
     B.init = b;
     B.cap = 0x80000014u;
 
-    Struct_140b98af0_body* body = (Struct_140b98af0_body*)*(char**)&self->character;
+    hkpWorldObject* body = (hkpWorldObject*)*(char**)&self->character;
     int n = ((Struct_140b98af0_ret*)(hkpLinkedCollidable_GetCollisionEntriesAddress_03970((char*)&body->collidable)))->entryCount;
     Scrap C;  // contact entries
     C.data = 0;
@@ -358,14 +333,14 @@ extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepI
                 else
                     pointProperties = (Struct_140b98af0_v31*)((char*)tbl + 0x20LL * tbl->pointCapacity + (long long)tbl->propertySize * bi + 0x30);
                 if ((pointProperties->pointFlags & 8) == 0) {
-                    Struct_140b98af0_v32* constraintEntry = (Struct_140b98af0_v32*)*(char**)(C.data + off);
+                    hkpPhantomAgent* constraintEntry = (hkpPhantomAgent*)*(char**)(C.data + off);
                     char* self20 = (char*)&self->character->collidable.shape;
-                    Struct_140b98af0_v34* unk18 = constraintEntry->collidableA;
+                    Struct_140b98af0_v34* unk18 = (Struct_140b98af0_v34 *)constraintEntry->collidableA;
                     bool isSelfFirst = (char*)unk18 == self20;
                     if (isSelfFirst)
-                        unk18 = constraintEntry->collidableB;
+                        unk18 = (Struct_140b98af0_v34 *)constraintEntry->collidableB;
                     if (unk18->broadPhaseType == 1) {
-                        Struct_140b98af0_v36* unk20 = (Struct_140b98af0_v36*)((char*)unk18 + unk18->ownerOffset);
+                        hkpEntity* unk20 = (hkpEntity*)((char*)unk18 + unk18->ownerOffset);
                         if (unk20) {
                             int size = B.size;
                             if (size == (int)(B.cap & 0x3FFFFFFF)) {
@@ -395,7 +370,7 @@ extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepI
                             (*(__m128*)&entry->velocity) = _mm_setzero_ps();
                             entry->unk20 = 0;
                             entry->unk28 = 0;
-                            int motionKind = unk20->motionType - 4;
+                            int motionKind = unk20->motion.type - 4;
                             if (motionKind) {
                                 if (motionKind == 1)
                                     entry->priority = 2;

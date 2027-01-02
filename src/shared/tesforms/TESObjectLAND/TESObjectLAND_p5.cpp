@@ -4,6 +4,7 @@
 #include <math.h>
 #include "mem_context.h"
 #include "types/TESObjectLAND.h"
+#include "types/NiNode.h"
 #include "types/BSGraphicsBufferPairRecord.h"
 #include "types/MemoryManager.h"
 #include "types/BSTriShape.h"
@@ -198,14 +199,6 @@ inline float fsqrt(float x) {
 
 }
 // sub_1402b3c30: if (a1->flags & 8) dispatch child a1->arr[a2] through sub_140efee60 and call a4 on success
-namespace {
-// Struct_1402b3c30_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402b3c30_child {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402b3c30_child) == 0x120, "Struct_1402b3c30_child layout");
-}
 namespace {
 // TESObjectLAND: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of TESObjectLAND at the same offsets
@@ -461,8 +454,8 @@ long long TESObjectLAND::RunGeometryEnumBlock(int index /* src: GUESS (medium) *
     TESObjectLAND* self /* src: GUESS (medium) */ = (TESObjectLAND*)this;
     long long result = (long long)self;
     if (((*(char*)&self->data) & 8) != 0) {
-        Struct_1402b3c30_child* child = (Struct_1402b3c30_child*)((char**)self->loadedData)[(long long)index];  // src: GUESS (medium)
-        Struct_1402b3c30_target* target = (Struct_1402b3c30_target*)*(char**)(child->children);  // src: GUESS (medium)
+        NiNode* child = (NiNode*)((char**)self->loadedData)[(long long)index];  // src: GUESS (medium)
+        Struct_1402b3c30_target* target = (Struct_1402b3c30_target*)*(char**)(child->children.data);  // src: GUESS (medium)
         float sphere[4];  // src: GUESS (low) copied from target+0xe4..0xf0
         sphere[0] = target->boundCenterX;
         sphere[1] = target->boundCenterY;

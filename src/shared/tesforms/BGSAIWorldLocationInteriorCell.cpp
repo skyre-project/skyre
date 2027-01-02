@@ -2,6 +2,7 @@
 // Layout: types/BGSAIWorldLocationInteriorCell.h
 #include "mem_context.h"
 #include "types/TESObjectCELL.h"
+#include "types/NiPoint3.h"
 #include "types/BSTDerivedCreator.h"
 #include "types/BGSAIWorldLocationInteriorCell.h"
 #include "types/BGSSaveGameBuffer.h"
@@ -30,14 +31,6 @@ extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420de160[];
 extern "C" char DAT_1418c3ac8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-namespace {
-// Struct_140449260_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140449260_DAT_14331c458 {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-}
 extern "C" void* vtbl_1418c4008[];
 extern "C" char DAT_14331c458[];
 
@@ -89,9 +82,9 @@ BGSAIWorldLocationPointRadius* BGSAIWorldLocationInteriorCell::Construct() {
     BGSAIWorldLocationPointRadius* self = (BGSAIWorldLocationPointRadius*)this;
     *(unsigned long long*)&self->point.x = 0;
     (*(const BGSAIWorldLocationPointRadius_vtbl**)(self)) = (const BGSAIWorldLocationPointRadius_vtbl*)vtbl_1418c4008;
-    self->point.z = ((Struct_140449260_DAT_14331c458*)NiPoint3_ZERO)->x;
+    self->point.z = ((NiPoint3*)NiPoint3_ZERO)->x;
     // +0x14 is padding and +0x18 holds a pointer slot in the header, so these stay as raw offsets
-    (*(float*)&self->unk14) = ((Struct_140449260_DAT_14331c458*)NiPoint3_ZERO)->y;
-    *(float*)&self->parentCell = ((Struct_140449260_DAT_14331c458*)NiPoint3_ZERO)->z;
+    (*(float*)&self->unk14) = ((NiPoint3*)NiPoint3_ZERO)->y;
+    *(float*)&self->parentCell = ((NiPoint3*)NiPoint3_ZERO)->z;
     return self;
 }

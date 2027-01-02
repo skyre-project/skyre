@@ -1,14 +1,12 @@
 // name: InitContentCatalogEntry  // src: GUESS (confidence: medium) (fills a catalog entry with ContentId, version, title, lowercase file list, files size, time stamp and the achievement flag)
 // sub_140a6dbd0: init record at a1 from name/array args; lowercases and inserts each array string into a table at +0x50; returns a1.
 #include "types/MemoryManager.h"
+#include "types/BSPlatform__ContentId.h"
 #include "free_global_block.h"
 #include "global_names.h"  // global names
 
 // Opaque_140a6dbd0_elem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a6dbd0_elem;
-
-// Opaque_140a6dbd0_src: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a6dbd0_src;
 
 namespace {
 // Struct_140a6dbd0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -70,7 +68,7 @@ extern "C" char DAT_1417e1408[];
 extern "C" char DAT_141b58020[];
 
 }  // namespace
-extern "C" char* sub_140a6dbd0(Struct_140a6dbd0_self* self /* src: GUESS (medium) */, Opaque_140a6dbd0_src* src /* src: GUESS (medium) */,
+extern "C" char* sub_140a6dbd0(Struct_140a6dbd0_self* self /* src: GUESS (medium) */, BSPlatform__ContentId* src /* src: GUESS (medium) */,
                                Rec* other /* src: GUESS (low) */, const char* name /* src: GUESS (medium) */,
                                Struct_140a6dbd0_list* list /* src: GUESS (medium) */,
                                void* modTime /* src: GUESS (low) */, void* contextPtr /* src: GUESS (low) */,

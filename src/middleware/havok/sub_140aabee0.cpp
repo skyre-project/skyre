@@ -3,15 +3,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140aabee0_DAT_1420bce00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140aabee0_DAT_1420bce00 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140aabee0_DAT_1420bce00) == 0x28, "Struct_140aabee0_DAT_1420bce00 layout");
-}
+#include "types/hkMemoryAllocator.h"
 
 namespace {
 struct DirEntry {
@@ -73,7 +65,7 @@ extern "C" unsigned int sub_140aabee0(const char* path, ArrData* outArr) {
 
     temp.len = 0;
     if (temp.capAndFlags >= 0) {
-        (*(void (**)(void*, char*, uint32_t))((Struct_140aabee0_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->unk20)(
+        (*(void (**)(void*, char*, uint32_t))&((hkMemoryAllocator_vtbl*)hkContainerTempAllocator_s_alloc)->bufFree)(
             &hkContainerTempAllocator_s_alloc, temp.data, (uint32_t)temp.capAndFlags & 0x3FFFFFFFu);
     }
 
@@ -119,7 +111,7 @@ extern "C" unsigned int sub_140aabee0(const char* path, ArrData* outArr) {
 
     resolved.len = 0;
     if (resolved.capAndFlags >= 0) {
-        (*(void (**)(void*, char*, uint32_t))((Struct_140aabee0_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->unk20)(
+        (*(void (**)(void*, char*, uint32_t))&((hkMemoryAllocator_vtbl*)hkContainerTempAllocator_s_alloc)->bufFree)(
             &hkContainerTempAllocator_s_alloc, resolved.data, (uint32_t)resolved.capAndFlags & 0x3FFFFFFFu);
     }
 

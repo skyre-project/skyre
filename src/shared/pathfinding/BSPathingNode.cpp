@@ -1,6 +1,7 @@
 // BSPathingNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathingNode.h
 #include "types/BSPathingNode.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "mem_tag_field_vcall.h"
 #include "types/NiRefObject.h"
@@ -62,15 +63,6 @@ extern "C" unsigned char sub_1411b6ab0_dummy_unused_guard(void);
 extern "C" MovementMessageActivateDoor* MovementMessageActivateDoor_ctor(MovementMessageActivateDoor* p, void* q);
 struct MovementMessageActivateDoor;
 extern "C" void BSPathingLocation_SetLocation(void* out, void* src);
-namespace {
-// Struct_1412041b0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412041b0_prev {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1412041b0_prev) == 0x10, "Struct_1412041b0_prev layout");
-}
 namespace {
 // Struct_1412041b0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412041b0_slot {
@@ -204,7 +196,7 @@ char BSPathingNode::GetActionAtNode(void* slot__p) {
     Struct_1412041b0_slot* slot /* src: GUESS (high) */ = (Struct_1412041b0_slot*)slot__p;
     MovementMessage* obj = self->actionAtNode;  // src: GUESS (medium) refcounted object held at +0x30
     if (obj) {
-        Struct_1412041b0_prev* prev = (Struct_1412041b0_prev*)slot->ptr;  // src: GUESS (medium) previously stored object
+        CountedObject* prev = (CountedObject*)slot->ptr;  // src: GUESS (medium) previously stored object
         if ((char*)obj != (char*)prev) {
             // refcount lives at +8 of the object
             _InterlockedIncrement((volatile long*)&obj->_refCount);

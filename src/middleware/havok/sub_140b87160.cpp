@@ -2,6 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Trace-record helper: TtSetSurfVel. Updates or allocates a 0x40 record and calls sub_140b82f10.
 #include "types/hkMemoryAllocator.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkpModifierConstraintAtom.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkpDynamicsContactMgr.h"
 #include "types/hkpConstraintOwner.h"
@@ -29,50 +32,6 @@ static_assert(sizeof(Struct_140b87160_p) == 0x38, "Struct_140b87160_p layout");
 }
 
 namespace {
-// Struct_140b87160_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b87160_v10 {
-    void* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b87160_v10) == 0x18, "Struct_140b87160_v10 layout");
-}
-
-namespace {
-// Struct_140b87160_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b87160_v17 {
-    void* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b87160_v17) == 0x18, "Struct_140b87160_v17 layout");
-}
-
-namespace {
-// Struct_140b87160_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b87160_Value {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b87160_Value) == 0x20, "Struct_140b87160_Value layout");
-}
-
-namespace {
-// Struct_140b87160_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b87160_rec {
-    short atomType;  // 00  src: GUESS (medium)
-    unsigned char _pad_2[0xE];
-    short atomSize;  // 10  src: GUESS (medium)
-    unsigned char _pad_12[0x6];
-};
-static_assert(sizeof(Struct_140b87160_rec) == 0x18, "Struct_140b87160_rec layout");
-}
-
-namespace {
 // Struct_140b87160_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b87160_v16 {
     unsigned char _pad_0[0x8];
@@ -97,13 +56,13 @@ extern "C" void* sub_140b87160(hkpDynamicsContactMgr* manager, long long body, h
     hkpConstraintInstance* instance = (hkpConstraintInstance*)result;
     if (result) {
         constraintOwner->checkAccessRw();
-        Struct_140b87160_Value* Value = (Struct_140b87160_Value*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140b87160_v10* unk08 = (Struct_140b87160_v10*)Value->timerCursor;
-        if ((unsigned long long)unk08 < Value->timerEnd) {
-            unk08->label = str_TtSetSurfVel;
+        hkMonitorStream* Value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+        hkMonitorStream__TimerCommand* unk08 = (hkMonitorStream__TimerCommand*)Value->end;
+        if ((unsigned long long)unk08 < ((unsigned long long)Value->capacityMinusPadding)) {
+            unk08->name = (const char *)str_TtSetSurfVel;
             unsigned long long timeStamp = __rdtsc();
             unk08->timeStamp = timeStamp;
-            Value->timerCursor = (unsigned long long)&unk08->unk10;
+            Value->end = (char *)(unsigned long long)&unk08->next;
         }
         __m128 velVec = *velWorld;
         if ((long long)instance->entities[0] == body)
@@ -114,22 +73,22 @@ extern "C" void* sub_140b87160(hkpDynamicsContactMgr* manager, long long body, h
         } else {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* mm = tls->heap;
-            Struct_140b87160_rec* rec = (Struct_140b87160_rec*)mm->blockAlloc(0x40);
+            hkpModifierConstraintAtom* rec = (hkpModifierConstraintAtom*)mm->blockAlloc(0x40);
             if (rec) {
-                rec->atomType = 0x1D;
-                rec->atomSize = 0x40;
+                rec->type = 0x1D;
+                rec->modifierAtomSize = 0x40;
             }
             *(__m128*)((Struct_140b87160_rec_2*)rec)->surfaceVelocity = velVec;
             hkpWorldConstraintUtil_addModifier(instance, (long long*)constraintOwner, (short*)rec);
         }
         result = TlsGetValue(hkMonitorStream_m_instance);
         Struct_140b87160_v16* savedResult = (Struct_140b87160_v16*)result;
-        Struct_140b87160_v17* monitorEntry = (Struct_140b87160_v17*)savedResult->monitorEntry;
+        hkMonitorStream__TimerCommand* monitorEntry = (hkMonitorStream__TimerCommand*)savedResult->monitorEntry;
         if ((unsigned long long)monitorEntry < savedResult->timerEnd) {
-            monitorEntry->label = str_Et;
+            monitorEntry->name = (const char *)str_Et;
             result = (void*)__rdtsc();
             monitorEntry->timeStamp = (unsigned int)(unsigned long long)result;
-            savedResult->monitorEntry = (unsigned long long)&monitorEntry->unk10;
+            savedResult->monitorEntry = (unsigned long long)&monitorEntry->next;
         }
     }
     return result;

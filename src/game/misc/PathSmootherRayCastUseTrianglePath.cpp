@@ -53,16 +53,6 @@ static_assert(sizeof(Struct_14120ac40_srcEntry_unk00) == 0x30, "Struct_14120ac40
 }
 
 namespace {
-// Struct_14120ac40_srcEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14120ac40_srcEntry {
-    Struct_14120ac40_srcEntry_unk00* navMesh;  // 00  src: GUESS (medium)
-    unsigned short triangleIndex;                    // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_14120ac40_srcEntry) == 0x10, "Struct_14120ac40_srcEntry layout");
-}
-
-namespace {
 // Struct_14120ae00_srcBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120ae00_srcBase {
     unsigned char _pad_0[0x28];
@@ -162,8 +152,8 @@ PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath::Construc
     Struct_14120ac40_sourceObj* sourceObj = (Struct_14120ac40_sourceObj*)this->trianglePath;  // src: GUESS (medium) source array holder
     if (sourceObj->count) {
         do {
-            Struct_14120ac40_srcEntry* srcEntry = (Struct_14120ac40_srcEntry*)(sourceObj->entries)[entryIdx].unk00;  // src: GUESS (medium) current source element
-            unsigned long long key = srcEntry->navMesh->unk28 + ((unsigned long long)srcEntry->triangleIndex << 4);  // src: GUESS (low) hashed key
+            NavmeshPathPoint* srcEntry = (NavmeshPathPoint*)(sourceObj->entries)[entryIdx].unk00;  // src: GUESS (medium) current source element
+            unsigned long long key = ((Struct_14120ac40_srcEntry_unk00 *)srcEntry->navmesh)->unk28 + ((unsigned long long)srcEntry->triangleIndex << 4);  // src: GUESS (low) hashed key
             if (key) {
                 BSTHashMap_Insert_0db80((char*)SCATTER_BODY(&this->triangleToPathTriangleIndexMap), &key, &idx, &tableSlot);
                 sourceObj = (Struct_14120ac40_sourceObj*)this->trianglePath;

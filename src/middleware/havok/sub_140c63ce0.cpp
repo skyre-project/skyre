@@ -6,6 +6,7 @@
 #include "havok_stack_memory.h"
 #include "havok_string_map.h"
 #include "types/hkDataClassImpl.h"
+#include "types/hkDataWorldDict__ObjectTracker.h"
 
 namespace {
 struct Struct_140c63ce0_subclass {  // an entry of the multimap: parent -> subclass
@@ -15,14 +16,6 @@ struct Struct_140c63ce0_subclass {  // an entry of the multimap: parent -> subcl
 };
 static_assert(sizeof(Struct_140c63ce0_subclass) == 0x10, "Struct_140c63ce0_subclass layout");
 
-struct Struct_140c63ce0_tracker {  // hkDataWorldDict::ObjectTracker
-    unsigned char _pad_0[0x8];
-    unsigned char classes[0x18];            // 08 hkStringMap: name -> class
-    Struct_140c63ce0_subclass* subclasses;  // 20 hkSerializeMultiMap: parent -> subclasses
-    unsigned char _pad_28[0x68];
-    unsigned char classWrappers[0x18];  // 90 hkStringMap: name -> referenced object
-};
-static_assert(sizeof(Struct_140c63ce0_tracker) == 0xA8, "Struct_140c63ce0_tracker layout");
 
 // hkLocalArray<T>: the first `kLocal` elements live on the thread's stack of memory.
 template <class T, int kLocal>
@@ -53,14 +46,14 @@ struct LocalArray {
 };
 }
 
-extern "C" void hkDataWorldDict_ObjectTracker_removeClassContent(Struct_140c63ce0_tracker* tracker, hkDataClassImpl* klass);  // 140c61d60: removeClassContent
+extern "C" void hkDataWorldDict_ObjectTracker_removeClassContent(hkDataWorldDict__ObjectTracker* tracker, hkDataClassImpl* klass);  // 140c61d60: removeClassContent
 extern "C" int hkSerializeMultiMap_removeByValue(void* subclasses, hkDataClassImpl* parent, hkDataClassImpl* const* subclass);  // 140c61ce0: hkSerializeMultiMap::removeByValue
 extern "C" void hkDataClassDict_selfDestruct(hkDataClassImpl* klass);  // 140c62960: hkDataClassDict::selfDestruct
 extern "C" int hkSerializeMultiMap_getFirstIndex_60ad0(void* subclasses, hkDataClassImpl* parent);  // 140c60ad0: hkSerializeMultiMap::getFirstIndex
 extern "C" void hkSerializeMultiMap_removeKey_62110(void* subclasses, hkDataClassImpl* parent);  // 140c62110: hkSerializeMultiMap::removeByKey
 extern "C" unsigned long long hkCachedHashMap_remove_b5d60(void* map, const char* key);  // 140ab5d60: hkStringMap::remove
 
-extern "C" void sub_140c63ce0(Struct_140c63ce0_tracker* tracker /* src: GUESS (high) */, hkDataClassImpl* klass /* src: GUESS (high) */) {
+extern "C" void sub_140c63ce0(hkDataWorldDict__ObjectTracker* tracker /* src: GUESS (high) */, hkDataClassImpl* klass /* src: GUESS (high) */) {
     const char* name = klass->getName();
     hkDataClassImpl* known = name ? (hkDataClassImpl*)hkCachedHashMap_getWithDefault(tracker->classes, name, 0) : nullptr;
     hkDataWorldDict_ObjectTracker_removeClassContent(tracker, klass);
@@ -74,8 +67,8 @@ extern "C" void sub_140c63ce0(Struct_140c63ce0_tracker* tracker /* src: GUESS (h
         const int first = hkSerializeMultiMap_getFirstIndex_60ad0(&tracker->subclasses, klass);
         const bool hadSubclasses = first != -1;
         if (hadSubclasses) {
-            for (int index = first; index != -1; index = tracker->subclasses[index].next)
-                havok::PushBack(subclasses.array, tracker->subclasses[index].subclass);
+            for (int index = first; index != -1; index = ((Struct_140c63ce0_subclass *)tracker->subclasses)[index].next)
+                havok::PushBack(subclasses.array, ((Struct_140c63ce0_subclass *)tracker->subclasses)[index].subclass);
         }
         for (int i = 0; i < subclasses.array.size; ++i) {
             sub_140c63ce0(tracker, subclasses.array.items[i]);

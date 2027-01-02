@@ -3,18 +3,6 @@
 #include "types/GFxKeyboardState.h"
 
 namespace {
-// Struct_140ded560_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ded560_a1_2 {
-    unsigned char _pad_0[0x665];
-    unsigned char unk665[0x8];          // 665  src: SHAPE (embedded object: address only)
-    unsigned char unk66D[0x8];          // 66D  src: SHAPE (embedded object: address only)
-    unsigned char unk675[0x8];          // 675  src: SHAPE (embedded object: address only)
-    unsigned char unk67D[0x3];          // 67D  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ded560_a1_2) == 0x680, "Struct_140ded560_a1_2 layout");
-}
-
-namespace {
 // Struct_140ded560_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ded560_v2 {
     unsigned char _pad_0[0x640];
@@ -33,8 +21,8 @@ extern "C" __int64 sub_140ded560(GFxKeyboardState* keyboardState /* src: GUESS (
     queueStorage->unk648 = 0;
     crt_memset(queueStorage, 0, 0x640);
     *(unsigned __int64*)&keyboardState->Keymap = 0;
-    *(unsigned __int64*)((Struct_140ded560_a1_2*)keyboardState)->unk66D = 0;
-    *(unsigned __int64*)((Struct_140ded560_a1_2*)keyboardState)->unk675 = 0;
-    *(unsigned __int64*)((Struct_140ded560_a1_2*)keyboardState)->unk67D = 0;
+    *(unsigned __int64*)&keyboardState->Keymap[8] = 0;
+    *(unsigned __int64*)&keyboardState->Keymap[16] = 0;
+    *(unsigned __int64*)&keyboardState->Keymap[24] = 0;
     return 0;
 }

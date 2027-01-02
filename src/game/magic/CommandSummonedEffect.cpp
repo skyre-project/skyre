@@ -2,6 +2,7 @@
 // Layout: types/CommandSummonedEffect.h
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/BSHandleRefObject.h"
 #include "types/ActiveEffect.h"
 #include "types/CommandSummonedEffect.h"
 #include "types/MagicItem.h"
@@ -35,15 +36,6 @@ struct Struct_1405c4fb0_unk20 {
 static_assert(sizeof(Struct_1405c4fb0_unk20) == 0x10, "Struct_1405c4fb0_unk20 layout");
 }
 
-namespace {
-// Struct_1405c4fb0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405c4fb0_held {
-    unsigned char _pad_0[0x20];
-    Struct_1405c4fb0_unk20* handleRefObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405c4fb0_held) == 0x30, "Struct_1405c4fb0_held layout");
-}
 extern "C" char DAT_1418f6a18[];
 struct Obj;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
@@ -67,20 +59,20 @@ CommandSummonedEffect* CommandSummonedEffect::Construct(TESObjectREFR* apCaster 
 void CommandSummonedEffect::Start() {
     SKD_FN(1405c4fb0);
     unsigned handle;  // src: GUESS (medium)
-    Struct_1405c4fb0_held* refObj;  // src: GUESS (medium)
+    Actor* refObj;  // src: GUESS (medium)
     long long ret;  // src: GUESS (low)
     handle = this->caster;
     refObj = 0;
     // BSPointerHandle::get: resolves the handle into a refcounted object.
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &refObj);
     Actor* target = MagicTarget_GetTargetAsActor(this->target);  // src: GUESS (medium)
-    Struct_1405c4fb0_held* held = refObj;  // src: GUESS (medium)
+    Actor* held = refObj;  // src: GUESS (medium)
     ret = Actor_TransferCommandedActor(target, refObj);  // src: GUESS (low)
     if (held) {
         // Release the refcounted object returned by the handle lookup.
-        ret = (unsigned)_InterlockedDecrement((volatile long*)&held->refCount);
+        ret = (unsigned)_InterlockedDecrement((volatile long*)&held->_refCount);
         if ((ret & 0x3FF) == 0)
-            return (void)(((long long (*)(void*))(*(const NiRefObject_vtbl**)&held->handleRefObject)->DeleteThis)(&held->handleRefObject));
+            return (void)(((long long (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*held))->DeleteThis)((Struct_1405c4fb0_unk20 **)&static_cast<BSHandleRefObject&>(*held)));
     }
     return;  // src: GUESS (low)
 }

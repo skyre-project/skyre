@@ -1,15 +1,13 @@
 // name: ReplaceTagsWithText<ActiveEffectReplaceTagsFunc>  // src: LE_MAP (??$ReplaceTagsWithText@VActiveEffectReplaceTagsFunc@@@@YAXAAV?$BSStringT@D$0PPPPPPPP@VDynamicMemoryManagementPol@@@@AAVActiveEffectReplaceTagsFunc@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1405bdd80: BSString tag replacement parser (<tag.fmt=arg>)
 #include "types/MemoryManager.h"
+#include "types/ActiveEffectReplaceTagsFunc.h"
 #include "types/ScrapHeap.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
 #include "free_global_block.h"
 #include "global_names.h"  // global names
-
-// Opaque_1405bdd80_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405bdd80_ctx;
 
 typedef unsigned long long u64;
 
@@ -59,7 +57,7 @@ __forceinline uint32_t StrLenInline(const BSStr* s) {
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void sub_1405bdd80(BSStr* self, Opaque_1405bdd80_ctx* ctx /* src: GUESS (low) */) {
+extern "C" void sub_1405bdd80(BSStr* self, ActiveEffectReplaceTagsFunc* ctx /* src: GUESS (low) */) {
     const char* text = self->data ? self->data : str_Empty_19;  // src: GUESS (medium)
     if (!strchr(text, '<'))
         return;

@@ -146,14 +146,6 @@ inline bool HasNonNull(char* base)  // any non-null pointer among the u16 count 
     return false;
 }
 }
-namespace {
-// Struct_140526950_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140526950_owner {
-    unsigned char _pad_0[0x20];
-    float gravity;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140526950_owner) == 0x24, "Struct_140526950_owner layout");
-}
 extern "C" void BGSWaterCollisionManager_PlaySplashEffects_24c10(void* node, float t);  // 140524c10
 extern "C" void bhkWorldObject_SetUnderwater(void* node, bool b);  // 141048380
 extern "C" bool IsDynamicMotionType(int* p);  // 14105a590
@@ -426,14 +418,14 @@ unsigned hkpEntity::ProcessFloatingSettle(float dt, float tm) {
     }
 
     int gate = *(unsigned char*)&this->motion.type;
-    Struct_140526950_owner* owner = 0;
-    if (IsDynamicMotionType(&gate)) owner = ((Struct_140526950_owner*)this->world);
+    hkpWorld* owner = 0;
+    if (IsDynamicMotionType(&gate)) owner = this->world;
     if (owner) {
         int constraintCount;
         __m128 ownerVec;
         {
             RdGuard g(((char*)owner));
-            ownerVec = _mm_loadu_ps((float*)&owner->gravity);
+            ownerVec = _mm_loadu_ps((float*)&owner->gravity.x);
             constraintCount = hkpEntity_getNumConstraints((char*)this);
         }
         __m128 selfVec = _mm_loadu_ps((float*)&this->motion.linearVelocity);

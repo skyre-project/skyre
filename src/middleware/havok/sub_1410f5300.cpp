@@ -2,6 +2,8 @@
 // sub_1410f5300 -- gather mesh vertices/indices from a Havok geometry builder into two arrays
 // (vertex array at a3+0, index/triangle array at a3+0x10); mode at src+0x1b8 (2 = list, 3 = hashed).
 #include "types/hkMemoryAllocator.h"
+#include "types/hkGeometry.h"
+#include "types/_nested.h"
 #include "types/Struct_1410f34f0.h"
 #include "types/hkgpConvexHull.h"
 #include <emmintrin.h>
@@ -72,29 +74,6 @@ struct Struct_1410f5300_t {
 static_assert(sizeof(Struct_1410f5300_t) == 0x28, "Struct_1410f5300_t layout");
 }
 
-namespace {
-// Struct_1410f5300_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410f5300_a3 {
-    unsigned char _pad_0[0x8];
-    int vertexCount;                          // 08  src: GUESS (medium)
-    int vertexCapacity;                          // 0C  src: GUESS (medium)
-    char* triangles;                        // 10  src: GUESS (medium)
-    int tbase;                          // 18  src: GUESS (low)
-    int triangleCapacity;                          // 1C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410f5300_a3) == 0x20, "Struct_1410f5300_a3 layout");
-}
-
-namespace {
-// Struct_1410f5300_tri: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410f5300_tri {
-    unsigned char _pad_0[0x8];
-    int count;                          // 08  src: GUESS (medium)
-    int capacity;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410f5300_tri) == 0x10, "Struct_1410f5300_tri layout");
-}
-
 extern "C" void* DAT_1420bce08[];  // allocator object (vtable first)
 
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemSize);  // 140aa36f0
@@ -126,37 +105,37 @@ static inline __m128 transformCell(char* cfg, const int* cell) {
 }
 }
 
-extern "C" void sub_1410f5300(hkgpConvexHull* hull /* src: GUESS (low) */, int xformFlag /* src: GUESS (low) */, Struct_1410f5300_a3* outBuf /* src: GUESS (low) */) {
+extern "C" void sub_1410f5300(hkgpConvexHull* hull /* src: GUESS (low) */, int xformFlag /* src: GUESS (low) */, hkGeometry* outBuf /* src: GUESS (low) */) {
     bool raw = (xformFlag == 0);
     Struct_1410f34f0* cfg = (Struct_1410f34f0*)hull->data;
     int mode = cfg->unk1B8;
 
     if (mode == 2) {
-        long long base = outBuf->vertexCount;
+        long long base = outBuf->vertices.size;
         Arr4 idx;
         idx.data = nullptr;
         idx.size = 0;
         idx.capFlags = 0x80000000;
         int n = cfg->vertexCount;
         int want = (int)base + n;
-        int cap = outBuf->vertexCapacity & 0x3fffffff;
+        int cap = outBuf->vertices.capacityAndFlags & 0x3fffffff;
         if (cap < want) {
             if (want < 2 * cap) want = 2 * cap;
             hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, outBuf, want, 0x10);
         }
-        outBuf->vertexCount += n;
-        Struct_1410f5300_tri* tri = (Struct_1410f5300_tri*)&outBuf->triangles;
+        outBuf->vertices.size += n;
+        clib::hkArray* tri = (clib::hkArray*)&outBuf->triangles.data;
         __m128* vout = &((__m128*)(*(char**)outBuf))[base];
-        long long tbase = outBuf->tbase;
+        long long tbase = outBuf->triangles.size;
         int cnt2 = ((Struct_1410f5300_data*)hull->data)->vertexCount;
         int add = 2 * cnt2 - 4;
         want = (int)tbase + add;
-        cap = tri->capacity & 0x3fffffff;
+        cap = tri->capacityAndFlags & 0x3fffffff;
         if (cap < want) {
             if (want < 2 * cap) want = 2 * cap;
             hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, tri, want, 0x10);
         }
-        tri->count += add;
+        tri->size += add;
         char* tout = (char*)&((Struct_1410f5300_tri_el*)(*(char**)tri))[tbase];
         int need = ((Struct_1410f5300_data*)hull->data)->vertexCount;
         int icap = idx.capFlags & 0x3fffffff;
@@ -191,30 +170,30 @@ extern "C" void sub_1410f5300(hkgpConvexHull* hull /* src: GUESS (low) */, int x
         if (idx.capFlags >= 0)
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(idx.data, 4 * idx.capFlags);
     } else if (mode == 3) {
-        long long base = outBuf->vertexCount;
+        long long base = outBuf->vertices.size;
         Map16 map;
         map.data = nullptr;
         map.size = 0;
         map.capFlags = -1;
         int n = cfg->vertexCount;
         int want = (int)base + n;
-        int cap = outBuf->vertexCapacity & 0x3fffffff;
+        int cap = outBuf->vertices.capacityAndFlags & 0x3fffffff;
         if (cap < want) {
             if (want < 2 * cap) want = 2 * cap;
             hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, outBuf, want, 0x10);
         }
-        outBuf->vertexCount += n;
-        long long tbase = outBuf->tbase;
+        outBuf->vertices.size += n;
+        long long tbase = outBuf->triangles.size;
         __m128* vout = &((__m128*)(*(char**)outBuf))[base];
         int tn = ((Struct_1410f5300_data*)hull->data)->triangleCount;
-        cap = outBuf->triangleCapacity & 0x3fffffff;
+        cap = outBuf->triangles.capacityAndFlags & 0x3fffffff;
         want = tn + (int)tbase;
         if (cap < want) {
             if (want < 2 * cap) want = 2 * cap;
-            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &outBuf->triangles, want, 0x10);
+            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &outBuf->triangles.data, want, 0x10);
         }
-        outBuf->tbase += tn;
-        char* tout = outBuf->triangles + 0x10 * tbase;
+        outBuf->triangles.size += tn;
+        char* tout = (char *)outBuf->triangles.data + 0x10 * tbase;
         hkMapBase_unsigned_long_long_unsigned_long_long_reserve(&map, hkContainerHeapAllocator_s_alloc, *(unsigned*)&((Struct_1410f5300_data*)hull->data)->vertexCount);
         for (Struct_1410f5300_node* node = ((Struct_1410f5300_data*)hull->data)->firstVertex; node; ++vout) {
             int cnt = map.size & 0x7fffffff;

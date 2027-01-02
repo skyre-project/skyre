@@ -73,30 +73,11 @@ struct Struct_1407bb190_d {
 };
 }
 
-namespace {
-// Struct_1407bb4b0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407bb4b0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407bb4b0_unk20) == 0x10, "Struct_1407bb4b0_unk20 layout");
-}
-
 // Opaque_1407b9ad0_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407b9ad0_arg3;
 
 // Opaque_1407b9ad0_arg4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407b9ad0_arg4;
-
-namespace {
-// Struct_1407bb4b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407bb4b0_entry {
-    unsigned char _pad_0[0x20];
-    Struct_1407bb4b0_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407bb4b0_entry) == 0x30, "Struct_1407bb4b0_entry layout");
-}
 
 namespace {
 // Struct_1407bb190_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -544,15 +525,15 @@ long long FleePackage::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */
         u64 remaining = count;  // src: GUESS (medium)
         do {
             unsigned entryId = *(unsigned*)(*entryPtrs + byteOffset);  // src: GUESS (medium)
-            Struct_1407bb4b0_entry* entry = 0;  // src: GUESS (medium) -- ref-counted object
+            TESObjectREFR* entry = 0;  // src: GUESS (medium) -- ref-counted object
             BSPointerHandleManagerInterface_GetSmartPointer(&entryId, (char**)&entry);
             buf->WriteTag3((unsigned long long)entry);
             if (entry) {
                 // release one reference; destroy via vtable slot 1 when the count hits a boundary
-                unsigned newCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) - 1;  // src: GUESS (medium)
+                unsigned newCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) - 1;  // src: GUESS (medium)
                 lastRefCount = newCount;
                 if ((newCount & 0x3FF) == 0)
-                    ((NiRefObject*)&entry->handleRefObject)->DeleteThis();
+                    ((NiRefObject*)&static_cast<BSHandleRefObject&>(*entry))->DeleteThis();
             }
             byteOffset += 4;
             --remaining;

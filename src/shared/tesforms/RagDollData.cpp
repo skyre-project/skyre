@@ -2,6 +2,7 @@
 // Layout: types/RagDollData.h
 #include "mem_context.h"
 #include "types/_nested.h"
+#include "types/BSLagBoneController.h"
 #include "types/hkpLinkedCollidable.h"
 #include "types/hkpWorldObject.h"
 #include "types/NiPoint3.h"
@@ -119,17 +120,6 @@ extern "C" int crt_memcmp(const void* a, const void* b, unsigned long long n);  
 struct Opaque_14024b4e0_chainHead;
 // Opaque_14024b4e0_resultObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14024b4e0_resultObj;
-namespace {
-// Struct_14024b4e0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14024b4e0_rec {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14024b4e0_rec) == 0x128, "Struct_14024b4e0_rec layout");
-}
 extern "C" void RagDollData_CreateRagDollBoneArray(unsigned char* p1, void** p2);  // 14024bca0
 extern "C" unsigned char RagDollData_UpdateRagDollDataFromNode(void* ctx, void* node, void* index, char flag);  // 14024bdd0
 extern "C" char NiMatrix3_ToEulerAnglesXYZ(void* a, void* b, void* c, void* d);  // 140eddc30
@@ -234,8 +224,6 @@ __forceinline char visitChildren(char* a2Arg, VisitFn fn) {
 }
 }
 // sub_14024bbe0 -- count nodes in a subtree that satisfy a virtual predicate (stops if self is claimed)
-// Opaque_14024bbe0_childNode: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14024bbe0_childNode;
 extern "C" unsigned char RagDollData_CountRagDollBones(NiNode* self);
 namespace {
 // Struct_14024bdd0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -320,29 +308,6 @@ struct Struct_14024c1e0_v8 {
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14024c1e0_v8) == 0x18, "Struct_14024c1e0_v8 layout");
-}
-namespace {
-// Struct_14024c1e0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14024c1e0_target {
-    char* unk00;  // 00
-    unsigned char _pad_8[0x40];
-    unsigned char localRotation[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    int unk68;                          // 68
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_14024c1e0_target) == 0x70, "Struct_14024c1e0_target layout");
-}
-namespace {
-// Struct_14024c1e0_nestedRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14024c1e0_nestedRec {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14024c1e0_nestedRec) == 0x128, "Struct_14024c1e0_nestedRec layout");
 }
 struct M3_14024c1e0;
 extern "C" char DAT_14331c460[];
@@ -502,10 +467,10 @@ bool RagDollData::UpdateDataFromReference(Character* refObj /* src: GUESS (mediu
             if (chainObj != nullptr) {
                 chainObj = (void**)((void* (*)(void*))(*(const Character_vtbl**)refObj)->Get3D2)(refObj);  // class: GUESS (confidence: medium) (read, not recorded)
                 if (chainObj != nullptr) {
-                    Struct_14024b4e0_rec* rec = (Struct_14024b4e0_rec*)((void* (*)(void*))(*(void***)chainObj)[0x18 / 8])(chainObj);
-                    if (rec != nullptr && rec->childCount != 0 &&
-                        *(void**)(rec->children) != nullptr) {
-                        NiMatrix3_ToEulerAnglesXYZ(*(char**)(rec->children) + 0x48, &state->bip01Rot, &state->bip01RotY,
+                    NiNode* rec = (NiNode*)((void* (*)(void*))(*(void***)chainObj)[0x18 / 8])(chainObj);
+                    if (rec != nullptr && rec->children.freeIdx != 0 &&
+                        *(void**)(rec->children.data) != nullptr) {
+                        NiMatrix3_ToEulerAnglesXYZ(*(char**)(rec->children.data) + 0x48, &state->bip01Rot, &state->bip01RotY,
                                                    &state->bip01RotZ);
                     }
                 }
@@ -623,8 +588,8 @@ unsigned char RagDollData::CountRagDollBones(void* self__p) {
             do {
                 NiCollisionObject* child = (NiCollisionObject*)*(void***)(byteOff + (char*)self->children.data);  // src: GUESS (medium)
                 if (child) {
-                    Opaque_14024bbe0_childNode* childNode = (Opaque_14024bbe0_childNode*)((void* (*)(void*))(((void**)(*(void **)child)))[0x18 / 8])(child);  // src: GUESS (low)
-                    if (childNode) count += RagDollData_CountRagDollBones((NiNode*)childNode);  // src: GUESS (low)
+                    NiNode* childNode = (NiNode*)((void* (*)(void*))(((void**)(*(void **)child)))[0x18 / 8])(child);  // src: GUESS (low)
+                    if (childNode) count += RagDollData_CountRagDollBones(childNode);  // src: GUESS (low)
                 }
                 byteOff += 8;
             } while (--remaining);
@@ -804,17 +769,17 @@ void RagDollData::UpdateBip01NodeFromRagdollData(TESObjectREFR* obj /* src: GUES
         if (nested) {
             Tmp tmp;  // src: GUESS (low)
             ((void (*)(void* out, float a2, float a3, float a4))NiMatrix3_FromEulerAnglesXYZ)(tmp.v8, key[4], key[5], key[6]);
-            Struct_14024c1e0_nestedRec* nestedRec = (Struct_14024c1e0_nestedRec*)(*(char* (**)(char*))(*(char**)nested + 0x18))(nested);  // src: GUESS (low)
+            NiNode* nestedRec = (NiNode*)(*(char* (**)(char*))(*(char**)nested + 0x18))(nested);  // src: GUESS (low)
             if (nestedRec) {
-                if (nestedRec->childCount) {
-                    Struct_14024c1e0_target* target = (Struct_14024c1e0_target*)*(char**)(nestedRec->children);  // src: GUESS (low)
+                if (nestedRec->children.freeIdx) {
+                    BSLagBoneController* target = (BSLagBoneController*)*(char**)(nestedRec->children.data);  // src: GUESS (low)
                     if (target) {
                         tmp.v11 = 0;
                         // copy the 0x30-byte record into the target
                         (*(P16*)&target->localRotation) = *(P16*)tmp.v8;
-                        (*(P16*)&target->unk58) = *(P16*)((Struct_14024c1e0_v8*)tmp.v8)->unk10;
-                        target->unk68 = tmp.v9;
-                        char* targetVtbl = target->unk00;  // src: GUESS (low)
+                        (*(P16*)&target->localPosition) = *(P16*)((Struct_14024c1e0_v8*)tmp.v8)->unk10;
+                        (*(int*)&target->rotVelocity) = tmp.v9;
+                        char* targetVtbl = (*(char **)target);  // src: GUESS (low)
                         tmp.v10 = 0;
                         (*(void (**)(char*, int*))(targetVtbl + 0x180))((char*)target, &tmp.v10);
                     }

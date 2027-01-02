@@ -4,6 +4,7 @@
 // field it also samples heights along the far edges; when the box is entirely above or below the
 // terrain the appended entries are dropped again (size restored to its entry value).
 #include "types/hkpTriSampledHeightFieldBvTreeShape.h"
+#include "types/_nested.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -22,16 +23,6 @@ struct Struct_push_a0 {
     int unk08;                          // 08
     int unk0C;                          // 0C
 };
-}
-
-namespace {
-// Struct_140b49a00_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b49a00_a3 {
-    unsigned char _pad_0[0x8];
-    int size;                          // 08  src: GUESS (medium)
-    int capacityAndFlags;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b49a00_a3) == 0x10, "Struct_140b49a00_a3 layout");
 }
 
 extern "C" char DAT_1420bce08[];
@@ -53,7 +44,7 @@ inline void push(char* arr, int v) {
 }
 }
 
-extern "C" void sub_140b49a00(hkpTriSampledHeightFieldBvTreeShape* bvShape /* src: GUESS (medium) */, __m128* queryAabb /* src: GUESS (medium) */, Struct_140b49a00_a3* outList /* src: GUESS (medium) */) {
+extern "C" void sub_140b49a00(hkpTriSampledHeightFieldBvTreeShape* bvShape /* src: GUESS (medium) */, __m128* queryAabb /* src: GUESS (medium) */, clib::hkArray* outList /* src: GUESS (medium) */) {
     __m128 box[2];
     unsigned int xmax, ymax, ymin, xmin;
     unsigned int flag;

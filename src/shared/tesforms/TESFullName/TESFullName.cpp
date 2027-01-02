@@ -14,15 +14,6 @@
 #include "singletons.h"
 
 namespace {
-// Struct_140281350_fullName: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140281350_fullName {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    unsigned char fullName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140281350_fullName) == 0x10, "Struct_140281350_fullName layout");
-}
-
-namespace {
 // Struct_140281350_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140281350_this {
     unsigned char _pad_0[0x1A];
@@ -209,15 +200,15 @@ TESFullName* TESFullName::TESObjectCONT_140281350() {
     SKD_FN(140281350);
     TESBoundAnimObject_ctor((char*)this);
     TESContainer_ctor((char*)&((Struct_140281350_this*)this)->container);
-    Struct_140281350_fullName* fullName = (Struct_140281350_fullName*)((Struct_140281350_this*)this)->fullName;  // src: GUESS (medium) TESFullName sub-object at +0x48
-    fullName->vtbl = vtbl_1417e1430;
+    TESFullName* fullName = (TESFullName*)((Struct_140281350_this*)this)->fullName;  // src: GUESS (medium) TESFullName sub-object at +0x48
+    (*(void **)fullName) = vtbl_1417e1430;
     BGSLocalizedString_ctor(&fullName->fullName);
     BGSModelMaterialSwap_ctor(&((Struct_140281350_this*)this)->modelSwap);
     TESWeightForm_ctor((char*)&((Struct_140281350_this*)this)->weightForm);
     BGSDestructibleObjectForm_ctor((char*)&((Struct_140281350_this*)this)->unkA0);
     *(void**)this = vtbl_141817558;
     ((Struct_140281350_this*)this)->container = vtbl_1418177f8;
-    fullName->vtbl = vtbl_141817820;
+    (*(void **)fullName) = vtbl_141817820;
     ((Struct_140281350_this*)this)->modelSwap = vtbl_141817858;
     ((Struct_140281350_this*)this)->weightForm = vtbl_141817898;
     ((Struct_140281350_this*)this)->unkA0 = vtbl_1418178c0;

@@ -2,6 +2,7 @@
 // Layout: types/InventoryChanges.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with InventoryChanges.cpp.
 #include "types/TESObjectREFR.h"
+#include "types/_nested.h"
 #include "types/InventoryEntryData.h"
 #include "types/ExtraDataList.h"
 #include "types/TESContainer.h"
@@ -82,14 +83,6 @@ struct TESBoundObject;
 struct TESObjectREFR;
 // Opaque_14023f770_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14023f770_entry;
-namespace {
-// Struct_14023f770_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14023f770_list {
-    void* item;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14023f770_list) == 0x10, "Struct_14023f770_list layout");
-}
 extern "C" unsigned char InventoryChanges_RemoveWorn(InventoryChanges* self, char* isEntryGone, void* object, int count, void* actor, void* zero, bool r14);  // 140232330
 namespace {
 // Struct_140235ab0_formType_f: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -257,7 +250,7 @@ void InventoryChanges::SetFavorite(InventoryEntryData* src__p, void* obj /* src:
 // sub_14023f770: two-pass search over a2's list for a matching entry, then dispatch via sub_140232330/sub_140721270/sub_14098dea0.
 void InventoryChanges::CompletelyRemoveWornItem(void* list__p, Actor* wearer /* src: GUESS (low) */, bool* outFlag /* src: GUESS (medium) */) {
     SKD_FN(14023f770);
-    Struct_14023f770_list* list /* src: GUESS (medium) */ = (Struct_14023f770_list*)list__p;
+    clib::BSSimpleList<void *>* list /* src: GUESS (medium) */ = (clib::BSSimpleList<void *>*)list__p;
     Actor* target = 0;  // src: GUESS (medium) (only set when wearer has type byte 0x3e)
     *outFlag = 0;
     if (wearer && (char)wearer->formType == 0x3e)
@@ -265,7 +258,7 @@ void InventoryChanges::CompletelyRemoveWornItem(void* list__p, Actor* wearer /* 
     for (unsigned i = 0; i < 2; ++i) {
         if (*outFlag)
             break;
-        Struct_14023f770_list* node = (Struct_14023f770_list*)list->next;  // src: GUESS (medium) (second list slot is the head)
+        clib::BSSimpleList<void *>* node = list->next;  // src: GUESS (medium) (second list slot is the head)
         bool secondPass = i != 0;  // src: GUESS (high) (pass index 1 is the second pass)
         if (node) {
             Opaque_14023f770_entry* entry;  // src: GUESS (medium)
@@ -275,7 +268,7 @@ void InventoryChanges::CompletelyRemoveWornItem(void* list__p, Actor* wearer /* 
                     if (((bool (*)(void* self, char a, char b))ExtraDataList_IsWorn)(entry, 0, secondPass))
                         break;
                 }
-                node = (Struct_14023f770_list*)node->next;
+                node = node->next;
                 if (!node)
                     goto LABEL_16;
             }

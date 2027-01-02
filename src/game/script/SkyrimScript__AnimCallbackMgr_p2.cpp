@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with SkyrimScript__AnimCallbackMgr.cpp.
 #include "mem_context.h"
 #include "types/SkyrimScript__AnimCallbackMgr.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/SkyrimScript__Internal__AnimationCallbacks.h"
 #include "types/Struct_1409af0d0.h"
@@ -13,15 +14,6 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-namespace {
-// Struct_1409af230_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409af230_inner {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1409af230_inner) == 0x10, "Struct_1409af230_inner layout");
-}
 namespace {
 // Struct_1409af230_tmp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409af230_tmp {
@@ -99,7 +91,7 @@ bool SkyrimScript__AnimCallbackMgr::AddLatent(clib::BSTArray<void>* entries /* s
     if (block) {
         // drop the block reference; on last release, drop owner ref and free
         if (_InterlockedExchangeAdd((long*)block, -1) == 1) {
-            Struct_1409af230_inner* inner = (Struct_1409af230_inner*)block->virtualMachine;  // src: GUESS (low)
+            CountedObject* inner = (CountedObject*)block->virtualMachine;  // src: GUESS (low)
             if (inner && _InterlockedExchangeAdd((long*)&inner->refCount, -1) == 1)
                 ((PolymorphicObject*)inner)->DeletingDtor(1);
             operator_delete_sized(block, 0x18);

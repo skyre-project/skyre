@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ObstacleTaskData.cpp.
 #include "polymorphic_object.h"
 #include "types/TESFile.h"
+#include "engine_views.h"
 #include "types/BSNavmesh.h"
 #include "types/TESObjectCELL.h"
 #include <stdint.h>
@@ -50,26 +51,6 @@ struct Struct_1404d6370_unk10 {
     int formID;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d6370_unk10) == 0x14, "Struct_1404d6370_unk10 layout");
-}
-
-namespace {
-// Struct_1404d62d0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d62d0_prev {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404d62d0_prev) == 0x10, "Struct_1404d62d0_prev layout");
-}
-
-namespace {
-// Struct_1404d6320_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d6320_old {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404d6320_old) == 0x10, "Struct_1404d6320_old layout");
 }
 
 namespace {
@@ -159,7 +140,7 @@ char ObstacleTaskData::CopyRefFromUnk30(void** dstRef /* src: GUESS (medium) */)
     SKD_FN(1404d62d0);
     BSNavmesh* src = (BSNavmesh*)this->srcMesh;  // src: GUESS (medium)
     if (src) {
-        Struct_1404d62d0_prev* prev = (Struct_1404d62d0_prev*)*dstRef;  // src: GUESS (medium)
+        CountedObject* prev = (CountedObject*)*dstRef;  // src: GUESS (medium)
         if ((char*)src != (char*)prev) {
             _InterlockedIncrement((volatile long*)&src->_refCount);
             *dstRef = src;
@@ -179,7 +160,7 @@ char ObstacleTaskData::AssignRefCountedPtr(void** dst /* src: GUESS (medium) */)
     SKD_FN(1404d6320);
     BSNavmesh* obj = (BSNavmesh*)this->newNavMesh;  // src: GUESS (medium)
     if (obj) {
-        Struct_1404d6320_old* old = (Struct_1404d6320_old*)*dst;  // src: GUESS (medium)
+        CountedObject* old = (CountedObject*)*dst;  // src: GUESS (medium)
         if ((char*)obj != (char*)old) {
             // refcount lives at +8 of the pointee
             _InterlockedIncrement((volatile long*)&obj->_refCount);

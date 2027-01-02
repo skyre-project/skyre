@@ -7,17 +7,6 @@
 #include <intrin.h>
 
 namespace {
-// Struct_1409ce6d0_stream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409ce6d0_stream {
-    unsigned char _pad_0[0x8];
-    unsigned int totalSize;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int flags;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409ce6d0_stream) == 0x14, "Struct_1409ce6d0_stream layout");
-}
-
-namespace {
 // Struct_1409ce6d0_streamCopy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ce6d0_streamCopy {
     unsigned char _pad_0[0x8];
@@ -37,7 +26,7 @@ extern "C" void SkyrimScript_LoadScriptFromFullFilename(char* line, __int64 a1);
 
 extern "C" __int64 sub_1409ce6d0(BSScript__Internal__VirtualMachine* owner /* src: GUESS (low) (passed to line callback and notify vtbl slot 0x18) */) throw(...) {
     char Buffer[304];
-    Struct_1409ce6d0_stream* stream;  // src: GUESS (medium)
+    BSResource__Stream* stream;  // src: GUESS (medium)
     ptrdiff_t bytesReadOut;  // src: GUESS (medium)
     char* dataBlock;  // src: GUESS (medium)
     volatile BSResource__Stream* streamVol;  // src: GUESS (medium)
@@ -64,7 +53,7 @@ extern "C" __int64 sub_1409ce6d0(BSScript__Internal__VirtualMachine* owner /* sr
     stream = 0;
     if (BSResource_GetOrCreateBaseStream(Buffer, &stream, 0, 0))
         goto LABEL_29;
-    streamVol = (BSResource__Stream*)stream;
+    streamVol = stream;
     _m_prefetchw(&stream->flags);
     // Take a reference on the stream by bumping the flag bits at +0x10.
     do
@@ -81,7 +70,7 @@ extern "C" __int64 sub_1409ce6d0(BSScript__Internal__VirtualMachine* owner /* sr
         MemoryManager_AutoScrapBuffer_ctor(&dataBlock, remaining, 8);
         data = dataBlock;
         dataOffset = 0;
-        streamCopy = (BSResource__Stream*)stream;
+        streamCopy = stream;
         // Read the whole file in chunks until the stream reports no more data.
         do {
             if (!remaining)
@@ -92,7 +81,7 @@ extern "C" __int64 sub_1409ce6d0(BSScript__Internal__VirtualMachine* owner /* sr
             if ((*(char*)&streamCopy->flags & 1) == 0) {
                 readResult = ((int (*)(long long, char*, unsigned int, long long*))(*(const BSResource__Stream_vtbl**)streamCopy)->DoRead)((__int64)streamCopy, &data[dataOffset], remaining, &bytesReadOut);
                 bytesRead = bytesReadOut;
-                streamCopy = (BSResource__Stream*)stream;
+                streamCopy = stream;
                 if (readResult == 0) {
                     if (bytesReadOut)
                         gotBytes = true;
@@ -143,7 +132,7 @@ extern "C" __int64 sub_1409ce6d0(BSScript__Internal__VirtualMachine* owner /* sr
             prevRefs = result;
             newRefs = (int)result - 0x1000;
             result = (unsigned int)_InterlockedCompareExchange(
-                (volatile long*)&((Struct_1409ce6d0_stream*)streamCopy2)->flags,
+                (volatile long*)&((BSResource__Stream*)streamCopy2)->flags,
                 (int)result - 0x1000,
                 result);
         } while ((int)result != prevRefs);

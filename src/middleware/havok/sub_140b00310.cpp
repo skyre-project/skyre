@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b00310: walk a3->+0x50 chain while manager query yields sentinel DAT_14325d1b0/DAT_14325cbc0, then tail-call sub_140acaf10.
 #include "types/hkClass.h"
+#include "types/hkbContext.h"
 #include "types/hkVtableClassRegistry.h"
 #include "types/hkBuiltinTypeRegistry.h"
 #include "global_names.h"  // global names
@@ -19,8 +20,7 @@ extern "C" void* DAT_143260f70;
 extern "C" char DAT_14325d1b0[];
 extern "C" char DAT_14325cbc0[];
 
-struct Opaque_140b00310_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" bool sub_140b00310(void* self, Opaque_140b00310_a2* context, Struct_140b00310_a3* toGenerator) {
+extern "C" bool sub_140b00310(void* self, hkbContext* context, Struct_140b00310_a3* toGenerator) {
     (void)self;
     hkClass* generatorClass;
     for (;;) {

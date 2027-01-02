@@ -1,18 +1,9 @@
 // name: BSPlatform::ReleasePlatformHandle  // src: GUESS (confidence: low) (releases refcounted holder, dispatches event 0x3B via DispatchListenerEvent, frees a pointer range)
 #include "types/Struct_140593320.h"
+#include "types/std__Ref_count_base.h"
 #include "msvc_shared_ptr.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1405aa6d0_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405aa6d0_ctrl {
-    void* unk00;                        // 00
-    int useCount;                          // 08  src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405aa6d0_ctrl) == 0x10, "Struct_1405aa6d0_ctrl layout");
-}
 
 namespace {
 // Struct_1405aa6d0_vtbl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -39,11 +30,11 @@ extern "C" void* DAT_143211180;
 
 extern "C" char sub_1405aa6d0(msvc::SharedPointer* holder /* src: GUESS (medium) */) {
     if (!(*(Struct_140593320**)&holder->object) || BSPlatform_IsErrorResult(((*(Struct_140593320**)&holder->object)->resultCode))) {
-        Struct_1405aa6d0_ctrl* ctrl = (Struct_1405aa6d0_ctrl*)(*(void**)&holder->count);  // src: GUESS (medium) control block of the holder
+        std__Ref_count_base* ctrl = (std__Ref_count_base*)(*(void**)&holder->count);  // src: GUESS (medium) control block of the holder
         if (ctrl) {
             volatile long* refCount = (volatile long*)&ctrl->useCount;  // src: GUESS (medium) strong count at +8
             if (_InterlockedExchangeAdd(refCount, -1) == 1) {
-                Struct_1405aa6d0_vtbl* vtbl = (Struct_1405aa6d0_vtbl*)ctrl->unk00;  // src: GUESS (medium) vtable of the control block
+                Struct_1405aa6d0_vtbl* vtbl = (Struct_1405aa6d0_vtbl*)ctrl->vtbl;  // src: GUESS (medium) vtable of the control block
                 ((void (*)(void*))vtbl->unk00)(ctrl);
                 volatile long* weakCount = (volatile long*)&ctrl->weakCount;  // src: GUESS (medium) weak count at +0xC
                 if (_InterlockedExchangeAdd(weakCount, -1) == 1) {

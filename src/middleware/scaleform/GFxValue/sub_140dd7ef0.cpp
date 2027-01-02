@@ -2,28 +2,13 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dd7ef0: lazily creates and caches a 0x70-byte object at self+0x148, releasing the old refs.
 #include "types/GFxValueStorage.h"
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GASEnvironment.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxButtonCharacter.h"
 #include "types/GVClass_141a38d00.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140dd7ef0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd7ef0_v6 {
-    unsigned char _pad_0[0xF0];
-    unsigned char stringContext[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dd7ef0_v6) == 0xF8, "Struct_140dd7ef0_v6 layout");
-}
-
-namespace {
-// Struct_140dd7ef0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd7ef0_v13 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dd7ef0_v13) == 0x14, "Struct_140dd7ef0_v13 layout");
-}
 extern "C" char DAT_141a38d00[];
 extern "C" char DAT_141a38d48[];
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -49,9 +34,9 @@ extern "C" void* sub_140dd7ef0(GFxButtonCharacter* self) {
         *(char**)object = DAT_141a38d00;
         object->unk20 = DAT_141a38d48;
         object->weakProxy = GRefCountWeakSupportImpl_CreateWeakProxy((char*)self);
-        Struct_140dd7ef0_v6* environment = (Struct_140dd7ef0_v6*)((void* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)((char*)self);
+        GASEnvironment* environment = (GASEnvironment*)((void* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)((char*)self);
         GFxValueStorage* unkA8 = (GFxValueStorage*)self->prototype;
-        char* unkF0 = (char*)&environment->stringContext;
+        char* unkF0 = (char*)&environment->StringContext_pContext;
         if (!object->prototype) {
             char* unk20 = (char*)object->unk20;
             long long constructorName = *(long long*)unkF0 + 0x280;
@@ -74,11 +59,11 @@ extern "C" void* sub_140dd7ef0(GFxButtonCharacter* self) {
     } else {
         object = 0;
     }
-    Struct_140dd7ef0_v13* unk148 = (Struct_140dd7ef0_v13*)self->scriptObject;
+    GRefCountBaseGC_323* unk148 = (GRefCountBaseGC_323*)self->scriptObject;
     if (unk148) {
-        unsigned unk10 = unk148->refCount;
+        unsigned unk10 = unk148->RefCount;
         if (unk10 & 0x3ffffff) {
-            unk148->refCount = unk10 - 1;
+            unk148->RefCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)unk148);
         }
     }

@@ -2,18 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b40fe0: init hkpRemoveTerminalsMoppModifier2 (two vptrs, flags, a3 at +0x30), call sub_140b8e3b0, clear +0x30.
 #include "types/hkpRemoveTerminalsMoppModifier2.h"
+#include "types/hkpMoppModifier.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"
-
-namespace {
-// Struct_140b40fe0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b40fe0_a1 {
-    unsigned char _pad_0[0x10];
-    void* hkpRemoveTerminalsMoppModifier2Vtbl;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b40fe0_a1) == 0x18, "Struct_140b40fe0_a1 layout");
-}
 
 extern "C" char DAT_1419eb158[];
 extern "C" char DAT_1419eb178[];
@@ -30,11 +22,11 @@ extern "C" hkpRemoveTerminalsMoppModifier2* sub_140b40fe0(hkpRemoveTerminalsMopp
     self->removeInfo.capacityAndFlags = 0x80000000;
     self->tempShapesToRemove = 0;
     *(void**)self = hkpRemoveTerminalsMoppModifier2_vftable;
-    ((Struct_140b40fe0_a1*)self)->hkpRemoveTerminalsMoppModifier2Vtbl = hkpRemoveTerminalsMoppModifier2_vftable_10;
+    (*(void **)&static_cast<hkpMoppModifier&>(*(self))) = hkpRemoveTerminalsMoppModifier2_vftable_10;
     *(void**)&self->enabledKeys = enabledKeys;
     queryBox[1] = *(__m128*)DAT_1419eb190;
     queryBox[0] = *(__m128*)DAT_1419eb1a0;
-    hkMoppModifyVirtualMachine_queryAabb(moppCode, queryBox, &((Struct_140b40fe0_a1*)self)->hkpRemoveTerminalsMoppModifier2Vtbl);
+    hkMoppModifyVirtualMachine_queryAabb(moppCode, queryBox, &static_cast<hkpMoppModifier&>(*(self)));
     self->enabledKeys = 0;
     return self;
 }

@@ -3,6 +3,7 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with Clouds.cpp.
 #include "default_objects.h"
 #include "types/Struct_14040e8b0.h"
+#include "types/BSGeometry.h"
 #include <intrin.h>
 #include "types/Clouds.h"
 #include "types/NiRefObject.h"
@@ -20,24 +21,6 @@
 #include "global_names.h"  // global names
 #include "free_global_block.h"
 #include "singletons.h"
-
-namespace {
-// Struct_14040cce0_x40: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14040cce0_x40 {
-    unsigned char _pad_0[0x128];
-    char* shaderProperty;  // 128  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_14040cdc0_slot: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_14040cdc0_slot {
-    unsigned char _pad_0[0xF4];
-    unsigned int shapeFlags;  // F4  src: GUESS (low)
-    unsigned char _pad_F8[0x30];
-    char* shaderProperty;  // 128  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_14040cc30_assignTex_dstBlock: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -86,15 +69,6 @@ struct Struct_14040cc30_node {
     unsigned char textureName[0x8];  // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040cc30_node) == 0xB8, "Struct_14040cc30_node layout");
-}
-
-namespace {
-// Struct_14040cce0_subRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14040cce0_subRef {
-    void* unk00;                        // 00
-    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14040cce0_subRef) == 0x10, "Struct_14040cce0_subRef layout");
 }
 
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
@@ -189,24 +163,24 @@ void Clouds::ClearTransTextures() {
                 slot[-0x20] = 0;
                 ReleasePooledNodeRef(unkRef);
             }
-            Struct_14040cce0_subRef* transTex = (Struct_14040cce0_subRef*)*slot;  // src: GUESS (medium)
+            NiRefObject* transTex = (NiRefObject*)*slot;  // src: GUESS (medium)
             if (transTex != 0) {
                 *slot = 0;
-                volatile long* refCount = (volatile long*)&transTex->refCount;  // src: GUESS (medium)
+                volatile long* refCount = (volatile long*)&transTex->_refCount;  // src: GUESS (medium)
                 long refOld = _InterlockedExchangeAdd(refCount, -1);  // src: GUESS (low)
                 if ((int)refOld == 1) {
-                    ((NiRefObject*)transTex)->DeleteThis();  // class: GUESS (confidence: high) (read, not recorded)
+                    transTex->DeleteThis();  // class: GUESS (confidence: high) (read, not recorded)
                 }
             }
             if (slot[-0x40] != 0) {
-                Struct_14040cce0_sub* sub = (Struct_14040cce0_sub*)((Struct_14040cce0_x40*)(slot[-0x40]))->shaderProperty;  // src: GUESS (low)
-                Struct_14040cce0_subRef* subRef = (Struct_14040cce0_subRef*)sub->subRef;  // src: GUESS (low)
+                Struct_14040cce0_sub* sub = (Struct_14040cce0_sub*)((BSGeometry*)(slot[-0x40]))->shaderProperty;  // src: GUESS (low)
+                NiRefObject* subRef = (NiRefObject*)sub->subRef;  // src: GUESS (low)
                 if (subRef != 0) {
                     sub->subRef = 0;
-                    volatile long* subCount = (volatile long*)&subRef->refCount;  // src: GUESS (low)
+                    volatile long* subCount = (volatile long*)&subRef->_refCount;  // src: GUESS (low)
                     long subOld = _InterlockedExchangeAdd(subCount, -1);  // src: GUESS (low)
                     if ((int)subOld == 1) {
-                        ((NiRefObject*)subRef)->DeleteThis();  // class: GUESS (confidence: high) (read, not recorded)
+                        subRef->DeleteThis();  // class: GUESS (confidence: high) (read, not recorded)
                     }
                 }
                 sub->unkB8 = 0;
@@ -231,10 +205,10 @@ void Clouds::SetBaseTexturesFromWeather(TESWeather* weather /* src: GUESS (mediu
     char** slot = (char**)this->clouds;  // src: GUESS (medium)
     Struct_14040cdc0_node* node = (Struct_14040cdc0_node*)weather->cloudTextures;  // src: GUESS (medium)
     do {
-        Struct_14040cdc0_blk* blk = (Struct_14040cdc0_blk*)((Struct_14040cdc0_slot*)(*slot))->shaderProperty;  // src: GUESS (medium)
+        Struct_14040cdc0_blk* blk = (Struct_14040cdc0_blk*)((BSGeometry*)(*slot))->shaderProperty;  // src: GUESS (medium)
         if (weather->cloudLayerDisabledBits & bit) {
             assignTex((Struct_14040cc30_assignTex_dstBlock*)blk, g_pNiSourceTexture_11);
-            ((Struct_14040cdc0_slot*)(*slot))->shapeFlags |= 1u;
+            ((BSGeometry*)(*slot))->flags |= 1u;
         } else {
             Str s;  // src: GUESS (medium)
             s.data = nullptr;
@@ -263,7 +237,7 @@ void Clouds::SetBaseTexturesFromWeather(TESWeather* weather /* src: GUESS (mediu
                     data = s.data;
                 }
             }
-            ((Struct_14040cdc0_slot*)(*slot))->shapeFlags &= ~1u;
+            ((BSGeometry*)(*slot))->flags &= ~1u;
             if (data) {
                 FreeGameBlock(data);
                 s.data = nullptr;

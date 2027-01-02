@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Callback: the by-value handler object (callee-destroyed); src: SHAPE (class not known)
@@ -16,12 +17,6 @@ struct Struct_141392f40_callback {
 static_assert(sizeof(Struct_141392f40_callback) == 0x20, "Struct_141392f40_callback layout");
 
 // shared_ptr control block; src: SHAPE
-struct Struct_141392f40_refCount {
-    void (**vtbl)(void* self);          // 00  [0] destroy object, [1] delete this
-    volatile long uses;                 // 08
-    volatile long weaks;                // 0C
-};
-static_assert(sizeof(Struct_141392f40_refCount) == 0x10, "Struct_141392f40_refCount layout");
 
 // the connection the registration is sent through; src: SHAPE
 struct Struct_141392f40_sender {
@@ -62,7 +57,7 @@ struct Struct_141392f40_user {
     void* name;  // 00  // src: GUESS (confidence: medium) (given to sub_141308740 for the %s of the log)
     unsigned char _pad_8[0x18];
     Struct_141392f40_sender* sender;       // 20  shared_ptr object
-    Struct_141392f40_refCount* senderRef;  // 28  shared_ptr control block
+    std__Ref_count_base* senderRef;  // 28  shared_ptr control block
     unsigned char lock[0x8];               // 30
     char* entriesBegin;                    // 38  small vector of entries
     char* entriesEnd;                           // 40  src: GUESS (low)
@@ -158,9 +153,9 @@ extern "C" void sub_141392f40(Struct_141392f40_user* user /* src: GUESS (high) *
 
         // atomic copy of the sender shared_ptr
         crt_Lock_shared_ptr_spin_lock();
-        Struct_141392f40_refCount* ref = user->senderRef;
+        std__Ref_count_base* ref = user->senderRef;
         if (ref)
-            _InterlockedIncrement(&ref->uses);
+            _InterlockedIncrement((long*)&ref->useCount);
         Struct_141392f40_sender* sender = user->sender;
         crt_Unlock_shared_ptr_spin_lock();
 
@@ -174,10 +169,10 @@ extern "C" void sub_141392f40(Struct_141392f40_user* user /* src: GUESS (high) *
             bnet_NotificationUser_SendRecord_Locked(sender, &message);
         }
 
-        if (ref && _InterlockedExchangeAdd(&ref->uses, -1) == 1) {
-            ref->vtbl[0](ref);
-            if (_InterlockedExchangeAdd(&ref->weaks, -1) == 1)
-                ref->vtbl[1](ref);
+        if (ref && _InterlockedExchangeAdd((long*)&ref->useCount, -1) == 1) {
+            ((void (**)(void *))ref->vtbl)[0](ref);
+            if (_InterlockedExchangeAdd((long*)&ref->weakCount, -1) == 1)
+                ((void (**)(void *))ref->vtbl)[1](ref);
         }
 
         bnet_FixedVector_bnet_NotificationSubscribers_16_push_back(&user->entriesBegin, &entry);

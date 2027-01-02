@@ -3,6 +3,7 @@
 // its address tag and SKD_FN marker (docs/code-layout.md). Layout: types/BGSListForm.h (CommonLib).
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "types/BGSSaveFormBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/Struct_140320210.h"
@@ -14,17 +15,6 @@
 #include "form_create_load_mem_field.h"  // AutoMemContext, ScrapBuf, the form-load helpers
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140320860_temp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140320860_temp {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140320860_temp) == 0x18, "Struct_140320860_temp layout");
-}
 
 // Opaque_14031fe00_editorID: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14031fe00_editorID;
@@ -415,13 +405,13 @@ void BGSListForm::LoadGame(BGSLoadFormBuffer* buf) {
             buf->ReadTag3((int*)&uiformID);
             TESForm* form = TESForm_GetFormByNumericID(uiformID);
             if (!form || form->AsReference2() || TESForm_IsCreated((char*)form)) {
-                Struct_140320860_temp* temp = (Struct_140320860_temp*)scriptAddedTempForms;
+                clib::BSTArray<void>* temp = (clib::BSTArray<void>*)scriptAddedTempForms;
                 if (!temp) {
                     // a volatile read, as the pre-class code had it (its score against retail is higher that way)
-                    temp = (Struct_140320860_temp*)MemoryManager::Instance().Allocate(0x18, 0, 0);
+                    temp = (clib::BSTArray<void>*)MemoryManager::Instance().Allocate(0x18, 0, 0);
                     if (temp) {
                         BSTArrayHeapAllocator_ctor((char*)temp);
-                        BSTArrayBase_ctor((char*)&temp->count);
+                        BSTArrayBase_ctor((char*)&temp->size);
                     } else {
                         temp = 0;
                     }
@@ -429,7 +419,7 @@ void BGSListForm::LoadGame(BGSLoadFormBuffer* buf) {
                 }
                 fn[0] = vtbl_1417e16e8;
                 fn[1] = temp;
-                unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&temp->count, fn, temp->capacity, 4);
+                unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&temp->size, fn, temp->capacity, 4);
                 fn[0] = vtbl_1417e1408;
                 if (idx != 0xFFFFFFFFu)
                     *(unsigned*)(*(char**)temp + 4ull * idx) = uiformID;

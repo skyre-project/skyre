@@ -19,15 +19,6 @@ struct Struct_140285cf0_self {
 static_assert(sizeof(Struct_140285cf0_self) == 0x14, "Struct_140285cf0_self layout");
 }
 
-namespace {
-// Struct_140285cf0_v: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140285cf0_v {
-    unsigned char _pad_0[0x28];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140285cf0_v) == 0x2C, "Struct_140285cf0_v layout");
-}
-
 extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
@@ -61,7 +52,7 @@ extern "C" char sub_140285cf0(_A0x228dd50f__AutoDoorFadeCallback* self /* src: G
         Actor* handleRef = handleOut;  // src: GUESS (medium) — refcounted handle object
         g_pPlayer->PlaceMountAtClosestMountMarker(handleRef);
         PlayerCharacter* global = g_pPlayer;  // src: GUESS (medium) — global object receiving the cached value
-        if ((((Struct_140285cf0_v*)guard.v)->refCount & 0x3ff) != 0) {
+        if ((((TESObjectREFR*)guard.v)->_refCount & 0x3ff) != 0) {
             CreateRefHandle(&newHandle, (TESObjectREFR*)guard.v);
             value = newHandle;
         } else {

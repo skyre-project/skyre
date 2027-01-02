@@ -1,6 +1,7 @@
 // MenuTopic: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MenuTopic.h
 #include "types/MenuTopic.h"
+#include "types/_nested.h"
 #include "types/DialogueResponse.h"
 #include "types/TESFullName.h"
 #include "types/TESObjectREFR.h"
@@ -51,14 +52,6 @@ struct Struct_1405ed830_link {
     void* linkNode;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ed830_link) == 0x10, "Struct_1405ed830_link layout");
-}
-namespace {
-// Struct_1405ed830_linkNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405ed830_linkNode {
-    long long response;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405ed830_linkNode) == 0x10, "Struct_1405ed830_linkNode layout");
 }
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, void* key);  // 140ce25f0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710
@@ -221,9 +214,9 @@ DialogueResponseEntry* MenuTopic::Construct_1405ed830(TESQuest* sourceStream /* 
                         for (Struct_1405ed830_it* it = (Struct_1405ed830_it*)record->nextResponseNode; it; it = it->next)  // src: GUESS (low)
                             link = (Struct_1405ed830_link*)it;
                         if (link->response) {
-                            Struct_1405ed830_linkNode* linkNode = (Struct_1405ed830_linkNode*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (low)
+                            clib::BSSimpleList<void *>* linkNode = (clib::BSSimpleList<void *>*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (low)
                             if (linkNode) {
-                                linkNode->response = child;
+                                linkNode->item = (void *)child;
                                 linkNode->next = 0;
                                 link->linkNode = linkNode;
                             } else {

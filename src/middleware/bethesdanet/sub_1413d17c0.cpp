@@ -1,19 +1,11 @@
 // name: bnet::Entitlements::ConsumeRequest::OnResponse  // src: GUESS (confidence: medium) (slot 3 of its vtable, the answer handler: keeps the answer, checks the status and reads the JSON or fails; class from the error texts of its answer handler)
 // sub_1413d17c0: processes JSON "platform.response" in ConsumeRequest and populates response data
 #include "types/Struct_14137dbe0.h"
+#include "types/bnet__Request.h"
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1413d17c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413d17c0_a1 {
-    unsigned char _pad_0[0x23028];
-    char* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413d17c0_a1) == 0x23030, "Struct_1413d17c0_a1 layout");
-}
 
 namespace {
 // Struct_1413d17c0_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -141,7 +133,7 @@ struct ErrorBuf {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" uint64_t* sub_1413d17c0(Struct_1413d17c0_a1* client /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */, Struct_14137dbe0* reply /* src: GUESS (medium) */) {
+extern "C" uint64_t* sub_1413d17c0(bnet__Request* client /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */, Struct_14137dbe0* reply /* src: GUESS (medium) */) {
     const char* resp_json = (const char*)out;
     sub_1413d1c50(client, reply);
     long long status = bnet_ResultFromCoreError(reply->httpStatus, reply->errorCode, reply->errorBody);

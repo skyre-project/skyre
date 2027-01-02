@@ -2,6 +2,7 @@
 // Layout: types/BSShadowParabolicLight.h
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/NiNode.h"
 #include "types/NiCullingProcess.h"
 #include "types/BSShaderAccumulator.h"
 #include "types/BSMultiBoundSphere.h"
@@ -33,14 +34,6 @@ namespace {
 struct Struct_ParabolicLight_data {
     unsigned char _pad_0[0x48];
     char* unk48;  // 48
-};
-}
-
-namespace {
-// Struct_1415888d0_sceneGraphIndex: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1415888d0_sceneGraphIndex {
-    unsigned char _pad_0[0x118];
-    char* children;  // 118  src: GUESS (medium)
 };
 }
 
@@ -639,7 +632,7 @@ void BSShadowParabolicLight::Accumulate(unsigned int* globalShadowLightCount /* 
         shadowMapEntry->shadowLightMaskBit = 1u << passIndex;
     }
 
-    RefObj_1415888d0* passRoot = *(RefObj_1415888d0**)&((Struct_1415888d0_x118*)(((Struct_1415888d0_sceneGraphIndex*)(((char**)g_pMainShadowSceneNode)[*(int*)&this->sceneGraphIndex]))->children))->rootNode;  // src: GUESS (low)
+    RefObj_1415888d0* passRoot = *(RefObj_1415888d0**)&((Struct_1415888d0_x118*)(((NiNode*)(((char**)g_pMainShadowSceneNode)[*(int*)&this->sceneGraphIndex]))->children.data))->rootNode;  // src: GUESS (low)
     int sceneAccumCount = this->sceneAccumArray.size;  // src: GUESS (high)
 
     if (this->shadowMapCount == 2u) {

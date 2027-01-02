@@ -2,6 +2,7 @@
 #include <string.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "types/NiNode.h"
 
 namespace {
 // Struct_14108b900_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -69,18 +70,6 @@ struct Struct_14108b900_target {
 static_assert(sizeof(Struct_14108b900_target) == 0x18, "Struct_14108b900_target layout");
 }
 
-namespace {
-// Struct_14108b900_parent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14108b900_parent {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14108b900_parent) == 0x128, "Struct_14108b900_parent layout");
-}
-
 extern "C" long long BSFixedString_length(void* self);  // 140eb1380
 extern "C" unsigned int sub_14108b3e0(void* a, void* b, int c);
 extern "C" char DAT_14331db98[];
@@ -131,16 +120,16 @@ extern "C" long long sub_14108b900(Struct_14108b900_self* self /* src: GUESS (me
         }
     }
 LABEL_20: {
-    Struct_14108b900_parent* parent = (Struct_14108b900_parent*)(*(void* (**)(void*))(self->vtbl)->unk18)(self);  // src: GUESS (medium) parent node
-    Struct_14108b900_parent* parentCopy = parent;  // src: GUESS (medium) copy of parent
+    NiNode* parent = (NiNode*)(*(void* (**)(void*))(self->vtbl)->unk18)(self);  // src: GUESS (medium) parent node
+    NiNode* parentCopy = parent;  // src: GUESS (medium) copy of parent
     if (parent) {
-        unsigned int childCount = parent->childCount;  // src: GUESS (medium) number of children
+        unsigned int childCount = parent->children.freeIdx;  // src: GUESS (medium) number of children
         unsigned int index = 0;  // src: GUESS (medium) child loop index
-        if (parent->childCount) {
+        if (parent->children.freeIdx) {
             long long offset = 0;  // src: GUESS (medium) byte offset into child array
             // Recurse into each child of the parent until one reports a match.
             while (ret != 1) {
-                long long childResult = sub_14108b900((Struct_14108b900_self*)(*(char**)(offset + (char*)parentCopy->children)), target);  // src: GUESS (medium) recursive result
+                long long childResult = sub_14108b900((Struct_14108b900_self*)(*(char**)(offset + (char*)parentCopy->children.data)), target);  // src: GUESS (medium) recursive result
                 ++index;
                 offset += 8;
                 ret = childResult;

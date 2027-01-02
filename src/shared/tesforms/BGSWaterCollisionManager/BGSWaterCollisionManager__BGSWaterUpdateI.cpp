@@ -1,6 +1,8 @@
 // BGSWaterCollisionManager__BGSWaterUpdateI: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSWaterCollisionManager__BGSWaterUpdateI.h
 #include "types/hkMemoryAllocator.h"
+#include "types/TaskQueueInterface.h"
+#include "types/BSHandleRefObject.h"
 #include "types/TESImageSpace.h"
 #include "types/TESWaterForm.h"
 #include "types/ahkpWorld.h"
@@ -69,15 +71,6 @@ struct Struct_140525740_obj {
     unsigned int refHandle;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140525740_obj) == 0x24, "Struct_140525740_obj layout");
-}
-
-namespace {
-// Struct_140524ee0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140524ee0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140524ee0_unk20) == 0x10, "Struct_140524ee0_unk20 layout");
 }
 
 namespace {
@@ -151,23 +144,8 @@ struct Struct_140527440_inner;
 // Opaque_140525b10_notifyArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140525b10_notifyArg;
 
-// Opaque_140525b10_notifyMgr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140525b10_notifyMgr;
-
 // Opaque_140525b10_payload: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140525b10_payload;
-
-namespace {
-// Struct_140524ee0_smartObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140524ee0_smartObj {
-    unsigned char _pad_0[0x20];
-    void* handleRefObject;                        // 20  src: GUESS (medium)
-    int handleRefCount;                          // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x3C];
-    LOADED_REF_DATA* loadedData;  // 68  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140524ee0_smartObj) == 0x70, "Struct_140524ee0_smartObj layout");
-}
 
 namespace {
 // Struct_1405257f0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -214,27 +192,6 @@ struct Struct_140527440_node {
     Struct_140527440_inner* unk10;  // 10
 };
 static_assert(sizeof(Struct_140527440_node) == 0x18, "Struct_140527440_node layout");
-}
-
-namespace {
-// Struct_140524ee0_refObj_unk68: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140524ee0_refObj::unk68; class not known)
-struct Struct_140524ee0_refObj_unk68 {
-    unsigned char _pad_0[0x18];
-    void* unk18;  // 18
-};
-static_assert(sizeof(Struct_140524ee0_refObj_unk68) == 0x20, "Struct_140524ee0_refObj_unk68 layout");
-}
-
-namespace {
-// Struct_140524ee0_refObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140524ee0_refObj {
-    unsigned char _pad_0[0x20];
-    Struct_140524ee0_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    long handleRefCount;                         // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x3C];
-    Struct_140524ee0_refObj_unk68* loadedData;  // 68  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140524ee0_refObj) == 0x70, "Struct_140524ee0_refObj layout");
 }
 
 namespace {
@@ -342,14 +299,6 @@ extern "C" void* qword_1421a05e8;
 extern "C" char* qword_143230778;
 extern "C" void* DAT_143242650;
 extern "C" const float DAT_1417ed6a8;
-namespace {
-// Struct_1405254b0_hkObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405254b0_hkObj {
-    unsigned char _pad_0[0x10];
-    char* world;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405254b0_hkObj) == 0x18, "Struct_1405254b0_hkObj layout");
-}
 namespace {
 struct ScrapArray {  // BSScrapArray: retail reads data at +8 and the size at +0x18 (rsp+0x28 / rsp+0x38)
     void* allocator;
@@ -477,9 +426,9 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::Destruct_140524ee0() {
     SKD_FN(140524ee0);
     unsigned index;  // src: GUESS (medium) loop index over the entry array
     Struct_140524ee0_entry* entry;  // src: GUESS (medium) current entry, holds a smart pointer at +0x20
-    Struct_140524ee0_refObj* refObj;  // src: GUESS (medium) resolved object whose refcount is dropped
+    TESObjectREFR* refObj;  // src: GUESS (medium) resolved object whose refcount is dropped
     LOADED_REF_DATA* inner;  // src: GUESS (low)
-    Struct_140524ee0_smartObj* smartObj;  // src: GUESS (low) out-param of GetSmartPointer
+    Actor* smartObj;  // src: GUESS (low) out-param of GetSmartPointer
     Struct_140524ee0_node* node;  // src: GUESS (medium) walks the global list
     Struct_140524ee0_node* prev;  // src: GUESS (medium) previous node while unlinking
 
@@ -489,19 +438,19 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::Destruct_140524ee0() {
         smartObj = 0;
         // resolve the smart pointer held by this entry
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&entry->refHandle, (char**)&smartObj);
-        refObj = (Struct_140524ee0_refObj*)smartObj;
+        refObj = (TESObjectREFR*)smartObj;
         if (refObj) {
-            inner = (LOADED_REF_DATA*)refObj->loadedData;
+            inner = refObj->loadedData;
             if (inner) {
                 (*(unsigned int*)&inner->relevantWaterHeight) = 0xFF7FFFFF;
-                refObj->loadedData->unk18 = 0;
+                refObj->loadedData->currentWaterType = 0;
             }
         }
         if (refObj) {
             // drop one reference; destroy when the count reaches zero
-            long old = _InterlockedExchangeAdd(&refObj->handleRefCount, -1);  // src: GUESS (medium) previous refcount
+            long old = _InterlockedExchangeAdd((long*)&refObj->_refCount, -1);  // src: GUESS (medium) previous refcount
             if ((((unsigned)(old - 1)) & 0x3FF) == 0)
-                ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refObj))->DeleteThis();
         }
     }
     node = (Struct_140524ee0_node*)BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
@@ -909,7 +858,7 @@ unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::RemoveCollisionEntry(cha
                     if (ref->formType == FormType::kActorCharacter)
                         actorRef = ref;
                     if (actorRef) {
-                        Opaque_140525b10_notifyMgr* notifyMgr = (Opaque_140525b10_notifyMgr*)TaskQueueInterface_pInstance;  // src: GUESS (low)
+                        TaskQueueInterface* notifyMgr = (TaskQueueInterface*)TaskQueueInterface_pInstance;  // src: GUESS (low)
                         Opaque_140525b10_notifyArg* notifyArg = (Opaque_140525b10_notifyArg*)((Actor*)ref)->GetActorHandle((unsigned*)tmpBuf);  // src: GUESS (low)
                         TaskQueueInterface_QueueUpdateActorInWater(notifyMgr, notifyArg, 0);  // src: GUESS (low)
                     }
@@ -965,7 +914,7 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::UpdateCollisionPairs(bhkRefObjec
     if (!refObj)
         return;
 
-    Struct_1405254b0_hkObj* hkObj = (Struct_1405254b0_hkObj*)*(char**)&refObj->referencedObject;  // src: GUESS (low)
+    hkpWorldObject* hkObj = (hkpWorldObject*)*(char**)&refObj->referencedObject;  // src: GUESS (low)
     if (!hkObj)
         return;
 
@@ -976,7 +925,7 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::UpdateCollisionPairs(bhkRefObjec
     TempCollector collector;
     {
         WorldLockGuard lockGuard((char*)world);
-        hkpWorld_getPenetrations(world, (char*)&((hkpWorldObject*)hkObj)->collidable, (hkpCollisionInput*)world->collisionInput, &collector);
+        hkpWorld_getPenetrations(world, (char*)&hkObj->collidable, (hkpCollisionInput*)world->collisionInput, &collector);
     }
 
     unsigned int count = collector.size;

@@ -80,31 +80,10 @@ struct Tmp {
     ~Tmp() { BSFixedString_Release((clib::BSFixedString*)p); }
 };
 }
-namespace {
-// Struct_14046d870_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14046d870_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14046d870_unk20) == 0x10, "Struct_14046d870_unk20 layout");
-}
 // Opaque_14046d870_tmpA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14046d870_tmpA;
 // Opaque_14046d870_tmpB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14046d870_tmpB;
-namespace {
-// Struct_14046d870_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14046d870_entry {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned int formFlags;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0xC];
-    Struct_14046d870_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    long handleRefCount;                         // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_14046d870_entry) == 0x30, "Struct_14046d870_entry layout");
-}
 extern "C" char DAT_1421a4280[];
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" char* BGSProcedureBase_ParameterArray_GetParam(char* self, int zero, void* key);  // 14045c380
@@ -402,12 +381,12 @@ long long BGSProcedureFlightGrab::UpdateExecState(BGSProcessContext* args /* src
             }
         }
     }
-    Struct_14046d870_entry* entryOut = 0;  // src: GUESS (medium) (out param for lookup)
+    TESObjectREFR* entryOut = 0;  // src: GUESS (medium) (out param for lookup)
     BSPointerHandleManagerInterface_GetSmartPointer(&rec->targetHandle, (char**)&entryOut);
-    Struct_14046d870_entry* entry = entryOut;  // src: GUESS (medium) (refcounted entry)
+    TESObjectREFR* entry = entryOut;  // src: GUESS (medium) (refcounted entry)
     long long retVal = 0;  // src: GUESS (medium) (return value)
     if (!entry || ((entry->formFlags >> 11) & 1) ||
-        (retVal = (unsigned char)(unsigned char)((TESObjectREFR*)entry)->IsDead(0),
+        (retVal = (unsigned char)(unsigned char)entry->IsDead(0),
          (unsigned char)retVal)) {
         Actor* owner = args->params->processingActor;  // src: GUESS (medium) (owning object)
         retVal = owner->actorState1.lifeState & 0x1c0000;
@@ -415,10 +394,10 @@ long long BGSProcedureFlightGrab::UpdateExecState(BGSProcessContext* args /* src
             BGSProcessContext_SetNodeFailed((char*)args);
     }
     if (entry) {
-        long prevCount = _InterlockedExchangeAdd(&entry->handleRefCount, -1);  // src: GUESS (medium) (refcount before decrement)
+        long prevCount = _InterlockedExchangeAdd((long*)&entry->_refCount, -1);  // src: GUESS (medium) (refcount before decrement)
         retVal = (unsigned)(prevCount - 1);
         if ((retVal & 0x3ff) == 0)
-            ((NiRefObject*)&entry->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*entry))->DeleteThis();
     }
     return retVal;  // src: GUESS (low)
 }

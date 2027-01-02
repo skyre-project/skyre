@@ -4,6 +4,7 @@
 // quaternions of the frames at data+0x30 / data+0x70, its twist angle about DAT_14181aba0 goes to data+0xcc.
 // Type 7 (when *sub_140b65860(data, tmp) is set): the pose rotation as a matrix goes to sub_140b657a0.
 #include "types/Struct_140ac6fb0.h"
+#include "types/hkpConstraintInstance.h"
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
 
@@ -19,15 +20,6 @@ static_assert(sizeof(Struct_140bf07e0_unk40) == 0x34, "Struct_140bf07e0_unk40 la
 namespace {
 struct Struct_140bf07e0_data;
 }
-namespace {
-// Struct_140bf07e0_constraint: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bf07e0_constraint {
-    unsigned char _pad_0[0x18];
-    Struct_140bf07e0_data* constraintData;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bf07e0_constraint) == 0x20, "Struct_140bf07e0_constraint layout");
-}
-
 namespace {
 // Struct_140bf07e0_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bf07e0_data {
@@ -58,10 +50,10 @@ extern "C" void sub_140bf07e0(Struct_140ac6fb0* self, __m128* pose) {
         int idx = ((int*)self->unk30)[i] - 1;
         if (idx < 0)
             continue;
-        Struct_140bf07e0_constraint* constraint = (Struct_140bf07e0_constraint*)((char**)self->unk20)[idx];
+        hkpConstraintInstance* constraint = (hkpConstraintInstance*)((char**)self->unk20)[idx];
         if (!constraint)
             continue;
-        Struct_140bf07e0_data* data = constraint->constraintData;
+        Struct_140bf07e0_data* data = (Struct_140bf07e0_data *)constraint->data;
         int type = ((int (*)(char*))((void**)data->unk00)[11])((char*)data);
         if (type == 2) {
             if (data->isMotorEnabled == 0)

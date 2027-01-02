@@ -11,6 +11,7 @@
 //   stored as the return value when sub_140d35710(clip) >= 6 (and flag bit 7 at +0x96).  Frees the params
 //   scratch (MemoryManager vfunc +0x60), the lookup object and the name string.
 #include "types/GString__DataDesc.h"
+#include "types/GFxSprite.h"
 #include "types/GASValue.h"
 #include "types/GASFnCall.h"
 #include "types/GMemoryHeap.h"
@@ -51,15 +52,6 @@ struct Struct_140d560b0_v13 {
     void* namePath;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d560b0_v13) == 0x20, "Struct_140d560b0_v13 layout");
-}
-
-namespace {
-// Struct_140d560b0_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d560b0_v23 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d560b0_v23) == 0xC, "Struct_140d560b0_v23 layout");
 }
 
 namespace {
@@ -210,10 +202,10 @@ extern "C" long long sub_140d560b0(GASFnCall* fnCall) {
                 long long reloadedEnvironment = (long long)fnCall->Env;
                 void* nameArgument = GASFnCall_Arg((char*)fnCall, 1);
                 GASValue_ToStringImpl((char*)nameArgument, &newNameNode, reloadedEnvironment, -1, 0);
-                Struct_140d560b0_v23* newCharacter = (Struct_140d560b0_v23*)GFxSprite_AddDisplayObject((long long)targetChar, &p, &newNameNode, 0, pinitSource, 0xFFFFFFFFLL, 1, &init.res, 0);
+                GFxSprite* newCharacter = (GFxSprite*)GFxSprite_AddDisplayObject((long long)targetChar, &p, &newNameNode, 0, pinitSource, 0xFFFFFFFFLL, 1, &init.res, 0);
                 char* heldCharacter = (char*)newCharacter;
                 if (newCharacter)
-                    ++newCharacter->refCount;
+                    ++newCharacter->RefCount;
                 int* rc = (int*)(newNameNode + 0x10);
                 if (--*rc == 0)
                     GASStringNode_ReleaseNode((void*)newNameNode);

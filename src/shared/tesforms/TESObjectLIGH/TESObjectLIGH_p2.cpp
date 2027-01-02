@@ -2,6 +2,7 @@
 // Layout: types/TESObjectLIGH.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESObjectLIGH.cpp.
 #include "types/ShadowSceneNode.h"
+#include "types/NiUpdateData.h"
 #include "types/LightFlickerState.h"
 #include "types/Struct_14015f7f0.h"
 #include "types/NiAVObject.h"
@@ -16,8 +17,6 @@ struct NiPointLight;
 struct NiUpdateData;
 struct ShadowSceneNode;
 
-// Opaque_140274be0_zero: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140274be0_zero;
 extern "C" float BSRandom_Float(float a, float b);  // 1401d6e40
 extern "C" unsigned int TaskQueueInterface_QueueUpdateNiObject(void* self, NiPointLight* niObject);  // 140667c60
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
@@ -133,7 +132,7 @@ void TESObjectLIGH::Update(Struct_14015f7f0* stateSlot /* src: GUESS (medium) */
     if (ok) {
         TaskQueueInterface_QueueUpdateNiObject(TaskQueueInterface_pInstance, cur);
     } else {
-        Opaque_140274be0_zero* zero = nullptr;
+        NiUpdateData* zero = nullptr;
         NiAVObject_Update(cur, (NiUpdateData*)&zero);
     }
 }

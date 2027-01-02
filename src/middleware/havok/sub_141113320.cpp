@@ -1,6 +1,7 @@
 // name: hkGeometryUtility_CreateConvexGeometry  // src: GUESS (confidence: medium) (builds a hull from the vertices and writes its geometry and planes)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include <string.h>
+#include "types/hkGeometry.h"
 
 extern "C" void hkgpConvexHull_ctor(void* p);  // 1410f0e90
 extern "C" void hkgpConvexHull_BuildConfig_ctor(void* p);  // 1410f0e20
@@ -11,9 +12,8 @@ extern "C" void hkgpConvexHull_fetchPlanes(void* obj, void* a);  // 1410f51a0
 extern "C" void** hkgpConvexHull_dtor_f0f00(void* obj);  // 1410f0f00
 
 struct Opaque_141113320_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-struct Opaque_141113320_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_141113320_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void** sub_141113320(Opaque_141113320_a1* points, Opaque_141113320_a2* geometryOut /* src: GUESS (medium) */, Opaque_141113320_a3* planes /* src: GUESS (medium) */) {
+extern "C" void** sub_141113320(Opaque_141113320_a1* points, hkGeometry* geometryOut /* src: GUESS (medium) */, Opaque_141113320_a3* planes /* src: GUESS (medium) */) {
     char config[16];
     char buffer[56];
     hkgpConvexHull_ctor(buffer);

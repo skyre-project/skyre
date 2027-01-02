@@ -45,9 +45,6 @@ static_assert(sizeof(Struct_14108ad20_context) == 0x6C, "Struct_14108ad20_contex
 // Opaque_14108a470_selfByteSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14108a470_selfByteSlot;
 
-// Opaque_14108a620_nw: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14108a620_nw;
-
 namespace {
 // Struct_14108a620_slots: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108a620_slots {
@@ -280,12 +277,12 @@ void bhkNiTriStripsShape::LinkObject(BSStream* stream /* src: GUESS (low) */) {
         s64 off = 0;  // src: GUESS (medium) -- byte offset into the slot array
         unsigned cnt = count;  // src: GUESS (medium)
         do {
-            Opaque_14108a620_nw* nw = (Opaque_14108a620_nw*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium)
+            NiRefObject* nw = (NiRefObject*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium)
             char* data = (char*)slots->referencedObject;  // src: GUESS (medium)
             NiRefObject* old = (NiRefObject*)*(volatile long**)(data + off);  // src: GUESS (medium)
             if ((void*)old != nw) {
                 if (nw)
-                    _InterlockedIncrement((volatile long*)&((NiRefObject*)nw)->_refCount);
+                    _InterlockedIncrement((volatile long*)&nw->_refCount);
                 *(void**)(data + off) = nw;
                 if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
                     old->DeleteThis();

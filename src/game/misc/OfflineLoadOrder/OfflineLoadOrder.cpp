@@ -37,15 +37,6 @@ struct Struct_1415df400_vt {
 static_assert(sizeof(Struct_1415df400_vt) == 0x18, "Struct_1415df400_vt layout");
 }
 
-namespace {
-// Struct_1415df490_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415df490_unk00 {
-    unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1415df490_unk00) == 0x30, "Struct_1415df490_unk00 layout");
-}
-
 // Opaque_1415def90_out__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415def90_out__p;
 // Opaque_1415c1cc0_extraArg: an object the code only passes on; src: SHAPE (class not known)
@@ -515,7 +506,7 @@ __int64 OfflineLoadOrder::Update(float delta /* src: GUESS (low) (passed to ever
     if ((*(void**)sub90) == (void*)UI_bottomBar_vftable)
         sub90->visible = flag;
     else
-        (*(void (**)(void*, unsigned char))((Struct_1415df490_unk00*)(*(void**)sub90))->unk28)(sub90, flag);
+        (*(void (**)(void*, unsigned char))&((UI_bottomBar_vtbl*)(*(void**)sub90))->vf5)(sub90, flag);
     void* sub58 = this->bottomBar;  // src: GUESS (medium) (named after field offset 0x58)
     bool notFlag = this->isMovingEntry == 0;  // src: GUESS (high) (inverse of the flag at 0x74)
     if (*(void**)sub58 == (void*)UI_bottomBar_vftable)

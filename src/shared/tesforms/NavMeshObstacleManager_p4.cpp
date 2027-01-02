@@ -94,22 +94,6 @@ extern "C" bool NavMeshObstacleManager_UpdateObstacleData(BSNavmeshObstacleData*
 extern "C" void BSTArrayBase_PushBackAddRef(char* dst, void** slot);  // 1404d3ad0
 extern "C" char NavMeshObstacleManager_AddObstaclesFor3DRecursive(NiAVObject*, char** a2, unsigned char a3);  // 1404cf2c0
 namespace {
-// Struct_1404cb130_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404cb130_ref {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404cb130_ref) == 0xC, "Struct_1404cb130_ref layout");
-}
-namespace {
-// Struct_1404cb130_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404cb130_val {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404cb130_val) == 0xC, "Struct_1404cb130_val layout");
-}
-namespace {
 // Struct_1404cb130_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404cb130_node {
     unsigned long long key;           // 00  src: GUESS (medium)
@@ -227,7 +211,7 @@ unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
         u64 off = 0;
         u64 rem = keyCount;
         do {
-            Struct_1404cb130_ref* ref = 0;  // src: GUESS (medium)
+            CountedObject* ref = 0;  // src: GUESS (medium)
             char* held = 0;  // src: GUESS (medium)
             char* keys = (char*)this->obstaclesToAddToUpdates.data;  // src: GUESS (medium)
             unsigned hash;  // src: GUESS (medium)
@@ -246,9 +230,9 @@ unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
                         }
                     }
                     if (found) {
-                        Struct_1404cb130_val* val = (Struct_1404cb130_val*)node->obstacle;  // src: GUESS (medium)
+                        CountedObject* val = (CountedObject*)node->obstacle;  // src: GUESS (medium)
                         if (val) {
-                            ref = (Struct_1404cb130_ref*)val;
+                            ref = val;
                             _InterlockedIncrement((volatile long*)&val->refCount);
                             held = (char*)val;
                         }
@@ -282,7 +266,7 @@ unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
                                 data[slot] = (char*)ref;
                                 if (ref) {
                                     _InterlockedIncrement((volatile long*)&ref->refCount);
-                                    ref = (Struct_1404cb130_ref*)held;
+                                    ref = (CountedObject*)held;
                                 }
                                 data[slot] = (char*)ref;
                             }

@@ -1,6 +1,8 @@
 // FOIslandActivationListener: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FOIslandActivationListener.h
 #include "types/NiRefObject.h"
+#include "types/BSHandleRefObject.h"
+#include "types/hkpRigidBody.h"
 #include "types/NiNode.h"
 #include "types/hkpEntity.h"
 #include "types/Struct_1403fcdc0.h"
@@ -34,38 +36,12 @@ struct Struct_Ref_p {
 }
 
 namespace {
-// Struct_1403fd240_ref: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1403fd240_ref {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1403fcdc0_formFlags: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1403fcdc0_formFlags {
     unsigned char _pad_0[0x18];
     signed char flags;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403fcdc0_formFlags) == 0x19, "Struct_1403fcdc0_formFlags layout");
-}
-
-namespace {
-// Struct_1403fd240_acquired_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403fd240_acquired_2 {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403fd240_acquired_2) == 0x30, "Struct_1403fd240_acquired_2 layout");
-}
-
-namespace {
-// Struct_1403fd240_acquired: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403fd240_acquired {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403fd240_acquired) == 0x28, "Struct_1403fd240_acquired layout");
 }
 
 namespace {
@@ -98,15 +74,6 @@ struct Struct_1403fd240_node {
 static_assert(sizeof(Struct_1403fd240_node) == 0x18, "Struct_1403fd240_node layout");
 }
 
-namespace {
-// Struct_1403fcd50_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403fcd50_entry {
-    unsigned char _pad_0[0x160];
-    unsigned char state;  // 160  src: GUESS (low)
-    unsigned char _pad_161[0x7];
-};
-static_assert(sizeof(Struct_1403fcd50_entry) == 0x168, "Struct_1403fcd50_entry layout");
-}
 extern "C" long long HandleActiveDynamicEntity(long long entry /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */);  // 1403fd450
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -193,9 +160,9 @@ long long FOIslandActivationListener::ProcessEntryList(hkpSimulationIsland* cont
         if (count > 0) {
             for (long long index = 0; index < count; ++index) {  // src: GUESS (high)
                 result = (long long)container->entities.unk00;
-                Struct_1403fcd50_entry* entry = (Struct_1403fcd50_entry*)((long long*)result)[index];  // src: GUESS (medium)
+                hkpRigidBody* entry = (hkpRigidBody*)((long long*)result)[index];  // src: GUESS (medium)
                 if (entry) {
-                    unsigned char state = entry->state;  // src: GUESS (medium)
+                    unsigned char state = entry->motion.type;  // src: GUESS (medium)
                     // states 4, 5 and 7 are skipped
                     if ((unsigned char)(state - 4) > 1u && state != 7) {
                         result = HandleActiveDynamicEntity((long long)entry, 1);
@@ -347,7 +314,7 @@ void FOIslandActivationListener::entityAddedCallback(hkpWorldObject* self /* src
         return;
     char lookupResult;  // src: GUESS (low) out-param of sub_140b4b240
     unsigned long long keyStorage;  // src: GUESS (medium) sub_141047d80 writes a qword through rcx
-    Struct_1403fd240_acquired* acquired = 0;  // src: GUESS (medium) ref holding the extra refcount
+    TESObjectREFR* acquired = 0;  // src: GUESS (medium) ref holding the extra refcount
     char* acquiredCopy = 0;  // src: GUESS (medium) second copy of acquired
     char* selected = 0;  // src: GUESS (low) ref whose state byte is 0x3E
     Opaque_1403fd240_refNode* refNode = 0;  // src: GUESS (low) node->+0x10 from lookup
@@ -376,8 +343,8 @@ void FOIslandActivationListener::entityAddedCallback(hkpWorldObject* self /* src
             ref = (char*)TESObjectREFR_FindReferenceFor3D(refNode);
             if (ref) {
                 // take an extra reference on the 3D ref before using it
-                _InterlockedIncrement((volatile long*)&((Struct_1403fd240_ref*)ref)->refCount[0]);
-                acquired = (Struct_1403fd240_acquired*)ref;
+                _InterlockedIncrement((volatile long*)&((unsigned char*)&((TESObjectREFR*)ref)->_refCount)[0]);
+                acquired = (TESObjectREFR*)ref;
                 acquiredCopy = ref;
                 if ((unsigned char)ref[0x1A] == 0x3E)
                     selected = ref;
@@ -400,8 +367,8 @@ void FOIslandActivationListener::entityAddedCallback(hkpWorldObject* self /* src
     }
 LABEL_21:
     // drop the reference taken above; release the object when the count hits zero
-    if (acquired && (_InterlockedDecrement((volatile long*)((Struct_1403fd240_acquired_2*)acquired)->refCount) & 0x3FF) == 0)
-        ((NiRefObject*)&acquired->handleRefObject)->DeleteThis();
+    if (acquired && (_InterlockedDecrement((volatile long*)&acquired->_refCount) & 0x3FF) == 0)
+        ((NiRefObject*)&static_cast<BSHandleRefObject&>(*acquired))->DeleteThis();
 }
 
 // sub_1403fd370  name: FOIslandActivationListener::entitySetMotionTypeCallback  // src: LE_MAP (?entitySetMotionTypeCallback@FOIslandActivationListener@@UAEXPAVhkpEntity@@@Z, matched by vtable slot 0x4 of FOIslandActivationListener (+0x8))

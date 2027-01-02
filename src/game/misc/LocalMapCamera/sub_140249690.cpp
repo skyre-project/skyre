@@ -1,6 +1,7 @@
 // name: LocalMapCamera::CullSceneChildren  // src: GUESS (confidence: medium) (loops four child indices, clears child flag bit 0, runs BSCullingProcess::Process per child)
 // Reconstruct sub_140249690
 #include "types/NiRefObject.h"
+#include "types/NiAVObject.h"
 #include "types/TESObjectCELL.h"
 #include "types/NiNode.h"
 #include <stdint.h>
@@ -16,15 +17,6 @@ struct Struct_140249690_unk00 {
     void* unk302C8;  // 302C8
 };
 static_assert(sizeof(Struct_140249690_unk00) == 0x302D0, "Struct_140249690_unk00 layout");
-}
-
-namespace {
-// Struct_140249690_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140249690_child {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140249690_child) == 0xF8, "Struct_140249690_child layout");
 }
 
 namespace {
@@ -90,9 +82,9 @@ extern "C" int sub_140249690(Struct_140249690_camera* camera /* src: GUESS (low)
         uint32_t idx = *p;  // src: GUESS (medium)
         if (idx != 2 || camera->unk08 != 0) {
             NiNode* root = TESObjectCELL_Get3D(sceneRef);  // src: GUESS (medium)
-            Struct_140249690_child* child;  // src: GUESS (medium)
+            NiAVObject* child;  // src: GUESS (medium)
             if (root && idx < root->children.size) {
-                child = (Struct_140249690_child*)*(char**)((char*)root->children.data + (uint64_t)idx * 8);
+                child = (NiAVObject*)*(char**)((char*)root->children.data + (uint64_t)idx * 8);
             } else {
                 child = nullptr;
             }

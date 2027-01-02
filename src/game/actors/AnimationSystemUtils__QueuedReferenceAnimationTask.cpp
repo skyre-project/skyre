@@ -8,31 +8,12 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1405465a0_held: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405465a0_held {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405465a0_held) == 0x30, "Struct_1405465a0_held layout");
-}
-
-// Opaque_1405465a0_held: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405465a0_held;
 extern "C" char DAT_1418e94a8[];
 extern "C" char DAT_1418e9558[];
 extern "C" void IAnimationGraphManagerHolder_ClearAnimationGraphManager(void* a);  // 140553eb0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" AnimationSystemUtils__QueuedReferenceAnimationTask* AnimationSystemUtils_QueuedReferenceAnimationTask_delete_46cb0(void* self, unsigned char a2);
 struct IAnimationGraphManagerLoadingTask;
-namespace {
-// Struct_14019b650_refBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14019b650_refBlock {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14019b650_refBlock) == 0xC, "Struct_14019b650_refBlock layout");
-}
 extern "C" long long IAnimationGraphManagerLoadingTask_dtor(IAnimationGraphManagerLoadingTask* self);
 
 // sub_1405465a0  name: AnimationSystemUtils::QueuedReferenceAnimationTask::QueuedReferenceAnimationTask  // src: FO4_PDB (??0QueuedReferenceAnimationTask@AnimationSystemUtils@@QEAA@AEBV?$NiPointer@VTESObjectREFR@@@@AEBV?$BSScrapArray@V?$BSStaticStringT@$0BAE@@@@@W4IO_TASK_PRIORITY@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.5, gap 11.1)
@@ -42,10 +23,10 @@ AnimationSystemUtils__QueuedReferenceAnimationTask* AnimationSystemUtils__Queued
     *(void**)this = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_BSResource_IEntryDB_PostFlushNotify;
     this->refrAnimToLoad = (TESObjectREFR*)*objRef;
-    Opaque_1405465a0_held* held = (Opaque_1405465a0_held*)*objRef;  // src: GUESS (high)
+    TESObjectREFR* held = (TESObjectREFR*)*objRef;  // src: GUESS (high)
     if (held)
-        _InterlockedIncrement((volatile long*)((Struct_1405465a0_held*)held)->refCount);  // AddRef on the held object
-    this->refrAnimToLoad = (TESObjectREFR*)held;
+        _InterlockedIncrement((volatile long*)&held->_refCount);  // AddRef on the held object
+    this->refrAnimToLoad = held;
     IAnimationGraphManagerHolder_ClearAnimationGraphManager((char*)*objRef + 0x38);
     return this;
 }
@@ -59,10 +40,10 @@ AnimationSystemUtils__QueuedReferenceAnimationTask* AnimationSystemUtils__Queued
     (*(void**)this) = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_BSResource_IEntryDB_PostFlushNotify;
     this->refrAnimToLoad = (TESObjectREFR*)*srcRefPtr;
-    Opaque_1405465a0_held* srcRef = (Opaque_1405465a0_held*)*srcRefPtr;  // src: GUESS (medium) copy of the ref taken for the refcount bump
+    TESObjectREFR* srcRef = (TESObjectREFR*)*srcRefPtr;  // src: GUESS (medium) copy of the ref taken for the refcount bump
     if (srcRef)
-        _InterlockedIncrement((volatile long*)((Struct_1405465a0_held*)srcRef)->refCount);
-    this->refrAnimToLoad = (TESObjectREFR*)srcRef;
+        _InterlockedIncrement((volatile long*)&srcRef->_refCount);
+    this->refrAnimToLoad = srcRef;
     IAnimationGraphManagerHolder_ClearAnimationGraphManager((char*)*srcRefPtr + 0x38);
     return this;
 }
@@ -98,11 +79,11 @@ long long AnimationSystemUtils__QueuedReferenceAnimationTask::Destruct_14019b650
     AnimationSystemUtils__QueuedReferenceAnimationTask* self /* src: GUESS (medium) */ = this;
     TESObjectREFR* member = self->refrAnimToLoad;  // src: GUESS (medium)
     if (member) {
-        Struct_14019b650_refBlock* refBlock = (Struct_14019b650_refBlock*)&static_cast<BSHandleRefObject&>(*member);  // src: GUESS (medium)
-        long prevCount = _InterlockedExchangeAdd((volatile long*)&refBlock->refCount, -1);  // src: GUESS (medium)
+        NiRefObject* refBlock = (NiRefObject*)&static_cast<BSHandleRefObject&>(*member);  // src: GUESS (medium)
+        long prevCount = _InterlockedExchangeAdd((volatile long*)&refBlock->_refCount, -1);  // src: GUESS (medium)
         // Free the block when the decremented count reaches a 0x400 group boundary.
         if (((unsigned)(prevCount - 1) & 0x3FF) == 0)
-            ((NiRefObject*)refBlock)->DeleteThis();
+            refBlock->DeleteThis();
     }
     return IAnimationGraphManagerLoadingTask_dtor((IAnimationGraphManagerLoadingTask*)self);
 }

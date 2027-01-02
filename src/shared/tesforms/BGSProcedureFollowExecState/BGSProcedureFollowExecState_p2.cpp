@@ -80,21 +80,9 @@ struct Struct_1404703c0_DAT_14209fe58 {
 };
 static_assert(sizeof(Struct_1404703c0_DAT_14209fe58) == 0xC, "Struct_1404703c0_DAT_14209fe58 layout");
 }
-namespace {
-// Struct_1404703c0_R: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404703c0_R {
-    unsigned char _pad_0[0x48];
-    float goalAngle;  // 48  src: GUESS (low)
-    unsigned char _pad_4C[0x8];
-    unsigned int angleTolerance;  // 54  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404703c0_R) == 0x58, "Struct_1404703c0_R layout");
-}
 struct BGSStoryTeller;
 struct Pathing;
 struct PlayerCharacter;
-// Opaque_1404703c0_lr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404703c0_lr;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_1431df300[];
 extern "C" char DAT_143254a78[];
@@ -344,7 +332,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
         {
             unsigned th;  // rbp+0xc0
             unsigned* hp = ExtraDataList_GetContainerReferenceHandle(&tgt->extraList, &th);
-            Opaque_1404703c0_lr* lr = 0;  // rbp+0x88
+            Actor* lr = 0;  // rbp+0x88
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(hp, (char**)&lr);
             if (((tgt->formFlags >> 5) & 1) && !lr) {
                 ctx->params->packageDone = 1;
@@ -644,8 +632,8 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                                             V3 s = {0, 0, 0};  // rbp+0x28
                                             IMovementState_GetDirectionAngles(tact + 0xc0, &s.x);
                                             ((BSPathingRequest*)R)->goal.location.clientData = (((BSPathingRequest*)R)->goal.location.clientData & 0xf7) | 4;
-                                            ((Struct_1404703c0_R*)R)->goalAngle = s.z;
-                                            ((Struct_1404703c0_R*)R)->angleTolerance = 0x3f490fdb;
+                                            ((PathingRequest*)R)->goal.targetPoint.x = s.z;
+                                            ((PathingRequest*)R)->goal.targetAngleTolerance = 0.7853982f;
                                         } else {
                                             BSPathingGoal_SetPointToFace((char*)&((BSPathingRequest*)R)->goal, tact + 0x54, quarterPi, true);
                                         }
@@ -691,8 +679,8 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                                     V3 s = {0, 0, 0};  // rbp+0x48
                                     IMovementState_GetDirectionAngles(tact + 0xc0, &s.x);
                                     ((BSPathingRequest*)R)->goal.location.clientData = (((BSPathingRequest*)R)->goal.location.clientData & 0xf7) | 4;
-                                    ((Struct_1404703c0_R*)R)->goalAngle = s.z;
-                                    ((Struct_1404703c0_R*)R)->angleTolerance = 0x3f490fdb;
+                                    ((PathingRequest*)R)->goal.targetPoint.x = s.z;
+                                    ((PathingRequest*)R)->goal.targetAngleTolerance = 0.7853982f;
                                 } else {
                                     BSPathingGoal_SetPointToFace((char*)&((BSPathingRequest*)R)->goal, tact + 0x54, quarterPi, true);
                                 }

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSTObjectArena.h"
+#include "engine_views.h"
 #include "types/TESWorldSpace.h"
 #include "types/MemoryManager.h"
 #include <string.h>
@@ -354,14 +355,6 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSCullingProcess_Destroy_BSCullingProcess_On();  // 1417c1d40
 extern "C" void BSParabolicCullingProcess_Destroy_BSParabolicCullingProcess_On();  // 1417c1d50
-namespace {
-// Struct_14065e610_v50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14065e610_v50 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14065e610_v50) == 0xC, "Struct_14065e610_v50 layout");
-}
 namespace {
 // Struct_14065e610_v56: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14065e610_v56 {
@@ -988,7 +981,7 @@ void BSCullingProcess::GatherRenderableRoots() {
 
     if (!visibleUnbound) {
         Struct_14065e610_v49* rootQueue = (Struct_14065e610_v49*)g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator;
-        Struct_14065e610_v50* waterRoot = (Struct_14065e610_v50*)TESWaterSystem_GetWaterRoot(TESWaterSystem_pInstance);
+        CountedObject* waterRoot = (CountedObject*)TESWaterSystem_GetWaterRoot(TESWaterSystem_pInstance);
         unsigned slotIndex = PushSlot((char*)rootQueue, (char*)waterRoot);
         if (slotIndex != 0xFFFFFFFFu) {
             ((char**)rootQueue->entries)[slotIndex] = (char*)waterRoot;

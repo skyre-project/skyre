@@ -55,25 +55,6 @@ struct Struct_1405ca050_arr_el {
 }
 
 namespace {
-// Struct_1405cc430_hitRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405cc430_hitRef {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405cc430_hitRef) == 0x2C, "Struct_1405cc430_hitRef layout");
-}
-
-namespace {
-// Struct_1405cd440_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405cd440_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405cd440_unk20) == 0x10, "Struct_1405cd440_unk20 layout");
-}
-
-namespace {
 // Struct_1405cd6b0_DAT_1421a36d0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405cd6b0_DAT_1421a36d0 {
     unsigned char _pad_0[0x18];
@@ -147,7 +128,7 @@ namespace {
 // Struct_1405cd440_refBits: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405cd440_refBits {
     unsigned char _pad_0[0x20];
-    Struct_1405cd440_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    NiRefObject* handleRefObject;      // 20  src: GUESS (medium)
     unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405cd440_refBits) == 0x30, "Struct_1405cd440_refBits layout");
@@ -528,14 +509,6 @@ struct Struct_1405ccf00_listOwner {
     void* unk00;  // 00
 };
 static_assert(sizeof(Struct_1405ccf00_listOwner) == 0x8, "Struct_1405ccf00_listOwner layout");
-}
-namespace {
-// Struct_1405ccf00_iter: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405ccf00_iter {
-    void* effect;                        // 00  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405ccf00_iter) == 0x10, "Struct_1405ccf00_iter layout");
 }
 extern "C" char* ActiveEffect_QEffectSetting(void*);  // 1405bb090
 extern "C" float Actor_DifficultyLevelAdjustHealthModifier(void*, float, float);  // 1406892f0
@@ -985,18 +958,18 @@ void MagicCaster::DoExplosion(float* origin /* src: GUESS (medium) */, TESObject
                     allocFunctor.alloc = hitList;
                     unsigned int slot = BSTArrayBase_AddUninitialized(&hitList->size, &allocFunctor, hitList->capacity, 8);  // src: GUESS (medium)
                     if (slot != 0xFFFFFFFF) {
-                        Struct_1405cc430_hitRef* hitRef = (Struct_1405cc430_hitRef*)hitGuard.p;  // src: GUESS (medium)
+                        TESObjectREFR* hitRef = (TESObjectREFR*)hitGuard.p;  // src: GUESS (medium)
                         if (hitRef) {
-                            _InterlockedIncrement((volatile long*)&hitRef->refCount);
+                            _InterlockedIncrement((volatile long*)&hitRef->_refCount);
                         }
                         char** hitArr = (char**)hitList->data;  // src: GUESS (medium)
                         hitArr[slot] = (char*)hitRef;
                         if (hitRef) {
-                            _InterlockedIncrement((volatile long*)&hitRef->refCount);
+                            _InterlockedIncrement((volatile long*)&hitRef->_refCount);
                         }
                         hitArr[slot] = (char*)hitRef;
                         if (hitRef) {
-                            NiRefObject* guardRc = (NiRefObject*)&hitRef->handleRefObject;  // src: GUESS (low)
+                            NiRefObject* guardRc = (NiRefObject*)&static_cast<BSHandleRefObject&>(*hitRef);  // src: GUESS (low)
                             if (((_InterlockedExchangeAdd(&guardRc->_refCount, -1) - 1) & 0x3FF) == 0) {
                                 guardRc->DeleteThis();
                             }
@@ -1679,14 +1652,14 @@ bool MagicCaster::CheckWillKill(Actor* node, SpellItem* other) {
             Actor* magicNode = 0;  // src: GUESS (low) -- same node, re-checked for the call below
             if ((char)node->formType == 0x3e) magicNode = node;
             float selfMagnitude = magicNode->GetHealth();  // src: GUESS (medium) -- TESObjectREFR::GetHealth of the caster
-            Struct_1405ccf00_iter* iter = 0;  // src: GUESS (high) -- walks the effect list
+            clib::BSSimpleList<void *>* iter = 0;  // src: GUESS (high) -- walks the effect list
             if ((long long)node->GetMagicTarget() != 0) {
                 Struct_1405ccf00_listOwner* listOwner = (Struct_1405ccf00_listOwner*)(void**)node->GetMagicTarget();  // src: GUESS (low)
-                iter = (Struct_1405ccf00_iter*)((void** (*)(void*))((void**)listOwner->unk00)[0x38 / 8])(listOwner);
+                iter = (clib::BSSimpleList<void *>*)((void** (*)(void*))((void**)listOwner->unk00)[0x38 / 8])(listOwner);
             }
             float totalMagnitude = 0.0f;  // src: GUESS (high) -- accumulates matching effect magnitudes
-            for (; iter && (iter->next != 0 || iter->effect != 0); iter = (Struct_1405ccf00_iter*)iter->next) {
-                ActiveEffect* effect = (ActiveEffect*)iter->effect;  // src: GUESS (medium) -- list entry
+            for (; iter && (iter->next != 0 || iter->item != 0); iter = iter->next) {
+                ActiveEffect* effect = (ActiveEffect*)iter->item;  // src: GUESS (medium) -- list entry
                 if (effect && effect->spell == other &&
                     *(int*)(ActiveEffect_QEffectSetting(effect) + 0xc4) == 0x18 &&
                     ((*(unsigned*)(ActiveEffect_QEffectSetting(effect) + 0x68) >> 2) & 1) != 0 &&

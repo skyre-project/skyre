@@ -5,17 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412f6ff0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412f6ff0_v7 {
-    long unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int refCount;                          // 08  src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412f6ff0_v7) == 0x10, "Struct_1412f6ff0_v7 layout");
-}
+#include "types/std__Ref_count_base.h"
 
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" void bnet_SharedOperation_GetUser(void* a, void* b);  // 141305700
@@ -53,9 +43,9 @@ extern "C" long long sub_1412f6ff0(long long self /* src: GUESS (medium) */, lon
     out.b = 2;
     bnet_SharedOperation_GetUser((void*)a2, &sp);
     bnet_StartSessionRequest_f5e40((void*)self, 1, sp.p, &out, (void*)ticks, (void*)callback);
-    volatile Struct_1412f6ff0_v7* controlBlock = (Struct_1412f6ff0_v7*)sp.c;
+    volatile std__Ref_count_base* controlBlock = (std__Ref_count_base*)sp.c;
     if (controlBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->useCount, -1) == 1) {
             (*(void (**)(void*))(*(char**)controlBlock + 0))((void*)controlBlock);
             if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
                 (*(void (**)(void*))(*(char**)controlBlock + 8))((void*)controlBlock);

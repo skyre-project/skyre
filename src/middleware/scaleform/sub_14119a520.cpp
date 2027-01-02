@@ -13,17 +13,6 @@ struct Struct_14119a520_unk108_el {
 static_assert(sizeof(Struct_14119a520_unk108_el) == 0x20, "Struct_14119a520_unk108_el layout");
 }
 
-namespace {
-// Struct_14119a520_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14119a520_a2 {
-    unsigned char _pad_0[0x48];
-    unsigned char modTime[0x18];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char transColor[0xA];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char background[0x6];           // 6A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14119a520_a2) == 0x70, "Struct_14119a520_a2 layout");
-}
-
 extern "C" int png_handle_as_unknown(char* png, const void* name);  // 1411971c0
 extern "C" void png_write_info_before_PLTE(char* png_ptr, png_info* info_ptr);  // 14119a850
 extern "C" void png_error(char* obj, const char* s);  // 1411a14b0
@@ -87,13 +76,13 @@ extern "C" void sub_14119a520(png_struct* readContext /* src: GUESS (medium) */,
         png_write_tRNS(
             (char*)readContext,
             (unsigned char*)info->trans,
-            ((Struct_14119a520_a2*)info)->transColor,
+            &info->trans_values,
             info->num_trans,
             info->color_type);
     }
 
     if ((info->valid & 0x20) != 0)
-        png_write_bKGD((char*)readContext, ((Struct_14119a520_a2*)info)->background, info->color_type);
+        png_write_bKGD((char*)readContext, &info->background, info->color_type);
 
     if ((info->valid & 0x40) != 0)
         png_write_hIST((char*)readContext, (const unsigned short*)info->hist, info->num_palette);
@@ -112,7 +101,7 @@ extern "C" void sub_14119a520(png_struct* readContext /* src: GUESS (medium) */,
         png_write_pHYs((char*)readContext, info->x_pixels_per_unit, info->y_pixels_per_unit, info->phys_unit_type);
 
     if ((info->valid & 0x200) != 0) {
-        png_write_tIME(readContext, ((Struct_14119a520_a2*)info)->modTime);
+        png_write_tIME(readContext, (unsigned char*)&info->mod_time);
         readContext->mode |= 0x200u;
     }
 

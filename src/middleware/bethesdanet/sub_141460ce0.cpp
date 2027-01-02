@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "engine_views.h"
 
 namespace {
 // Struct_141460ce0_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -31,15 +32,6 @@ struct Struct_141460ce0_unk2248 {
     void* unk78;  // 78
 };
 static_assert(sizeof(Struct_141460ce0_unk2248) == 0x80, "Struct_141460ce0_unk2248 layout");
-}
-
-namespace {
-// Struct_141460ce0_lockObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141460ce0_lockObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141460ce0_lockObj) == 0x10, "Struct_141460ce0_lockObj layout");
 }
 
 namespace {
@@ -378,7 +370,7 @@ extern "C" char* sub_141460ce0(Struct_141460ce0_a1* self, const Struct_141460ce0
     if (sub2 != nullptr) {
         linkSlot.lockObj = sub2->lockObj;
         sub2->linkSlot = &linkSlot;
-        _InterlockedExchangeAdd((volatile long*)((Struct_141460ce0_lockObj*)linkSlot.lockObj)->refCount, 1);
+        _InterlockedExchangeAdd((volatile long*)&((CountedObject*)linkSlot.lockObj)->refCount, 1);
     }
 
     bnet_SharedStateHolder_Release((void**)unk2228);

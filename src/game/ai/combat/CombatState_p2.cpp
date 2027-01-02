@@ -2,6 +2,7 @@
 // Layout: types/CombatState.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatState.cpp.
 #include "types/CombatState.h"
+#include "types/BSHandleRefObject.h"
 #include "mem_tag_field_ref_release.h"
 #include "hash_map.h"
 #include "global_names.h"  // global names
@@ -738,23 +739,6 @@ static_assert(sizeof(Struct_1408568a0_newRec) == 0x20, "Struct_1408568a0_newRec 
 struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
-namespace {
-// Struct_140856ac0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140856ac0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140856ac0_unk20) == 0x10, "Struct_140856ac0_unk20 layout");
-}
-namespace {
-// Struct_140856ac0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140856ac0_refObj {
-    unsigned char _pad_0[0x20];
-    Struct_140856ac0_unk20* handleRefObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140856ac0_refObj) == 0x30, "Struct_140856ac0_refObj layout");
-}
 extern "C" float Actor_CalculateCombatStrength(Actor* self, float x);  // 1406c9130
 extern "C" float Actor_GetCachedDPS(Actor* self);  // 14068c020
 namespace {
@@ -1592,7 +1576,7 @@ long long CombatState::AppendRecord(void* srcRecord__p) {
 void CombatState::UpdateCombatStrength() {
     SKD_FN(140856ac0);
     Struct_140856ac0* subobj = (Struct_140856ac0*)this->combatController;  // src: GUESS (medium)
-    Struct_140856ac0_refObj* refObj = 0;  // src: GUESS (medium)
+    TESObjectREFR* refObj = 0;  // src: GUESS (medium)
     char* target;  // src: GUESS (medium)
     unsigned handle;  // src: GUESS (medium)
     if (subobj->unkC8) {
@@ -1616,7 +1600,7 @@ void CombatState::UpdateCombatStrength() {
     handleOut = 0;
     if (handle) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handlePair.a, &handleOut);
-        refObj = (Struct_140856ac0_refObj*)handleOut;
+        refObj = (TESObjectREFR*)handleOut;
         target = handleOut;
         resultRef = handleOut;
     } else {
@@ -1627,8 +1611,8 @@ void CombatState::UpdateCombatStrength() {
     float cachedB = Actor_CalculateCombatStrength((Actor*)target, cachedA);  // src: GUESS (low)
     this->confidenceModifier = cachedB;
     if (refObj) {
-        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);  // src: GUESS (medium)
+        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1);  // src: GUESS (medium)
         if (((oldRefCount - 1) & 0x3FF) == 0)
-            ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refObj))->DeleteThis();
     }
 }

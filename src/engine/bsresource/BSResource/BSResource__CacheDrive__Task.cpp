@@ -1,6 +1,8 @@
 // BSResource__CacheDrive__Task: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSResource__CacheDrive__Task.h
 #include "types/BSResource__CacheDrive__Task.h"
+#include "msvc_std.h"
+#include "engine_views.h"
 #include <windows.h>
 #include "skd_ints.h"
 #include <stdint.h>
@@ -44,14 +46,6 @@ static_assert(sizeof(Struct_140ed8610_other) == 0x28, "Struct_140ed8610_other la
 }
 extern "C" void BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(void* obj, void* arg);  // 140eda5c0
 namespace {
-// Struct_140ed9300_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ed9300_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ed9300_obj) == 0xC, "Struct_140ed9300_obj layout");
-}
-namespace {
 // Struct_140ed9300_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ed9300_unk00 {
     unsigned char _pad_0[0x18];
@@ -61,13 +55,6 @@ struct Struct_140ed9300_unk00 {
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140ed9300_unk00) == 0x48, "Struct_140ed9300_unk00 layout");
-}
-namespace {
-// Struct_140ed9300_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ed9300_entry {
-    void* ptr;  // 00  // src: FO4_PDB (confidence: high) (BSTSmartPointer<BSResource::CacheDrive::Op,BSTSmartPointerIntrusiveRefCount>::pPtr)
-};
-static_assert(sizeof(Struct_140ed9300_entry) == 0x8, "Struct_140ed9300_entry layout");
 }
 extern "C" void BSResource_CacheDrive_VMessage(const char* fmt, ...);  // 140ed7e40
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* sizeField, void* allocFunctor, unsigned int cap, unsigned int elemSize);  // 140ce0a20
@@ -310,16 +297,16 @@ __int64 BSResource__CacheDrive__Task::CleanFilesFromDrive(void* other__p) {
 void BSResource__CacheDrive__Task::AddOp(void* entry__p, int index /* src: GUESS (medium) */) {
     SKD_FN(140ed9300);
     BSResource__CacheDrive__Task* self /* src: GUESS (high) */ = this;
-    Struct_140ed9300_entry* entry /* src: GUESS (high) */ = (Struct_140ed9300_entry*)entry__p;
-    ((Struct_140ed9300_unk00*)entry->ptr)->priority = index;
-    BSResource_CacheDrive_VMessage(str_AddOpS, ((Struct_140ed9300_unk00*)entry->ptr)->name);
+    msvc::String* entry /* src: GUESS (high) */ = (msvc::String*)entry__p;
+    ((Struct_140ed9300_unk00*)entry->heapChars)->priority = index;
+    BSResource_CacheDrive_VMessage(str_AddOpS, ((Struct_140ed9300_unk00*)entry->heapChars)->name);
     clib::BSTArray<void>* entries = &self->ops;  // src: GUESS (medium) BSTArray header at self+0x10
     AllocFunctor f(((char*)entries));
     unsigned slotIndex = BSTArrayBase_AddUninitialized(&entries->size, &f, entries->capacity, 8u);  // src: GUESS (medium)
     if (slotIndex != 0xFFFFFFFFu) {
-        Struct_140ed9300_entry* slot = (Struct_140ed9300_entry*)((char**)(entries->data) + slotIndex);  // src: GUESS (medium)
-        slot->ptr = entry->ptr;
-        Struct_140ed9300_obj* obj = (Struct_140ed9300_obj*)entry->ptr;  // src: GUESS (medium) refcounted object
+        msvc::String* slot = (msvc::String*)((char**)(entries->data) + slotIndex);  // src: GUESS (medium)
+        slot->heapChars = (char *)entry->heapChars;
+        CountedObject* obj = (CountedObject*)entry->heapChars;  // src: GUESS (medium) refcounted object
         if (obj)
             _InterlockedIncrement((volatile long*)&obj->refCount);  // AddRef on insert
     }

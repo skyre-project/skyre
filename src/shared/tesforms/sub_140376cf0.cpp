@@ -1,6 +1,7 @@
 // name: ShowQuestLog_Execute  // src: EXE (script command table entry 14208e6c0 "ShowQuestLog": its execute function)
 // sub_140376cf0: validates via sub_140344ca0, dumps a record list to DAT_1431dfb70, then frees the list.
 #include "types/TESQuest.h"
+#include "types/_nested.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/TESFullName.h"
 #include "types/ScriptLocals.h"
@@ -14,15 +15,6 @@
 #include "global_names.h"  // global names
 struct TESObjectREFR;
 struct TESQuest;
-
-namespace {
-// Struct_140376cf0_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140376cf0_cursor {
-    long long stageItem;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140376cf0_cursor) == 0x10, "Struct_140376cf0_cursor layout");
-}
 
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" void ConsoleLog_PrintLine(ConsoleLog* a, void* b, ...);  // 14090f1b0
@@ -61,14 +53,14 @@ extern "C" char sub_140376cf0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         bool hasMatches = matchCount != 0;  // src: GUESS (medium)
         RecList recList = {0, 0};  // src: GUESS (medium)
         TESQuest_GetQuestLog(&recList, 0, hasMatches, 0, false);
-        Struct_140376cf0_cursor* cursor = (Struct_140376cf0_cursor*)&recList;  // src: GUESS (medium)
+        clib::BSSimpleList<void *>* cursor = (clib::BSSimpleList<void *>*)&recList;  // src: GUESS (medium)
         char Destination[272];  // src: GUESS (medium) (output buffer for log text)
         do {
-            TESQuestStageItem* item = (TESQuestStageItem*)(cursor->stageItem);  // src: GUESS (high)
+            TESQuestStageItem* item = (TESQuestStageItem*)(cursor->item);  // src: GUESS (high)
             if (!item)
                 break;
             TESQuest* quest = item->owner;  // src: GUESS (medium)
-            cursor = (Struct_140376cf0_cursor*)cursor->next;
+            cursor = cursor->next;
             crt_memset(Destination, 0, 0x104);
             // TESQuestStageItem::GetLogEntry
             const char* logText = item->GetLogEntry((void**)quest);  // src: GUESS (medium)

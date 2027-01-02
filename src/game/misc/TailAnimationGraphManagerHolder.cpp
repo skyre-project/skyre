@@ -2,21 +2,13 @@
 // Layout: types/TailAnimationGraphManagerHolder.h
 #include "polymorphic_object.h"
 #include "types/BSAnimationGraphManager.h"
+#include "engine_views.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "types/TailAnimationGraphManagerHolder.h"
 #include "task_msg_handle_lock_ref_helpers.h"
 #include <new>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1405570b0_mgrImpl: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405570b0_mgrImpl {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405570b0_mgrImpl) == 0x10, "Struct_1405570b0_mgrImpl layout");
-}
 
 extern "C" void IAnimationGraphManagerHolder_ctor(void*);  // 1405535e0
 extern "C" void BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
@@ -130,7 +122,7 @@ void TailAnimationGraphManagerHolder::DetachWeaponManagerImpl(void* queryRef /* 
         }
     }
     if (mgrImpl) {
-        if (_InterlockedExchangeAdd((volatile long*)((Struct_1405570b0_mgrImpl*)mgrImpl)->refCount, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&((CountedObject*)mgrImpl)->refCount, -1) == 1) {
             ((PolymorphicObject*)mgrImpl)->DeletingDtor(1);
         }
     }

@@ -1,19 +1,14 @@
 // name: Destruct_141180c10  // src: GUESS (confidence: medium) (resets vtable, releases owned members, optional delete when flags bit 1 set)
 #include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
+#include "types/GFxResource.h"
+#include "engine_views.h"
 #include "types/ScaleformMovieLoadState.h"
 #include "types/GVClass_141a9ca20.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_141180c10_uintptr_t: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141180c10_uintptr_t {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 struct GFxDisplayContext;
 
 namespace {
@@ -45,8 +40,6 @@ struct Opaque_141180c10_field328;
 // Opaque_141180c10_field368: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141180c10_field368;
 
-// Opaque_141180c10_field8: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141180c10_field8;
 extern "C" char DAT_141a9ca20[];
 extern "C" char DAT_141a9ca28[];
 extern "C" char DAT_141a2a6e0[];
@@ -65,7 +58,7 @@ extern "C" GVClass_141a9ca20* sub_141180c10(GVClass_141a9ca20* self, unsigned fl
         Opaque_141180c10_field368* field368 = (Opaque_141180c10_field368*)loader->unk368;  // src: GUESS (low)
         if (field368)
             RefCountImpl_Release(field368);
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_141180c10_uintptr_t*)(loader->taggedText & ~(uintptr_t)3))->refCount[0], -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(loader->taggedText & ~(uintptr_t)3))->refCount)[0], -1) == 1) {
             gfx::Free((void*)((uintptr_t)loader->taggedText & ~(uintptr_t)3));
         }
         Opaque_141180c10_field328* field328 = (Opaque_141180c10_field328*)loader->unk328;  // src: GUESS (low)
@@ -84,7 +77,7 @@ extern "C" GVClass_141a9ca20* sub_141180c10(GVClass_141a9ca20* self, unsigned fl
         Opaque_141180c10_field10* field10 = (Opaque_141180c10_field10*)loader->unk10;  // src: GUESS (low)
         if (field10)
             GRefCountNTSImpl_Release(field10);
-        Opaque_141180c10_field8* resource = (Opaque_141180c10_field8*)loader->unk08;  // src: GUESS (low)
+        GFxResource* resource = (GFxResource*)loader->unk08;  // src: GUESS (low)
         if (resource)
             GFxResource_Release_07fb0(resource);
         Opaque_141180c10_field0* field0 = (Opaque_141180c10_field0*)loader->unk00;  // src: GUESS (low)

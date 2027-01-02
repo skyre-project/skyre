@@ -3,6 +3,7 @@
 // 0 when the table, the key or its chain is absent. Table: +8 mask; entries of 0x18 bytes from +0x10:
 // {next (-2 empty, -1 end), bucket, u16 k1, u16 k2, float value}.
 #include "types/GFxFontData.h"
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140e1af10_t_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -11,15 +12,6 @@ struct Struct_140e1af10_t_2 {
     unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e1af10_t_2) == 0x18, "Struct_140e1af10_t_2 layout");
-}
-
-namespace {
-// Struct_140e1af10_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e1af10_t {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e1af10_t) == 0x10, "Struct_140e1af10_t layout");
 }
 
 namespace {
@@ -34,13 +26,13 @@ struct Struct_140e1af10_e {
 static_assert(sizeof(Struct_140e1af10_e) == 0x18, "Struct_140e1af10_e layout");
 }
 extern "C" float sub_140e1af10(GFxFontData* self, unsigned leftChar /* src: GUESS (medium) */, unsigned rightChar /* src: GUESS (medium) */) {
-    Struct_140e1af10_t* t = (Struct_140e1af10_t*)self->KerningPairs;
+    GHashSetBase__TableType* t = (GHashSetBase__TableType*)self->KerningPairs;
     if (!t) return 0.0f;
     unsigned short k1 = leftChar, k2 = rightChar;
     const unsigned long long K = 0x1003f;
     unsigned long long h = ((unsigned long long)(k2 >> 8) * K + (k2 & 0xff)) * K + (k1 >> 8);
     h = h * K + 0xb8908ffcb768f005ULL + (k1 & 0xff);
-    unsigned long long b = h & t->sizeMask;
+    unsigned long long b = h & t->SizeMask;
     Struct_140e1af10_e* e = &((Struct_140e1af10_e*)(((Struct_140e1af10_t_2*)t)->entries))[b];
     if (e->nextInChain == -2) return 0.0f;
     if (e->hashValue != b) return 0.0f;

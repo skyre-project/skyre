@@ -1,15 +1,8 @@
 // name: bnet::Account::StartRecoverPasswordRequest  // src: GUESS (confidence: medium) (makes the request and gives it to the network's queue, or fails at once when the library is not started; class from url /accounts/recover/password)
 // sub_141323b00: vtable-fetched holder dispatch into a1 (returns a1).
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
-namespace {
-// Struct_141323b00_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141323b00_m {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141323b00_m) == 0x1A78, "Struct_141323b00_m layout");
-}
 struct Holder;
 namespace {
 struct Cleanup {
@@ -47,8 +40,8 @@ extern "C" char* sub_141323b00(char* out /* src: GUESS (medium) */, long long re
     Slot s;
     s.val = bnet_Account_RecoverPasswordRequest_ctor(alloc, request, rb);
     s.fn = bnet_DeleteObject_ede90;
-    Struct_141323b00_m* m = (Struct_141323b00_m*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(m->network, out, &s);
+    bnet__GlobalContext* m = (bnet__GlobalContext*)bnet_GetGlobalContext();
+    bnet_Network_StartRequest((char *)m->network, out, &s);
     if (s.fn) s.fn(s.val);
     s.val = 0;
     return out;

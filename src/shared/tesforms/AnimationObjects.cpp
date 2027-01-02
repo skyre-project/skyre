@@ -2,6 +2,9 @@
 // Layout: types/AnimationObjects.h
 #include "mem_context.h"
 #include "types/AnimationObjects.h"
+#include "types/BSHandleRefObject.h"
+#include "types/NiAVObject.h"
+#include "engine_views.h"
 #include "types/Struct_1407d7ce0.h"
 #include "types/MemoryManager.h"
 #include "types/QueuedAnimationObject.h"
@@ -26,30 +29,6 @@ struct Struct_1407d7dc0_arr_el {
 };
 }
 
-namespace {
-// Struct_1407d8080_data_ptr10: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407d8080_data_ptr10 {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1407d7dc0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407d7dc0_actor {
-    unsigned char _pad_0[0x20];
-    unsigned char handleBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407d7dc0_actor) == 0x2C, "Struct_1407d7dc0_actor layout");
-}
-namespace {
-// Struct_1407d7dc0_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407d7dc0_old {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407d7dc0_old) == 0xC, "Struct_1407d7dc0_old layout");
-}
 namespace {
 // Struct_1407d7dc0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407d7dc0_e {
@@ -332,7 +311,7 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
     tls_memContext = MC_GAME_ACTOR;
     QueuedAnimationObject* entryObj = 0;  // src: GUESS (medium) -- object returned by the allocator, later stored
     QueuedAnimationObject* held = 0;  // ref-counted object we created
-    Struct_1407d7dc0_actor* actor = 0;  // src: GUESS (medium) -- actor resolved from the handle
+    TESObjectREFR* actor = 0;  // src: GUESS (medium) -- actor resolved from the handle
     BSPointerHandleManagerInterface_GetSmartPointer(handle, (char**)&actor);
     if (actor) {
         volatile long* lock = (volatile long*)&((Struct_1407d7ce0*)this)->lock;  // src: GUESS (high) -- spin flag
@@ -386,7 +365,7 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
                 entryObj = 0;
             }
             Struct_1407d7dc0_slot* slot = (Struct_1407d7dc0_slot*)&((Struct_1407d7dc0_arr_el*)(*(char**)arr))[(unsigned long long)idx];  // src: GUESS (medium) -- element receiving the object
-            Struct_1407d7dc0_old* old = (Struct_1407d7dc0_old*)slot->entryObj;  // src: GUESS (medium) -- previously stored object
+            CountedObject* old = (CountedObject*)slot->entryObj;  // src: GUESS (medium) -- previously stored object
             if ((char*)old != (char*)entryObj) {
                 if (entryObj) {
                     _InterlockedIncrement((volatile long*)&entryObj->refCount);
@@ -407,8 +386,8 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
         }
     }
     if (actor) {
-        char* rc = (char*)&actor->handleBase;  // src: GUESS (medium) -- ref-count object inside actor
-        if ((_InterlockedExchangeAdd((volatile long*)&actor->refCount, -1) - 1 & 0x3FF) == 0)
+        char* rc = (char*)&static_cast<BSHandleRefObject&>(*actor);  // src: GUESS (medium) -- ref-count object inside actor
+        if ((_InterlockedExchangeAdd((volatile long*)&actor->_refCount, -1) - 1 & 0x3FF) == 0)
             ((void (*)(void*))(*(const NiRefObject_vtbl**)rc)->DeleteThis)(rc);
     }
     if (held) {
@@ -455,7 +434,7 @@ void AnimationObjects::DrawAnimationObject(unsigned int* handleKey /* src: GUESS
                 Entry* e = &objectList->data[idx];
                 if (e->ptr10) {
                     ReleaseRefObj(&e->ref18);
-                    ((Struct_1407d8080_data_ptr10*)objectList->data[idx].ptr10)->flags &= ~1u;
+                    ((NiAVObject*)objectList->data[idx].ptr10)->flags &= ~1u;
                 } else {
                     e->flag20 = 1;
                 }

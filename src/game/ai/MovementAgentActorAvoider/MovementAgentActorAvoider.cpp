@@ -1,6 +1,7 @@
 // MovementAgentActorAvoider: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementAgentActorAvoider.h
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/IMovementAvoidanceManager.h"
 #include "types/IMovementState.h"
 #include "types/IMovementQueryPathFollowing.h"
@@ -40,14 +41,6 @@ struct Struct_14121ddc0_unk00_el {
 }
 
 namespace {
-// Struct_14121ddc0_unk00: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_14121ddc0_unk00 {
-    unsigned char unk00[0x8];           // 00
-    unsigned char refCount[0x8];           // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_14121df60_owner: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14121df60_owner {
     unsigned char _pad_0[0x18];
@@ -68,15 +61,6 @@ struct Struct_14121e670_records {
     unsigned char _pad_0[0x2C];
     unsigned int actorID;  // 2C  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_14121e100_parameters_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14121e100_parameters_p {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14121e100_parameters_p) == 0x10, "Struct_14121e100_parameters_p layout");
 }
 
 namespace {
@@ -187,16 +171,6 @@ struct Struct_14121e820_rec {
 static_assert(sizeof(Struct_14121e820_rec) == 0x40, "Struct_14121e820_rec layout");
 }
 
-namespace {
-// Struct_14121ddc0_elemArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14121ddc0_elemArray {
-    long long entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14121ddc0_elemArray) == 0x18, "Struct_14121ddc0_elemArray layout");
-}
 extern "C" char DAT_141ac60e0[];
 extern "C" char DAT_141ac6150[];
 extern "C" char DAT_141ac6178[];
@@ -418,42 +392,42 @@ long long MovementAgentActorAvoider::SetNewPath(long long* objRef /* src: GUESS 
     long long oldObj = (long long)self->request;  // src: GUESS (medium)
     if (*objRef != oldObj) {
         if (newObj)
-            _InterlockedIncrement((volatile long*)&((Struct_14121ddc0_unk00*)newObj)->refCount[0]);
+            _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)newObj)->refCount)[0]);
         *(long long*)&self->request = newObj;
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&((PathingRequest*)oldObj)->_refCount, -1) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
     }
     Struct_14121ddc0_result* result = (Struct_14121ddc0_result*)*objRef;  // src: GUESS (medium)
-    Struct_14121ddc0_elemArray* elemArray = (Struct_14121ddc0_elemArray*)*(char**)&((BSPathingRequest*)result)->restrictions.avoidNodeArray;  // src: GUESS (medium)
+    clib::BSTArray<void>* elemArray = (clib::BSTArray<void>*)*(char**)&((BSPathingRequest*)result)->restrictions.avoidNodeArray;  // src: GUESS (medium)
     if (elemArray) {
-        unsigned int count = elemArray->count;  // src: GUESS (medium)
+        unsigned int count = elemArray->size;  // src: GUESS (medium)
         Struct_14121ddc0_cursor* cursor = 0;  // src: GUESS (medium)
         if (count)
-            cursor = (Struct_14121ddc0_cursor*)elemArray->entries;
+            cursor = (Struct_14121ddc0_cursor*)elemArray->data;
         while (1) {
             if (count) {
-                result = (Struct_14121ddc0_result*)&((Struct_14121ddc0_unk00_el*)elemArray->entries)[count];
+                result = (Struct_14121ddc0_result*)&((Struct_14121ddc0_unk00_el*)elemArray->data)[count];
             } else {
-                count = elemArray->count;
+                count = elemArray->size;
                 result = 0;
             }
             if ((long long)cursor == (long long)result)
                 break;
             if (cursor->type == 2) {
-                long long base = elemArray->entries;  // src: GUESS (medium)
-                long long index = ((long long)cursor - elemArray->entries) / 0x24;  // src: GUESS (medium)
+                long long base = (long long)elemArray->data;  // src: GUESS (medium)
+                long long index = ((long long)cursor - (long long)elemArray->data) / 0x24;  // src: GUESS (medium)
                 if (count == 1) {
                     if (base) {
-                        elemArray->count = 0;
+                        elemArray->size = 0;
                         count = 0;
                     }
                 } else {
-                    BSTArrayBase_MoveItems(&elemArray->count, (char*)base, index, index + 1,
-                                           (int)elemArray->count - (int)index - 1, 0x24);
-                    count = --elemArray->count;
+                    BSTArrayBase_MoveItems(&elemArray->size, (char*)base, index, index + 1,
+                                           (int)elemArray->size - (int)index - 1, 0x24);
+                    count = --elemArray->size;
                 }
                 if (count) {
-                    cursor = (Struct_14121ddc0_cursor*)&((Struct_14121ddc0_unk00_el*)elemArray->entries)[(unsigned int)index];
+                    cursor = (Struct_14121ddc0_cursor*)&((Struct_14121ddc0_unk00_el*)elemArray->data)[(unsigned int)index];
                 } else {
                     count = 0;
                     cursor = 0;
@@ -601,7 +575,7 @@ void MovementAgentActorAvoider::AddRestrictionsForRepath(void** requestPointer /
     QueryPair avoidance = {0xFFFFFFFF, 0};
     RefHolder parameters;
     parameters.p = ((BSPathingRequest*)(*requestPointer))->defaultParameters;  // BSPathingRequest::defaultParameters; src: COMMONLIB
-    if (parameters.p) _InterlockedIncrement((volatile long*)((Struct_14121e100_parameters_p*)parameters.p)->refCount);
+    if (parameters.p) _InterlockedIncrement((volatile long*)&((CountedObject*)parameters.p)->refCount);
     const float maxSpeed = parameters.p ? ((IMovementParameters*)parameters.p)->GetMaxSpeed() : 1.0f;
     const float speed = ((IMovementState*)owner)->DoGetMovementRadius();
     const float ownRadius = IMovementState_DenormalizeSpeed(owner, maxSpeed);

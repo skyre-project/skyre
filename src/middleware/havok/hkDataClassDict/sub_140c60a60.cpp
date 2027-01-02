@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c60a60: indexed record fetch from a1->+0x40 table into out-struct a3
 #include "types/hkDataClassDict.h"
+#include "types/hkDataWorldDict.h"
 
 namespace {
 // Struct_140c60a60_a1_unk40: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140c60a60_a1::unk40; class not known)
@@ -10,15 +11,6 @@ struct Struct_140c60a60_a1_unk40 {
     unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140c60a60_a1_unk40) == 0x30, "Struct_140c60a60_a1_unk40 layout");
-}
-
-namespace {
-// Struct_140c60a60_a1_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140c60a60_a1::unk10; class not known)
-struct Struct_140c60a60_a1_unk10 {
-    unsigned char _pad_0[0x10];
-    char* tracker;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c60a60_a1_unk10) == 0x18, "Struct_140c60a60_a1_unk10 layout");
 }
 
 namespace {
@@ -67,7 +59,7 @@ extern "C" long long sub_140c60a60(hkDataClassDict* self /* src: GUESS (medium) 
     long long unk10 = memberInfo->typeNode->unk10;
     void* memberClass;
     if (unk10)
-        memberClass = hkCachedHashMap_getWithDefault(((Struct_140c60a60_a1_unk10*)self->world)->tracker + 8, (void*)unk10, 0);
+        memberClass = hkCachedHashMap_getWithDefault((char *)((hkDataWorldDict*)self->world)->tracker + 8, (void*)unk10, 0);
     else
         memberClass = 0;
     out->memberClass = memberClass;

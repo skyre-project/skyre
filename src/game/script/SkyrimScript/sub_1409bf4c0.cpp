@@ -2,6 +2,7 @@
 // sub_1409bf4c0: erase the entry keyed *a4 from the chained hash table (buckets a2, 0x30-byte nodes {key, value.., next @+0x28},
 // sentinel a1+0x10, mask a1+4 - 1) for hash a3: hands the value to sub_1409c01e0(*a5, node+8), unlinks the node (moving its
 // successor into the bucket head when it is the head), releases the value refs and bumps the free counter at a1+8.
+#include "types/_nested.h"
 
 namespace {
 // Struct_1409bf4c0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -46,18 +47,6 @@ static_assert(sizeof(Struct_1409bf4c0_keyPtr) == 0x8, "Struct_1409bf4c0_keyPtr l
 // Opaque_1409bf4c0_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409bf4c0_key;
 
-namespace {
-// Struct_1409bf4c0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409bf4c0_table {
-    unsigned char _pad_0[0x4];
-    int capacity;                          // 04  src: GUESS (medium)
-    int freeCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* sentinel;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1409bf4c0_table) == 0x18, "Struct_1409bf4c0_table layout");
-}
-
 struct Node30 {
     unsigned long long q[6];
 };
@@ -68,10 +57,10 @@ extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
-extern "C" unsigned char sub_1409bf4c0(Struct_1409bf4c0_table* table /* src: GUESS (medium) */, char* buckets /* src: GUESS (medium) */, int hash /* src: GUESS (medium) */, Struct_1409bf4c0_keyPtr* keyPtr /* src: GUESS (medium) */, Struct_1409bf4c0_keyPtr* valuePtr /* src: GUESS (medium) */) {
+extern "C" unsigned char sub_1409bf4c0(clib::BSTScatterTableBody* table /* src: GUESS (medium) */, char* buckets /* src: GUESS (medium) */, int hash /* src: GUESS (medium) */, Struct_1409bf4c0_keyPtr* keyPtr /* src: GUESS (medium) */, Struct_1409bf4c0_keyPtr* valuePtr /* src: GUESS (medium) */) {
     unsigned char erased = 0;  // src: GUESS (medium)
     if (buckets) {
-        unsigned long long bucketIdx = (unsigned)hash & (unsigned)(table->capacity - 1);  // src: GUESS (medium)
+        unsigned long long bucketIdx = (unsigned)hash & (unsigned)((int)table->capacity - 1);  // src: GUESS (medium)
         Struct_1409bf4c0_node* node = &((Struct_1409bf4c0_node*)buckets)[bucketIdx];  // src: GUESS (medium)
         if (node->next) {
             Struct_1409bf4c0_prev* prev = 0;  // src: GUESS (medium)
@@ -116,7 +105,7 @@ extern "C" unsigned char sub_1409bf4c0(Struct_1409bf4c0_table* table /* src: GUE
                 }
                 next->next = 0;
             }
-            ++table->freeCount;
+            ++table->free;
         }
     }
     return erased;  // src: GUESS (low)

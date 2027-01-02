@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with SkyrimScript.cpp.
 #include "mem_context.h"
 #include "types/SkyrimScript.h"
+#include "types/TESObjectREFR.h"
 #include "types/SkyrimScript__Store.h"
 #include "polymorphic_object.h"
 #include "papyrus_natives.h"
@@ -179,14 +180,6 @@ struct AllocFn {
     void* p;
     ~AllocFn() {}
 };
-}
-namespace {
-// Struct_1409d1ad0_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409d1ad0_object {
-    unsigned char _pad_0[0x14];
-    unsigned int formId;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1409d1ad0_object) == 0x18, "Struct_1409d1ad0_object layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);
 extern "C" void BGSNumericIDIndex_SetNumericID(void* d, unsigned int v);
@@ -392,13 +385,13 @@ void SkyrimScript::SetOrAddKeyValue(unsigned key /* src: GUESS (medium) */, unsi
 // static
 bool SkyrimScript::SaveObjectReferenceHandle(BSMemStorage* self /* src: GUESS (low) */, unsigned* handle /* src: GUESS (medium) */) {
     SKD_FN(1409d1ad0);
-    Struct_1409d1ad0_object* object = 0;  // src: GUESS (medium)
+    TESObjectREFR* object = 0;  // src: GUESS (medium)
     unsigned formId = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &object);
     Ref guard;  // src: GUESS (high)
     guard.p = (char*)object;
     if (object)
-        formId = object->formId;
+        formId = object->formID;
     Tag key;  // src: GUESS (medium)
     key.w = 0;
     key.b = 0;

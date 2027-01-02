@@ -1,6 +1,7 @@
 // UI_detailsPage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/UI_detailsPage.h
 #include "types/Struct_1415c7b20.h"
+#include "types/UI_detailsPage__OnSale.h"
 #include "types/UI_bottomBar.h"
 #include "types/UIDisplayNode.h"
 #include "types/UI_Text.h"
@@ -722,14 +723,6 @@ struct Struct_1415cc240_vt148 {
     unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1415cc240_vt148) == 0x90, "Struct_1415cc240_vt148 layout");
-}
-namespace {
-// Struct_1415cc240_p178: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415cc240_p178 {
-    unsigned char _pad_0[0xC];
-    unsigned char bounds[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415cc240_p178) == 0x10, "Struct_1415cc240_p178 layout");
 }
 // Opaque_1415cc240_img1E8: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415cc240_img1E8;
@@ -2400,9 +2393,9 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     this->itemImage = AllocImage3_Heap(this);
     this->unk1B0 = AllocImage3_Heap(this);
 
-    Struct_1415cc240_p178* saleWidget = (Struct_1415cc240_p178*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_func_0b9b0(), 0x80, 0, false);
+    UI_detailsPage__OnSale* saleWidget = (UI_detailsPage__OnSale*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_func_0b9b0(), 0x80, 0, false);
     if (saleWidget)
-        saleWidget = (Struct_1415cc240_p178*)UI_detailsPage_OnSale_ctor(saleWidget, this->priceRowSizer);
+        saleWidget = (UI_detailsPage__OnSale*)UI_detailsPage_OnSale_ctor(saleWidget, this->priceRowSizer);
     else
         saleWidget = nullptr;
     *(void**)&this->saleDisplay = saleWidget;
@@ -2419,7 +2412,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
             item->textSizer = textSizer;
             item->unk08 = 0;
             item->unk10 = 0;
-            *(__m128*)&item->bounds = *(__m128*)saleWidget->bounds;
+            *(__m128*)&item->bounds = *(__m128*)&saleWidget->left;
         } else {
             item = nullptr;
         }

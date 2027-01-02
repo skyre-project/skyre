@@ -1,20 +1,12 @@
 // name: BSTempEffectParticle::BSTempEffectParticle  // src: GUESS (confidence: high) (calls base BSTempEffect init, sets vtable, initializes fields, addrefs arg5, returns this)
 // sub_1404ae660: BSTempEffectParticle ctor-style init (base init, vtable, fields, addref arg5, sub-init at +0x90)
 #include "types/TESObjectCELL.h"
+#include "engine_views.h"
 #include "types/BSTempEffectParticle.h"
 #include "types/BSTempEffect.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1404ae660_spawnNode: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404ae660_spawnNode {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404ae660_spawnNode) == 0x10, "Struct_1404ae660_spawnNode layout");
-}
 
 namespace {
 // Struct_1404ae660_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -56,7 +48,7 @@ extern "C" BSTempEffectParticle* sub_1404ae660(
     self->particleEffectTransform.scale = 1.0f;
     *(void**)&self->spawnNode = spawnNode;
     if (spawnNode)
-        _InterlockedIncrement((volatile long*)((Struct_1404ae660_spawnNode*)spawnNode)->refCount);
+        _InterlockedIncrement((volatile long*)&((CountedObject*)spawnNode)->refCount);
     *(long long*)&self->spawnNodeTransform.translate.x = 0;
     *(int*)&self->spawnNodeTransform.translate.z = 0;
     self->impactData = nullptr;

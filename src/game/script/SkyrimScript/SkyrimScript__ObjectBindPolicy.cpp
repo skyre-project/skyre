@@ -2,6 +2,7 @@
 // Layout: types/SkyrimScript__ObjectBindPolicy.h
 #include "mem_context.h"
 #include "types/SkyrimScript__FragmentSystem.h"
+#include "types/SkyrimScript___A0x967a6c5b__FindExactObjectFunctor.h"
 #include "mem_context.h"
 #include "types/TESForm.h"
 #include "types/BSScript__IVMObjectBindInterface.h"
@@ -112,24 +113,6 @@ struct Opaque_1409bce70_unkHolder;
 // Opaque_1409bd1a0_guard: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409bd1a0_guard;
 
-
-namespace {
-// Struct_1409bcba0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409bcba0_node {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409bcba0_node) == 0x18, "Struct_1409bcba0_node layout");
-}
-
-namespace {
-// Struct_1409be250_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409be250_ent {
-    unsigned char _pad_0[0x8];
-    void* scriptName;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1409be250_ent) == 0x10, "Struct_1409be250_ent layout");
-}
 
 namespace {
 // Struct_1409bcba0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -794,7 +777,7 @@ void SkyrimScript__ObjectBindPolicy::RemoveBinding(unsigned long long key /* src
     char* registry = (char*)vm->GetObjectHandlePolicy1();  // src: GUESS (low)
 
     if (((BSScript__IObjectHandlePolicy*)registry)->HandleIsType(0, key)) {
-        Struct_1409bcba0_node* node = (Struct_1409bcba0_node*)(char*)((BSScript__IObjectHandlePolicy*)registry)->GetObjectForHandle(0, key);  // src: GUESS (low)
+        TESForm* node = (TESForm*)(char*)((BSScript__IObjectHandlePolicy*)registry)->GetObjectForHandle(0, key);  // src: GUESS (low)
         if (node) {
             sub_1409b5670((char*)&GameVM_pInstance->fragmentSystem, node->formID);
         }
@@ -1207,9 +1190,9 @@ void SkyrimScript__ObjectBindPolicy::LoadUnregisterRecord(unsigned int dispatchA
     unsigned count = ((Struct_1409be250_entryList*)entryList)->count;
     if (count) {
         do {
-            Struct_1409be250_ent* ent = (Struct_1409be250_ent*)((char**)(((Struct_1409be250_entryList*)entryList)->entries))[idx];
+            SkyrimScript___A0x967a6c5b__FindExactObjectFunctor* ent = (SkyrimScript___A0x967a6c5b__FindExactObjectFunctor*)((char**)(((Struct_1409be250_entryList*)entryList)->entries))[idx];
             if (!ent) break;
-            if (ent->scriptName == name0) break;
+            if (ent->scriptName.data == name0) break;
             ++idx;
         } while (idx < count);
     }

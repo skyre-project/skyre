@@ -2,6 +2,7 @@
 // Layout: types/PathingDoor.h
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include "types/NiRefObject.h"
 #include "types/BSHandleRefObject.h"
 #include "types/BGSOpenCloseForm.h"
@@ -45,45 +46,12 @@ struct Struct_1404e1630_ret {
 }
 
 namespace {
-// Struct_1404e1950_oldRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404e1950_oldRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1404e1950_smartRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404e1950_smartRef {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1404e1950_handles: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404e1950_handles {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1404e1120_refCountBlock: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e1120_refCountBlock {
     unsigned char _pad_0[0x20];
     char* handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e1120_refCountBlock) == 0x28, "Struct_1404e1120_refCountBlock layout");
-}
-
-namespace {
-// Struct_1404e1450_vtblPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404e1450_vtblPtr {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1404e1450_vtblPtr) == 0x10, "Struct_1404e1450_vtblPtr layout");
 }
 
 namespace {
@@ -96,27 +64,6 @@ struct Struct_1404e1bf0_doorRef {
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1404e1bf0_doorRef) == 0x30, "Struct_1404e1bf0_doorRef layout");
-}
-
-namespace {
-// Struct_1404e1450_resolvedHandleRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404e1450_resolvedHandleRef {
-    unsigned char _pad_0[0x20];
-    Struct_1404e1450_vtblPtr* handleRefObject;    // 20  src: GUESS (medium)
-    unsigned char handleRefCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404e1450_resolvedHandleRef) == 0x30, "Struct_1404e1450_resolvedHandleRef layout");
-}
-
-namespace {
-// Struct_1404e1450_resolvedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404e1450_resolvedRef {
-    unsigned char _pad_0[0x20];
-    Struct_1404e1450_vtblPtr* handleRefObject;    // 20  src: GUESS (medium)
-    unsigned char handleRefCount[0x38];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    long long ownerData;                    // 60  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404e1450_resolvedRef) == 0x68, "Struct_1404e1450_resolvedRef layout");
 }
 
 extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
@@ -431,38 +378,38 @@ unsigned int PathingDoor::GetOtherSideDoorLoc(char* arRetLocation /* name src: F
             this->doorHandle = cachedHandle;
         }
         unsigned handleValue /* src: GUESS (low) */ = cachedHandle;
-        Struct_1404e1450_resolvedHandleRef* resolvedHandleRef /* src: GUESS (low) */ = 0;
+        TESObjectREFR* resolvedHandleRef /* src: GUESS (low) */ = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleValue, (char**)&resolvedHandleRef);
         if (resolvedHandleRef) {
             int* idPtr /* src: GUESS (low) */ = reinterpret_cast<FnFirstInt>(&TESObjectREFR_GetTeleport)((char*)resolvedHandleRef);
             int formId /* src: GUESS (low) */ = idPtr ? *idPtr : (*(int*)&BSUntypedPointerHandle_16_10_hNull);
             int formIdCopy /* src: GUESS (low) */ = formId;
-            Struct_1404e1450_resolvedRef* resolvedRef /* src: GUESS (medium) */ = 0;
+            TESObjectREFR* resolvedRef /* src: GUESS (medium) */ = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&formIdCopy, (char**)&resolvedRef);
-            Struct_1404e1450_resolvedRef* resolvedRefCopy /* src: GUESS (low) */ = resolvedRef;
+            TESObjectREFR* resolvedRefCopy /* src: GUESS (low) */ = resolvedRef;
             if (resolvedRef) {
-                TESObjectCELL* ownerData /* src: GUESS (low) */ = (TESObjectCELL*)resolvedRef->ownerData;
+                TESObjectCELL* ownerData /* src: GUESS (low) */ = (TESObjectCELL*)resolvedRef->parentCell;
                 void* dataHandle /* src: GUESS (low) */ = Pathing_pInstance;
-                TESWorldSpace* worldspace /* src: GUESS (medium) */ = ((TESObjectREFR*)resolvedRef)->GetWorldSpace();
-                void* targetRecord /* src: GUESS (medium) */ = TESObjectREFR_GetLinkedDoorTeleportPosition((TESObjectREFR*)resolvedRef);
+                TESWorldSpace* worldspace /* src: GUESS (medium) */ = resolvedRef->GetWorldSpace();
+                void* targetRecord /* src: GUESS (medium) */ = TESObjectREFR_GetLinkedDoorTeleportPosition(resolvedRef);
                 TmpBuf scratch /* src: GUESS (low) */;
                 void* pathingLocation /* src: GUESS (medium) */ = ((Pathing*)dataHandle)->MakePathingLocation(scratch.buf, targetRecord, ownerData, worldspace);
                 BSPathingLocation_assign((Rec*)&this->otherSideDoorLoc[0], (const Rec*)pathingLocation);
                 refreshed = true;
             }
             if (resolvedRefCopy) {
-                long refCountBefore /* src: GUESS (low) */ = _InterlockedExchangeAdd((volatile long*)&resolvedRefCopy->handleRefCount, -1);
+                long refCountBefore /* src: GUESS (low) */ = _InterlockedExchangeAdd((volatile long*)&resolvedRefCopy->_refCount, -1);
                 if (((refCountBefore - 1) & 0x3ff) == 0) {
-                    Struct_1404e1450_vtblPtr* vtblPtr /* src: GUESS (low) */ = resolvedRefCopy->handleRefObject;
-                    ((NiRefObject*)&resolvedRefCopy->handleRefObject)->DeleteThis();
+                    NiRefObject* vtblPtr /* src: GUESS (low) */ = (*(NiRefObject **)&static_cast<BSHandleRefObject&>(*resolvedRefCopy));
+                    ((NiRefObject*)&static_cast<BSHandleRefObject&>(*resolvedRefCopy))->DeleteThis();
                 }
             }
         }
         if (resolvedHandleRef) {
-            long refCount /* src: GUESS (low) */ = _InterlockedExchangeAdd((volatile long*)&resolvedHandleRef->handleRefCount, -1);
+            long refCount /* src: GUESS (low) */ = _InterlockedExchangeAdd((volatile long*)&resolvedHandleRef->_refCount, -1);
             if (((refCount - 1) & 0x3ff) == 0) {
-                Struct_1404e1450_vtblPtr* vtblPtr2 /* src: GUESS (low) */ = resolvedHandleRef->handleRefObject;
-                ((NiRefObject*)&resolvedHandleRef->handleRefObject)->DeleteThis();
+                NiRefObject* vtblPtr2 /* src: GUESS (low) */ = (*(NiRefObject **)&static_cast<BSHandleRefObject&>(*resolvedHandleRef));
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*resolvedHandleRef))->DeleteThis();
             }
         }
     }
@@ -510,7 +457,7 @@ unsigned int PathingDoor::GetOtherSideHeading(unsigned* arfOutHeading /* name sr
     unsigned refHandle;  // src: GUESS (medium)
     unsigned lookupHandle;  // src: GUESS (medium)
     unsigned baseHandle;  // src: GUESS (medium)
-    Struct_1404e1450_resolvedHandleRef* smartOut;  // src: GUESS (low)
+    TESObjectREFR* smartOut;  // src: GUESS (low)
     TESObjectREFR* secondOut;  // src: GUESS (low)
     if (formId == (BSUntypedPointerHandle_16_10_hNull)) {
         // Cached id is the sentinel: re-resolve the door's reference and cache the result.
@@ -531,7 +478,7 @@ unsigned int PathingDoor::GetOtherSideHeading(unsigned* arfOutHeading /* name sr
     lookupHandle = formId;
     smartOut = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&lookupHandle, (char**)&smartOut);
-    Struct_1404e1450_resolvedHandleRef* firstObj = smartOut;  // src: GUESS (medium)
+    TESObjectREFR* firstObj = smartOut;  // src: GUESS (medium)
     if (firstObj) {
         int* lookup = ((int* (*)(char* a))TESObjectREFR_GetTeleport)((char*)firstObj);  // src: GUESS (medium)
         unsigned resolvedId;  // src: GUESS (medium)
@@ -556,8 +503,8 @@ unsigned int PathingDoor::GetOtherSideHeading(unsigned* arfOutHeading /* name sr
     }
     if (firstObj) {
         // Drop the first reference the same way.
-        if (((_InterlockedExchangeAdd((volatile long*)&firstObj->handleRefCount, -1) - 1) & 0x3ff) == 0)
-            ((NiRefObject*)&firstObj->handleRefObject)->DeleteThis();
+        if (((_InterlockedExchangeAdd((volatile long*)&firstObj->_refCount, -1) - 1) & 0x3ff) == 0)
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*firstObj))->DeleteThis();
     }
     return (unsigned int)(bool)(resolved);
 }
@@ -624,7 +571,7 @@ long long PathingDoor::GetOtherSideDoor(long long* aspOutMatchingDoor /* name sr
             if (door)
                 _InterlockedIncrement((volatile long*)&door->_refCount);
             *aspOutMatchingDoor = (long long)door;
-            if (oldRef && _InterlockedExchangeAdd((volatile long*)&((Struct_1404e1950_oldRef*)oldRef)->refCount[0], -1) == 1)
+            if (oldRef && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)oldRef)->refCount)[0], -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
             result = 1;
             if (door && _InterlockedExchangeAdd((volatile long*)&door->_refCount, -1) == 1)
@@ -632,13 +579,13 @@ long long PathingDoor::GetOtherSideDoor(long long* aspOutMatchingDoor /* name sr
         }
         if (smartRef) {
             long long ctrlBlk = smartRef + 0x20;  // src: GUESS (low) refcount control block
-            if ((_InterlockedDecrement((volatile long*)&((Struct_1404e1950_smartRef*)smartRef)->refCount[0]) & 0x3FF) == 0)
+            if ((_InterlockedDecrement((volatile long*)&((unsigned char*)&((TESObjectREFR*)smartRef)->_refCount)[0]) & 0x3FF) == 0)
                 ((NiRefObject*)ctrlBlk)->DeleteThis();
         }
     }
     if (handles[0]) {
         long long ctrlBlk2 = handles[0] + 0x20;  // src: GUESS (low) refcount control block
-        if ((_InterlockedDecrement((volatile long*)&((Struct_1404e1950_handles*)handles[0])->refCount[0]) & 0x3FF) == 0)
+        if ((_InterlockedDecrement((volatile long*)&((unsigned char*)&((TESObjectREFR*)handles[0])->_refCount)[0]) & 0x3FF) == 0)
             ((NiRefObject*)ctrlBlk2)->DeleteThis();
     }
     return result;

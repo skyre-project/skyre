@@ -1,6 +1,8 @@
 // name: hkbRagdollModifierUtils::keyframeBonesModifierModify  // src: LE_MAP (?keyframeBonesModifierModify@hkbRagdollModifierUtils@@SAXABVhkbKeyframeBonesModifier@@AAVhkbGeneratorOutput@@@Z, matched by call graph: the one unmatched callee of a matched caller)
 // sub_140b28c00: syncs active character pose/bones and variable weights into hkb output buffers using hkLifoAllocator scratch memory.
 #include "types/hkMemoryRouter.h"
+#include "types/hkbKeyframeBonesModifierKeyframeInfo.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/hkbKeyframeBonesModifier.h"
 #include "types/hkbBoneIndexArray.h"
 #include <windows.h>
@@ -12,15 +14,6 @@ namespace {
 // Struct_hkbBehaviorGraph_rootGenerator_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_hkbBehaviorGraph_rootGenerator_el_2 {
     unsigned char unk00[0x30];  // 00
-};
-}
-
-namespace {
-// Struct_140b28c00_elemBase: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140b28c00_elemBase {
-    unsigned char _pad_0[0x20];
-    short boneIndex;                        // 20  src: GUESS (medium)
-    signed char isValid;                  // 22  src: GUESS (medium)
 };
 }
 
@@ -76,15 +69,6 @@ struct Struct_140b28c00_srcElem {
     unsigned char rotation[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b28c00_srcElem) == 0x18, "Struct_140b28c00_srcElem layout");
-}
-
-namespace {
-// Struct_140b28c00_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b28c00_vtbl {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b28c00_vtbl) == 0x28, "Struct_140b28c00_vtbl layout");
 }
 
 namespace {
@@ -233,8 +217,8 @@ extern "C" void sub_140b28c00(hkbKeyframeBonesModifier* mod /* name src: FO4_PDB
             intptr_t offset = 0;
             do {
                 char* elemBase = (char*)mod->keyframeInfo.data;
-                if (*(char*)&((Struct_140b28c00_elemBase*)((char*)elemBase + offset))->isValid != 0) {
-                    short key = ((Struct_140b28c00_elemBase*)((char*)elemBase + offset))->boneIndex;
+                if (*(char*)&((hkbKeyframeBonesModifierKeyframeInfo*)((char*)elemBase + offset))->isValid != 0) {
+                    short key = ((hkbKeyframeBonesModifierKeyframeInfo*)((char*)elemBase + offset))->boneIndex;
                     keysBuf[activeCount++] = key;
                     hkMapBase_insert_a6a60(&map, &hkContainerHeapAllocator_s_alloc, (unsigned long long)(intptr_t)key, (unsigned long long)(intptr_t)curIdx);
                 }
@@ -292,8 +276,8 @@ extern "C" void sub_140b28c00(hkbKeyframeBonesModifier* mod /* name src: FO4_PDB
             }
 
             if (capFlags >= 0) {
-                Struct_140b28c00_vtbl* vtbl = (Struct_140b28c00_vtbl*)hkContainerHeapAllocator_s_alloc;
-                (*(void(__fastcall**)(void*, void*, unsigned int))vtbl->unk20)(&hkContainerHeapAllocator_s_alloc, keysBuf, (capFlags & 0x3FFFFFFF) << 2);
+                hkMemoryAllocator_vtbl* vtbl = (hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc;
+                (*(void(__fastcall**)(void*, void*, unsigned int))&vtbl->bufFree)(&hkContainerHeapAllocator_s_alloc, keysBuf, (capFlags & 0x3FFFFFFF) << 2);
             }
 
             hkMapBase_clearAndDeallocate_a66b0(&map.m_elem, (Alloc140aa66b0*)&hkContainerHeapAllocator_s_alloc);

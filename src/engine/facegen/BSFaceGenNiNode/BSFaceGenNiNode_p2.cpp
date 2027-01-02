@@ -49,13 +49,6 @@ struct Struct_140439500_this {
 static_assert(sizeof(Struct_140439500_this) == 0x14C, "Struct_140439500_this layout");
 }
 
-namespace {
-// Struct_14043a4e0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14043a4e0_child {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_14043a4e0_child) == 0x8, "Struct_14043a4e0_child layout");
-}
 struct ProcessLists;
 
 namespace {
@@ -182,10 +175,10 @@ void BSFaceGenNiNode::UpdateFaceGenAnimation(char* updateRecord /* src: GUESS (h
         bool hasRoot = false;  // src: GUESS (medium) (root usable and enabled)
         if (childCount) {
             for (unsigned i = 0; i < childCount;) {
-                Struct_14043a4e0_child* child = (Struct_14043a4e0_child*)((char**)this->children.data)[i];  // src: GUESS (high) (child pointer)
+                NiObject* child = (NiObject*)((char**)this->children.data)[i];  // src: GUESS (high) (child pointer)
                 ++i;
                 if (child) {
-                    BSGeometry* geometry = (BSGeometry*)(char*)((NiObject*)child)->AsGeometry();  // src: GUESS (medium) (vtbl slot 7 result)
+                    BSGeometry* geometry = (BSGeometry*)(char*)child->AsGeometry();  // src: GUESS (medium) (vtbl slot 7 result)
                     if (geometry) {
                         BSShaderProperty* geomData = geometry->shaderProperty;  // src: GUESS (low) (geometry data)
                         if (geomData)

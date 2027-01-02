@@ -38,7 +38,7 @@ extern "C" void sub_14061f470(volatile __int32** slot /* src: GUESS (medium) */,
     void* strPtr = BSFixedString_ctor_b0f90(&fixedStr, sSaveGameScreenshotName);  // src: GUESS (low)
     NiSourceTexture* wrapper = NiSourceTexture_Create_f3b40(strPtr);  // src: GUESS (medium) (object returned by lookup)
     BSFixedString_Release(&fixedStr);
-    wrapper->rendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, width, height, (void*)g.v, 0, 0x1c, 0);
+    wrapper->rendererTexture = (BSGraphics__Texture*)BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, width, height, (void*)g.v, 0, 0x1c, 0);
     volatile __int32* oldWrapper = *slot;  // src: GUESS (medium) (previous value swapped out)
     if (oldWrapper != (volatile __int32*)wrapper) {
         _InterlockedIncrement((volatile long*)&wrapper->_refCount);

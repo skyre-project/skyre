@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Physics TOI/collide step: appends TtPhysics/TtreCollideAfterStepFailure/TtTOIs profiler records and runs TOI resolution.
 #include "types/hkpContinuousSimulation.h"
+#include "types/hkpMultiThreadedSimulation.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -14,15 +15,6 @@ struct Struct_Rec_cur {
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10
 };
-}
-
-namespace {
-// Struct_1410d59b0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410d59b0_a1 {
-    unsigned char _pad_0[0x48];
-    int toiEventCount;  // 48  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d59b0_a1) == 0x4C, "Struct_1410d59b0_a1 layout");
 }
 
 extern "C" char DAT_1419c09c0[];
@@ -65,7 +57,7 @@ extern "C" unsigned int sub_1410d59b0(hkpContinuousSimulation* self /* src: LE_M
         Rec(str_Et);
     }
     minTime = sub_140b6e8a0((float*)self);
-    if (!((Struct_1410d59b0_a1*)self)->toiEventCount) {
+    if (!((hkpMultiThreadedSimulation*)self)->toiEventCount) {
         Rec(str_Et);
         previousStepResult = 0;
         self->currentTime = minTime;

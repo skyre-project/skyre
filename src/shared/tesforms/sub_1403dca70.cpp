@@ -40,17 +40,6 @@ static_assert(sizeof(Struct_1403dca70_arr) == 0x20, "Struct_1403dca70_arr layout
 }
 
 namespace {
-// Struct_1403dca70_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403dca70_list {
-    Struct_1403dca70_it* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1403dca70_list) == 0x18, "Struct_1403dca70_list layout");
-}
-
-namespace {
 // Struct_1403dca70_outWrap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403dca70_outWrap {
     Struct_1403dca70_arr* outputArray;  // 00  src: GUESS (medium)
@@ -103,12 +92,12 @@ extern "C" int sub_1403dca70(clib::BSTScatterTableBody* scatter /* src: GUESS (m
         return 1;
 
     do {
-        Struct_1403dca70_list* list = (Struct_1403dca70_list*)cur->list;  // src: GUESS (medium) element list of entry
+        clib::BSTArray<void>* list = (clib::BSTArray<void>*)cur->list;  // src: GUESS (medium) element list of entry
         if (list) {
             Struct_1403dca70_outWrap* outWrap = (Struct_1403dca70_outWrap*)*outArr;  // src: GUESS (medium) scrap array wrapper
-            unsigned int count = list->count;  // src: GUESS (medium) list length
+            unsigned int count = list->size;  // src: GUESS (medium) list length
             if (count) {
-                char** it = (char**)list->entries;  // src: GUESS (medium) list iterator
+                char** it = (char**)list->data;  // src: GUESS (medium) list iterator
                 char** itEnd = it + count;  // src: GUESS (medium) list end
                 if (it != itEnd) {
                     do {

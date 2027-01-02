@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d386e0: normalise key, look up/insert entry in hash table at a1+0xe0, dispatch via MM singleton vcall.
 #include "types/Struct_140d36de0.h"
+#include "types/GFxASCharacter.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GMemoryHeap.h"
 #include <windows.h>
 #include <intrin.h>
@@ -62,24 +64,6 @@ static_assert(sizeof(Struct_140d386e0_v15_2) == 0x18, "Struct_140d386e0_v15_2 la
 }
 
 namespace {
-// Struct_140d386e0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d386e0_v15 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d386e0_v15) == 0x10, "Struct_140d386e0_v15 layout");
-}
-
-namespace {
-// Struct_140d386e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d386e0_a1 {
-    unsigned char _pad_0[0xE0];
-    char* eventHandlers;  // E0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d386e0_a1) == 0xE8, "Struct_140d386e0_a1 layout");
-}
-
-namespace {
 // Struct_140d386e0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d386e0_v10 {
     void* unk00;                        // 00
@@ -122,7 +106,7 @@ extern "C" void GHashSetBase_GHashNode_GFxEventId_GArray_GASValue_Add(void* t, v
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_140d386e0(Struct_140d386e0_a1* self /* src: GUESS (medium) */, unsigned int* object /* src: GUESS (low) */, char* action /* src: GUESS (low) */) {
+extern "C" __int64 sub_140d386e0(GFxASCharacter* self /* src: GUESS (medium) */, unsigned int* object /* src: GUESS (low) */, char* action /* src: GUESS (low) */) {
     unsigned int eventId = *object;
     __declspec(align(16)) unsigned char key[16];
     if (((eventId - 0x40) & 0xFFFFFFBF) != 0) {
@@ -133,10 +117,10 @@ extern "C" __int64 sub_140d386e0(Struct_140d386e0_a1* self /* src: GUESS (medium
         ((Struct_140d386e0_key*)key)->mouseIndex = 0;
     }
 
-    __int64 idx = GHashSetBase_GHashNode_GFxEventId_GArray_GASValue_findIndex(&self->eventHandlers, key);
+    __int64 idx = GHashSetBase_GHashNode_GFxEventId_GArray_GASValue_findIndex(&self->EventHandlers, key);
     Struct_140d386e0_p* p = 0;
     if (idx >= 0)
-        p = (Struct_140d386e0_p*)&((Struct_140d386e0_unkE0_el*)self->eventHandlers)[idx].entryKey[0];
+        p = (Struct_140d386e0_p*)&((Struct_140d386e0_unkE0_el*)self->EventHandlers)[idx].entryKey[0];
     Struct_140d36de0* pheapAddr = (Struct_140d36de0*)(p ? (char*)&p->handlers : 0);
 
     if (pheapAddr) {
@@ -168,9 +152,9 @@ extern "C" __int64 sub_140d386e0(Struct_140d386e0_a1* self /* src: GUESS (medium
     if ((reloadedEventId & 0x20000) != 0)
         eventHash = (unsigned __int64)(__int64)((Struct_140d386e0_a2*)object)->keyCode ^ (unsigned __int64)reloadedEventId;
 
-    Struct_140d386e0_v15* unkE0 = (Struct_140d386e0_v15*)self->eventHandlers;
+    GHashSetBase__TableType* unkE0 = (GHashSetBase__TableType*)self->EventHandlers;
     if (unkE0) {
-        unsigned __int64 slotIndex = eventHash & unkE0->sizeMask;
+        unsigned __int64 slotIndex = eventHash & unkE0->SizeMask;
         unsigned __int64 slotOffset = 0x38 * slotIndex;
         unsigned __int64 unk00 = slotIndex;
         Struct_140d386e0_v19* entry = (Struct_140d386e0_v19*)((char*)((Struct_140d386e0_v15_2*)unkE0)->entries + slotOffset);
@@ -196,7 +180,7 @@ extern "C" __int64 sub_140d386e0(Struct_140d386e0_a1* self /* src: GUESS (medium
         }
     }
 insert:
-    GHashSetBase_GHashNode_GFxEventId_GArray_GASValue_Add(&self->eventHandlers, &self->eventHandlers, key, eventHash);
+    GHashSetBase_GHashNode_GFxEventId_GArray_GASValue_Add(&self->EventHandlers, &self->EventHandlers, key, eventHash);
 done:
     GArray_GASValue_dtor((ArrHdr*)handlerArr);
     mm = GMemory_pGlobalHeap;  // retail reloads the heap singleton for the free

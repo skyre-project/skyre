@@ -1,17 +1,9 @@
 // name: ModRequestQueue::EnqueueResponse  // src: GUESS (confidence: medium) (builds 0x2F0-byte refcounted response from request, then pushes data,owner pair into queue+0x48)
 // sub_1405f92a0: builds a ref-counted ModRequestResponse (0x2F0 bytes) from request/payload and enqueues it into queue+0x48.
 #include "types/MemoryManager.h"
+#include "types/BNETRequester.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1405f92a0_queue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f92a0_queue {
-    unsigned char _pad_0[0x48];
-    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f92a0_queue) == 0x50, "Struct_1405f92a0_queue layout");
-}
 
 // Opaque_1405f92a0_payload: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405f92a0_payload;
@@ -83,7 +75,7 @@ struct Hold {
 };
 }
 
-extern "C" void sub_1405f92a0(Struct_1405f92a0_queue* queue /* src: GUESS (medium) */,
+extern "C" void sub_1405f92a0(BNETRequester* queue /* src: GUESS (medium) */,
                               int responseType /* src: GUESS (medium) */,
                               Struct_1405f92a0_request* request /* src: GUESS (medium) */,
                               Opaque_1405f92a0_payload* payload /* src: GUESS (low) */) {

@@ -1,17 +1,10 @@
 // name: GFxDrawTextManagerImpl::~GFxDrawTextManagerImpl  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.667, 2 matched callees agree; declared GFxDrawTextManagerImpl::~GFxDrawTextManagerImpl(void))
 #include "types/GVClass_141a9ca20.h"
+#include "engine_views.h"
 #include "types/ScaleformMovieLoadState.h"
 #include "types/GMemoryHeap.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141180870_uintptr_t: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141180870_uintptr_t {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
@@ -32,7 +25,7 @@ extern "C" void sub_141180870(GVClass_141a9ca20* self) {
         void* unk368 = unk18->unk368;
         if (unk368)
             RefCountImpl_Release(unk368);
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_141180870_uintptr_t*)(unk18->taggedText & ~(uintptr_t)3))->refCount[0], -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(unk18->taggedText & ~(uintptr_t)3))->refCount)[0], -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)unk18->taggedText & ~(uintptr_t)3));
         void* unk328 = unk18->unk328;
         if (unk328)

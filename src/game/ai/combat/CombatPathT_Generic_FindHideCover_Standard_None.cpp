@@ -4,6 +4,7 @@
 #include "polymorphic_object.h"
 struct BSPathingRequest;
 #include "types/Actor.h"
+#include "engine_views.h"
 #include "types/CombatPathingRequestGeneric.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -27,15 +28,6 @@ struct Struct_1408a4f60_srcRequest_2 {
     unsigned char searchPolicy[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a4f60_srcRequest_2) == 0x128, "Struct_1408a4f60_srcRequest_2 layout");
-}
-
-namespace {
-// Struct_1408a4b90_tmpRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408a4b90_tmpRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408a4b90_tmpRef) == 0x10, "Struct_1408a4b90_tmpRef layout");
 }
 
 namespace {
@@ -154,8 +146,8 @@ long long CombatPathT_Generic_FindHideCover_Standard_None::LoadGame_1408a4b90(BG
         }
         if (newRef && _InterlockedExchangeAdd((volatile long*)(newRef + 8), -1) == 1)
             ((PolymorphicObject*)newRef)->DeletingDtor(1);
-        Struct_1408a4b90_tmpRef* tmpRef = (Struct_1408a4b90_tmpRef*)out;  // src: GUESS (low)
-        if (tmpRef && _InterlockedExchangeAdd((volatile long*)tmpRef->refCount, -1) == 1)
+        CountedObject* tmpRef = (CountedObject*)out;  // src: GUESS (low)
+        if (tmpRef && _InterlockedExchangeAdd((volatile long*)&tmpRef->refCount, -1) == 1)
             ((PolymorphicObject*)tmpRef)->DeletingDtor(1);
     }
     CombatProjectileAimController* resolved = ReadTaggedObject_55090(src);  // src: GUESS (medium) lookup result
@@ -220,7 +212,7 @@ unsigned int CombatPathT_Generic_FindHideCover_Standard_None::IsValidDestination
     HandleGuard g;
     g.p = (void**)this->request;
     if (g.p)
-        _InterlockedIncrement((volatile long*)((Struct_1408a4b90_tmpRef*)g.p)->refCount);
+        _InterlockedIncrement((volatile long*)&((CountedObject*)g.p)->refCount);
     unsigned char valid = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (BSPathingRequest**)&g.p);  // src: GUESS (medium)
     return (unsigned int)(unsigned char)(valid);
 }

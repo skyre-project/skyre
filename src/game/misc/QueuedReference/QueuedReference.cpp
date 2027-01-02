@@ -80,30 +80,6 @@ struct Struct_140194180_data {
 }
 
 namespace {
-// Struct_140194180_spref: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140194180_spref {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140194880_unk2D0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140194880_unk2D0 {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140194050_ref: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140194050_ref {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140193380_DAT_143230530: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140193380_DAT_143230530 {
     unsigned char _pad_0[0x28];
@@ -211,15 +187,6 @@ struct Opaque_140194180_arg3;
 
 namespace {
 struct Struct_1401938b0_entry;
-}
-
-namespace {
-// Struct_140193270_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140193270_target {
-    unsigned char _pad_0[0x40];
-    void* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140193270_target) == 0x48, "Struct_140193270_target layout");
 }
 
 namespace {
@@ -385,11 +352,11 @@ char QueuedReference::Load3D() {
     long long ptrOut = 0;  // src: GUESS (medium)
     char result = BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&handle, &ptrOut);  // src: GUESS (low)
     RefGuard g = {(char*)ptrOut};  // src: GUESS (low)
-    Struct_140193270_target* target = (Struct_140193270_target*)g.p;  // src: GUESS (low)
+    TESObjectREFR* target = (TESObjectREFR*)g.p;  // src: GUESS (low)
     if (target) {
         NiObject* outObj = nullptr;  // src: GUESS (medium)
         char buf[312];  // src: GUESS (low)
-        GetFarModelPath(buf, target->baseForm);
+        GetFarModelPath(buf, target->data.objectReference);
         result = BSModelDB_Demand_c9560(buf, (char**)&outObj);
         if (result && outObj) {
             NiObject* clone = outObj->Clone();  // src: GUESS (high)
@@ -821,7 +788,7 @@ void QueuedReference::DoOnCollectionFinished(Opaque_140194180_arg2* arg2 /* src:
     }
 
     if (spref != 0) {
-        long prev = _InterlockedExchangeAdd((long*)&((Struct_140194180_spref*)spref)->refCount[0], -1);  // src: GUESS (medium) -- refcount value before decrement
+        long prev = _InterlockedExchangeAdd((long*)&((unsigned char*)&((TESObjectREFR*)spref)->_refCount)[0], -1);  // src: GUESS (medium) -- refcount value before decrement
         if (((prev - 1) & 0x3ff) == 0) {
             long long base = spref + 0x20;  // src: GUESS (medium) -- object whose vtable slot 1 is the release call
             ((NiRefObject*)base)->DeleteThis();
@@ -1019,7 +986,7 @@ void QueuedReference::CreateAnimationGraph(long long* refHolder /* src: GUESS (l
 
             long long pendingTask = ((Struct_140194880_buf*)buf)->pendingTask;  // src: GUESS (low) refcounted temp handle
             if (pendingTask != 0) {
-                long prev = _InterlockedExchangeAdd((long*)&((Struct_140194880_unk2D0*)pendingTask)->refCount[0], -1);  // src: GUESS (medium) old refcount
+                long prev = _InterlockedExchangeAdd((long*)&((unsigned char*)&((TESObjectREFR*)pendingTask)->_refCount)[0], -1);  // src: GUESS (medium) old refcount
                 if (((prev - 1) & 0x3ff) == 0) {
                     long long base = pendingTask + 0x20;  // src: GUESS (low) embedded object to release
                     ((NiRefObject*)base)->DeleteThis();
@@ -1078,7 +1045,7 @@ long long QueuedReference::DoTaskFinishedWork(QueuedReference* self) {
     }
     if (result) {
         refHolder = result + 0x20;
-        result = (unsigned)_InterlockedDecrement((volatile long*)&((Struct_140194050_ref*)result)->refCount[0]);
+        result = (unsigned)_InterlockedDecrement((volatile long*)&((unsigned char*)&((TESObjectREFR*)result)->_refCount)[0]);
         if ((result & 0x3FF) == 0)
             return ((long long (*)(long long))(*(const NiRefObject_vtbl**)refHolder)->DeleteThis)(refHolder);
     }

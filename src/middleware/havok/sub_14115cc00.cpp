@@ -3,6 +3,8 @@
 // 10-entry stack taken from the thread's LIFO allocator, and lets sub_14115d5b0 split the active ray indices between the two children of each node.
 #include <cstddef>
 #include "global_names.h"  // global names
+#include "types/hkMemoryRouter.h"
+#include "types/hkpWorldRayCastCommand.h"
 
 namespace {
 // one tree volume as the walker copies it (0x20 bytes); src: SHAPE (unk<offset>)
@@ -39,20 +41,10 @@ static_assert(offsetof(Struct_14115cc00_tree, rootNode) == 0x10, "unk10");
 static_assert(offsetof(Struct_14115cc00_tree, nodeManager) == 0x20, "unk20");
 
 // thread LIFO allocator (hkLifoAllocator fields this code touches); src: SHAPE
-struct Struct_14115cc00_lifo {
-    unsigned char _pad_0[0x10];
-    int unk10;  // 10  // slab size
-    unsigned char _pad_14[0x4];
-    char* unk18;                        // 18  // current position
-    char* unk20;                        // 20  // slab end
-    char* unk28;                        // 28
-};
-static_assert(sizeof(Struct_14115cc00_lifo) == 0x30, "Struct_14115cc00_lifo layout");
 }
 
 // Opaque_14115cc00_ray etc.: objects only passed on; src: SHAPE (opaque placeholder)
 struct Opaque_14115cc00_ray;
-struct Opaque_14115cc00_command;
 struct Opaque_14115cc00_collector;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -71,27 +63,27 @@ namespace {
 const int kStackCapacity = 10;  // 0x200 / sizeof(entry)
 const int kIndicesPerSide = 250;
 
-static __forceinline Struct_14115cc00_lifo* Lifo() {
-    return (Struct_14115cc00_lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+static __forceinline hkMemoryRouter* Lifo() {
+    return (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 }
 
 static __forceinline void* LifoAlloc(int size) {
-    Struct_14115cc00_lifo* lifo = Lifo();
-    char* p = lifo->unk18;
+    hkMemoryRouter* lifo = Lifo();
+    char* p = (char *)lifo->stack.cur;
     char* end = p + size;
-    if (size > lifo->unk10 || end > lifo->unk20)
+    if (size > lifo->stack.slabSize || end > ((char *)lifo->stack.end))
         return hkLifoAllocator_allocateFromNewSlab(lifo, size);
-    lifo->unk18 = end;
+    lifo->stack.cur = (void *)end;
     return p;
 }
 
 static __forceinline void LifoFree(void* p, int size) {
-    Struct_14115cc00_lifo* lifo = Lifo();
+    hkMemoryRouter* lifo = Lifo();
     const int aligned = (size + 0xF) & ~0xF;
-    if (size > lifo->unk10 || (char*)p + aligned != lifo->unk18 || lifo->unk28 == (char*)p)
+    if (size > lifo->stack.slabSize || (char*)p + aligned != (char *)lifo->stack.cur || (char *)lifo->stack.firstNonLifoEnd == (char*)p)
         hkLifoAllocator_slowBlockFree(lifo, p, aligned);
     else
-        lifo->unk18 = (char*)p;
+        lifo->stack.cur = (void *)(char*)p;
 }
 
 static __forceinline Struct_14115cc00_entry* PushSlot(Struct_14115cc00_entry* stack, int& size) {
@@ -103,7 +95,7 @@ static __forceinline Struct_14115cc00_entry* PushSlot(Struct_14115cc00_entry* st
 }
 
 extern "C" void sub_14115cc00(Struct_14115cc00_tree* tree /* src: GUESS (high) */, Opaque_14115cc00_ray* rays /* src: GUESS (high) */,
-                              Opaque_14115cc00_command* commands /* src: GUESS (high) */, void* filter /* src: GUESS (high) */,
+                              hkpWorldRayCastCommand* commands /* src: GUESS (high) */, void* filter /* src: GUESS (high) */,
                               Opaque_14115cc00_collector* collectors /* src: GUESS (high) */, void* scratch /* src: GUESS (high) */,
                               int count /* src: GUESS (high) */) {
     if (!tree)

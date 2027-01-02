@@ -5,9 +5,6 @@
 #include "types/BSPathingLocation.h"
 struct BSNavmesh;
 
-// Opaque_14086d2f0_outRec: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14086d2f0_outRec;
-
 struct Rec;
 
 extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(void* a);  // 1411b70b0
@@ -40,7 +37,7 @@ struct Scratch {
 };
 }
 
-extern "C" char sub_14086d2f0(BSPathingLocation* self /* src: GUESS (medium) */, long long* keyArg /* src: GUESS (low) */, Opaque_14086d2f0_outRec* outRec /* src: GUESS (medium) */, long long ctx /* src: GUESS (low) */) {
+extern "C" char sub_14086d2f0(BSPathingLocation* self /* src: GUESS (medium) */, long long* keyArg /* src: GUESS (low) */, BSPathingLocation* outRec /* src: GUESS (medium) */, long long ctx /* src: GUESS (low) */) {
     Pair out;  // src: GUESS (medium) navmesh hit filled by sub_14086c310
     char keyBuf[8];  // src: GUESS (low) scratch passed as p2 to sub_14086c310
     long long& ptRef = out.pt;  // src: GUESS (medium) retail rsp0-0x88 = out+0x18

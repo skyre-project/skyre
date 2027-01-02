@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/ModelLoader.h"
+#include "types/_nested.h"
 #include "types/Struct_14019a5f0.h"
 #include "types/SynchronizedQueueNode.h"
 #include "types/Struct_1401952c0.h"
@@ -335,22 +336,6 @@ extern "C" void* crt_strrchr_a97fe(const char*, int);  // 1415a97fe
 extern "C" void* FileFinder_BuildFileList_b3600(void*, const char*, int, void*);  // 140eb3600
 // Opaque_140197260_param_4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140197260_param_4;
-namespace {
-// Struct_140197260_dstList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140197260_dstList {
-    long long fileName;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140197260_dstList) == 0x10, "Struct_140197260_dstList layout");
-}
-namespace {
-// Struct_140197260_srcList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140197260_srcList {
-    void* fileName;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140197260_srcList) == 0x10, "Struct_140197260_srcList layout");
-}
 // 140ce32d0
 struct IOManager_140197440;
 struct IOTask;
@@ -1326,21 +1311,21 @@ char* ModelLoader::BuildNIFFileList(const char* apBaseFilename /* name src: FO4_
 long long* ModelLoader::CopyFilenameList(void* srcList__p, void* dstList__p, void* param_4__p) {
     SKD_FN(140197260);
     ModelLoader* param_1 /* src: GUESS (low) */ = this;
-    Struct_140197260_srcList* srcList /* src: GUESS (medium) */ = (Struct_140197260_srcList*)srcList__p;
-    Struct_140197260_dstList* dstList /* src: GUESS (medium) */ = (Struct_140197260_dstList*)dstList__p;
+    clib::BSSimpleList<void *>* srcList /* src: GUESS (medium) */ = (clib::BSSimpleList<void *>*)srcList__p;
+    clib::BSSimpleList<void *>* dstList /* src: GUESS (medium) */ = (clib::BSSimpleList<void *>*)dstList__p;
     Opaque_140197260_param_4* param_4 /* src: GUESS (low) */ = (Opaque_140197260_param_4*)param_4__p;
     AutoMemContext ts(MC_GAME_SYSTEM);  // src: GUESS (medium)
 
     if (dstList == 0) {
-        dstList = (Struct_140197260_dstList*)MMAlloc(0x10);
+        dstList = (clib::BSSimpleList<void *>*)MMAlloc(0x10);
         if (dstList != 0) {
-            dstList->fileName = 0;  // src: GUESS (medium)
+            dstList->item = 0;  // src: GUESS (medium)
             dstList->next = 0;
         }
     }
 
-    for (; srcList != 0; srcList = (Struct_140197260_srcList*)srcList->next) {
-        char* src = (char*)srcList->fileName;  // src: GUESS (medium)
+    for (; srcList != 0; srcList = srcList->next) {
+        char* src = (char*)srcList->item;  // src: GUESS (medium)
         s64 i = -1, n;  // src: GUESS (low)
         do {
             n = i;
@@ -1349,18 +1334,18 @@ long long* ModelLoader::CopyFilenameList(void* srcList__p, void* dstList__p, voi
         char* dst = (char*)MMAlloc(n + 2);  // src: GUESS (medium)
         strcpy_s(dst, n + 2, src);
         if (dst != 0) {
-            if (dstList->fileName != 0) {
-                Struct_140197260_dstList* node = (Struct_140197260_dstList*)MMAlloc(0x10);  // src: GUESS (medium)
-                Struct_140197260_dstList* nn = 0;  // src: GUESS (medium)
+            if (dstList->item != 0) {
+                clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)MMAlloc(0x10);  // src: GUESS (medium)
+                clib::BSSimpleList<void *>* nn = 0;  // src: GUESS (medium)
                 if (node != 0) {
-                    node->fileName = dstList->fileName;
+                    node->item = (void *)(long long)dstList->item;
                     node->next = 0;
                     nn = node;
                 }
                 nn->next = dstList->next;
-                dstList->next = (long long)nn;
+                dstList->next = nn;
             }
-            dstList->fileName = (long long)dst;
+            dstList->item = (void *)(long long)dst;
         }
     }
 

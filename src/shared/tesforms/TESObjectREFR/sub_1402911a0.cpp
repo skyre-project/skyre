@@ -37,17 +37,6 @@ struct Struct_1402911a0_loadedData {
 static_assert(sizeof(Struct_1402911a0_loadedData) == 0x29, "Struct_1402911a0_loadedData layout");
 }
 
-namespace {
-// Struct_1402911a0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402911a0_base {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x6];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-    unsigned char _pad_1B[0x1];
-};
-static_assert(sizeof(Struct_1402911a0_base) == 0x1C, "Struct_1402911a0_base layout");
-}
 struct TES;
 
 extern "C" unsigned DAT_14207b628;
@@ -192,7 +181,7 @@ extern "C" void sub_1402911a0(HMap* map, TESObjectCELL* cell, bool attach) {
                 }
             }
             if (TESObjectREFR_GetVisibleDistant(r)) {
-                Struct_1402911a0_base* base = (Struct_1402911a0_base*)r->base;
+                TESForm* base = (TESForm*)r->base;
                 if (!((unsigned char)(base->formFlags >> 6) & 1) && base->formType != 0x26 &&
                     ModelLoader_IsReferenceQueued(ModelLoader_pInstance, r) &&
                     TESWorldSpace_GetCellFromWorldCoord(TES_GetWorldSpace(g_tes), r->loc) == (char*)cell) {

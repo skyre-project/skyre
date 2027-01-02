@@ -2,6 +2,7 @@
 // Layout: types/bhkCharacterController.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkCharacterController.cpp.
 #include "types/bhkCharacterController.h"
+#include "types/hkpCollidable.h"
 #include "types/NiObject.h"
 #include "slot_call.h"
 #include "mem_tag_vcall_ref_rwlock_guards.h"
@@ -25,16 +26,6 @@ struct Struct_141063e80_collB {
     unsigned int unk2C;  // 2C
 };
 static_assert(sizeof(Struct_141063e80_collB) == 0x30, "Struct_141063e80_collB layout");
-}
-namespace {
-// Struct_141063e80_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141063e80_obj {
-    unsigned char _pad_0[0x10];
-    char* world;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141063e80_obj) == 0x28, "Struct_141063e80_obj layout");
 }
 struct bhkCollisionFilter;
 // Opaque_141063e80_arg: an object the code only passes on; src: SHAPE (class not known)
@@ -60,15 +51,6 @@ struct Struct_141063e80_b {
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_141063e80_b) == 0x28, "Struct_141063e80_b layout");
-}
-namespace {
-// Struct_141063e80_coll: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141063e80_coll {
-    void* shape;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x24];
-    unsigned int filterInfo;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141063e80_coll) == 0x30, "Struct_141063e80_coll layout");
 }
 extern "C" float DAT_1433378e4;
 extern "C" float DAT_14198085c;
@@ -268,8 +250,8 @@ bool bhkCharacterController::CheckGoodPos(void* arg__p, const Struct_141063e80* 
     depthLimit = depthLimit > s ? depthLimit : s;
     float castDepthLimit = -fGoodPosCastCheckDepth_HAVOK;
     castDepthLimit = castDepthLimit > s ? castDepthLimit : s;
-    Struct_141063e80_obj* obj = (Struct_141063e80_obj*)CallSlot<void*>(&bhkCharacterController_vtbl::GetBodyImpl, ((Actor*)this));  // class: GUESS (confidence: medium) (read, not recorded)
-    char* world = obj ? obj->world : 0;
+    hkpWorldObject* obj = (hkpWorldObject*)CallSlot<void*>(&bhkCharacterController_vtbl::GetBodyImpl, ((Actor*)this));  // class: GUESS (confidence: medium) (read, not recorded)
+    char* world = obj ? ((char *)obj->world) : 0;
     if (!world || !obj) return !blocked;
     ClosestCollector closest;
     AllCollector all;
@@ -304,7 +286,7 @@ bool bhkCharacterController::CheckGoodPos(void* arg__p, const Struct_141063e80* 
         }
     }
     if (moved && doSecond && !blocked) {
-        Struct_141063e80_coll* coll = (Struct_141063e80_coll*)&obj->collidable;
+        hkpCollidable* coll = (hkpCollidable*)&obj->collidable;
         if (coll) {
             WorldLock lk(world, 0);
             AllCollector start;
@@ -314,7 +296,7 @@ bool bhkCharacterController::CheckGoodPos(void* arg__p, const Struct_141063e80* 
             unsigned long long m = flags->unk00 ? 0x1c15000ull : 0;
             m = flags->unk01 ? (m | 0x340000100ull) : m;
             m = flags->unk02 ? (m | 0x20000ull) : m;
-            unsigned fi = (coll->filterInfo & 0xffffffab) | 0x2b;
+            unsigned fi = (coll->broadPhaseHandle.collisionFilterInfo & 0xffffffab) | 0x2b;
             m = flags->unk03 ? (m | 0x9c00220eull) : m;
             bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter_pInstance, 0x2b, m);
             struct alignas(16) Body {

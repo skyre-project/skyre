@@ -1,6 +1,7 @@
 // name: BSTScatterTableBase::KillTable  // src: GUESS (confidence: medium) (calls the functor per live slot, releases the counted value, optionally frees the entries; clears objectTable)
 // sub_1414c4f10: clear an array of 0x18-byte entries (calling a2 and sub_1409c00e0 per live entry); optionally release the buffer via the MM allocator; set count fields.
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "free_global_block.h"
 #include "global_names.h"  // global names
 
@@ -22,21 +23,9 @@ struct Struct_1414c4f10_entry {
 static_assert(sizeof(Struct_1414c4f10_entry) == 0x10, "Struct_1414c4f10_entry layout");
 }
 
-namespace {
-// Struct_1414c4f10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414c4f10_self {
-    unsigned char _pad_0[0x4];
-    int capacity;                          // 04  src: GUESS (medium)
-    int freeCount;                          // 08  src: GUESS (medium)
-    int lastFree;                          // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x10];
-    void* entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414c4f10_self) == 0x28, "Struct_1414c4f10_self layout");
-}
 extern "C" void BSScript_RefCountedRelease(void* p);  // 1409c00e0
 
-extern "C" void sub_1414c4f10(Struct_1414c4f10_self* self, void (*onClear)(char*, char*) /* src: GUESS (low) */, bool releaseBuffer /* src: GUESS (medium) */) {
+extern "C" void sub_1414c4f10(clib::BSTScatterTableBody* self, void (*onClear)(char*, char*) /* src: GUESS (low) */, bool releaseBuffer /* src: GUESS (medium) */) {
     char* entryBase = (char*)self->entries;  // src: GUESS (medium) array base
     if (entryBase) {
         int liveCount = self->capacity;  // src: GUESS (medium) live entry count
@@ -61,10 +50,10 @@ extern "C" void sub_1414c4f10(Struct_1414c4f10_self* self, void (*onClear)(char*
             liveCount = 0;
             self->entries = 0;
         }
-        self->freeCount = liveCount;
-        self->lastFree = liveCount;
+        self->free = liveCount;
+        self->good = liveCount;
     } else {
         *(unsigned long long*)&self->capacity = 0;
-        self->lastFree = 0;
+        self->good = 0;
     }
 }

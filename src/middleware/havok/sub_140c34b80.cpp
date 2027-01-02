@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c34b80: TLS-buffered profiler scope ("TtBvTree3PostMid") wrapping a child-dispatch and slot update.
 #include "types/hkMemoryRouter.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkpShape.h"
 #include "types/hkpAgent3ProcessInput.h"
 #include <windows.h>
@@ -18,51 +20,7 @@ struct Struct_140c34b80_a2 {
 static_assert(sizeof(Struct_140c34b80_a2) == 0x28, "Struct_140c34b80_a2 layout");
 }
 
-namespace {
-// Struct_140c34b80_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c34b80_c2 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c34b80_c2) == 0x18, "Struct_140c34b80_c2 layout");
-}
-
-namespace {
-// Struct_140c34b80_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c34b80_cur {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c34b80_cur) == 0x18, "Struct_140c34b80_cur layout");
-}
-
 struct hkpShapeKeyTrackConsumer;  // src: HAVOK_SDK (no layout known, the code only passes it on)
-
-namespace {
-// Struct_140c34b80_V2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c34b80_V2 {
-    unsigned char _pad_0[0x8];
-    void* streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c34b80_V2) == 0x20, "Struct_140c34b80_V2 layout");
-}
-
-namespace {
-// Struct_140c34b80_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c34b80_Value {
-    unsigned char _pad_0[0x8];
-    void* streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c34b80_Value) == 0x20, "Struct_140c34b80_Value layout");
-}
 
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" unsigned long DAT_14325a844;
@@ -74,12 +32,12 @@ extern "C" void hkLifoAllocator_slowBlockFree(void*, void*, int);  // 140aa3430
 struct Opaque_140c34b80_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int* sub_140c34b80(hkpAgent3ProcessInput* self /* src: LE_MAP */, Struct_140c34b80_a2* agentEntry /* src: GUESS (medium) */, Opaque_140c34b80_a3* keyStream /* src: GUESS (medium) */, hkpShapeKeyTrackConsumer* keyConsumer /* src: GUESS (medium) */) {
-    Struct_140c34b80_Value* Value = (Struct_140c34b80_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c34b80_cur* cur = (Struct_140c34b80_cur*)Value->streamCursor;
-    if ((char*)cur < (char*)Value->streamEnd) {
-        cur->timerName = "TtBvTree3PostMid";
+    hkMonitorStream* Value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)Value->end;
+    if ((char*)cur < (char*)Value->capacityMinusPadding) {
+        cur->name = "TtBvTree3PostMid";
         cur->timeStamp = __rdtsc();
-        Value->streamCursor = &cur->nextCommand;
+        Value->end = (char *)&cur->next;
     }
     unsigned int numShapeKeys = *(unsigned int*)agentEntry;
     hkpShape* inner = (hkpShape*)*(void**)self->bodyB;
@@ -93,12 +51,12 @@ extern "C" unsigned int* sub_140c34b80(hkpAgent3ProcessInput* self /* src: LE_MA
         hkLifoAllocator_slowBlockFree(stackRouter, keyBuf, size);
     else
         stackRouter->stack.cur = keyBuf;
-    Struct_140c34b80_V2* V2 = (Struct_140c34b80_V2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c34b80_c2* c2 = (Struct_140c34b80_c2*)V2->streamCursor;
-    if ((char*)c2 < (char*)V2->streamEnd) {
-        c2->timerName = str_Et;
+    hkMonitorStream* V2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* c2 = (hkMonitorStream__TimerCommand*)V2->end;
+    if ((char*)c2 < (char*)V2->capacityMinusPadding) {
+        c2->name = str_Et;
         c2->timeStamp = __rdtsc();
-        V2->streamCursor = &c2->nextCommand;
+        V2->end = (char *)&c2->next;
     }
     return (unsigned int*)agentEntry->agentDataEnd;
 }

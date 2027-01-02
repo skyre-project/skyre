@@ -17,9 +17,6 @@
 #include "global_names.h"  // global names
 #include "types/PackageTarget.h"
 
-// Opaque_1407bbb90_ownedData: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407bbb90_ownedData;
-
 // Opaque_1407bbd60_allocated: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407bbd60_allocated;
 extern "C" char DAT_141936408[];
@@ -79,7 +76,7 @@ GuardActorPackageData* GuardActorPackageData::Construct() {
 // sub_1407bbb90  name: GuardActorPackageData::~GuardActorPackageData  // src: LE_MAP (??1GuardActorPackageData@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void** GuardActorPackageData::Destruct() {
     SKD_FN(1407bbb90);
-    Opaque_1407bbb90_ownedData* ownedData = (Opaque_1407bbb90_ownedData*)this->suspiciousOf;  // src: GUESS (low)
+    PackageTarget* ownedData = this->suspiciousOf;  // src: GUESS (low)
     (*(void**)this) = GuardActorPackageData_vftable;
     if (ownedData) {
         // free the owned 0x18-byte block before clearing the pointer

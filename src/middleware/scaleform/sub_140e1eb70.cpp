@@ -1,19 +1,13 @@
 // name: GFxFontResource::RemoveDisposeHandler  // src: GUESS (confidence: medium) (takes a handler out of the font's list and closes the gap)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GMemoryHeap.h"
+#include "types/GFxFontResource.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 
 namespace {
 // Struct_140e1eb70_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxFontResource at the same offsets
-struct Struct_140e1eb70_a1 {
-    unsigned char _pad_0[0x40];
-    unsigned char HandlerArrayFlag;  // 40
-    unsigned char _pad_41[0x7];
-    void* pHandler;  // 48
-};
-static_assert(sizeof(Struct_140e1eb70_a1) == 0x50, "Struct_140e1eb70_a1 layout");
 }
 
 extern "C" void* crt_memmove(void*, const void*, uint64_t);  // 1415a97f2
@@ -30,7 +24,7 @@ struct PtrArr {
 
 // Removes a pointer from a pointer-array container held at a1+0x48 (or clears a1+0x48 when in single-slot mode).
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void sub_140e1eb70(Struct_140e1eb70_a1* self, void* disposeHandler /* src: GUESS (low) */) {
+extern "C" void sub_140e1eb70(GFxFontResource* self, void* disposeHandler /* src: GUESS (low) */) {
     if (self->HandlerArrayFlag) {
         PtrArr* unk48 = (PtrArr*)self->pHandler;
         unsigned index = 0;

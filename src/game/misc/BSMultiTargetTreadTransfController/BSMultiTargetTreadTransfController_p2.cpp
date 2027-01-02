@@ -2,6 +2,7 @@
 // Layout: types/BSMultiTargetTreadTransfController.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSMultiTargetTreadTransfController.cpp.
 #include "types/NiAVObject.h"
+#include "types/Script.h"
 #include "types/BSMultiTargetTreadTransfController.h"
 #include "types/BSBlendTreadTransfInterpolator.h"
 #include <windows.h>
@@ -24,9 +25,6 @@ struct Struct_140f5f380_block {
 };
 static_assert(sizeof(Struct_140f5f380_block) == 0x10, "Struct_140f5f380_block layout");
 }
-
-// Opaque_140f5f2c0_oldLinks: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f5f2c0_oldLinks;
 
 namespace {
 // Struct_140f5f380_recOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -139,7 +137,7 @@ void BSMultiTargetTreadTransfController::AllocateStorage(unsigned short interpCo
             } while (count);
         }
         u64 linksLeft = linkCount;  // src: GUESS (medium)
-        Opaque_140f5f2c0_oldLinks* linkTable = (Opaque_140f5f2c0_oldLinks*)crt_NiMalloc(8LL * linkCount);  // src: GUESS (medium)
+        Script* linkTable = (Script*)crt_NiMalloc(8LL * linkCount);  // src: GUESS (medium)
         this->linksA = linkTable;
         memset(linkTable, 0, 8LL * linkCount);
         if (linkCount) {

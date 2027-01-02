@@ -1,6 +1,7 @@
 // name: BethesdaNet::CloseConnectionForKey  // src: GUESS (confidence: low) (no name in the packet; it locks a weak reference's connection, closes it unless the key holds the keep-open value, and drops the locked reference)
 // sub_141395dc0: takes a weak reference to a connection and builds a 1 KB object from the key; if the key's value is not the keep-open value, it clears the connection's +0x78 field under the connection's lock and closes the connection. It then releases the locked reference the way a shared pointer does.
 #include <intrin.h>
+#include "types/std__Ref_count_base.h"
 
 extern "C" void* bnet_DownloadParams_DownloadParams_Move(char* self, char* src) noexcept;  // 1412eea70
 extern "C" long long bnet_Connection_Close(void* self);  // 14139afd0: closes the connection (packet declares it void; the value it leaves in RAX is passed on)
@@ -11,13 +12,6 @@ namespace {
 
 const unsigned long long kNoCloseKey = 0x3000000000002ULL;  // src: GUESS (confidence: low) (the key value that keeps the connection open)
 
-// Struct_141395dc0_refCount: the control block of the weak reference; src: SHAPE (MSVC std::_Ref_count_base layout: vptr, use count, weak count)
-struct Struct_141395dc0_refCount {
-    unsigned char _pad_0[0x8];
-    long uses;                          // 08  src: GUESS (confidence: high) (use count, CAS-incremented while nonzero)
-    long weaks;                         // 0C  src: GUESS (confidence: high) (weak count)
-};
-static_assert(sizeof(Struct_141395dc0_refCount) == 0x10, "Struct_141395dc0_refCount layout");
 
 // Struct_141395dc0_connection: the connection the weak reference names; src: SHAPE (only the fields this function touches)
 struct Struct_141395dc0_connection {
@@ -31,7 +25,7 @@ static_assert(sizeof(Struct_141395dc0_connection) == 0x88, "Struct_141395dc0_con
 struct Struct_141395dc0_weak {
     unsigned char _pad_0[0x8];
     Struct_141395dc0_connection* connection;  // 08  src: GUESS (confidence: high) (the object the weak reference names)
-    Struct_141395dc0_refCount* refs;          // 10  src: GUESS (confidence: high) (control block)
+    std__Ref_count_base* refs;          // 10  src: GUESS (confidence: high) (control block)
 };
 static_assert(sizeof(Struct_141395dc0_weak) == 0x18, "Struct_141395dc0_weak layout");
 
@@ -58,20 +52,20 @@ extern "C" long long sub_141395dc0(Struct_141395dc0_weak* self /* src: GUESS (hi
 
     // weak_ptr::lock: take a use count only while the count is nonzero.
     Struct_141395dc0_connection* connection = nullptr;
-    Struct_141395dc0_refCount* locked = nullptr;
-    Struct_141395dc0_refCount* refs = self->refs;
+    std__Ref_count_base* locked = nullptr;
+    std__Ref_count_base* refs = self->refs;
     if (refs) {
-        long expected = refs->uses;
+        long expected = refs->useCount;
         result = static_cast<unsigned int>(expected);
         while (expected != 0) {
-            long seen = _InterlockedCompareExchange(&refs->uses, expected + 1, expected);
+            long seen = _InterlockedCompareExchange((long*)&refs->useCount, expected + 1, expected);
             result = static_cast<unsigned int>(seen);
             if (seen == expected) {
                 connection = self->connection;
                 locked = refs;
                 break;
             }
-            expected = refs->uses;
+            expected = refs->useCount;
             result = static_cast<unsigned int>(expected);
         }
     }
@@ -91,11 +85,11 @@ extern "C" long long sub_141395dc0(Struct_141395dc0_weak* self /* src: GUESS (hi
 
     // Drop the locked reference: the last use destroys the object, the last weak reference frees the control block.
     if (locked) {
-        long oldUses = _InterlockedExchangeAdd(&locked->uses, -1);
+        long oldUses = _InterlockedExchangeAdd((long*)&locked->useCount, -1);
         result = static_cast<unsigned int>(oldUses);
         if (oldUses == 1) {
             result = CallSlot(locked, 0);
-            if (_InterlockedExchangeAdd(&locked->weaks, -1) == 1)
+            if (_InterlockedExchangeAdd((long*)&locked->weakCount, -1) == 1)
                 return CallSlot(locked, 1);
         }
     }

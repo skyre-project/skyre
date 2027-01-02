@@ -1,5 +1,6 @@
 // name: GFxImageFileResourceCreator::CreateImageFileResourceData  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.619; declared GFxResourceData GFxImageFileResourceCreator::CreateImageFileResourceData(GFxImageFileInfo *))
 #include "types/GFxImageFileResourceCreator.h"
+#include "tls_block.h"
 #include "types/GFxImageFileInfo.h"
 #include <intrin.h>
 #include "function_static.h"

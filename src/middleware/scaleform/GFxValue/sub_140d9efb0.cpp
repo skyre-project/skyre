@@ -1,6 +1,8 @@
 // name: GASColorProto::SetTransform  // src: GUESS (confidence: medium) (ActionScript Color.setTransform: takes ra, rb, ga, gb, ba, bb, aa and ab of an object)
 // sub_140d9efb0: Scaleform GASColorProto::SetTransform (applies color transform fields ra/rb/ga/gb/ba/bb/aa/ab)
 #include "types/GASEnvironment.h"
+#include "types/GFxCharacter.h"
+#include "engine_views.h"
 #include "types/GASGlobalContext.h"
 #include "types/Struct_140d57e90.h"
 #include "types/GASFnCall.h"
@@ -25,25 +27,6 @@ struct Struct_GetMemberField_node {
     unsigned char _pad_0[0x10];
     int unk10;  // 10
 };
-}
-
-namespace {
-// Struct_140d9efb0_v3_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d9efb0_v3_2 {
-    unsigned char _pad_0[0x38];
-    unsigned char colorTransform[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d9efb0_v3_2) == 0x40, "Struct_140d9efb0_v3_2 layout");
-}
-
-namespace {
-// Struct_140d9efb0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d9efb0_target {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140d9efb0_target) == 0x10, "Struct_140d9efb0_target layout");
 }
 
 namespace {
@@ -129,7 +112,7 @@ extern "C" void sub_140d9efb0(GASFnCall* fnCall /* src: GUESS (medium) */) {
 
     Struct_140d9efb0_v5* transformSlot = (Struct_140d9efb0_v5*)colorObject->transformSlot;
     if (transformSlot) {
-        Struct_140d9efb0_target* target = (Struct_140d9efb0_target*)transformSlot->character;
+        CountedObject* target = (CountedObject*)transformSlot->character;
         if (target) {
             colorTarget = (Struct_140d9efb0_v3*)target;
             colorTarget->refCount = target->refCount + 1;
@@ -151,7 +134,7 @@ extern "C" void sub_140d9efb0(GASFnCall* fnCall /* src: GUESS (medium) */) {
         char* transformArg = GASFnCall_Arg(fnCall, 0);
         long long argObject = GASValue_ToObjectInterface(transformArg, (long long)(*(void**)&fnCall->Env));
         if (argObject) {
-            ColorTransform ct = *(ColorTransform*)((Struct_140d9efb0_v3_2*)colorTarget)->colorTransform;
+            ColorTransform ct = *(ColorTransform*)((GFxCharacter*)colorTarget)->ColorTransform;
             GASEnvironment* env = (GASEnvironment*)(*(void**)&fnCall->Env);
             Val val;
             val.type = 0;
@@ -190,7 +173,7 @@ extern "C" void sub_140d9efb0(GASFnCall* fnCall /* src: GUESS (medium) */) {
                 ct.m[1][3] = v;
             }
 
-            *(ColorTransform*)((Struct_140d9efb0_v3_2*)colorTarget)->colorTransform = ct;
+            *(ColorTransform*)((GFxCharacter*)colorTarget)->ColorTransform = ct;
             (*(void (**)(void*))(colorTarget->vtbl + 0x8))(colorTarget);
             (*(void (**)(void*, int))(colorTarget->vtbl + 0x40))(colorTarget, 0);
             GASValue_dtor((char*)&val);

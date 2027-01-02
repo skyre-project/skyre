@@ -1,19 +1,8 @@
 // name: TESObjectCELL_FindFirstReferenceOfBase  // src: GUESS (confidence: medium) (walks the cell's reference hash (+0x20 entries {ref, link}, count +4) until the result pointer is set: the first reference whose base object (+0x40) is query->base (skipping deleted references, flag 0x20, when query->skipDeleted) is stored in *query->out (refcounted))
 // Retail 0x1402dba60 (370 B). query = *ctx = {NiPointer<TESObjectREFR>* out, TESBoundObject** base, bool* skipDeleted}.
 #include <intrin.h>
-
-namespace {
-// Struct_1402dba60_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402dba60_ref {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0xC];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    char* baseObject;                        // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402dba60_ref) == 0x48, "Struct_1402dba60_ref layout");
-}
+#include "types/TESObjectREFR.h"
+#include "types/_nested.h"
 
 namespace {
 struct Struct_1402dba60_oldRef;
@@ -25,17 +14,6 @@ struct Struct_1402dba60_out {
     Struct_1402dba60_oldRef* ref;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402dba60_out) == 0x8, "Struct_1402dba60_out layout");
-}
-
-namespace {
-// Struct_1402dba60_cell: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402dba60_cell {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* entries;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402dba60_cell) == 0x28, "Struct_1402dba60_cell layout");
 }
 
 namespace {
@@ -59,7 +37,7 @@ inline void RefRelease(char* ref) {
 }
 }  // namespace
 
-extern "C" int sub_1402dba60(Struct_1402dba60_cell* cell /* src: GUESS (medium) */, char*** ctx /* src: GUESS (medium) */) {
+extern "C" int sub_1402dba60(clib::BSTScatterTableBody* cell /* src: GUESS (medium) */, char*** ctx /* src: GUESS (medium) */) {
     char** entry = nullptr;  // src: GUESS (medium) (current hash slot)
     char** entryEnd = nullptr;  // src: GUESS (medium) (end of hash slots)
     char** scanEnd = nullptr;  // src: GUESS (medium) (end of slots used by the scan)
@@ -76,16 +54,16 @@ extern "C" int sub_1402dba60(Struct_1402dba60_cell* cell /* src: GUESS (medium) 
         entryEnd = entries + (unsigned long long)cell->capacity * 2;
     }
     while (entry != entryEnd && searching) {
-        Struct_1402dba60_ref* ref = (Struct_1402dba60_ref*)entry[0];  // src: GUESS (medium) (candidate reference)
-        if (ref) _InterlockedIncrement((volatile long*)&ref->refCount);
+        TESObjectREFR* ref = (TESObjectREFR*)entry[0];  // src: GUESS (medium) (candidate reference)
+        if (ref) _InterlockedIncrement((volatile long*)&ref->_refCount);
         Struct_1402dba60_query* query = (Struct_1402dba60_query*)*ctx;  // src: GUESS (medium) (query context {out, base, skipDeleted})
         if (ref) {
-            char* base = ref->baseObject;  // src: GUESS (medium) (reference base object)
+            char* base = (char *)ref->data.objectReference;  // src: GUESS (medium) (reference base object)
             if (base && (!*(unsigned char*)query->skipFlagged || !((ref->formFlags >> 5) & 1)) && base == *(char**)query->baseObject) {
                 Struct_1402dba60_out* out = (Struct_1402dba60_out*)query->result;  // src: GUESS (medium) (result slot)
                 char* oldRef = (char*)out->ref;  // src: GUESS (medium) (previous result)
                 if (oldRef != (char*)ref) {
-                    _InterlockedIncrement((volatile long*)&ref->refCount);
+                    _InterlockedIncrement((volatile long*)&ref->_refCount);
                     *(char**)&out->ref = (char*)ref;
                     RefRelease(oldRef);
                 }

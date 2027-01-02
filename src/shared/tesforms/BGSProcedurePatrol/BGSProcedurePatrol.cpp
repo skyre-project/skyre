@@ -4,6 +4,7 @@
 #include <math.h>
 #include "polymorphic_object.h"
 #include "types/PackageTarget.h"
+#include "engine_views.h"
 #include "types/AutoRegisterCreator.h"
 #include "ref_release.h"
 #include "types/BGSDefaultObjectManager.h"
@@ -116,30 +117,12 @@ static_assert(sizeof(Struct_1404792c0_unk00) == 0x18, "Struct_1404792c0_unk00 la
 }
 
 namespace {
-// Struct_14047ae70_oldNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14047ae70_oldNode {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14047ae70_oldNode) == 0xC, "Struct_14047ae70_oldNode layout");
-}
-
-namespace {
 // Struct_140479480_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140479480_unk20 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140479480_unk20) == 0x10, "Struct_140479480_unk20 layout");
-}
-
-namespace {
-// Struct_14047a550_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14047a550_p {
-    unsigned char _pad_0[0x40];
-    char* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14047a550_p) == 0x48, "Struct_14047a550_p layout");
 }
 
 namespace {
@@ -206,19 +189,6 @@ struct Struct_1404792c0_hA {
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1404792c0_hA) == 0x10, "Struct_1404792c0_hA layout");
-}
-
-namespace {
-// Struct_140479480_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140479480_found {
-    unsigned char _pad_0[0x10];
-    int unk10;  // 10
-    unsigned char _pad_14[0xC];
-    void* unk20;                        // 20
-    int unk28;                          // 28
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_140479480_found) == 0x30, "Struct_140479480_found layout");
 }
 
 namespace {
@@ -510,34 +480,8 @@ struct RefObj_140479f20 {
 };
 
 }
-namespace {
-// Struct_14047a480_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14047a480_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14047a480_unk20) == 0x10, "Struct_14047a480_unk20 layout");
-}
-namespace {
-// Struct_14047a480_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14047a480_found {
-    unsigned char _pad_0[0x20];
-    Struct_14047a480_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    long long baseObject;                    // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14047a480_found) == 0x48, "Struct_14047a480_found layout");
-}
 extern "C" void Actor_ClearLookAtTarget(Actor* actor);  // 1406a6c90
 extern "C" void AIProcess_SetIdleTimer(char* a, float b);  // 1406f5500
-namespace {
-// Struct_14047ac50_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14047ac50_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14047ac50_unk20) == 0x10, "Struct_14047ac50_unk20 layout");
-}
 namespace {
 // Struct_14047ac50_auxData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047ac50_auxData {
@@ -545,18 +489,6 @@ struct Struct_14047ac50_auxData {
     void* stateNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14047ac50_auxData) == 0x18, "Struct_14047ac50_auxData layout");
-}
-namespace {
-// Struct_14047ac50_refCounted: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14047ac50_refCounted {
-    unsigned char _pad_0[0x10];
-    int formFlags;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0xC];
-    Struct_14047ac50_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    long handleRefCount;                         // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_14047ac50_refCounted) == 0x30, "Struct_14047ac50_refCounted layout");
 }
 extern "C" float AIProcess_GetTimeDelta(AIProcess* a);  // 1406e8300
 extern "C" float BGSProcedurePatrol_TravelingToNextRefLow(BGSProcedurePatrol* self, char** a2, bool b, float f);  // 14047b250
@@ -900,13 +832,13 @@ int BGSProcedurePatrol::InitActorLocation(Struct_140479480* ctx /* src: GUESS (l
     TESObjectREFR* refObj;  // src: GUESS (medium)
     int handle;  // src: GUESS (medium)
     int copy;  // src: GUESS (medium)
-    Struct_140479480_found* found = 0;  // src: GUESS (medium)
+    TESObjectREFR* found = 0;  // src: GUESS (medium)
     if (!PatrolActorPackageData_QHasPatrolPoints((char*)entry->patrolData))
         ((void (*)(void*, void*))(*(const BGSProcedurePatrol_vtbl**)this)->InitExecState)(this, ctx);
     entry->patrolData->GetCurrentReference((uint32_t*)&handle);
     found = 0;
     result = BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&handle, (char**)&found);
-    refObj = (TESObjectREFR*)found;
+    refObj = found;
     if (refObj) {
         copy = handle;
         out->SetInitialRef((unsigned*)&copy);
@@ -1066,7 +998,7 @@ void BGSProcedurePatrol::TravelingToNextRef(__int64** pkgData /* src: GUESS (low
         pkgHandle->SetActorsAnimation(actor, code, bDistOk);
 
         if (objGuard.p) {
-            TESForm* furniture = (TESForm*)((Struct_14047a550_p*)objGuard.p)->baseForm;
+            TESForm* furniture = (TESForm*)((TESObjectREFR*)objGuard.p)->data.objectReference;
             if (furniture->formType == FormType::kFurniture && state->sitSleepExecState == nullptr) {
                 Opaque_14047a550_mgr* mgr = (Opaque_14047a550_mgr*)BGSProcedureTreeExecStateFactory_QInstance();
                 u64 fac = BSTScatterTable_Lookup_5d070((char*)mgr, &(*(u64*)&BGSTypedItem_BGSProcedureSitSleepExecState_IProcedureTreeExecState_TypeName));
@@ -1170,7 +1102,7 @@ void BGSProcedurePatrol::StartTravelToRefLow(char** ctx /* src: GUESS (low) */, 
             effectNode->refHandle = *actor->GetHandle(&outHandle);
 
             nodeSlot = &effectData->pathingRequest;
-            Struct_14047ae70_oldNode* oldNode = (Struct_14047ae70_oldNode*)*nodeSlot;  // src: GUESS (medium)
+            CountedObject* oldNode = (CountedObject*)*nodeSlot;  // src: GUESS (medium)
             if (effectNode)
                 _InterlockedIncrement(&effectNode->_refCount);
             *nodeSlot = effectNode;
@@ -1704,17 +1636,17 @@ __int64 BGSProcedurePatrol::StartAtRefBehavior(Struct_1404797c0* args /* src: GU
         unsigned queryHandle;  // src: GUESS (medium)
         PatrolActorPackageData_GetCurrentReference(state->patrolData, &queryHandle);
         // known: BSPointerHandle::GetAndInvalidate
-        Struct_14047a480_found* found = 0;  // src: GUESS (medium)
+        TESObjectREFR* found = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(&queryHandle, (char**)&found);
-        Struct_14047a480_found* queryResult = found;  // src: GUESS (low)
+        TESObjectREFR* queryResult = found;  // src: GUESS (low)
         // reset the sub-object when the lookup fails or the result is not type 0x2f
-        if (!found || (slot = found->baseObject, ((TESForm*)slot)->formType != 0x2f))
+        if (!found || (slot = (long long)found->data.objectReference, ((TESForm*)slot)->formType != 0x2f))
             AIProcess_SetIdleTimer((char*)subObj, 0.0f);
         if (queryResult) {
             // drop the reference taken by the query; free when the count reaches zero
-            long prevRefCount = _InterlockedExchangeAdd((volatile long*)&queryResult->refCount, -1);  // src: GUESS (medium)
+            long prevRefCount = _InterlockedExchangeAdd((volatile long*)&queryResult->_refCount, -1);  // src: GUESS (medium)
             if (((prevRefCount - 1) & 0x3ff) == 0)
-                ((NiRefObject*)&queryResult->handleRefObject)->DeleteThis();
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*queryResult))->DeleteThis();
         }
     }
     return slot;  // src: GUESS (low)
@@ -1768,10 +1700,10 @@ char BGSProcedurePatrol::ProcessLow(Struct_1404797c0* ctx /* src: GUESS (low) */
     if ((refData->formFlags & 0x20) == 0) {
         unsigned handleValue;  // sub_1407bc520 stores a dword handle through rdx (src: GUESS (low))
         char* formRef = (char*)stateNode->GetCurrentReference(&handleValue);  // src: GUESS (low)
-        Struct_14047ac50_refCounted* smartPtr = 0;  // src: GUESS (medium)
+        TESObjectREFR* smartPtr = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)formRef, (char**)&smartPtr);
-        Struct_14047ac50_refCounted* refCounted = smartPtr;  // src: GUESS (medium)
-        bool hasFlagA = refCounted && ((refCounted->formFlags >> 13) & 1);  // src: GUESS (low)
+        TESObjectREFR* refCounted = smartPtr;  // src: GUESS (medium)
+        bool hasFlagA = refCounted && ((((int)refCounted->formFlags) >> 13) & 1);  // src: GUESS (low)
         TESObjectCELL* other = refData->parentCell;  // src: GUESS (low)
         bool hasFlagB = other && (((int)other->formFlags >> 13) & 1);  // src: GUESS (low)
         if (hasFlagA) {
@@ -1781,11 +1713,11 @@ char BGSProcedurePatrol::ProcessLow(Struct_1404797c0* ctx /* src: GUESS (low) */
             refData->StopFlight(true);
         }
         if (refCounted) {
-            long prevCount = _InterlockedExchangeAdd(&refCounted->handleRefCount, -1);  // src: GUESS (medium)
+            long prevCount = _InterlockedExchangeAdd((long*)&refCounted->_refCount, -1);  // src: GUESS (medium)
             unsigned newCount = prevCount - 1;  // src: GUESS (medium)
             result = newCount;
             if ((newCount & 0x3ff) == 0)
-                ((NiRefObject*)&refCounted->handleRefObject)->DeleteThis();
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refCounted))->DeleteThis();
         }
     }
     return result;

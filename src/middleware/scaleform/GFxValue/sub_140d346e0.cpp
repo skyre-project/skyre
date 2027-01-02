@@ -1,6 +1,8 @@
 // name: GFxASCharacter::GetStandardMember  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.347, 11 matched callees agree; declared bool GFxASCharacter::GetStandardMember(GFxASCharacter::StandardMember,GASValue *,bool)const)
 // sub_140d346e0: GFx display object GetStandardMember property query switch
 #include "types/GString__DataDesc.h"
+#include "engine_views.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASObject.h"
 #include "types/GASEnvironment.h"
 #include "types/GASArrayObject.h"
@@ -24,17 +26,6 @@ struct Struct_AssignStringNode_a0 {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
 };
-}
-
-namespace {
-// Struct_140d346e0_unkF0_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d346e0_unkF0_2 {
-    unsigned char _pad_0[0x4F8];
-    long long stringManager;  // 4F8  src: GUESS (medium)
-    unsigned char _pad_500[0x20];
-    void* heap;  // 520  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d346e0_unkF0_2) == 0x528, "Struct_140d346e0_unkF0_2 layout");
 }
 
 namespace {
@@ -73,24 +64,6 @@ struct Struct_140d346e0_a8 {
     float y;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d346e0_a8) == 0x8, "Struct_140d346e0_a8 layout");
-}
-
-namespace {
-// Struct_140d346e0_stop: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d346e0_stop {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d346e0_stop) == 0xC, "Struct_140d346e0_stop layout");
-}
-
-namespace {
-// Struct_140d346e0_ad8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d346e0_ad8 {
-    unsigned char _pad_0[0xF0];
-    Struct_140d346e0_unkF0* globalContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d346e0_ad8) == 0xF8, "Struct_140d346e0_ad8 layout");
 }
 
 namespace {
@@ -331,7 +304,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
     case 11: {
         long long sb[6];
         GStringBuffer_ctor_fcaa0((char*)sb, (char*)GMemory_pGlobalHeap);
-        Struct_140d346e0_stop* stop = (Struct_140d346e0_stop*)((char* (*)(GFxASCharacter*, long long))(*(const GFxASCharacter_vtbl**)self)->vf1A)(self, 0);
+        CountedObject* stop = (CountedObject*)((char* (*)(GFxASCharacter*, long long))(*(const GFxASCharacter_vtbl**)self)->vf1A)(self, 0);
         if (stop)
             ++stop->refCount;
         for (Struct_140d346e0_cur* cur = (Struct_140d346e0_cur*)self; (char*)cur != (char*)stop;) {
@@ -352,7 +325,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         const char* str = sb[0] ? (const char*)sb[0] : "";
         unsigned long long len = sb[1];
         GASEnvironment* d8 = (GASEnvironment*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
-        long long mgr = ((Struct_140d346e0_unkF0_2*)d8->StringContext_pContext)->stringManager;
+        long long mgr = (long long)d8->StringContext_pContext->StringManager;
         Obj* node = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, const_cast<char*>(str), len);
         AssignStringNode(outValue, node);
         if (stop)
@@ -397,8 +370,8 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         }
         const char* str = sb[0] ? (const char*)sb[0] : "";
         unsigned long long len = sb[1];
-        Struct_140d346e0_ad8* ad8 = (Struct_140d346e0_ad8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
-        long long mgr = ad8->globalContext->unk4F8;
+        GASEnvironment* ad8 = (GASEnvironment*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
+        long long mgr = ((Struct_140d346e0_unkF0 *)ad8->StringContext_pContext)->unk4F8;
         Obj* node = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, const_cast<char*>(str), len);
         AssignStringNode(outValue, node);
         sub_140cfd1d0((char*)sb);
@@ -429,7 +402,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         sub_140d1f2f0(dst, (char*)len, (char*)&strObj);
         GASEnvironment* d8 = (GASEnvironment*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
         unsigned long long sptr = strObj & ~3ull;
-        long long mgr = ((Struct_140d346e0_unkF0_2*)d8->StringContext_pContext)->stringManager;
+        long long mgr = (long long)d8->StringContext_pContext->StringManager;
         Obj* node = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, (char*)&((GString__DataDesc*)sptr)->Data[0], *(unsigned long long*)sptr & 0x7FFFFFFFFFFFFFFFull);
         AssignStringNode(outValue, node);
         unsigned long long sptr2 = strObj & ~3ull;
@@ -466,7 +439,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
     case 19: {
         GASEnvironment* d8 = (GASEnvironment*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
         const char* s = "HIGH";
-        long long mgr = ((Struct_140d346e0_unkF0_2*)d8->StringContext_pContext)->stringManager;
+        long long mgr = (long long)d8->StringContext_pContext->StringManager;
         Obj* node = GASStringManager_CreateStringNode_09c80(mgr, s);
         AssignStringNode(outValue, node);
         return true;
@@ -511,14 +484,14 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         int idx = ((int (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf5)(self);
         const char* s = DAT_1420cd7f0[idx];
         GASEnvironment* d8 = (GASEnvironment*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
-        long long mgr = ((Struct_140d346e0_unkF0_2*)d8->StringContext_pContext)->stringManager;
+        long long mgr = (long long)d8->StringContext_pContext->StringManager;
         Obj* node = GASStringManager_CreateStringNode_09c80(mgr, s);
         AssignStringNode(outValue, node);
         return true;
     }
     case 25: {
         GASEnvironment* d8 = (GASEnvironment*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
-        void* heap = ((Struct_140d346e0_unkF0_2*)d8->StringContext_pContext)->heap;
+        void* heap = d8->StringContext_pContext->pHeap;
         char* mem = (*(char* (**)(void*, unsigned long long, unsigned long long))(*(char**)heap + 0x50))(heap, 0x98, 0);
         GASArrayObject* arrObj = (GASArrayObject*)(mem ? (char*)GASArrayObject_ctor_6aaf0(mem, (char*)d8) : nullptr);
         Struct_140d346e0* filt = (Struct_140d346e0*)self->pFilters;

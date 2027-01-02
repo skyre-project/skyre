@@ -4,6 +4,7 @@
 // returned request id at a1+8, and registers a heap-allocated (0x88) BSAsyncRequest for that id with
 // sub_1412b2ab0.
 #include "types/MemoryManager.h"
+#include "types/BSPlatform__BSAsyncRequestBase.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
 
@@ -15,15 +16,6 @@ struct Struct_14129b6f0_p {
     unsigned char inlineText[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14129b6f0_p) == 0x18, "Struct_14129b6f0_p layout");
-}
-
-namespace {
-// Struct_14129b6f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14129b6f0_obj {
-    unsigned char _pad_0[0x80];
-    void* unk80;  // 80
-};
-static_assert(sizeof(Struct_14129b6f0_obj) == 0x88, "Struct_14129b6f0_obj layout");
 }
 
 namespace {
@@ -131,7 +123,7 @@ extern "C" void sub_14129b6f0(Struct_14129b6f0_a1* out /* src: GUESS (low) */) {
     unsigned long long id = Q(S(0x30));
     out->requestId = id;
     if (id != 0xFFFFFFFFFFFFFFFFull) {
-        Struct_14129b6f0_obj* obj = (Struct_14129b6f0_obj*)MemoryManager::Instance().Allocate(0x88, 0, 0);
+        BSPlatform__BSAsyncRequestBase* obj = (BSPlatform__BSAsyncRequestBase*)MemoryManager::Instance().Allocate(0x88, 0, 0);
         if (obj) {
             Q(F(0x158)) = 0;
             status = 7;

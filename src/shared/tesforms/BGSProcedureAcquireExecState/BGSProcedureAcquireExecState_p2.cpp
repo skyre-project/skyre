@@ -2,6 +2,7 @@
 // Layout: types/BGSProcedureAcquireExecState.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureAcquireExecState.cpp.
 #include "types/NiRefObject.h"
+#include "types/ExtraFactionChanges.h"
 #include "types/_nested.h"
 #include "types/TESActorBase.h"
 #include "types/TESNPC.h"
@@ -16,15 +17,6 @@
 #include "types/Actor.h"
 #include "types/BGSPackageDataObjectList.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14045e340_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14045e340_v18 {
-    unsigned char _pad_0[0x10];
-    unsigned char factionChanges[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14045e340_v18) == 0x18, "Struct_14045e340_v18 layout");
-}
 
 namespace {
 // Struct_14045e340_v16: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -152,7 +144,7 @@ unsigned char BGSProcedureAcquireExecState::SetTargetIfValid(BGSPackageDataObjec
                         finish = true;
                     } else {
                         TESActorBase* actorBase = (TESActorBase*)actor->data.objectReference;
-                        Struct_14045e340_v18* factionChanges = (Struct_14045e340_v18*)ExtraDataList_GetFactionChangesExtra((char*)&actor->extraList);
+                        ExtraFactionChanges* factionChanges = (ExtraFactionChanges*)ExtraDataList_GetFactionChangesExtra((char*)&actor->extraList);
                         SmallArr arr;
                         arr.cap = 0x80000000u;
                         BSTArrayBase_ctor(&arr.size);

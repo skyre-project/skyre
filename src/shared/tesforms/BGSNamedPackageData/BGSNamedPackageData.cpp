@@ -34,15 +34,6 @@ struct Struct_14044d5e0_casted {
 static_assert(sizeof(Struct_14044d5e0_casted) == 0x10, "Struct_14044d5e0_casted layout");
 }
 
-namespace {
-// Struct_14044ec90_castResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14044ec90_castResult {
-    unsigned char _pad_0[0x10];
-    unsigned long long nameAndFlags;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14044ec90_castResult) == 0x18, "Struct_14044ec90_castResult layout");
-}
-
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char DAT_1420ee670[];
 extern "C" char DAT_1420ed808[];
@@ -124,7 +115,7 @@ BGSNamedPackageData* BGSNamedPackageData::DeletingDtor_IPackageData(unsigned int
 bool BGSNamedPackageData::Compare(BGSNamedPackageData* apCompare /* name src: FO4_PDB */) {
     SKD_FN(14044ec90);
     const WholeObject<BGSNamedPackageData_TwoBases, 0x8> self(this);  // called through the IPackageData part at 08
-    Struct_14044ec90_castResult* castResult = (Struct_14044ec90_castResult*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IAITarget, 0);  // src: GUESS (medium) RTDynamicCast result
+    BGSNamedPackageData_TwoBases* castResult = (BGSNamedPackageData_TwoBases*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IAITarget, 0);  // src: GUESS (medium) RTDynamicCast result
     if (castResult != nullptr && ((castResult->nameAndFlags ^ self->nameAndFlags) & 0xFFFFFFFFFFFFFFFCull) == 0)
         return false;
     return true;
@@ -183,7 +174,7 @@ BGSNamedPackageData* BGSNamedPackageData::DeletingDtor_IAITarget(unsigned int fl
 bool BGSNamedPackageData::Compare(void* apCompare /* name src: FO4_PDB */) {
     SKD_FN(14044f150);
     const WholeObject<BGSNamedPackageData_TwoBases, 0x8> self(this);  // called through the IPackageData part at 08
-    Struct_14044ec90_castResult* castResult = (Struct_14044ec90_castResult*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IPackageDataAIWorldLocationHandle, 0);  // src: GUESS (medium)
+    BGSNamedPackageData_TwoBases* castResult = (BGSNamedPackageData_TwoBases*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IPackageDataAIWorldLocationHandle, 0);  // src: GUESS (medium)
     // equal only when the cast succeeds and the fields agree above the two low bits
     if (castResult != nullptr && ((castResult->nameAndFlags ^ self->nameAndFlags) & 0xFFFFFFFFFFFFFFFCull) == 0)
         return false;

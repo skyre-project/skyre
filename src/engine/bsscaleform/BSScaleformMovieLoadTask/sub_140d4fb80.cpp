@@ -3,19 +3,12 @@
 // owner link (+8), the smart pointers at +0x30/+0x38, drops the tagged ref at +0x18, and frees
 // the object itself through the allocator at DAT_143275ae0 (vtable slot 0x60, tail call).
 #include "types/GMemoryHeap.h"
+#include "engine_views.h"
 #include "types/GFxMovieDef.h"
 #include "types/GFxFontResource.h"
 #include "types/GFxFontHandle.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d4fb80_target: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d4fb80_target {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 extern "C" void** DAT_143275ae0;
 extern "C" void GFxFontManager_RemoveFontHandle(void* owner, void* self);  // 140dfc3a0
@@ -36,7 +29,7 @@ extern "C" void sub_140d4fb80(GFxFontHandle* self) {
     if (remaining) GFxResource_Release_07fb0(remaining);
     // low 2 bits of the stored pointer are tag bits; mask them off before use
     char* target = (char*)((*(uint64_t*)&self->FontName) & ~3ull);  // src: GUESS (medium)
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d4fb80_target*)target)->refCount[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)target)->refCount)[0], -1) == 1)
         ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, target);
     ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, self);
 }

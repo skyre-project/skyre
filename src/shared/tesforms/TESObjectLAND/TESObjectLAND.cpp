@@ -212,15 +212,6 @@ namespace {
 struct Struct_1402ad340_entryObject;
 }
 namespace {
-// Struct_1402ad340_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402ad340_unk00 {
-    unsigned char _pad_0[0x128];
-    Struct_1402ad340_entryObject* shaderProperty;  // 128  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402ad340_unk00) == 0x130, "Struct_1402ad340_unk00 layout");
-}
-
-namespace {
 // Struct_1402af630_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402af630_out {
     unsigned char _pad_0[0x4];
@@ -288,15 +279,6 @@ static_assert(sizeof(Struct_1402b2c60_vtbl) == 0x10, "Struct_1402b2c60_vtbl layo
 }
 
 // LandTextureLayerData in sub_1402a9170: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
-
-namespace {
-// Struct_1402aec40_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402aec40_child {
-    unsigned char _pad_0[0x30];
-    char* parent;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402aec40_child) == 0x38, "Struct_1402aec40_child layout");
-}
 
 // Opaque_1401e51a0_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401e51a0_unused;
@@ -1133,7 +1115,7 @@ float TESObjectLAND::GetFadeAmount() {
         if (quad && quad->childCount) {  // only quadrants with a nonzero count at +0x122
             LandTextureLayerData* entryTable = (LandTextureLayerData*)quad->entryTable;  // src: GUESS (low) (table pointer at +0x118)
             if (entryTable->unk00) {
-                Struct_1402ad340_entryObject* entryObject = ((Struct_1402ad340_unk00*)entryTable->unk00)->shaderProperty;  // src: GUESS (low) (object at +0x128 of first entry)
+                Struct_1402ad340_entryObject* entryObject = (Struct_1402ad340_entryObject *)((BSGeometry*)entryTable->unk00)->shaderProperty;  // src: GUESS (low) (object at +0x128 of first entry)
                 if (entryObject) return entryObject->fadeAmount;  // float value read from the object
             }
         }
@@ -1223,8 +1205,8 @@ __forceinline void SetHidden(NiAVObject* node, bool isHidden) { node->flags = is
 __forceinline BSMultiBoundNode* QuarterNodeOf(TESObjectCELL* cell, int quarter) {
     const unsigned kLand = 2;  // of what the node of a cell has below it
     NiNode* const node = (NiNode*)TESObjectCELL_Get3D(cell);
-    NiNode* const land = node && node->children.size > kLand ? (NiNode*)((NiAVObject**)node->children.data)[kLand] : nullptr;
-    return land ? (BSMultiBoundNode*)((NiAVObject**)land->children.data)[quarter] : nullptr;
+    NiNode* const land = node && node->children.size > kLand ? (NiNode*)node->children.data[kLand] : nullptr;
+    return land ? (BSMultiBoundNode*)land->children.data[quarter] : nullptr;
 }
 
 struct HeightRange {
@@ -1401,11 +1383,11 @@ unsigned int TESObjectLAND::ReleaseQueuedAndLoadedData() {
         }
 
         LandTextureLayerData* data2 = this->loadedData;  // src: GUESS (low)
-        Struct_1402aec40_child* child = (Struct_1402aec40_child*)data2->unk4880;  // src: GUESS (low)
+        NiAVObject* child = (NiAVObject*)data2->unk4880;  // src: GUESS (low)
         if (child) {
             NiNode* parent = (NiNode*)child->parent;  // src: GUESS (low)
             if (parent) {
-                parent->DetachChild2((NiAVObject*)child);  // retail rdx = the child (DetachChild)
+                parent->DetachChild2(child);  // retail rdx = the child (DetachChild)
                 data2 = this->loadedData;
             }
             NiRefObject* rc4880 = (NiRefObject*)data2->unk4880;  // src: GUESS (low)

@@ -3,6 +3,9 @@
 #include "havok_dynamics_jobs.h"
 #include "havok_timer_lists.h"
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpCollidable.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkMemorySystem.h"
 #include "types/hkpMtThreadStructure.h"
@@ -90,33 +93,6 @@ static_assert(sizeof(Struct_1410dc390_entry) == 0x28, "Struct_1410dc390_entry la
 }
 
 namespace {
-// Struct_1410dcd10_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410dcd10_p {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410dcd10_p) == 0x21, "Struct_1410dcd10_p layout");
-}
-
-namespace {
-// Struct_1410dc390_b0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410dc390_b0 {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410dc390_b0) == 0x21, "Struct_1410dc390_b0 layout");
-}
-
-namespace {
-// Struct_1410dc390_b1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410dc390_b1 {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410dc390_b1) == 0x21, "Struct_1410dc390_b1 layout");
-}
-
-namespace {
 // Struct_1410dcc30_p0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dcc30_p0 {
     unsigned char _pad_0[0x5];
@@ -177,24 +153,6 @@ static_assert(sizeof(Struct_1410dcd90_d) == 0x6, "Struct_1410dcd90_d layout");
 }
 
 namespace {
-// Struct_1410dcd90_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410dcd90_q {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410dcd90_q) == 0x21, "Struct_1410dcd90_q layout");
-}
-
-namespace {
-// Struct_1410dcd90_q2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410dcd90_q2 {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410dcd90_q2) == 0x21, "Struct_1410dcd90_q2 layout");
-}
-
-namespace {
 // Struct_1410dc390_entity: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dc390_entity {
     unsigned char _pad_0[0x20];
@@ -218,28 +176,6 @@ static_assert(sizeof(Struct_1410dc390_other) == 0x138, "Struct_1410dc390_other l
 }
 
 namespace {
-// Struct_1410dc390_tCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410dc390_tCur {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410dc390_tCur) == 0x18, "Struct_1410dc390_tCur layout");
-}
-
-namespace {
-// Struct_1410dc390_tCurEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410dc390_tCurEnd {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410dc390_tCurEnd) == 0x18, "Struct_1410dc390_tCurEnd layout");
-}
-
-namespace {
 // Struct_1410dcc30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dcc30_a1 {
     unsigned char _pad_0[0x8];
@@ -257,17 +193,6 @@ struct Struct_1410dcc30_v3 {
     unsigned char removedPairs[0x8];  // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dcc30_v3) == 0xE8, "Struct_1410dcc30_v3 layout");
-}
-
-namespace {
-// Struct_1410dc390_tlsTimer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410dc390_tlsTimer {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410dc390_tlsTimer) == 0x20, "Struct_1410dc390_tlsTimer layout");
 }
 
 namespace {
@@ -586,13 +511,13 @@ __forceinline void IncrementDeactivationCounter(hkpSolverInfo& solver) {
 void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* map /* src: GUESS (medium) */) {
     SKD_FN(1410dc390);
     (void)a2;
-    Struct_1410dc390_tlsTimer* tlsTimer = (Struct_1410dc390_tlsTimer*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410dc390_tCur* tCur = (Struct_1410dc390_tCur*)tlsTimer->writeCursor;
-    if ((uint64_t)tCur < tlsTimer->bufferEnd) {
-        tCur->timerName = str_TtRecollidePSI;
+    hkMonitorStream* tlsTimer = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* tCur = (hkMonitorStream__TimerCommand*)tlsTimer->end;
+    if ((uint64_t)tCur < ((unsigned long long)tlsTimer->capacityMinusPadding)) {
+        tCur->name = (const char *)str_TtRecollidePSI;
         uint64_t tsc = __rdtsc();
-        tCur->tsc = tsc;
-        tlsTimer->writeCursor = (uint64_t)&tCur->nextRecord;
+        tCur->timeStamp = tsc;
+        tlsTimer->end = (char *)(uint64_t)&tCur->next;
     }
 
     hkpWorld* world = this->world;
@@ -649,8 +574,8 @@ void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* map /* src: GUESS
                             (*(uint8_t*)&((Struct_1410dc390_disp*)((char*)disp + cType))->useSimpleToi != 0 && isZeroMass)) {
                             uint64_t group = entity->group;
                             if (entity->motionType == 5) {
-                                Struct_1410dc390_b0* b0 = (Struct_1410dc390_b0*)entry->collidableA;
-                                Struct_1410dc390_b1* b1 = (Struct_1410dc390_b1*)entry->collidableB;
+                                hkpCollidable* b0 = (hkpCollidable*)entry->collidableA;
+                                hkpCollidable* b1 = (hkpCollidable*)entry->collidableB;
                                 uint64_t e0 = (uint64_t)b0 + (int8_t)b0->ownerOffset;
                                 uint64_t e1 = (uint64_t)b1 + (int8_t)b1->ownerOffset;
                                 Struct_1410dc390_other* other = (Struct_1410dc390_other*)((e1 ^ e0) ^ (uint64_t)entity);
@@ -772,13 +697,13 @@ void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* map /* src: GUESS
             hkpWorld_executePendingBodyOperations((char*)w);
     }
 
-    Struct_1410dc390_tlsTimer* tlsTimerEnd = (Struct_1410dc390_tlsTimer*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410dc390_tCurEnd* tCurEnd = (Struct_1410dc390_tCurEnd*)tlsTimerEnd->writeCursor;
-    if ((uint64_t)tCurEnd < tlsTimerEnd->bufferEnd) {
-        tCurEnd->timerName = str_Et;
+    hkMonitorStream* tlsTimerEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* tCurEnd = (hkMonitorStream__TimerCommand*)tlsTimerEnd->end;
+    if ((uint64_t)tCurEnd < ((unsigned long long)tlsTimerEnd->capacityMinusPadding)) {
+        tCurEnd->name = (const char *)str_Et;
         uint64_t tsc = __rdtsc();
-        tCurEnd->tsc = tsc;
-        tlsTimerEnd->writeCursor = (uint64_t)&tCurEnd->nextRecord;
+        tCurEnd->timeStamp = tsc;
+        tlsTimerEnd->end = (char *)(uint64_t)&tCurEnd->next;
     }
 
     hkMemoryRouter* lifoEnd = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -868,14 +793,14 @@ long long hkpMultiThreadedSimulation::addCollisionPair_1410dcd10(long long* pair
     long long result = 0;
     Struct_1410dcd10_x* x = (Struct_1410dcd10_x*)pairIn[0];
     if (x->handleType == 2) {
-        Struct_1410dcd10_p* p = (Struct_1410dcd10_p*)((char*)x + x->ownerOffset);
+        hkpCollidable* p = (hkpCollidable*)((char*)x + x->ownerOffset);
         char* q = (char*)p + p->ownerOffset;
         char* r = (char*)pairIn[1] + ((Struct_1410dcd10_a2*)pairIn[1])->ownerOffset;
         result = (*(long long (**)(void*, void*))(*(char**)q + 0x40))(q, r);
     }
     Struct_1410dcd10_x* y = (Struct_1410dcd10_x*)pairIn[1];
     if (y->handleType == 2) {
-        Struct_1410dcd10_p* p = (Struct_1410dcd10_p*)((char*)y + y->ownerOffset);
+        hkpCollidable* p = (hkpCollidable*)((char*)y + y->ownerOffset);
         char* q = (char*)p + p->ownerOffset;
         char* r = (char*)pairIn[0] + ((Struct_1410dcd10_a2_b*)pairIn[0])->ownerOffset;
         return (*(long long (**)(void*, void*))(*(char**)q + 0x40))(q, r);
@@ -891,7 +816,7 @@ long long hkpMultiThreadedSimulation::removeCollisionPair_1410dcd90(void** pairI
     long long result = 0;
     Struct_1410dcd90_c* p = (Struct_1410dcd90_c*)*pairIn;
     if (p->handleType == 2) {
-        Struct_1410dcd90_q* q = (Struct_1410dcd90_q*)((char*)p + p->ownerOffset);
+        hkpCollidable* q = (hkpCollidable*)((char*)p + p->ownerOffset);
         char* obj = (char*)q + q->ownerOffset;
         Struct_1410dcd90_b* b = (Struct_1410dcd90_b*)pairIn[1];
         void* arg = (char*)b + b->ownerOffset;
@@ -899,7 +824,7 @@ long long hkpMultiThreadedSimulation::removeCollisionPair_1410dcd90(void** pairI
     }
     Struct_1410dcd90_c* c = (Struct_1410dcd90_c*)pairIn[1];
     if (c->handleType == 2) {
-        Struct_1410dcd90_q2* q2 = (Struct_1410dcd90_q2*)((char*)c + c->ownerOffset);
+        hkpCollidable* q2 = (hkpCollidable*)((char*)c + c->ownerOffset);
         char* obj2 = (char*)q2 + q2->ownerOffset;
         Struct_1410dcd90_d* d = (Struct_1410dcd90_d*)*pairIn;
         void* arg2 = (char*)d + d->ownerOffset;

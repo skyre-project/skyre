@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 #include "types/BGSSoundOutput.h"
+#include "types/BSISoundOutputModel.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/DialogueResponse.h"
 #include "types/TESTopicInfo.h"
@@ -24,16 +25,6 @@ struct Struct_14068ddc0_this {
     unsigned char voiceFlags;  // EB  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14068ddc0_this) == 0xEC, "Struct_14068ddc0_this layout");
-}
-
-namespace {
-// Struct_14068ddc0_descPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14068ddc0_descPtr {
-    unsigned char _pad_0[0x20];
-    unsigned char outputModel[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char outputFlags;                // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14068ddc0_descPtr) == 0x29, "Struct_14068ddc0_descPtr layout");
 }
 
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
@@ -77,13 +68,13 @@ void Actor::VoiceSoundFunctionEx(int* soundHandle /* src: GUESS (medium) */, TES
         return;
 
     TESTopicInfo* voiceData = voiceCtx->info;  // src: GUESS (low)
-    Struct_14068ddc0_descPtr* descPtr = (Struct_14068ddc0_descPtr*)soundDesc;  // src: GUESS (low)
+    BGSSoundOutput* descPtr = (BGSSoundOutput*)soundDesc;  // src: GUESS (low)
     this->SetSayToTopicInfo(voiceCtx);
     if (voiceData) {
         unsigned* outPos = this->GetHandle(&out_val);  // src: GUESS (low)
         voiceData->NotifyTopicInfoChanged(0, (Opaque_1403f2bb0_topicKey*)outPos, 0);
         if (!descPtr && ((voiceData->data.flags >> 13) & 1) != 0) {
-            descPtr = (Struct_14068ddc0_descPtr*)BSTHashMap_Find_f2930(voiceData);
+            descPtr = BSTHashMap_Find_f2930(voiceData);
         }
     }
 
@@ -118,7 +109,7 @@ void Actor::VoiceSoundFunctionEx(int* soundHandle /* src: GUESS (medium) */, TES
         if (soundPath) {
             if (!descPtr) {
                 NiAVObject* node3D = this->Get3D2();  // src: GUESS (medium)
-                descPtr = (Struct_14068ddc0_descPtr*)BGSDefaultObjectManager_GetDefaultObject(node3D ? 0x93 : 0x94);
+                descPtr = (BGSSoundOutput*)BGSDefaultObjectManager_GetDefaultObject(node3D ? 0x93 : 0x94);
                 soundPath = (char*)voiceInfo->voice.data;
             }
             saved_path = BSResource_PrepareName(dst, 0x104, soundPath, "sound\\");
@@ -126,8 +117,8 @@ void Actor::VoiceSoundFunctionEx(int* soundHandle /* src: GUESS (medium) */, TES
             char* soundFile = (char*)voiceInfo->voice.data;  // src: GUESS (medium)
             BSAudioManager* mgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
             BSAudioManager_GetSoundHandleByFile(mgr, soundHandle, &sh, 0x10, 0x80, soundFile);
-            BSSoundHandle_SetOutputModel(soundHandle, descPtr ? (char*)&descPtr->outputModel : 0);
-            if ((descPtr->outputFlags & 1) != 0) {
+            BSSoundHandle_SetOutputModel(soundHandle, descPtr ? (char*)&static_cast<BSISoundOutputModel&>(*descPtr) : 0);
+            if ((descPtr->data.flags & 1) != 0) {
                 BSSoundHandle_SetPosition_c99c0(soundHandle, this->data.location.x, this->data.location.y, this->data.location.z);
                 NiNode* node = (NiNode*)(this->Get3D2());  // src: GUESS (medium)
                 BSSoundHandle_SetObjectToFollow(soundHandle, node);

@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d3b4c0: binary-search keyed replace of an entry in a pointer array, copying state from the source object
 #include "types/GFxDisplayList.h"
+#include "types/GFxCharacter.h"
+#include "types/GFxCharPosInfo.h"
 #include <intrin.h>
 
 namespace {
@@ -31,27 +33,6 @@ struct Struct_140d3b4c0_vt3 {
     unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d3b4c0_vt3) == 0x68, "Struct_140d3b4c0_vt3 layout");
-}
-
-namespace {
-// Struct_140d3b4c0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d3b4c0_a2 {
-    unsigned char _pad_0[0x18];
-    unsigned char colorTransform[0x20];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char matrix[0x4];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char unk3C[0x4];           // 3C  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x4];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk44[0x4];           // 44  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x4];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk4C[0x4];           // 4C  src: SHAPE (embedded object: address only)
-    int ratio;                          // 50  src: GUESS (low)
-    int depth;                          // 54  src: GUESS (medium)
-    unsigned char _pad_58[0x4];
-    unsigned short clipDepth;               // 5C  src: GUESS (low)
-    unsigned char blendMode;                // 5E  src: GUESS (low)
-    unsigned char placeFlags;                // 5F  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d3b4c0_a2) == 0x60, "Struct_140d3b4c0_a2 layout");
 }
 
 namespace {
@@ -88,34 +69,14 @@ struct Struct_140d3b4c0_o {
 static_assert(sizeof(Struct_140d3b4c0_o) == 0x28, "Struct_140d3b4c0_o layout");
 }
 
-namespace {
-// Struct_140d3b4c0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d3b4c0_v11 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x18];
-    int depth;  // 24  src: GUESS (medium)
-    unsigned char _pad_28[0x10];
-    unsigned char colorTransform[0x20];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char matrix[0x4];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char unk5C[0x4];           // 5C  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x4];           // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk64[0x4];           // 64  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x4];           // 68  src: SHAPE (embedded object: address only)
-    unsigned char unk6C[0x2A];          // 6C  src: SHAPE (embedded object: address only)
-    unsigned short displayFlags;               // 96  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d3b4c0_v11) == 0x98, "Struct_140d3b4c0_v11 layout");
-}
-
 extern "C" __int64 GFxDisplayList_AddDisplayObject(GFxDisplayList* self, char* place, char* character, int flag);
 extern "C" __int64 GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" __int64* GArray_GFxFilterDesc_ctor(__int64* buf, char* obj);  // 140d301c0
 
-extern "C" __int64 sub_140d3b4c0(GFxDisplayList* self, Struct_140d3b4c0_a2* position, Struct_140d3b4c0_a3* ch) {
+extern "C" __int64 sub_140d3b4c0(GFxDisplayList* self, GFxCharPosInfo* position, Struct_140d3b4c0_a3* ch) {
     unsigned long long unk08 = self->DisplayObjectArray_Size;
     unsigned long long insertIndex = 0;
-    int key = position->depth;
+    int key = position->Depth;
     long long sum = unk08;
     while (sum > 0) {
         long long idx = (sum >> 1) + (long long)insertIndex;
@@ -130,60 +91,60 @@ extern "C" __int64 sub_140d3b4c0(GFxDisplayList* self, Struct_140d3b4c0_a2* posi
     if (insertIndex >= unk08)
         return GFxDisplayList_AddDisplayObject(self, (char*)position, (char*)ch, 1);
     void** arr = (void**)self->DisplayObjectArray;
-    Struct_140d3b4c0_v11* object = (Struct_140d3b4c0_v11*)arr[insertIndex];
-    if (object->depth != key)
+    GFxCharacter* object = (GFxCharacter*)arr[insertIndex];
+    if (object->Depth != key)
         return GFxDisplayList_AddDisplayObject(self, (char*)position, (char*)ch, 1);
     if (object)
-        ++object->refCount;
+        ++object->RefCount;
     ch->depth = key;
     (*(void (**)(void*))((Struct_140d3b4c0_unk00*)ch->vtbl)->unkF0)(ch);
-    object->displayFlags &= 0xFFBF;
+    object->Flags &= 0xFFBF;
     void* old = arr[insertIndex];
     if (old)
         GRefCountNTSImpl_Release(old);
     arr[insertIndex] = ch;
-    Struct_140d3b4c0_v14* unk18 = (Struct_140d3b4c0_v14*)&position->colorTransform;
+    Struct_140d3b4c0_v14* unk18 = (Struct_140d3b4c0_v14*)&position->ColorTransform;
     ++ch->refCount;
-    if ((position->placeFlags & 8) == 0)
-        unk18 = (Struct_140d3b4c0_v14*)&object->colorTransform;
+    if ((position->Flags & 8) == 0)
+        unk18 = (Struct_140d3b4c0_v14*)&object->ColorTransform;
     __m128i x0 = _mm_loadu_si128((__m128i*)unk18);
     __m128i x1 = _mm_loadu_si128((__m128i*)&unk18->colorAdd);
     _mm_storeu_si128((__m128i*)&ch->colorMultiply, x0);
     _mm_storeu_si128((__m128i*)&ch->colorAdd, x1);
     (*(void (**)(void*))((Struct_140d3b4c0_unk00*)ch->vtbl)->unk08)(ch);
-    unsigned char hasMatrix = position->placeFlags & 4;
-    int* unk38 = (int*)&position->matrix;
-    if (!hasMatrix) unk38 = (int*)&object->matrix;
+    unsigned char hasMatrix = position->Flags & 4;
+    int* unk38 = (int*)&position->Matrix_1;
+    if (!hasMatrix) unk38 = (int*)&object->Matrix_1;
     int unk58 = *unk38;
-    int* unk3C = (int*)&position->unk3C;
+    int* unk3C = (int*)&position->Matrix_1[4];
     ch->matrix = unk58;
-    if (!hasMatrix) unk3C = (int*)&object->unk5C;
+    if (!hasMatrix) unk3C = (int*)&object->Matrix_1[4];
     int unk5C = *unk3C;
-    int* unk40 = (int*)&position->unk40;
+    int* unk40 = (int*)&position->Matrix_1[8];
     ch->unk5C = unk5C;
-    if (!hasMatrix) unk40 = (int*)&object->unk60;
+    if (!hasMatrix) unk40 = (int*)&object->Matrix_1[8];
     int unk60 = *unk40;
-    int* unk44 = (int*)&position->unk44;
+    int* unk44 = (int*)&position->Matrix_1[12];
     ch->unk60 = unk60;
-    if (!hasMatrix) unk44 = (int*)&object->unk64;
+    if (!hasMatrix) unk44 = (int*)&object->Matrix_1[12];
     int unk64 = *unk44;
-    int* unk48 = (int*)&position->unk48;
+    int* unk48 = (int*)&position->Matrix_1[16];
     ch->unk64 = unk64;
-    if (!hasMatrix) unk48 = (int*)&object->unk68;
+    if (!hasMatrix) unk48 = (int*)&object->matrixScaleY;
     int unk68 = *unk48;
-    int* unk4C = (int*)&position->unk4C;
+    int* unk4C = (int*)&position->Matrix_1[20];
     ch->unk68 = unk68;
-    if (!hasMatrix) unk4C = (int*)&object->unk6C;
+    if (!hasMatrix) unk4C = (int*)&object->matrixTranslateY;
     ch->unk6C = *unk4C;
     unsigned int unk5E;
-    if ((signed char)position->placeFlags >= 0)
+    if ((signed char)position->Flags >= 0)
         unk5E = (*(unsigned (**)(void*))(*(char**)object + 0x28))(object);
     else
-        unk5E = position->blendMode;
+        unk5E = position->BlendMode;
     (*(void (**)(void*, unsigned int))((Struct_140d3b4c0_unk00*)ch->vtbl)->unk48)(ch, unk5E);
     Struct_140d3b4c0_vt3* vt3 = (Struct_140d3b4c0_vt3*)ch->vtbl;
-    ch->ratio = position->ratio;
-    ch->clipDepth = position->clipDepth;
+    ch->ratio = (*(int*)&position->Ratio);
+    ch->clipDepth = position->ClipDepth;
     __int64 buf[7];
     __int64* handlerCopy = GArray_GFxFilterDesc_ctor(buf, (char*)position);
     (*(void (**)(void*, void*))vt3->unk60)(ch, handlerCopy);

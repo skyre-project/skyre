@@ -22,11 +22,6 @@ struct Struct_141059050_refObj {
 static_assert(sizeof(Struct_141059050_refObj) == 0x158, "Struct_141059050_refObj layout");
 }
 
-// Opaque_141059330_chainA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141059330_chainA;
-
-// Opaque_141059330_chainB: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141059330_chainB;
 extern "C" void hkpEntity_Activate(char* self /* src: GUESS (medium) */);  // 140b4aff0
 extern "C" void bhkWorld_LockForWrite(char* userData /* src: GUESS (low) */);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* userData /* src: GUESS (low) */);  // 14104fd00
@@ -127,12 +122,12 @@ void bhkRigidBody::AddActConToWorld(bhkWorld* world /* src: GUESS (low) */) {
         if (filterEnabled) {
             bhkBallSocketConstraintChain* entry = (bhkBallSocketConstraintChain*)((void**)this->constraints.data)[(unsigned long long)index];  // src: GUESS (medium) array element [retyped entry -> bhkBallSocketConstraintChain: GUESS (confidence: medium), read off the code]
             if (entry) {
-                Opaque_141059330_chainA* chainA = (Opaque_141059330_chainA*)entry->GetRTTI();  // src: GUESS (medium) result of vt+0x10
-                if (chainA && chain_has((RttiLink*)chainA, g_strbhkConstraint)) {
+                RttiLink* chainA = (RttiLink*)entry->GetRTTI();  // src: GUESS (medium) result of vt+0x10
+                if (chainA && chain_has(chainA, g_strbhkConstraint)) {
                     bhkBallSocketConstraintChain* entryB = ((bhkBallSocketConstraintChain**)this->constraints.data)[(unsigned long long)index];  // src: GUESS (medium) same element re-read [retyped entryB -> bhkBallSocketConstraintChain: GUESS (confidence: medium), read off the code]
                     if (entryB) {
-                        Opaque_141059330_chainB* chainB = (Opaque_141059330_chainB*)entryB->GetRTTI();  // src: GUESS (medium) result of vt+0x10
-                        if (chainB && chain_has((RttiLink*)chainB, bhkFixedConstraint_ms_RTTI))
+                        RttiLink* chainB = (RttiLink*)entryB->GetRTTI();  // src: GUESS (medium) result of vt+0x10
+                        if (chainB && chain_has(chainB, bhkFixedConstraint_ms_RTTI))
                             matches = true;
                     }
                 }

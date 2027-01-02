@@ -277,19 +277,6 @@ struct Struct_14107a030_ctx {
 }
 
 namespace {
-// Struct_141534900_uvData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141534900_uvData {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x38];
-    void* properties;  // 40  src: GUESS (low)
-    unsigned char _pad_48[0x8];
-    unsigned int count;  // 50  src: GUESS (low)
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_141534900_uvData) == 0x58, "Struct_141534900_uvData layout");
-}
-
-namespace {
 // Struct_14101a9e0_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14101a9e0_child {
     Struct_14101a9e0_unk00* unk00;  // 00
@@ -1717,13 +1704,13 @@ unsigned int NiObject::ApplyEffectShaderDataToNodeTree(char** ctx /* src: GUESS 
         if (shape) {
             BSMultiIndexTriShape* target = shape->AsMultiIndexTriShape();  // src: GUESS (medium)
             if (target) {
-                Struct_141534900_uvData* uvData = (Struct_141534900_uvData*)ctx[0];  // src: GUESS (medium)
+                BSMaterialObject* uvData = (BSMaterialObject*)ctx[0];  // src: GUESS (medium)
                 char* extra = ctx[1];  // src: GUESS (low)
                 unsigned char alphaFlag = *(((Struct_14101a9e0_unk00*)ctx)->unk10);  // src: GUESS (low)
-                ((BSMaterialObject*)uvData)->EnsureLoaded();
-                unsigned int count = uvData->count;  // src: GUESS (medium)
+                uvData->EnsureLoaded();
+                unsigned int count = uvData->properties.size;  // src: GUESS (medium)
                 if (count) {
-                    char** it = (char**)uvData->properties;  // src: GUESS (medium)
+                    char** it = (char**)uvData->properties.data;  // src: GUESS (medium)
                     char** end = it + count;  // src: GUESS (medium)
                     for (; it != end; ++it) {
                         if (*it) {

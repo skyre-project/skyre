@@ -1,6 +1,7 @@
 // ExtraAttachedArrows3D: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraAttachedArrows3D.h
 #include "types/BSFadeNode.h"
+#include "types/NiAVObject.h"
 #include "types/PlayerCharacter.h"
 #include "types/ExtraAttachedArrows3D.h"
 #include "types/BGSSaveGameBuffer.h"
@@ -19,15 +20,6 @@ struct Struct_14018a340_node_2 {
 static_assert(sizeof(Struct_14018a340_node_2) == 0x7C, "Struct_14018a340_node_2 layout");
 }
 struct PlayerCharacter;
-
-namespace {
-// Struct_14018a340_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14018a340_node {
-    unsigned char _pad_0[0x30];
-    void* parentNode;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14018a340_node) == 0x38, "Struct_14018a340_node layout");
-}
 
 namespace {
 // Struct_14018a340_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -82,10 +74,10 @@ void ExtraAttachedArrows3D::sub_14018a340(BGSSaveGameBuffer* saveBuf /* src: GUE
                     else
                         ownerRoot = (BSFadeNode*)((void* (*)(void*))((void**)owner->unk00)[0x380 / 8])(owner);
                 }
-                Struct_14018a340_node* node = (Struct_14018a340_node*)rec->node;
+                NiAVObject* node = (NiAVObject*)rec->node;
                 resolved = false;
                 if (node && ownerRoot) {
-                    unsigned long long nodeKey = NiAVObject_GetCollisionObject(node->parentNode);  // src: GUESS (medium)
+                    unsigned long long nodeKey = NiAVObject_GetCollisionObject(node->parent);  // src: GUESS (medium)
                     int idx = GetCollisionObjectIndexInSceneGraph_23d10(ownerRoot, nodeKey, true, true, true);  // src: GUESS (medium)
                     nodeIndex = idx;
                     resolved = idx >= 0;

@@ -48,14 +48,6 @@
 #include "types/TESWaterSystem.h"
 
 namespace {
-// Struct_1401a5d30_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401a5d30_ret {
-    unsigned char _pad_0[0x30];
-    char* parentNode;  // 30  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1405106b0_table: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405106b0_table {
     unsigned char _pad_0[0x230];
@@ -521,7 +513,7 @@ void TES::AttachModel(TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectCEL
     if (!ref)
         return;
     if (TESObjectREFR_GetVisibleDistant((char*)ref) && vf380((char*)ref) && TESObjectREFR_HasTemp3D((char*)ref)) {
-        Struct_1401a5d30_subNode* subNode = (Struct_1401a5d30_subNode*)((Struct_1401a5d30_ret*)(vf380((char*)ref)))->parentNode;  // src: GUESS (medium)
+        Struct_1401a5d30_subNode* subNode = (Struct_1401a5d30_subNode*)((NiAVObject*)(vf380((char*)ref)))->parent;  // src: GUESS (medium)
         if (subNode) {
             void (**subVtbl)(char*, char*) = (void (**)(char*, char*))subNode->unk00;  // src: GUESS (medium)
             Opaque_1401a5d30_ref380* ref380 = (Opaque_1401a5d30_ref380*)vf380((char*)ref);  // src: GUESS (medium)

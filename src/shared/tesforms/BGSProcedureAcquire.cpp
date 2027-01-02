@@ -1,6 +1,8 @@
 // BGSProcedureAcquire: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureAcquire.h
 #include "types/ProcedureFactory.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/BGSPackageDataList.h"
 #include "types/BGSPackageDataRef.h"
 #include "types/PackageTarget.h"
@@ -25,14 +27,6 @@
 #include "types/ExtraDataList.h"
 #include "types/BaseExtraList.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14045da00_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14045da00_arContext {
-    unsigned char _pad_0[0xF8];
-    long long currentProcess;  // F8  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_14045db50_actionData: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -155,15 +149,6 @@ struct FS {
     void* p;
     ~FS() { BSFixedString_Release(this); }
 };
-}
-namespace {
-// Struct_14045dd80_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14045dd80_refPtr {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14045dd80_refPtr) == 0x30, "Struct_14045dd80_refPtr layout");
 }
 // Opaque_14045dd80_cachedObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14045dd80_cachedObj;
@@ -323,7 +308,7 @@ long long BGSProcedureAcquire::Process(char** arContext /* name src: FO4_PDB */)
         return 0;
     }
     long long firstField = *(long long*)arContext;  // src: GUESS (low)
-    if (((Struct_14045da00_arContext*)(*(char**)*arContext))->currentProcess)
+    if (((Actor*)(*(char**)*arContext))->currentProcess)
         return BGSProcedureAcquire_ProcessHigh((char*)this, arContext);
     return firstField;  // src: GUESS (low)
 }
@@ -451,7 +436,7 @@ void BGSProcedureAcquire::SubProcessActivate(Struct_14045df30* args /* src: GUES
         unsigned* handle = PackageTarget_GetRef((char*)state->unk40, &handleOut, keyCtx);  // src: GUESS (medium)
         RefGuard_14045dd80 handleRef;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &handleRef.p);
-        Struct_14045dd80_refPtr* refPtr = (Struct_14045dd80_refPtr*)handleRef.p;  // src: GUESS (medium)
+        TESObjectREFR* refPtr = (TESObjectREFR*)handleRef.p;  // src: GUESS (medium)
         if (!refPtr)
             return;
         Struct_14045dd80_srcPair* reloaded = (Struct_14045dd80_srcPair*)args->params;  // src: GUESS (low)
@@ -474,8 +459,8 @@ void BGSProcedureAcquire::SubProcessActivate(Struct_14045df30* args /* src: GUES
         char* obj = rawResult ? (rawResult - 8) : nullptr;  // src: GUESS (low)
         unsigned flagsRaw = (*reinterpret_cast<unsigned (**)(char*)>(*reinterpret_cast<char**>(obj) + 0x50))(obj);  // src: GUESS (low)
         BGSProcedureActivateExecState_Init((char*)state->unk20, (char*)&state->unk28, reinterpret_cast<char*>(static_cast<uintptr_t>(flagsRaw)), (char*)state->unk18, keyVal, 0);
-        if ((_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&refPtr->refCount), -1) - 1 & 0x3FF) == 0) {
-            char* rcObj = (char*)&refPtr->handleRefObject;  // src: GUESS (medium)
+        if ((_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&refPtr->_refCount), -1) - 1 & 0x3FF) == 0) {
+            char* rcObj = (char*)&static_cast<BSHandleRefObject&>(*refPtr);  // src: GUESS (medium)
             ((NiRefObject*)rcObj)->DeleteThis();
         }
         handleRef.p = nullptr;

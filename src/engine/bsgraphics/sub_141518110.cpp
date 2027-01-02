@@ -11,32 +11,22 @@ struct FoundShadows {  // src: GUESS (medium)
     bool casts;
 };
 struct AvObject : NiAVObject {};  // the node's virtual functions by slot
-struct Struct_141518110_node {  // NiNode  src: SHAPE (its children)
-    unsigned char _pad_0[0x118];
-    NiAVObject** children;  // 118
-    unsigned short childCapacity;
-    unsigned short childCount;  // 122  one past the last child
-};
-struct Struct_141518110_shape {  // BSGeometry  src: SHAPE
-    unsigned char _pad_0[0x128];
-    BSShaderProperty* shaderProperty;  // 128
-};
 struct ObjectVirtuals {  // NiObject  src: COMMONLIB (slots 3 and 7)
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual Struct_141518110_node* AsNode();  // 18
+    virtual NiNode* AsNode();  // 18
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual Struct_141518110_shape* AsGeometry();  // 38
+    virtual BSGeometry* AsGeometry();  // 38
 };
 }
 
 extern "C" int sub_141518110(NiAVObject* object, FoundShadows* found) {
     if (!object)
         return 0;
-    if (const Struct_141518110_shape* shape = ((ObjectVirtuals*)object)->AsGeometry()) {
+    if (const BSGeometry* shape = ((ObjectVirtuals*)object)->AsGeometry()) {
         const uint64_t flags = shape->shaderProperty->flags;
         found->receives |= (flags & shaderflag::kReceiveShadows) != 0;
         if (!(flags & shaderflag::kDecal) && !(flags & shaderflag::kDynamicDecal))
@@ -44,9 +34,9 @@ extern "C" int sub_141518110(NiAVObject* object, FoundShadows* found) {
         return found->receives && found->casts;
     }
     int foundBoth = 0;
-    if (const Struct_141518110_node* node = ((ObjectVirtuals*)object)->AsNode()) {
-        const unsigned count = node->childCount;
-        for (unsigned i = 0; i < count && foundBoth != 1; ++i) foundBoth = sub_141518110(node->children[i], found);
+    if (const NiNode* node = ((ObjectVirtuals*)object)->AsNode()) {
+        const unsigned count = node->children.freeIdx;
+        for (unsigned i = 0; i < count && foundBoth != 1; ++i) foundBoth = sub_141518110(node->children.data[i], found);
     }
     return foundBoth;
 }

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dd5330: slot-pair refcount probe on manager (a1+0x18); returns 1 if second acquired object matches first and passes type check.
 #include "types/GMemoryHeap.h"
+#include "engine_views.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -62,16 +63,6 @@ static_assert(sizeof(Struct_140dd5330_v3) == 0x10, "Struct_140dd5330_v3 layout")
 }
 
 namespace {
-// Struct_140dd5330_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140dd5330_v4 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140dd5330_v4) == 0x10, "Struct_140dd5330_v4 layout");
-}
-
-namespace {
 // Struct_140dd5330_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd5330_v6 {
     int refCount;  // 00  src: GUESS (medium)
@@ -88,13 +79,13 @@ extern "C" char sub_140dd5330(Struct_140dd5330_a1* self /* src: GUESS (medium) *
     if (!mgr)
         return 0;
     Struct_140dd5330_v3* focusedCharacter = 0;
-    Struct_140dd5330_v4* heldCharacter = 0;
+    CountedObject* heldCharacter = 0;
     char** s1 = (char**)((Struct_140dd5330_mgr_el*)mgr)[mgr->focusGroupIndex + 0x7b].lastFocused;
     Struct_140dd5330_v6* object = (Struct_140dd5330_v6*)*s1;
     if (object) {
         char* unk08 = (char*)object->target;
         if (unk08) {
-            heldCharacter = (Struct_140dd5330_v4*)unk08;
+            heldCharacter = (CountedObject*)unk08;
             int t = heldCharacter->refCount;
             t++;
             heldCharacter->refCount = t;

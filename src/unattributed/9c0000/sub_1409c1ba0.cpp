@@ -2,19 +2,10 @@
 // sub_1409c1ba0: swap refcounted ptr at a1+8 to global+0x210 entry, read 4-byte value via stream vfunc +0x20, store (optionally byteswapped) into a1.
 #include "polymorphic_object.h"
 #include "types/SkyrimVM.h"
+#include "engine_views.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1409c1ba0_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409c1ba0_oldPtr {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1409c1ba0_oldPtr) == 0x10, "Struct_1409c1ba0_oldPtr layout");
-}
 
 namespace {
 // Struct_1409c1ba0_stream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -38,7 +29,7 @@ static_assert(sizeof(Struct_1409c1ba0_out) == 0x10, "Struct_1409c1ba0_out layout
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 extern "C" char sub_1409c1ba0(Struct_1409c1ba0_out* out /* src: GUESS (medium) */, Struct_1409c1ba0_stream* stream /* src: GUESS (medium) */) {
-    Struct_1409c1ba0_oldPtr* oldPtr = (Struct_1409c1ba0_oldPtr*)out->virtualMachine;  // ref currently held at out+8 (src: GUESS (low))
+    CountedObject* oldPtr = (CountedObject*)out->virtualMachine;  // ref currently held at out+8 (src: GUESS (low))
     BSScript__IVirtualMachine* newPtr = GameVM_pInstance->impl;  // global+0x210 entry (src: GUESS (low))
     if ((char*)newPtr != (char*)oldPtr) {
         if (newPtr)

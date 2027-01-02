@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d8b350: guarded lookup via sub_140d0c7f0/sub_140d0ead0, then flag update and refcount release.
 #include "types/GASFnCall.h"
+#include "types/GFxMovieRoot.h"
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
 
@@ -12,16 +13,6 @@ struct Struct_140d8b350_unk00 {
     unsigned char unkA8[0x8];  // A8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d8b350_unk00) == 0xB0, "Struct_140d8b350_unk00 layout");
-}
-
-namespace {
-// Struct_140d8b350_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d8b350_v8 {
-    unsigned char _pad_0[0x25E0];
-    unsigned int flags;  // 25E0  src: GUESS (medium)
-    unsigned char _pad_25E4[0x4];
-};
-static_assert(sizeof(Struct_140d8b350_v8) == 0x25E8, "Struct_140d8b350_v8 layout");
 }
 
 namespace {
@@ -66,9 +57,9 @@ extern "C" void sub_140d8b350(GASFnCall* self /* src: GUESS (medium) */) {
             Struct_140d8b350_v11* object;
             GASValue_ToStringImpl(argValue, (long long*)&object, ctx, -1, 0);
             Scaleform_Render_Text_DocView_AppendText_48710(textCharacter->docView, object->chars, -1);
-            Struct_140d8b350_v8* movieRoot = (Struct_140d8b350_v8*)(*(void* (**)(void*))(textCharacter->vtbl)->unkA8)(textCharacter);
+            GFxMovieRoot* movieRoot = (GFxMovieRoot*)(*(void* (**)(void*))(textCharacter->vtbl)->unkA8)(textCharacter);
             if (movieRoot)
-                movieRoot->flags |= 0x400u;
+                movieRoot->Flags |= 0x400u;
             if (--object->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)object);
         }

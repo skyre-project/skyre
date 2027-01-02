@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/hkgpConvexHull.h"
 
 namespace {
 struct DualArray {
@@ -22,8 +23,7 @@ extern "C" __m128 DAT_14325a850[4];
 extern "C" void* DAT_1420bce08;
 
 struct Opaque_141145b10_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-struct Opaque_141145b10_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_141145b10(Opaque_141145b10_a1* mesh /* src: GUESS (low) */, Opaque_141145b10_a2* hullIn /* src: GUESS (low) */) {
+extern "C" void sub_141145b10(Opaque_141145b10_a1* mesh /* src: GUESS (low) */, hkgpConvexHull* hullIn /* src: GUESS (low) */) {
     DualArray arr;
     arr.cap0 = 0x80000000u;
     arr.data0 = 0;

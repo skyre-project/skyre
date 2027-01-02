@@ -1,6 +1,7 @@
 // VampireLordEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/VampireLordEffect.h
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
 #include "types/TESForm.h"
 #include "types/EffectSetting.h"
 #include "types/BSHandleRefObject.h"
@@ -22,15 +23,6 @@ struct Struct_1405c7ba0_unk20 {
 static_assert(sizeof(Struct_1405c7ba0_unk20) == 0x10, "Struct_1405c7ba0_unk20 layout");
 }
 
-namespace {
-// Struct_1405c7ba0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405c7ba0_held {
-    unsigned char _pad_0[0x20];
-    Struct_1405c7ba0_unk20* handleRefObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405c7ba0_held) == 0x30, "Struct_1405c7ba0_held layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect* a);  // 1405bb090
 extern "C" void MovementHandlerAgentPlayerControls_SetEnabled(void* a, void* b);  // 1407ae150
@@ -81,7 +73,7 @@ void VampireLordEffect::Finish() {
     unsigned handle = this->caster;  // src: GUESS (high) BSPointerHandle at +0x34
     char* obj = 0;  // src: GUESS (medium) object resolved from handle
     char result = BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &obj);  // src: GUESS (medium) lookup status
-    Struct_1405c7ba0_held* held = (Struct_1405c7ba0_held*)obj;  // src: GUESS (medium) kept for the release step
+    TESObjectREFR* held = (TESObjectREFR*)obj;  // src: GUESS (medium) kept for the release step
     if (obj) {
         if (obj == TESObjectREFR_pPlayerRefr) {
             result = PlayerControls_IsActivateDisabled((PlayerControls*)PlayerControls_pInstance);
@@ -91,11 +83,11 @@ void VampireLordEffect::Finish() {
         }
     }
     if (held) {
-        long newCount = _InterlockedExchangeAdd((volatile long*)&held->refCount, -1) - 1;  // src: GUESS (medium) refcount at +0x28
+        long newCount = _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) - 1;  // src: GUESS (medium) refcount at +0x28
         result = newCount;
         if ((newCount & 0x3ff) == 0) {
             // last reference released: dispose via vtable slot at +0x20
-            result = ((char (*)(void*))(*(const NiRefObject_vtbl**)&held->handleRefObject)->DeleteThis)(&held->handleRefObject);
+            result = ((char (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*held))->DeleteThis)((Struct_1405c7ba0_unk20 **)&static_cast<BSHandleRefObject&>(*held));
         }
     }
     return;

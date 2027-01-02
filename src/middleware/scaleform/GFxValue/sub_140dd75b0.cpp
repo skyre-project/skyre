@@ -6,6 +6,7 @@
 // the current (v7) and previous (v11) targets, then rebinds a2+0x10 to sub_140cf31f0(v7). Retail returns
 // whatever the last call left in rax.
 #include "types/Struct_140d8e120.h"
+#include "types/GFxMouseState.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 
@@ -43,19 +44,6 @@ struct Struct_140dd75b0_v7 {
 static_assert(sizeof(Struct_140dd75b0_v7) == 0xF8, "Struct_140dd75b0_v7 layout");
 }
 
-namespace {
-// Struct_140dd75b0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140dd75b0_a2 {
-    unsigned char _pad_0[0x10];
-    void* weakProxy;                        // 10  src: GUESS (low)
-    unsigned int buttonsState;                 // 18  src: GUESS (medium)
-    unsigned int previousButtons;                 // 1C  src: GUESS (medium)
-    unsigned char _pad_20[0xC];
-    unsigned char stateBits;  // 2C  src: GUESS (low)
-    unsigned char _pad_2D[0x3];
-};
-static_assert(sizeof(Struct_140dd75b0_a2) == 0x30, "Struct_140dd75b0_a2 layout");
-}
 extern "C" void* GRefCountWeakSupportImpl_CreateWeakProxy(char* self);  // 140cf31f0
 extern "C" long long GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -110,18 +98,18 @@ inline char* lockWeak(char** slot) {
 }
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" long long sub_140dd75b0(int mouseIndex /* src: GUESS (low) */, Struct_140dd75b0_a2* object /* src: GUESS (low) */, unsigned numButtons /* src: GUESS (low) */) {
+extern "C" long long sub_140dd75b0(int mouseIndex /* src: GUESS (low) */, GFxMouseState* object /* src: GUESS (low) */, unsigned numButtons /* src: GUESS (low) */) {
     Struct_140d8e120* weakProxy = 0;
-    Struct_140dd75b0_v7* focusTarget = (Struct_140dd75b0_v7*)lockWeak((char**)&object->weakProxy);
+    Struct_140dd75b0_v7* focusTarget = (Struct_140dd75b0_v7*)lockWeak((char**)&object->ActiveEntity);
     if (focusTarget)
         GRefCountNTSImpl_Release(focusTarget);
     Struct_140dd75b0_v11* primaryTarget = (Struct_140dd75b0_v11*)lockWeak((char**)object);
     if (primaryTarget)
         GRefCountNTSImpl_Release(primaryTarget);
-    unsigned result = object->buttonsState;
+    unsigned result = object->CurButtonsState;
     unsigned char index = 0;
-    unsigned changedButtons = object->previousButtons ^ object->buttonsState;
-    bool isSet = (object->stateBits & 4) != 0;
+    unsigned changedButtons = object->PrevButtonsState ^ object->CurButtonsState;
+    bool isSet = (object->flags & 4) != 0;
     char wasHandled = 0;
     char focusHandled = 0;
     long long ret = result;
@@ -129,10 +117,10 @@ extern "C" long long sub_140dd75b0(int mouseIndex /* src: GUESS (low) */, Struct
         while (true) {
             unsigned buttonBit = (unsigned char)(1 << index);
             if (((changedButtons >> index) & 1) != 0) {
-                bool toLabel31 = (buttonBit & object->previousButtons) == 0;
+                bool toLabel31 = (buttonBit & object->PrevButtonsState) == 0;
                 if (!toLabel31) {
-                    if ((buttonBit & object->buttonsState) == 0 && focusTarget) {
-                        if ((object->stateBits & 4) != 0) {
+                    if ((buttonBit & object->CurButtonsState) == 0 && focusTarget) {
+                        if ((object->flags & 4) != 0) {
                             fire((char*)focusTarget, index ? 0x100000 : 0x800, index, mouseIndex, 0);
                         } else {
                             if ((focusTarget->characterFlags & 0x2000) == 0)
@@ -141,16 +129,16 @@ extern "C" long long sub_140dd75b0(int mouseIndex /* src: GUESS (low) */, Struct
                         }
                     }
                 }
-                if (toLabel31 || (buttonBit & object->previousButtons) == 0) {
-                    if ((buttonBit & object->buttonsState) != 0) {
+                if (toLabel31 || (buttonBit & object->PrevButtonsState) == 0) {
+                    if ((buttonBit & object->CurButtonsState) != 0) {
                         if (focusTarget)
                             fire((char*)focusTarget, index ? 0x80000 : 0x400, index, mouseIndex, 0);
                         isSet = true;
                     }
                 }
-            } else if ((buttonBit & object->buttonsState) != 0) {
+            } else if ((buttonBit & object->CurButtonsState) != 0) {
                 bool done = false;
-                if ((object->stateBits & 4) != 0) {
+                if ((object->flags & 4) != 0) {
                     if ((char*)primaryTarget != (char*)focusTarget) {
                         if (focusTarget) {
                             unsigned char unkF1 = focusTarget->rollOverCount;
@@ -189,7 +177,7 @@ extern "C" long long sub_140dd75b0(int mouseIndex /* src: GUESS (low) */, Struct
             }
             ++index;
             if (index >= numButtons) {
-                result = object->buttonsState;
+                result = object->CurButtonsState;
                 ret = result;
                 focusHandled = wasHandled;
                 break;
@@ -220,19 +208,19 @@ extern "C" long long sub_140dd75b0(int mouseIndex /* src: GUESS (low) */, Struct
         }
         isSet = true;
     }
-    object->stateBits &= (unsigned char)~4u;
-    object->stateBits |= (unsigned char)(4 * isSet);
+    object->flags &= (unsigned char)~4u;
+    object->flags |= (unsigned char)(4 * isSet);
     if (focusTarget) {
         weakProxy = (Struct_140d8e120*)GRefCountWeakSupportImpl_CreateWeakProxy((char*)focusTarget);
-        Struct_140d8e120* unk10 = (Struct_140d8e120*)object->weakProxy;
+        Struct_140d8e120* unk10 = (Struct_140d8e120*)object->ActiveEntity;
         if (unk10)
             dropWeak(unk10);
     } else {
-        Struct_140d8e120* unk10 = (Struct_140d8e120*)object->weakProxy;
+        Struct_140d8e120* unk10 = (Struct_140d8e120*)object->ActiveEntity;
         if (unk10)
             dropWeak(unk10);
     }
-    object->weakProxy = weakProxy;
+    object->ActiveEntity = (gfx::WeakPtrProxy *)weakProxy;
     if (primaryTarget)
         GRefCountNTSImpl_Release(primaryTarget);
     if (focusTarget)

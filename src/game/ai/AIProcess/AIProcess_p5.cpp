@@ -2,6 +2,7 @@
 // Layout: types/AIProcess.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
 #include "types/CombatController.h"
+#include "types/BSHandleRefObject.h"
 #include "global_names.h"
 #include "ref_release.h"
 #include "polymorphic_object.h"
@@ -125,17 +126,6 @@ struct Struct_1406e67c0_p {
 static_assert(sizeof(Struct_1406e67c0_p) == 0x2C, "Struct_1406e67c0_p layout");
 }
 struct TES;
-namespace {
-// Struct_1406e67c0_b0: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406e67c0_b0 {
-    unsigned char _pad_0[0x40];
-    void* baseForm;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x8];
-    float angleZ;  // 50  src: GUESS (medium)
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_1406e67c0_b0) == 0x58, "Struct_1406e67c0_b0 layout");
-}
 namespace {
 // Struct_1406e67c0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406e67c0_cur {
@@ -316,25 +306,8 @@ struct Struct_1406f2910_data {
 };
 static_assert(sizeof(Struct_1406f2910_data) == 0x88, "Struct_1406f2910_data layout");
 }
-namespace {
-// Struct_1406f2910_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406f2910_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406f2910_unk20) == 0x10, "Struct_1406f2910_unk20 layout");
-}
 // Opaque_1406f2910_other: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406f2910_other;
-namespace {
-// Struct_1406f2910_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406f2910_ref {
-    unsigned char _pad_0[0x20];
-    Struct_1406f2910_unk20* handleRefObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406f2910_ref) == 0x30, "Struct_1406f2910_ref layout");
-}
 struct Obj;
 struct ActionInput;
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
@@ -537,15 +510,6 @@ extern "C" float DAT_14209ea80;
 extern "C" char Actor_ShouldSkipFallOutBehavior(Actor*, int);  // 140674970
 extern "C" char PlayerCharacter_IsImportantConversationRunning(void*);  // 140756930
 extern "C" char TESPackage_IsInterruptPackage(void*);  // 14049c4d0
-namespace {
-// Struct_1406f3d30_tempObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406f3d30_tempObj {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406f3d30_tempObj) == 0x2C, "Struct_1406f3d30_tempObj layout");
-}
 extern "C" int RandomDialogueFunctor_call(void* actorRef, void* handle);  // 14071ccf0
 typedef unsigned long long u64;
 extern "C" void DialogueItem_dtor(char* self);  // 1405ec640
@@ -872,7 +836,7 @@ void AIProcess::Update(Actor* actor) {
     TESPackage* cur = old;
     TESObjectREFR* targetRef = 0;  // [rbp-0x59]  handle at this+0x114
     Struct_1406e67c0_a8* arrestRef = 0;  // [rbp-0x49]  handle at this+0x118
-    Struct_1406e67c0_b0* arrestCopy = 0;  // [rbp-0x51]  extra counted ref to arrestRef (case 0)
+    TESObjectREFR* arrestCopy = 0;  // [rbp-0x51]  extra counted ref to arrestRef (case 0)
     char bufA[12], bufB[12], bufC[12];
     unsigned char force = 0;
     unsigned char flag6f;
@@ -916,14 +880,14 @@ void AIProcess::Update(Actor* actor) {
             case 0: {
                 if (arrestRef) {
                     _InterlockedIncrement((volatile long*)&arrestRef->refCount);
-                    arrestCopy = (Struct_1406e67c0_b0*)arrestRef;
+                    arrestCopy = (TESObjectREFR*)arrestRef;
                 }
                 if (((unsigned char (*)(void*, void*, long long, float, unsigned char))(*(const TESPackage_vtbl**)cur)->IsActorAtLocation)(cur, actor, 0, negOne, 0)) {
-                    if ((arrestCopy && arrestCopy->baseForm == pXMarkerHeading) ||
+                    if ((arrestCopy && (void *)arrestCopy->data.objectReference == pXMarkerHeading) ||
                         (cur->packLoc && PackageLocation_GetLocType((char*)cur->packLoc) == 3)) {
                         float v;
                         if (arrestCopy)
-                            v = arrestCopy->angleZ;
+                            v = arrestCopy->data.angle.z;
                         else
                             v = ((float* (*)(void*, void*))(*(const Actor_vtbl**)actor)->GetStartingAngle)(actor, bufC)[2];
                         actor->SetHeading(v);
@@ -939,10 +903,10 @@ void AIProcess::Update(Actor* actor) {
                 if ((int)actor->Actor::GetProcessLevel() != 3) break;
                 if (!((unsigned char (*)(void*, void*, long long, float, unsigned char))(*(const TESPackage_vtbl**)cur)->IsActorAtLocation)(cur, actor, 0, negOne, 0)) break;
                 this->AddToProcedureIndexRunning(actor, 1);
-                if ((arrestCopy && arrestCopy->baseForm == pXMarkerHeading) ||
+                if ((arrestCopy && (void *)arrestCopy->data.objectReference == pXMarkerHeading) ||
                     (cur->packLoc && PackageLocation_GetLocType((char*)cur->packLoc) == 3)) {
                     if (arrestCopy)
-                        actor->SetHeading(arrestCopy->angleZ);
+                        actor->SetHeading(arrestCopy->data.angle.z);
                     else
                         actor->SetHeading(((float* (*)(void*, void*))(*(const Actor_vtbl**)actor)->GetStartingAngle)(actor, bufB)[2]);
                 }
@@ -1738,7 +1702,7 @@ unsigned char AIProcess::PerformInstantInteractionAnimationIfQueued(Actor* targe
     unsigned char handled = 0;  // src: GUESS (high)
     MiddleHighProcessData* dispatcher = this->middleHigh;  // src: GUESS (medium)
     if (dispatcher) {
-        Struct_1406f2910_ref* ref = 0;  // src: GUESS (medium)
+        TESObjectREFR* ref = 0;  // src: GUESS (medium)
         // 0x60 request object; sub_1401f3a20 builds it, sub_14078db80 and sub_1406f2770 read it
         struct {
             void* base[5];
@@ -1770,7 +1734,7 @@ unsigned char AIProcess::PerformInstantInteractionAnimationIfQueued(Actor* targe
                 }
             }
         }
-        Struct_1406f2910_ref* ref2 = ref;  // src: GUESS (medium)
+        TESObjectREFR* ref2 = ref;  // src: GUESS (medium)
         if (!ref2)
             goto LABEL_14;
         BGSKeyword* formObj = (BGSKeyword*)BGSDefaultObjectManager_GetDefaultObject(0x37);  // src: GUESS (medium)
@@ -1798,9 +1762,9 @@ unsigned char AIProcess::PerformInstantInteractionAnimationIfQueued(Actor* targe
         }
         if (ref2) {
             // drop the reference taken by sub_14017ebe0; release when the count hits a 0x400 boundary
-            long prevCount = _InterlockedExchangeAdd((volatile long*)&ref2->refCount, -1);  // src: GUESS (medium)
+            long prevCount = _InterlockedExchangeAdd((volatile long*)&ref2->_refCount, -1);  // src: GUESS (medium)
             if (((prevCount - 1) & 0x3ff) == 0)
-                ((NiRefObject*)&ref2->handleRefObject)->DeleteThis();
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*ref2))->DeleteThis();
         }
     }
     return handled;  // src: GUESS (low)
@@ -2079,7 +2043,7 @@ char AIProcess::CheckIfThereSomeoneTalkWith(unsigned int* actorRef /* src: GUESS
     SKD_FN(1406f3d30);
     if (this->high) {
         TESPackage* cachedTarget = this->GetPackageThatIsRunning();  // src: GUESS (low)
-        Struct_1406f3d30_tempObj* tempObj = 0;  // src: GUESS (low) ref-counted temp filled by sub_14017ebe0
+        TESObjectREFR* tempObj = 0;  // src: GUESS (low) ref-counted temp filled by sub_14017ebe0
         BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (char**)&tempObj);
         if (cachedTarget) {
             if (!cachedTarget->IsInterruptPackage() && !((unsigned char (*)(long long param_1, unsigned int param_2))Actor_ShouldSkipFallOutBehavior)((long long)actorRef, 1) && !((Actor*)actorRef)->IsInCombat()) {
@@ -2100,8 +2064,8 @@ char AIProcess::CheckIfThereSomeoneTalkWith(unsigned int* actorRef /* src: GUESS
             }
         }
         if (tempObj) {
-            NiRefObject* tempBase = (NiRefObject*)&tempObj->handleRefObject;  // src: GUESS (low) embedded object at +0x20
-            long rc = _InterlockedExchangeAdd((volatile long*)&tempObj->refCount, -1) - 1;
+            NiRefObject* tempBase = (NiRefObject*)&static_cast<BSHandleRefObject&>(*tempObj);  // src: GUESS (low) embedded object at +0x20
+            long rc = _InterlockedExchangeAdd((volatile long*)&tempObj->_refCount, -1) - 1;
             if ((rc & 0x3FF) == 0)
                 tempBase->DeleteThis();
         }

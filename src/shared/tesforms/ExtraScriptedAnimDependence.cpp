@@ -1,6 +1,7 @@
 // ExtraScriptedAnimDependence: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraScriptedAnimDependence.h
 #include "types/ExtraScriptedAnimDependence.h"
+#include "types/BSHandleRefObject.h"
 #include <new>
 #include <stdint.h>
 #include "types/BGSSaveGameBuffer.h"
@@ -65,15 +66,6 @@ struct Container {
 };
 }
 namespace {
-// Struct_14018cd60_acquired: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14018cd60_acquired {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int handleRefCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14018cd60_acquired) == 0x2C, "Struct_14018cd60_acquired layout");
-}
-namespace {
 // Struct_14018cd60_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14018cd60_data {
     unsigned char _pad_0[0x4];
@@ -95,14 +87,6 @@ struct Struct_14018ce80_unk38 {
 static_assert(sizeof(Struct_14018ce80_unk38) == 0x18, "Struct_14018ce80_unk38 layout");
 }
 namespace {
-// Struct_14018ce80_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14018ce80_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14018ce80_unk20) == 0x10, "Struct_14018ce80_unk20 layout");
-}
-namespace {
 // Struct_14018ce80_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018ce80_resolved {
     unsigned char _pad_0[0x20];
@@ -117,7 +101,7 @@ namespace {
 // Struct_14018ce80_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14018ce80_item {
     unsigned char _pad_0[0x20];
-    Struct_14018ce80_unk20* handleRefBase;      // 20  src: GUESS (medium)
+    NiRefObject* handleRefBase;      // 20  src: GUESS (medium)
     long refCount;                         // 28  src: GUESS (medium)
     unsigned char _pad_2C[0xC];
     Struct_14018ce80_unk38* animGraphHolder;  // 38  src: GUESS (medium)
@@ -152,14 +136,6 @@ struct Struct_14018cf90_unk38 {
 static_assert(sizeof(Struct_14018cf90_unk38) == 0x18, "Struct_14018cf90_unk38 layout");
 }
 namespace {
-// Struct_14018cf90_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14018cf90_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14018cf90_unk20) == 0x10, "Struct_14018cf90_unk20 layout");
-}
-namespace {
 // Struct_14018cf90_handleList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14018cf90_handleList {
     unsigned char _pad_0[0x10];
@@ -174,7 +150,7 @@ namespace {
 // Struct_14018cf90_itemHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14018cf90_itemHolder {
     unsigned char _pad_0[0x20];
-    Struct_14018cf90_unk20* handleRefBase;      // 20  src: GUESS (medium)
+    NiRefObject* handleRefBase;      // 20  src: GUESS (medium)
     long refCount;                         // 28  src: GUESS (medium)
     unsigned char _pad_2C[0xC];
     Struct_14018cf90_unk38* animGraphHolder;  // 38  src: GUESS (medium)
@@ -268,12 +244,12 @@ long long ExtraScriptedAnimDependence::SaveGame(BGSSaveGameBuffer* buffer /* src
         unsigned formId = *(unsigned*)((char*)this->dependentManagers.data + off);  // src: GUESS (medium) table entry key
         char* ref = 0;  // src: GUESS (medium) out-param of lookup
         BSPointerHandleManagerInterface_GetSmartPointer(&formId, &ref);
-        Struct_14018cd60_acquired* acquired = (Struct_14018cd60_acquired*)ref;  // src: GUESS (medium) looked-up object
+        TESObjectREFR* acquired = (TESObjectREFR*)ref;  // src: GUESS (medium) looked-up object
         ((Fn3)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buffer, (unsigned long long)acquired, 0);
         if (acquired) {
-            char* refCountOwner = (char*)&acquired->handleRefObject;  // src: GUESS (medium) embedded smart-ptr block
+            char* refCountOwner = (char*)&static_cast<BSHandleRefObject&>(*acquired);  // src: GUESS (medium) embedded smart-ptr block
             // Release: decrement refcount at +0x28 and destroy when it reaches zero.
-            if ((((unsigned)_InterlockedExchangeAdd((volatile long*)&acquired->handleRefCount, -1) - 1) & 0x3FF) == 0)
+            if ((((unsigned)_InterlockedExchangeAdd((volatile long*)&acquired->_refCount, -1) - 1) & 0x3FF) == 0)
                 ((void (*)(char*))(*(const NiRefObject_vtbl**)refCountOwner)->DeleteThis)(refCountOwner);
         }
         lastStatus = ((Fn5)BGSSaveGameBuffer_SaveDataEndian)((char*)buffer, (char*)((Struct_14018cd60_data*)this->dependentManagers.data)->dependentFlags + off, 4, 4, 0);

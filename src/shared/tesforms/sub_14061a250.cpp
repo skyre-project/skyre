@@ -7,15 +7,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14061a250_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14061a250_unk00 {
-    unsigned char _pad_0[0x14];
-    unsigned int formId;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14061a250_unk00) == 0x18, "Struct_14061a250_unk00 layout");
-}
-
-namespace {
 // Struct_14061a250_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14061a250_objectReference {
     unsigned char _pad_0[0xE8];
@@ -94,7 +85,7 @@ extern "C" bool sub_14061a250(Struct_14061a250_changeTracker* changeTracker /* s
     typedef char* (*GetRefFn)(void*);
     TESObjectREFR* ref = (TESObjectREFR*)((*(GetRefFn*)(*(char**)curRef + 0x160))(curRef));  // src: GUESS (medium)
     if (ref && (changeFlags & 0xE) != 0) {
-        unsigned formId = ((Struct_14061a250_unk00*)refHandle->ref)->formId;  // src: GUESS (medium)
+        unsigned formId = ((TESForm*)refHandle->ref)->formID;  // src: GUESS (medium)
         if (TESDataHandler_IsFormIDCreated(g_pTESDataHandler, (char*)(uintptr_t)formId) ||
             (unsigned char)TESObjectREFR_MoveToEditorLocation((long long*)ref, nullptr, 0)) {
             TESObjectREFR* actor = nullptr;  // src: GUESS (medium)

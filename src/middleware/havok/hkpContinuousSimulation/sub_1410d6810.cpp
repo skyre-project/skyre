@@ -1,6 +1,12 @@
 // name: hkpContinuousSimulation::collideEntitiesNeedingPsiCollisionDetectionNarrowPhase_toiOnly  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.211, 2 matched callees agree; declared void hkpContinuousSimulation::collideEntitiesNeedingPsiCollisionDetectionNarrowPhase_toiOnly(hkpProcessCollisionInput const &,hkPointerMap<unsigned int,hkpEntity *,hkContainerHeapAllocator> &))
 // sub_1410d6810: hkpContinuousSimulation::recollidePSI ("TtRecollide PSI")
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpEntity.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
+#include "types/_nested.h"
+#include "types/hkpLinkedCollidable.h"
+#include "types/hkpAgentNnEntry.h"
 #include "types/hkpProcessCollisionInput.h"
 #include "types/hkpWorld.h"
 #include "types/hkpContinuousSimulation.h"
@@ -43,77 +49,6 @@ struct Struct_1410d6810_typeOff_b {
 }
 
 namespace {
-// Struct_1410d6810_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410d6810_entry {
-    unsigned char _pad_0[0x8];
-    long long agent;                    // 08  src: GUESS (low)
-    signed char collisionQualityIndex;                  // 10  src: GUESS (medium)
-    unsigned char _pad_11[0x7];
-    unsigned long long collidableA;           // 18  src: GUESS (medium)
-    unsigned long long collidableB;           // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d6810_entry) == 0x28, "Struct_1410d6810_entry layout");
-}
-
-namespace {
-// Struct_1410d6810_world: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410d6810_world {
-    unsigned char _pad_0[0xD8];
-    unsigned long long filter;  // D8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d6810_world) == 0xE0, "Struct_1410d6810_world layout");
-}
-
-namespace {
-// Struct_1410d6810_b0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d6810_b0 {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d6810_b0) == 0x21, "Struct_1410d6810_b0 layout");
-}
-
-namespace {
-// Struct_1410d6810_b1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d6810_b1 {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d6810_b1) == 0x21, "Struct_1410d6810_b1 layout");
-}
-
-namespace {
-// Struct_1410d6810_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d6810_cur {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d6810_cur) == 0x18, "Struct_1410d6810_cur layout");
-}
-
-namespace {
-// Struct_1410d6810_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d6810_cur2 {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d6810_cur2) == 0x18, "Struct_1410d6810_cur2 layout");
-}
-
-namespace {
-// Struct_1410d6810_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d6810_other {
-    unsigned char _pad_0[0x130];
-    unsigned long long island;  // 130  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d6810_other) == 0x138, "Struct_1410d6810_other layout");
-}
-
-namespace {
 // Struct_1410d6810_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d6810_a2 {
     unsigned long long unk00;  // 00
@@ -136,58 +71,12 @@ static_assert(sizeof(Struct_1410d6810_a3) == 0x10, "Struct_1410d6810_a3 layout")
 }
 
 namespace {
-// Struct_1410d6810_island: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410d6810_island {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x110];         // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned long long island;          // 130  src: GUESS (medium)
-    unsigned char _pad_138[0x28];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-    unsigned char _pad_161[0x6B];
-    float unk1CC;  // 1CC
-};
-static_assert(sizeof(Struct_1410d6810_island) == 0x1D0, "Struct_1410d6810_island layout");
-}
-
-namespace {
-// Struct_1410d6810_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410d6810_list {
-    unsigned long long entries;           // 00  src: GUESS (medium)
-    int count;                          // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1410d6810_list) == 0x10, "Struct_1410d6810_list layout");
-}
-
-namespace {
 // Struct_1410d6810_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d6810_slot {
     unsigned long long entry;           // 00  src: GUESS (medium)
     unsigned long long island;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d6810_slot) == 0x10, "Struct_1410d6810_slot layout");
-}
-
-namespace {
-// Struct_1410d6810_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410d6810_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d6810_tls) == 0x20, "Struct_1410d6810_tls layout");
-}
-
-namespace {
-// Struct_1410d6810_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410d6810_tls2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d6810_tls2) == 0x20, "Struct_1410d6810_tls2 layout");
 }
 
 namespace {
@@ -237,13 +126,13 @@ extern "C" char* hkpLinkedCollidable_GetCollisionEntriesAddress_03970(char* a); 
 extern "C" unsigned long long* hkAgentNnMachine_ProcessAgent(__m128* a1, __int64 a2, __int64 a3, __int64 a4);  // 140c05d80
 
 extern "C" void sub_1410d6810(hkpContinuousSimulation* sim /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */, Struct_1410d6810_a3* map /* src: GUESS (medium) */) {
-    Struct_1410d6810_tls* tls = (Struct_1410d6810_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d6810_cur* cur = (Struct_1410d6810_cur*)tls->writeCursor;
-    if ((uint64_t)cur < tls->bufferEnd) {
-        cur->timerName = "TtRecollide PSI";
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((uint64_t)cur < ((unsigned long long)tls->capacityMinusPadding)) {
+        cur->name = "TtRecollide PSI";
         uint64_t tsc = __rdtsc();
-        cur->tsc = tsc;
-        tls->writeCursor = (uint64_t)&cur->nextRecord;
+        cur->timeStamp = tsc;
+        tls->end = (char *)(uint64_t)&cur->next;
     }
 
     int idx = 0;
@@ -273,28 +162,28 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* sim /* src: GUESS (medium
     int curIdx = idx;
     if (idx <= (int32_t)hashMod) {
         do {
-            Struct_1410d6810_island* island = (Struct_1410d6810_island*)((Struct_1410d6810_unk00_el*)map->slots)[curIdx].entity;
-            Struct_1410d6810_list* list = (Struct_1410d6810_list*)hkpLinkedCollidable_GetCollisionEntriesAddress_03970((char*)&island->collidable);
-            int64_t count = list->count;
+            hkpEntity* island = (hkpEntity*)((Struct_1410d6810_unk00_el*)map->slots)[curIdx].entity;
+            clib::hkArray* list = (clib::hkArray*)hkpLinkedCollidable_GetCollisionEntriesAddress_03970((char*)&island->collidable);
+            int64_t count = list->size;
             if (count > 0) {
                 int64_t offset = 0;
                 do {
-                    Struct_1410d6810_entry* entry = (Struct_1410d6810_entry*)*(uint64_t*)(offset + list->entries);
+                    hkpAgentNnEntry* entry = (hkpAgentNnEntry*)*(uint64_t*)(offset + (unsigned long long)list->data);
                     if (!hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&visited, (uint64_t)entry, 0)) {
-                        int64_t typeOff = (int64_t)entry->collisionQualityIndex << 6;
-                        Struct_1410d6810_world* world = (Struct_1410d6810_world*)sim->world;
-                        bool zeroTime = (island->unk1CC == 0.0f);
-                        uint64_t filter = world->filter;
+                        int64_t typeOff = (int64_t)(*(signed char*)&entry->collisionQualityIndex) << 6;
+                        hkpWorld* world = sim->world;
+                        bool zeroTime = (island->motion.motionState.sweptTransform.centerOfMass1.w == 0.0f);
+                        uint64_t filter = (*(unsigned long long*)&world->collisionDispatcher);
                         if (*(uint32_t*)&((Struct_1410d6810_typeOff*)((char*)typeOff + filter))->createPredictiveAgents == 0 ||
                             (*(uint8_t*)&((Struct_1410d6810_typeOff*)((char*)typeOff + filter))->useSimpleToi != 0 && zeroTime)) {
-                            uint64_t val = island->island;
-                            if (island->motionType == 5) {
-                                Struct_1410d6810_b0* b0 = (Struct_1410d6810_b0*)entry->collidableB;
-                                Struct_1410d6810_b1* b1 = (Struct_1410d6810_b1*)entry->collidableA;
+                            uint64_t val = (unsigned long long)island->simulationIsland;
+                            if (island->motion.type == 5) {
+                                hkpLinkedCollidable* b0 = (hkpLinkedCollidable*)(*(unsigned long long*)&entry->collidable[1]);
+                                hkpLinkedCollidable* b1 = (hkpLinkedCollidable*)(*(unsigned long long*)&entry->collidable[0]);
                                 uint64_t i0 = (uint64_t)b0 + (int8_t)b0->ownerOffset;
                                 uint64_t i1 = (uint64_t)b1 + (int8_t)b1->ownerOffset;
-                                Struct_1410d6810_other* other = (Struct_1410d6810_other*)((i0 ^ i1) ^ (uint64_t)island);
-                                val = other->island;
+                                hkpEntity* other = (hkpEntity*)((i0 ^ i1) ^ (uint64_t)island);
+                                val = (unsigned long long)other->simulationIsland;
                             }
                             hkMapBase_insert_a6a60(&visited, hkContainerHeapAllocator_s_alloc, (uint64_t)entry, 1);
                             int sz = todo.size;
@@ -336,7 +225,7 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* sim /* src: GUESS (medium
     if (todo.size > 0) {
         int64_t off = 0;
         do {
-            Struct_1410d6810_entry* entry = (Struct_1410d6810_entry*)*(uint64_t*)((char*)todo.data + off);
+            hkpAgentNnEntry* entry = (hkpAgentNnEntry*)*(uint64_t*)((char*)todo.data + off);
             CdBodyPairBuffer buf;
             buf.unk08 = *(uint64_t*)&((Struct_1410d6810_data*)((char*)todo.data + off))->island;
             uint64_t base = (unsigned long long)input->dispatcher;
@@ -345,17 +234,17 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* sim /* src: GUESS (medium
             buf.unk3030 = 0x7F7FFFEE;
             *(unsigned long long*)&input->collisionQualityInfo = base + 0x2790;
             buf.unk3090 = 0;
-            int64_t typeOff = (int64_t)entry->collisionQualityIndex << 6;
+            int64_t typeOff = (int64_t)(*(signed char*)&entry->collisionQualityIndex) << 6;
             input->createPredictiveAgents = *(uint32_t*)&((Struct_1410d6810_typeOff_b*)((char*)typeOff + base))->createPredictiveAgents;
-            hkAgentNnMachine_ProcessAgent((__m128*)entry, (__int64)input, (__int64)&buf, entry->agent);
+            hkAgentNnMachine_ProcessAgent((__m128*)entry, (__int64)input, (__int64)&buf, (*(long long*)&entry->contactMgr));
             if (hkOutOfMemoryState == 1)
                 break;
             if (buf.cur != buf.storage) {
-                uint64_t agent = entry->agent;
+                uint64_t agent = (*(long long*)&entry->contactMgr);
                 (*(void(__fastcall**)(uint64_t, uint64_t, uint64_t, __int64, CdBodyPairBuffer*))(*(uint64_t*)agent + 0x30))(
                     agent,
-                    entry->collidableA,
-                    entry->collidableB,
+                    (*(unsigned long long*)&entry->collidable[0]),
+                    (*(unsigned long long*)&entry->collidable[1]),
                     (__int64)input,
                     &buf);
             }
@@ -372,13 +261,13 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* sim /* src: GUESS (medium
             hkpWorld_executePendingBodyOperations((char*)world);
     }
 
-    Struct_1410d6810_tls2* tls2 = (Struct_1410d6810_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d6810_cur2* cur2 = (Struct_1410d6810_cur2*)tls2->writeCursor;
-    if ((uint64_t)cur2 < tls2->bufferEnd) {
-        cur2->timerName = str_Et;
+    hkMonitorStream* tls2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur2 = (hkMonitorStream__TimerCommand*)tls2->end;
+    if ((uint64_t)cur2 < ((unsigned long long)tls2->capacityMinusPadding)) {
+        cur2->name = (const char *)str_Et;
         uint64_t tsc = __rdtsc();
-        cur2->tsc = tsc;
-        tls2->writeCursor = (uint64_t)&cur2->nextRecord;
+        cur2->timeStamp = tsc;
+        tls2->end = (char *)(uint64_t)&cur2->next;
     }
 
     int cap = todo.capacityAndFlags;

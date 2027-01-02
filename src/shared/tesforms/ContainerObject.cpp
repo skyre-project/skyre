@@ -115,7 +115,7 @@ char ContainerObject::Copy(void* apCopy__p) {
                 char* subObj = (char*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
                 if (subObj)
                     subObj = ContainerItemExtra_ctor(subObj);
-                dst->itemExtra = subObj;
+                dst->itemExtra = (ContainerItemExtra*)subObj;
                 ContainerItemExtra_Copy(subObj, apCopy->itemExtra);
             }
         }

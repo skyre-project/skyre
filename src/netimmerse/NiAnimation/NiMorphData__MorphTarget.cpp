@@ -2,6 +2,7 @@
 // Layout: types/NiMorphData__MorphTarget.h
 #include "ni_stream_binary.h"
 #include "types/NiMorphData__MorphTarget.h"
+#include "types/NiPoint3.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
@@ -15,18 +16,7 @@
 // Opaque_140f81930_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f81930_buffer;
 extern "C" void BSFixedString_Release(void* str);
-// Opaque_140f819c0_newValue: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f819c0_newValue;
 struct MemoryManager;
-namespace {
-// Struct_140f81a50_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f81a50_base {
-    unsigned char _pad_0[0x8];
-    unsigned char z[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140f81a50_base) == 0x10, "Struct_140f81a50_base layout");
-}
-
 // sub_140f81930  name: NiMorphData::MorphTarget::~MorphTarget  // src: FO4_PDB (order: between 140f81850 and 140f819c0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 102, here 124)
 // sub_140f81930: once-init + mm-call on *a1, refcount release of a1+0x18, tail-call sub_140eb1100(a1+8).
 long long NiMorphData__MorphTarget::Destruct_140f81930() {
@@ -46,10 +36,10 @@ long long NiMorphData__MorphTarget::Destruct_140f81930() {
 void NiMorphData__MorphTarget::ReplaceTargetVerts(void* newValue__p) {
     SKD_FN(140f819c0);
     NiMorphData__MorphTarget* slot /* src: GUESS (medium) */ = this;
-    Opaque_140f819c0_newValue* newValue /* src: GUESS (medium) */ = (Opaque_140f819c0_newValue*)newValue__p;
-    Opaque_140f819c0_newValue* oldValue = (Opaque_140f819c0_newValue*)slot->targetVerts;  // src: GUESS (high)
+    NiPoint3* newValue /* src: GUESS (medium) */ = (NiPoint3*)newValue__p;
+    NiPoint3* oldValue = slot->targetVerts;  // src: GUESS (high)
     MemoryManager::Instance().Deallocate(oldValue, 0);
-    slot->targetVerts = (NiPoint3*)newValue;
+    slot->targetVerts = newValue;
 }
 
 // sub_140f81a50  name: NiMorphData::MorphTarget::LoadBinary  // src: FO4_PDB (order: between 140f819c0 and 140f81fb0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 170, here 233)
@@ -61,7 +51,7 @@ void NiMorphData__MorphTarget::LoadBinary(NiStream* owner /* src: GUESS (low) */
     u64 hi;
     unsigned long long lo = _umul128(12ULL, recordCount, &hi);
     u64 byteSize = hi ? ~0ULL : lo;  // saturate on overflow
-    Struct_140f81a50_base* base = (Struct_140f81a50_base*)MemoryManager::Instance().Allocate(byteSize, 0, false);
+    NiPoint3* base = (NiPoint3*)MemoryManager::Instance().Allocate(byteSize, 0, false);
     char* records = (char*)base;  // src: GUESS (medium)
     if (base) {
         if (recordCount) {

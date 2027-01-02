@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/std__Ref_count_base.h"
 
 namespace {
 
@@ -15,16 +16,10 @@ struct OwnedPointer {
 static_assert(sizeof(OwnedPointer) == 0x10, "OwnedPointer layout");
 
 // control block of the std::shared_ptr that sub_141305a60 hands out; src: SHAPE
-struct Struct_1413aa050_control {
-    void** vtbl;                        // 00
-    volatile long uses;                 // 08
-    volatile long weaks;                // 0C
-};
-static_assert(sizeof(Struct_1413aa050_control) == 0x10, "Struct_1413aa050_control layout");
 
 struct Struct_1413aa050_shared {
     void* object;                       // 00
-    Struct_1413aa050_control* control;  // 08
+    std__Ref_count_base* control;  // 08
 };
 static_assert(sizeof(Struct_1413aa050_shared) == 0x10, "Struct_1413aa050_shared layout");
 
@@ -126,13 +121,13 @@ namespace {
 typedef void (*VoidFn)(void*);
 typedef bool (*BoolFn)(void*);
 
-__forceinline void ReleaseShared(Struct_1413aa050_control* control) {
+__forceinline void ReleaseShared(std__Ref_count_base* control) {
     if (!control)
         return;
-    if (_InterlockedExchangeAdd(&control->uses, -1) == 1) {
-        ((VoidFn)control->vtbl[0])(control);
-        if (_InterlockedExchangeAdd(&control->weaks, -1) == 1)
-            ((VoidFn)control->vtbl[1])(control);
+    if (_InterlockedExchangeAdd((long*)&control->useCount, -1) == 1) {
+        ((VoidFn)((void **)control->vtbl)[0])(control);
+        if (_InterlockedExchangeAdd((long*)&control->weakCount, -1) == 1)
+            ((VoidFn)((void **)control->vtbl)[1])(control);
     }
 }
 

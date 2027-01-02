@@ -1,17 +1,9 @@
 // name: BSTArray<NiPointer<CombatInventoryItem>,BSTArrayHeapAllocator>::Insert  // src: FO4_PDB (order: between 14082b9b0 and 14082c000; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 126, here 132)
 // sub_14082be50: BSTArray-style insert at index a2 of *a3 (AddRef'd) into array at a1, growing via sub_140ce0ab0.
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14082be50_item: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14082be50_item {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14082be50_item) == 0x10, "Struct_14082be50_item layout");
-}
 
 namespace {
 // Struct_14082be50_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -49,7 +41,7 @@ extern "C" __int64 sub_14082be50(clib::BSTArray<void>* array /* src: GUESS (medi
         slot->item = src->item;
         Opaque_14082be50_item* item = (Opaque_14082be50_item*)src->item;  // src: GUESS (medium) (element pointer)
         if (item)
-            _InterlockedIncrement((volatile long*)((Struct_14082be50_item*)item)->refCount);  // AddRef
+            _InterlockedIncrement((volatile long*)&((CountedObject*)item)->refCount);  // AddRef
         slot->item = item;
     }
     return result;

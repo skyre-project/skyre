@@ -1,6 +1,7 @@
 // name: CombatData::Load  // src: GUESS (confidence: medium) (reads a tagged object from the stream into slot 7, resolves and swaps refcounted pointers, then tail)
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
 #include <intrin.h>
@@ -8,36 +9,6 @@
 #include <windows.h>
 struct BGSLoadGameBuffer;
 struct PathingStreamLoadGame;
-
-namespace {
-// Struct_14089e220_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14089e220_newRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14089e220_newRef) == 0x10, "Struct_14089e220_newRef layout");
-}
-
-namespace {
-// Struct_14089e220_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14089e220_oldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14089e220_oldRef) == 0x10, "Struct_14089e220_oldRef layout");
-}
-
-namespace {
-// Struct_14089e220_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14089e220_resolved {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14089e220_resolved) == 0x10, "Struct_14089e220_resolved layout");
-}
 
 namespace {
 // Struct_14089e220_slots: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -65,19 +36,19 @@ struct Holder {
 
 // sub_14085d210 is ReplaceRefCountedPtrAt20 (known name, comment only).
 extern "C" void* sub_14089e220(Struct_14089e220_slots* slots /* src: GUESS (medium) */, BGSLoadGameBuffer* source /* src: GUESS (medium) */) {
-    Struct_14089e220_newRef* newRef;  // src: GUESS (medium)
-    Struct_14089e220_oldRef* oldRef;  // src: GUESS (medium)
+    CountedObject* newRef;  // src: GUESS (medium)
+    CountedObject* oldRef;  // src: GUESS (medium)
     CombatProjectileAimController* newFx;  // src: GUESS (medium)
     NiRefObject* oldFx;  // src: GUESS (medium)
     {
         Holder h((char*)source);
-        Struct_14089e220_resolved* resolved = 0;  // src: GUESS (low)
+        CountedObject* resolved = 0;  // src: GUESS (low)
         // Virtual slot 0x68 of the holder's object resolves the ref; the result is owned here.
         (*(void (**)(void*, char**))(*(char**)h.d + 0x68))(h.d, (char**)&resolved);
-        newRef = (Struct_14089e220_newRef*)resolved;
+        newRef = resolved;
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->refCount);
-        oldRef = (Struct_14089e220_oldRef*)slots->ref;
+        oldRef = (CountedObject*)slots->ref;
         if ((char*)newRef != (char*)oldRef) {
             if (newRef)
                 _InterlockedIncrement((volatile long*)&newRef->refCount);

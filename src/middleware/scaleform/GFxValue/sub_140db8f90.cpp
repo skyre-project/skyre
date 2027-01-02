@@ -2,21 +2,12 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140db8f90: Scaleform GFx: resolve a display object's child list for obj a2 (type-7 container) and invoke the visitor a4 on each child's resolved value.
 #include "types/GRefCountBaseGC_323.h"
+#include "types/GFxASCharacter.h"
+#include "types/GASArrayObject.h"
 #include "types/GASString.h"
 #include "types/GASObjectInterface.h"
 #include "types/GASEnvironment.h"
 #include "types/GASGlobalContext.h"
-
-namespace {
-// Struct_140db8f90_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140db8f90_v11 {
-    unsigned char _pad_0[0x70];
-    long long elements;                    // 70  src: GUESS (medium)
-    unsigned int elementCount;                 // 78  src: GUESS (medium)
-    unsigned char _pad_7C[0x4];
-};
-static_assert(sizeof(Struct_140db8f90_v11) == 0x80, "Struct_140db8f90_v11 layout");
-}
 
 namespace {
 // Struct_140db8f90_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -27,28 +18,6 @@ struct Struct_140db8f90_v17 {
 static_assert(sizeof(Struct_140db8f90_v17) == 0x14, "Struct_140db8f90_v17 layout");
 }
 
-namespace {
-// Struct_140db8f90_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140db8f90_v18 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140db8f90_v18) == 0xC, "Struct_140db8f90_v18 layout");
-}
-
-namespace {
-// Struct_140db8f90_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140db8f90_v9 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0xC];
-    long long objectInterface;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x50];
-    int elementCount;  // 78  src: GUESS (medium)
-    unsigned char _pad_7C[0x4];
-};
-static_assert(sizeof(Struct_140db8f90_v9) == 0x80, "Struct_140db8f90_v9 layout");
-}
 extern "C" long long GASValue_ToObject(void* var, void* movie);  // 140d0e3b0
 extern "C" long long GASArrayObject_ctor_6aaf0(long long mem, void* movie);  // 140d6aaf0
 extern "C" void GASArrayObject_MakeDeepCopyFrom(long long self, long long heap, long long src);  // 140d6cab0
@@ -87,31 +56,31 @@ extern "C" char sub_140db8f90(GASEnvironment* environment, GASEnvironment* pthis
     var.b[0] = 0;
     long long ctx = *(int64_t*)&environment->StringContext_pContext;
     if ((*(unsigned char (**)(long long*, void*, long long, void*))((long long)pthis->__vftable + 0x58))((long long*)pthis, &environment->StringContext_pContext, ctx + 0x298, &var)) {
-        Struct_140db8f90_v9* foundListeners = (Struct_140db8f90_v9*)GASValue_ToObject(&var, environment);
-        Struct_140db8f90_v9* listenerArray = foundListeners;
+        GASArrayObject* foundListeners = (GASArrayObject*)GASValue_ToObject(&var, environment);
+        GASArrayObject* listenerArray = foundListeners;
         if (foundListeners) {
-            if ((*(unsigned (**)(long long))(foundListeners->objectInterface + 0x10))((long long)&foundListeners->objectInterface) == 7) {
+            if ((*(unsigned (**)(long long))((long long)foundListeners->unk20 + 0x10))((long long)&foundListeners->unk20) == 7) {
                 listenerArray->refCount = (listenerArray->refCount + 1) & 0x8FFFFFFF;
-                if (listenerArray->elementCount > 0) {
+                if ((*(int*)&listenerArray->elementCount) > 0) {
                     long long heap = *(long long*)&((GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext))->pHeap;
                     long long mem = (*(long long (**)(long long, long long, long long))(*(long long*)heap + 0x50))(heap, 0x98, 0);
-                    Struct_140db8f90_v11* object = (Struct_140db8f90_v11*)(mem ? GASArrayObject_ctor_6aaf0(mem, environment) : 0);
+                    GASArrayObject* object = (GASArrayObject*)(mem ? GASArrayObject_ctor_6aaf0(mem, environment) : 0);
                     GASArrayObject_MakeDeepCopyFrom((long long)object, *(long long*)&((GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext))->pHeap, (long long)listenerArray);
                     unsigned index = 0;
-                    if (object->elementCount) {
-                        unsigned unk78 = object->elementCount;
+                    if ((*(unsigned int*)&object->elementCount)) {
+                        unsigned unk78 = (*(unsigned int*)&object->elementCount);
                         do {
-                            long long arr = object->elements;
+                            long long arr = (long long)object->elements;
                             char* listenerSlot = ((char**)arr)[(int)index];
                             if (listenerSlot) {
                                 long long* listenerInterface = (long long*)GASValue_ToObjectInterface((long long)listenerSlot, environment);
                                 if (listenerInterface) {
                                     Struct_140db8f90_v17* listenerFunction = 0;
-                                    Struct_140db8f90_v18* listenerCharacter = 0;
+                                    GFxASCharacter* listenerCharacter = 0;
                                     if (*listenerSlot == 7) {
-                                        listenerCharacter = (Struct_140db8f90_v18*)GASValue_ToASCharacter((long long)listenerSlot, environment);
+                                        listenerCharacter = (GFxASCharacter*)GASValue_ToASCharacter((long long)listenerSlot, environment);
                                         if (listenerCharacter)
-                                            ++listenerCharacter->refCount;
+                                            ++listenerCharacter->RefCount;
                                     } else {
                                         listenerFunction = (Struct_140db8f90_v17*)GASValue_ToObject(listenerSlot, environment);
                                         if (listenerFunction)

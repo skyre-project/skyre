@@ -24,16 +24,6 @@ struct Struct_1407636f0_packagePtr {
 static_assert(sizeof(Struct_1407636f0_packagePtr) == 0x138, "Struct_1407636f0_packagePtr layout");
 }
 
-namespace {
-// Struct_1407636f0_subRefPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407636f0_subRefPtr {
-    unsigned char _pad_0[0xC8];
-    unsigned int lifeState;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-};
-static_assert(sizeof(Struct_1407636f0_subRefPtr) == 0xD0, "Struct_1407636f0_subRefPtr layout");
-}
-
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
@@ -160,9 +150,9 @@ extern "C" void sub_1407636f0(float deltaTime /* src: GUESS (medium) */) {
         unsigned int subHandle = mainRefPtr->currentCombatTarget;  // src: GUESS (medium)
         RefGuard subRef;
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&subHandle, &subRef.p);
-        Struct_1407636f0_subRefPtr* subRefPtr = (Struct_1407636f0_subRefPtr*)subRef.p;  // src: GUESS (medium)
+        Actor* subRefPtr = (Actor*)subRef.p;  // src: GUESS (medium)
         if (subRefPtr) {
-            unsigned int subFlags = subRefPtr->lifeState & 0x1C0000;  // src: GUESS (medium)
+            unsigned int subFlags = subRefPtr->actorState1.lifeState & 0x1C0000;  // src: GUESS (medium)
             if (subFlags != 0 && subFlags != 0x140000) {
                 sub_140763610();
             }

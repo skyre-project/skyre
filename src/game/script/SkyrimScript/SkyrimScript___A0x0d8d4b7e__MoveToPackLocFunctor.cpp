@@ -2,6 +2,7 @@
 // Layout: types/SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor.h
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/Actor.h"
 #include "types/SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor.h"
 #include <windows.h>
@@ -11,35 +12,6 @@
 #include "types/BSMemStorage.h"
 #include "types/TESForm.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140a01580_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a01580_newPtr {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a01580_newPtr) == 0xC, "Struct_140a01580_newPtr layout");
-}
-
-namespace {
-// Struct_140a01580_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a01580_oldPtr {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a01580_oldPtr) == 0x10, "Struct_140a01580_oldPtr layout");
-}
-
-namespace {
-// Struct_140a093c0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a093c0_holder {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a093c0_holder) == 0x10, "Struct_140a093c0_holder layout");
-}
 
 // Opaque_140a01410_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a01410_src;
@@ -139,8 +111,8 @@ unsigned int SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor::UpdateFormAndRefP
         }
     }
     // swap the refcounted pointer at +0x18 for the global's current value
-    Struct_140a01580_oldPtr* oldPtr = (Struct_140a01580_oldPtr*)*(char**)&self->inGameFormFlags;  // src: GUESS (medium)
-    Struct_140a01580_newPtr* newPtr = (Struct_140a01580_newPtr*)*(char**)(*(char**)GameVM_pInstance + 0x210);  // src: GUESS (medium)
+    CountedObject* oldPtr = (CountedObject*)*(char**)&self->inGameFormFlags;  // src: GUESS (medium)
+    CountedObject* newPtr = (CountedObject*)*(char**)(*(char**)GameVM_pInstance + 0x210);  // src: GUESS (medium)
     if ((char*)newPtr != (char*)oldPtr) {
         if (newPtr)
             _InterlockedIncrement((volatile long*)&newPtr->refCount);
@@ -155,7 +127,7 @@ unsigned int SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor::UpdateFormAndRefP
 // Release refcounted member at +0x18, run sub_1409b2650 on this, optionally call sub_1415a743c(this, 0x20); returns this.
 SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor* SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor::Destruct_140a093c0(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140a093c0);
-    Struct_140a093c0_holder* holder = (Struct_140a093c0_holder*)this->vm;  // src: GUESS (medium) refcounted member at +0x18
+    CountedObject* holder = (CountedObject*)this->vm;  // src: GUESS (medium) refcounted member at +0x18
     // Drop one reference; release through the object's slot 0 when the count hits 1.
     if (holder && _InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) == 1)
         ((PolymorphicObject*)holder)->DeletingDtor(1);

@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // TtRayCastFSP TLS timestamp-marker wrapper around a vfunc+0xC8 dispatch.
 #include "types/hkpWorldRayCaster.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -26,50 +28,6 @@ struct Struct_140c04e70_a3 {
 static_assert(sizeof(Struct_140c04e70_a3) == 0x28, "Struct_140c04e70_a3 layout");
 }
 
-namespace {
-// Struct_140c04e70_c: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c04e70_c {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c04e70_c) == 0x18, "Struct_140c04e70_c layout");
-}
-
-namespace {
-// Struct_140c04e70_v20: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c04e70_v20 {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c04e70_v20) == 0x20, "Struct_140c04e70_v20 layout");
-}
-
-namespace {
-// Struct_140c04e70_v21: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c04e70_v21 {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c04e70_v21) == 0x18, "Struct_140c04e70_v21 layout");
-}
-
-namespace {
-// Struct_140c04e70_vp: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c04e70_vp {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c04e70_vp) == 0x20, "Struct_140c04e70_vp layout");
-}
-
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" char str_141a0fec8[];
@@ -87,12 +45,12 @@ struct CallArgs {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c04e70(hkpWorldRayCaster* self, void** broadphase, __m128i* inputArray, int numRays, Struct_140c04e70_a5* filter, void* cache, void* collectorBase, int collectorStriding) {
-    Struct_140c04e70_vp* vp = (Struct_140c04e70_vp*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c04e70_c* c = (Struct_140c04e70_c*)vp->streamCursor;
-    if ((unsigned long long)c < vp->streamEnd) {
-        c->timerName = str_TtRayCastFSP;
+    hkMonitorStream* vp = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* c = (hkMonitorStream__TimerCommand*)vp->end;
+    if ((unsigned long long)c < ((unsigned long long)vp->capacityMinusPadding)) {
+        c->name = (const char *)str_TtRayCastFSP;
         c->timeStamp = __rdtsc();
-        vp->streamCursor = (unsigned long long)&c->nextCommand;
+        vp->end = (char *)(unsigned long long)&c->next;
     }
     char* unk20 = 0;
     *(void**)&self->input = inputArray;
@@ -111,14 +69,14 @@ extern "C" void* sub_140c04e70(hkpWorldRayCaster* self, void** broadphase, __m12
     args.a = numRays;
     (*(void (**)(void*, void*, void*, int))(*(char**)broadphase + 0xc8))(broadphase, &args, self, 0);
     void* result = TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c04e70_v20* savedResult = (Struct_140c04e70_v20*)result;
-    Struct_140c04e70_v21* unk08 = (Struct_140c04e70_v21*)savedResult->streamCursor;
-    if ((unsigned long long)unk08 < savedResult->streamEnd) {
-        unk08->timerName = str_Et;
+    hkMonitorStream* savedResult = (hkMonitorStream*)result;
+    hkMonitorStream__TimerCommand* unk08 = (hkMonitorStream__TimerCommand*)savedResult->end;
+    if ((unsigned long long)unk08 < ((unsigned long long)savedResult->capacityMinusPadding)) {
+        unk08->name = (const char *)str_Et;
         unsigned long long r = __rdtsc();
         unk08->timeStamp = r;
         result = (void*)r;
-        savedResult->streamCursor = (unsigned long long)&unk08->nextCommand;
+        savedResult->end = (char *)(unsigned long long)&unk08->next;
     }
     return result;
 }

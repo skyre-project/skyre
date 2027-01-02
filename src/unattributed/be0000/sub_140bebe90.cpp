@@ -4,17 +4,10 @@
 // new owner; if the owner was cleared, destruct all array elements.
 #include "polymorphic_object.h"
 #include "types/BShkbAnimationGraph.h"
+#include "engine_views.h"
 #include "tag_ref28_spin_release.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140bebe90_ownerSrc: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140bebe90_ownerSrc {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140bebe90_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -90,7 +83,7 @@ extern "C" void sub_140bebe90(Struct_140bebe90_self* self, s64* ownerSrc /* src:
     long long oldOwner = (long long)self->animationGraph;  // src: GUESS (medium)
     long long newOwner = *ownerSrc;  // src: GUESS (medium)
     if (newOwner != oldOwner) {
-        if (newOwner) _InterlockedIncrement((volatile long*)&((Struct_140bebe90_ownerSrc*)newOwner)->refCount[0]);
+        if (newOwner) _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)newOwner)->refCount)[0]);
         *(long long*)&self->animationGraph = newOwner;
         if (oldOwner && _InterlockedExchangeAdd((volatile long*)&((BShkbAnimationGraph*)oldOwner)->_refCount, -1) == 1)
             ((PolymorphicObject*)oldOwner)->DeletingDtor(1);

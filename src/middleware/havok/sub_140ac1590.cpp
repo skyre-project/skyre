@@ -1,6 +1,7 @@
 // name: hkScanReportUtil::findAllDerivedTypes  // src: HAVOK_SDK (matching code by its callees and constants)
 // sub_140ac1590: count via vslot 0x38, fill temp array, call sub_140ac13e0 on flagged entries, free array via global vslot 0x20.
 #include "types/hkMemoryAllocator.h"
+#include "types/hkTrackerTypeTreeCache.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -16,10 +17,9 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" __int64* hkScanReportUtil_findDerivedTypes(void* self, __int64* obj, void* typeCache, void* typeIndexMap);  // 140ac13e0
 extern "C" char DAT_1420bce08[];
 
-struct Opaque_140ac1590_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ac1590_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64* sub_140ac1590(void* memoryTracker /* src: GUESS (medium) */, Opaque_140ac1590_a2* typeCache /* src: GUESS (medium) */, Opaque_140ac1590_a3* typeIndexMap /* src: GUESS (medium) */) {
+extern "C" __int64* sub_140ac1590(void* memoryTracker /* src: GUESS (medium) */, hkTrackerTypeTreeCache* typeCache /* src: GUESS (medium) */, Opaque_140ac1590_a3* typeIndexMap /* src: GUESS (medium) */) {
     struct Arr {
         __int64* p;
         int n;

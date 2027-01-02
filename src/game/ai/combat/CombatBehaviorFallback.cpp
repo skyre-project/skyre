@@ -1,6 +1,8 @@
 // CombatBehaviorFallback: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFallback.h
 #include "types/CombatBehaviorFallback.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorController.h"
 #include "types/NiRefObject.h"
 #include "types/CombatController.h"
 #include "types/_nested.h"
@@ -19,14 +21,6 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/CombatInventory.h"
 namespace {
-// Struct_140883b10_unk158_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140883b10_unk158_2 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140883b10_unk158_2) == 0x28, "Struct_140883b10_unk158_2 layout");
-}
-namespace {
 // Struct_140883b10_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140883b10_unk158 {
     unsigned char _pad_0[0x20];
@@ -34,31 +28,7 @@ struct Struct_140883b10_unk158 {
 };
 static_assert(sizeof(Struct_140883b10_unk158) == 0x28, "Struct_140883b10_unk158 layout");
 }
-namespace {
-// Struct_140883b10_cur_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140883b10_cur_ctx {
-    unsigned char _pad_0[0x158];
-    char* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140883b10_cur_ctx) == 0x160, "Struct_140883b10_cur_ctx layout");
-}
 // CombatInventory in sub_140883b10: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_140883b10_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140883b10_ctx {
-    unsigned char _pad_0[0x158];
-    Struct_140883b10_unk158* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140883b10_ctx) == 0x160, "Struct_140883b10_ctx layout");
-}
-namespace {
-// Struct_140883b10_tls_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140883b10_tls_base {
-    unsigned char _pad_0[0x6A0];
-    void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_140883b10_tls_base) == 0x6A8, "Struct_140883b10_tls_base layout");
-}
 extern "C" unsigned _tls_index;
 extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" float DAT_1418e0cd4;
@@ -104,22 +74,6 @@ struct RefGuard {
 };
 }
 namespace {
-// Struct_140883e30_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140883e30_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140883e30_unk158) == 0x28, "Struct_140883e30_unk158 layout");
-}
-namespace {
-// Struct_140883e30_thread_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140883e30_thread_ctx {
-    unsigned char _pad_0[0x158];
-    char* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140883e30_thread_ctx) == 0x160, "Struct_140883e30_thread_ctx layout");
-}
-namespace {
 struct Struct_140883e30_sub;
 }
 namespace {
@@ -147,14 +101,6 @@ struct Struct_140883e30_thread_ctx2_unk158 {
 static_assert(sizeof(Struct_140883e30_thread_ctx2_unk158) == 0x28, "Struct_140883e30_thread_ctx2_unk158 layout");
 }
 namespace {
-// Struct_140883e30_thread_ctx2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140883e30_thread_ctx2 {
-    unsigned char _pad_0[0x158];
-    Struct_140883e30_thread_ctx2_unk158* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140883e30_thread_ctx2) == 0x160, "Struct_140883e30_thread_ctx2 layout");
-}
-namespace {
 // Struct_140883e30_handle_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140883e30_handle_mgr {
     unsigned char _pad_0[0x28];
@@ -177,14 +123,6 @@ struct Struct_140883e30_handle_mgr2 {
     void* cachedTarget;  // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140883e30_handle_mgr2) == 0xE0, "Struct_140883e30_handle_mgr2 layout");
-}
-namespace {
-// Struct_140883e30_tls_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140883e30_tls_base {
-    unsigned char _pad_0[0x6A0];
-    void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_140883e30_tls_base) == 0x6A8, "Struct_140883e30_tls_base layout");
 }
 extern "C" float DAT_1418121c8;
 extern "C" float DAT_141b5be2c;
@@ -275,9 +213,9 @@ extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream /* src: GUESS (mediu
 void CombatBehaviorFallback::Enter() {
     SKD_FN(140883b10);
     clib::BSTArray<void>* pathSlot = (clib::BSTArray<void>*)this;
-    Struct_140883b10_tls_base* tls_base = (Struct_140883b10_tls_base*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_140883b10_ctx* ctx = (Struct_140883b10_ctx*)tls_base->currentThread;
-    CombatController* proc = (ctx->behaviorController)->unk20;
+    ModuleTlsBlock* tls_base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
+    CombatBehaviorThread* ctx = (CombatBehaviorThread*)tls_base->currentThread;
+    CombatController* proc = (((Struct_140883b10_unk158 *)ctx->controller))->unk20;
 
     HandlePair firstPair;
     Actor* actor1;
@@ -296,11 +234,11 @@ void CombatBehaviorFallback::Enter() {
     if (firstId != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstPair.handle, &firstGuard.ref);
         actor1 = (Actor*)firstGuard.ref;
-        ctx = (Struct_140883b10_ctx*)tls_base->currentThread;
+        ctx = (CombatBehaviorThread*)tls_base->currentThread;
     }
     firstGuard.ptr = (char*)actor1;
 
-    CombatController* proc2 = (ctx->behaviorController)->unk20;
+    CombatController* proc2 = (((Struct_140883b10_unk158 *)ctx->controller))->unk20;
     HandlePair secondPair;
     Actor* actor2;
     unsigned secondId;
@@ -336,8 +274,8 @@ void CombatBehaviorFallback::Enter() {
         diff[2] = dz;
 
         float dist = NiPoint3_Normalize_c2d40(diff);
-        Struct_140883b10_cur_ctx* cur_ctx = (Struct_140883b10_cur_ctx*)tls_base->currentThread;
-        CombatController* cur_proc = (CombatController*)((Struct_140883b10_unk158_2*)cur_ctx->behaviorController)->combatController;  // src: GUESS (confidence: low) (read off the code: cur_proc -> CombatController)
+        CombatBehaviorThread* cur_ctx = (CombatBehaviorThread*)tls_base->currentThread;
+        CombatController* cur_proc = (CombatController*)cur_ctx->controller->combatController;  // src: GUESS (confidence: low) (read off the code: cur_proc -> CombatController)
         float base_range = ((CombatInventory*)cur_proc->inventory)->optimalMinRange;
         float extra_range = CombatAIFormulas_CalcFallbackDistance((char*)actor1);
         float rem = (extra_range + base_range) - dist;
@@ -410,8 +348,8 @@ void CombatBehaviorFallback::Update() {
             }
         }
 
-        Struct_140883e30_thread_ctx2* thread_ctx2 = (Struct_140883e30_thread_ctx2*)get_tls_6a0();  // src: GUESS (medium)
-        Struct_140883e30_handle_mgr* handle_mgr = (Struct_140883e30_handle_mgr*)thread_ctx2->behaviorController->unk20;  // src: GUESS (medium)
+        CombatBehaviorThread* thread_ctx2 = (CombatBehaviorThread*)get_tls_6a0();  // src: GUESS (medium)
+        Struct_140883e30_handle_mgr* handle_mgr = (Struct_140883e30_handle_mgr*)((Struct_140883e30_thread_ctx2_unk158 *)thread_ctx2->controller)->unk20;  // src: GUESS (medium)
         char* ptr = nullptr;  // src: GUESS (low)
         unsigned int h = 0;  // src: GUESS (low)
         if (handle_mgr->cacheCount) {
@@ -443,9 +381,9 @@ void CombatBehaviorFallback::Update() {
 
     TempBuffer buf;
     if ((uint8_t)CombatPath_GetPathDestination(self->path, buf.data)) {
-        Struct_140883e30_tls_base* tls_base = (Struct_140883e30_tls_base*)((char**)__readgsqword(0x58))[(*(unsigned int*)&_tls_index)];
-        Struct_140883e30_thread_ctx* thread_ctx = (Struct_140883e30_thread_ctx*)tls_base->currentThread;  // src: GUESS (low)
-        Struct_140883e30_handle_mgr* handle_mgr1 = (Struct_140883e30_handle_mgr*)((Struct_140883e30_unk158*)thread_ctx->behaviorController)->combatController;  // src: GUESS (medium)
+        ModuleTlsBlock* tls_base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(unsigned int*)&_tls_index)];
+        CombatBehaviorThread* thread_ctx = (CombatBehaviorThread*)tls_base->currentThread;  // src: GUESS (low)
+        Struct_140883e30_handle_mgr* handle_mgr1 = (Struct_140883e30_handle_mgr*)thread_ctx->controller->combatController;  // src: GUESS (medium)
 
         Character* ptr1 = nullptr;  // src: GUESS (low)
         unsigned int firstId = 0;  // src: GUESS (low)
@@ -463,11 +401,11 @@ void CombatBehaviorFallback::Update() {
         if (firstId) {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstPair.handle, &guard1.ref);
             ptr1 = (Character*)guard1.ref;
-            thread_ctx = (Struct_140883e30_thread_ctx*)tls_base->currentThread;
+            thread_ctx = (CombatBehaviorThread*)tls_base->currentThread;
         }
         guard1.ptr = (char*)ptr1;
 
-        Struct_140883e30_handle_mgr2* handle_mgr2 = (Struct_140883e30_handle_mgr2*)((Struct_140883e30_unk158*)thread_ctx->behaviorController)->combatController;  // src: GUESS (medium)
+        Struct_140883e30_handle_mgr2* handle_mgr2 = (Struct_140883e30_handle_mgr2*)thread_ctx->controller->combatController;  // src: GUESS (medium)
         TESObjectREFR* ptr2 = nullptr;  // src: GUESS (low) [retyped ptr2 -> TESObjectREFR: GUESS (confidence: medium), read off the code]
         unsigned int secondId = 0;  // src: GUESS (low)
         if (handle_mgr2->cacheCount) {
@@ -493,8 +431,8 @@ void CombatBehaviorFallback::Update() {
 
         float r = ptr1->GetBoundRadius() * kFloat_1p5;  // src: GUESS (low) bound radius
         if ((dx * dx + dy * dy + dz * dz) > (r * r)) {
-            Struct_140883e30_thread_ctx2* thread_ctx3 = (Struct_140883e30_thread_ctx2*)tls_base->currentThread;  // src: GUESS (medium)
-            Struct_140883e30_sub* sub = ((Struct_140883e30_unk20*)thread_ctx3->behaviorController->unk20)->inventory;  // src: GUESS (low)
+            CombatBehaviorThread* thread_ctx3 = (CombatBehaviorThread*)tls_base->currentThread;  // src: GUESS (medium)
+            Struct_140883e30_sub* sub = ((Struct_140883e30_unk20*)((Struct_140883e30_thread_ctx2_unk158 *)thread_ctx3->controller)->unk20)->inventory;  // src: GUESS (low)
             float thresh = sub->maxRange + fCombatFallbackDistanceMax;  // src: GUESS (low)
             float dist = CombatUtilities_CalculateAnticipatedDistanceSquared((char*)ptr1, (char*)ptr2, fCombatAnticipateTime);  // src: GUESS (low)
             if (dist > (thresh * thresh) ||

@@ -43,17 +43,6 @@ struct Struct_140383150_cur {
 static_assert(sizeof(Struct_140383150_cur) == 0x18, "Struct_140383150_cur layout");
 }
 
-namespace {
-// Struct_140383150_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140383150_table {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140383150_table) == 0x18, "Struct_140383150_table layout");
-}
-
 struct BGSSaveLoadManager;
 extern "C" BGSSaveLoadManager* DAT_143223e60;
 extern "C" void* DAT_1431dfb70;
@@ -77,11 +66,11 @@ struct StrGuard {
 };
 }
 
-extern "C" __int64 sub_140383150(Struct_140383150_table* table /* src: GUESS (medium) */) {
-    unsigned int count = table->count;  // src: GUESS (medium)
+extern "C" __int64 sub_140383150(clib::BSTArray<void>* table /* src: GUESS (medium) */) {
+    unsigned int count = table->size;  // src: GUESS (medium)
     if (!count)
         return 1;
-    Struct_140383150_first* first = (Struct_140383150_first*)table->entries;  // src: GUESS (medium)
+    Struct_140383150_first* first = (Struct_140383150_first*)table->data;  // src: GUESS (medium)
     char* entriesEnd = (char*)((Struct_140383150_first_el*)first)[count].unk00;  // src: GUESS (medium)
     if ((char*)first == entriesEnd)
         return 1;

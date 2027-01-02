@@ -9,15 +9,6 @@
 #include <intrin.h>
 
 namespace {
-// Struct_1410e11c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410e11c0_self {
-    unsigned char _pad_0[0x120];
-    int lastRowCount;  // 120  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410e11c0_self) == 0x124, "Struct_1410e11c0_self layout");
-}
-
-namespace {
 // Struct_1410e1130_v4: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1410e1130_v4 {
     unsigned char _pad_0[0x8];
@@ -27,15 +18,6 @@ struct Struct_1410e1130_v4 {
 static_assert(sizeof(Struct_1410e1130_v4) == 0x10, "Struct_1410e1130_v4 layout");
 }
 
-namespace {
-// Struct_1410e1280_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410e1280_this {
-    unsigned char _pad_0[0x30];
-    unsigned char rowCounts[0xF0];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int lastRowCount;                         // 120  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410e1280_this) == 0x124, "Struct_1410e1280_this layout");
-}
 extern "C" char DAT_141a8ad68[];
 extern "C" void* hkThreadMemory_initLookupTables(void* self);  // 1410e15f0
 extern "C" void* hkThreadMemory_setMemory(void* self, void* a2, int n);  // 1410e11a0
@@ -86,13 +68,6 @@ static_assert(sizeof(Struct_1410e0de0_freeRow) == 0x28, "Struct_1410e0de0_freeRo
 extern "C" void* hkThreadMemory_onRowEmpty(char* self, int row);
 // 1410e1380
 namespace {
-// Struct_1410e0de0_self_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_1410e0de0_self_a {
-    unsigned char _pad_0[0x198];
-    int largeRowIndices[1];  // 198  src: GUESS (medium)
-};
-}
-namespace {
 // Struct_1410e0e60_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410e0e60_self_b {
     unsigned char _pad_0[0x16C];
@@ -131,13 +106,6 @@ static_assert(sizeof(Struct_1410e0e60_rowEntry) == 0x28, "Struct_1410e0e60_rowEn
 }
 extern "C" void hkThreadMemory_onRowFull(char* self, int row, void** block /* src: GUESS (medium) */);
 // 1410e1430
-namespace {
-// Struct_1410e0e60_self_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_1410e0e60_self_a {
-    unsigned char _pad_0[0x198];
-    int largeSizeRows[1];  // 198  src: GUESS (medium)
-};
-}
 // Opaque_1410e11a0_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410e11a0_data;
 // sub_1410e1320 -- Havok thread memory forwarder: rounds sizes <= 0x2000 up to their free-list row's block size
@@ -191,8 +159,8 @@ void* hkThreadMemory::ctor(void* memoryInstance /* name src: FO4_PDB */) {
 // and call sub_1410e1540(self, slot) for each non-empty one.
 void hkThreadMemory::releaseCachedMemory() {
     SKD_FN(1410e11c0);
-    Struct_1410e11c0_self* self = (Struct_1410e11c0_self*)this;
-    int* p = &self->lastRowCount;
+    hkThreadMemory* self = this;
+    int* p = &self->free_list[16].numElem;
     for (int i = 0x10; i >= 0; --i) {
         if (*p)
             hkThreadMemory_clearRow(self, i);
@@ -211,7 +179,7 @@ void hkThreadMemory::getMemoryStatistics_1410e1280(long long* stats) {
     stats[1] = -1;
     stats[2] = -1;
     const int* sz = &this->row_to_size_lut[1];
-    const char* fl = (char*)((Struct_1410e1280_this*)this)->rowCounts;
+    const char* fl = (char*)&this->free_list[1].numElem;
     for (long long k = 8; k; --k) {
         a += sz[-1] * *(const int*)(fl - 0x10);
         b += sz[0] * *(const int*)fl;
@@ -237,7 +205,7 @@ void* hkThreadMemory::blockAlloc_1410e0de0(int size /* src: GUESS (high) */) {
     }
     int row;  // src: GUESS (medium) free-list row index
     if (size > 0x280)
-        row = ((Struct_1410e0de0_self_a*)self)->largeRowIndices[((long long)(size - 1) >> 0xa)];
+        row = ((int*)((hkThreadMemory*)self)->large_size_to_row_lut)[((long long)(size - 1) >> 0xa)];
     else
         row = ((Struct_1410e0de0_self_b*)((char*)self + ((long long)(size + 0xf) >> 4)))->smallRowIndices;
     Struct_1410e0de0_freeRow* freeRow = (Struct_1410e0de0_freeRow*)self[(long long)row].freeListRow;  // src: GUESS (medium) row entry in free-list table
@@ -264,7 +232,7 @@ void hkThreadMemory::blockFree_1410e0e60(HkThreadFreeListNode* block /* src: GUE
     }
     int row;  // src: GUESS (medium)
     if (size > 0x280)
-        row = ((Struct_1410e0e60_self_a*)self)->largeSizeRows[((long long)(size - 1) >> 0xa)];
+        row = ((int*)((hkThreadMemory*)self)->large_size_to_row_lut)[((long long)(size - 1) >> 0xa)];
     else
         row = ((Struct_1410e0e60_self_b*)((char*)self + ((long long)(size + 0xf) >> 4)))->smallSizeRow;
     // Row already at its cap: hand the block to the trimming path instead of pushing it.
@@ -298,7 +266,7 @@ void hkThreadMemory::setMemory(void* data__p, int count /* src: GUESS (medium) *
 // (+0x128 + row*4) and tail-calls the parent allocator's vfunc +0x48 with (p, size).
 long long hkThreadMemory::getAllocatedSize_1410e1320(void* p__p, int size /* src: GUESS (high) block size in bytes */) {
     SKD_FN(1410e1320);
-    hkThreadMemory* self = (hkThreadMemory*)this;
+    hkThreadMemory* self = this;
     Opaque_1410e1320_p* p /* src: GUESS (medium) block pointer being freed */ = (Opaque_1410e1320_p*)p__p;
     if (size <= 0x2000) {
         int row;  // src: GUESS (medium) free-list row index

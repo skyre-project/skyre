@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "types/NiNode.h"
 
 namespace {
 // Struct_141518010_matchObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -33,18 +34,6 @@ struct Struct_141518010_leaf {
 static_assert(sizeof(Struct_141518010_leaf) == 0x130, "Struct_141518010_leaf layout");
 }
 
-namespace {
-// Struct_141518010_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141518010_owner {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short count;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_141518010_owner) == 0x128, "Struct_141518010_owner layout");
-}
-
 extern "C" char DAT_1433d49d8[];
 extern "C" char DAT_1433d4a10[];
 
@@ -69,14 +58,14 @@ extern "C" int sub_141518010(void* node /* src: GUESS (medium) */, Struct_141518
         }
         return 0;
     }
-    Struct_141518010_owner* owner = (Struct_141518010_owner*)(*(void* (**)(void*))(*(char**)node + 0x18))(node);  // src: GUESS (medium) (child container)
+    NiNode* owner = (NiNode*)(*(void* (**)(void*))(*(char**)node + 0x18))(node);  // src: GUESS (medium) (child container)
     if (!owner) return 0;
     unsigned int index = 0;  // src: GUESS (high) (loop counter)
-    unsigned int count = owner->count;  // src: GUESS (medium) (child count)
+    unsigned int count = owner->children.freeIdx;  // src: GUESS (medium) (child count)
     if (!count) return 0;
     size_t offset = 0;  // src: GUESS (medium) (byte offset into child array)
     while (ret != 1) {
-        ret = sub_141518010(*(void**)(offset + (char*)owner->children), data);
+        ret = sub_141518010(*(void**)(offset + (char*)owner->children.data), data);
         ++index;
         offset += 8;
         if (index >= count) return ret;

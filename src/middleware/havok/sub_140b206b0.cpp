@@ -2,6 +2,9 @@
 // sub_140b206b0: evaluates a Havok expression bytecode slice onto a TLS lifo float stack.
 // Allocator DAT_1420bce08 called through ONE dereference (vtable = qword at the symbol), as retail.
 #include "types/hkMemoryRouter.h"
+#include "types/hkbCharacter.h"
+#include "types/hkbBehaviorGraph.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/hkbCompiledExpressionSet.h"
 #include <windows.h>
 #include <intrin.h>
@@ -33,15 +36,6 @@ struct Struct_140b206b0_buf {
     unsigned char bufferEnd[0x8];  // 200  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b206b0_buf) == 0x208, "Struct_140b206b0_buf layout");
-}
-
-namespace {
-// Struct_140b206b0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b206b0_unk00 {
-    unsigned char _pad_0[0x58];
-    char* behaviorGraph;  // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b206b0_unk00) == 0x60, "Struct_140b206b0_unk00 layout");
 }
 
 namespace {
@@ -88,15 +82,6 @@ static_assert(sizeof(Struct_140b206b0_unk40) == 0x88, "Struct_140b206b0_unk40 la
 }
 
 namespace {
-// Struct_140b206b0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b206b0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b206b0_DAT_1420bce08) == 0x28, "Struct_140b206b0_DAT_1420bce08 layout");
-}
-
-namespace {
 // Struct_140b206b0_p50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b206b0_p50 {
     unsigned char _pad_0[0x40];
@@ -112,17 +97,6 @@ struct Struct_140b206b0_a2 {
     Struct_140b206b0_p1* instance;         // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b206b0_a2) == 0x10, "Struct_140b206b0_a2 layout");
-}
-
-namespace {
-// Struct_140b206b0_p58: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b206b0_p58 {
-    unsigned char _pad_0[0xC8];
-    long long toIdMap;  // C8  src: GUESS (medium)
-    unsigned char _pad_D0[0x8];
-    void* variableValueSet;  // D8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b206b0_p58) == 0xE0, "Struct_140b206b0_p58 layout");
 }
 
 namespace {
@@ -311,7 +285,7 @@ extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* exprData /* src: GUESS (
                         res = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(lhs), _mm_set_ss(rhs)));
                         break;
                     case 0x1D: {
-                        Struct_140b206b0_rng* rng = (Struct_140b206b0_rng*)((Struct_140b206b0_unk58*)(((Struct_140b206b0_unk00*)context->charData)->behaviorGraph))->randomGenerator;
+                        Struct_140b206b0_rng* rng = (Struct_140b206b0_rng*)((Struct_140b206b0_unk58*)(((hkbCharacter*)context->charData)->behaviorGraph))->randomGenerator;
                         int seed = 0x19660D * rng->seed + 0x3C6EF35F;
                         rng->seed = seed;
                         res = ((float)seed * 2.3283064e-10f) * (rhs - lhs) + lhs;
@@ -418,7 +392,7 @@ extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* exprData /* src: GUESS (
                         break;
                     }
                 } else if (op == 1) {
-                    Struct_140b206b0_rng* rng = (Struct_140b206b0_rng*)((Struct_140b206b0_unk58*)(((Struct_140b206b0_unk00*)context->charData)->behaviorGraph))->randomGenerator;
+                    Struct_140b206b0_rng* rng = (Struct_140b206b0_rng*)((Struct_140b206b0_unk58*)(((hkbCharacter*)context->charData)->behaviorGraph))->randomGenerator;
                     int seed = 0x19660D * rng->seed + 0x3C6EF35F;
                     rng->seed = seed;
                     res = (float)seed * 2.3283064e-10f;
@@ -447,12 +421,12 @@ extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* exprData /* src: GUESS (
                 if (tokenVal != -1.0f) {
                     Struct_140b206b0_p0* charData = (Struct_140b206b0_p0*)context->charData;
                     Struct_140b206b0_p1* instance = context->instance;
-                    Struct_140b206b0_p58* varCtx = (Struct_140b206b0_p58*)charData->varContext;
+                    hkbBehaviorGraph* varCtx = (hkbBehaviorGraph*)charData->varContext;
                     res = hkbCompiledExpressionSet_getVariableAsFloat(
                         (char**)(instance->varSet + 0x20),
-                        (char*)varCtx->variableValueSet,
+                        (char*)varCtx->variableValueSet.unk00,
                         instance->fromIdMap,
-                        varCtx->toIdMap,
+                        (long long)varCtx->variableIDMap.unk00,
                         tokenVal);
                     buf = stack.data;
                     sz = stack.size;
@@ -520,7 +494,7 @@ extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* exprData /* src: GUESS (
 
     stack.size = 0;
     if (stack.capacityAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, float*, unsigned int))((Struct_140b206b0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, float*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc,
             stack.data,
             (stack.capacityAndFlags & 0x3FFFFFFF) << 2);

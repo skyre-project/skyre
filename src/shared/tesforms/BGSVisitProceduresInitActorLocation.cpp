@@ -1,6 +1,7 @@
 // BGSVisitProceduresInitActorLocation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSVisitProceduresInitActorLocation.h
 #include "types/IAIWorldLocation.h"
+#include "engine_views.h"
 #include "types/BGSProcedurePatrol.h"
 #include "types/BGSVisitProceduresInitActorLocation.h"
 #include <windows.h>
@@ -16,15 +17,6 @@ struct Struct_140496510_entry {
 static_assert(sizeof(Struct_140496510_entry) == 0x10, "Struct_140496510_entry layout");
 }
 
-namespace {
-// Struct_140496510_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140496510_obj {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140496510_obj) == 0x10, "Struct_140496510_obj layout");
-}
 extern "C" char vtbl_1418d2e80[];
 struct IAIWorldLocation;
 extern "C" char vtbl_141836cc8[];
@@ -82,8 +74,8 @@ void BGSVisitProceduresInitActorLocation::SetInitialRef(unsigned* handlePtr /* s
     if (flags & 0x4000000u) {
         // generation bits must match the table entry
         if (((handle ^ flags) & 0x3f00000u) == 0) {
-            Struct_140496510_obj* obj = (Struct_140496510_obj*)entry->reference;  // src: GUESS (medium)
-            if ((obj->refCount >> 0xb) == index) {
+            CountedObject* obj = (CountedObject*)entry->reference;  // src: GUESS (medium)
+            if ((((unsigned int)obj->refCount) >> 0xb) == index) {
                 this->initialRefHandle = handle;
                 this->locationFound = 1;
             }

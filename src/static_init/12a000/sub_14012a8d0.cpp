@@ -1,6 +1,7 @@
 // name: SwapIntrusiveListHeads  // src: GUESS (confidence: low) (swaps the +0x38 head pointers of two self-referential nodes, with a stack temp and vtable cleanup)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14012a8d0: exchange/relink of two nodes at +0x38 with vtable-driven cleanup of a stack temp
+#include "types/std__function.h"
 
 namespace {
 // Struct_14012a8d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -11,23 +12,15 @@ struct Struct_14012a8d0_a1 {
 static_assert(sizeof(Struct_14012a8d0_a1) == 0x40, "Struct_14012a8d0_a1 layout");
 }
 
-namespace {
-// Struct_14012a8d0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14012a8d0_a2 {
-    unsigned char _pad_0[0x38];
-    char* target;                        // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14012a8d0_a2) == 0x40, "Struct_14012a8d0_a2 layout");
-}
 extern "C" void std_Func_class_Reset_move(void* dest, void* other);  // 14012a9a0
 
-extern "C" long long sub_14012a8d0(Struct_14012a8d0_a1* object /* src: GUESS (low) */, Struct_14012a8d0_a2* other /* src: GUESS (medium) */) throw(...) {
+extern "C" long long sub_14012a8d0(Struct_14012a8d0_a1* object /* src: GUESS (low) */, std__function* other /* src: GUESS (medium) */) throw(...) {
     char* unk38 = object->ownTarget;
     if (unk38 != (char*)object) {
-        char* r = other->target;
+        char* r = (char *)other->impl;
         if (r != (char*)other) {
             object->ownTarget = r;
-            other->target = unk38;
+            other->impl = (void *)unk38;
             return (long long)r;
         }
     }

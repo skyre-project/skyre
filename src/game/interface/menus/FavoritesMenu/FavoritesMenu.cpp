@@ -1,6 +1,7 @@
 // FavoritesMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FavoritesMenu.h
 #include "types/MenuControls.h"
+#include "engine_views.h"
 #include "types/BSUIMessageData.h"
 #include "types/UserEvents.h"
 #include "types/TESRace.h"
@@ -37,14 +38,6 @@ namespace {
 struct Struct_Ref_xFFFFFFFFFFFFFFFCull {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
-};
-}
-
-namespace {
-// Struct_14092cb20_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14092cb20_xFFFFFFFFFFFFFFFCull {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -560,7 +553,7 @@ long long FavoritesMenu::Accept_14092cb20(FxDelegateHandler__CallbackProcessor* 
     GString_ctor_fc860(&last, str_ItemSelect);
     // Final callback is FavoritesMenu::OnSelectionChanged (sub_14092ccd0).
     ret = ((long long (*)(void*, unsigned long long*, void (*)()))(*(const FxDelegateHandler__CallbackProcessor_vtbl**)processor)->Process)(processor, &last, FavoritesMenu_ItemSelect);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_14092cb20_xFFFFFFFFFFFFFFFCull*)(last & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(last & 0xFFFFFFFFFFFFFFFCull))->refCount)[0], -1) == 1)
         return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)(last & 0xFFFFFFFFFFFFFFFCull));
     return ret;  // src: GUESS (low)
 }

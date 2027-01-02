@@ -1,6 +1,8 @@
 // name: GHashSetBase<GPtr<GFxVideoProvider>>::add  // src: GUESS (confidence: medium) (makes the table larger when needed and puts a video provider into its chained place)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GFxMovieRoot__InvokeAliasInfo.h"
+#include "types/GHashSetBase__TableType.h"
+#include "types/GASStringNode.h"
 
 namespace {
 // Struct_140d3d460_unk10_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -48,15 +50,6 @@ static_assert(sizeof(Struct_140d3d460_v20) == 0x14, "Struct_140d3d460_v20 layout
 }
 
 namespace {
-// Struct_140d3d460_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d3d460_v21 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d3d460_v21) == 0x14, "Struct_140d3d460_v21 layout");
-}
-
-namespace {
 // Struct_140d3d460_v26: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3d460_v26 {
     unsigned char _pad_0[0x10];
@@ -65,32 +58,6 @@ struct Struct_140d3d460_v26 {
 static_assert(sizeof(Struct_140d3d460_v26) == 0x14, "Struct_140d3d460_v26 layout");
 }
 
-namespace {
-// Struct_140d3d460_v27: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d3d460_v27 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d3d460_v27) == 0x14, "Struct_140d3d460_v27 layout");
-}
-
-namespace {
-// Struct_140d3d460_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d3d460_v22 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d3d460_v22) == 0x14, "Struct_140d3d460_v22 layout");
-}
-
-namespace {
-// Struct_140d3d460_v28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d3d460_v28 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d3d460_v28) == 0x14, "Struct_140d3d460_v28 layout");
-}
 // Hash-map insert/emplace (0x38-byte nodes, open addressing, grow-on-demand).
 
 namespace {
@@ -133,14 +100,6 @@ struct Struct_140d3d460_v18 {
 static_assert(sizeof(Struct_140d3d460_v18) == 0x28, "Struct_140d3d460_v18 layout");
 }
 
-namespace {
-// Struct_140d3d460_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d3d460_v4 {
-    long long entryCount;                    // 00  src: GUESS (medium)
-    long long sizeMask;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d3d460_v4) == 0x10, "Struct_140d3d460_v4 layout");
-}
 struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" GFxMovieRoot__InvokeAliasInfo* GFxMovieRoot_InvokeAliasInfo_ctor(char* self, long long* a2);  // 140d3f080
@@ -149,10 +108,10 @@ extern "C" void* GHashSetBase_setRawCapacity_55800(void** tableSlot, void* pmemA
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d3d460(long long* self, long long pmemAddr /* src: GUESS (medium) */, Struct_140d3d460_a3* key /* src: GUESS (medium) */, long long hashValue /* src: GUESS (medium) */) {
-    Struct_140d3d460_v4* initialTable = (Struct_140d3d460_v4*)*self;
+    GHashSetBase__TableType* initialTable = (GHashSetBase__TableType*)*self;
     if (initialTable) {
-        long long unk08 = initialTable->sizeMask;
-        if ((unsigned long long)(5 * initialTable->entryCount) <= (unsigned long long)(4 * unk08 + 4)) {
+        long long unk08 = initialTable->SizeMask;
+        if ((unsigned long long)(5 * initialTable->EntryCount) <= (unsigned long long)(4 * unk08 + 4)) {
             goto L6;
         }
         GHashSetBase_setRawCapacity_55800((void**)self, (void*)pmemAddr, 2 * unk08 + 2);
@@ -186,10 +145,10 @@ L6: {
         freeEntry->key = (long long)unk18;
         ++unk18->refCount;
         GFxMovieRoot_InvokeAliasInfo_ctor((char*)&freeEntry->aliasInfo, (long long*)&unk00->aliasInfo);
-        Struct_140d3d460_v21* storedNode = (Struct_140d3d460_v21*)*(long long*)key->nameRef;
-        ++storedNode->refCount;
-        Struct_140d3d460_v22* dropNodeA = (Struct_140d3d460_v22*)unk00->key;
-        if (--dropNodeA->refCount == 0)
+        GASStringNode* storedNode = (GASStringNode*)*(long long*)key->nameRef;
+        ++storedNode->RefCount;
+        GASStringNode* dropNodeA = (GASStringNode*)unk00->key;
+        if (--dropNodeA->RefCount == 0)
             GASStringNode_ReleaseNode((Obj*)dropNodeA);
         *(long long*)&unk00->key = (long long)storedNode;
         result = (long long)GFxMovieRoot_InvokeAliasInfo_assign((long long*)&unk00->aliasInfo, (long long*)key->aliasInfo);
@@ -207,10 +166,10 @@ L6: {
         ++unk18->refCount;
         GFxMovieRoot_InvokeAliasInfo_ctor((char*)&freeEntry->aliasInfo, (long long*)&unk00->aliasInfo);
         *chainLink = freeIndex;
-        Struct_140d3d460_v27* saved = (Struct_140d3d460_v27*)*(long long*)key->nameRef;
-        ++saved->refCount;
-        Struct_140d3d460_v28* dropNodeB = (Struct_140d3d460_v28*)unk00->key;
-        if (--dropNodeB->refCount == 0)
+        GASStringNode* saved = (GASStringNode*)*(long long*)key->nameRef;
+        ++saved->RefCount;
+        GASStringNode* dropNodeB = (GASStringNode*)unk00->key;
+        if (--dropNodeB->RefCount == 0)
             GASStringNode_ReleaseNode((Obj*)dropNodeB);
         *(long long*)&unk00->key = (long long)saved;
         result = (long long)GFxMovieRoot_InvokeAliasInfo_assign((long long*)&unk00->aliasInfo, (long long*)key->aliasInfo);

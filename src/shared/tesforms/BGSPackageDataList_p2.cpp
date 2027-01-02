@@ -23,13 +23,6 @@ struct Struct_14044ba30_src {
 static_assert(sizeof(Struct_14044ba30_src) == 0x18, "Struct_14044ba30_src layout");
 }
 namespace {
-// Struct_14044ba30_srcEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14044ba30_srcEntry {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_14044ba30_srcEntry) == 0x8, "Struct_14044ba30_srcEntry layout");
-}
-namespace {
 struct MMTag {};
 }
 void* operator new[](unsigned long long n, MMTag) { return MMAlloc(n); }
@@ -51,11 +44,11 @@ void BGSPackageDataList::Copy(void* src__p) {
         u64 remaining = allocCount;  // src: GUESS (medium)
         long long byteOff = 0;  // src: GUESS (medium)
         do {
-            Struct_14044ba30_srcEntry* srcEntry = (Struct_14044ba30_srcEntry*)*(long long**)(byteOff + src->dataList);  // src: GUESS (medium)
+            IPackageData* srcEntry = (IPackageData*)*(long long**)(byteOff + src->dataList);  // src: GUESS (medium)
             long long* clone = 0;  // src: GUESS (medium)
             if (srcEntry) {
                 // key is read through the entry's vtable; the result addresses the hash lookup key
-                s64* keyPtr = (long long*)((IPackageData*)srcEntry)->GetTypeName();  // src: GUESS (medium)
+                s64* keyPtr = (long long*)srcEntry->GetTypeName();  // src: GUESS (medium)
                 clone = creator_managers::Make<creator_managers::PackageData, long long>(*(const hash_map::StringKey*)keyPtr);                ((void (*)(void*, void*))(*(const IPackageData_vtbl**)clone)->Assign)(clone, srcEntry);  // class: RECORDED (receiver seen in the original game)
             }
             *(long long**)(byteOff + ((long long*)self)[0]) = clone;

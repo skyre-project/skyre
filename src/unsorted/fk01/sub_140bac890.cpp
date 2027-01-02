@@ -1,6 +1,7 @@
 // name: hkpConstraintUtils::convertToPowered  // src: LE_MAP (?convertToPowered@hkpConstraintUtils@@SAPAVhkpConstraintInstance@@PBV2@PAVhkpConstraintMotor@@VhkBool@@@Z, matched by unique string "Only limited hinges and ragdoll constraints can ...")
 // sub_140bac890: hkpConstraintUtils::convertToPowered
 #include "types/hkpPositionConstraintMotor.h"
+#include "types/hkOstream.h"
 #include "types/hkpRagdollConstraintData.h"
 #include "types/hkpLimitedHingeConstraintData.h"
 #include "types/hkpEntity.h"
@@ -20,12 +21,6 @@ struct Struct_140bac890_data {
 };
 static_assert(sizeof(Struct_140bac890_data) == 0x28, "Struct_140bac890_data layout");
 }
-
-// Opaque_140bac890_s1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140bac890_s1;
-
-// Opaque_140bac890_s2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140bac890_s2;
 
 namespace {
 struct RefObj {
@@ -81,8 +76,8 @@ extern "C" hkpConstraintInstance* sub_140bac890(hkpConstraintInstance* sourceIns
 
             hkErrStream_ctor(stream, buf, 0x200);
             const char* name = (const char*)((uintptr_t)sourceInstance->name._data & ~1ULL);
-            Opaque_140bac890_s1* afterPrefix = (Opaque_140bac890_s1*)hkOstream_write_char_const((char*)stream, "Cannot convert constraint \"");
-            Opaque_140bac890_s2* afterName = (Opaque_140bac890_s2*)hkOstream_write_char_const((char*)afterPrefix, name);
+            hkOstream* afterPrefix = (hkOstream*)hkOstream_write_char_const((char*)stream, "Cannot convert constraint \"");
+            hkOstream* afterName = (hkOstream*)hkOstream_write_char_const((char*)afterPrefix, name);
             hkOstream_write_char_const((char*)afterName, "\" to a powered constraint.");
             (*(void(__fastcall**)(void*, int, uint32_t, char*, const char*, int))(*(uintptr_t*)hkSingleton_hkError_s_instance + 0x18))(
                 hkSingleton_hkError_s_instance,

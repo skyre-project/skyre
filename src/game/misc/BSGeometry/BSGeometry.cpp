@@ -66,15 +66,6 @@ struct Struct_140fea5d0_dst {
 }
 
 namespace {
-// Struct_140efc290_newShaderProperty: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140efc290_newShaderProperty {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140efc290_newShaderProperty) == 0xC, "Struct_140efc290_newShaderProperty layout");
-}
-
-namespace {
 // Struct_1403cc770_partitions: the part of an object this function uses; src: SHAPE (a view, used as DismemberPartitionEntry by the code it comes from or goes to, field names from there)
 struct Struct_1403cc770_partitions {
     unsigned char _pad_0[0x2];
@@ -150,14 +141,6 @@ struct RefObj {
 }
 struct NiCloningProcess;
 struct NiObject;
-namespace {
-// Struct_140efc040_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140efc040_vt {
-    unsigned char _pad_0[0x138];
-    unsigned char unk138[0x8];  // 138  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140efc040_vt) == 0x140, "Struct_140efc040_vt layout");
-}
 extern "C" NiObject* NiObject_CreateSharedClone(NiObject* p, NiCloningProcess* ctx);  // 140edc970
 extern "C" char vtbl_141a4a138[];
 extern "C" void NiAVObject_dtor_e0890(void* self);  // 140ee0890
@@ -390,13 +373,13 @@ void BSGeometry::LinkObject(NiStream* stream) {
         if (oldSkinInstance && _InterlockedExchangeAdd((volatile long*)oldSkinInstance + 2, -1) == 1)
             oldSkinInstance->DeleteThis();
     }
-    Struct_140efc290_newShaderProperty* newShaderProperty = (Struct_140efc290_newShaderProperty*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium) resolved shader property from stream
+    NiShadeProperty* newShaderProperty = (NiShadeProperty*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium) resolved shader property from stream
     if (newShaderProperty)
-        ((NiShadeProperty*)newShaderProperty)->SetupGeometry(this);
+        newShaderProperty->SetupGeometry(this);
     BSShaderProperty* oldShaderProperty = this->shaderProperty;  // src: GUESS (medium) previously held shader property
     if (((volatile long*)oldShaderProperty) != (volatile long*)newShaderProperty) {
         if (newShaderProperty)
-            _InterlockedIncrement((volatile long*)&newShaderProperty->refCount);
+            _InterlockedIncrement((volatile long*)&newShaderProperty->_refCount);
         *(char**)&this->shaderProperty = (char*)newShaderProperty;
         if (oldShaderProperty && _InterlockedExchangeAdd((volatile long*)oldShaderProperty + 2, -1) == 1)
             oldShaderProperty->DeleteThis();
@@ -797,10 +780,10 @@ void* BSGeometry::CopyMembers_140efc040(BSGeometry* dst /* src: GUESS (medium) *
         }
     }
     if (this->alphaProperty) {
-        Struct_140efc040_vt* vt = (Struct_140efc040_vt*)((*(void**)dst));  // this: GUESS (low)
+        BSGeometry_vtbl* vt = (BSGeometry_vtbl*)((*(void**)dst));  // this: GUESS (low)
         NiObject* resolved = NiObject_CreateSharedClone((NiObject*)this->alphaProperty, ctx);  // this: GUESS (low)
         // Virtual setter on the clone, slot at +0x138.
-        ((void (*)(char*, char*))((const BSGeometry_vtbl*)vt)->AttachProperty)((char*)dst, (char*)resolved);
+        ((void (*)(char*, char*))vt->AttachProperty)((char*)dst, (char*)resolved);
     }
     float scaleValue = this->modelBound.radius;  // this: GUESS (low)
     dst->modelBound.center.x = this->modelBound.center.x;

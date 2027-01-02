@@ -1,6 +1,7 @@
 // name: GFxAmpMovieFunctionStats::Merge  // src: GUESS (confidence: low) (adds the other one's function times and names to its own)
 // sub_140e5b9a0: merges refcounted array at +0x18 and hash table at +0x30 from a2 into a1
 #include <intrin.h>
+#include "types/GHashSetBase__TableType.h"
 #include <stdint.h>
 
 namespace {
@@ -42,24 +43,6 @@ struct Struct_140e5b9a0_curData {
     unsigned long long maxIndex;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e5b9a0_curData) == 0x10, "Struct_140e5b9a0_curData layout");
-}
-
-namespace {
-// Struct_140e5b9a0_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e5b9a0_data {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e5b9a0_data) == 0x10, "Struct_140e5b9a0_data layout");
-}
-
-namespace {
-// Struct_140e5b9a0_dstTbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e5b9a0_dstTbl {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e5b9a0_dstTbl) == 0x10, "Struct_140e5b9a0_dstTbl layout");
 }
 
 namespace {
@@ -170,8 +153,8 @@ extern "C" void sub_140e5b9a0(Struct_140e5b9a0_a1* dest /* src: GUESS (medium) *
     int64_t iterIdx = pair.m128i_u64[1];
 
     while (iterTbl) {
-        Struct_140e5b9a0_data* data = (Struct_140e5b9a0_data*)*iterTbl;
-        if (!data || iterIdx > (int64_t)data->sizeMask)
+        GHashSetBase__TableType* data = (GHashSetBase__TableType*)*iterTbl;
+        if (!data || iterIdx > (int64_t)data->SizeMask)
             break;
 
         uint8_t* keyPtr = (uint8_t*)&((Struct_140e5b9a0_data_el*)((Struct_140e5b9a0_data_h*)data)->entries)[iterIdx];
@@ -187,14 +170,14 @@ extern "C" void sub_140e5b9a0(Struct_140e5b9a0_a1* dest /* src: GUESS (medium) *
         h2 += (uint64_t)keyPtr[7] * 0xD7C3E496A311B1BFULL;
         h2 += (uint64_t)keyPtr[6] * 0x5D02F409D62AEE81ULL;
 
-        Struct_140e5b9a0_dstTbl* dstTbl = (Struct_140e5b9a0_dstTbl*)dest->table;
+        GHashSetBase__TableType* dstTbl = (GHashSetBase__TableType*)dest->table;
         uint64_t hash = 0xAEB265043C16CB05ULL + h2 + c0;
 
         if (!dstTbl)
             goto insert_new;
 
         {
-            uint64_t bucket = hash & dstTbl->sizeMask;
+            uint64_t bucket = hash & dstTbl->SizeMask;
             int64_t cur = bucket;
             Struct_140e5b9a0_node* node = (Struct_140e5b9a0_node*)&((Struct_140e5b9a0_dstTbl_el*)dstTbl)[bucket].chainNode[0];
             if (node->nextInChain == 0xFFFFFFFFFFFFFFFEULL || node->hashValue != bucket)

@@ -1,6 +1,7 @@
 // CombatBehaviorBash: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorBash.h
 #include "types/CombatBehaviorBash.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/CombatState.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_1408b7d60.h"
@@ -19,14 +20,6 @@ namespace {
 struct Struct_1408806e0_unk158 {
     unsigned char _pad_0[0x20];
     CombatController* unk20;  // 20
-};
-}
-namespace {
-// Struct_1408806e0_curCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408806e0_curCtx {
-    unsigned char _pad_0[0x128];
-    unsigned char currentContext[0x30];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    Struct_1408806e0_unk158* behaviorController;    // 158  src: GUESS (medium)
 };
 }
 namespace {
@@ -147,11 +140,11 @@ void CombatBehaviorBash::Enter() {
     }
 
     if (Actor_CanBash(ptr1)) {
-        Struct_1408806e0_curCtx* curCtx = (Struct_1408806e0_curCtx*)*ctxSlot;  // src: GUESS (low)
-        CombatController* curState = (curCtx->behaviorController)->unk20;  // src: GUESS (low)
+        CombatBehaviorThread* curCtx = (CombatBehaviorThread*)*ctxSlot;  // src: GUESS (low)
+        CombatController* curState = (((Struct_1408806e0_unk158 *)curCtx->controller))->unk20;  // src: GUESS (low)
         CombatState* flagObj = curState->state;  // src: GUESS (low)
         if (flagObj->isTargetDetected != 0) {
-            RelPtr128 rel = *(RelPtr128*)&curCtx->currentContext;  // src: GUESS (low)
+            RelPtr128 rel = *(RelPtr128*)&curCtx->currentContextPtr;  // src: GUESS (low)
             Struct_1408b7d60* arg = nullptr;  // src: GUESS (low)
             if (rel.base) {
                 arg = (Struct_1408b7d60*)(*rel.base + rel.offset);

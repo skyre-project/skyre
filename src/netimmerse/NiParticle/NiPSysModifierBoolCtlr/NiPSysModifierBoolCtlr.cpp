@@ -1,6 +1,7 @@
 // NiPSysModifierBoolCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysModifierBoolCtlr.h
 #include "types/MemoryManager.h"
+#include "types/BSFixedString.h"
 #include "types/NiPSysModifierCtlr.h"
 #include "types/NiPSysModifierBoolCtlr.h"
 #include "types/NiStream.h"
@@ -16,9 +17,6 @@ struct Struct_140fc18f0_cur;
 
 // Opaque_140fc0930_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fc0930_result;
-
-// Opaque_140fc1a00_tmpRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140fc1a00_tmpRef;
 
 namespace {
 // Struct_140fc18f0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -204,7 +202,7 @@ NiPSysModifierBoolCtlr* NiPSysModifierBoolCtlr::Construct_140fc1a00(const char* 
     void* tmpStr = this;  // src: GUESS (medium)
     {
         TmpGuard g{&tmpStr};  // src: GUESS (low) (RAII release of the temp string)
-        Opaque_140fc1a00_tmpRef* tmpRef = (Opaque_140fc1a00_tmpRef*)BSFixedString_ctor_b0f90((char**)&tmpStr, str);  // src: GUESS (medium)
+        BSFixedString* tmpRef = (BSFixedString*)BSFixedString_ctor_b0f90((char**)&tmpStr, str);  // src: GUESS (medium)
         this->Construct_140fa0c90((char**)tmpRef);  // src: GUESS (low)
     }
     (*(void**)this) = NiPSysModifierBoolCtlr_vftable;

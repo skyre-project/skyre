@@ -9,6 +9,8 @@
 // flag bit 7 at +0x96 is retail behaviour -- stores it in the return value and drops the creation ref.
 // The params' first qword (scratch buffer) is freed via the global MemoryManager vfunc +0x60 afterwards.
 #include "types/GMemoryHeap.h"
+#include "types/GFxSprite.h"
+#include "types/GASFnCall.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -20,27 +22,6 @@ struct Struct_140d56a90_vt {
 static_assert(sizeof(Struct_140d56a90_vt) == 0x240, "Struct_140d56a90_vt layout");
 }
 
-namespace {
-// Struct_140d56a90_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASFnCall, field names from there)
-struct Struct_140d56a90_a1 {
-    unsigned char _pad_0[0x8];
-    char* Result;  // 08
-    unsigned char _pad_10[0x20];
-    char* Env;                        // 30
-    int NArgs;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140d56a90_a1) == 0x40, "Struct_140d56a90_a1 layout");
-}
-
-namespace {
-// Struct_140d56a90_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d56a90_v10 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d56a90_v10) == 0xC, "Struct_140d56a90_v10 layout");
-}
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" long long GFx_SpriteGetTarget(char* self);  // 140d606c0
 extern "C" double GASValue_ToNumber(void* v, char* env);  // 140d0e090
@@ -88,7 +69,7 @@ inline void copy16(void* d, const void* s) {
 }
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" long long sub_140d56a90(Struct_140d56a90_a1* object /* src: GUESS (low) */) {
+extern "C" long long sub_140d56a90(GASFnCall* object /* src: GUESS (low) */) {
     unsigned char* unk08 = (unsigned char*)object->Result;
     GASValue_DropRefs(unk08);
     *unk08 = 0;
@@ -99,7 +80,7 @@ extern "C" long long sub_140d56a90(Struct_140d56a90_a1* object /* src: GUESS (lo
         Params p;
         strOut.w = 0x10002;
         char* depthArgument = (char*)GASFnCall_Arg((char*)object, 1);
-        double depthNumber = GASValue_ToNumber(depthArgument, object->Env);
+        double depthNumber = GASValue_ToNumber(depthArgument, (char *)object->Env);
         char* clipHandle = 0;
         p.flagsB = 0xC000000;
         p.q10 = 0;
@@ -117,10 +98,10 @@ extern "C" long long sub_140d56a90(Struct_140d56a90_a1* object /* src: GUESS (lo
             long long unk30 = (long long)object->Env;
             void* nameArgument = GASFnCall_Arg((char*)object, 0);
             GASValue_ToStringImpl((char*)nameArgument, (long long*)&strOut, unk30, -1, 0);
-            Struct_140d56a90_v10* newClip = (Struct_140d56a90_v10*)GFxSprite_AddDisplayObject(targetSprite, &p, &strOut, 0, 0, 0xFFFFFFFFLL, 1, 0, 0);
+            GFxSprite* newClip = (GFxSprite*)GFxSprite_AddDisplayObject(targetSprite, &p, &strOut, 0, 0, 0xFFFFFFFFLL, 1, 0, 0);
             char* attachedClip = (char*)newClip;
             if (newClip)
-                ++newClip->refCount;
+                ++newClip->RefCount;
             int* rc = (int*)(strOut.node + 0x10);
             if (--*rc == 0)
                 GASStringNode_ReleaseNode((void*)strOut.node);

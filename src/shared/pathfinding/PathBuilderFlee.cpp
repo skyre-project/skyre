@@ -2,6 +2,7 @@
 // Layout: types/PathBuilderFlee.h
 #include <math.h>
 #include "types/PathBuilderFlee.h"
+#include "types/BSPathingAvoidNodeArray.h"
 #include "types/_nested.h"
 #include "types/BSNavmesh.h"
 #include "types/Struct_141204a20.h"
@@ -208,15 +209,6 @@ struct B9AF0Out {
 
 }
 struct PathingCell;
-namespace {
-// Struct_1404faa30_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404faa30_arr {
-    unsigned char _pad_0[0x10];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1404faa30_arr) == 0x18, "Struct_1404faa30_arr layout");
-}
 struct TESWorldSpace;
 extern "C" TESWorldSpace* PathingCell_GetWorldSpace(PathingCell* s);  // 1404e0270
 extern "C" unsigned int PathBuilderFlight_AppendWaypoint(void* self, void* src);  // 1404f3a10
@@ -435,8 +427,8 @@ bool PathBuilderFlee::BuildFleePathNoNavMesh(void** req /* src: GUESS (low) */, 
     NiPoint3 tmp = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
     NiPoint3 endPoint = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
 
-    Struct_1404faa30_arr* arr = (Struct_1404faa30_arr*)*(long long**)((char*)*req + 0x98);  // src: GUESS (low)
-    if (arr && arr->count != 0) {
+    BSPathingAvoidNodeArray* arr = (BSPathingAvoidNodeArray*)*(long long**)((char*)*req + 0x98);  // src: GUESS (low)
+    if (arr && arr->size != 0) {
         BSPathingAvoidNodeArray_ComputeCenter(arr, startPoint, &tmp);
         float dz = startPoint->z - tmp.z;  // src: GUESS (low)
         float dy = startPoint->y - tmp.y;  // src: GUESS (low)

@@ -1,6 +1,7 @@
 // name: InitRecordFromEntryArray  // src: GUESS (confidence: low) (sets id and name, zeroes two BSTArrays, copies 0x40-byte entries via ReserveSlot; owner class unclea)
 // sub_1405f3200: init record (id, name, two BSTArrays) and copy 0x40-byte entries from a5 array.
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_1405f3200_nameField: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -10,17 +11,6 @@ struct Struct_1405f3200_nameField {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1405f3200_nameField) == 0x10, "Struct_1405f3200_nameField layout");
-}
-
-namespace {
-// Struct_1405f3200_srcArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405f3200_srcArray {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1405f3200_srcArray) == 0x18, "Struct_1405f3200_srcArray layout");
 }
 
 namespace {
@@ -54,7 +44,7 @@ extern "C" void* BSPlatform_BSLegalDocument_ctor(void* dst, const void* src);  /
 
 extern "C" char* sub_1405f3200(Struct_1405f3200_record* record /* src: GUESS (medium) */, int id /* src: GUESS (medium) */,
                                const char* name /* src: GUESS (medium) */, int flags /* src: GUESS (low) */,
-                               Struct_1405f3200_srcArray* srcArray /* src: GUESS (medium) */) throw(...) {
+                               clib::BSTArray<void>* srcArray /* src: GUESS (medium) */) throw(...) {
     record->entryId = id;
     Struct_1405f3200_nameField* nameField = (Struct_1405f3200_nameField*)&record->name;  // src: GUESS (low) (string field at +8)
     nameField->text = 0;
@@ -68,11 +58,11 @@ extern "C" char* sub_1405f3200(Struct_1405f3200_record* record /* src: GUESS (me
     void* ctorArgs[2];  // src: GUESS (low) (argument pair for array init)
     ctorArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     ctorArgs[1] = &record->documents;
-    BSTArrayBase_InitialReserve(&record->documentCount, ctorArgs, srcArray->count, 0x40);  // src: GUESS (low)
+    BSTArrayBase_InitialReserve(&record->documentCount, ctorArgs, srcArray->size, 0x40);  // src: GUESS (low)
     ctorArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-    unsigned srcCount = srcArray->count;  // src: GUESS (medium) (entry count)
+    unsigned srcCount = srcArray->size;  // src: GUESS (medium) (entry count)
     if (srcCount) {
-        char* srcCur = (char*)srcArray->entries;  // src: GUESS (medium) (first entry)
+        char* srcCur = (char*)srcArray->data;  // src: GUESS (medium) (first entry)
         char* srcEnd = srcCur + ((unsigned long long)srcCount << 6);  // src: GUESS (medium) (one past last)
         if (srcCur != srcEnd) {
             do {

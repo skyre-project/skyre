@@ -4,6 +4,7 @@
 #include "singletons.h"
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/ActorValueOwner.h"
 #include "types/NiObject.h"
 #include <windows.h>
 #include <emmintrin.h>
@@ -81,13 +82,6 @@ struct Struct_DestroyArrayHolder_p {
 };
 }
 
-namespace {
-// Struct_14065c730_g_Main_UpdateComplexCount_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14065c730_g_Main_UpdateComplexCount_data {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
 namespace {
 // Struct_140652600_MainObj_mgr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140652600_MainObj_mgr {
@@ -1224,14 +1218,6 @@ extern "C" float DAT_1434364e4;
 // Opaque_14065d070_param2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14065d070_param2;
 struct TESForm;
-namespace {
-// Struct_14065d510_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14065d510_DAT_143230778 {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14065d510_DAT_143230778) == 0xC0, "Struct_14065d510_DAT_143230778 layout");
-}
 extern "C" char desc_1420df758[];
 extern "C" char desc_1420db9f8[];
 extern "C" float DAT_14331c458[];
@@ -2791,7 +2777,7 @@ long long Main::UpdateComplexCount() {
             }
             if (*(long long*)(*(void**)&g_Main_UpdateComplexCount_data)) {
                 NiRefObject* innerRef = (NiRefObject*)(*(long long*)(*(void**)&g_Main_UpdateComplexCount_data) + 0x20LL);  // src: GUESS (low) (embedded refcount block)
-                if ((_InterlockedDecrement((volatile long*)&((Struct_14065c730_g_Main_UpdateComplexCount_data*)(*(long long*)(*(void**)&g_Main_UpdateComplexCount_data)))->refCount[0]) & 0x3FF) == 0)
+                if ((_InterlockedDecrement((volatile long*)&((unsigned char*)&((TESObjectREFR*)(*(long long*)(*(void**)&g_Main_UpdateComplexCount_data)))->_refCount)[0]) & 0x3FF) == 0)
                     innerRef->DeleteThis();
             }
             (*(int*)&g_Main_UpdateComplexCount_BSTArrayBase) = 0;
@@ -2925,7 +2911,7 @@ void Main::InitTES() {
     ((long long (*)(void* a1))CharacterProgression_InitializeData)(PlayerSkillsOf(g_pPlayer));
 
     // Health check: if the value is 0 and the bound object's source file resolves, report it.
-    if (((ActorValueOwner*)((Struct_14065d510_DAT_143230778*)g_pPlayer)->actorValueOwner)->GetActorValue(0x18) == 0.0f && TESForm_GetFile(boundObj, 0)) {
+    if ((&static_cast<ActorValueOwner&>(*((Actor*)g_pPlayer)))->GetActorValue(0x18) == 0.0f && TESForm_GetFile(boundObj, 0)) {
         Warning_4c670("ERROR: Health value is 0 on the Player. Fix '%s' with the editor.",
                       TESForm_GetFile(boundObj, 0)->fileName);
     }

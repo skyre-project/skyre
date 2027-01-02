@@ -1,6 +1,8 @@
 // hkbBlenderGenerator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkbBlenderGenerator.h
 #include "types/hkbCharacter.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkbContext.h"
 #include "types/hkMemoryAllocator.h"
@@ -66,17 +68,6 @@ struct Struct_140b01e50_data_el {
 static_assert(sizeof(Struct_140b01e50_data_el) == 0x2, "Struct_140b01e50_data_el layout");
 }
 
-namespace {
-// Struct_140b01e50_item: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b01e50_item {
-    unsigned char _pad_0[0x40];
-    float baseFrequency;  // 40  src: GUESS (medium)
-    unsigned char _pad_44[0xB];
-    char isAdditive;  // 4F  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b01e50_item) == 0x50, "Struct_140b01e50_item layout");
-}
-
 // hkbGeneratorSyncInfo in sub_140b01e50: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
@@ -132,28 +123,6 @@ static_assert(sizeof(Struct_140b01e50_outSync) == 0x50, "Struct_140b01e50_outSyn
 }
 
 namespace {
-// Struct_140b01990_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b01990_cur {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b01990_cur) == 0x18, "Struct_140b01990_cur layout");
-}
-
-namespace {
-// Struct_140b01990_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b01990_cur2 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b01990_cur2) == 0x18, "Struct_140b01990_cur2 layout");
-}
-
-namespace {
 // Struct_140b01990_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b01990_p {
     unsigned char _pad_0[0x40];
@@ -163,37 +132,6 @@ struct Struct_140b01990_p {
     int originalIndex;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b01990_p) == 0x6C, "Struct_140b01990_p layout");
-}
-
-namespace {
-// Struct_140b01e50_monCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b01e50_monCur {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b01e50_monCur) == 0x18, "Struct_140b01e50_monCur layout");
-}
-
-namespace {
-// Struct_140b01e50_monEndCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b01e50_monEndCur {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b01e50_monEndCur) == 0x18, "Struct_140b01e50_monEndCur layout");
-}
-
-namespace {
-// Struct_140b01e50_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b01e50_v9 {
-    unsigned char _pad_0[0x58];
-    void* behaviorGraph;  // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b01e50_v9) == 0x60, "Struct_140b01e50_v9 layout");
 }
 
 namespace {
@@ -208,16 +146,6 @@ struct Struct_140b01cd0_c {
 static_assert(sizeof(Struct_140b01cd0_c) == 0x48, "Struct_140b01cd0_c layout");
 }
 
-namespace {
-// Struct_140b01e50_mon: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b01e50_mon {
-    unsigned char _pad_0[0x8];
-    void* writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b01e50_mon) == 0x20, "Struct_140b01e50_mon layout");
-}
 typedef long long (*Fn2)(void*, void*);
 struct ArrData;
 extern "C" char DAT_1420bce08[];
@@ -380,11 +308,11 @@ unsigned int hkbBlenderGenerator::Activate_018b0(hkbContext* context /* src: FO4
 unsigned long long hkbBlenderGenerator::update(char** context /* src: GUESS (medium) */, float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(140b01990);
     TraceBuf* tb = (TraceBuf*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b01990_cur* cur = (Struct_140b01990_cur*)tb->cur;
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tb->cur;
     if ((char*)cur < tb->end) {
-        *(const char**)&cur->timerName = str_TthkbBlenderGeneratorUpdate;
-        cur->timestamp = (unsigned)__rdtsc();
-        tb->cur = (char*)&cur->nextRecord;
+        *(const char**)&cur->name = str_TthkbBlenderGeneratorUpdate;
+        cur->timeStamp = (unsigned)__rdtsc();
+        tb->cur = (char*)&cur->next;
     }
     hkbBehaviorGraph* v8 = (hkbBehaviorGraph*)*(char**)&((hkbCharacter*)(*context))->behaviorGraph;
     char* nodeRef = (char*)this;
@@ -407,13 +335,13 @@ unsigned long long hkbBlenderGenerator::update(char** context /* src: GUESS (med
     if (hkbBlenderGenerator_updateChildrenActiveFlags((char*)this))
         *(char*)&((hkbBehaviorGraph*)(*(char**)&((hkbCharacter*)(*context))->behaviorGraph))->updateActiveNodes = 1;
     TraceBuf* tb2 = (TraceBuf*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b01990_cur2* cur2 = (Struct_140b01990_cur2*)tb2->cur;
+    hkMonitorStream__TimerCommand* cur2 = (hkMonitorStream__TimerCommand*)tb2->cur;
     unsigned long long r = 0;
     if ((char*)cur2 < tb2->end) {
-        cur2->timerName = str_Et;
+        cur2->name = str_Et;
         r = __rdtsc();
-        cur2->timestamp = (unsigned)r;
-        tb2->cur = (char*)&cur2->nextRecord;
+        cur2->timeStamp = (unsigned)r;
+        tb2->cur = (char*)&cur2->next;
     }
     return r;
 }
@@ -487,15 +415,15 @@ char hkbBlenderGenerator::isValid_01cd0(void* error /* src: GUESS (high) */) {
 void hkbBlenderGenerator::updateSync(__int64* contextPtr /* src: GUESS (medium) */, char* syncResult /* src: GUESS (medium) */) {
     SKD_FN(140b01e50);
     Struct_140b01e50_outSync* outSync = (Struct_140b01e50_outSync*)syncResult;
-    Struct_140b01e50_mon* mon = (Struct_140b01e50_mon*)TlsGetValue((*(unsigned int*)&hkMonitorStream_m_instance));
-    Struct_140b01e50_monCur* monCur = (Struct_140b01e50_monCur*)mon->writeCursor;
-    if ((char*)monCur < (char*)mon->bufferEnd) {
-        *(const char**)&monCur->timerName = "TthkbBlenderGenerator::updateSync";
-        monCur->timestamp = (unsigned int)__rdtsc();
-        mon->writeCursor = (char*)&monCur->nextRecord;
+    hkMonitorStream* mon = (hkMonitorStream*)TlsGetValue((*(unsigned int*)&hkMonitorStream_m_instance));
+    hkMonitorStream__TimerCommand* monCur = (hkMonitorStream__TimerCommand*)mon->end;
+    if ((char*)monCur < (char*)mon->capacityMinusPadding) {
+        *(const char**)&monCur->name = "TthkbBlenderGenerator::updateSync";
+        monCur->timeStamp = (unsigned int)__rdtsc();
+        mon->end = (char*)&monCur->next;
     }
 
-    Struct_140b01e50_v9* ctxState = (Struct_140b01e50_v9*)*contextPtr;
+    hkbCharacter* ctxState = (hkbCharacter*)*contextPtr;
     __int64 idx0 = 0;
     unsigned int lastActiveIdx = 0xFFFFFFFF;
     int activeSyncCount = 0;
@@ -535,7 +463,7 @@ void hkbBlenderGenerator::updateSync(__int64* contextPtr /* src: GUESS (medium) 
             for (__int64 i = 0; i < numChildren; ++i, ++curIdx) {
                 if (((Struct_140b01e50_data_el*)this->childrenInternalStates.data)[i].isActive != 0) {
                     char* childWrap = ((char**)this->children.data)[i];
-                    Struct_140b01e50_item* item = (Struct_140b01e50_item*)resolveChildSync(r15, childWrap);
+                    hkbGeneratorSyncInfo* item = (hkbGeneratorSyncInfo*)resolveChildSync(r15, childWrap);
                     *syncPtr = (char*)item;
                     lastFlag4F = item->isAdditive != 0;
                     flagCount += lastFlag4F ? 1 : 0;
@@ -564,7 +492,7 @@ void hkbBlenderGenerator::updateSync(__int64* contextPtr /* src: GUESS (medium) 
                 do {
                     if (((Struct_140b01e50_data_el*)this->childrenInternalStates.data)[idx0].isActive != 0) {
                         char* childWrap = ((char**)this->children.data)[idx0];
-                        Struct_140b01e50_item* item = (Struct_140b01e50_item*)resolveChildSync(r15, childWrap);
+                        hkbGeneratorSyncInfo* item = (hkbGeneratorSyncInfo*)resolveChildSync(r15, childWrap);
                         if (((Struct_140b01e50_data_el*)this->childrenInternalStates.data)[idx0].needsTimeSync != 0 &&
                             item->baseFrequency != 0.0f &&
                             ((hkbGeneratorSyncInfo*)outSync)->baseFrequency != 0.0f) {
@@ -618,7 +546,7 @@ void hkbBlenderGenerator::updateSync(__int64* contextPtr /* src: GUESS (medium) 
             for (__int64 i = 0; i < numChildren; ++i, ++curIdx) {
                 if (((Struct_140b01e50_data_el*)this->childrenInternalStates.data)[i].isActive != 0) {
                     char* childWrap = ((char**)this->children.data)[i];
-                    Struct_140b01e50_item* item = (Struct_140b01e50_item*)resolveChildSync(r15, childWrap);
+                    hkbGeneratorSyncInfo* item = (hkbGeneratorSyncInfo*)resolveChildSync(r15, childWrap);
                     lastActiveIdx = curIdx;
                     lastFlag4F = item->isAdditive != 0;
                     activeSyncCount += lastFlag4F ? 1 : 0;
@@ -637,12 +565,12 @@ void hkbBlenderGenerator::updateSync(__int64* contextPtr /* src: GUESS (medium) 
     }
     ((hkbGeneratorSyncInfo*)outSync)->isAdditive = flag9D;
 
-    Struct_140b01e50_mon* monEnd = (Struct_140b01e50_mon*)TlsGetValue((*(unsigned int*)&hkMonitorStream_m_instance));
-    Struct_140b01e50_monEndCur* monEndCur = (Struct_140b01e50_monEndCur*)monEnd->writeCursor;
-    if ((char*)monEndCur < (char*)monEnd->bufferEnd) {
-        monEndCur->timerName = str_Et;
-        monEndCur->timestamp = (unsigned int)__rdtsc();
-        monEnd->writeCursor = (char*)&monEndCur->nextRecord;
+    hkMonitorStream* monEnd = (hkMonitorStream*)TlsGetValue((*(unsigned int*)&hkMonitorStream_m_instance));
+    hkMonitorStream__TimerCommand* monEndCur = (hkMonitorStream__TimerCommand*)monEnd->end;
+    if ((char*)monEndCur < (char*)monEnd->capacityMinusPadding) {
+        monEndCur->name = (const char *)str_Et;
+        monEndCur->timeStamp = (unsigned int)__rdtsc();
+        monEnd->end = (char*)&monEndCur->next;
     }
 }
 

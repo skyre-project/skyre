@@ -1,6 +1,7 @@
 // BSMultiBoundOBB: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSMultiBoundOBB.h
 #include "types/BSMultiBoundShape.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include "types/BSMultiBoundOBB.h"
@@ -44,16 +45,6 @@ struct Struct_140fd0410_planes_el {
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140fd0410_planes_el) == 0x10, "Struct_140fd0410_planes_el layout");
-}
-
-namespace {
-// Struct_140fd02b0_planes: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fd02b0_planes {
-    unsigned char _pad_0[0x8];
-    unsigned char planes[0x58];  // +08  src: GUESS (medium)
-    int activePlanes;  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fd02b0_planes) == 0x64, "Struct_140fd02b0_planes layout");
 }
 
 namespace {
@@ -404,7 +395,7 @@ unsigned int BSMultiBoundOBB::WithinFrustum(char* planes /* src: GUESS (medium) 
     memset(corners, 0, sizeof(corners));
     this->GetVertices(corners);
     int zHalfBits = *(int*)&this->size.z;  // src: GUESS (low) raw bits of z half extent
-    float* plane = (float*)&((Struct_140fd02b0_planes*)planes)->planes[0];  // src: GUESS (medium) current {nx,ny,nz,d} plane
+    float* plane = (float*)&((unsigned char*)&((clib::NiFrustumPlanes*)planes)->cullingPlanes[0].normal.z)[0];  // src: GUESS (medium) current {nx,ny,nz,d} plane
     char visible = 1;  // src: GUESS (medium) cleared once a plane rejects the box
     int planeBit = 1;  // src: GUESS (medium) bit of the active-plane mask
     __int64 cornerStart = (zHalfBits == 0);  // src: GUESS (medium) 1 when z extent is zero
@@ -413,7 +404,7 @@ unsigned int BSMultiBoundOBB::WithinFrustum(char* planes /* src: GUESS (medium) 
     for (planeIdx = 0; planeIdx < 6; ++planeIdx) {
         if (!visible)
             break;
-        if ((planeBit & ((Struct_140fd02b0_planes*)planes)->activePlanes) != 0) {
+        if ((planeBit & ((clib::NiFrustumPlanes*)planes)->activePlanes) != 0) {
             char allBehind = 1;  // src: GUESS (medium) every tested corner so far is behind this plane
             s64 cornerIdx = cornerStart;  // src: GUESS (medium)
             float* corner = corners + 3 * cornerStart + 2;  // src: GUESS (medium)

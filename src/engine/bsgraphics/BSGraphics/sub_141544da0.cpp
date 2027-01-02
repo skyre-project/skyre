@@ -51,15 +51,6 @@ struct BSImagespaceShader;
 struct BSImagespaceShaderISTemporalAA_UI;
 struct RenderViewState;
 
-namespace {
-// Struct_141544da0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141544da0_p {
-    unsigned char _pad_0[0x10];
-    unsigned long long shaderView;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141544da0_p) == 0x18, "Struct_141544da0_p layout");
-}
-
 extern "C" unsigned int BSGraphics_State_FlushDeferredState(char keepOnly400);  // 141010de0
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" int GetDepthStencilTarget_MAIN(void* a1);  // 141015790
@@ -235,8 +226,8 @@ extern "C" int sub_141544da0(TemporalAAPass* self /* src: GUESS (medium) */, int
             }
         }
     } else {
-        Struct_141544da0_p* p = (Struct_141544da0_p*)(*(char**)&g_pNiSourceTexture_5->rendererTexture);  // src: GUESS (low)
-        uint64_t srv5 = p ? p->shaderView : 0;
+        BSGraphics__Texture* p = g_pNiSourceTexture_5->rendererTexture;  // src: GUESS (low)
+        uint64_t srv5 = p ? ((unsigned long long)p->resourceView) : 0;
         if (g_BSGraphics_Renderer_Init_07b70_ptr_6 != srv5) {
             mask4 |= 0x20;
             g_BSGraphics_Renderer_Init_07b70_ptr_6 = srv5;

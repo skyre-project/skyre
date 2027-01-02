@@ -31,22 +31,6 @@
 #include "types/BSHandleRefObject.h"
 
 namespace {
-// Struct_140801a50_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140801a50_p {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140801a50_p_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140801a50_p_b {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_Projectile_data_objectReference: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_Projectile_data_objectReference {
     unsigned char _pad_0[0x80];
@@ -258,13 +242,6 @@ struct Struct_140803a10_base {
 static_assert(sizeof(Struct_140803a10_base) == 0x48, "Struct_140803a10_base layout");
 }
 namespace {
-// Struct_140803a10_g: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140803a10_g {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_140803a10_g) == 0x8, "Struct_140803a10_g layout");
-}
-namespace {
 // Struct_140803a10_job: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140803a10_job {
     unsigned char _pad_0[0x88];
@@ -464,13 +441,13 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* hitRef /* src: GUESS (medi
             EventData ev;
             ev.g1.p = ref4.p;
             if (ref4.p) {
-                _InterlockedIncrement((volatile long*)&((Struct_140801a50_p*)ref4.p)->refCount[0]);
+                _InterlockedIncrement((volatile long*)&((unsigned char*)&((Actor*)ref4.p)->_refCount)[0]);
             }
             ev.g1.p = ref4.p;
 
             ev.g2.p = ref3.p;
             if (ref3.p) {
-                _InterlockedIncrement((volatile long*)&((Struct_140801a50_p_b*)ref3.p)->refCount[0]);
+                _InterlockedIncrement((volatile long*)&((unsigned char*)&((Actor*)ref3.p)->_refCount)[0]);
             }
             ev.g2.p = ref3.p;
 
@@ -725,9 +702,9 @@ void Projectile::RequestArt() {
     Request modelRequest = {0, 3, 0x1010001};
     TESModelDB_TESQueuedHandles_AddRequest((TESModelDB__TESQueuedHandles*)*BSAutoQueuedResourceCollection_arrow_52160(&coll), (TESModel*)(base ? (char*)&base->model : 0), &modelRequest);
     if (((unsigned char)(((Struct_Projectile_data_objectReference*)(*(char**)&this->data.objectReference))->unk80 >> 3) & 1) && BSFixedString_length(((char*)this->data.objectReference) + 0x110)) {
-        Struct_140803a10_g* g = (Struct_140803a10_g*)(((char*)this->data.objectReference) + 0x108);
+        TESModel* g = (TESModel*)(((char*)this->data.objectReference) + 0x108);
         Request behaviorRequest = {0, 3, 0x1010001};
-        BSModelDB_Request((const char*)((TESModel*)g)->GetModel(), &this->muzzleFlashDBHandle, &behaviorRequest, 0);  // class: GUESS (confidence: medium) (read, not recorded)
+        BSModelDB_Request((const char*)g->GetModel(), &this->muzzleFlashDBHandle, &behaviorRequest, 0);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     (*(char*)&this->artRequested) = 1;
 }

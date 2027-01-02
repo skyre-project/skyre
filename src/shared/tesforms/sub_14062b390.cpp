@@ -1,6 +1,7 @@
 // name: BSTScatterTable::InsertOrAssign  // src: GUESS (confidence: medium) (chained scatter table insert; assigns existing node value via BSFixedString::operator=, else allocat)
 // sub_14062b390: insert-or-assign into a chained scatter table (0x18-byte nodes: 64-bit key via sub_140632c40 compare, value copied with sub_140eb1040/sub_140eb11e0); returns 1
 #include "types/_nested.h"
+#include "types/BSFixedString.h"
 #include <intrin.h>
 #include "skd_ints.h"
 
@@ -56,9 +57,6 @@ namespace {
 struct Struct_14062b390_bucket;
 }
 
-// Opaque_14062b390_value: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14062b390_value;
-
 namespace {
 // Struct_14062b390_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14062b390_bucket {
@@ -76,7 +74,7 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 extern "C" void BSTScatterTable_Grow_2fd00(void* a);  // 14062fd00
 
 // Hash-table insert (key at *a2, value a3) with chained buckets and displacement; returns 1.
-extern "C" char sub_14062b390(clib::BSTScatterTableBody* table /* src: GUESS (medium) */, u64* key /* src: GUESS (medium) */, Opaque_14062b390_value* value /* src: GUESS (medium) */) {
+extern "C" char sub_14062b390(clib::BSTScatterTableBody* table /* src: GUESS (medium) */, u64* key /* src: GUESS (medium) */, BSFixedString* value /* src: GUESS (medium) */) {
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *key);
     char* buckets;  // src: GUESS (medium)

@@ -2,6 +2,7 @@
 // Layout: types/CombatBehaviorTreeNodeObjectBase.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with CombatBehaviorTreeNodeObjectBase.cpp.
 #include "types/BGSSaveGameBuffer.h"
+#include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorTreeNodeObjectBase.h"
 #include <intrin.h>
 #include "types/BGSLoadGameBuffer.h"
@@ -29,15 +30,6 @@ static_assert(sizeof(Struct_1408708a0_tlsSlot) == 0x8, "Struct_1408708a0_tlsSlot
 // Opaque_140871a70_candidate: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140871a70_candidate;
 
-namespace {
-// Struct_1408708a0_slotTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408708a0_slotTable {
-    unsigned char _pad_0[0x20];
-    unsigned int childCount;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_1408708a0_slotTable) == 0x28, "Struct_1408708a0_slotTable layout");
-}
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);  // 140639cd0
 extern "C" void* CombatBehaviorThread_Save(BGSSaveGameBuffer* buf, void* p);  // 1408732f0
 namespace {
@@ -125,7 +117,7 @@ long long CombatBehaviorTreeNodeObjectBase::CreateChildThreads() {
     SKD_FN(1408708a0);
     Struct_1408708a0_tlsSlot* tlsSlot = (Struct_1408708a0_tlsSlot*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x6A0);  // src: GUESS (medium)
     Struct_1408708a0_obj* obj = (Struct_1408708a0_obj*)tlsSlot->currentThread;  // src: GUESS (medium)
-    Struct_1408708a0_slotTable* slotTable = (Struct_1408708a0_slotTable*)obj->slotTable;  // src: GUESS (medium)
+    CombatBehaviorTreeNode* slotTable = (CombatBehaviorTreeNode*)obj->slotTable;  // src: GUESS (medium)
     unsigned passIndex = 0;  // src: GUESS (medium)
     if (this->childCount) {
         do {

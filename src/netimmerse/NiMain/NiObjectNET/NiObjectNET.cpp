@@ -1,6 +1,8 @@
 // NiObjectNET: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiObjectNET.h
 #include "types/TESObjectREFR.h"
+#include "types/BSFixedString.h"
+#include "engine_views.h"
 #include "types/NiControllerManager.h"
 #include "types/BSBehaviorGraphExtraData.h"
 #include "types/NiIntegerExtraData.h"
@@ -37,15 +39,6 @@ struct Struct_o_a0 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
 };
-}
-
-namespace {
-// Struct_140eea3e0_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140eea3e0_c2 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140eea3e0_c2) == 0xC, "Struct_140eea3e0_c2 layout");
 }
 
 namespace {
@@ -107,9 +100,6 @@ namespace {
 struct Struct_1410194e0_fadeWalk;
 struct Struct_1410194e0_walk;
 }
-
-// Opaque_140eea3e0_r: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140eea3e0_r;
 
 // Opaque_140eea9a0_objChild: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140eea9a0_objChild;
@@ -424,7 +414,7 @@ void NiObjectNET::CopyMembers(NiObjectNET* dst /* src: GUESS (medium) */, char* 
             tmp[len - 2] = ctx->appendChar;
             tmp[len - 1] = 0;
             unsigned long long fs;  // src: GUESS (low)
-            Opaque_140eea3e0_r* r = (Opaque_140eea3e0_r*)BSFixedString_ctor_b0f90(&fs, tmp);  // src: GUESS (low)
+            BSFixedString* r = (BSFixedString*)BSFixedString_ctor_b0f90(&fs, tmp);  // src: GUESS (low)
             BSFixedString_assign_b11e0((char**)&dst->name, (char**)r);
             BSFixedString_Release((clib::BSFixedString*)&fs);
             crt_NiFree(tmp);
@@ -447,7 +437,7 @@ void NiObjectNET::CopyMembers(NiObjectNET* dst /* src: GUESS (medium) */, char* 
         Struct_140eea3e0_child* child = (Struct_140eea3e0_child*)((char**)self_->extra)[i];  // src: GUESS (medium)
         if (child) {
             if ((char)((VF)(*(const NiExtraData_vtbl**)((char*)child))->IsCloneable)((char*)child)) {  // class: RECORDED (receiver seen in the original game)
-                Struct_140eea3e0_c2* clonedChild = (Struct_140eea3e0_c2*)((VF)(*(const NiObject_vtbl**)((char*)child))->CreateClone)((char*)child, (char*)ctx);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
+                CountedObject* clonedChild = (CountedObject*)((VF)(*(const NiObject_vtbl**)((char*)child))->CreateClone)((char*)child, (char*)ctx);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
                 _InterlockedIncrement((volatile long*)&clonedChild->refCount);
                 fn[0] = vtbl_1417efb40;
                 fn[1] = &s;

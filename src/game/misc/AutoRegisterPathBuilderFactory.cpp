@@ -1,6 +1,7 @@
 // AutoRegisterPathBuilderFactory: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AutoRegisterPathBuilderFactory.h
 #include "types/CombatPathingRequestStandard.h"
+#include "engine_views.h"
 #include "types/CombatPathingRequestMultiGoal.h"
 #include "polymorphic_object.h"
 #include "types/BSPathingRequest.h"
@@ -19,15 +20,6 @@ struct Struct_1408e4b50_this {
 static_assert(sizeof(Struct_1408e4b50_this) == 0x10, "Struct_1408e4b50_this layout");
 }
 
-namespace {
-// Struct_1408e4c70_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408e4c70_held {
-    long unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408e4c70_held) == 0xC, "Struct_1408e4c70_held layout");
-}
 extern "C" void BSPathingSolution_dtor(char* self);  // 1411d7300
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" unsigned char CombatPathingRequestBuilder_BuildPath(void* unusedCtx, __int64* key, volatile long** outValue);  // 1408e5cd0
@@ -88,7 +80,7 @@ AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_Com
 __int64 AutoRegisterPathBuilderFactory::BuildPath_1408e4c70(__int64* aspRequest /* name src: FO4_PDB */, volatile long** aspRetSolution /* name src: FO4_PDB */) {
     SKD_FN(1408e4c70);
     unsigned char result;  // src: GUESS (medium)
-    volatile Struct_1408e4c70_held* held;  // src: GUESS (medium)
+    volatile CountedObject* held;  // src: GUESS (medium)
     // splitlocal_fix: retail stack record rsp+0x68..0x80 {holdRef +0x0, savedRef +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v12[0x8 + 0x20];
     using slf_v12_t0 = __int64;
@@ -99,7 +91,7 @@ __int64 AutoRegisterPathBuilderFactory::BuildPath_1408e4c70(__int64* aspRequest 
     static_assert(sizeof(slf_v12_t1) <= 0x8, "splitlocal_fix: v14 overruns its retail slot");
     BSPathingRequest* obj = (BSPathingRequest*)aspRequest[0];  // src: GUESS (low)
     if (obj && (int)obj->GetType() == CombatPathingRequestMultiGoal::GetType_1408e7c60()) {
-        held = (Struct_1408e4c70_held*)aspRequest[0];
+        held = (CountedObject*)aspRequest[0];
         savedRef = (__int64)held;
         if (held)
             _InterlockedIncrement((volatile long*)&held->refCount);

@@ -3,13 +3,10 @@
 // The low four bits of the first byte choose the edge type and the width of its numbers. The numbers follow without gaps,
 // lowest bits first, each one signed.
 #include "gfx_path_edges.h"
+#include "msvc_std.h"
 
 namespace {
 // the reader as far as the unpacker uses it; src: SHAPE (unk<offset>)
-struct Struct_140e1e140_reader {
-    const unsigned char* const* data;  // 00  // src: GUESS (confidence: high) (container whose first field points to the packed bytes)
-};
-static_assert(sizeof(Struct_140e1e140_reader) == 0x8, "Struct_140e1e140_reader layout");
 
 struct EdgeFormat {
     gfx::EdgeType type;
@@ -40,9 +37,9 @@ constexpr EdgeFormat kEdgeFormats[16] = {
 };
 }  // namespace
 
-extern "C" int sub_140e1e140(const Struct_140e1e140_reader* reader /* src: GUESS (high) */, unsigned position /* src: GUESS (high) */,
+extern "C" int sub_140e1e140(const msvc::String* reader /* src: GUESS (high) */, unsigned position /* src: GUESS (high) */,
                              gfx::Edge* edge /* src: GUESS (high) */) {
-    const unsigned char* data = *reader->data;
+    const unsigned char* data = *((unsigned char **const)reader->heapChars);
     const EdgeFormat& format = kEdgeFormats[data[position] & 0xF];
 
     edge->type = format.type;

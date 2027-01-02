@@ -19,15 +19,6 @@ struct Struct_1410e8580_data_el {
 static_assert(sizeof(Struct_1410e8580_data_el) == 0x14, "Struct_1410e8580_data_el layout");
 }
 
-namespace {
-// Struct_1410e8580_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410e8580_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410e8580_DAT_1420bce08) == 0x28, "Struct_1410e8580_DAT_1420bce08 layout");
-}
-
 struct ArrData {
     Struct_1410e8580_data_el* data;
     int size;
@@ -208,7 +199,7 @@ extern "C" void sub_1410e8580(
 
     map1.size = 0;
     if (map1.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410e8580_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc,
             map1.data,
             (map1.capAndFlags & 0x3FFFFFFF) << 2);
@@ -218,7 +209,7 @@ extern "C" void sub_1410e8580(
 
     map0.size = 0;
     if (map0.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410e8580_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc,
             map0.data,
             (map0.capAndFlags & 0x3FFFFFFF) << 2);

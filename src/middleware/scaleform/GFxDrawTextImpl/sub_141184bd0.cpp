@@ -1,5 +1,6 @@
 // name: GFxDrawTextImpl::SetUnderline  // src: SCALEFORM_SDK (slot of a matched vtable 0.599, 2 matched callees agree; declared void GFxDrawTextImpl::SetUnderline(bool,unsigned __int64,unsigned __int64))
 #include "types/GMemoryHeap.h"
+#include "engine_views.h"
 #include "types/GFxTextFormatRecord.h"
 #include "types/BSScaleformTextFieldData.h"
 #include "types/GFxDrawTextImpl.h"
@@ -13,14 +14,6 @@ namespace {
 struct Struct_dec_ref_LL {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
-};
-}
-
-namespace {
-// Struct_141184bd0_LL: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141184bd0_LL {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -107,7 +100,7 @@ extern "C" long long sub_141184bd0(GFxDrawTextImpl* self, unsigned char mode /* 
         GFxFontHandle_Release((int*)b.v12);
     if (b.v11)
         GRefCountNTSImpl_Release((void*)b.v11);
-    long long ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_141184bd0_LL*)(b.v10 & -4LL))->refCount[0], -1);  // src: GUESS (low)
+    long long ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(b.v10 & -4LL))->refCount)[0], -1);  // src: GUESS (low)
     if ((int)ret == 1)
         ret = rel_tail(b.v10);
     if (dec_ref(b.v9) == 1)

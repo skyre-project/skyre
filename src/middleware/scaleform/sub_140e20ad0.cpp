@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <cstdint>
 #include "global_names.h"  // global names
+#include "types/GFxPathData__EdgesIterator.h"
 
 namespace {
 
@@ -48,24 +49,6 @@ static_assert(offsetof(Struct_140e20ad0_pathsIterator, index) == 0x28, "index");
 static_assert(offsetof(Struct_140e20ad0_pathsIterator, scale) == 0x30, "scale");
 static_assert(sizeof(Struct_140e20ad0_pathsIterator) == 0x38, "Struct_140e20ad0_pathsIterator layout");
 
-// Struct_140e20ad0_edgesIterator: GFxPathData::EdgesIterator as sub_140e24520 fills it; src: SHAPE
-struct Struct_140e20ad0_edgesIterator {
-    unsigned char _pad_0[0x8];
-    unsigned int index;                 // 08  // src: GUESS (confidence: high)
-    unsigned int count;                 // 0C  // src: GUESS (confidence: high)
-    int moveX;                          // 10  // src: GUESS (confidence: medium)
-    int moveY;                          // 14  // src: GUESS (confidence: medium)
-    int curveFlags;                     // 18  // src: GUESS (confidence: medium) (bit per edge: curve)
-    unsigned int curveMask;             // 1C  // src: GUESS (confidence: medium)
-    const short* shortData;             // 20  // src: GUESS (confidence: medium) (16-bit edge records)
-    const int* intData;                 // 28  // src: GUESS (confidence: medium) (32-bit edge records)
-    float scale;                        // 30
-    unsigned char _pad_34[0x4];
-};
-static_assert(offsetof(Struct_140e20ad0_edgesIterator, moveX) == 0x10, "moveX");
-static_assert(offsetof(Struct_140e20ad0_edgesIterator, shortData) == 0x20, "shortData");
-static_assert(offsetof(Struct_140e20ad0_edgesIterator, scale) == 0x30, "scale");
-static_assert(sizeof(Struct_140e20ad0_edgesIterator) == 0x38, "Struct_140e20ad0_edgesIterator layout");
 
 // Struct_140e20ad0_page: header of one path data page; data starts at +0x0C; src: SHAPE
 struct Struct_140e20ad0_page {
@@ -86,7 +69,7 @@ const unsigned int kHashSeed = 5381;  // src: GUESS (confidence: high) (SDBM see
 
 }  // namespace
 
-extern "C" void GFxPathData_EdgesIterator_ctor(Struct_140e20ad0_edgesIterator* edges, const Struct_140e20ad0_pathsIterator* paths);  // 140e24520
+extern "C" void GFxPathData_EdgesIterator_ctor(GFxPathData__EdgesIterator* edges, const Struct_140e20ad0_pathsIterator* paths);  // 140e24520
 
 extern "C" float DAT_1417ed69c;  // 0.05f
 extern "C" float DAT_141b5be28;  // 1.0f
@@ -149,19 +132,19 @@ extern "C" unsigned int sub_140e20ad0(Struct_140e20ad0_shape* shape /* src: GUES
         }
         h = HashBytes(h, styles, sizeof(styles));
 
-        Struct_140e20ad0_edgesIterator edges;
+        GFxPathData__EdgesIterator edges;
         GFxPathData_EdgesIterator_ctor(&edges, &paths);
 
         float move[2];
-        move[0] = (float)edges.moveX * edges.scale;
-        move[1] = (float)edges.moveY * edges.scale;
+        move[0] = (float)edges.MoveX * edges.Sfactor;
+        move[1] = (float)edges.MoveY * edges.Sfactor;
         h = HashBytes(h, move, sizeof(move));
 
-        const short* shortData = edges.shortData;
-        const int* intData = edges.intData;
-        unsigned int mask = edges.curveMask;
-        int flags = edges.curveFlags;
-        for (unsigned int edgeIndex = edges.index; edgeIndex < edges.count; ++edgeIndex) {
+        const short* shortData = (const short *)edges.pVertices16;
+        const int* intData = (const int *)edges.pVertices32;
+        unsigned int mask = edges.CurEdgesInfoMask;
+        int flags = edges.CurEdgesInfo;
+        for (unsigned int edgeIndex = edges.EdgeIndex; edgeIndex < edges.EdgesCount; ++edgeIndex) {
             Struct_140e20ad0_edge edge;
             int* end;
             if (shortData) {

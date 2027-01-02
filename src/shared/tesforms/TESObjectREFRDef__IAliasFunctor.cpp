@@ -2,18 +2,10 @@
 // Layout: types/TESObjectREFRDef__IAliasFunctor.h
 #include "polymorphic_object.h"
 #include "types/TESObjectREFRDef__IAliasFunctor.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140383d10_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140383d10_holder {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140383d10_holder) == 0x10, "Struct_140383d10_holder layout");
-}
 extern "C" char DAT_141840150[];
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -21,7 +13,7 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 // sub_140383d10  name: TESObjectREFRDef__IAliasFunctor::~TESObjectREFRDef__IAliasFunctor  // src: GUESS (confidence: medium) (releases refcounted member at +8, resets vtable to IAliasFunctor base, returns it)
 void** TESObjectREFRDef__IAliasFunctor::Destruct() {
     SKD_FN(140383d10);
-    Struct_140383d10_holder* holder = (Struct_140383d10_holder*)*(void**)&this->unk08;  // src: GUESS (medium) refcounted object pointed to by unk08
+    CountedObject* holder = (CountedObject*)*(void**)&this->unk08;  // src: GUESS (medium) refcounted object pointed to by unk08
     // Drop one reference; the last owner calls the holder's release slot.
     if (holder && _InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) == 1)
         ((PolymorphicObject*)holder)->DeletingDtor(1);

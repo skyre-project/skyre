@@ -7,19 +7,12 @@
 // string is rebuilt through sub_140eb1430.
 #include <string.h>
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "skd_ints.h"
 
 // Opaque_1406e2e80_oldValues: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406e2e80_oldValues;
 
-namespace {
-// Struct_1406e2e80_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406e2e80_table {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-};
-static_assert(sizeof(Struct_1406e2e80_table) == 0x10, "Struct_1406e2e80_table layout");
-}
 extern "C" char DAT_143243f88[];
 
 extern "C" void BSReadWriteLock_LockForWrite(void* lock) throw(...);  // 140ce32d0
@@ -66,7 +59,7 @@ struct ValueTable {
 }
 
 // body: MUDCRAB (unmapped/support/ActorValueStorage_6e2e80.cpp)
-extern "C" void sub_1406e2e80(Struct_1406e2e80_table* table /* src: GUESS (medium) */, unsigned int keyByte /* src: GUESS (medium) */, float value /* src: GUESS (medium) */) throw(...) {
+extern "C" void sub_1406e2e80(clib::ActorValueStorage* table /* src: GUESS (medium) */, unsigned int keyByte /* src: GUESS (medium) */, float value /* src: GUESS (medium) */) throw(...) {
     const unsigned char key = (unsigned char)(keyByte + 1);  // stored keys are biased by +1
     ValueLock lock(AVLock);
     ValueTable* self = (ValueTable*)table;  // src: GUESS (medium)

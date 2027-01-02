@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Conditionally dispatches via a1->[0xc8] on a 56-byte temp filled from a2->[0x38]; then releases a2->[0x38] and clears it.
 #include <windows.h>
+#include "types/std__function.h"
 
 namespace {
 // Struct_141255a50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -14,18 +15,9 @@ struct Struct_141255a50_a1 {
 static_assert(sizeof(Struct_141255a50_a1) == 0xD0, "Struct_141255a50_a1 layout");
 }
 
-namespace {
-// Struct_141255a50_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141255a50_a2 {
-    unsigned char _pad_0[0x38];
-    void* callback;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141255a50_a2) == 0x40, "Struct_141255a50_a2 layout");
-}
-
 extern "C" long long BSPlatform_BNet_UserContentManager_SearchDefault(void*, void*);  // 1412be850
 
-extern "C" long long sub_141255a50(Struct_141255a50_a1* self /* src: GUESS (medium) */, Struct_141255a50_a2* object /* src: GUESS (low) */) {
+extern "C" long long sub_141255a50(Struct_141255a50_a1* self /* src: GUESS (medium) */, std__function* object /* src: GUESS (low) */) {
     long long result = -1;
     if (self->isEnabled) {
         void* unkC8 = self->platform;
@@ -39,7 +31,7 @@ extern "C" long long sub_141255a50(Struct_141255a50_a1* self /* src: GUESS (medi
             slf_buf_t1& copy = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
             static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: v10 overruns its retail slot");
             copy = 0;
-            void* o = object->callback;
+            void* o = object->impl;
             if (o) {
                 copy = (*(long long (**)(void*, void*))(*(char**)o))(o, buf);
                 unkC8 = self->platform;
@@ -47,10 +39,10 @@ extern "C" long long sub_141255a50(Struct_141255a50_a1* self /* src: GUESS (medi
             result = BSPlatform_BNet_UserContentManager_SearchDefault(unkC8, buf);
         }
     }
-    char* unk38 = (char*)object->callback;
+    char* unk38 = (char*)object->impl;
     if (unk38) {
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)object);
-        object->callback = 0;
+        object->impl = 0;
     }
     return result;
 }

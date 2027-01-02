@@ -2,20 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Calls vtable slot 0x78 on a looked-up object, releases a temp ref, and stores the result into a1+8.
 #include "types/GASValue.h"
+#include "types/GASStringNode.h"
 #include "types/GASEnvironment.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GASFnCall.h"
 
-namespace {
-// Struct_140dd11c0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140dd11c0_obj {
-    long long chars;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140dd11c0_obj) == 0x18, "Struct_140dd11c0_obj layout");
-}
 struct Obj;
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" char* GASFnCall_Arg(char* self, int flag);  // 140d0c7f0
@@ -36,9 +27,9 @@ extern "C" void sub_140dd11c0(GASFnCall* fnCall) {
             char* argumentSlot = GASFnCall_Arg((char*)fnCall, 0);
             long long compositionText;
             GASValue_ToStringImpl(argumentSlot, &compositionText, reloadedEnvironment, -1, managerResult);
-            Struct_140dd11c0_obj* obj = (Struct_140dd11c0_obj*)compositionText;
-            managerResult = (*(unsigned char (**)(void*, long long))(*(char**)manager + 0x78))(manager, obj->chars);
-            if (--obj->refCount == 0)
+            GASStringNode* obj = (GASStringNode*)compositionText;
+            managerResult = (*(unsigned char (**)(void*, long long))(*(char**)manager + 0x78))(manager, (long long)obj->pData);
+            if (--obj->RefCount == 0)
                 GASStringNode_ReleaseNode((Obj*)obj);
         }
         GASValue* result = fnCall->Result;

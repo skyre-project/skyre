@@ -46,16 +46,6 @@ struct Struct_140e49670_unk10 {
 }
 
 namespace {
-// Struct_140e49670_curLine: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e49670_curLine {
-    unsigned char _pad_0[0x2];
-    short advance;  // 02  src: GUESS (medium)
-    unsigned char _pad_4[0x2];
-    short glyphFlags;  // 06  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e49670_curLine) == 0x8, "Struct_140e49670_curLine layout");
-}
-namespace {
 // Struct_140e49670_v10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e49670_v10 {
     unsigned char _pad_0[0x14];
@@ -110,16 +100,6 @@ struct Struct_140e49670_v47 {
     unsigned char formatFlags;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e49670_v47) == 0x1B, "Struct_140e49670_v47 layout");
-}
-namespace {
-// Struct_140e49670_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e49670_cur {
-    unsigned char _pad_0[0x2];
-    unsigned short advance;  // 02  src: GUESS (medium)
-    unsigned char _pad_4[0x2];
-    unsigned short glyphFlags;  // 06  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e49670_cur) == 0x8, "Struct_140e49670_cur layout");
 }
 namespace {
 // Struct_140e49670_v50: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -519,16 +499,16 @@ long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
     i64 curLine = layout->lastGlyph;  // src: GUESS (medium)
     int unk3C = rnd(unk38);
     if (curLine) {
-        short unk06 = ((Struct_140e49670_curLine*)curLine)->glyphFlags;
+        short unk06 = ((GFxTextLineBuffer__GlyphEntry*)curLine)->Flags;
         short lineFlags;
         if (unk3C < 0) {
-            ((Struct_140e49670_curLine*)curLine)->advance = abs(unk3C);
+            ((GFxTextLineBuffer__GlyphEntry*)curLine)->Advance = abs(unk3C);
             lineFlags = unk06 | 0x40;
         } else {
-            ((Struct_140e49670_curLine*)curLine)->advance = unk3C;
+            ((GFxTextLineBuffer__GlyphEntry*)curLine)->Advance = unk3C;
             lineFlags = unk06 & 0xFFBF;
         }
-        ((Struct_140e49670_curLine*)curLine)->glyphFlags = lineFlags;
+        ((GFxTextLineBuffer__GlyphEntry*)curLine)->Flags = lineFlags;
     }
     int unk78 = layout->runningHeight;
     if (layout->fontHandle)
@@ -647,17 +627,17 @@ long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
                                 ((i64(*)(i64 p))GFxFontHandle_Release)(it.v80);
                             break;
                         }
-                        unsigned short unk06 = ((Struct_140e49670_cur*)it.cur)->glyphFlags;
+                        unsigned short unk06 = ((GFxTextLineBuffer__GlyphEntry*)it.cur)->Flags;
                         if ((unk06 & 2) != 0) {
-                            int unk02 = ((Struct_140e49670_cur*)it.cur)->advance;
+                            int unk02 = ((GFxTextLineBuffer__GlyphEntry*)it.cur)->Advance;
                             if ((unk06 & 0x40) != 0)
-                                unk02 = -((Struct_140e49670_cur*)it.cur)->advance;
+                                unk02 = -((GFxTextLineBuffer__GlyphEntry*)it.cur)->Advance;
                             int adjustedDelta = gapShare + unk02;
                             if (adjustedDelta < 0) {
-                                ((Struct_140e49670_cur*)it.cur)->advance = (short)abs(adjustedDelta);
+                                ((GFxTextLineBuffer__GlyphEntry*)it.cur)->Advance = (short)abs(adjustedDelta);
                                 ((Struct_140e49670_v50*)current)->glyphFlags = unk06 | 0x40;
                             } else {
-                                ((Struct_140e49670_cur*)it.cur)->advance = (short)adjustedDelta;
+                                ((GFxTextLineBuffer__GlyphEntry*)it.cur)->Advance = (short)adjustedDelta;
                                 ((Struct_140e49670_v50*)current)->glyphFlags = unk06 & 0xFFBF;
                             }
                         }

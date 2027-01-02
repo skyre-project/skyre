@@ -7,8 +7,6 @@
 #include "types/MemoryManager.h"
 #include <intrin.h>
 
-// Opaque_1408c1080_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408c1080_mem;
 // sub_1408c1080: lazily init static slot, allocate 0x1A0-byte CombatPathBuilder, construct it with two refs held.
 struct CombatPathBuilderStandard;
 extern "C" char DAT_141962710[];
@@ -42,7 +40,7 @@ extern "C" CombatPathBuilderT* sub_1408c1080(CombatPathingRequestGeneric* holder
     CleanupGuard guard;  // src: GUESS (medium)
     void** builder;  // src: GUESS (medium)
     // Lazily initialise the static MemoryManager slot before first use.
-    Opaque_1408c1080_mem* mem = (Opaque_1408c1080_mem*)MemoryManager::Instance().Allocate(0x1A0, 0, false);  // src: GUESS (medium)
+    CombatPathBuilderStandard* mem = (CombatPathBuilderStandard*)MemoryManager::Instance().Allocate(0x1A0, 0, false);  // src: GUESS (medium)
     builder = (void**)mem;
     if (mem) {
         guard.ref0 = (char*)holder;
@@ -52,7 +50,7 @@ extern "C" CombatPathBuilderT* sub_1408c1080(CombatPathingRequestGeneric* holder
         if (holder)
             _InterlockedIncrement((volatile long*)&holder->_refCount);
         guard.flags = 3;
-        ((CombatPathBuilderStandard*)mem)->Construct(&guard.ref1, (volatile long**)arspSolution);
+        mem->Construct(&guard.ref1, (volatile long**)arspSolution);
         *builder = CombatPathBuilderT_CombatPathBuilderStandard_CombatPathingGoalPolicyReturnToCombatAre_vftable;
     } else {
         builder = nullptr;

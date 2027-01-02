@@ -2,6 +2,8 @@
 // Layout: types/BGSProcedureSay.h
 #include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
+#include "types/BSFixedString.h"
+#include "types/BGSPackageDataTopic.h"
 #include "types/IAITarget.h"
 #include "types/BGSPackageDataRef.h"
 #include "types/NiRefObject.h"
@@ -37,9 +39,6 @@ struct Struct_140482fb0_dataPtr {
 };
 static_assert(sizeof(Struct_140482fb0_dataPtr) == 0x10, "Struct_140482fb0_dataPtr layout");
 }
-
-// Opaque_140482fb0_rdi: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140482fb0_rdi;
 
 namespace {
 // Struct_140482fb0_arg2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -96,8 +95,6 @@ struct EvalContext {
 extern "C" char DAT_1418cfb80[];
 // Opaque_140483380_creator: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140483380_creator;
-// Opaque_140483380_key: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140483380_key;
 extern "C" void BSFixedString_Release(void* fs);  // 140eb1100
 extern "C" char DAT_1431ec920[];
 extern "C" char DAT_1418cfce0[];
@@ -129,7 +126,7 @@ void BGSProcedureSay::Process(char* dataPtr /* src: GUESS (low) */) {
     }
 
     char* procData = (char*)&this->parameters;  // src: GUESS (low)
-    Opaque_140482fb0_rdi* rdi = (Opaque_140482fb0_rdi*)BGSProcedureBase_ParameterArray_GetParam(procData, 0, params->packageData);
+    BGSPackageDataTopic* rdi = (BGSPackageDataTopic*)BGSProcedureBase_ParameterArray_GetParam(procData, 0, params->packageData);
     if (!rdi) {
         return;
     }

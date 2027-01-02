@@ -1,6 +1,7 @@
 // name: GASBevelFilterObject::GetMember  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.882, 2 matched callees agree; declared bool GASBevelFilterObject::GetMember(GASEnvironment *,GASString const &,GASValue *))
 // sub_140de3650: Scaleform GFx bevel filter ActionScript member getter
 #include "types/GASValue.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASEnvironment.h"
 #include "types/GVClass_141a3aaf0.h"
 #include <string.h>
@@ -16,15 +17,6 @@ struct Struct_140de3650_a1 {
     unsigned char shadowAlpha;  // 6F  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de3650_a1) == 0x70, "Struct_140de3650_a1 layout");
-}
-
-namespace {
-// Struct_140de3650_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140de3650_unkF0 {
-    unsigned char _pad_0[0x4F8];
-    void* stringManager;  // 4F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140de3650_unkF0) == 0x500, "Struct_140de3650_unkF0 layout");
 }
 
 namespace {
@@ -108,7 +100,7 @@ extern "C" char sub_140de3650(GVClass_141a3aaf0* filterBase /* src: GUESS (mediu
         return 1;
     }
     if (strcmp(name, "type") == 0) {
-        void* mgr = ((Struct_140de3650_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->stringManager;
+        void* mgr = environment->StringContext_pContext->StringManager;
         const char* typeStr = ((filterBase->unk50 >> 9) & 1) ? "inner" : "outer";
         Obj* s = GASStringManager_CreateStringNode_09c80(mgr, typeStr);
         s->refCount++;

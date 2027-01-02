@@ -1,5 +1,7 @@
 // name: GASRectangleObject::SetProperties  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.688; declared void GASRectangleObject::SetProperties(GASStringContext *,GASValue const * const))
 #include "types/GASRectangleObject.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASStringNode.h"
 #include <stddef.h>
 
 namespace {
@@ -13,24 +15,6 @@ struct Struct_140da9970_a3 {
 static_assert(sizeof(Struct_140da9970_a3) == 0x68, "Struct_140da9970_a3 layout");
 }
 
-namespace {
-// Struct_140da9970_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140da9970_p {
-    unsigned char _pad_0[0x4F8];
-    char* stringManager;  // 4F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140da9970_p) == 0x500, "Struct_140da9970_p layout");
-}
-
-namespace {
-// Struct_140da9970_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140da9970_h {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140da9970_h) == 0x14, "Struct_140da9970_h layout");
-}
-
 struct Obj;
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
@@ -41,43 +25,43 @@ extern "C" long long sub_140da9970(GASRectangleObject* rectangle /* src: GUESS (
     typedef long long (*VFn)(void*, void*, void**, char*, char*);
     char* interfacePtr = (char*)&rectangle->objectInterface;
     char flag = 0;
-    Struct_140da9970_h* h;
+    GASStringNode* h;
     long long result;
 
     {
-        Struct_140da9970_p* p = (Struct_140da9970_p*)*strings;
+        GASGlobalContext* p = (GASGlobalContext*)*strings;
         flag = 0;
-        h = (Struct_140da9970_h*)GASStringManager_CreateConstStringNode(p->stringManager, "x", 1, 0);
-        ++h->refCount;
+        h = (GASStringNode*)GASStringManager_CreateConstStringNode((char *)p->StringManager, "x", 1, 0);
+        ++h->RefCount;
         (*(VFn*)(*(char**)interfacePtr + 0x50))(interfacePtr, strings, (void**)&h, (char*)outputRect, &flag);
-        int* rc = &h->refCount;
+        int* rc = &h->RefCount;
         if (--*rc == 0) GASStringNode_ReleaseNode((Obj*)h);
     }
     {
-        Struct_140da9970_p* p = (Struct_140da9970_p*)*strings;
+        GASGlobalContext* p = (GASGlobalContext*)*strings;
         flag = 0;
-        h = (Struct_140da9970_h*)GASStringManager_CreateConstStringNode(p->stringManager, "y", 1, 0);
-        ++h->refCount;
+        h = (GASStringNode*)GASStringManager_CreateConstStringNode((char *)p->StringManager, "y", 1, 0);
+        ++h->RefCount;
         (*(VFn*)(*(char**)interfacePtr + 0x50))(interfacePtr, strings, (void**)&h, (char*)&outputRect->y, &flag);
-        int* rc = &h->refCount;
+        int* rc = &h->RefCount;
         if (--*rc == 0) GASStringNode_ReleaseNode((Obj*)h);
     }
     {
-        Struct_140da9970_p* p = (Struct_140da9970_p*)*strings;
+        GASGlobalContext* p = (GASGlobalContext*)*strings;
         flag = 0;
-        h = (Struct_140da9970_h*)GASStringManager_CreateConstStringNode(p->stringManager, "width", 5, 0);
-        ++h->refCount;
+        h = (GASStringNode*)GASStringManager_CreateConstStringNode((char *)p->StringManager, "width", 5, 0);
+        ++h->RefCount;
         (*(VFn*)(*(char**)interfacePtr + 0x50))(interfacePtr, strings, (void**)&h, (char*)&outputRect->width, &flag);
-        int* rc = &h->refCount;
+        int* rc = &h->RefCount;
         if (--*rc == 0) GASStringNode_ReleaseNode((Obj*)h);
     }
     {
-        Struct_140da9970_p* p = (Struct_140da9970_p*)*strings;
+        GASGlobalContext* p = (GASGlobalContext*)*strings;
         flag = 0;
-        h = (Struct_140da9970_h*)GASStringManager_CreateConstStringNode(p->stringManager, "height", 6, 0);
-        ++h->refCount;
+        h = (GASStringNode*)GASStringManager_CreateConstStringNode((char *)p->StringManager, "height", 6, 0);
+        ++h->RefCount;
         result = (*(VFn*)(*(char**)interfacePtr + 0x50))(interfacePtr, strings, (void**)&h, (char*)&outputRect->height, &flag);
-        int* rc = &h->refCount;
+        int* rc = &h->RefCount;
         if (--*rc == 0) GASStringNode_ReleaseNode((Obj*)h);
     }
     return result;

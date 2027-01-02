@@ -1,6 +1,7 @@
 // BSNavmeshInfo: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSNavmeshInfo.h
 #include "types/BSNavmeshInfo.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include "types/BSPathingStreamRead.h"
@@ -34,22 +35,6 @@ struct Struct_Rel_a0 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
 };
-}
-namespace {
-// Struct_1411ea0e0_nw: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411ea0e0_nw {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411ea0e0_nw) == 0x10, "Struct_1411ea0e0_nw layout");
-}
-namespace {
-// Struct_1411ea0e0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411ea0e0_o {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411ea0e0_o) == 0xC, "Struct_1411ea0e0_o layout");
 }
 // Opaque_1411ea0e0_nw: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411ea0e0_nw;
@@ -376,9 +361,9 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
             Opaque_1411ea0e0_nw* nw = (Opaque_1411ea0e0_nw*)((void**)doorArray[1])[i];
             if (nw != old) {
                 if (nw)
-                    _InterlockedIncrement((volatile long*)((Struct_1411ea0e0_nw*)nw)->refCount);
+                    _InterlockedIncrement((volatile long*)&((CountedObject*)nw)->refCount);
                 dst[i] = nw;
-                if (old && _InterlockedExchangeAdd((volatile long*)((Struct_1411ea0e0_nw*)old)->refCount, -1) == 1)
+                if (old && _InterlockedExchangeAdd((volatile long*)&((CountedObject*)old)->refCount, -1) == 1)
                     ((PolymorphicObject*)old)->DeletingDtor(1);
             }
         }
@@ -405,7 +390,7 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
         if (doorCount) {
             unsigned int n = doorCount;
             do {
-                Struct_1411ea0e0_o* o = (Struct_1411ea0e0_o*)*doorCursor;
+                CountedObject* o = (CountedObject*)*doorCursor;
                 if (o && _InterlockedExchangeAdd((volatile long*)&o->refCount, -1) == 1)
                     ((PolymorphicObject*)o)->DeletingDtor(1);
                 ++doorCursor;

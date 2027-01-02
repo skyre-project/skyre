@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1413be280: parse "valid" from username-validation JSON response; returns a2 (result pair).
 #include "types/Struct_14137dbe0.h"
+#include "types/bnet__Request.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -21,15 +22,6 @@ struct Struct_1413be280_v11 {
     long long resultCode;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413be280_v11) == 0x90, "Struct_1413be280_v11 layout");
-}
-
-namespace {
-// Struct_1413be280_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413be280_a1 {
-    unsigned char _pad_0[0x23028];
-    char* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413be280_a1) == 0x23030, "Struct_1413be280_a1 layout");
 }
 
 namespace {
@@ -62,16 +54,16 @@ extern "C" char DAT_141b074f8[];
 extern "C" char DAT_141b07520[];
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void** sub_1413be280(Struct_1413be280_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14137dbe0* object /* src: GUESS (low) */) {
+extern "C" void** sub_1413be280(bnet__Request* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14137dbe0* object /* src: GUESS (low) */) {
     bnet_Account_DeviceAuthRequest_StoreErrorMessage((char*)self, (char*)object);
     long long unk1E30 = bnet_ResultFromCoreError(object->httpStatus, object->errorCode, object->errorBody);
     char validFlag = 0;
     if (bnet_HttpResponse_HasError((char*)object)) {
-        char* unk23028 = self->callback;
+        char* unk23028 = (char *)self->callback;
         unk23028[0x80] = 0;
         unk23028[0x4C0] = 1;
         ((Struct_1413be280_unk23028*)self->callback)->resultCode = unk1E30;
-        char* earlyOperation = self->callback;
+        char* earlyOperation = (char *)self->callback;
         self->callback = 0;
         out[0] = earlyOperation;
         out[1] = (void*)bnet_DeleteObject_09e30;
@@ -81,10 +73,10 @@ extern "C" void** sub_1413be280(Struct_1413be280_a1* self /* src: GUESS (medium)
         Struct_1413be280_v11* unk23028 = (Struct_1413be280_v11*)self->callback;
         if (r == 0) {
             unk23028->resultCode = unk1E30;
-            char* resultOperation = self->callback;
+            char* resultOperation = (char *)self->callback;
             resultOperation[0x80] = validFlag;
             resultOperation[0x4C0] = 1;
-            char* answerOperation = self->callback;
+            char* answerOperation = (char *)self->callback;
             self->callback = 0;
             out[0] = answerOperation;
             out[1] = (void*)bnet_DeleteObject_09e30;
@@ -105,7 +97,7 @@ extern "C" void** sub_1413be280(Struct_1413be280_a1* self /* src: GUESS (medium)
                     bnet_ReportLog_bdk_internal((void*)1, str_JSONResponseErrorIn_2);
             }
             ((Struct_1413be280_unk23028*)self->callback)->resultCode = 0x1000000010001LL;
-            char* finalOperation = self->callback;
+            char* finalOperation = (char *)self->callback;
             self->callback = 0;
             out[0] = finalOperation;
             out[1] = (void*)bnet_DeleteObject_09e30;

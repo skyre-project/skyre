@@ -3,6 +3,7 @@
 // Writes the (ref-counted) pointer or null into *out and returns out.
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_1402d45f0_navmesh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -15,16 +16,6 @@ struct Struct_1402d45f0_navmesh {
 static_assert(sizeof(Struct_1402d45f0_navmesh) == 0x38, "Struct_1402d45f0_navmesh layout");
 }
 
-namespace {
-// Struct_1402d45f0_navmeshArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402d45f0_navmeshArray {
-    void* items;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1402d45f0_navmeshArray) == 0x18, "Struct_1402d45f0_navmeshArray layout");
-}
 extern "C" void BSReadWriteLock_LockForRead(void* lock /* src: GUESS (medium) */);  // 140ce3250: BSReadWriteLock::LockRead
 extern "C" void BSReadWriteLock_UnlockForRead(void* lock /* src: GUESS (medium) */);  // 140ce3510: BSReadWriteLock::UnlockRead
 extern "C" char DAT_1431ecc68[];  // global navmesh lock
@@ -37,12 +28,12 @@ struct ReadLock {
 };
 }
 
-extern "C" char** sub_1402d45f0(Struct_1402d45f0_navmeshArray* navmeshArray /* src: GUESS (medium) */, char** out /* src: GUESS (high) */, int formId /* src: GUESS (high) */) {
+extern "C" char** sub_1402d45f0(clib::BSTArray<void>* navmeshArray /* src: GUESS (medium) */, char** out /* src: GUESS (high) */, int formId /* src: GUESS (high) */) {
     ReadLock lk(NavMeshArray_ArrayAccessLock);  // src: GUESS (high) scope guard for the read lock
     unsigned index = 0;  // src: GUESS (high) loop counter
-    unsigned count = navmeshArray->count;  // src: GUESS (medium) array length
+    unsigned count = navmeshArray->size;  // src: GUESS (medium) array length
     if (count) {
-        char** items = (char**)navmeshArray->items;  // src: GUESS (medium) element array
+        char** items = (char**)navmeshArray->data;  // src: GUESS (medium) element array
         do {
             Struct_1402d45f0_navmesh* navmesh = (Struct_1402d45f0_navmesh*)items[index];  // src: GUESS (medium) current entry
             // match on the form ID stored at +0x14

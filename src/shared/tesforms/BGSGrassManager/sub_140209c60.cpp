@@ -3,6 +3,8 @@
 #include "scatter_body.h"
 #include "mem_context.h"
 #include "types/NiNode.h"
+#include "engine_views.h"
+#include "types/BSGeometry.h"
 #include "types/Struct_140197870.h"
 #include "types/NiObject.h"
 #include "types/BSTriShape.h"
@@ -34,42 +36,6 @@ struct Struct_140209c60_p_b {
 }
 
 namespace {
-// Struct_140209c60_unk128: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140209c60_unk128 {
-    unsigned char _pad_0[0x78];
-    char* material;  // 78  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140209c60_unk128) == 0x80, "Struct_140209c60_unk128 layout");
-}
-
-namespace {
-// Struct_140209c60_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140209c60_c {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140209c60_c) == 0xC, "Struct_140209c60_c layout");
-}
-
-namespace {
-// Struct_140209c60_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140209c60_item {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140209c60_item) == 0xC, "Struct_140209c60_item layout");
-}
-
-namespace {
-// Struct_140209c60_srcMat: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140209c60_srcMat {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140209c60_srcMat) == 0xC, "Struct_140209c60_srcMat layout");
-}
-
-namespace {
 // Struct_140209c60_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140209c60_p {
     unsigned char _pad_0[0x10];
@@ -82,7 +48,7 @@ namespace {
 // Struct_140209c60_material: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140209c60_material {
     unsigned char _pad_0[0x48];
-    Struct_140209c60_srcMat* texture;  // 48  src: GUESS (low)
+    CountedObject* texture;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x20];
     unsigned int clampMode;  // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
@@ -106,15 +72,6 @@ struct Struct_140209c60_unk00 {
     unsigned char unk1E0[0x8];  // 1E0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140209c60_unk00) == 0x1E8, "Struct_140209c60_unk00 layout");
-}
-
-namespace {
-// Struct_140209c60_geom: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140209c60_geom {
-    unsigned char _pad_0[0x128];
-    char* shaderProperty;  // 128  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140209c60_geom) == 0x130, "Struct_140209c60_geom layout");
 }
 
 namespace {
@@ -168,32 +125,16 @@ static_assert(sizeof(Struct_140209c60_stream1) == 0x10, "Struct_140209c60_stream
 }
 
 namespace {
-struct Struct_140209c60_rootNode;
-}
-namespace {
 // Struct_140209c60_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140209c60_s {
     unsigned char _pad_0[0xC];
     unsigned int stateFlags;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    Struct_140209c60_rootNode* rootNode;  // 28  src: GUESS (low)
+    NiNode* rootNode;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140209c60_s) == 0x30, "Struct_140209c60_s layout");
 }
 
-
-namespace {
-// Struct_140209c60_rootNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140209c60_rootNode {
-    Struct_140209c60_unk00* unk00;  // 00
-    unsigned char _pad_8[0x110];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140209c60_rootNode) == 0x128, "Struct_140209c60_rootNode layout");
-}
 
 namespace {
 // Struct_140209c60_srcDesc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -466,7 +407,7 @@ found_entry:
 
             if (status == 0) {
                 Struct_140209c60_s* s = (Struct_140209c60_s*)streamRef.p;
-                Struct_140209c60_rootNode* rootNode = s->rootNode;
+                NiNode* rootNode = s->rootNode;
                 if (rootNode) {
                     long state = 0;
                     if ((((s->stateFlags & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) == 0) {
@@ -481,8 +422,8 @@ found_entry:
                                 }
                             }
                             BSTriShape* child = nullptr;
-                            if (rootNode->childCount > 0) {
-                                child = (BSTriShape*)*(char**)rootNode->children;
+                            if (rootNode->children.freeIdx > 0) {
+                                child = (BSTriShape*)*(char**)rootNode->children.data;
                             }
                             BSShaderProperty* oldProp2 = child->shaderProperty;
                             NiAlphaProperty* prop1 = child->alphaProperty;
@@ -527,7 +468,7 @@ found_entry:
                                 newShader = newShaderMem->Construct();
                             }
 
-                            Struct_140209c60_srcMat* srcMat = ((Struct_140209c60_material*)oldProp2->material)->texture;
+                            CountedObject* srcMat = ((Struct_140209c60_material*)oldProp2->material)->texture;
                             Struct_140209c60_dstShaderData* dstShaderData = (Struct_140209c60_dstShaderData*)newShader->material;
                             NiRefObject* oldMat = (NiRefObject*)dstShaderData->mat;
                             if (((char*)oldMat) != (char*)srcMat) {
@@ -563,7 +504,7 @@ found_entry:
                             }
 
                             newGeom->AttachProperty(prop1);
-                            ((NiNode*)rootNode)->SetAt2(nullptr, newGeom);
+                            rootNode->SetAt2(nullptr, newGeom);
 
                             if ((((s->stateFlags & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) == 0) {
                                 _InterlockedCompareExchange((volatile long*)&((Struct_140209c60_p_b*)streamRef.p)->loadState[0], 2, 1);
@@ -578,8 +519,8 @@ found_entry:
                             }
                             break;
                         } else if (state == 2) {
-                            if (rootNode->childCount > 0) {
-                                Struct_140209c60_c* c = (Struct_140209c60_c*)*(char**)rootNode->children;
+                            if (rootNode->children.freeIdx > 0) {
+                                CountedObject* c = (CountedObject*)*(char**)rootNode->children.data;
                                 if (c) {
                                     _InterlockedIncrement((volatile long*)&c->refCount);
                                     geomRef.p = (char*)c;
@@ -596,13 +537,13 @@ found_entry:
                         }
                     }
 
-                    Struct_140209c60_geom* geom = (Struct_140209c60_geom*)geomRef.p;
+                    BSGeometry* geom = (BSGeometry*)geomRef.p;
                     if (geom) {
                         CloneProcess cloneProc;
                         Struct_140209c60_cloned* cloned = (Struct_140209c60_cloned*)((NiObject*)geom)->CreateClone(&cloneProc);
                         entry->cloned = cloned;
                         Struct_140209c60_clonedShader* clonedShader = cloned->clonedShader;
-                        BSShaderProperty_SetMaterial((char*)clonedShader, ((Struct_140209c60_unk128*)geom->shaderProperty)->material, true);
+                        BSShaderProperty_SetMaterial((char*)clonedShader, (char *)geom->shaderProperty->material, true);
                         clonedShader->unk184 = srcDesc->unk1C;
                         BSShaderProperty_SetFlags((char*)clonedShader, 0x2A, srcDesc->unk20);
                         BSShaderProperty_SetFlags((char*)clonedShader, 0x2B, srcDesc->unk21);
@@ -616,7 +557,7 @@ found_entry:
 
                         {
                             SpinLockScope spinLock((volatile long*)&cache->attachQueueLock);
-                            Struct_140209c60_item* item = (Struct_140209c60_item*)entry->cloned;
+                            CountedObject* item = (CountedObject*)entry->cloned;
                             IAllocatorFunctor allocFunc;
                             allocFunc.vtbl = vtbl_1417e16e8;
                             allocFunc.target = &cache->attachQueue;

@@ -1,6 +1,9 @@
 // name: hkpMultiThreadedSimulation::addToiEventWithCriticalSectionLock  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.467, 3 matched callees agree; declared void hkpMultiThreadedSimulation::addToiEventWithCriticalSectionLock(hkpProcessCollisionOutput const &,hkpAgentNnEntry const &,hkCriticalSection *))
 // sub_1410dbcb0: adds a TOI event to the multithreaded simulation TOI event queue
 #include "types/hkpWorld.h"
+#include "types/hkpCollidable.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkpMultiThreadedSimulation.h"
 #include "types/hkError.h"
 #include "types/hkpProcessCollisionOutput.h"
@@ -29,46 +32,6 @@ struct Struct_1410dbcb0_a2 {
     unsigned char unk3060[0x8];         // 3060  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1410dbcb0_a2) == 0x3068, "Struct_1410dbcb0_a2 layout");
-}
-
-namespace {
-// Struct_1410dbcb0_c0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410dbcb0_c0 {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410dbcb0_c0) == 0x21, "Struct_1410dbcb0_c0 layout");
-}
-
-namespace {
-// Struct_1410dbcb0_c1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410dbcb0_c1 {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410dbcb0_c1) == 0x21, "Struct_1410dbcb0_c1 layout");
-}
-
-namespace {
-// Struct_1410dbcb0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410dbcb0_cur {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410dbcb0_cur) == 0x18, "Struct_1410dbcb0_cur layout");
-}
-
-namespace {
-// Struct_1410dbcb0_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410dbcb0_cur2 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410dbcb0_cur2) == 0x18, "Struct_1410dbcb0_cur2 layout");
 }
 
 namespace {
@@ -112,28 +75,6 @@ struct Struct_1410dbcb0_dst {
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1410dbcb0_dst) == 0x88, "Struct_1410dbcb0_dst layout");
-}
-
-namespace {
-// Struct_1410dbcb0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410dbcb0_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410dbcb0_tls) == 0x20, "Struct_1410dbcb0_tls layout");
-}
-
-namespace {
-// Struct_1410dbcb0_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410dbcb0_tls2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410dbcb0_tls2) == 0x20, "Struct_1410dbcb0_tls2 layout");
 }
 
 // 16 bytes kept at a 4/8-aligned offset by retail: __m128 & co would force 16-byte alignment and shift the
@@ -208,13 +149,13 @@ static_assert(offsetof(ToiEvent, f80) == 0x80, "ToiEvent layout");
 }  // namespace
 
 extern "C" void sub_1410dbcb0(hkpMultiThreadedSimulation* sim /* src: GUESS (medium) */, hkpProcessCollisionOutput* collisionOut /* src: GUESS (medium) */, HavokNarrowPhaseJob* narrowJob /* src: GUESS (medium) */, LPCRITICAL_SECTION critSection /* src: GUESS (medium) */) {
-    Struct_1410dbcb0_tls* tls = (Struct_1410dbcb0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410dbcb0_cur* cur = (Struct_1410dbcb0_cur*)tls->writeCursor;
-    if ((uint64_t)cur < tls->bufferEnd) {
-        cur->timerName = "TtAgentJob.addToi";
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((uint64_t)cur < ((unsigned long long)tls->capacityMinusPadding)) {
+        cur->name = "TtAgentJob.addToi";
         uint64_t tsc = __rdtsc();
-        cur->tsc = tsc;
-        tls->writeCursor = (uint64_t)&cur->nextRecord;
+        cur->timeStamp = tsc;
+        tls->end = (char *)(uint64_t)&cur->next;
     }
 
     EnterCriticalSection(critSection);
@@ -255,13 +196,13 @@ extern "C" void sub_1410dbcb0(hkpMultiThreadedSimulation* sim /* src: GUESS (med
     ToiEvent* arr = (ToiEvent*)sim->unk40;
     LeaveCriticalSection(critSection);
 
-    Struct_1410dbcb0_tls2* tls2 = (Struct_1410dbcb0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410dbcb0_cur2* cur2 = (Struct_1410dbcb0_cur2*)tls2->writeCursor;
-    if ((uint64_t)cur2 < tls2->bufferEnd) {
-        cur2->timerName = str_Et;
+    hkMonitorStream* tls2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur2 = (hkMonitorStream__TimerCommand*)tls2->end;
+    if ((uint64_t)cur2 < ((unsigned long long)tls2->capacityMinusPadding)) {
+        cur2->name = str_Et;
         uint64_t tsc2 = __rdtsc();
-        cur2->timestamp = tsc2;
-        tls2->writeCursor = (uint64_t)&cur2->nextRecord;
+        cur2->timeStamp = tsc2;
+        tls2->end = (char *)(uint64_t)&cur2->next;
     }
 
     Struct_1410dbcb0_dst* dst = (Struct_1410dbcb0_dst*)(arr + idx);
@@ -276,10 +217,10 @@ extern "C" void sub_1410dbcb0(hkpMultiThreadedSimulation* sim /* src: GUESS (med
     _mm_store_ps(&dst->contactPosition, _mm_load_ps((const float*)&collisionOut->toi));
     _mm_store_ps(&dst->contactNormal, _mm_load_ps((const float*)((Struct_1410dbcb0_a2*)collisionOut)->contactNormal));
 
-    Struct_1410dbcb0_c0* c0 = (Struct_1410dbcb0_c0*)narrowJob->bodyA;
+    hkpCollidable* c0 = (hkpCollidable*)narrowJob->bodyA;
     dst->entityA = (char*)c0 + (int8_t)c0->ownerOffset;
 
-    Struct_1410dbcb0_c1* c1 = (Struct_1410dbcb0_c1*)narrowJob->bodyB;
+    hkpCollidable* c1 = (hkpCollidable*)narrowJob->bodyB;
     dst->entityB = (char*)c1 + (int8_t)c1->ownerOffset;
 
     _mm_storeu_ps(&dst->unk28, _mm_loadu_ps((const float*)((Struct_1410dbcb0_a2*)collisionOut)->unk3050));

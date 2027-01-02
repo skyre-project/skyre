@@ -2,6 +2,7 @@
 // SetMotionType: validate motion type, queue SetMotionTypeFunctor, report errors via vtable.
 #include "polymorphic_object.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
+#include "engine_views.h"
 #include "types/NiAVObject.h"
 #include "types/TESForm.h"
 #include "types/MemoryManager.h"
@@ -10,16 +11,6 @@
 #include "types/TESObjectREFR.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_140a491d0_oldFunctor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a491d0_oldFunctor {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a491d0_oldFunctor) == 0x10, "Struct_140a491d0_oldFunctor layout");
-}
 
 // Opaque_140a491d0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a491d0_ctx;
@@ -60,7 +51,7 @@ extern "C" bool sub_140a491d0(BSScript__Internal__VirtualMachine* task /* src: G
     Struct_140a491d0_functor* functor;  // src: GUESS (medium)
     char* taskVtbl;  // src: GUESS (medium)
     Opaque_140a491d0_ctx* ctx;  // src: GUESS (low)
-    Struct_140a491d0_oldFunctor* oldFunctor;  // src: GUESS (medium)
+    CountedObject* oldFunctor;  // src: GUESS (medium)
     unsigned srcBuf;  // src: GUESS (low)
     unsigned* srcId;  // src: GUESS (low)
     void* holder[4];  // src: GUESS (medium)
@@ -98,7 +89,7 @@ extern "C" bool sub_140a491d0(BSScript__Internal__VirtualMachine* task /* src: G
             _InterlockedIncrement((volatile long*)&functor->refCount);
         // QueuePostRenderCall: hands the functor to the VM queue
         success = GameVM_pInstance->QueuePostRenderCall(holder);  // src: GUESS (low)
-        oldFunctor = (Struct_140a491d0_oldFunctor*)holder[0];
+        oldFunctor = (CountedObject*)holder[0];
         if (oldFunctor && _InterlockedExchangeAdd((volatile long*)&oldFunctor->refCount, -1) == 1)
             ((PolymorphicObject*)oldFunctor)->DeletingDtor(1);
         if (success) {

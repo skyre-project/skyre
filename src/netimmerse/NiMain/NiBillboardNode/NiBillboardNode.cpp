@@ -37,13 +37,6 @@ struct Struct_140f030a0_self {
 };
 static_assert(sizeof(Struct_140f030a0_self) == 0xA0, "Struct_140f030a0_self layout");
 }
-namespace {
-// Struct_140f030a0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f030a0_child {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_140f030a0_child) == 0x8, "Struct_140f030a0_child layout");
-}
 extern "C" float NiTransform_MakeIdentity(char* a);
 extern "C" float* NiMatrix3_times(const float* A, float* out, const float* B);
 extern "C" char DAT_1420ced98[];
@@ -392,9 +385,9 @@ done: {
     if (n) {
         unsigned i = 0;
         do {
-            Struct_140f030a0_child* child = (Struct_140f030a0_child*)((char**)this->children.data)[(unsigned long long)i];
+            NiAVObject* child = (NiAVObject*)((char**)this->children.data)[(unsigned long long)i];
             if (child)
-                ((NiAVObject*)child)->UpdateDownwardPass((NiUpdateData*)&ud, 0);  // class: RECORDED (receiver seen in the original game)
+                child->UpdateDownwardPass((NiUpdateData*)&ud, 0);  // class: RECORDED (receiver seen in the original game)
             ++i;
         } while (i < this->children.freeIdx);
     }

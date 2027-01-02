@@ -24,8 +24,6 @@ struct Struct_140ec1cc0_entry {
 static_assert(sizeof(Struct_140ec1cc0_entry) == 0x8, "Struct_140ec1cc0_entry layout");
 }
 namespace {
-}
-namespace {
 // Struct_140ec1d80_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec1d80_slot {
     void* events;  // 00  src: GUESS (medium)
@@ -34,14 +32,6 @@ static_assert(sizeof(Struct_140ec1d80_slot) == 0x8, "Struct_140ec1d80_slot layou
 }
 extern "C" void* DAT_143220a98;
 extern "C" __declspec(thread) unsigned int tls_threadStageIndex;
-namespace {
-// Struct_140ec1d30_DAT_143220a98: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ec1d30_DAT_143220a98 {
-    unsigned char _pad_0[0x8];
-    char* threadEntries;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ec1d30_DAT_143220a98) == 0x10, "Struct_140ec1d30_DAT_143220a98 layout");
-}
 namespace {
 // Struct_140ec1d30_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec1d30_tlsBlock {
@@ -117,7 +107,7 @@ int BSThreadStagesManager::SetThreadStage(unsigned idx /* src: GUESS (high) */) 
     Struct_140ec1d30_tlsBlock* tlsBlock = (Struct_140ec1d30_tlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)_tls_index * 8);  // src: GUESS (medium) module TLS block
     unsigned threadSlot = tlsBlock->threadSlot;  // src: GUESS (medium) per-thread slot number
     int fallbackRet = (int)(long long)BSTSingletonSDMBase_QInstancePtr_pinstanceS_2;  // src: GUESS (low) returned when no table entry
-    void*** eventTable = ((void****)(((Struct_140ec1d30_DAT_143220a98*)BSTSingletonSDMBase_QInstancePtr_pinstanceS_2)->threadEntries))[(unsigned long long)threadSlot];  // src: GUESS (medium) event array for this slot
+    void*** eventTable = ((void****)(((BSThreadStagesManager*)BSTSingletonSDMBase_QInstancePtr_pinstanceS_2)->threadEntries))[(unsigned long long)threadSlot];  // src: GUESS (medium) event array for this slot
     if (eventTable) return SetEvent((*(void***)eventTable)[eventIndex]);
     return fallbackRet;  // src: GUESS (low)
 }

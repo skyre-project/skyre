@@ -25,15 +25,6 @@ struct Struct_14020ca20_self_el {
 }
 
 namespace {
-// Struct_14020ca20_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14020ca20_entry {
-    unsigned char _pad_0[0x18];
-    unsigned char next[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14020ca20_entry) == 0x20, "Struct_14020ca20_entry layout");
-}
-
-namespace {
 // Struct_14020ca20_exp: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020ca20_exp {
     unsigned char _pad_0[0x10];
@@ -86,7 +77,7 @@ struct Desc {
 extern "C" int sub_14020ca20(
     char* self, /* src: GUESS (high) */
     void* src, /* src: GUESS (medium) */
-    Struct_14020ca20_entry* entry, /* src: GUESS (medium) */
+    BSResourceEntry* entry, /* src: GUESS (medium) */
     Struct_14020ca20* owner, /* src: GUESS (medium) */
     int bucket, /* src: GUESS (medium) */
     Desc* desc /* src: GUESS (medium) */) {
@@ -137,7 +128,7 @@ extern "C" int sub_14020ca20(
                 }
                 done = true;
                 _mm_mfence();
-                ((BSResourceEntry*)entry)->loadRequest = exp;  // src: GUESS (confidence: low) (read off the code: member BSResourceEntry)
+                entry->loadRequest = exp;  // src: GUESS (confidence: low) (read off the code: member BSResourceEntry)
                 exp->a = desc->a;
                 exp->b = desc->b;
                 exp->c = desc->c;

@@ -2,6 +2,7 @@
 // Layout: types/BGSDecalManager.h
 #include "mem_context.h"
 #include "types/BGSDecalManager.h"
+#include "types/NiAVObject.h"
 #include "types/TESBoundObject.h"
 #include "engine_views.h"
 #include "ref_handle.h"
@@ -365,14 +366,6 @@ struct Functor {  // retail BSTArrayAllocatorFunctor pair: {vtable, array} (was 
     void* arr;
     __forceinline Functor(const void* a) : vt(vtbl_1417e16e8), arr((void*)a) {}
 };
-}
-namespace {
-// Struct_1401ff5e0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401ff5e0_entry {
-    unsigned char _pad_0[0x30];
-    long long parent;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401ff5e0_entry) == 0x38, "Struct_1401ff5e0_entry layout");
 }
 extern "C" void BGSDecalManager_UpdateSimpleDecals(void* self);  // 1402003a0
 extern "C" void* BGSDecalManager_UpdateDecalEmitters(void* self);  // 1402005e0
@@ -1067,7 +1060,7 @@ void* BGSDecalManager::ProcessDeferredReleases() {
             cursor = clampedCursor;
             ret = self->decals;
             entry = (NiRefObject*)((void**)ret)[cursor];
-            if (((Struct_1401ff5e0_entry*)entry)->parent) {
+            if (((NiAVObject*)entry)->parent) {
                 cursor++;
             } else {
                 moveCount = 1;

@@ -3,6 +3,7 @@
 // the BSTArray at a1+0x38 (heap allocator); returns the new object.
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "types/StandardItemData.h"
 
 // Opaque_140904df0_initCtx: an object the code only passes on; src: SHAPE (class not known)
@@ -11,16 +12,6 @@
 #include "types/ItemList.h"
 struct MemoryManager;
 
-namespace {
-// Struct_140904df0_childArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140904df0_childArray {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140904df0_childArray) == 0x18, "Struct_140904df0_childArray layout");
-}
 struct Opaque_140904df0_initCtx;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* sizeField, void* alloc, unsigned int cap, unsigned int elemSize);  // 140ce0a20: BSTArrayBase::ReserveSlot
 extern "C" char DAT_1417e16e8[];
@@ -29,12 +20,12 @@ extern "C" StandardItemData* sub_140904df0(char* owner /* src: GUESS (medium) */
     AutoMemContext scope(MC_UI_SYSTEM);  // src: GUESS (medium) alloc tag scope for the child object
     StandardItemData* mem = (StandardItemData*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium) raw child storage
     StandardItemData* child = (StandardItemData*)(mem ? mem->Construct(owner, (uint64_t)initData, (const uint32_t*)initCtx) : 0);  // src: GUESS (medium) constructed child
-    Struct_140904df0_childArray* childArray = (Struct_140904df0_childArray*)&((ItemList*)owner)->items.data;  // src: GUESS (medium) BSTArray owned by the parent
+    clib::BSTArray<void>* childArray = (clib::BSTArray<void>*)&((ItemList*)owner)->items.data;  // src: GUESS (medium) BSTArray owned by the parent
     void* fn[2];  // src: GUESS (low) allocator callback pair
     fn[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     fn[1] = childArray;
-    unsigned idx = BSTArrayBase_AddUninitialized(&childArray->count, fn, childArray->capacity, 8);  // src: GUESS (medium) insert index, 0xFFFFFFFF = failed
+    unsigned idx = BSTArrayBase_AddUninitialized(&childArray->size, fn, childArray->capacity, 8);  // src: GUESS (medium) insert index, 0xFFFFFFFF = failed
     if (idx != 0xFFFFFFFFu)
-        ((void**)childArray->entries)[idx] = child;
+        ((void**)childArray->data)[idx] = child;
     return child;  // src: GUESS (low)
 }

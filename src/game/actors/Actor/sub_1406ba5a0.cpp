@@ -1,17 +1,9 @@
 // name: Actor::ClearRefCountedEntryArray  // src: GUESS (confidence: low) (releases refcounted entries at +0x20, frees the array, zeroes count at +0x18; name is a guess)
 // sub_1406ba5a0: release refcounted entries in a1's array, free the array, zero its count, tail-call the reset helper
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1406ba5a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406ba5a0_entry {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406ba5a0_entry) == 0x2C, "Struct_1406ba5a0_entry layout");
-}
 
 namespace {
 // Struct_1406ba5a0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -34,11 +26,11 @@ extern "C" void* sub_1406ba5a0(Struct_1406ba5a0_arr* arr /* src: GUESS (medium) 
         if (*countPtr) {
             unsigned remaining = *countPtr;  // src: GUESS (high) loop counter
             do {
-                Struct_1406ba5a0_entry* entry = (Struct_1406ba5a0_entry*)*entries;  // src: GUESS (medium)
+                TESObjectREFR* entry = (TESObjectREFR*)*entries;  // src: GUESS (medium)
                 if (entry) {
-                    NiRefObject* refObj = (NiRefObject*)&entry->handleRefObject;  // src: GUESS (medium) refcounted object embedded at +0x20
+                    NiRefObject* refObj = (NiRefObject*)&static_cast<BSHandleRefObject&>(*entry);  // src: GUESS (medium) refcounted object embedded at +0x20
                     // drop a reference; the last release (low 10 bits wrap to zero) calls the object's vtbl slot 1
-                    if (((_InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) - 1) & 0x3ff) == 0)
+                    if (((_InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) - 1) & 0x3ff) == 0)
                         refObj->DeleteThis();
                 }
                 entries += 1;

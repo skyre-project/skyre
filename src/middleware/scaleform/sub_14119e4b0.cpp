@@ -1,6 +1,7 @@
 // name: png_do_read_transformations  // src: LE_MAP (_png_do_read_transformations, matched by unique string "png_do_rgb_to_gray found nongray pixel")
 // sub_14119e4b0: libpng png_do_read_transformations
 #include <stdint.h>
+#include "types/png_struct.h"
 
 namespace {
 // Struct_14119e4b0_unk200: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -9,61 +10,6 @@ struct Struct_14119e4b0_unk200 {
     unsigned char unk01[0x7];  // 01  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14119e4b0_unk200) == 0x8, "Struct_14119e4b0_unk200 layout");
-}
-
-namespace {
-// Struct_14119e4b0_png: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14119e4b0_png {
-    unsigned char _pad_0[0x130];
-    unsigned char userTransformCallback[0x18];         // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char userBitDepth;               // 148  src: GUESS (medium)
-    unsigned char userChannels;               // 149  src: GUESS (medium)
-    unsigned char _pad_14A[0x2];
-    unsigned int mode;                // 14C  src: GUESS (low)
-    unsigned int flags;                // 150  src: GUESS (medium)
-    unsigned int transformFlags;                // 154  src: GUESS (medium)
-    unsigned char _pad_158[0x98];
-    unsigned int rowNumber;  // 1F0  src: GUESS (medium)
-    unsigned char _pad_1F4[0xC];
-    Struct_14119e4b0_unk200* rowBuffer;  // 200  src: GUESS (medium)
-    unsigned char _pad_208[0x20];
-    unsigned int rowWidth;                // 228  src: GUESS (medium)
-    unsigned int rowBytes;                // 22C  src: GUESS (medium)
-    unsigned char rowColorType;               // 230  src: GUESS (medium)
-    unsigned char rowBitDepth;               // 231  src: GUESS (medium)
-    unsigned char rowChannels;               // 232  src: GUESS (medium)
-    unsigned char rowPixelDepth;               // 233  src: GUESS (medium)
-    unsigned char _pad_234[0xC];
-    long long palette;  // 240  src: GUESS (medium)
-    unsigned char _pad_248[0x2];
-    unsigned short transparentCount;  // 24A  src: GUESS (medium)
-    unsigned char _pad_24C[0x8];
-    unsigned char pass;  // 254  src: GUESS (medium)
-    unsigned char _pad_255[0x1];
-    unsigned char colorType;  // 256  src: GUESS (medium)
-    unsigned char _pad_257[0x7];
-    unsigned short filler;  // 25E  src: GUESS (medium)
-    unsigned char _pad_260[0x8];
-    unsigned char background[0xA];          // 268  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char linearBackground[0x1E];         // 272  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char gammaShift[0x10];         // 290  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    long long gammaTable;                   // 2A0  src: GUESS (medium)
-    long long gammaFromLinear;                   // 2A8  src: GUESS (medium)
-    long long gammaToLinear;                   // 2B0  src: GUESS (medium)
-    long long wideGammaTable;                   // 2B8  src: GUESS (medium)
-    long long wideGammaFromLinear;                   // 2C0  src: GUESS (medium)
-    long long wideGammaToLinear;                   // 2C8  src: GUESS (medium)
-    unsigned char _pad_2D0[0x5];
-    unsigned char significantBits[0xB];          // 2D5  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    long long paletteAlpha;                   // 2E0  src: GUESS (low)
-    unsigned char transparentColor[0xA8];         // 2E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    long long paletteLookup;                   // 390  src: GUESS (medium)
-    long long ditherLookup;                   // 398  src: GUESS (medium)
-    unsigned char _pad_3A0[0x68];
-    unsigned char foundNonGray;  // 408  src: GUESS (medium)
-    unsigned char _pad_409[0x7];
-};
-static_assert(sizeof(Struct_14119e4b0_png) == 0x410, "Struct_14119e4b0_png layout");
 }
 
 namespace {
@@ -95,170 +41,170 @@ extern "C" void sub_1411a72b0(unsigned* ri, unsigned char* row);
 extern "C" void png_do_strip_channel(u32* rowInfo, u8* rowBytes, int flags);  // 1411a7320
 extern "C" void sub_1411a75d0(unsigned* ri, unsigned char* row);
 
-extern "C" void sub_14119e4b0(Struct_14119e4b0_png* png) {
+extern "C" void sub_14119e4b0(png_struct* png) {
     char msg[56];
 
-    if (png->rowBuffer == nullptr) {
-        crt_sprintf(msg, "NULL row buffer for row %ld, pass %d", png->rowNumber, (int)png->pass);
+    if (png->row_buf == nullptr) {
+        crt_sprintf(msg, "NULL row buffer for row %ld, pass %d", png->row_number, (int)png->pass);
         png_error((char*)png, msg);
     }
 
-    unsigned int tr = png->transformFlags;
+    unsigned int tr = png->transformations;
     if (tr & 0x1000) {
-        if (png->rowColorType == 3) {
+        if (png->row_info.color_type == 3) {
             png_do_expand_palette(
-                &png->rowWidth,
-                (png->rowBuffer)->unk01,
-                png->palette,
-                png->paletteAlpha,
-                png->transparentCount);
+                &png->row_info.width,
+                (((Struct_14119e4b0_unk200 *)png->row_buf))->unk01,
+                (long long)png->palette,
+                (long long)png->trans,
+                png->num_trans);
         } else {
             void* tv;
-            if (png->transparentCount != 0 && (tr & 0x2000000))
-                tv = &png->transparentColor;
+            if (png->num_trans != 0 && (tr & 0x2000000))
+                tv = &png->trans_values;
             else
                 tv = nullptr;
-            png_do_expand(&png->rowWidth, (png->rowBuffer)->unk01, tv);
+            png_do_expand(&png->row_info.width, (((Struct_14119e4b0_unk200 *)png->row_buf))->unk01, tv);
         }
     }
 
     if (png->flags & 0x400000) {
         png_do_strip_channel(
-            &png->rowWidth,
-            (unsigned char*)&png->rowBuffer->unk01[0],
+            &png->row_info.width,
+            (unsigned char*)&((Struct_14119e4b0_unk200 *)png->row_buf)->unk01[0],
             ((int)png->flags & 0x400000) | 0x80);
     }
 
-    if ((png->transformFlags & 0x600000) &&
-        png_do_rgb_to_gray((char*)png, &png->rowWidth, (png->rowBuffer)->unk01)) {
-        png->foundNonGray = 1;
-        if (png->transformFlags & 0x400000)
+    if ((png->transformations & 0x600000) &&
+        png_do_rgb_to_gray((char*)png, &png->row_info.width, (((Struct_14119e4b0_unk200 *)png->row_buf))->unk01)) {
+        png->rgb_to_gray_status = 1;
+        if (png->transformations & 0x400000)
             png_warning_a16f0((char*)png, "png_do_rgb_to_gray found nongray pixel");
-        if (png->transformFlags & 0x200000)
+        if (png->transformations & 0x200000)
             png_error((char*)png, "png_do_rgb_to_gray found nongray pixel");
     }
 
-    if ((png->transformFlags & 0x4000) && !(png->mode & 0x800)) {
-        png_do_gray_to_rgb(&png->rowWidth, (png->rowBuffer)->unk01);
+    if ((png->transformations & 0x4000) && !(png->mode & 0x800)) {
+        png_do_gray_to_rgb(&png->row_info.width, (((Struct_14119e4b0_unk200 *)png->row_buf))->unk01);
     }
 
-    if ((png->transformFlags & 0x80) &&
-        (png->transparentCount != 0 || (png->colorType & 4))) {
+    if ((png->transformations & 0x80) &&
+        (png->num_trans != 0 || (png->color_type & 4))) {
         png_do_background(
-            &png->rowWidth,
-            (B*)(png->rowBuffer)->unk01,
-            (long long)&png->transparentColor,
+            &png->row_info.width,
+            (B*)(((Struct_14119e4b0_unk200 *)png->row_buf))->unk01,
+            (long long)&png->trans_values,
             (long long)&png->background,
-            (long long)&png->linearBackground,
-            png->gammaTable,
-            png->gammaFromLinear,
-            png->gammaToLinear,
-            png->wideGammaTable,
-            png->wideGammaFromLinear,
-            png->wideGammaToLinear,
-            (*(B*)&png->gammaShift));
+            (long long)&png->background_1,
+            (long long)png->gamma_table,
+            (long long)png->gamma_from_1,
+            (long long)png->gamma_to_1,
+            (long long)png->gamma_16_table,
+            (long long)png->gamma_16_from_1,
+            (long long)png->gamma_16_to_1,
+            (*(B*)&png->gamma_shift));
     }
 
-    unsigned int tr2 = png->transformFlags;
+    unsigned int tr2 = png->transformations;
     if ((tr2 & 0x2000) &&
-        (!(tr2 & 0x80) || (png->transparentCount == 0 && !(png->colorType & 4))) &&
-        png->colorType != 3) {
+        (!(tr2 & 0x80) || (png->num_trans == 0 && !(png->color_type & 4))) &&
+        png->color_type != 3) {
         png_do_gamma(
-            &png->rowWidth,
-            (png->rowBuffer)->unk01,
-            png->gammaTable,
-            png->wideGammaTable,
-            (*(B*)&png->gammaShift));
+            &png->row_info.width,
+            (((Struct_14119e4b0_unk200 *)png->row_buf))->unk01,
+            (long long)png->gamma_table,
+            (long long)png->gamma_16_table,
+            (*(B*)&png->gamma_shift));
     }
 
-    if (png->transformFlags & 0x400) {
-        unsigned char* p = (png->rowBuffer)->unk01;
-        if (png->rowBitDepth == 16) {
+    if (png->transformations & 0x400) {
+        unsigned char* p = (((Struct_14119e4b0_unk200 *)png->row_buf))->unk01;
+        if (png->row_info.bit_depth == 16) {
             unsigned char* d = p;
-            unsigned int n = png->rowWidth * png->rowChannels;
+            unsigned int n = png->row_info.width * png->row_info.channels;
             for (unsigned int i = 0; i < n; ++i) {
                 *d = *p;
                 p += 2;
                 d += 1;
             }
-            unsigned char ch = png->rowChannels;
-            png->rowBitDepth = 8;
-            png->rowPixelDepth = ch << 3;
-            png->rowBytes = png->rowWidth * ch;
+            unsigned char ch = png->row_info.channels;
+            png->row_info.bit_depth = 8;
+            png->row_info.pixel_depth = ch << 3;
+            png->row_info.rowbytes = png->row_info.width * ch;
         }
     }
 
-    if (png->transformFlags & 0x40) {
+    if (png->transformations & 0x40) {
         png_do_dither(
-            &png->rowWidth,
-            (png->rowBuffer)->unk01,
-            png->paletteLookup,
-            png->ditherLookup);
-        if (png->rowBytes == 0)
+            &png->row_info.width,
+            (((Struct_14119e4b0_unk200 *)png->row_buf))->unk01,
+            (long long)png->palette_lookup,
+            (long long)png->dither_index);
+        if (png->row_info.rowbytes == 0)
             png_error((char*)png, "png_do_dither returned rowbytes=0");
     }
 
-    if (png->transformFlags & 0x20) {
-        InvertChannelBytes(&png->rowWidth, (png->rowBuffer)->unk01);
+    if (png->transformations & 0x20) {
+        InvertChannelBytes(&png->row_info.width, (((Struct_14119e4b0_unk200 *)png->row_buf))->unk01);
     }
 
-    if (png->transformFlags & 0x8) {
-        png_do_unshift(&png->rowWidth, (png->rowBuffer)->unk01, &png->significantBits);
+    if (png->transformations & 0x8) {
+        png_do_unshift(&png->row_info.width, (((Struct_14119e4b0_unk200 *)png->row_buf))->unk01, &png->shift);
     }
 
-    if (png->transformFlags & 0x4) {
-        png_do_unpack(&png->rowWidth, (png->rowBuffer)->unk01);
+    if (png->transformations & 0x4) {
+        png_do_unpack(&png->row_info.width, (((Struct_14119e4b0_unk200 *)png->row_buf))->unk01);
     }
 
-    if (png->transformFlags & 0x1) {
-        png_do_bgr(&png->rowWidth, (png->rowBuffer)->unk01);
+    if (png->transformations & 0x1) {
+        png_do_bgr(&png->row_info.width, (((Struct_14119e4b0_unk200 *)png->row_buf))->unk01);
     }
 
-    if (png->transformFlags & 0x10000) {
-        sub_1411a72b0(&png->rowWidth, (png->rowBuffer)->unk01);
+    if (png->transformations & 0x10000) {
+        sub_1411a72b0(&png->row_info.width, (((Struct_14119e4b0_unk200 *)png->row_buf))->unk01);
     }
 
-    if ((png->transformFlags & 0x4000) && (png->mode & 0x800)) {
-        png_do_gray_to_rgb(&png->rowWidth, (png->rowBuffer)->unk01);
+    if ((png->transformations & 0x4000) && (png->mode & 0x800)) {
+        png_do_gray_to_rgb(&png->row_info.width, (((Struct_14119e4b0_unk200 *)png->row_buf))->unk01);
     }
 
-    if (png->transformFlags & 0x8000) {
+    if (png->transformations & 0x8000) {
         png_do_read_filler(
-            &png->rowWidth,
-            (png->rowBuffer)->unk01,
+            &png->row_info.width,
+            (((Struct_14119e4b0_unk200 *)png->row_buf))->unk01,
             png->filler,
             png->flags);
     }
 
-    if (png->transformFlags & 0x80000) {
-        png_do_read_invert_alpha(&png->rowWidth, (png->rowBuffer)->unk01);
+    if (png->transformations & 0x80000) {
+        png_do_read_invert_alpha(&png->row_info.width, (((Struct_14119e4b0_unk200 *)png->row_buf))->unk01);
     }
 
-    if (png->transformFlags & 0x20000) {
-        png_do_read_swap_alpha(&png->rowWidth, (png->rowBuffer)->unk01);
+    if (png->transformations & 0x20000) {
+        png_do_read_swap_alpha(&png->row_info.width, (((Struct_14119e4b0_unk200 *)png->row_buf))->unk01);
     }
 
-    if (png->transformFlags & 0x10) {
-        sub_1411a75d0(&png->rowWidth, (png->rowBuffer)->unk01);
+    if (png->transformations & 0x10) {
+        sub_1411a75d0(&png->row_info.width, (((Struct_14119e4b0_unk200 *)png->row_buf))->unk01);
     }
 
-    if (png->transformFlags & 0x100000) {
-        void (*fn)(char*, unsigned*, unsigned char*) = *(void (**)(char*, unsigned*, unsigned char*))(&png->userTransformCallback);
+    if (png->transformations & 0x100000) {
+        void (*fn)(char*, unsigned*, unsigned char*) = *(void (**)(char*, unsigned*, unsigned char*))(&png->read_user_transform_fn);
         if (fn)
-            fn((char*)png, &png->rowWidth, (png->rowBuffer)->unk01);
-        unsigned char ub = png->userBitDepth;
+            fn((char*)png, &png->row_info.width, (((Struct_14119e4b0_unk200 *)png->row_buf))->unk01);
+        unsigned char ub = png->user_transform_depth;
         if (ub)
-            png->rowBitDepth = ub;
-        unsigned char uc = png->userChannels;
+            png->row_info.bit_depth = ub;
+        unsigned char uc = png->user_transform_channels;
         if (uc)
-            png->rowChannels = uc;
-        unsigned char pd = png->rowBitDepth * png->rowChannels;
-        png->rowPixelDepth = pd;
+            png->row_info.channels = uc;
+        unsigned char pd = png->row_info.bit_depth * png->row_info.channels;
+        png->row_info.pixel_depth = pd;
         unsigned int rb;
         if (pd >= 8)
-            rb = png->rowWidth * ((unsigned int)pd >> 3);
+            rb = png->row_info.width * ((unsigned int)pd >> 3);
         else
-            rb = (png->rowWidth * (unsigned int)pd + 7) >> 3;
-        png->rowBytes = rb;
+            rb = (png->row_info.width * (unsigned int)pd + 7) >> 3;
+        png->row_info.rowbytes = rb;
     }
 }

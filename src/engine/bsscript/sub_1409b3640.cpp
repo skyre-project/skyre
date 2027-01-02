@@ -2,21 +2,12 @@
 // Refcounted object swap under a TLS-tagged scope with a spin-lock handoff (sub_1409b3640).
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/TaskQueueInterface.h"
 #include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 
 // SkyrimScript::FragmentSystem in sub_1409b3640: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-
-namespace {
-// Struct_1409b3640_newObjCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b3640_newObjCur {
-    int refCount;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0xC];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1409b3640_newObjCur) == 0x18, "Struct_1409b3640_newObjCur layout");
-}
 
 // Opaque_1409b3640_srcA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409b3640_srcA;
@@ -85,12 +76,12 @@ extern "C" unsigned sub_1409b3640(clib::SkyrimScript__FragmentSystem* self /* sr
     args[0] = 0;
     SkyrimScript_FragmentSystem_GetOrCreateSceneFragments((char*)self, kind, &args[0]);
     volatile Struct_1409b3640_newObj* newObj = (Struct_1409b3640_newObj*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
-    volatile Struct_1409b3640_newObjCur* newObjCur = (Struct_1409b3640_newObjCur*)&newObj->refCount;  // src: GUESS (medium)
+    volatile TaskQueueInterface* newObjCur = (TaskQueueInterface*)&newObj->refCount;  // src: GUESS (medium)
     args[2] = (void*)newObj;
     if (newObj) {
         newObj->refCount = 0;
         BSFixedString_ctor_b1040((void**)&newObj->unk08, (void* const*)srcA);
-        BSFixedString_ctor_b1040((void**)&newObjCur->unk10, (void* const*)srcB);
+        BSFixedString_ctor_b1040((void**)&newObjCur->activeQueue, (void* const*)srcB);
     } else {
         newObjCur = nullptr;
     }

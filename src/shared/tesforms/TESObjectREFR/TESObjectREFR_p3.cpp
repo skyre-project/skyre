@@ -5,6 +5,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSRandom.h"
+#include "types/_nested.h"
 #include "types/BGSSaveLoadGame.h"
 #include "slot_call.h"
 #include "types/bhkWorldObject.h"
@@ -168,16 +169,6 @@ struct Opaque_1402dec90_ex;
 
 // Opaque_1402dec90_x: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402dec90_x;
-
-namespace {
-// Struct_1402dec90_act: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402dec90_act {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1402dec90_act) == 0x18, "Struct_1402dec90_act layout");
-}
 
 extern "C" {
 extern unsigned DAT_14369a278;  // module TLS index
@@ -511,14 +502,6 @@ struct Job {
     static __forceinline void operator delete(void* p) { operator_delete_sized(p, 0x78); }
 };
 }
-namespace {
-// Struct_140345c50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140345c50_node {
-    void* reference;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140345c50_node) == 0x10, "Struct_140345c50_node layout");
-}
 extern "C" __declspec(dllimport) void EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
 extern "C" char DAT_1431dfb90[];
@@ -623,16 +606,6 @@ struct Struct_14078aad0_obj_2 {
     unsigned char handleRefCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078aad0_obj_2) == 0x30, "Struct_14078aad0_obj_2 layout");
-}
-namespace {
-// Struct_14078aad0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14078aad0_obj {
-    unsigned char _pad_0[0x54];
-    float positionX;                        // 54  src: GUESS (medium)
-    float positionY;                        // 58  src: GUESS (medium)
-    float positionZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14078aad0_obj) == 0x60, "Struct_14078aad0_obj layout");
 }
 struct PlayerCharacter;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
@@ -753,33 +726,12 @@ struct Struct_1402e6300_cls {
 };
 static_assert(sizeof(Struct_1402e6300_cls) == 0x10, "Struct_1402e6300_cls layout");
 }
-namespace {
-// Struct_1402e6300_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402e6300_child {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_1402e6300_child) == 0x8, "Struct_1402e6300_child layout");
-}
 extern "C" char DAT_143337678[];
 namespace {
 // Struct_1402e2520_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e2520_r {
     unsigned char _pad_0[0x8];
     Struct_1402e2520_r* baseRtti;  // 08  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1402e2520_root: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402e2520_root {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-    unsigned char _pad_1B[0x2D];
-    float angleX;                        // 48  src: GUESS (medium)
-    float angleY;                        // 4C  src: GUESS (medium)
-    float angleZ;                        // 50  src: GUESS (medium)
-    float positionX;                        // 54  src: GUESS (medium)
-    float positionY;                        // 58  src: GUESS (medium)
-    float positionZ;                        // 5C  src: GUESS (medium)
 };
 }
 namespace {
@@ -833,7 +785,7 @@ namespace {
 struct Struct_1402e2520_st {
     unsigned char flags;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0xF];
-    Struct_1402e2520_root* ref;  // 10  src: GUESS (medium)
+    TESObjectREFR* ref;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
     void* buffer;  // 28  src: GUESS (low)
 };
@@ -943,17 +895,6 @@ struct Struct_1402f5cd0_multiBound {
     Struct_1402f5cd0_shape* shape;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f5cd0_multiBound) == 0x20, "Struct_1402f5cd0_multiBound layout");
-}
-namespace {
-// Struct_1402f5cd0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402f5cd0_node {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1402f5cd0_node) == 0x128, "Struct_1402f5cd0_node layout");
 }
 extern "C" BSMultiBoundOBB* BSMultiBoundOBB_ctor(void* self);  // 140fcf800
 extern "C" bool BSMultiBoundOBB_IsRotationAxisAligned(const float* a);  // 140fd0af0
@@ -1343,7 +1284,7 @@ void TESObjectREFR::InitItemImpl() {
     bool tlsWasClear = (*(unsigned char*)&tls->threadSpecificFlags & 1) == 0;
     tls->threadSpecificFlags &= ~1u;
     char tmpD[4];
-    Struct_1402dec90_act* act = 0;  // src: GUESS (low) (out-param of the form lookup)
+    TESObjectREFR* act = 0;  // src: GUESS (low) (out-param of the form lookup)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(this->GetEnableStateParent((int*)tmpD), &act);
     if (act) {
         char flag = TESObjectREFR_GetEnableStateInverse((char*)this);
@@ -1418,7 +1359,7 @@ void TESObjectREFR::InitItemImpl() {
             REFR_LOCK_SetLocked(marker, true);
     }
 
-    relForm_1402dec90((TESObjectREFR*)act);
+    relForm_1402dec90(act);
     relForm_1402dec90(link);
 }
 
@@ -1760,9 +1701,9 @@ bool TESObjectREFR::Script_IsRegistered() {
     bool found = false;  // src: GUESS (high)
     EnterCriticalSection(g_Script_AddPendingDisabledReference_data);  // guards the global list
     if (this) {
-        Struct_140345c50_node* node = (Struct_140345c50_node*)g_Script_data_2;  // src: GUESS (medium)
-        while (node->reference != this) {
-            node = (Struct_140345c50_node*)node->next;
+        clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)g_Script_data_2;  // src: GUESS (medium)
+        while (node->item != this) {
+            node = node->next;
             if (!node)
                 goto done;
         }
@@ -1980,11 +1921,11 @@ void TESObjectREFR::CollectNearbyRefs(float* pos /* src: GUESS (medium) */, floa
         unsigned* handles = (unsigned int*)((*(void**)((char*)(this) + 0x30)));  // src: GUESS (medium)
         RefGuard_14078aad0 ref;
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handles[i], &ref.p);
-        Struct_14078aad0_obj* obj = (Struct_14078aad0_obj*)ref.p;  // src: GUESS (high)
+        TESObjectREFR* obj = (TESObjectREFR*)ref.p;  // src: GUESS (high)
         if (obj) {
-            float dz = obj->positionZ - pos[2];  // src: GUESS (medium)
-            float dy = obj->positionY - pos[1];  // src: GUESS (medium)
-            float dx = obj->positionX - pos[0];  // src: GUESS (medium)
+            float dz = obj->data.location.z - pos[2];  // src: GUESS (medium)
+            float dy = obj->data.location.y - pos[1];  // src: GUESS (medium)
+            float dx = obj->data.location.x - pos[0];  // src: GUESS (medium)
             float distSq = dx * dx + dy * dy;  // src: GUESS (medium)
             if (!ignoreZ)
                 distSq += dz * dz;
@@ -1996,7 +1937,7 @@ void TESObjectREFR::CollectNearbyRefs(float* pos /* src: GUESS (medium) */, floa
                     char** data = arr->data;  // src: GUESS (high)
                     data[idx] = (char*)obj;
                     _InterlockedIncrement((volatile long*)((Struct_14078aad0_obj_2*)obj)->handleRefCount);
-                    obj = (Struct_14078aad0_obj*)ref.p;
+                    obj = (TESObjectREFR*)ref.p;
                     data[idx] = (char*)obj;
                 }
             }
@@ -2146,9 +2087,9 @@ bool TESObjectREFR::HasAddonNodes(BSFadeNode* apNode /* name src: FO4_PDB */) {
         unsigned idx = 0;  // src: GUESS (high)
         if ((apNode->children.freeIdx) != 0) {
             do {
-                Struct_1402e6300_child* child = (Struct_1402e6300_child*)(((void**)(apNode->children.data)))[idx];  // src: GUESS (medium)
+                NiObject* child = (NiObject*)(((void**)(apNode->children.data)))[idx];  // src: GUESS (medium)
                 if (child) {
-                    BSFadeNode* grandchild = (BSFadeNode*)((char*)((NiObject*)child)->AsNode());  // src: GUESS (medium); class: GUESS (confidence: low) (read, not recorded)
+                    BSFadeNode* grandchild = (BSFadeNode*)((char*)child->AsNode());  // src: GUESS (medium); class: GUESS (confidence: low) (read, not recorded)
                     if (grandchild && TESObjectREFR::HasAddonNodes(grandchild)) return true;
                 }
                 idx++;
@@ -2182,7 +2123,7 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
     bhkRefObject* body = (bhkRefObject*)(kind ? obj : 0);
     if (!body) return;
 
-    Struct_1402e2520_root* root = st->ref;  // src: GUESS (medium) 3D root
+    TESObjectREFR* root = st->ref;  // src: GUESS (medium) 3D root
     Vec3 pos;
     pos.x = 0;
     pos.y = 0;
@@ -2191,11 +2132,11 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
     unsigned char stateFlags = st->flags;
     if (stateFlags & 2) {
         st->flags = stateFlags & 0xfd;
-        pos.x = root->positionX;
-        pos.y = root->positionY;
-        pos.z = root->positionZ;
+        pos.x = root->data.location.x;
+        pos.y = root->data.location.y;
+        pos.z = root->data.location.z;
         char* rootRef = (root->formType == 0x3e) ? (char*)root : 0;
-        float ex = root->angleX, ey = root->angleY, ez = root->angleZ;
+        float ex = root->data.angle.x, ey = root->data.angle.y, ez = root->data.angle.z;
         M3 m;
         if (rootRef)
             NiMatrix3_FromEulerAnglesXYZ(&m, 0.0f, 0.0f, ez);
@@ -2229,9 +2170,9 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
         }
         bhkNiCollisionObject_ForceNoSync(collObj);
     } else {
-        float dx = root->positionX - pos.x;
-        float dy = root->positionY - pos.y;
-        float dz = root->positionZ - pos.z;
+        float dx = root->data.location.x - pos.x;
+        float dy = root->data.location.y - pos.y;
+        float dz = root->data.location.z - pos.z;
         float lim = CELL_WIDTH_FLOAT;
         if (!((dx * dx + dy * dy) + dz * dz >= lim * lim)) {
             __m128 v = _mm_set_ps(q[0], q[3], q[2], q[1]);
@@ -2421,16 +2362,16 @@ bool TESObjectREFR::UpdateMultiboundShapeTransformsRecursive(void* obj__p) {
     }
 
 check_children:
-    Struct_1402f5cd0_node* node = (Struct_1402f5cd0_node*)(*(char*(__fastcall**)(char*))(obj->unk00)->unk18)((char*)obj);  // src: GUESS (medium)
-    if (!node || idx >= node->childCount)
+    NiNode* node = (NiNode*)(*(char*(__fastcall**)(char*))(obj->unk00)->unk18)((char*)obj);  // src: GUESS (medium)
+    if (!node || idx >= node->children.freeIdx)
         return result;
 
     do {
-        char* child = ((char**)node->children)[idx];  // src: GUESS (medium)
+        char* child = ((char**)node->children.data)[idx];  // src: GUESS (medium)
         if (TESObjectREFR_UpdateMultiboundShapeTransformsRecursive(ctx, (Struct_1402f5cd0_obj*)child))
             return true;
         ++idx;
-    } while (idx < node->childCount);
+    } while (idx < node->children.freeIdx);
 
     return result;
 }

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Grow/rebuild a 0x30-stride hash table: allocate new table, migrate live entries, free old.
 #include "types/Struct_140d12070.h"
+#include "types/GASStringNode.h"
 #include "types/Struct_140d120c0.h"
 #include "types/GMemoryHeap.h"
 #include <windows.h>
@@ -32,23 +33,6 @@ struct Struct_140d14ee0_unk00 {
     long long nextIndex;                    // 10  src: GUESS (medium)
     long long name;                    // 18  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140d14ee0_x18: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d14ee0_x18 {
-    unsigned char _pad_0[0x14];
-    unsigned int hashValue;  // 14  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140d14ee0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d14ee0_v12 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d14ee0_v12) == 0x14, "Struct_140d14ee0_v12 layout");
 }
 
 struct Obj;
@@ -96,10 +80,10 @@ extern "C" void* sub_140d14ee0(Struct_140d12070* self /* src: GUESS (medium) */,
             long long unk00 = self->table;
             if (((Struct_140d14ee0_unk00*)((char*)self->table + offset))->nextIndex != (long long)0xFFFFFFFFFFFFFFFEull) {
                 GHashSetBase_GHashNode_GASString_GASMember_add((void**)&object, (void*)pmemAddr, (char*)self->table + offset + 0x18,
-                                                               ((Struct_140d14ee0_x18*)(((Struct_140d14ee0_unk00_b*)((char*)unk00 + offset))->name))->hashValue);
+                                                               ((GASStringNode*)(((Struct_140d14ee0_unk00_b*)((char*)unk00 + offset))->name))->HashFlags);
                 GASValue_dtor((char*)self->table + offset + 0x20);
-                Struct_140d14ee0_v12* oldNode = (Struct_140d14ee0_v12*)((Struct_140d14ee0_unk00*)((char*)self->table + offset))->name;
-                if ((oldNode->refCount)-- == 1)
+                GASStringNode* oldNode = (GASStringNode*)((Struct_140d14ee0_unk00*)((char*)self->table + offset))->name;
+                if ((oldNode->RefCount)-- == 1)
                     GASStringNode_ReleaseNode((Obj*)oldNode);
                 ((Struct_140d14ee0_unk00*)((char*)self->table + offset))->nextIndex = 0xFFFFFFFFFFFFFFFEull;
             }

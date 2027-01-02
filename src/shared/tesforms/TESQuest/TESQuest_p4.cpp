@@ -6,6 +6,7 @@
 #include "scatter_table_erase.h"
 #include "polymorphic_object.h"
 #include "types/TESObjectREFR.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "types/BGSDynamicPersistenceManager.h"
 #include "types/TESForm.h"
@@ -99,16 +100,6 @@ static_assert(sizeof(Struct_1403d90a0_topics_el) == 0x18, "Struct_1403d90a0_topi
 }
 // Opaque_1403d90a0_handler: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403d90a0_handler;
-namespace {
-// Struct_1403d90a0_kindTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403d90a0_kindTable {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403d90a0_kindTable) == 0x28, "Struct_1403d90a0_kindTable layout");
-}
 struct Ent {
     void* k;
     void* v;
@@ -343,7 +334,7 @@ unsigned char TESQuest::GetAllMatchingInfos(Struct_1403d90a0* msg /* src: GUESS 
         BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach(((Struct_1403d90a0_topics_el*)this->topics)[(unsigned long long)(kind - 2)].topics, msg);
         return msg->hasValidInfos;
     }
-    Struct_1403d90a0_kindTable* kindTable = (Struct_1403d90a0_kindTable*)&((Struct_1403d90a0_this_el*)this)[((long long)kind + 6)];  // src: GUESS (medium) per-kind table
+    clib::BSTScatterTableBody* kindTable = (clib::BSTScatterTableBody*)&((Struct_1403d90a0_this_el*)this)[((long long)kind + 6)];  // src: GUESS (medium) per-kind table
     Ent* first = (Ent*)kindTable->entries;  // src: GUESS (medium) entry array base
     Ent* cursor = 0;  // src: GUESS (medium) current scan position
     Ent* endPtr = 0;  // src: GUESS (medium) first position after the last live entry

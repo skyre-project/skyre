@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d3bdc0: iterate a1 array; for flagged entries resolve v7 and dispatch via a2 vtable slot 1.
 #include "types/GASObjectInterface__MemberVisitor.h"
+#include "types/GFxASCharacter.h"
 #include "types/GFxDisplayList.h"
 #include "types/GFxTaggedValueSlot.h"
 
@@ -31,17 +32,6 @@ struct Struct_140d3bdc0_v7 {
 static_assert(sizeof(Struct_140d3bdc0_v7) == 0x18, "Struct_140d3bdc0_v7 layout");
 }
 
-namespace {
-// Struct_140d3bdc0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d3bdc0_v6 {
-    long long unk00;  // 00
-    unsigned char _pad_8[0x8E];
-    unsigned char flags;  // 96  src: GUESS (medium)
-    unsigned char _pad_97[0x39];
-    Struct_140d3bdc0_v7* characterHandle;  // D0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d3bdc0_v6) == 0xD8, "Struct_140d3bdc0_v6 layout");
-}
 extern "C" GFxTaggedValueSlot* GASValue_ctor_0bc90(char* a, void* b);  // 140d0bc90
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long GFxASCharacter_CreateCharacterHandle(long long* p);  // 140d31c90
@@ -50,13 +40,13 @@ extern "C" void sub_140d3bdc0(GFxDisplayList* self, GASObjectInterface__MemberVi
     unsigned long long unk08 = self->DisplayObjectArray_Size;
     unsigned long long i = 0;
     for (; i < unk08; ++i) {
-        Struct_140d3bdc0_v6* object = (Struct_140d3bdc0_v6*)((long long*)self->DisplayObjectArray)[i];
-        if ((object->flags >> 7) & 1) {
-            Struct_140d3bdc0_v7* characterHandle = object->characterHandle;
+        GFxASCharacter* object = (GFxASCharacter*)((long long*)self->DisplayObjectArray)[i];
+        if ((object->Flags >> 7) & 1) {
+            Struct_140d3bdc0_v7* characterHandle = (Struct_140d3bdc0_v7 *)object->pNameHandle;
             if (!characterHandle) {
                 characterHandle = (Struct_140d3bdc0_v7*)GFxASCharacter_CreateCharacterHandle((long long*)(((long long*)self->DisplayObjectArray)[i]));
                 if (!characterHandle)
-                    characterHandle = (Struct_140d3bdc0_v7*)((Struct_140d3bdc0_object*)((*(long long (**)(long long))(object->unk00 + 0xD8))((long long)object)))->emptyHandle;
+                    characterHandle = (Struct_140d3bdc0_v7*)((Struct_140d3bdc0_object*)((*(long long (**)(long long))((long long)object->vtbl + 0xD8))((long long)object)))->emptyHandle;
             }
             long long unk10 = (long long)&characterHandle->name;
             if (characterHandle->name->unk18) {

@@ -1,6 +1,7 @@
 // ExtraUsedMarkers: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraUsedMarkers.h
 #include "types/ExtraUsedMarkers.h"
+#include "engine_views.h"
 #include "types/_nested.h"
 #include "skd_ints.h"
 #include "types/TESObjectREFR.h"
@@ -9,15 +10,6 @@
 #include "mem_tag_ref_rwlock_spin_assign.h"
 #include "types/BSExtraData.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1401820a0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401820a0_unk08 {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401820a0_unk08) == 0xC, "Struct_1401820a0_unk08 layout");
-}
 
 namespace {
 // Struct_1401820a0_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -118,7 +110,7 @@ found:
     Struct_1401820a0_slot* slot = &((Struct_1401820a0_slot*)BSPointerHandleManager_5_HandleEntries)[(unsigned long long)handleIndex];  // src: GUESS (medium)
     // handle is live only if the validity bit is set, generation bits match, and the owner index agrees
     if (((((unsigned*)slot)[0] >> 0x1a) & 1) && (((((unsigned*)slot)[0] ^ handle) & 0x3f00000) == 0) &&
-        (((Struct_1401820a0_unk08*)slot->handleRef)->refCount >> 0xb) == handleIndex) {
+        (((unsigned int)((CountedObject*)slot->handleRef)->refCount) >> 0xb) == handleIndex) {
         *out = handle;
         return out;
     }

@@ -5,16 +5,13 @@
 #include "havok_simd.h"
 #include "havok_timer.h"
 #include "types/hkpCdBody.h"
+#include "types/hkpConvexShape.h"
+#include "types/hkpCollisionInput.h"
 #include "types/hkpCdPoint.h"
 
 using namespace hksimd;
 
 namespace {
-struct Struct_140c86a90_sphere {  // hkpSphereShape
-    unsigned char _pad_0[0x20];
-    float radius;  // 20
-};
-static_assert(sizeof(Struct_140c86a90_sphere) == 0x24, "Struct_140c86a90_sphere layout");
 
 struct Struct_140c86a90_box {  // hkpBoxShape
     unsigned char _pad_0[0x20];
@@ -23,11 +20,6 @@ struct Struct_140c86a90_box {  // hkpBoxShape
     __m128 halfExtents;  // 30  src: HAVOK_SDK (m_halfExtents)
 };
 static_assert(sizeof(Struct_140c86a90_box) == 0x40, "Struct_140c86a90_box layout");
-
-struct Struct_140c86a90_input {  // hkpCollisionInput
-    unsigned char _pad_0[0x10];
-    float tolerance;  // 10
-};
 
 struct Struct_140c86a90_collector {  // hkpCdPointCollector
     virtual void vf0();
@@ -38,14 +30,14 @@ struct Struct_140c86a90_collector {  // hkpCdPointCollector
 extern "C" void hkVector4_setTransformedInversePos(__m128* result, const clib::hkTransformf* transform, const clib::hkVector4f* point);  // 140aa7200: hkVector4::setTransformedInversePos
 
 extern "C" void sub_140c86a90(void* self /* src: GUESS (high) unused */, const hkpCdBody* bodyA /* src: GUESS (high) */, const hkpCdBody* bodyB /* src: GUESS (high) */,
-                              const Struct_140c86a90_input* input /* src: GUESS (high) */, Struct_140c86a90_collector* collector /* src: GUESS (high) */) {
+                              const hkpCollisionInput* input /* src: GUESS (high) */, Struct_140c86a90_collector* collector /* src: GUESS (high) */) {
     havok::TimerScope timer("TtSphereBox");
     const clib::hkTransformf* sphereTransform = (const clib::hkTransformf*)bodyA->motion;
     const clib::hkTransformf* boxTransform = (const clib::hkTransformf*)bodyB->motion;
     __m128 centre;  // the sphere's centre in the box's frame
     hkVector4_setTransformedInversePos(&centre, boxTransform, &sphereTransform->translation);
     const Struct_140c86a90_box* box = (const Struct_140c86a90_box*)bodyB->shape;
-    const Struct_140c86a90_sphere* sphere = (const Struct_140c86a90_sphere*)bodyA->shape;
+    const hkpConvexShape* sphere = (const hkpConvexShape*)bodyA->shape;
 
     alignas(16) float size[4];  // |centre|
     _mm_store_ps(size, Abs(centre));

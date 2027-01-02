@@ -2,6 +2,7 @@
 // Layout: types/BSTempEffectGeometryDecal.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSTempEffectGeometryDecal.cpp.
 #include "types/NiSkinInstance.h"
+#include "types/NiPoint3.h"
 #include "types/BGSTextureSet.h"
 #include "types/BSDismemberSkinInstance.h"
 #include "types/NiRefObject.h"
@@ -95,16 +96,6 @@ struct Struct_1404ab410_refNode {
     void* skinInstance;  // 130
 };
 static_assert(sizeof(Struct_1404ab410_refNode) == 0x138, "Struct_1404ab410_refNode layout");
-}
-
-namespace {
-// Struct_1404ab410_vtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404ab410_vtx {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404ab410_vtx) == 0xC, "Struct_1404ab410_vtx layout");
 }
 
 // Opaque_1404ab410_skinInstance: an object the code only passes on; src: SHAPE (class not known)
@@ -382,7 +373,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
             u64 skinOff = (vertexDesc >> 26) & 0x3c;
 
             for (uint32_t i = 0; i < numVerts; ++i) {
-                Struct_1404ab410_vtx* vtx = (Struct_1404ab410_vtx*)(rawVerts + i * vertStride);
+                NiPoint3* vtx = (NiPoint3*)(rawVerts + i * vertStride);
                 posBuf[i * 4 + 0] = vtx->x;
                 posBuf[i * 4 + 1] = vtx->y;
                 posBuf[i * 4 + 2] = vtx->z;

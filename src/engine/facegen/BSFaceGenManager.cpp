@@ -656,7 +656,7 @@ __forceinline void PaintFace(BSShaderProperty* property, FaceMaterial* material,
     TintLayers layers;
     NiSourceTexture* const texture = (NiSourceTexture*)NiSourceTexture_Create_f3b40(InputEvent_QUserEvent_7eed0());
     texture->rendererTexture = nullptr;
-    texture->rendererTexture = BSGraphics_Renderer_CreateRenderTexture(BSGraphics_gRenderer, g_BSFaceGenManager_PrepareHeadPartForShaders_int, g_BSFaceGenManager_PrepareHeadPartForShaders_int_2);
+    texture->rendererTexture = (BSGraphics__Texture*)BSGraphics_Renderer_CreateRenderTexture(BSGraphics_gRenderer, g_BSFaceGenManager_PrepareHeadPartForShaders_int, g_BSFaceGenManager_PrepareHeadPartForShaders_int_2);
     char* const player = g_pPlayer;
     const unsigned kPlayer = 7;
     if (person->formID == kPlayer && player) {

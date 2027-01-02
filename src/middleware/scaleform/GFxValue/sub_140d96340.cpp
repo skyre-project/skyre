@@ -8,25 +8,10 @@
 //   type 4, owner v1 (+1 ref), handler fn at +0x48, copy A to +0x50 (sub_140d5afc0), destroy A.
 //   Finally destroy the key's embedded array and release its pair of refs / owner refs.
 #include "types/GFxMovieRoot__ActionEntry.h"
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GFxMovieRoot.h"
+#include "types/GASStringNode.h"
 #include "types/GFxTaggedValueSlot.h"
-
-namespace {
-// Struct_140d96340_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d96340_t {
-    unsigned char _pad_0[0x2510];
-    unsigned char actionQueue[0x8];  // 2510  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d96340_t) == 0x2518, "Struct_140d96340_t layout");
-}
-
-namespace {
-// Struct_140d96340_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d96340_v10 {
-    unsigned char _pad_0[0x2510];
-    unsigned char actionQueue[0x8];  // 2510  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d96340_v10) == 0x2518, "Struct_140d96340_v10 layout");
-}
 
 namespace {
 // Struct_140d96340_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -38,15 +23,6 @@ static_assert(sizeof(Struct_140d96340_unkF0) == 0x500, "Struct_140d96340_unkF0 l
 }
 
 namespace {
-// Struct_140d96340_o: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d96340_o {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d96340_o) == 0x14, "Struct_140d96340_o layout");
-}
-
-namespace {
 // Struct_140d96340_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d96340_v3 {
     unsigned char _pad_0[0xF0];
@@ -55,14 +31,6 @@ struct Struct_140d96340_v3 {
 static_assert(sizeof(Struct_140d96340_v3) == 0xF8, "Struct_140d96340_v3 layout");
 }
 
-namespace {
-// Struct_140d96340_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d96340_v6 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d96340_v6) == 0x14, "Struct_140d96340_v6 layout");
-}
 extern "C" long long GFxEditTextCharacter_TextDocumentListener_BroadcastMessage(char* self);  // 140d8f260
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" void GArrayDataBase_GASValue_ResizeNoConstruct(long long* self, long long pheapAddr, unsigned long long newSize);  // 140d65850
@@ -80,8 +48,8 @@ extern "C" void* sub_140d47cb0(char* tbl, int kind, void* key);
 
 namespace {
 struct Slot {  // {obj, obj2, flags}
-    Struct_140d96340_o* a;
-    Struct_140d96340_o* b;
+    GRefCountBaseGC_323* a;
+    GRefCountBaseGC_323* b;
     unsigned char f;
 };
 struct Key {  // 0x70 bytes (one stack object, handed to sub_140d47cb0)
@@ -140,30 +108,30 @@ extern "C" char sub_140d96340(char* fieldBase /* src: GUESS (low) */) {
     k.p18 = 0;
     k.fn = (void*)GFxEditTextCharacter_TextDocumentListener_BroadcastMessage;
 
-    Struct_140d96340_t* t = (Struct_140d96340_t*)GASEnvironment_GetMovieRoot((char*)environment);
-    if (!sub_140d47cb0((char*)&t->actionQueue, 4, &k)) {
+    GFxMovieRoot* t = (GFxMovieRoot*)GASEnvironment_GetMovieRoot((char*)environment);
+    if (!sub_140d47cb0((char*)&t->ActionQueue, 4, &k)) {
         char* pool = environment->globalContext->unk4F8;
         A.data = 0;
         A.size = 0;
         A.cap = 0;
-        Struct_140d96340_v6* constStringNode = (Struct_140d96340_v6*)GASStringManager_CreateConstStringNode(pool, "onScroller", 10, 0);
-        ++constStringNode->refCount;
+        GASStringNode* constStringNode = (GASStringNode*)GASStringManager_CreateConstStringNode(pool, "onScroller", 10, 0);
+        ++constStringNode->RefCount;
         var.type = 5;
         var.obj = constStringNode;
-        ++constStringNode->refCount;
+        ++constStringNode->RefCount;
         GArrayDataBase_GASValue_ResizeNoConstruct(&A.data, (long long)&A.data, 1);
         long long size = A.size;
         GASValue_ctor_0b700((char*)(A.data - 0x20 + (size << 5)), (char*)&var);
         GASValue_dtor((char*)&var);
-        int* rc = &constStringNode->refCount;
+        int* rc = &constStringNode->RefCount;
         if (--*rc == 0)
             GASStringNode_ReleaseNode(constStringNode);
         GFxTaggedValueSlot* value = GASValue_ctor_0bc90(&ownerValue, (long long)owner);
         GArrayDataBase_GASValue_ResizeNoConstruct(&A.data, (long long)&A.data, size + 1);
         GASValue_ctor_0b700((char*)((A.size << 5) + A.data - 0x20), (char*)value);
         GASValue_dtor((char*)&ownerValue);
-        Struct_140d96340_v10* movieRoot = (Struct_140d96340_v10*)GASEnvironment_GetMovieRoot((char*)environment);
-        GFxMovieRoot__ActionEntry* actionEntry = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->actionQueue, 4);
+        GFxMovieRoot* movieRoot = (GFxMovieRoot*)GASEnvironment_GetMovieRoot((char*)environment);
+        GFxMovieRoot__ActionEntry* actionEntry = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->ActionQueue, 4);
         (*(int32_t*)&actionEntry->Type) = 4;
         ++owner[2];
         void* o = actionEntry->pCharacter;
@@ -181,11 +149,11 @@ extern "C" char sub_140d96340(char* fieldBase /* src: GUESS (low) */) {
     GArray_GASValue_2_GArrayDefaultPolicy_dtor((char*)k.arr);
     unsigned char f = k.s.f;
     if ((f & 2) == 0) {
-        Struct_140d96340_o* o = k.s.a;
+        GRefCountBaseGC_323* o = k.s.a;
         if (o) {
-            int d = o->refCount;
+            int d = o->RefCount;
             if ((d & 0x3FFFFFF) != 0) {
-                o->refCount = d - 1;
+                o->RefCount = d - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)o);
                 f = k.s.f;
             }
@@ -193,11 +161,11 @@ extern "C" char sub_140d96340(char* fieldBase /* src: GUESS (low) */) {
     }
     k.s.a = 0;
     if ((f & 1) == 0) {
-        Struct_140d96340_o* o = k.s.b;
+        GRefCountBaseGC_323* o = k.s.b;
         if (o) {
-            int d = o->refCount;
+            int d = o->RefCount;
             if ((d & 0x3FFFFFF) != 0) {
-                o->refCount = d - 1;
+                o->RefCount = d - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)o);
             }
         }

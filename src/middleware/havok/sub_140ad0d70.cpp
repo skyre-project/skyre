@@ -1,6 +1,8 @@
 // name: hkbBehaviorGraph::copyVariablesToMembersRoot  // src: LE_MAP (?copyVariablesToMembersRoot@hkbBehaviorGraph@@AAEXABVhkbContext@@_N@Z, matched by unique string "TthkbBehaviorGraph::copyVariablesToMembersRoot")
 // sub_140ad0d70: TLS trace-record bracket around a loop over child objects calling sub_140adba30; returns TLS ptr or rdtsc value.
 #include "types/hkbBehaviorGraph.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/_nested.h"
@@ -16,45 +18,12 @@ struct Struct_140ad0d70_base {
 }
 
 namespace {
-// Struct_140ad0d70_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ad0d70_rec {
-    char* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ad0d70_rec) == 0x18, "Struct_140ad0d70_rec layout");
-}
-
-namespace {
-// Struct_140ad0d70_rec2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ad0d70_rec2 {
-    char* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ad0d70_rec2) == 0x18, "Struct_140ad0d70_rec2 layout");
-}
-
-namespace {
 // Struct_140ad0d70_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad0d70_a2 {
     unsigned char _pad_0[0x8];
     void* behavior;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad0d70_a2) == 0x10, "Struct_140ad0d70_a2 layout");
-}
-
-namespace {
-// Struct_140ad0d70_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ad0d70_result {
-    unsigned char _pad_0[0x8];
-    void* timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ad0d70_result) == 0x20, "Struct_140ad0d70_result layout");
 }
 
 namespace {
@@ -68,28 +37,17 @@ struct Struct_140ad0d70_self {
 static_assert(sizeof(Struct_140ad0d70_self) == 0xE0, "Struct_140ad0d70_self layout");
 }
 
-namespace {
-// Struct_140ad0d70_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ad0d70_tls {
-    unsigned char _pad_0[0x8];
-    void* timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ad0d70_tls) == 0x20, "Struct_140ad0d70_tls layout");
-}
-
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_1419c09c0[];
 extern "C" int hkbBindable_copyVariablesToMembers(char* self, void* arg, bool only);  // 140adba30
 
 extern "C" void* sub_140ad0d70(hkbBehaviorGraph* self, Struct_140ad0d70_a2* ctx /* src: GUESS (medium) */, bool only /* src: GUESS (medium) */) {
-    Struct_140ad0d70_tls* tls = (Struct_140ad0d70_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ad0d70_rec* rec = (Struct_140ad0d70_rec*)tls->timerCursor;
-    if ((char*)rec < (char*)tls->timerEnd) {
-        rec->label = "TthkbBehaviorGraph::copyVariablesToMembersRoot";
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* rec = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((char*)rec < (char*)tls->capacityMinusPadding) {
+        rec->name = "TthkbBehaviorGraph::copyVariablesToMembersRoot";
         rec->timeStamp = __rdtsc();
-        tls->timerCursor = &rec->unk10;
+        tls->end = (char *)&rec->next;
     }
     char* saved = (char*)ctx->behavior;
     if (self->variableValueSet.unk00) {
@@ -107,13 +65,13 @@ extern "C" void* sub_140ad0d70(hkbBehaviorGraph* self, Struct_140ad0d70_a2* ctx 
         }
     }
     ctx->behavior = saved;
-    Struct_140ad0d70_result* result = (Struct_140ad0d70_result*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ad0d70_rec2* rec2 = (Struct_140ad0d70_rec2*)result->timerCursor;
-    if ((char*)rec2 < (char*)result->timerEnd) {
-        rec2->label = str_Et;
+    hkMonitorStream* result = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* rec2 = (hkMonitorStream__TimerCommand*)result->end;
+    if ((char*)rec2 < (char*)result->capacityMinusPadding) {
+        rec2->name = str_Et;
         unsigned long long t = __rdtsc();
         rec2->timeStamp = t;
-        result->timerCursor = &rec2->unk10;
+        result->end = (char *)&rec2->next;
         return (void*)t;
     }
     return result;

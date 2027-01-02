@@ -6,14 +6,6 @@
 #include "types/hkLoader.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140c3c300_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c3c300_v4 {
-    unsigned char _pad_0[0xA];
-    short referenceCount;  // 0A  src: GUESS (low) (field of hkResource)
-};
-static_assert(sizeof(Struct_140c3c300_v4) == 0xC, "Struct_140c3c300_v4 layout");
-}
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char DAT_1420bce08[];
@@ -27,9 +19,9 @@ extern "C" void** sub_140c3c300(hkLoader* self) {
     if (self->loadedData.size > 0) {
         long long offset = 0;
         do {
-            Struct_140c3c300_v4* resource = (Struct_140c3c300_v4*)*(char**)(offset + (long long)self->loadedData.data);
+            hkResource* resource = (hkResource*)*(char**)(offset + (long long)self->loadedData.data);
             if (resource->referenceCount == 1)
-                ((hkResource*)resource)->callDestructors();
+                resource->callDestructors();
             ++index;
             offset += 8;
         } while (index < self->loadedData.size);

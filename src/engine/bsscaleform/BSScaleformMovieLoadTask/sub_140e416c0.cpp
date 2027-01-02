@@ -5,6 +5,8 @@
 // paragraphs the range starts at, its paragraph format (sub_140dff6f0). Results go to a2 (character format,
 // sub_140d8e400) and a3 (paragraph format, sub_140dfd750) when non-null.
 #include "types/Struct_140d8e400.h"
+#include "types/GFxTextFormat.h"
+#include "engine_views.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxTextFormatRecord.h"
 #include <intrin.h>
@@ -29,14 +31,6 @@ struct Struct_140e416c0_a0 {
 }
 
 namespace {
-// Struct_140e416c0_xfffffffffffffffcULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e416c0_xfffffffffffffffcULL {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140e416c0_paraList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e416c0_paraList {
     unsigned char _pad_0[0x8];
@@ -57,27 +51,6 @@ static_assert(sizeof(Struct_140e416c0_text) == 0x28, "Struct_140e416c0_text layo
 
 // Opaque_140e416c0_merged: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e416c0_merged;
-
-namespace {
-// Struct_140e416c0_outChar: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxTextFormat, field names from there)
-struct Struct_140e416c0_outChar {
-    int RefCount;  // 00
-    unsigned char _pad_4[0xC];
-    unsigned long long FontList_pHeap;  // 10
-    unsigned char _pad_18[0x8];
-    unsigned long long unk20;           // 20
-    void* pImageDesc;                        // 28
-    void* pFontHandle;                        // 30
-    int Color;                          // 38
-    unsigned short LetterSpacing;               // 3C
-    unsigned short FontSize;               // 3E
-    unsigned char FormatFlags;                // 40
-    unsigned char _pad_41[0x1];
-    unsigned short PresentMask;  // 42
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_140e416c0_outChar) == 0x48, "Struct_140e416c0_outChar layout");
-}
 
 namespace {
 // Struct_140e416c0_para: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -185,7 +158,7 @@ inline void destroyTFRefs(TF& T) {
 }
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" long long sub_140e416c0(Struct_140e416c0_text* text /* src: GUESS (medium) */, Struct_140e416c0_outChar* outChar /* src: GUESS (medium) */, GFxTextParagraphFormat* outPara /* src: GUESS (medium) */, unsigned long long rangeBegin /* src: GUESS (medium) */, unsigned long long rangeEnd /* src: GUESS (medium) */) {
+extern "C" long long sub_140e416c0(Struct_140e416c0_text* text /* src: GUESS (medium) */, GFxTextFormat* outChar /* src: GUESS (medium) */, GFxTextParagraphFormat* outPara /* src: GUESS (medium) */, unsigned long long rangeBegin /* src: GUESS (medium) */, unsigned long long rangeEnd /* src: GUESS (medium) */) {
     u64 rangeOffset;  // retail reads this stack slot uninitialised when rangeBegin is outside every paragraph
     unsigned long long lo = 0;  // src: GUESS (medium) (binary search lower index)
     Struct_140e416c0_paraList* paraList = (Struct_140e416c0_paraList*)&text->paragraphs;  // src: GUESS (medium) (paragraph array at text+0x18)
@@ -324,7 +297,7 @@ extern "C" long long sub_140e416c0(Struct_140e416c0_text* text /* src: GUESS (me
     if (L.p28)
         GRefCountNTSImpl_Release((void*)L.p28);
     dropXadd(L.o2a);
-    long result = _InterlockedDecrement((volatile long*)&((Struct_140e416c0_xfffffffffffffffcULL*)(L.o1a & 0xfffffffffffffffcULL))->refCount[0]);
+    long result = _InterlockedDecrement((volatile long*)&((unsigned char*)&((CountedObject*)(L.o1a & 0xfffffffffffffffcULL))->refCount)[0]);
     if (!result)
         return freeBlock0(L.o1a);
     return (long long)(unsigned)result;

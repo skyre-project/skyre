@@ -1,21 +1,13 @@
 // name: SideBar::InitializeLayout  // src: GUESS (confidence: low) (self typed SideBar, folder SideBar, sets panel/child layout and counts visible items)
 // sub_1415fc560: UI layout and item state initialization
 #include "types/ArrowScroller.h"
+#include "msvc_std.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "types/SideBar.h"
 #include "types/UI_image.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1415fc560_name: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415fc560_name {
-    unsigned char _pad_0[0x18];
-    unsigned long long capacity;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415fc560_name) == 0x20, "Struct_1415fc560_name layout");
-}
 
 namespace {
 struct Struct_1415fc560_key;
@@ -153,7 +145,7 @@ extern "C" void sub_1415fc560(SideBar* self /* src: GUESS (high) */) {
                     key = key->next;
                 Struct_1415fc560_item* item = (Struct_1415fc560_item*)*(uint8_t**)(items + 8 * i);  // src: GUESS (medium)
                 char* name = (char*)(item->node + 0x58);  // src: GUESS (low)
-                if (((Struct_1415fc560_name*)name)->capacity >= 0x10)
+                if (((msvc::String*)name)->capacity >= 0x10)
                     name = *(char**)name;
                 ptrdiff_t delta = (char*)key - name;  // src: GUESS (low)
                 int c, cmp;  // src: GUESS (low)

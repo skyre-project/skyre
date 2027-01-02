@@ -7,15 +7,6 @@
 #include <stdint.h>
 
 namespace {
-// Struct_140ab5410_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ab5410_a1_2 {
-    unsigned char _pad_0[0x40];
-    unsigned char translation[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ab5410_a1_2) == 0x48, "Struct_140ab5410_a1_2 layout");
-}
-
-namespace {
 // Struct_140ab5410_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ab5410_a1 {
     unsigned char _pad_0[0x40];
@@ -32,7 +23,7 @@ extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M,
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140ab5410(hkSimpleLocalFrame* self, __m128* target /* name src: FO4_PDB */, float maxDistance /* name src: FO4_PDB */, hkLocalFrameCollector* obj /* src: LE_MAP */) {
     hkSimpleLocalFrame* frame = self;
-    __m128 delta = _mm_sub_ps(*target, *(__m128*)(*(unsigned char(*)[16])((char*)((Struct_140ab5410_a1_2*)frame)->translation)));
+    __m128 delta = _mm_sub_ps(*target, *(__m128*)(*(unsigned char(*)[16])((char*)&frame->transform.translation)));
     __m128 p = _mm_mul_ps(delta, delta);
     float s = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0x55)) + _mm_cvtss_f32(p);
     __m128 q = _mm_shuffle_ps(p, p, 0xAA);

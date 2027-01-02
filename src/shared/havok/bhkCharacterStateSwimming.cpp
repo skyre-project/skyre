@@ -1,6 +1,7 @@
 // bhkCharacterStateSwimming: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkCharacterStateSwimming.h
 #include "types/bhkCharacterStateSwimming.h"
+#include "types/_nested.h"
 #include "types/bhkWorld.h"
 #include "types/bhkCharacterState.h"
 #include "types/bhkCharacterController.h"
@@ -19,14 +20,6 @@ struct Struct_1410c88b0_a2 {
     float unk1C0;  // 1C0
 };
 static_assert(sizeof(Struct_1410c88b0_a2) == 0x1C4, "Struct_1410c88b0_a2 layout");
-}
-namespace {
-// Struct_1410c88b0_v3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410c88b0_v3 {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410c88b0_v3) == 0xC, "Struct_1410c88b0_v3 layout");
 }
 // Opaque_1410c88b0_p11: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410c88b0_p11;
@@ -47,8 +40,6 @@ struct StackParam {
     float f90;
     float f94;
 };
-}
-namespace {
 }
 extern "C" char DAT_141820b98[];
 
@@ -119,11 +110,11 @@ void bhkCharacterStateSwimming::Update(bhkCharacterController* controller /* src
                 bhkCharacterController_SwitchState(controller);
                 goto done;
             }
-            if (((Struct_1410c88b0_v3*)outVelocity)->z > 0.0f)
+            if (((clib::BV_bhkCharacterController_outVelocity*)outVelocity)->unk08 > 0.0f)
                 *(uint32_t*)&controller->outVelocity.unk08 = 0;
             gravityVec = _mm_set_ss(controller->gravity);
         } else {
-            if ((int32_t)flags < 0 && ((Struct_1410c88b0_v3*)outVelocity)->z < 0.0f) {
+            if ((int32_t)flags < 0 && ((clib::BV_bhkCharacterController_outVelocity*)outVelocity)->unk08 < 0.0f) {
                 *(uint32_t*)&controller->outVelocity.unk08 = 0;
                 goto done;
             }

@@ -6,6 +6,7 @@
 // 1000 steps.  The final state is written to a4 (nav, tri, edge, pos) with the end position clamped by sub_1411e3a50.
 #include "polymorphic_object.h"
 #include "types/BSNavmesh.h"
+#include "engine_views.h"
 #include "types/_nested.h"
 #include <intrin.h>
 #include "skd_ints.h"
@@ -27,14 +28,6 @@ struct Struct_BSNavmesh_triangles_data_el_2 {
 }
 
 namespace {
-// Struct_1411c1820_nextNav: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1411c1820_nextNav {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1411c1820_cent_nav: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1411c1820_cent_nav {
     unsigned char _pad_0[0x10];
@@ -43,18 +36,6 @@ struct Struct_1411c1820_cent_nav {
     long long unk28;  // 28
 };
 static_assert(sizeof(Struct_1411c1820_cent_nav) == 0x30, "Struct_1411c1820_cent_nav layout");
-}
-
-namespace {
-// Struct_1411c1820_nav: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411c1820_nav {
-    unsigned char _pad_0[0x40];
-    long long extraEdgeInfo;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x8];
-    unsigned int extraEdgeInfoCount;  // 50  src: GUESS (medium)
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_1411c1820_nav) == 0x58, "Struct_1411c1820_nav layout");
 }
 
 namespace {
@@ -203,8 +184,8 @@ extern "C" long long sub_1411c1820(Struct_1411c1820_walk* walk /* src: GUESS (me
                 int mask = ((Struct_BSNavmesh_triangles_data_el_2*)triArray)[(unsigned long long)S.tri].unk0C;
                 if ((mask >> edge) & 1) {
                     unsigned neighbourIdx = ((unsigned short*)((clib::BSNavmeshTriangle*)triArray)->triangles)[((int)edge + 8LL * S.tri)];  // src: GUESS (medium)
-                    if (neighbourIdx < ((Struct_1411c1820_nav*)S.nav)->extraEdgeInfoCount)
-                        edgeRec = ((Struct_1411c1820_nav*)S.nav)->extraEdgeInfo + 0xCLL * (unsigned short)neighbourIdx;
+                    if (neighbourIdx < ((BSNavmesh*)S.nav)->extraEdgeInfo.size)
+                        edgeRec = (long long)((BSNavmesh*)S.nav)->extraEdgeInfo.data + 0xCLL * (unsigned short)neighbourIdx;
                 }
             }
             long long nextNav = 0;  // src: GUESS (medium)
@@ -225,7 +206,7 @@ extern "C" long long sub_1411c1820(Struct_1411c1820_walk* walk /* src: GUESS (me
                     if (slot != 0xFFFFFFFF) {
                         ((long long*)owner->entries)[slot] = nextNav;
                         if (nextNav)
-                            _InterlockedIncrement((volatile long*)&((Struct_1411c1820_nextNav*)nextNav)->refCount[0]);
+                            _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)nextNav)->refCount)[0]);
                     }
                     cand = nextNav;
                 }
@@ -233,7 +214,7 @@ extern "C" long long sub_1411c1820(Struct_1411c1820_walk* walk /* src: GUESS (me
                 N.tri = nextTri;
                 N.c = nextEdge;
             }
-            if (cand && _InterlockedExchangeAdd((volatile long*)&((Struct_1411c1820_nextNav*)cand)->refCount[0], -1) == 1)
+            if (cand && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)cand)->refCount)[0], -1) == 1)
                 ((PolymorphicObject*)cand)->DeletingDtor(1);
             if (!crossed || !filter(&S, &N, edgeRec))
                 break;

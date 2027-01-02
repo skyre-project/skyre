@@ -2,9 +2,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "global_names.h"  // global names
-
-// Opaque_14090cac0_resolved: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14090cac0_resolved;
+#include "types/BSFixedString.h"
 
 namespace {
 // Struct_14090cac0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -70,7 +68,7 @@ extern "C" __int64 sub_14090cac0(Struct_14090cac0_rec* rec /* src: GUESS (medium
     do {
         if (currentId != -1) break;
         char* tmpStr[1];  // src: GUESS (medium) temp string for the lookup call
-        Opaque_14090cac0_resolved* resolved = (Opaque_14090cac0_resolved*)BSFixedString_ctor_b0f90(tmpStr, cursor);  // src: GUESS (low) resolved name
+        BSFixedString* resolved = (BSFixedString*)BSFixedString_ctor_b0f90(tmpStr, cursor);  // src: GUESS (low) resolved name
         rec->currentId = BSInputDeviceManager_GetKeyFromName(g_Main_ctor_ptr, index, resolved);  // src: GUESS (low) lookup result id
         BSFixedString_Release(tmpStr);  // retail 0x14090cbbd: rcx = &temp (rsp+0x20)
         currentId = rec->currentId;

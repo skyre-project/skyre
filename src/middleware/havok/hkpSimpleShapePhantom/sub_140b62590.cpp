@@ -15,14 +15,6 @@ struct Struct_140b62590_v6_h {
 }
 
 namespace {
-// Struct_140b62590_v9: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140b62590_v9 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140b62590_v6_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b62590_v6_el {
     unsigned char agentFunction[0x28];  // 00  src: GUESS (low)
@@ -40,7 +32,7 @@ extern "C" long long sub_140b62590(hkpSimpleShapePhantom* shapePhantom /* src: G
     long long result = (unsigned int)(self->collisionDetails.size - 1);
     for (long long i = (int)result; i >= 0; --i) {
         char* detail = ((char**)self->collisionDetails.data)[i];
-        unsigned char b = *(unsigned char*)(dispatcher + (long long)*(int*)&self->collidable.shape->type * 32 + ((Struct_140b62590_v9*)(*(char**)detail))->shapeType + 0x2B0);
+        unsigned char b = *(unsigned char*)(dispatcher + (long long)*(int*)&self->collidable.shape->type * 32 + (int)((hkpShape*)(*(char**)detail))->type + 0x2B0);
         sub_140b62590_fn fn = *(sub_140b62590_fn*)&((Struct_140b62590_v6_el*)((Struct_140b62590_v6_h*)dispatcher)->agentFunctions)[(long long)b].agentFunction[0];
         result = fn((char*)&self->collidable, detail, input, pointCollector);
     }

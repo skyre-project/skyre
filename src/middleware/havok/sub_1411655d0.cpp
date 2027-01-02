@@ -2,6 +2,7 @@
 // sub_1411655d0: casts up to four rays (SoA from/to points) through a quantized kd-tree, walking it with a stack
 // taken from the thread's lifo allocator, and reports every leaf box a ray reaches to the collector.
 #include "types/hkMemoryRouter.h"
+#include "polymorphic_object.h"
 #include <cstddef>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
@@ -48,11 +49,6 @@ struct Struct_1411655d0_stackEntry {
 };
 static_assert(sizeof(Struct_1411655d0_stackEntry) == 0x40, "Struct_1411655d0_stackEntry layout");
 
-// Struct_1411655d0_collector: the cast collector, only its vtable is used; src: SHAPE
-struct Struct_1411655d0_collector {
-    void** vtbl;  // 00
-};
-static_assert(sizeof(Struct_1411655d0_collector) == 0x8, "Struct_1411655d0_collector layout");
 }
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);  // Windows API
@@ -73,8 +69,8 @@ extern "C" float DAT_141a995ec;  // 1/65535 scalar
 
 namespace {
 
-typedef void (*AddLeafFn)(Struct_1411655d0_collector* self, unsigned long long key, __m128* hitMask);
-typedef void (*UpdateFractionFn)(Struct_1411655d0_collector* self, __m128* hitFraction);
+typedef void (*AddLeafFn)(PolymorphicObject* self, unsigned long long key, __m128* hitMask);
+typedef void (*UpdateFractionFn)(PolymorphicObject* self, __m128* hitFraction);
 
 static __forceinline __m128 Select(__m128 mask, __m128 a, __m128 b) {
     return _mm_or_ps(_mm_and_ps(mask, a), _mm_andnot_ps(mask, b));
@@ -87,7 +83,7 @@ static __forceinline __m128 Splat(__m128 v, int i) {
 // Tests every box of a leaf node against the active rays and hands the hits to the collector.
 static __forceinline void CastLeaves(const Struct_1411655d0_leaf* leaf, int count, const __m128* from, const __m128* invDir,
                                      __m128 aabbMin, __m128 extent, __m128 tNear, __m128 maxT, __m128 active,
-                                     Struct_1411655d0_collector* collector, __m128* hitFraction) {
+                                     PolymorphicObject* collector, __m128* hitFraction) {
     const __m128 leafScale = _mm_mul_ps(extent, kVec4_Inv65532);
     const __m128 zero = _mm_setzero_ps();
     for (int i = 0; i < count; ++i, ++leaf) {
@@ -117,8 +113,8 @@ static __forceinline void CastLeaves(const Struct_1411655d0_leaf* leaf, int coun
         }
         __m128 hitMask = _mm_and_ps(_mm_and_ps(_mm_cmplt_ps(enter, exit), inside), active);
         if (_mm_movemask_ps(hitMask)) {
-            ((AddLeafFn)collector->vtbl[1])(collector, key, &hitMask);
-            ((UpdateFractionFn)collector->vtbl[2])(collector, hitFraction);
+            ((AddLeafFn)(*(void ***)collector)[1])(collector, key, &hitMask);
+            ((UpdateFractionFn)(*(void ***)collector)[2])(collector, hitFraction);
         }
     }
 }
@@ -127,7 +123,7 @@ static __forceinline void CastLeaves(const Struct_1411655d0_leaf* leaf, int coun
 
 extern "C" char* sub_1411655d0(char* result /* src: GUESS (high) */, Struct_1411655d0_tree* tree /* src: GUESS (high) */,
                                __m128* from /* src: GUESS (high) */, __m128* to /* src: GUESS (high) */,
-                               Struct_1411655d0_collector* collector /* src: GUESS (high) */, int maskIndex /* src: GUESS (medium) */) {
+                               PolymorphicObject* collector /* src: GUESS (high) */, int maskIndex /* src: GUESS (medium) */) {
     unsigned long long* node = tree->nodes;
     unsigned long long header = *node;
     const __m128 aabbMin = tree->aabbMin;

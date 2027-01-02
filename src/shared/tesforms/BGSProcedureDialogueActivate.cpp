@@ -42,14 +42,6 @@ struct Struct_140462800_slot {
 static_assert(sizeof(Struct_140462800_slot) == 0x10, "Struct_140462800_slot layout");
 }
 
-namespace {
-// Struct_140462800_baseForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140462800_baseForm {
-    unsigned char _pad_0[0xF8];
-    long long currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140462800_baseForm) == 0x100, "Struct_140462800_baseForm layout");
-}
 // Opaque_1406a58b0_loc: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a58b0_loc;
 
@@ -149,7 +141,7 @@ void BGSProcedureDialogueActivate::InitExecState(__int64** ctx /* src: GUESS (lo
     Hold guard;  // src: GUESS (medium) scoped handle release
     guard.v[0] = 0;
     guard.v[1] = 0xFFFFFFFFFFFFFFFEull;
-    Struct_140462800_baseForm* baseForm = (Struct_140462800_baseForm*)**ctx;  // src: GUESS (low)
+    Actor* baseForm = (Actor*)**ctx;  // src: GUESS (low)
     if (baseForm->currentProcess) {
         Struct_140462800* cacheEntry = (Struct_140462800*)ctx[1];  // src: GUESS (medium)
         unsigned entryWord = cacheEntry->unk20;  // src: GUESS (low)

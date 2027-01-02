@@ -34,22 +34,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140234120_smartRef_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140234120_smartRef_b {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140237300_item: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140237300_item {
-    unsigned char _pad_0[0x1A];
-    signed char formType;  // 1A  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_14023bee0_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14023bee0_unk08 {
     unsigned char _pad_0[0x8];
@@ -177,15 +161,6 @@ struct Struct_14022b850_next2 {
     unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14022b850_next2) == 0x10, "Struct_14022b850_next2 layout");
-}
-
-namespace {
-// Struct_140237a20_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140237a20_item {
-    unsigned char _pad_0[0x8];
-    void* extraData;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140237a20_item) == 0x10, "Struct_140237a20_item layout");
 }
 
 namespace {
@@ -727,13 +702,13 @@ long long InventoryChanges::GetObjectInList(TESBoundObject* key /* src: GUESS (m
                     Struct_140234120_smartRef* smartRef = 0;  // src: GUESS (medium) smart pointer result
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)handle, &smartRef);
                     if (smartRef != 0 && smartRef->referenceKey == refKey) {
-                        int prevCount = _InterlockedExchangeAdd((long*)&((Struct_140234120_smartRef_b*)smartRef)->refCount[0], -1);  // src: GUESS (medium)
+                        int prevCount = _InterlockedExchangeAdd((long*)&((unsigned char*)&((TESObjectREFR*)smartRef)->_refCount)[0], -1);  // src: GUESS (medium)
                         if (((prevCount - 1) & 0x3ff) == 0)
                             ((NiRefObject*)&smartRef->handleRefObject)->DeleteThis();  // retail: rcx = the object
                         return ((long long)entry);  // src: GUESS (low)
                     }
                     if (smartRef != 0) {
-                        int prevCount = _InterlockedExchangeAdd((long*)&((Struct_140234120_smartRef_b*)smartRef)->refCount[0], -1);  // src: GUESS (medium)
+                        int prevCount = _InterlockedExchangeAdd((long*)&((unsigned char*)&((TESObjectREFR*)smartRef)->_refCount)[0], -1);  // src: GUESS (medium)
                         if (((prevCount - 1) & 0x3ff) == 0)
                             ((NiRefObject*)&smartRef->handleRefObject)->DeleteThis();  // retail: rcx = the object
                     }
@@ -785,7 +760,7 @@ void InventoryChanges::VisitWornItems(void* visitor /* src: GUESS (high) */) {
             do {
                 if (subList->item == nullptr) break;
                 if (anyTruthy) goto L37b;
-                anyTruthy = ((ExtraDataList*)subList->item)->IsWorn(1, 0);
+                anyTruthy = subList->item->IsWorn(1, 0);
                 subList = subList->next;
             } while (subList != 0);
             if (anyTruthy) {
@@ -813,7 +788,7 @@ void InventoryChanges::VisitWornItems(void* visitor /* src: GUESS (high) */) {
                 L3c4:
                     if (value == 0) {
                     L3c8:
-                        if (*item == 0 || ((Struct_140237300_item*)(*item))->formType != 0x1f) goto L3e4;
+                        if (*item == 0 || ((TESForm*)(*item))->formType != 0x1f) goto L3e4;
                     }
                 L3d6:
                     keepGoing = ((InventoryChanges__IItemChangeVisitor*)visitor)->Visit((InventoryEntryData*)item);
@@ -853,8 +828,8 @@ void InventoryChanges::RemoveFavorite(void** keyRef /* src: GUESS (low) */, char
 
     ListNode* node = entry->list;  // src: GUESS (medium)
     while (node) {
-        Struct_140237a20_item* item = (Struct_140237a20_item*)node->item;  // src: GUESS (medium)
-        if (item && ExtraDataList_GetHotkey(item) && (char*)item == extraNode && ((BaseExtraList_RemoveExtraByType_0x49((char*)item), !item->extraData) || ((short)ExtraDataList_GetCount_648f0(item) > 1 && ((ExtraDataList*)item)->GetCount_14017ee40() == 1))) {
+        ExtraDataList* item = (ExtraDataList*)node->item;  // src: GUESS (medium)
+        if (item && ExtraDataList_GetHotkey(item) && (char*)item == extraNode && ((BaseExtraList_RemoveExtraByType_0x49((char*)item), !item->_extraData.data) || ((short)ExtraDataList_GetCount_648f0(item) > 1 && item->GetCount_14017ee40() == 1))) {
             ListNode* head = entry->list;  // src: GUESS (medium)
             ListNode* second = head->next;  // src: GUESS (medium)
             if (second || head->item) {

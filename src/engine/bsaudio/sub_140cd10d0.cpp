@@ -1,6 +1,7 @@
 // name: BSTHashMap::RemoveAndGet  // src: GUESS (confidence: medium) (hashes int key into buckets, copies node's shared control to out slot, unlinks node, returns found f)
 // Hash-bucket find-and-unlink: copies the node's shared control into *a5, unlinks node; returns found flag.
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -44,18 +45,6 @@ struct Struct_140cd10d0_newCtl {
 static_assert(sizeof(Struct_140cd10d0_newCtl) == 0xC, "Struct_140cd10d0_newCtl layout");
 }
 
-namespace {
-// Struct_140cd10d0_table: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTHashMap (confidence: medium), field names from there)
-struct Struct_140cd10d0_table {
-    unsigned char _pad_0[0x4];
-    int capacity;                          // 04
-    int freeCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* sentinel;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140cd10d0_table) == 0x18, "Struct_140cd10d0_table layout");
-}
-
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
@@ -67,7 +56,7 @@ __forceinline void ReleaseCtl(volatile long* ctl /* src: GUESS (medium) */) {
 }
 }
 
-extern "C" unsigned char sub_140cd10d0(Struct_140cd10d0_table* table /* src: GUESS (medium) */,
+extern "C" unsigned char sub_140cd10d0(clib::BSTScatterTableBody* table /* src: GUESS (medium) */,
                                        char* buckets /* src: GUESS (medium) */,
                                        unsigned hashIn /* src: GUESS (medium) */,
                                        int* key /* src: GUESS (medium) */,
@@ -75,7 +64,7 @@ extern "C" unsigned char sub_140cd10d0(Struct_140cd10d0_table* table /* src: GUE
     unsigned char found = 0;  // src: GUESS (medium)
     {
         if (!buckets) return found;
-        uint64_t hashValue = (uint64_t)(unsigned)(table->capacity - 1);  // src: GUESS (medium)
+        uint64_t hashValue = (uint64_t)(unsigned)((int)table->capacity - 1);  // src: GUESS (medium)
         hashValue &= (uint64_t)hashIn;
         Struct_140cd10d0_node* node = &((Struct_140cd10d0_node*)buckets)[hashValue];  // src: GUESS (medium)
         if (!node->next) return found;
@@ -120,7 +109,7 @@ extern "C" unsigned char sub_140cd10d0(Struct_140cd10d0_table* table /* src: GUE
             }
             *(char**)&nextNode->next = 0;
         }
-        ++table->freeCount;
+        ++table->free;
         return found;  // src: GUESS (low)
     }
 }

@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "skd_ints.h"
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140e5c5c0_probe_ptr: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
@@ -14,37 +15,15 @@ struct Struct_140e5c5c0_probe_ptr {
 static_assert(sizeof(Struct_140e5c5c0_probe_ptr) == 0x18, "Struct_140e5c5c0_probe_ptr layout");
 }
 
-namespace {
-// Struct_140e5c5c0_map_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e5c5c0_map_entries {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e5c5c0_map_entries) == 0x10, "Struct_140e5c5c0_map_entries layout");
-}
-
-namespace {
-struct Struct_140e5c5c0_cur_chunk;
-}
-
 // Opaque_140e5c5c0_ent_val: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e5c5c0_ent_val;
 
 namespace {
 // Struct_140e5c5c0_chunk_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5c5c0_chunk_ref {
-    Struct_140e5c5c0_cur_chunk* entries;  // 00  src: GUESS (medium)
+    GHashSetBase__TableType* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5c5c0_chunk_ref) == 0x8, "Struct_140e5c5c0_chunk_ref layout");
-}
-
-namespace {
-// Struct_140e5c5c0_cur_chunk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e5c5c0_cur_chunk {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e5c5c0_cur_chunk) == 0x10, "Struct_140e5c5c0_cur_chunk layout");
 }
 
 namespace {
@@ -178,12 +157,12 @@ extern "C" void sub_140e5c5c0(Struct_140e5c5c0_container* container /* src: GUES
         uint64_t h_8 = h_d * 0x1003FULL + (uint64_t)ent[4] * 0x00FC5D1543EC5F01ULL + (uint64_t)ent[5] * 0x9B302C28162C613FULL + (uint64_t)ent[7] * 0xD7C3E496A311B1BFULL + (uint64_t)ent[6] * 0x5D02F409D62AEE81ULL;
         uint64_t hash = 0xAEB265043C16CB05ULL + h_8 + (uint64_t)ent[0];
 
-        Struct_140e5c5c0_map_entries* map_entries = (Struct_140e5c5c0_map_entries*)container->stringMap;  // src: GUESS (medium)
+        GHashSetBase__TableType* map_entries = (GHashSetBase__TableType*)container->stringMap;  // src: GUESS (medium)
         if (!map_entries)
             goto insert_new;
 
         {
-            uint64_t bucket = map_entries->sizeMask & hash;  // src: GUESS (medium)
+            uint64_t bucket = map_entries->SizeMask & hash;  // src: GUESS (medium)
             int64_t idx = bucket;  // src: GUESS (medium)
             Struct_140e5c5c0_node* node = (Struct_140e5c5c0_node*)((uint64_t)map_entries + 0x10 + (bucket << 5));  // src: GUESS (medium)
             if (node->index == 0xFFFFFFFFFFFFFFFEULL || node->homeBucket != bucket)
@@ -207,8 +186,8 @@ extern "C" void sub_140e5c5c0(Struct_140e5c5c0_container* container /* src: GUES
         GHashSetBase_Add(&container->stringMap, &container->stringMap, &slot, hash);
 
     advance_iter: {
-        Struct_140e5c5c0_cur_chunk* cur_chunk = chunk_ref->entries;  // src: GUESS (medium)
-        uint64_t max_idx = cur_chunk->sizeMask;
+        GHashSetBase__TableType* cur_chunk = chunk_ref->entries;  // src: GUESS (medium)
+        uint64_t max_idx = cur_chunk->SizeMask;
         if (iter_idx <= (int64_t)max_idx) {
             ++iter_idx;
             if ((uint64_t)iter_idx <= max_idx) {

@@ -3,6 +3,9 @@
 #include <math.h>
 #include "static_name_hash.h"
 #include "types/TESObjectREFR.h"
+#include "types/CombatTargetReservation.h"
+#include "types/BSNavmeshEdgeLocation.h"
+#include "types/_nested.h"
 #include "types/CombatPathingRequest.h"
 #include "types/BSPathingLocation.h"
 #include "types/Actor.h"
@@ -166,18 +169,10 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" void NiRefObject_dtor_54f30(NiRefObject* self) throw(...);  // 140854f30
 namespace {
-// Struct_140858f30_posBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140858f30_posBase {
-    unsigned char _pad_0[0x18];
-    float location;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140858f30_posBase) == 0x1C, "Struct_140858f30_posBase layout");
-}
-namespace {
 // Struct_140858f30_unk120: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140858f30_unk120 {
     unsigned char _pad_0[0x48];
-    Struct_140858f30_posBase* unk48;  // 48
+    BSNavmeshEdgeLocation* unk48;  // 48
 };
 static_assert(sizeof(Struct_140858f30_unk120) == 0x50, "Struct_140858f30_unk120 layout");
 }
@@ -267,8 +262,6 @@ struct Struct_140859230_entry {
 };
 static_assert(sizeof(Struct_140859230_entry) == 0x18, "Struct_140859230_entry layout");
 }
-// Opaque_140859230_v33: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140859230_v33;
 namespace {
 // Struct_140859230_found1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140859230_found1 {
@@ -604,14 +597,6 @@ extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_143254b44;
 extern "C" unsigned DAT_143254b40;
 extern "C" char DAT_1419558c0[];
-namespace {
-// Struct_140859fe0_guardRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140859fe0_guardRecord {
-    int ownerThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140859fe0_guardRecord) == 0x8, "Struct_140859fe0_guardRecord layout");
-}
 extern "C" float DAT_1420a23c8;
 extern "C" float DAT_1420a23b0;
 
@@ -865,10 +850,10 @@ bool CombatTargetLocationSearch::FindGoal(unsigned short* handle /* src: GUESS (
 
         unsigned int resIdx = found ? foundIdx : 0xFFFFFFFF;  // src: GUESS (medium)
         if (resIdx != 0xFFFFFFFF) {
-            Struct_140858f30_posBase* posBase = ((Struct_140858f30_unk120*)actor->lastSearchedNode)->unk48;  // src: GUESS (medium)
+            BSNavmeshEdgeLocation* posBase = ((Struct_140858f30_unk120*)actor->lastSearchedNode)->unk48;  // src: GUESS (medium)
             float* pos;  // src: GUESS (medium)
             if (posBase) {
-                pos = &posBase->location;
+                pos = &posBase->location.x;
             } else {
                 pos = &((CombatPathingRequest*)actor->request)->start.location.location.x;
             }
@@ -1093,7 +1078,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                         } while ((char*)entry != sentinel);
                     }
                 }
-                Opaque_140859230_v33* unreservedSource = (Opaque_140859230_v33*)(found3 ? (char*)found3->reservedList : nullptr);
+                CombatTargetReservation* unreservedSource = (CombatTargetReservation*)(found3 ? (char*)found3->reservedList : nullptr);
                 if (unreservedSource) {
                     unsigned int tmp26 = reqId;
                     CombatTargetReservation_GetUnreservedAngle((__int64)unreservedSource, &tmp26, curAngle, spanPair);  // src: GUESS (low)
@@ -1411,17 +1396,17 @@ unsigned CombatTargetLocationSearch::GetObjectType_140861240() {
 unsigned long CombatTargetLocationSearch::ClearSearchResult() {
     SKD_FN(140859fe0);
     CombatTargetLocationSearch* self /* src: GUESS (high) object at lock base; lock is at +0x70 */ = (CombatTargetLocationSearch*)this;
-    Struct_140859fe0_guardRecord* guardRecord;  // src: GUESS (medium) lock-owner record filled by the BSAutoLock guard
+    clib::BSSpinLock* guardRecord;  // src: GUESS (medium) lock-owner record filled by the BSAutoLock guard
     unsigned long lockResult = (unsigned long)(unsigned long long)BSAutoLock_BSSpinLock_ctor(&guardRecord, &self->resultLock);  // src: GUESS (low)
     self->targetLocationSearchResult = 0;
-    Struct_140859fe0_guardRecord* record = guardRecord;  // src: GUESS (medium) owner record, [0] = thread id, [4] = recursion count
+    clib::BSSpinLock* record = guardRecord;  // src: GUESS (medium) owner record, [0] = thread id, [4] = recursion count
     if (record) {
         _mm_lfence();
         lockResult = GetCurrentThreadId();
-        if (*(volatile long*)&record->ownerThread == (long)lockResult) {
+        if (*(volatile long*)&record->owningThread == (long)lockResult) {
             if (*(volatile long*)&record->lockCount == 1) {
                 // last recursion level: clear owner, then release the lock word
-                record->ownerThread = 0;
+                record->owningThread = 0;
                 _mm_mfence();
                 return _InterlockedCompareExchange((volatile long*)&record->lockCount, 0, 1);
             } else {

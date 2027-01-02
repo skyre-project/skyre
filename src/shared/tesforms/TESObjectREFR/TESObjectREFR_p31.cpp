@@ -4,6 +4,8 @@
 struct BipedAnim;
 #include "engine_slots.h"
 #include "types/BSMapBase.h"
+#include "types/UpdateAnimationBIPObjectVisitor.h"
+#include "tls_block.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BSShadowLight.h"
 #include "types/TESObjectCELL.h"
@@ -79,25 +81,6 @@ struct Struct_140303010_nextRef {
 }
 
 namespace {
-// Struct_140174460_GetParentCell_tls: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140174460_GetParentCell_tls {
-    unsigned char _pad_0[0x5F0];
-    char* backgroundLoading3D;                       // 5F0  // src: LE_MAP (TESObjectREFR::pBackgroundLoading3D)
-    char* backgroundLoadingRef;                       // 5F8  // src: LE_MAP (TESObjectREFR::pBackgroundLoadingRef)
-};
-static_assert(sizeof(Struct_140174460_GetParentCell_tls) == 0x600, "Struct_140174460_GetParentCell_tls layout");
-}
-
-namespace {
-// Struct_140303010_initialRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140303010_initialRef {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140303010_initialRef) == 0x2C, "Struct_140303010_initialRef layout");
-}
-
-namespace {
 // Struct_140279200_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140279200_unk40 {
     unsigned char _pad_0[0x80];
@@ -162,12 +145,6 @@ struct ShadowSceneNode;
 
 // Opaque_140174460_child: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140174460_child;
-
-// Opaque_1402f4cc0_cell: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402f4cc0_cell;
-
-// Opaque_1402fdeb0_iter: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402fdeb0_iter;
 
 // Opaque_1403508d0_actor: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403508d0_actor;
@@ -256,9 +233,9 @@ extern "C" float DAT_14331c460;
 extern "C" unsigned DAT_14369a278;
 namespace {
 __forceinline char* GetParentCell(TESObjectREFR* self) {
-    Struct_140174460_GetParentCell_tls* tls = (Struct_140174460_GetParentCell_tls*)((char**)__readgsqword(0x58))[g_tls_index];
-    if ((char*)self == tls->backgroundLoadingRef)
-        return tls->backgroundLoading3D;
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
+    if ((char*)self == (char *)tls->backgroundLoadingRef)
+        return (char *)tls->backgroundLoading3D;
     LOADED_REF_DATA* x = (LOADED_REF_DATA*)self->loadedData;
     if (!x)
         return 0;
@@ -539,7 +516,7 @@ void TESObjectREFR::AttachSound(bool attach) {
     }
 
     if (GetParentCell(this)) {
-        Opaque_1402f4cc0_cell* cell = (Opaque_1402f4cc0_cell*)GetParentCell(this);  // src: GUESS (medium) (parent cell)
+        TESObjectCELL* cell = (TESObjectCELL*)GetParentCell(this);  // src: GUESS (medium) (parent cell)
         if (cell) {
             LOADED_REF_DATA* z = this->loadedData;  // src: GUESS (medium) (loaded ref data)
             if (z && ((*(unsigned char*)&z->flags >> 1) & 1))
@@ -696,7 +673,7 @@ void TESObjectREFR::UpdateAnimation_GraphManager(float delta /* src: GUESS (medi
     // biped array slot; the entry array is loaded through it
     BipedAnim** entriesPtr = (BipedAnim**)this->GetBiped2();  // src: GUESS (low)
     if (*entriesPtr) {
-        Opaque_1402fdeb0_iter* iter;  // src: GUESS (low)
+        UpdateAnimationBIPObjectVisitor* iter;  // src: GUESS (low)
         UpdateAnimationBIPObjectVisitor_ctor((char*)&iter, (char*)&ctx);
         char* entries = (char*)*entriesPtr;  // src: GUESS (medium)
         bool ok = true;
@@ -769,10 +746,10 @@ uint8_t TESObjectREFR::CheckEnableParentLoop() {
 
         unsigned parentHandle;
         ExtraDataList_GetEnableStateParent((BaseExtraList*)(&this->extraList), &parentHandle);
-        Struct_140303010_initialRef* initialRef = nullptr;
+        TESObjectREFR* initialRef = nullptr;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&parentHandle, (char**)&initialRef);
         if (initialRef) {
-            _InterlockedIncrement((volatile long*)&initialRef->refCount);
+            _InterlockedIncrement((volatile long*)&initialRef->_refCount);
         }
 
         char* cur = (char*)initialRef;

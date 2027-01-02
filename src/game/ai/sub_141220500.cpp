@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "creator_managers.h"
 #include "global_names.h"  // global names
-
+#include "types/_nested.h"
 extern "C" void* sub_141220500() {
     return creator_managers::AgentTypes::GetSingleton();
 }

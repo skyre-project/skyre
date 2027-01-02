@@ -1,21 +1,13 @@
 // BSRagdollContactListenerModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSRagdollContactListenerModifier.h
 #include "types/hkMemoryRouter.h"
+#include "types/hkbCharacter.h"
 #include "types/Struct_140bb2370.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/BSRagdollContactListenerModifier.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140bb2370_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140bb2370_unk00 {
-    unsigned char _pad_0[0x80];
-    void* eventQueue;  // 80  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bb2370_unk00) == 0x88, "Struct_140bb2370_unk00 layout");
-}
 
 // Opaque_140bb28d0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bb28d0_ctx;
@@ -133,7 +125,7 @@ void BSRagdollContactListenerModifier::Update(Struct_140bb2370* ctx /* src: GUES
     }
     RingBuf* ring = (RingBuf*)ctx->unk18;  // src: GUESS (medium)
     if (!ring)
-        ring = (RingBuf*)((Struct_140bb2370_unk00*)ctx->unk00)->eventQueue;
+        ring = (RingBuf*)((hkbCharacter*)ctx->unk00)->eventQueue;
     Struct_140bb2370_src* src = ring->src;
     int entIdx = this->contactEventId;  // src: GUESS (low)
     unsigned long long value = this->contactEventPayload;  // src: GUESS (low)

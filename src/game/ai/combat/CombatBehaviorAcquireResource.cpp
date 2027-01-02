@@ -1,6 +1,7 @@
 // CombatBehaviorAcquireResource: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorAcquireResource.h
 #include "types/CombatBehaviorAcquireResource.h"
+#include "types/CombatBehaviorTreeNodeObjectBase.h"
 #include "types/CombatBehaviorResource.h"
 #include <windows.h>
 #include <intrin.h>
@@ -16,33 +17,7 @@
 #include "global_names.h"  // global names
 #include "types/BGSSaveGameBuffer.h"
 
-namespace {
-// Struct_140872310_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140872310_ret {
-    unsigned char _pad_0[0x6A0];
-    char* currentThread;  // 6A0  src: GUESS (medium)
-};
-}
 struct CombatBehaviorResource;
-namespace {
-struct Struct_140871f40_obj;
-}
-namespace {
-// Struct_140871f40_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140871f40_blk {
-    unsigned char _pad_0[0x6A0];
-    Struct_140871f40_obj* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_140871f40_blk) == 0x6A8, "Struct_140871f40_blk layout");
-}
-namespace {
-// Struct_140871f40_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140871f40_obj {
-    unsigned char _pad_0[0x158];
-    void* controller;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140871f40_obj) == 0x160, "Struct_140871f40_obj layout");
-}
 extern "C" unsigned int DAT_14369a278;
 extern "C" CombatBehaviorResource* CombatBehaviorController_GetResource(void* rcx, void* rdx, void* r8);  // 14086e370
 extern "C" void CombatBehaviorThread_dtor(void* self);  // 140872c20
@@ -52,14 +27,6 @@ extern "C" unsigned int _tls_index;
 extern "C" bool CombatBehaviorResource_AcquireResource(void* target /* src: GUESS (medium) */, CombatBehaviorThread* ctx /* src: GUESS (medium) */, unsigned int param /* src: GUESS (medium) */, bool mode /* src: GUESS (medium) */);  // 1408717c0
 extern "C" void CombatBehaviorThread_Ascend(void* thread /* src: GUESS (medium) */);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(void* context /* src: GUESS (medium) */, void* value /* src: GUESS (medium) */);  // 1408732d0
-namespace {
-// Struct_1408720c0_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408720c0_parent {
-    unsigned char _pad_0[0x20];
-    char* ownerThread;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408720c0_parent) == 0x28, "Struct_1408720c0_parent layout");
-}
 namespace {
 // Struct_1408720c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408720c0_self {
@@ -105,14 +72,6 @@ struct Struct_140872310_unk6A0 {
 static_assert(sizeof(Struct_140872310_unk6A0) == 0x154, "Struct_140872310_unk6A0 layout");
 }
 // CombatBehaviorThread in sub_140872310: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_140872310_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140872310_tls {
-    unsigned char _pad_0[0x6A0];
-    Struct_140872310_unk6A0* currentThread;  // 6A0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140872310_tls) == 0x6A8, "Struct_140872310_tls layout");
-}
 extern "C" void CombatBehaviorThread_Abort(void* self);  // 140873160
 // 140873160
 namespace {
@@ -121,8 +80,6 @@ __forceinline char* tls_block() {
     return tp[g_tls_index];
 }
 }
-// Opaque_140872420_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140872420_mem;
 // CombatBehaviorThread in sub_140872420: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" void** CombatBehaviorThread_ctor(void** self, long long owner, void* ctx);  // 140872ae0
 struct MemoryManager;
@@ -158,8 +115,8 @@ void* CombatBehaviorAcquireResource::Construct_140871f40(void* target /* src: GU
     record->childThread = 0;
     // TLS slot index (DAT_14369a278) selects the per-thread block that holds the current object.
     char* tls = (char*)__readgsqword(0x58);  // src: GUESS (low)
-    Struct_140871f40_blk* blk = (Struct_140871f40_blk*)((char**)tls)[(uint64_t)g_tls_index];  // src: GUESS (low)
-    Struct_140871f40_obj* obj = blk->currentThread;  // src: GUESS (low)
+    ModuleTlsBlock* blk = (ModuleTlsBlock*)((char**)tls)[(uint64_t)g_tls_index];  // src: GUESS (low)
+    CombatBehaviorThread* obj = (CombatBehaviorThread *)blk->currentThread;  // src: GUESS (low)
     // sub_14086e370 is the CombatBehaviorResource cache lookup.
     CombatBehaviorController_GetResource(obj->controller, target, record);  // src: GUESS (low)
     return record;  // src: GUESS (low)
@@ -215,7 +172,7 @@ int CombatBehaviorAcquireResource::Update() {
     Struct_1408720c0_threadSlot* threadSlot;  // src: GUESS (medium)
     CombatBehaviorTreeNode* child;  // src: GUESS (medium)
     Struct_1408720c0_thread* thread;  // src: GUESS (medium)
-    Struct_1408720c0_parent* parent;  // src: GUESS (medium)
+    CombatBehaviorTreeNode_vtbl* parent;  // src: GUESS (medium)
     char* newChild;  // src: GUESS (medium)
     CombatBehaviorTreeNode* oldChild;  // src: GUESS (medium)
     unsigned kind;  // src: GUESS (medium)
@@ -229,10 +186,10 @@ int CombatBehaviorAcquireResource::Update() {
     if (!child) {
         // no child yet: create one through CombatBehavior::CreateChildThread
         newChild = (char*)CombatBehavior_CreateChildThread(self, 0, 1);
-        parent = (Struct_1408720c0_parent*)*(char**)self;
+        parent = (CombatBehaviorTreeNode_vtbl*)*(char**)self;
         *(char**)&self->parent = newChild;
-        if (!parent->ownerThread || !CombatBehaviorThread_CheckParent(newChild, parent->ownerThread))  // retail rdx = v8->+0x20
-            parent->ownerThread = newChild;
+        if (!parent->Update || !CombatBehaviorThread_CheckParent(newChild, parent->Update))  // retail rdx = v8->+0x20
+            parent->Update = (void (*)(CombatBehaviorTreeNode *, void *))newChild;
         ((Struct_1408720c0_self*)self)->flags |= 0x80000000u;
         flags = (unsigned)(uintptr_t)newChild;
         goto LABEL_14;
@@ -272,12 +229,12 @@ void CombatBehaviorAcquireResource::Abort() {
     CombatBehaviorAcquireResource* self /* src: GUESS (high) */ = this;
     CombatBehaviorThread* parent = (CombatBehaviorThread*)self->childThread;  // src: GUESS (medium) (pointer at +0x10 of self)
     if (!parent || !parent->currentNode) {
-        ((void (*)(void* self /* src: GUESS (medium) (per-thread object passed to Ascend) */))CombatBehaviorThread_Ascend)(((Struct_140872310_ret*)(tls_block()))->currentThread);
+        ((void (*)(void* self /* src: GUESS (medium) (per-thread object passed to Ascend) */))CombatBehaviorThread_Ascend)((char *)((ModuleTlsBlock*)(tls_block()))->currentThread);
         return;
     }
     CombatBehaviorThread_Abort(parent);
-    Struct_140872310_tls* tls = (Struct_140872310_tls*)tls_block();  // src: GUESS (medium) (per-thread block, reused for the flag write)
-    (tls->currentThread)->unk150 |= 1u;
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)tls_block();  // src: GUESS (medium) (per-thread block, reused for the flag write)
+    (((Struct_140872310_unk6A0 *)tls->currentThread))->unk150 |= 1u;
 }
 
 // sub_140872420  name: CombatBehaviorAcquireResource::LoadGame  // src: FO4_PDB (order: between 140872310 and 140872810; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 275, here 297)
@@ -293,7 +250,7 @@ void CombatBehaviorAcquireResource::LoadGame(BGSLoadGameBuffer* loadBuf /* src: 
     CombatBehaviorThread* manager = (CombatBehaviorThread*)*(char**)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6a0);  // src: GUESS (medium)
     CombatBehaviorController_GetResource(manager->controller, &ref.v, this);
     if ((unsigned char)((unsigned int)this->flags >> 31)) {
-        Opaque_140872420_mem* mem = (Opaque_140872420_mem*)MemoryManager::Instance().Allocate(0x198, 0, false);  // src: GUESS (medium)
+        CombatBehaviorTreeNodeObjectBase* mem = (CombatBehaviorTreeNodeObjectBase*)MemoryManager::Instance().Allocate(0x198, 0, false);  // src: GUESS (medium)
         if (mem)
             result = (char*)CombatBehaviorThread_ctor((void**)mem, (long long)manager->controller, manager);
         this->childThread = result;

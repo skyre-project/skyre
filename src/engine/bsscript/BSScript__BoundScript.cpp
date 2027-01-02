@@ -118,8 +118,6 @@ static_assert(sizeof(Struct_1414983b0_slot) == 0x10, "Struct_1414983b0_slot layo
 }
 // Opaque_1414983b0_items: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414983b0_items;
-// Opaque_1414983b0_memBlock: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414983b0_memBlock;
 namespace {
 // Struct_1414983b0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414983b0_table {
@@ -446,7 +444,7 @@ void BSScript__BoundScript::MakeDiff(volatile long** outRef /* src: GUESS (mediu
     {
         AutoMemContext innerTag(MC_VM_BINDING);
         unsigned int finalCount /* src: GUESS (medium) */ = entryCount;
-        Opaque_1414983b0_memBlock* memBlock /* src: GUESS (medium) */ = (Opaque_1414983b0_memBlock*)MemoryManager::Instance().Allocate(0x20ULL * finalCount + 0x18, 0, false);
+        BSScript__BoundScript* memBlock /* src: GUESS (medium) */ = (BSScript__BoundScript*)MemoryManager::Instance().Allocate(0x20ULL * finalCount + 0x18, 0, false);
         volatile long* newTable /* src: GUESS (medium) */ = nullptr;
         if (memBlock) {
             Opaque_1414983b0_items* items /* src: GUESS (medium) */ = (Opaque_1414983b0_items*)(finalCount ? scrap.data : nullptr);

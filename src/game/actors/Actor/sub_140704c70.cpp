@@ -68,15 +68,6 @@ static_assert(sizeof(Struct_140704c70_d_v) == 0x1E, "Struct_140704c70_d_v layout
 }
 
 namespace {
-// Struct_140704c70_r_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140704c70_r_2 {
-    unsigned char _pad_0[0x54];
-    unsigned char location[0x4];  // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140704c70_r_2) == 0x58, "Struct_140704c70_r_2 layout");
-}
-
-namespace {
 // Struct_140704c70_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140704c70_base {
     unsigned char _pad_0[0xB0];
@@ -173,15 +164,6 @@ static_assert(sizeof(Struct_140704c70_h) == 0x3F0, "Struct_140704c70_h layout");
 }
 
 namespace {
-// Struct_140704c70_r: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140704c70_r {
-    unsigned char _pad_0[0x60];
-    char* parentCell;  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140704c70_r) == 0x68, "Struct_140704c70_r layout");
-}
-
-namespace {
 // Struct_140704c70_h2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140704c70_h2 {
     unsigned char _pad_0[0x340];
@@ -193,29 +175,6 @@ struct Struct_140704c70_h2 {
     signed char unk458;  // 458
 };
 static_assert(sizeof(Struct_140704c70_h2) == 0x45C, "Struct_140704c70_h2 layout");
-}
-
-namespace {
-// Struct_140704c70_PLAYER: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140704c70_PLAYER {
-    unsigned char _pad_0[0xCC];
-    unsigned int weaponStateBits;  // CC  src: GUESS (low)
-    unsigned char _pad_D0[0x28];
-    char* currentProcess;  // F8  src: GUESS (low) (field of PlayerCharacter)
-};
-static_assert(sizeof(Struct_140704c70_PLAYER) == 0x100, "Struct_140704c70_PLAYER layout");
-}
-
-namespace {
-// Struct_140704c70_x: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140704c70_x {
-    unsigned char _pad_0[0x40];
-    char* baseForm;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x8];
-    float headingAngle;  // 50  src: GUESS (medium)
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_140704c70_x) == 0x58, "Struct_140704c70_x layout");
 }
 
 namespace {
@@ -238,22 +197,10 @@ struct Struct_140704c70_T {
 static_assert(sizeof(Struct_140704c70_T) == 0x14, "Struct_140704c70_T layout");
 }
 
-namespace {
-// Struct_140704c70_ta: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140704c70_ta {
-    unsigned char _pad_0[0xF8];
-    char* currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140704c70_ta) == 0x100, "Struct_140704c70_ta layout");
-}
-
 struct PlayerCharacter;
 struct TES;
 // Opaque_14071f190_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14071f190_arg;
-
-// Opaque_140704c70_combatTgt: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140704c70_combatTgt;
 
 // Opaque_140704c70_t2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140704c70_t2;
@@ -540,12 +487,12 @@ L19f: {
             return;
         unsigned hh;  // rbp-0x44
         unsigned* hp = Actor_GetCurrentTarget(actor, &hh);
-        Struct_140704c70_r* r = 0;  // rbp-0x68
+        TESObjectREFR* r = 0;  // rbp-0x68
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(hp, (char**)&r);
         Actor_SetCurrentTarget(actor, 0);
         if (r) {
-            ((Vf548)vt((char*)actor, SlotOf(Actor, SetPosition)))((char*)actor, (char*)((Struct_140704c70_r_2*)r)->location, true);
-            char* c = r->parentCell;
+            ((Vf548)vt((char*)actor, SlotOf(Actor, SetPosition)))((char*)actor, (char*)&r->data.location, true);
+            char* c = (char *)r->parentCell;
             actor->MoveRefToNewSpace((long long*)c, (long long*)TESObjectREFR_GetWorldSpace((char*)r));
         }
         ((Struct_140704c70_HI*)HI)->unk130 = 1;
@@ -673,7 +620,7 @@ L19f: {
             }
         }
         if (TESAIForm_TestAiDataBit20((char*)&static_cast<TESAIForm&>(*(TESActorBase*)actor->data.objectReference))) {
-            HighProcessData* pp = (HighProcessData*)((Struct_140704c70_unkF8*)(((Struct_140704c70_PLAYER*)PLAYER)->currentProcess))->highData;
+            HighProcessData* pp = (HighProcessData*)((Struct_140704c70_unkF8*)(((Actor*)PLAYER)->currentProcess))->highData;
             if (pp) {
                 float* rec = (float*)pp->actorsGeneratedDetectionEvent;
                 if (rec && *(float*)AITimer_fTimer - rec[4] < 0.1f) {
@@ -781,7 +728,7 @@ L19f: {
     BSPointerHandleManagerInterface_GetSmartPointer(&((AIProcess*)self)->target, &tgt);
     unsigned handleBuffer;  // rbp-0x40
     unsigned* occupiedHandle = AIProcess_GetOccupiedFurniture(self, &handleBuffer);
-    Opaque_140704c70_combatTgt* combatTgt = 0;  // rbp-0x80
+    Actor* combatTgt = 0;  // rbp-0x80
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(occupiedHandle, (char**)&combatTgt);
     TESPackage* extraPackage = (TESPackage*)ExtraDataList_GetPackageExtra((char*)&actor->extraList);  // rbp-0x30
     TESPackage* pkX = pkg;
@@ -798,7 +745,7 @@ L19f: {
         char dl;
         if (nai || combatTgt)
             goto Lf88;
-        if (bit(actor->boolBits, 0x1a) && (((Struct_140704c70_PLAYER*)PLAYER)->weaponStateBits & 0xe0) >= 0x60 &&
+        if (bit(actor->boolBits, 0x1a) && (((Actor*)PLAYER)->actorState2.weaponState & 0xe0) >= 0x60 &&
             (!HI || !((Struct_140704c70_HI*)HI)->unk358)) {
             float rr = ((Struct_140704c70_DAT_1420b7098*)Setting_fAIDistanceTeammateDrawWeapon)->settingValue;
             if (actor->GetDistanceSqFromReference((TESObjectREFR*)PLAYER, false, false) < rr * rr)
@@ -882,9 +829,9 @@ L19f: {
             char* x = pkg->packLoc->GetLocReference();
             if (R)
                 x = R;
-            if (x && (((Struct_140704c70_x*)x)->baseForm == *(char**)pXMarkerHeading || PackageLocation_GetLocType((char*)pkg->packLoc) == 3) &&
+            if (x && ((char *)((TESObjectREFR*)x)->data.objectReference == *(char**)pXMarkerHeading || PackageLocation_GetLocType((char*)pkg->packLoc) == 3) &&
                 !Actor_DidPathingFail((char*)actor) && !(st & 0x3c000)) {
-                float xa = ((Struct_140704c70_x*)x)->headingAngle;
+                float xa = ((TESObjectREFR*)x)->data.angle.z;
                 if (fabsf(xa - actor->data.angle.z) > 0.0174532924f)
                     Actor_RequestRotate_a5cc0(actor, xa, *(float*)fHeadingMarkerAngleTolerance * 0.0174532924f);
             }
@@ -1005,7 +952,7 @@ L19f: {
             {
                 char* p = Actor_GetCurrentPackage_a15c0(ta);
                 if (p && ((TESPackage*)p)->packData.packType == 1) {
-                    AIProcess_SetProcedureIndexRunning(((Struct_140704c70_ta*)ta)->currentProcess, 1);
+                    AIProcess_SetProcedureIndexRunning((char *)((Actor*)ta)->currentProcess, 1);
                     goto L1876;
                 }
             }

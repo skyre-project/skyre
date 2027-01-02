@@ -52,26 +52,6 @@ struct Struct_VATS_target {
 }
 
 namespace {
-// Struct_14049a190_target_v: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14049a190_target_v {
-    unsigned char _pad_0[0xF8];
-    long long currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14049a190_target_v) == 0x100, "Struct_14049a190_target_v layout");
-}
-
-namespace {
-// Struct_14049a190_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14049a190_target {
-    unsigned char _pad_0[0x54];
-    unsigned int posX;  // 54  src: GUESS (low)
-    unsigned char _pad_58[0x4];
-    unsigned int posZ;  // 5C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14049a190_target) == 0x60, "Struct_14049a190_target layout");
-}
-
-namespace {
 // Struct_140499cf0_locRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140499cf0_locRef {
     unsigned char _pad_0[0x28];
@@ -677,15 +657,15 @@ unsigned* TESPackage::GetLocationCoord(unsigned* outPos /* src: GUESS (high) */,
     }
     case 4:
     case 5:
-        if (target != 0 && ((Struct_14049a190_target_v*)target)->currentProcess != 0 && (long long)((AIProcess*)((Struct_VATS_target*)target)->unkF8)->GetPackageThatIsRunning() == (long long)this) {  // retail: rcx = actor+0xf8
+        if (target != 0 && ((Actor*)target)->currentProcess != 0 && (long long)((AIProcess*)((Struct_VATS_target*)target)->unkF8)->GetPackageThatIsRunning() == (long long)this) {  // retail: rcx = actor+0xf8
             char local_res8[8];
-            long long handleRaw = AIProcess_GetGenericLocation(((Struct_14049a190_target_v*)target)->currentProcess, local_res8);
+            long long handleRaw = AIProcess_GetGenericLocation((long long)((Actor*)target)->currentProcess, local_res8);
             Struct_14049a190_local_res10* local_res10 = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)handleRaw, (long long*)&local_res10);
             if (local_res10 == 0) {
-                outPos[0] = ((Struct_14049a190_target*)target)->posX;
+                outPos[0] = (*(unsigned int*)&((TESObjectREFR*)target)->data.location.x);
                 outPos[1] = (unsigned)(int)((Struct_VATS_target*)target)->unk58;
-                outPos[2] = ((Struct_14049a190_target*)target)->posZ;
+                outPos[2] = (*(unsigned int*)&((TESObjectREFR*)target)->data.location.z);
             } else {
                 outPos[0] = local_res10->posX;
                 outPos[1] = local_res10->posY;

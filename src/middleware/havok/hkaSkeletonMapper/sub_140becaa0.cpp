@@ -9,6 +9,7 @@
 //   a5 = constraint source (1: skeleton reference only, 2: from pose B local).
 // Each pose entry is an hkQsTransform {translation, rotation, scale} (0x30 bytes).
 #include "types/hkaSkeletonMapper.h"
+#include "types/hkMonitorStream.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -96,17 +97,6 @@ struct Struct_140becaa0_m {
 static_assert(sizeof(Struct_140becaa0_m) == 0x18, "Struct_140becaa0_m layout");
 }
 
-namespace {
-// Struct_140becaa0_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140becaa0_s {
-    unsigned char _pad_0[0x8];
-    void* timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140becaa0_s) == 0x20, "Struct_140becaa0_s layout");
-}
-
 extern "C" char DAT_14325a8e0[];
 extern "C" char DAT_14325a844[];
 extern "C" char DAT_1420bce08[];
@@ -188,13 +178,13 @@ __forceinline void MulQsT(QsT* out, const QsT* A, const QsT* B) {
 
 extern "C" void sub_140becaa0(hkaSkeletonMapper* mapper /* src: GUESS (high) */, QsT* poseA, QsT* poseBLocal, QsT* poseOut, int constraintSource) {
     {
-        Struct_140becaa0_s* s = (Struct_140becaa0_s*)Tls(hkMonitorStream_m_instance);
-        Struct_140becaa0_cur* cur = (Struct_140becaa0_cur*)s->timerCursor;
-        if ((char*)cur < (char*)s->timerEnd) {
+        hkMonitorStream* s = (hkMonitorStream*)Tls(hkMonitorStream_m_instance);
+        Struct_140becaa0_cur* cur = (Struct_140becaa0_cur*)s->end;
+        if ((char*)cur < (char*)s->capacityMinusPadding) {
             *(const char**)cur = "LtMapPoseModelSpace";
             cur->splitName = "Stinit";
             cur->timeStamp = __rdtsc();
-            s->timerCursor = ((Struct_140becaa0_cur_2*)cur)->unk18;
+            s->end = (char *)((Struct_140becaa0_cur_2*)cur)->unk18;
         }
     }
     Profile("StsimpleMappings");

@@ -22,9 +22,6 @@ struct Struct_140250040_src {
 static_assert(sizeof(Struct_140250040_src) == 0x18, "Struct_140250040_src layout");
 }
 
-// Opaque_140250130_target: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140250130_target;
-
 // Opaque_1402503d0_srcSub: an object the code only passes on; src: SHAPE (class not known)
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -66,7 +63,7 @@ TESRegionDataGrass* TESRegionDataGrass::Construct_14024ffe0(TESRegionDataGrass* 
     GrassBase base((char*)this, (char*)src);  // src: GUESS (low)
     (*(void**)this) = TESRegionDataGrass_vftable;
     // src field at +0x10 is passed through sub_140254ce0 before being stored in this->unk10
-    this->objects = TESRegionGrassObjectList_Copy((TESRegionGrassObjectList*)(*(void**)&src->objects), 0);  // src: GUESS (low)
+    this->objects = TESRegionGrassObjectList_Copy(src->objects, 0);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -129,7 +126,7 @@ char TESRegionDataGrass::LoadRegionDataGrass(TESFile* apFile /* name src: FO4_PD
                 entry = alloc->Construct((unsigned*)(table + 8 * index));
             if (entry) {
                 if (((void* (*)(void*))(*(TESRegionGrassObject_vtbl**)entry)->GetObjectA)(entry)) {
-                    Opaque_140250130_target* target = (Opaque_140250130_target*)((void* (*)(void*))(*(const TESRegionDataGrass_vtbl**)this)->GetObjectList)(this);  // src: GUESS (low) vf9 result
+                    TESRegionGrassObjectList* target = (TESRegionGrassObjectList*)((void* (*)(void*))(*(const TESRegionDataGrass_vtbl**)this)->GetObjectList)(this);  // src: GUESS (low) vf9 result
                     TESRegionGrassObjectList_AddTailSimple((char*)target, (void**)entry);
                 } else {
                     ((PolymorphicObject*)entry)->DeletingDtor(1);
@@ -151,7 +148,7 @@ TESRegionDataGrass* TESRegionDataGrass::Copy() {
         return nullptr;
     TESRegionData_ctor_4fe90((char*)copy, (char*)this);  // src: GUESS (low)
     (*(void**)(copy)) = TESRegionDataGrass_vftable;
-    copy->objects = TESRegionGrassObjectList_Copy((TESRegionGrassObjectList*)(*(void**)&this->objects), 0);  // src: GUESS (low)
+    copy->objects = TESRegionGrassObjectList_Copy(this->objects, 0);  // src: GUESS (low)
     return copy;  // src: GUESS (low)
 }
 

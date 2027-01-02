@@ -1,6 +1,7 @@
 // BGSAttackDataForm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSAttackDataForm.h
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/BGSAttackDataForm.h"
 #include <intrin.h>
 #include "types/TESForm.h"
@@ -13,30 +14,6 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 
-namespace {
-// Struct_1401d1ba0_unk90: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401d1ba0_unk90 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1401d1ba0_refPair: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401d1ba0_refPair {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1401d1ba0_raceData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401d1ba0_raceData {
-    unsigned char _pad_0[0x90];
-    long long attackDataMap;  // 90  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401d1ba0_raceData) == 0x98, "Struct_1401d1ba0_raceData layout");
-}
 extern "C" char DAT_1417f76f0[];
 extern "C" char DAT_1417df548[];
 namespace {
@@ -148,11 +125,11 @@ long long BGSAttackDataForm::InitItem(TESRace* race /* src: GUESS (medium) */) {
         ret = race->formType;
         if ((unsigned char)ret == 0xe) return BGSAttackDataForm_AllocateData((long long)this);  // src: GUESS (low)
         if ((unsigned char)ret == 0x2b) {
-            Struct_1401d1ba0_raceData* raceData = (Struct_1401d1ba0_raceData*)*(long long*)&race->data.flightRadius;  // src: GUESS (low)
+            TESRace* raceData = (TESRace*)*(long long*)&race->data.flightRadius;  // src: GUESS (low)
             long long* refPtr;  // src: GUESS (low)
             if (raceData) {
-                long long refObj = raceData->attackDataMap;  // src: GUESS (low)
-                if (refObj) _InterlockedIncrement((volatile long*)&((Struct_1401d1ba0_unk90*)refObj)->refCount[0]);
+                long long refObj = (long long)raceData->attackDataMap;  // src: GUESS (low)
+                if (refObj) _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)refObj)->refCount)[0]);
                 refPair[0] = refObj;
                 refPtr = refPair;
                 holdFlags = 1;
@@ -175,7 +152,7 @@ long long BGSAttackDataForm::InitItem(TESRace* race /* src: GUESS (medium) */) {
             if (holdFlags & 1) {
                 ret = refPair[0];
                 if (refPair[0]) {
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_1401d1ba0_refPair*)refPair[0])->refCount[0], -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)refPair[0])->refCount)[0], -1) == 1)
                         return ((long long (*)(long long))(*(const NiRefObject_vtbl**)refPair[0])->DeleteThis)(refPair[0]);
                 }
             }

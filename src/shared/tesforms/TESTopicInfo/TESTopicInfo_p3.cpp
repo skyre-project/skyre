@@ -3,6 +3,7 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESTopicInfo.cpp.
 #include "mem_context.h"
 #include "types/TESObjectREFR.h"
+#include "engine_views.h"
 #include "types/TESCondition.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
@@ -86,30 +87,12 @@ static_assert(sizeof(Struct_1403f28a0_lookupForm) == 0x38, "Struct_1403f28a0_loo
 }
 
 namespace {
-// Struct_1403f28a0_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403f28a0_DAT_143230778 {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f28a0_DAT_143230778) == 0xC0, "Struct_1403f28a0_DAT_143230778 layout");
-}
-
-namespace {
 // Struct_1403f2a70_condParams: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f2a70_condParams {
     unsigned char _pad_0[0x10];
     char* ownerQuest;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f2a70_condParams) == 0x18, "Struct_1403f2a70_condParams layout");
-}
-
-namespace {
-// Struct_1403f2bb0_taskCb: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403f2bb0_taskCb {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f2bb0_taskCb) == 0xC, "Struct_1403f2bb0_taskCb layout");
 }
 
 namespace {
@@ -143,15 +126,6 @@ struct Struct_1403f42b0_entries {
 static_assert(sizeof(Struct_1403f42b0_entries) == 0x18, "Struct_1403f42b0_entries layout");
 }
 
-
-namespace {
-// Struct_1403f2bb0_callbackRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f2bb0_callbackRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f2bb0_callbackRef) == 0xC, "Struct_1403f2bb0_callbackRef layout");
-}
 
 namespace {
 // Struct_1403f4130_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -590,7 +564,7 @@ long long TESTopicInfo::GetFavorSkillBonus() {
                 bonus = ((Struct_1403f28a0_lookupForm*)lookupForm)->skillBonus;
         }
     label9: {
-        ActorValueOwner* subObj = (ActorValueOwner*)((Struct_1403f28a0_DAT_143230778*)g_pPlayer)->actorValueOwner;  // src: GUESS (low)
+        ActorValueOwner* subObj = &static_cast<ActorValueOwner&>(*((Actor*)g_pPlayer));  // src: GUESS (low)
         float scale = subObj->GetActorValue(0x11);  // src: GUESS (low)
         float bonusF = (float)(unsigned int)bonus;  // src: GUESS (low)
         return AiFormulas_ApplySpeechCraftFavorModifier(bonusF, scale);
@@ -692,7 +666,7 @@ bool TESTopicInfo::EvaluateConditions(char* pout /* src: GUESS (low) */, Actor* 
 // it with sub_14075c2c0. All intrusive refs are released (topic +0x28/+0x20; callback NiRef +8).
 void TESTopicInfo::NotifyTopicInfoChanged(int mode /* src: GUESS (low) */, Opaque_1403f2bb0_topicKey* topicKey /* src: GUESS (low) */, char background /* src: GUESS (medium) */) {
     SKD_FN(1403f2bb0);
-    Struct_1403f2bb0_callbackRef* callbackRef = 0;  // src: GUESS (medium)
+    CountedObject* callbackRef = 0;  // src: GUESS (medium)
     long long topic = 0;  // src: GUESS (high)
     BSPointerHandleManagerInterface_GetSmartPointer(topicKey, &topic);
     if (topic != 0) {
@@ -708,9 +682,9 @@ void TESTopicInfo::NotifyTopicInfoChanged(int mode /* src: GUESS (low) */, Opaqu
             AutoMemContext tag(MC_GAME_MISC);
             void** taskCb = (void**)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (low)
             if (taskCb != 0) {
-                ((Struct_1403f2bb0_taskCb*)taskCb)->refCount = 0;
+                ((CountedObject*)taskCb)->refCount = 0;
                 *taskCb = vtbl_141863be8;
-                callbackRef = (Struct_1403f2bb0_callbackRef*)taskCb;
+                callbackRef = (CountedObject*)taskCb;
             }
             if (callbackRef) _InterlockedExchangeAdd((long*)&callbackRef->refCount, 1);
             unsigned formId = this->formID;  // src: GUESS (low)

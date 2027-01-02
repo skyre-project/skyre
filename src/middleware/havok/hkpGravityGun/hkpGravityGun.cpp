@@ -1,6 +1,7 @@
 // hkpGravityGun: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpGravityGun.h
 #include "types/hkpEntity.h"
+#include "types/hkpSimulationIsland.h"
 #include "types/Struct_140ba79e0.h"
 #include "types/hkpGravityGun.h"
 #include <stddef.h>
@@ -39,17 +40,6 @@ struct Struct_140ba79e0_target {
     unsigned char position[0x8];          // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba79e0_target) == 0x1C8, "Struct_140ba79e0_target layout");
-}
-
-namespace {
-// Struct_140ba79e0_group: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ba79e0_group {
-    unsigned char _pad_0[0x60];
-    char* entities;                        // 60  src: GUESS (medium)
-    int entityCount;                          // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_140ba79e0_group) == 0x70, "Struct_140ba79e0_group layout");
 }
 
 namespace {
@@ -138,11 +128,11 @@ void* hkpGravityGun::pickBody(void* a2__p, void* skipBody /* src: GUESS (medium)
             int64_t offsetI = 0;
             do {
                 int32_t j = 0;
-                Struct_140ba79e0_group* group = (Struct_140ba79e0_group*)*(char**)((char*)curList->data + offsetI);
-                if (group->entityCount > 0) {
+                hkpSimulationIsland* group = (hkpSimulationIsland*)*(char**)((char*)curList->data + offsetI);
+                if (group->entities.unk08 > 0) {
                     int64_t offsetJ = 0;
                     do {
-                        Struct_140ba79e0_target* target = (Struct_140ba79e0_target*)*(char**)(group->entities + offsetJ);
+                        Struct_140ba79e0_target* target = (Struct_140ba79e0_target*)*(char**)((char *)group->entities.unk00 + offsetJ);
                         __m128 localPos;
                         hkVector4_setTransformedInversePos(&localPos, viewXf, (const __m128*)&target->position);
 
@@ -198,7 +188,7 @@ void* hkpGravityGun::pickBody(void* a2__p, void* skipBody /* src: GUESS (medium)
                     next_target:
                         ++j;
                         offsetJ += 8;
-                    } while (j < group->entityCount);
+                    } while (j < group->entities.unk08);
                 }
                 ++i;
                 offsetI += 8;

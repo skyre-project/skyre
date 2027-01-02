@@ -1,6 +1,7 @@
 // name: BSCircularList::PushBack  // src: GUESS (confidence: medium) (spinlock at list+0, circular list head at +8, appends node holding value, releases guard before retu)
 // sub_1409927c0: lock-guarded circular-list push (head at a1+0x8, nodes {next,prev,val}); returns guard-release status
 #include "types/Struct_140992640.h"
+#include "types/_nested.h"
 #include "types/Struct_140992a70.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -18,15 +19,6 @@ struct Struct_1409927c0_head {
 struct MemoryManager;
 
 namespace {
-// Struct_1409927c0_guardPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409927c0_guardPtr {
-    int ownerThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409927c0_guardPtr) == 0x8, "Struct_1409927c0_guardPtr layout");
-}
-
-namespace {
 // Struct_1409927c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409927c0_node {
     void* next;                        // 00  src: GUESS (medium)
@@ -39,7 +31,7 @@ static_assert(sizeof(Struct_1409927c0_node) == 0x18, "Struct_1409927c0_node layo
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 
 extern "C" int sub_1409927c0(Struct_140992a70* list /* src: GUESS (medium) */, Struct_140992640* value /* src: GUESS (medium) */) {
-    Struct_1409927c0_guardPtr* guard;  // src: GUESS (medium) (BSAutoLock object, lock is list+0)
+    clib::BSSpinLock* guard;  // src: GUESS (medium) (BSAutoLock object, lock is list+0)
     BSAutoLock_BSSpinLock_ctor(&guard, list);
     Struct_1409927c0_node* node;  // src: GUESS (medium) (newly allocated list node)
     void** head = (void**)&list->head;  // src: GUESS (high) (list head at +0x8 per header comment)
@@ -63,14 +55,14 @@ L6:
     }
 done:
     status = (int)(intptr_t)node;
-    Struct_1409927c0_guardPtr* guardPtr = guard;  // src: GUESS (medium) (copy of guard for release)
+    clib::BSSpinLock* guardPtr = guard;  // src: GUESS (medium) (copy of guard for release)
     // release the lock held by the guard (recursive count at +4, owner thread at +0)
     if (guardPtr) {
         _mm_lfence();
         status = GetCurrentThreadId();
-        if (*(volatile int*)&guardPtr->ownerThread == status) {
+        if (*(volatile int*)&guardPtr->owningThread == status) {
             if (*(volatile int*)&guardPtr->lockCount == 1) {
-                guardPtr->ownerThread = 0;
+                guardPtr->owningThread = 0;
                 _mm_mfence();
                 status = _InterlockedCompareExchange((volatile long*)&guardPtr->lockCount, 0, 1);
             } else {

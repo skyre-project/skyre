@@ -34,15 +34,6 @@ static_assert(sizeof(Struct_1404aae60_StoreVec3_p) == 0x10, "Struct_1404aae60_St
 
 
 namespace {
-// Struct_1404aaed0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404aaed0_target {
-    unsigned char _pad_0[0x30];
-    void* parent;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404aaed0_target) == 0x38, "Struct_1404aaed0_target layout");
-}
-
-namespace {
 // Struct_1404acc30_DAT_1421a3df8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404acc30_DAT_1421a3df8 {
     unsigned char _pad_0[0x10];
@@ -199,7 +190,7 @@ BSTempEffectGeometryDecal* BSTempEffectGeometryDecal::Construct_1404aaed0(TESObj
     *(uint8_t*)&this->fading = 0;
 
     Assign((RefObj**)&this->attachedGeometry, target);
-    Assign((RefObj**)&this->attachedGeometryParent, (RefObj*)((Struct_1404aaed0_target*)target)->parent);
+    Assign((RefObj**)&this->attachedGeometryParent, (RefObj*)((NiAVObject*)target)->parent);
     this->width = width;
 
     const BSGeometry* node = this->attachedGeometry;  // src: GUESS (medium)

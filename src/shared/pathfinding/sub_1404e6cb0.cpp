@@ -5,23 +5,7 @@
 // (reference position at +0x54). No waypoints: |end - start|. Retail 0x1404e6cb0 (877 bytes) unrolls the middle
 // loop four times; the additions run in the same order, so the plain loop gives the same floats.
 #include <math.h>
-
-namespace {
-// Struct_1404e6cb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404e6cb0_self {
-    unsigned char _pad_0[0x10];
-    unsigned int doorCount;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-    void* waypoints;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    unsigned int waypointCount;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-    unsigned char startPosition[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_38[0x4];
-    unsigned char endPosition[0x4];  // 3C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404e6cb0_self) == 0x40, "Struct_1404e6cb0_self layout");
-}
+#include "types/_nested.h"
 
 namespace {
 struct Waypoint {
@@ -36,15 +20,15 @@ __forceinline float Dist(float dx /* src: GUESS (high) */, float dy /* src: GUES
 }
 }
 
-extern "C" float sub_1404e6cb0(Struct_1404e6cb0_self* self) {
-    if (!self->doorCount)
+extern "C" float sub_1404e6cb0(clib::TeleportPath* self) {
+    if (!self->spaces.size)
         return -1.0f;
-    unsigned n = self->waypointCount;  // src: GUESS (medium) waypoint count
-    float* start = (float*)&self->startPosition;  // src: GUESS (medium) route start point
-    float* end = (float*)&self->endPosition;  // src: GUESS (medium) route end point
+    unsigned n = self->teleportRefs.size;  // src: GUESS (medium) waypoint count
+    float* start = (float*)&self->start;  // src: GUESS (medium) route start point
+    float* end = (float*)&self->end;  // src: GUESS (medium) route end point
     if (!n)
         return Dist(end[0] - start[0], end[1] - start[1], end[2] - start[2]);
-    Waypoint* w = (Waypoint*)self->waypoints;  // src: GUESS (medium) waypoint array
+    Waypoint* w = (Waypoint*)self->teleportRefs.data;  // src: GUESS (medium) waypoint array
     float* p = w[0].ref;  // src: GUESS (low) reference object of the current waypoint
     float total = Dist(p[0x15] - start[0], p[0x16] - start[1], p[0x17] - start[2]);  // src: GUESS (medium) accumulated route length
     for (unsigned i = 1; i < n; ++i) {  // src: GUESS (high) loop index

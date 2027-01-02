@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c3c950: unpacks and relocates sections in a serialized container
 #include "types/Struct_140c3c8c0.h"
+#include "types/_nested.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/hkPackfileSectionHeader.h"
@@ -37,26 +38,6 @@ struct Struct_140c3c950_v15 {
 static_assert(sizeof(Struct_140c3c950_v15) == 0x30, "Struct_140c3c950_v15 layout");
 }
 
-namespace {
-// Struct_140c3c950_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c3c950_v8 {
-    void* entries;                        // 00  src: GUESS (medium)
-    int count;                          // 08  src: GUESS (low)
-    int capacityAndFlags;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c3c950_v8) == 0x10, "Struct_140c3c950_v8 layout");
-}
-
-namespace {
-// Struct_140c3c950_v_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c3c950_v_arr {
-    void* entries;                        // 00  src: GUESS (medium)
-    int count;                          // 08  src: GUESS (medium)
-    int capacityAndFlags;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c3c950_v_arr) == 0x10, "Struct_140c3c950_v_arr layout");
-}
-
 extern "C" void* DAT_143260f70;
 
 extern "C" unsigned long long FixupGlobalReferences(int* fixupSection, char* dataSection, char* fixupFile, long long dataFile, char* sections);  // 140c3d380
@@ -70,14 +51,14 @@ extern "C" char* sub_140c3c950(Struct_140c3c8c0* object /* src: GUESS (low) */, 
     if (object->sectionCount <= 0)
         unk40 = nullptr;
 
-    Struct_140c3c950_v8* unk18 = (Struct_140c3c950_v8*)&outBuf->sections;
+    clib::hkArray* unk18 = (clib::hkArray*)&outBuf->sections;
     outBuf->magic = 0xD5109142u;
 
     if (unk18 != nullptr) {
         int count = object->sectionCount;
-        unk18->count = count;
+        unk18->size = count;
         unk18->capacityAndFlags = count | 0x80000000;
-        unk18->entries = &outBuf->sectionStorage;
+        unk18->data = &outBuf->sectionStorage;
     }
 
     int count = object->sectionCount;
@@ -86,7 +67,7 @@ extern "C" char* sub_140c3c950(Struct_140c3c8c0* object /* src: GUESS (low) */, 
     if (count > 0) {
         intptr_t off = 0;
         do {
-            Struct_140c3c950_v15* dstHdr = (Struct_140c3c950_v15*)((char*)unk18->entries + off);
+            Struct_140c3c950_v15* dstHdr = (Struct_140c3c950_v15*)((char*)unk18->data + off);
             char* item = (char*)&((hkPackfileSectionHeader*)unk40)[index];
             sub_140c3d680(item, (char*)dstHdr, sum, (char*)object, (char*)outBuf, a2, totalSize);
             if (index == object->unk18)
@@ -94,10 +75,10 @@ extern "C" char* sub_140c3c950(Struct_140c3c8c0* object /* src: GUESS (low) */, 
             hkNativePackfileUtils_ApplyLocalFixups(item, (char*)dstHdr, sum, (char*)object, (char*)outBuf);
             sum += dstHdr->sectionSize;
             ++index;
-            unk18 = (Struct_140c3c950_v8*)&outBuf->sections;
+            unk18 = (clib::hkArray*)&outBuf->sections;
             off += 0x30;
         } while (index < object->sectionCount);
-        unk18 = (Struct_140c3c950_v8*)&outBuf->sections;
+        unk18 = (clib::hkArray*)&outBuf->sections;
     }
 
     int innerIndex = 0;
@@ -106,7 +87,7 @@ extern "C" char* sub_140c3c950(Struct_140c3c8c0* object /* src: GUESS (low) */, 
         do {
             int* item = (int*)(unk40 + off);
             if (item[8] != item[7]) {
-                char* base = (char*)unk18->entries;
+                char* base = (char*)unk18->data;
                 FixupGlobalReferences(item, (char*)&((hkPackfileSectionHeader*)base)[innerIndex], (char*)object, (long long)outBuf, base);
             }
             ++innerIndex;
@@ -114,10 +95,10 @@ extern "C" char* sub_140c3c950(Struct_140c3c8c0* object /* src: GUESS (low) */, 
         } while (innerIndex < object->sectionCount);
     }
 
-    Struct_140c3c950_v_arr* v_arr = (Struct_140c3c950_v_arr*)&outBuf->freeSpace;
+    clib::hkArray* v_arr = (clib::hkArray*)&outBuf->freeSpace;
     if (v_arr != nullptr) {
-        v_arr->count = 0;
-        v_arr->entries = (char*)outBuf + sum;
+        v_arr->size = 0;
+        v_arr->data = (char*)outBuf + sum;
         v_arr->capacityAndFlags = (totalSize - sum) | 0x80000000;
     }
 
@@ -134,7 +115,7 @@ extern "C" char* sub_140c3c950(Struct_140c3c8c0* object /* src: GUESS (low) */, 
         do {
             int* item = (int*)(unk40 + off);
             if (item[9] != item[8]) {
-                char* base = (char*)unk18->entries;
+                char* base = (char*)unk18->data;
                 hkNativePackfileUtils_ApplyGlobalFixups(item, (char*)&((hkPackfileSectionHeader*)base)[idx], (char*)object, (char*)outBuf, base, (char*)v_arr, typeRegistry);
             }
             ++idx;

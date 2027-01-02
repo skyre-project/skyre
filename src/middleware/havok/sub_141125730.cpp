@@ -3,6 +3,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/hkpShape.h"
+#include "types/hkpCollisionInput.h"
 
 namespace {
 // Struct_141125730_disp_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -18,34 +20,6 @@ struct Struct_141125730_cmdPtr {
     void* resB;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141125730_cmdPtr) == 0x10, "Struct_141125730_cmdPtr layout");
-}
-
-namespace {
-// Struct_141125730_shape1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141125730_shape1 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141125730_shape1) == 0x1C, "Struct_141125730_shape1 layout");
-}
-
-namespace {
-// Struct_141125730_shape2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141125730_shape2 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141125730_shape2) == 0x1C, "Struct_141125730_shape2 layout");
-}
-
-namespace {
-// Struct_141125730_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141125730_a2 {
-    unsigned long long dispatcher;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];
-    unsigned long long filter;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141125730_a2) == 0x20, "Struct_141125730_a2 layout");
 }
 
 extern "C" float DAT_141829400;
@@ -94,7 +68,7 @@ struct PairLinearCastCommand {
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void sub_141125730(const uint32_t* xformData /* src: GUESS (low) */, const Struct_141125730_a2* pairSetup /* src: GUESS (low) */, PairLinearCastCommand* castCmds /* src: GUESS (low) */, int cmdCount /* src: GUESS (low) */) {
+extern "C" void sub_141125730(const uint32_t* xformData /* src: GUESS (low) */, const hkpCollisionInput* pairSetup /* src: GUESS (low) */, PairLinearCastCommand* castCmds /* src: GUESS (low) */, int cmdCount /* src: GUESS (low) */) {
     uint32_t cfg[4];
     FixedBufferCollector colA;
     FixedBufferCollector colB;
@@ -110,8 +84,8 @@ extern "C" void sub_141125730(const uint32_t* xformData /* src: GUESS (low) */, 
     colB.points = bufB;
     cfg[1] = xformData[15];
 
-    input.dispatcher = pairSetup->dispatcher;
-    input.filter = pairSetup->filter;
+    input.dispatcher = (unsigned long long)pairSetup->dispatcher;
+    input.filter = (unsigned long long)pairSetup->filter;
     input.config = cfg;
     input.maxExtraPenetration = kFloat_1p192093em7;
     input.tolerance = f30;
@@ -133,8 +107,8 @@ extern "C" void sub_141125730(const uint32_t* xformData /* src: GUESS (low) */, 
             uint64_t* col1 = *(uint64_t**)((char*)cmdPtr - 0x18);
             uint64_t* col2 = *(uint64_t**)((char*)cmdPtr - 0x10);
             uint32_t* resB = (uint32_t*)cmdPtr->resB;
-            Struct_141125730_shape1* shape1 = (Struct_141125730_shape1*)*col1;
-            Struct_141125730_shape2* shape2 = (Struct_141125730_shape2*)*col2;
+            hkpShape* shape1 = (hkpShape*)*col1;
+            hkpShape* shape2 = (hkpShape*)*col2;
 
             __m128 diff = _mm_sub_ps(*(__m128*)((char*)cmdPtr - 0x28), *(__m128*)((char*)cmdPtr - 0x38));
             input.path = diff;
@@ -169,9 +143,9 @@ extern "C" void sub_141125730(const uint32_t* xformData /* src: GUESS (low) */, 
                 *(uint32_t*)&colB.earlyOutDistance = 0x7F7FFFEE;
             }
 
-            int64_t type1 = shape1->shapeType;
-            int64_t type2 = shape2->shapeType;
-            uint64_t disp = pairSetup->dispatcher;
+            int64_t type1 = (*(int*)&shape1->type);
+            int64_t type2 = (*(int*)&shape2->type);
+            uint64_t disp = (unsigned long long)pairSetup->dispatcher;
             uint64_t idx = *(uint8_t*)(disp + (type1 << 5) + type2 + 0x2B0) + 0x45;
 
             FixedBufferCollector* pColB = resB ? &colB : nullptr;

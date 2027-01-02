@@ -1,6 +1,7 @@
 // ScriptCompiler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ScriptCompiler.h
 #include "types/TESForm.h"
+#include "types/_nested.h"
 #include <stdint.h>
 #include "types/ScriptCompileContext.h"
 #include "types/MemoryManager.h"
@@ -87,14 +88,6 @@ struct Struct_14034b150_cur {
 };
 static_assert(sizeof(Struct_14034b150_cur) == 0x10, "Struct_14034b150_cur layout");
 }
-namespace {
-// Struct_14034b150_link: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14034b150_link {
-    void* line;                        // 00  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14034b150_link) == 0x10, "Struct_14034b150_link layout");
-}
 extern "C" void ScriptCompiler_ScriptError(CompileState* buf, const char* fmt, ...);  // 14034a130
 namespace {
 void* heap_alloc(unsigned long long size) {
@@ -140,14 +133,6 @@ struct Struct_14034b6d0_rec {
 };
 static_assert(sizeof(Struct_14034b6d0_rec) == 0x414, "Struct_14034b6d0_rec layout");
 }
-namespace {
-// Struct_14034b6d0_cmd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14034b6d0_cmd {
-    void* line;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14034b6d0_cmd) == 0x10, "Struct_14034b6d0_cmd layout");
-}
 extern "C" char DAT_14183b8a0[];
 extern "C" char DAT_14183b8d0[];
 extern "C" char DAT_14183b8f0[];
@@ -166,14 +151,6 @@ struct Struct_14034b7f0_node_unk00 {
     int unk410;  // 410
 };
 static_assert(sizeof(Struct_14034b7f0_node_unk00) == 0x414, "Struct_14034b7f0_node_unk00 layout");
-}
-namespace {
-// Struct_14034b7f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14034b7f0_node {
-    Struct_14034b7f0_node_unk00* line;  // 00  src: GUESS (medium)
-    void* nextNode;                         // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14034b7f0_node) == 0x10, "Struct_14034b7f0_node layout");
 }
 extern "C" CommandInfo DAT_14207e590[16];
 
@@ -344,20 +321,20 @@ int ScriptCompiler::GetNextExpression(void* st__p) {
         return 0xffff;
     }
     // append to the singly linked list {item @0, next @8} headed at st+0x78
-    Struct_14034b150_link* link = (Struct_14034b150_link*)((Struct_14034b150_st*)st)->lineList;  // src: GUESS (medium) list tail cursor
+    clib::BSSimpleList<void *>* link = (clib::BSSimpleList<void *>*)((Struct_14034b150_st*)st)->lineList;  // src: GUESS (medium) list tail cursor
     for (Struct_14034b150_cur* cur = (Struct_14034b150_cur*)link->next; cur; cur = cur->next)  // src: GUESS (medium) walker over list nodes
-        link = (Struct_14034b150_link*)cur;
-    if (link->line) {
-        Struct_14034b150_link* newNode = (Struct_14034b150_link*)heap_alloc(0x10);  // src: GUESS (high) list node allocation
+        link = (clib::BSSimpleList<void *>*)cur;
+    if (link->item) {
+        clib::BSSimpleList<void *>* newNode = (clib::BSSimpleList<void *>*)heap_alloc(0x10);  // src: GUESS (high) list node allocation
         if (newNode) {
-            newNode->line = line;
+            newNode->item = line;
             newNode->next = 0;
             link->next = newNode;
         } else {
             link->next = 0;
         }
     } else {
-        link->line = line;
+        link->item = line;
     }
     return line->opcode;
 }
@@ -495,12 +472,12 @@ char ScriptCompiler::Compile_14034b6d0(ScriptCompileContext* apCompileData /* na
     SKD_FN(14034b6d0);
     ScriptCompiler* ctx /* src: GUESS (low) */ = this;
     char inBlock = 0;  // src: GUESS (medium) (Begin/End nesting flag)
-    Struct_14034b6d0_cmd* cmd = (Struct_14034b6d0_cmd*)((Struct_14034b6d0_apCompileData*)apCompileData)->lineList;  // src: GUESS (medium) (list head at +0x78)
+    clib::BSSimpleList<void *>* cmd = (clib::BSSimpleList<void *>*)((Struct_14034b6d0_apCompileData*)apCompileData)->lineList;  // src: GUESS (medium) (list head at +0x78)
     if (!cmd) return 1;
     for (;;) {
-        Struct_14034b6d0_cmd* next = (Struct_14034b6d0_cmd*)cmd->next;  // src: GUESS (high) (cmd[1] is the link)
-        if (!next && !cmd->line) return 1;
-        Struct_14034b6d0_rec* rec = (Struct_14034b6d0_rec*)cmd->line;  // src: GUESS (medium) (record at cmd[0])
+        clib::BSSimpleList<void *>* next = cmd->next;  // src: GUESS (high) (cmd[1] is the link)
+        if (!next && !cmd->item) return 1;
+        Struct_14034b6d0_rec* rec = (Struct_14034b6d0_rec*)cmd->item;  // src: GUESS (medium) (record at cmd[0])
         switch (rec->command) {
         case 0x10:
             if (!inBlock) {
@@ -531,7 +508,7 @@ char ScriptCompiler::Compile_14034b6d0(ScriptCompileContext* apCompileData /* na
             return 0;
         }
     LABEL_10:
-        cmd = (Struct_14034b6d0_cmd*)cmd->next;
+        cmd = cmd->next;
         if (!next) return 1;
     }
 }
@@ -544,17 +521,17 @@ int ScriptCompiler::CountBlockLines(void* apCompileData__p, int* apStartingLine 
     Struct_14034b7f0_apCompileData* apCompileData /* name src: FO4_PDB */ = (Struct_14034b7f0_apCompileData*)apCompileData__p;
     unsigned nestDepth = 0;  // src: GUESS (medium)
     int foundEnd = 0;  // src: GUESS (medium)
-    Struct_14034b7f0_node* node = (Struct_14034b7f0_node*)&apCompileData->listLines;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)&apCompileData->listLines;  // src: GUESS (medium)
     if (node != 0) {
         for (;;) {
-            char** nextNode = (char**)node->nextNode;  // src: GUESS (medium)
-            if (!nextNode && !node->line)
+            char** nextNode = (char**)node->next;  // src: GUESS (medium)
+            if (!nextNode && !node->item)
                 break;
             if (foundEnd)
                 return nestDepth;
             // Only markers on or after the current line count.
-            if (*(int*)node->line > *apStartingLine) {
-                int markerType = node->line->unk410;  // src: GUESS (medium)
+            if (*(int*)node->item > *apStartingLine) {
+                int markerType = ((Struct_14034b7f0_node_unk00 *)node->item)->unk410;  // src: GUESS (medium)
                 if (markerType == 0x10) {
                     // Begin blocks cannot nest.
                     ((void (*)(void* self, const char* msg, ...))ScriptCompiler_ScriptError)(apCompileData, "Nested begin/end blocks are not allowed.");
@@ -572,7 +549,7 @@ int ScriptCompiler::CountBlockLines(void* apCompileData__p, int* apStartingLine 
                     ++nestDepth;
                 }
             }
-            node = (Struct_14034b7f0_node*)nextNode;
+            node = (clib::BSSimpleList<void *>*)nextNode;
             if (!nextNode)
                 break;
         }

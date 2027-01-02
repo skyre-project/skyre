@@ -2,6 +2,9 @@
 // Layout: types/CombatMagicCasterRestore.h
 #include "static_name_hash.h"
 #include "types/CombatMagicTargetHandle.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
+#include "types/ActorValueOwner.h"
 #include "types/CombatController.h"
 #include "types/CombatInventoryItemMagic.h"
 #include "types/CombatInventoryItemMagicT.h"
@@ -78,38 +81,9 @@ extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void NiRefObject_dtor_54f30(NiRefObject*);  // 140854f30
 struct Actor;
-namespace {
-struct Struct_140835240_vt;
-}
-namespace {
-// Struct_140835240_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140835240_refObj {
-    unsigned char _pad_0[0x20];
-    Struct_140835240_vt* handleRefObject;         // 20  src: GUESS (low)
-    int refCount;                          // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_140835240_refObj) == 0x30, "Struct_140835240_refObj layout");
-}
-namespace {
-// Struct_140835240_vt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140835240_vt {
-    unsigned char _pad_0[0x8];
-    void* unk08;  // 08
-};
-static_assert(sizeof(Struct_140835240_vt) == 0x10, "Struct_140835240_vt layout");
-}
 extern "C" float CombatAIFormulas_CalcRestorePercentage(Actor* obj, int kind);  // 1408f26a0
 extern "C" float DAT_1420a2d40;
 struct CombatBlackboardKey;
-namespace {
-// Struct_1408354c0_ptr2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408354c0_ptr2_2 {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408354c0_ptr2_2) == 0xC0, "Struct_1408354c0_ptr2_2 layout");
-}
 namespace {
 // Struct_1408354c0_ptr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408354c0_ptr2 {
@@ -326,7 +300,7 @@ bool CombatMagicCasterRestore::CheckRestoreTarget(CombatController* owner /* src
         return 0;
     if (kind == 0x18 && (target->actorState1.lifeState & 0x1E00000) == 0x1000000)
         return 1;
-    Struct_140835240_refObj* refObj = 0;  // src: GUESS (medium) refcounted handle target, released at end
+    TESObjectREFR* refObj = 0;  // src: GUESS (medium) refcounted handle target, released at end
     Actor* ownerPtr;  // src: GUESS (low)
     unsigned handleBits;  // src: GUESS (low)
     if (owner->cacheCount) {
@@ -349,7 +323,7 @@ bool CombatMagicCasterRestore::CheckRestoreTarget(CombatController* owner /* src
     resolvedOwner = 0;
     if (handleBits) {
         ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handleTmp, &resolvedOwner);
-        refObj = (Struct_140835240_refObj*)resolvedOwner;
+        refObj = (TESObjectREFR*)resolvedOwner;
         ownerPtr = (Actor*)resolvedOwner;
         ownerAlias = resolvedOwner;
     } else {
@@ -365,10 +339,10 @@ bool CombatMagicCasterRestore::CheckRestoreTarget(CombatController* owner /* src
     else
         bonus = 0.0f;
     if (refObj) {
-        long old = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);
+        long old = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1);
         if (((old - 1) & 0x3FF) == 0) {
-            void** vt = (void**)refObj->handleRefObject;
-            ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
+            void** vt = (void**)(*(NiRefObject **)&static_cast<BSHandleRefObject&>(*refObj));
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refObj))->DeleteThis();
         }
     }
     return restorable + bonus > baseValue;
@@ -421,7 +395,7 @@ void CombatMagicCasterRestore::CheckTotalMagnitude(CombatController* controller 
         int av = (*(unsigned int*)&self->primaryAV);
         if (av != 0x18 || (ptr2->stateFlags & 0x1E00000) != 0x1000000) {
             float mult = CombatAIFormulas_CalcRestorePercentage(ptr1, av) + fCombatRestoreStopCastThreshold;
-            char* avOwner = (char*)((Struct_1408354c0_ptr2_2*)ptr2)->actorValueOwner;
+            char* avOwner = (char*)&static_cast<ActorValueOwner&>(*((Actor*)ptr2));
             float cur = (*(float (**)(char*, unsigned int))(*(char**)avOwner + 0x18))(avOwner, (*(unsigned int*)&self->primaryAV));
             if (magnitude + self->totalMagnitude > cur * mult) {
                 float val = CombatAIFormulas_CalcRestoreRestrictTime((*(unsigned int*)&self->primaryAV));

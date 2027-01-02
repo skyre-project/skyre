@@ -2,6 +2,7 @@
 // Layout: types/MovementAgentPathFollowerStandard.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MovementAgentPathFollowerStandard.cpp.
 #include "types/MemoryManager.h"
+#include "types/PathingRequest.h"
 #include "types/BSPathingNode.h"
 #include "types/MovementControllerAI.h"
 #include "placeholder_slots.h"
@@ -45,16 +46,6 @@ struct Struct_1411cd150_movementState {
     unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1411cd150_movementState) == 0x88, "Struct_1411cd150_movementState layout");
-}
-
-namespace {
-// Struct_1411ce290_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411ce290_refA {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411ce290_refA) == 0x10, "Struct_1411ce290_refA layout");
 }
 
 namespace {
@@ -106,16 +97,6 @@ struct Struct_1411cd150_DAT_1420d3e40 {
     float settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411cd150_DAT_1420d3e40) == 0xC, "Struct_1411cd150_DAT_1420d3e40 layout");
-}
-
-namespace {
-// Struct_1411cd150_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411cd150_DAT_14331c458 {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411cd150_DAT_14331c458) == 0xC, "Struct_1411cd150_DAT_14331c458 layout");
 }
 
 namespace {
@@ -470,9 +451,9 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* deltaTime /* src
                         }
                     } else {
                         float R2[3];  // src: GUESS (low) direction vector
-                        R2[0] = ((Struct_1411cd150_DAT_14331c458*)NiPoint3_ZERO)->x;
-                        R2[1] = ((Struct_1411cd150_DAT_14331c458*)NiPoint3_ZERO)->y;
-                        R2[2] = ((Struct_1411cd150_DAT_14331c458*)NiPoint3_ZERO)->z;
+                        R2[0] = ((NiPoint3*)NiPoint3_ZERO)->x;
+                        R2[1] = ((NiPoint3*)NiPoint3_ZERO)->y;
+                        R2[2] = ((NiPoint3*)NiPoint3_ZERO)->z;
                         PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection(req, R2);
                         float lim = ((Struct_1411cd150_DAT_1420d3e40*)Setting_fRotateTowardsPathThreshold_Pathfinding)->settingValue;  // src: GUESS (medium) angle limit setting
                         float ang = NiPoint3_GetZAngleFromVector(R2);  // src: GUESS (low) angle of direction
@@ -483,9 +464,9 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* deltaTime /* src
                             float lim;
                         } s54;  // src: GUESS (low) turn request block
                         s54.a = 1;
-                        s54.v[0] = ((Struct_1411cd150_DAT_14331c458*)NiPoint3_INFINITY_POINT3)->x;
-                        s54.v[1] = ((Struct_1411cd150_DAT_14331c458*)NiPoint3_INFINITY_POINT3)->y;
-                        s54.v[2] = ((Struct_1411cd150_DAT_14331c458*)NiPoint3_INFINITY_POINT3)->z;
+                        s54.v[0] = ((NiPoint3*)NiPoint3_INFINITY_POINT3)->x;
+                        s54.v[1] = ((NiPoint3*)NiPoint3_INFINITY_POINT3)->y;
+                        s54.v[2] = ((NiPoint3*)NiPoint3_INFINITY_POINT3)->z;
                         s54.ang = ang;
                         s54.lim = lim * 0.017453292f;
                         PathFollowerStateTurnToAngle_Init((char*)&self->turnToAngleState, (char*)&s54);
@@ -679,11 +660,11 @@ void MovementAgentPathFollowerStandard::ClearPath() {
     SKD_FN(1411ce290);
     const WholeObject<MovementAgentPathFollowerStandard, 0x20> self(this);  // called through the IMovementPathManagerAgent part at 20
     LockGuard_1411ce290 g((char*)self->lock);  // src: GUESS (medium) (scoped write lock on +0xF0)
-    Struct_1411ce290_refA* refA = (Struct_1411ce290_refA*)self->request;  // src: GUESS (medium) (ref object at +0x100)
+    PathingRequest* refA = self->request;  // src: GUESS (medium) (ref object at +0x100)
     if (refA) {
         self->request = 0;
         // refcount release; last ref calls the object's vtable dtor slot 0
-        if (_InterlockedExchangeAdd((volatile long*)&refA->refCount, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&refA->_refCount, -1) == 1)
             ((PolymorphicObject*)refA)->DeletingDtor(1);
     }
     volatile long* refB = (volatile long*)self->path;  // src: GUESS (medium) (refcounted object at +0x108)

@@ -1,6 +1,7 @@
 // Projectile__ImpactData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Projectile__ImpactData.h
 #include "types/Projectile__ImpactData.h"
+#include "types/hkpWorldObject.h"
 #include "types/BSHandleRefObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/BGSSaveGameBuffer.h"
@@ -59,8 +60,6 @@ struct Struct_1407f6f80_unk00 {
 };
 static_assert(sizeof(Struct_1407f6f80_unk00) == 0x388, "Struct_1407f6f80_unk00 layout");
 }
-// Opaque_1407f6f80_child: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407f6f80_child;
 namespace {
 // Struct_1407f6f80_worldObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407f6f80_worldObj {
@@ -182,8 +181,8 @@ void Projectile__ImpactData::FinishLoadGame() {
                 if (slotIdx != 0xFFFF) {
                     int childIdx = (short)slotIdx;  // src: GUESS (medium) child index as signed
                     NiNode* root = (NiNode*)(*(char* (**)(void*))(worldObj->vtbl)->unk380)(worldObj);  // src: GUESS (low) root of worldObj
-                    Opaque_1407f6f80_child* child = (Opaque_1407f6f80_child*)GetHavokWorldObjectByIndexInSceneGraph(root, childIdx);  // src: GUESS (medium) child looked up by index
-                    self->colObj = (hkpWorldObject*)child;
+                    hkpWorldObject* child = (hkpWorldObject*)GetHavokWorldObjectByIndexInSceneGraph(root, childIdx);  // src: GUESS (medium) child looked up by index
+                    self->colObj = child;
                     if (child)
                         hkReferencedObject_AddReference((char*)child);
                 }

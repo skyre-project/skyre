@@ -1,28 +1,11 @@
 // name: GASLoadVarsProto::LoadVariables  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.655, 3 matched callees agree; declared bool GASLoadVarsProto::LoadVariables(GASEnvironment *,GASObjectInterface *,GString const &))
 // sub_140d87f70: parses URL-encoded name=value pairs from a GFxString into an object's members
 #include "types/GASEnvironment.h"
+#include "types/GASStringNode.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
 #include "types/GASGlobalContext.h"
-
-namespace {
-// Struct_140d87f70_sVal: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d87f70_sVal {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d87f70_sVal) == 0x14, "Struct_140d87f70_sVal layout");
-}
-
-namespace {
-// Struct_140d87f70_keyStr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d87f70_keyStr {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d87f70_keyStr) == 0x14, "Struct_140d87f70_keyStr layout");
-}
 
 struct Obj;
 
@@ -61,7 +44,7 @@ extern "C" unsigned char sub_140d87f70(GASEnvironment* environment /* src: GUESS
     unsigned long long iter;
     ValObj val;
     char flag;
-    Struct_140d87f70_keyStr* keyStr;
+    GASStringNode* keyStr;
 
     GStringBuffer_ctor_fcaa0((char*)&buf1, GMemory_pGlobalHeap);
     GStringBuffer_ctor_fcaa0((char*)&buf2, GMemory_pGlobalHeap);
@@ -82,26 +65,26 @@ extern "C" unsigned char sub_140d87f70(GASEnvironment* environment /* src: GUESS
         if (ch == 0x26) {
             char* valPtr = buf2.data ? buf2.data : emptyStr;
             long long mgr = *(long long*)&((GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext))->StringManager;
-            Struct_140d87f70_sVal* sVal = (Struct_140d87f70_sVal*)GASStringManager_CreateStringNode_0a130(mgr, valPtr, buf2.size);
-            ++sVal->refCount;
+            GASStringNode* sVal = (GASStringNode*)GASStringManager_CreateStringNode_0a130(mgr, valPtr, buf2.size);
+            ++sVal->RefCount;
             val.str = (void**)sVal;
             val.type = 5;
-            ++sVal->refCount;
+            ++sVal->RefCount;
 
             char* keyPtr = buf1.data ? buf1.data : emptyStr;
             flag = 0;
             mgr = *(long long*)&((GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext))->StringManager;
-            Struct_140d87f70_sVal* sKey = (Struct_140d87f70_sVal*)GASStringManager_CreateStringNode_0a130(mgr, keyPtr, buf1.size);
-            keyStr = (Struct_140d87f70_keyStr*)sKey;
-            ++sKey->refCount;
+            GASStringNode* sKey = (GASStringNode*)GASStringManager_CreateStringNode_0a130(mgr, keyPtr, buf1.size);
+            keyStr = sKey;
+            ++sKey->RefCount;
 
             (*(void(__fastcall**)(void*, char*, void***, ValObj*, char*))(*(char**)objectInterface + 0x18))(
                 objectInterface, (char*)environment, (void***)&keyStr, &val, &flag);
 
-            if (--keyStr->refCount == 0)
+            if (--keyStr->RefCount == 0)
                 GASStringNode_ReleaseNode((Obj*)keyStr);
             GASValue_dtor((char*)&val);
-            if (--sVal->refCount == 0)
+            if (--sVal->RefCount == 0)
                 GASStringNode_ReleaseNode((Obj*)sVal);
 
             GStringBuffer_Clear((char*)&buf1);
@@ -122,27 +105,27 @@ extern "C" unsigned char sub_140d87f70(GASEnvironment* environment /* src: GUESS
     if (GStringBuffer_GetLength((char*)&buf1) != 0) {
         char* valPtr = buf2.data ? buf2.data : emptyStr;
         long long mgr = *(long long*)&((GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext))->StringManager;
-        Struct_140d87f70_sVal* sVal = (Struct_140d87f70_sVal*)GASStringManager_CreateStringNode_0a130(mgr, valPtr, buf2.size);
-        ++sVal->refCount;
+        GASStringNode* sVal = (GASStringNode*)GASStringManager_CreateStringNode_0a130(mgr, valPtr, buf2.size);
+        ++sVal->RefCount;
         val.str = (void**)sVal;
         val.type = 5;
-        ++sVal->refCount;
+        ++sVal->RefCount;
 
         flag = 0;
         if (buf1.data)
             emptyStr = buf1.data;
         mgr = *(long long*)&((GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext))->StringManager;
-        Struct_140d87f70_sVal* sKey = (Struct_140d87f70_sVal*)GASStringManager_CreateStringNode_0a130(mgr, emptyStr, buf1.size);
-        keyStr = (Struct_140d87f70_keyStr*)sKey;
-        ++sKey->refCount;
+        GASStringNode* sKey = (GASStringNode*)GASStringManager_CreateStringNode_0a130(mgr, emptyStr, buf1.size);
+        keyStr = sKey;
+        ++sKey->RefCount;
 
         (*(void(__fastcall**)(void*, char*, void***, ValObj*, char*))(*(char**)objectInterface + 0x18))(
             objectInterface, (char*)environment, (void***)&keyStr, &val, &flag);
 
-        if (--keyStr->refCount == 0)
+        if (--keyStr->RefCount == 0)
             GASStringNode_ReleaseNode((Obj*)keyStr);
         GASValue_dtor((char*)&val);
-        if (--sVal->refCount == 0)
+        if (--sVal->RefCount == 0)
             GASStringNode_ReleaseNode((Obj*)sVal);
     }
 

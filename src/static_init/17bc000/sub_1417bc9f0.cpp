@@ -1,6 +1,7 @@
 // name: ReleaseGlobalRefCountedSingleton  // src: GUESS (confidence: low) (decrements two refcounts on global object at +8 and +0xc, calls virtual slots 0 and 1 at zero)
 #include "msvc_shared_ptr.h"
 #include "public_slots.h"
+#include "types/std__Ref_count_base.h"
 #include <intrin.h>
 
 extern "C" void* DAT_143359b88;

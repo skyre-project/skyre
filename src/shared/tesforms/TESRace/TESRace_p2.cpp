@@ -104,14 +104,6 @@ struct Struct_1403e3da0_tint {
 static_assert(sizeof(Struct_1403e3da0_tint) == 0x58, "Struct_1403e3da0_tint layout");
 }
 
-namespace {
-// Struct_1403e3da0_model: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403e3da0_model {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_1403e3da0_model) == 0x8, "Struct_1403e3da0_model layout");
-}
-
 extern "C" char DAT_1431e0400[];
 extern "C" char DAT_1431e0408[];
 extern "C" char vtbl_1417e16e8[];
@@ -430,8 +422,8 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
             case 0x4D414E41: {  // 'ANAM'
                 char* buf = (char*)_alloca(apFile->actualChunkSize);  // src: GUESS (medium)
                 TESFile_GetChunkData((char*)apFile, buf);
-                Struct_1403e3da0_model* model = (Struct_1403e3da0_model*)&((Struct_TESRace_skeletonModels_el*)this->skeletonModels)[(long long)sex];  // src: GUESS (medium)
-                ((TESModel*)model)->SetModel(buf);  // class: GUESS (confidence: medium) (read, not recorded)
+                TESModel* model = (TESModel*)&((Struct_TESRace_skeletonModels_el*)this->skeletonModels)[(long long)sex];  // src: GUESS (medium)
+                model->SetModel(buf);  // class: GUESS (confidence: medium) (read, not recorded)
                 break;
             }
             case 0x4D414E44:  // 'DNAM'

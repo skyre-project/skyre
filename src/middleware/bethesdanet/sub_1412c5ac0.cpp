@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412c5ac0: builds a bnet callback, dispatches the Mods::DeleteContent request, then releases the held callable.
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -13,14 +14,6 @@ struct Struct_1412c5ac0_a1 {
 static_assert(sizeof(Struct_1412c5ac0_a1) == 0x10, "Struct_1412c5ac0_a1 layout");
 }
 
-namespace {
-// Struct_1412c5ac0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412c5ac0_a3 {
-    unsigned char _pad_0[0x38];
-    char* callbackImpl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412c5ac0_a3) == 0x40, "Struct_1412c5ac0_a3 layout");
-}
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
@@ -42,7 +35,7 @@ struct Obj15 {
 };
 }
 
-extern "C" long long sub_1412c5ac0(Struct_1412c5ac0_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c5ac0_a3* src /* src: GUESS (medium) */) {
+extern "C" long long sub_1412c5ac0(Struct_1412c5ac0_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, std__function* src /* src: GUESS (medium) */) {
     long long result = -1;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform)) {
         Obj15 callbackHolder;
@@ -95,11 +88,11 @@ extern "C" long long sub_1412c5ac0(Struct_1412c5ac0_a1* self /* src: GUESS (medi
         }
     }
     BSPlatform_ContentId_dtor(object);
-    char* unk38 = src->callbackImpl;
+    char* unk38 = (char *)src->impl;
     if (unk38) {
         bool nz = unk38 != (char*)src;
         (*(void (**)(char*, bool))(*(char**)unk38 + 0x20))(unk38, nz);
-        src->callbackImpl = nullptr;
+        src->impl = nullptr;
     }
     return result;
 }

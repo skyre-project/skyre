@@ -2,6 +2,7 @@
 // Layout: types/MovementPlannerAgentKeepOffset.h
 #include "static_fixed_name.h"
 #include "types/NiRefObject.h"
+#include "types/Actor.h"
 #include "types/IMovementSetKeepOffsetFromActor.h"
 #include "types/MovementControllerAI.h"
 #include "types/MovementPlannerAgent.h"
@@ -22,19 +23,6 @@ struct Struct_1407a8b90_unk20 {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1407a8b90_unk20) == 0x10, "Struct_1407a8b90_unk20 layout");
-}
-
-namespace {
-// Struct_1407a8b90_heldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407a8b90_heldObj {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_18[0x8];
-    void* handleRefObject;                        // 20  src: GUESS (low)
-    int refCount;                          // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_1407a8b90_heldObj) == 0x30, "Struct_1407a8b90_heldObj layout");
 }
 
 namespace {
@@ -117,7 +105,7 @@ void MovementPlannerAgentKeepOffset::Shutdown() {
 // sub_1407a8b90  name: MovementPlannerAgentKeepOffset::SaveGame  // src: LE_MAP (?SaveGame@MovementPlannerAgentKeepOffset@@UBEXAAVBSPathingStreamWrite@@@Z, matched by vtable slot 0xb of MovementPlannerAgentKeepOffset)
 long long MovementPlannerAgentKeepOffset::SaveGame(PathingStreamSaveGame* target /* src: GUESS (low) */) {
     SKD_FN(1407a8b90);
-    Struct_1407a8b90_heldObj* heldObj = 0;  // src: GUESS (medium) out-param of BSPointerHandle::get
+    Actor* heldObj = 0;  // src: GUESS (medium) out-param of BSPointerHandle::get
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->targetHandle, (char**)&heldObj);
     Struct_1407a8b90_refObj* refObj = (Struct_1407a8b90_refObj*)heldObj;  // src: GUESS (medium) object behind the handle
     unsigned count;  // src: GUESS (medium) count read at refObj+0x14

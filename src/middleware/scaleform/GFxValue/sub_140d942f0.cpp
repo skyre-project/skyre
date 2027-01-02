@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d942f0: flag-gated object dispatch with parent-chain walk
 #include "types/GFxCharacter__TopMostParams.h"
+#include "types/GFxTextDocView__DocumentText.h"
+#include "types/GFxTextDocView.h"
 #include "types/GFxEditTextCharacter.h"
 #include <windows.h>
 #include <intrin.h>
@@ -12,23 +14,6 @@ struct Struct_140d942f0_self {
     unsigned char _pad_0[0x130];
     void* worldMatrix;  // 130  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140d942f0_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d942f0_unk10 {
-    unsigned char _pad_0[0x40];
-    unsigned char flags;  // 40  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140d942f0_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d942f0_unk118 {
-    unsigned char _pad_0[0x10];
-    char* document;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d942f0_unk118) == 0x18, "Struct_140d942f0_unk118 layout");
 }
 
 namespace {
@@ -115,7 +100,7 @@ extern "C" GFxEditTextCharacter* sub_140d942f0(GFxEditTextCharacter* self, float
         return 0;
 
     if (!characterTopMostParams->TestAll && !GFxEditTextCharacter_IsSelectable(self)) {
-        if (GFxEditTextCharacter_IsSelectable(self) || !(*(unsigned char*)&self->textFieldFlags & 2) || !(((Struct_140d942f0_unk10*)(((Struct_140d942f0_unk118*)self->textDocView)->document))->flags & 1) || !Scaleform_Render_Text_DocView_IsUrlAtPoint(self->textDocView, ptOut[0], ptOut[1], 0)) {
+        if (GFxEditTextCharacter_IsSelectable(self) || !(*(unsigned char*)&self->textFieldFlags & 2) || !(self->textDocView->pDocument->RTFlags & 1) || !Scaleform_Render_Text_DocView_IsUrlAtPoint(self->textDocView, ptOut[0], ptOut[1], 0)) {
             parent = (GFxEditTextCharacter*)parent->pParent;
             if (!parent)
                 return 0;

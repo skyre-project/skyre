@@ -12,6 +12,8 @@
 //   sub_140d0be30(&out); return ret.
 // No EH frame in retail: explicit releases, no RAII.
 #include "types/GFxASCharacter.h"
+#include "types/GASStringNode.h"
+#include "types/GASEnvironment.h"
 #include "types/GFxValue__ObjectInterface.h"
 #include "types/GFxValue.h"
 
@@ -42,23 +44,6 @@ struct Struct_140cf5a40_unkF0 {
 static_assert(sizeof(Struct_140cf5a40_unkF0) == 0x500, "Struct_140cf5a40_unkF0 layout");
 }
 
-namespace {
-// Struct_140cf5a40_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cf5a40_owner {
-    unsigned char _pad_0[0xF0];
-    Struct_140cf5a40_unkF0* globalContext;  // F0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140cf5a40_owner) == 0xF8, "Struct_140cf5a40_owner layout");
-}
-
-namespace {
-// Struct_140cf5a40_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cf5a40_rc {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cf5a40_rc) == 0x14, "Struct_140cf5a40_rc layout");
-}
 extern "C" char* GFxCharacterHandle_ResolveCharacter(void*, void*);  // 140d37030
 extern "C" void GFxValue_ReleaseManagedValue(void*);  // 140cf6e60
 extern "C" void* GASStringManager_CreateStringNode_09c80(void*, void*);  // 140d09c80
@@ -101,11 +86,11 @@ extern "C" bool sub_140cf5a40(GFxValue__ObjectInterface* ctx, VObj* obj, void* x
     Out out;
     out.kind = 0;
     VObj* q58 = (VObj*)((Struct_140cf5a40_unk00*)ctx->pMovieRoot)->rootCharacter;
-    Struct_140cf5a40_owner* owner = (Struct_140cf5a40_owner*)((char* (*)(VObj*))q58->vt[0xe0 / 8])(q58);
-    Struct_140cf5a40_rc* rc = (Struct_140cf5a40_rc*)GASStringManager_CreateStringNode_09c80(owner->globalContext->unk4F8, x);
-    ++rc->refCount;
+    GASEnvironment* owner = (GASEnvironment*)((char* (*)(VObj*))q58->vt[0xe0 / 8])(q58);
+    GASStringNode* rc = (GASStringNode*)GASStringManager_CreateStringNode_09c80(((Struct_140cf5a40_unkF0 *)owner->StringContext_pContext)->unk4F8, x);
+    ++rc->RefCount;
     bool ok = ((bool (*)(VObj*, void*, void*, void*))obj->vt[0x20 / 8])(obj, owner, &rc, &out);
-    if (--rc->refCount == 0)
+    if (--rc->RefCount == 0)
         GASStringNode_ReleaseNode(rc);
     bool ret;
     if (!ok) {

@@ -1,20 +1,9 @@
 // name: CombatMagicCasterCloak::InitAutoRegisterSlots  // src: GUESS (confidence: medium) (fills six slots with vtable pointers, registers each factory in a global map, returns the slot array)
 // sub_14084acc0: constructs CombatMagicCasterCloak's six AutoRegister slots (factory + combat vtables) and registers each factory.
 #include "global_names.h"  // global names
+#include "types/CombatMagicCasterCloak.h"
 #include "creator_managers.h"
 
-namespace {
-// Struct_14084acc0_slots: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14084acc0_slots {
-    void* registrationCaster;                        // 00  src: GUESS (medium) (holds the method table that registers this class)
-    void* registrationMagicItem;                        // 08  src: GUESS (medium) (holds the method table that registers this class)
-    void* registrationShoutItem;                        // 10  src: GUESS (medium) (holds the method table that registers this class)
-    void* registrationStaffItem;                        // 18  src: GUESS (medium) (holds the method table that registers this class)
-    void* registrationPotionItem;                        // 20  src: GUESS (medium) (holds the method table that registers this class)
-    void* registrationScrollItem;                        // 28  src: GUESS (medium) (holds the method table that registers this class)
-};
-static_assert(sizeof(Struct_14084acc0_slots) == 0x30, "Struct_14084acc0_slots layout");
-}
 typedef unsigned long long u64;
 struct Map;  // BSScatterTable (per known name of sub_14080d6f0)
 
@@ -43,7 +32,7 @@ extern "C" char DAT_14194d258[];
 extern "C" char DAT_14194d278[];
 extern "C" char DAT_14194d298[];
 
-extern "C" void** sub_14084acc0(Struct_14084acc0_slots* slots /* src: GUESS (medium) */) {
+extern "C" void** sub_14084acc0(CombatMagicCasterCloak* slots /* src: GUESS (medium) */) {
     auto_register::Creator* creators = (auto_register::Creator*)slots;
     creator_managers::RegisterCombatObject(creators[0], CombatMagicCasterCloak_GetObjectType_508f0(slots), AutoRegisterFactory_int_CombatObject_256_vftable_58,
                                            AutoRegisterCombatObject_CombatMagicCasterCloak_vftable);

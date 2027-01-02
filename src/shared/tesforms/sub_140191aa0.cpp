@@ -1,5 +1,6 @@
 // name: ResolveHandleToBaseRef  // src: GUESS (confidence: medium) (resolves packed handle via GetSmartPointer, gets base ref, copies entry fields to out)
 #include "types/NiRefObject.h"
+#include "types/DoorTeleportData.h"
 #include "types/TESWorldSpace.h"
 #include <intrin.h>
 
@@ -13,17 +14,6 @@ struct Struct_RefRel_p {
 }
 struct TESForm;
 struct TESObjectREFR;
-
-namespace {
-// Struct_140191aa0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140191aa0_entry {
-    unsigned char _pad_0[0x4];
-    int positionX;                          // 04  src: GUESS (low)
-    int positionY;                          // 08  src: GUESS (low)
-    int positionZ;                          // 0C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140191aa0_entry) == 0x10, "Struct_140191aa0_entry layout");
-}
 
 namespace {
 // Struct_140191aa0_outRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -51,7 +41,7 @@ struct RefRel {
 };
 }
 
-extern "C" int sub_140191aa0(Struct_140191aa0_entry* entry /* src: GUESS (medium) */, Struct_140191aa0_outRef* outRef /* src: GUESS (medium) */) {
+extern "C" int sub_140191aa0(DoorTeleportData* entry /* src: GUESS (medium) */, Struct_140191aa0_outRef* outRef /* src: GUESS (medium) */) {
     unsigned handleValue = *(unsigned*)entry;  // src: GUESS (medium) packed handle key
     TESWorldSpace* basePtr = 0;  // src: GUESS (medium) resolved base reference, null if lookup fails
     {
@@ -61,9 +51,9 @@ extern "C" int sub_140191aa0(Struct_140191aa0_entry* entry /* src: GUESS (medium
         if (smartPtr)
             basePtr = (TESWorldSpace*)TESObjectREFR_GetSpace((TESObjectREFR*)smartPtr);
     }
-    outRef->positionX = entry->positionX;
-    outRef->positionY = entry->positionY;
-    outRef->positionZ = entry->positionZ;
+    outRef->positionX = (*(int*)&entry->position.x);
+    outRef->positionY = (*(int*)&entry->position.y);
+    outRef->positionZ = (*(int*)&entry->position.z);
     outRef->basePtr = basePtr;
-    return entry->positionZ;  // src: GUESS (low)
+    return (*(int*)&entry->position.z);  // src: GUESS (low)
 }

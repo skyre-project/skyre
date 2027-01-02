@@ -1,6 +1,7 @@
 // name: SetNPCWeight_Execute  // src: EXE (script command table entry 142092310 "SetNPCWeight": its execute function)
 // sub_14037a6f0: parse script params, look up "bUseFaceGenPreprocessedHeads:General" flag, toggle around sub_140739a40.
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
+#include "types/_nested.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"
 #include "types/TESObjectREFR.h"
@@ -36,15 +37,6 @@ struct Struct_14037a6f0_flagEntry {
 static_assert(sizeof(Struct_14037a6f0_flagEntry) == 0x18, "Struct_14037a6f0_flagEntry layout");
 }
 
-namespace {
-// Struct_14037a6f0_settingNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14037a6f0_settingNode {
-    unsigned long long setting;           // 00  src: GUESS (low)
-    unsigned long long next;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14037a6f0_settingNode) == 0x10, "Struct_14037a6f0_settingNode layout");
-}
-
 extern "C" void* SettingT_INISettingCollection_InitCollection(void);  // 14019d780
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" TESActorBase* Actor_GetActorBase(Actor* a);  // 14069dcd0
@@ -58,7 +50,7 @@ extern "C" char sub_14037a6f0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     TESForm* actor = 0;  // src: GUESS (medium) passed to Actor::DoReset3D
     Struct_14037a6f0_actorData* actorData;  // src: GUESS (medium) result of sub_14069dcd0 on actor
     Struct_14037a6f0_actorData* npcData;  // src: GUESS (medium) same value, written to +0x1FC
-    Struct_14037a6f0_settingNode* settingNode;  // src: GUESS (low) cursor into settings list
+    clib::BSSimpleList<void *>* settingNode;  // src: GUESS (low) cursor into settings list
     unsigned long long** nextNode;  // src: GUESS (low) next link of settingNode
     Struct_14037a6f0_flagEntry* setting;  // src: GUESS (low) current setting record
     unsigned char savedFlag = 0;  // src: GUESS (medium) flag value saved around the update
@@ -74,13 +66,13 @@ extern "C" char sub_14037a6f0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
             actorData = (Struct_14037a6f0_actorData*)Actor_GetActorBase((Actor*)actor);
             npcData = actorData;
             if (actorData) {
-                settingNode = (Struct_14037a6f0_settingNode*)((char*)SettingT_INISettingCollection_InitCollection() + 0x118);
+                settingNode = (clib::BSSimpleList<void *>*)((char*)SettingT_INISettingCollection_InitCollection() + 0x118);
                 if (settingNode) {
                     do {
                         nextNode = (unsigned long long**)&settingNode->next;
-                        if (!settingNode->next && !settingNode->setting)
+                        if (!settingNode->next && !settingNode->item)
                             break;
-                        setting = (Struct_14037a6f0_flagEntry*)settingNode->setting;
+                        setting = (Struct_14037a6f0_flagEntry*)settingNode->item;
                         if (!_stricmp((const char*)setting->settingName, "bUseFaceGenPreprocessedHeads:General")) {
                             flagEntry = setting;
                             if (!setting)
@@ -88,7 +80,7 @@ extern "C" char sub_14037a6f0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                             savedFlag = setting->settingValue;
                             goto LABEL_12;
                         }
-                        settingNode = (Struct_14037a6f0_settingNode*)*nextNode;
+                        settingNode = (clib::BSSimpleList<void *>*)*nextNode;
                     } while (*nextNode);
                 }
                 savedFlag = 0;

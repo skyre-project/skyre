@@ -5,6 +5,8 @@
 #include "mem_context.h"
 #include "engine_slots.h"
 #include "types/TESFile.h"
+#include "types/TESFileChunkHeader.h"
+#include "types/BSMapBase.h"
 #include "polymorphic_object.h"
 #include <string.h>
 #include "types/NiTMapBase.h"
@@ -33,30 +35,11 @@
 #include "types/_nested.h"
 
 namespace {
-// Struct_1401cf2e0_body: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401cf2e0_body {
-    unsigned char _pad_0[0x4];
-    unsigned short chunkSize;  // 04  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_TESFile_masters_next: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_TESFile_masters_next {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
 };
-}
-
-namespace {
-// Struct_1401c9d00_tbl: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_1401c9d00_tbl {
-    unsigned char _pad_0[0x8];
-    unsigned int bucketCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* buckets;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401c9d00_tbl) == 0x18, "Struct_1401c9d00_tbl layout");
 }
 
 namespace {
@@ -88,17 +71,6 @@ struct Struct_1401cf680_vftable_2 {
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1401cf680_vftable_2) == 0x30, "Struct_1401cf680_vftable_2 layout");
-}
-
-namespace {
-// Struct_1401ce980_hashTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401ce980_hashTable {
-    unsigned char _pad_0[0x8];
-    unsigned int bucketCount;  // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    void* buckets;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401ce980_hashTable) == 0x18, "Struct_1401ce980_hashTable layout");
 }
 
 namespace {
@@ -679,7 +651,7 @@ void TESFile::Destruct_1401c9d00() noexcept {
     TESFile_RemoveFromOwnedIDMap((char*)this);
     unsigned saved2 = tls_memContext;  // src: GUESS (medium)
     tls_memContext = MC_GAME_MASTERFILE;
-    if (Struct_1401c9d00_tbl* h = (Struct_1401c9d00_tbl*)((char*)this->threadSafeFileMap)) {  // src: GUESS (medium) (child hash table)
+    if (BSMapBase* h = (BSMapBase*)((char*)this->threadSafeFileMap)) {  // src: GUESS (medium) (child hash table)
         HNode* it = 0;  // src: GUESS (medium)
         u32 n = h->bucketCount;  // src: GUESS (medium) (bucket count)
         if (n) {
@@ -693,9 +665,9 @@ void TESFile::Destruct_1401c9d00() noexcept {
             HNode* nx = it->next;  // src: GUESS (medium)
             if (!nx) {
                 u32 b = ((u32(*)(char*, u32))(*(const NiTMapBase_vtbl**)tbl)->KeyToHashIndex)((char*)tbl, it->key) + 1;  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
-                u32 cnt = ((Struct_1401c9d00_tbl*)tbl)->bucketCount;  // src: GUESS (medium)
+                u32 cnt = ((BSMapBase*)tbl)->bucketCount;  // src: GUESS (medium)
                 for (; b < cnt; ++b)
-                    if ((nx = ((HNode**)((Struct_1401c9d00_tbl*)tbl)->buckets)[b]) != 0) break;
+                    if ((nx = ((HNode**)((BSMapBase*)tbl)->buckets)[b]) != 0) break;
                 if (b >= cnt) nx = 0;
             }
             if (child) {
@@ -1092,7 +1064,7 @@ void TESFile::SetFile(BSFile* file /* src: GUESS (high) */) {
 void TESFile::DestroyThreadSafeFileMap() {
     SKD_FN(1401ce980);
     AutoMemContext tag(MC_GAME_MASTERFILE);  // src: GUESS (low) RAII guard that restores the TLS tag on exit
-    Struct_1401ce980_hashTable* hashTable = (Struct_1401ce980_hashTable*)this->threadSafeFileMap;  // src: GUESS (medium) hashtable at +0x10
+    BSMapBase* hashTable = (BSMapBase*)this->threadSafeFileMap;  // src: GUESS (medium) hashtable at +0x10
     if (hashTable) {
         unsigned bucketIdx = 0;  // src: GUESS (medium) bucket scan index
         unsigned bucketCount = hashTable->bucketCount;  // src: GUESS (medium) bucket count
@@ -1209,7 +1181,7 @@ bool TESFile::ReadChunkHeader() {
         }
         if (off >= this->decompressedFormBufferSize) goto fail;
         h.sig = *(unsigned*)(body + off);
-        h.size = ((Struct_1401cf2e0_body*)((char*)body + off))->chunkSize;
+        h.size = (*(unsigned short*)&((TESFileChunkHeader*)((char*)body + off))->chunkSize);
         sig = h.sig;
     }
 

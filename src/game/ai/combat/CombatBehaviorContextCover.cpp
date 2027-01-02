@@ -1,6 +1,7 @@
 // CombatBehaviorContextCover: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorContextCover.h
 #include "types/CombatBehaviorContextCover.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/Actor.h"
 #include "types/CombatController.h"
 #include "types/NiRefObject.h"
@@ -17,18 +18,8 @@ struct Struct_1408d3180_unk158 {
 };
 static_assert(sizeof(Struct_1408d3180_unk158) == 0x28, "Struct_1408d3180_unk158 layout");
 }
-// Opaque_140875d90_mgr3: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140875d90_mgr3;
 // Opaque_1408d3180_ref0: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408d3180_ref0;
-namespace {
-// Struct_1408d3180_tlsObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d3180_tlsObj {
-    unsigned char _pad_0[0x158];
-    Struct_1408d3180_unk158* controller;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408d3180_tlsObj) == 0x160, "Struct_1408d3180_tlsObj layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" bool Actor_IsPointInViewCone(Actor* self, void* p, float a3);  // 1406a3290
 extern "C" bool CombatCoverUtilities_CheckCoverSafe(void* a1, void* a2);  // 140815060
@@ -99,9 +90,9 @@ unsigned int CombatBehaviorContextCover::CheckCoverLocation() {
     void** coverBase = (void**)this;
     bool result = true;
     if ((*coverBase)) {
-        Struct_1408d3180_tlsObj* tlsObj = (Struct_1408d3180_tlsObj*)tls_currentThread;
-        Opaque_140875d90_mgr3* proc0 = (Opaque_140875d90_mgr3*)(tlsObj->controller)->unk20;
-        HandleOrPtr firstSlotPair = GetSlot0((CombatController*)proc0);
+        CombatBehaviorThread* tlsObj = (CombatBehaviorThread*)tls_currentThread;
+        CombatController* proc0 = (CombatController*)(((Struct_1408d3180_unk158 *)tlsObj->controller))->unk20;
+        HandleOrPtr firstSlotPair = GetSlot0(proc0);
 
         Opaque_1408d3180_ref0* ref0 = nullptr;
         Actor* ptr0;
@@ -109,9 +100,9 @@ unsigned int CombatBehaviorContextCover::CheckCoverLocation() {
         ref0 = (Opaque_1408d3180_ref0*)firstSlotGuard.ref;
         ptr0 = (Actor*)firstSlotGuard.ptr;
 
-        tlsObj = (Struct_1408d3180_tlsObj*)tls_currentThread;
-        Opaque_140875d90_mgr3* proc1 = (Opaque_140875d90_mgr3*)(tlsObj->controller)->unk20;
-        HandleOrPtr secondSlotPair = GetSlot1((CombatController*)proc1);
+        tlsObj = (CombatBehaviorThread*)tls_currentThread;
+        CombatController* proc1 = (CombatController*)(((Struct_1408d3180_unk158 *)tlsObj->controller))->unk20;
+        HandleOrPtr secondSlotPair = GetSlot1(proc1);
 
         RefPairGuard secondSlotGuard(secondSlotPair);
         TESObjectREFR* ptr1 = (TESObjectREFR*)(secondSlotGuard.ptr);

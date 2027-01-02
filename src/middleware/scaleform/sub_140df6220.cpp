@@ -1,6 +1,7 @@
 // name: GFxExporterInfoImpl::ReadExporterInfoTag  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.333, 2 matched callees agree; declared void GFxExporterInfoImpl::ReadExporterInfoTag(GFxStream *,GFxTagType))
 // sub_140df6220: reads export info tag data from a GFx stream into the export info structure
 #include "types/GString__DataDesc.h"
+#include "types/GFxExporterInfoImpl.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxStream.h"
 #include <stdint.h>
@@ -10,20 +11,6 @@
 namespace {
 // Struct_140df6220_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxExporterInfoImpl at the same offsets
-struct Struct_140df6220_a1 {
-    unsigned int combined;  // 00  src: GUESS (low)
-    unsigned char _pad_4[0x4];
-    unsigned long long prefixChars;           // 08  src: GUESS (medium)
-    unsigned long long swfNameChars;           // 10  src: GUESS (medium)
-    unsigned short version;               // 18  src: GUESS (low)
-    unsigned char _pad_1A[0x2];
-    unsigned int flags;                 // 1C  src: GUESS (low)
-    unsigned long long Prefix;           // 20
-    unsigned long long SWFName;           // 28
-    void* codeOffsets;                        // 30  src: GUESS (low)
-    unsigned long long outCount;           // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140df6220_a1) == 0x40, "Struct_140df6220_a1 layout");
 }
 
 extern "C" void GString_ctor_fc9d0(unsigned long long* self);  // 140cfc9d0
@@ -47,7 +34,7 @@ struct TempArray {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140df6220(Struct_140df6220_a1* exportInfo /* src: GUESS (medium) */, GFxStream* stream /* src: GUESS (medium) */, unsigned int tag /* src: GUESS (low) */) {
+extern "C" void sub_140df6220(GFxExporterInfoImpl* exportInfo /* src: GUESS (medium) */, GFxStream* stream /* src: GUESS (medium) */, unsigned int tag /* src: GUESS (low) */) {
     int availEnd = stream->DataSize;
     stream->UnusedBits = 0;
     uint32_t pos = stream->Pos;
@@ -173,25 +160,25 @@ extern "C" void sub_140df6220(Struct_140df6220_a1* exportInfo /* src: GUESS (med
         s2,
         flags);
 
-    exportInfo->combined = combined;
-    exportInfo->version = ver;
+    exportInfo->SI.Format = combined;
+    exportInfo->SI.Version = ver;
 
     uintptr_t prefixRaw = (str1 & ~3ULL) + 0xC;
     const char* str = prefixRaw ? (const char*)prefixRaw : str_Empty_19;
-    BSFixedString_Set(&exportInfo->Prefix, str);
+    BSFixedString_Set((unsigned long long*)&exportInfo->Prefix, str);
 
     uintptr_t swfNameRaw = (str2 & ~3ULL) + 0xC;
     const char* swfName = swfNameRaw ? (const char*)swfNameRaw : str_Empty_19;
-    BSFixedString_Set(&exportInfo->SWFName, swfName);
+    BSFixedString_Set((unsigned long long*)&exportInfo->SWFName, swfName);
 
-    exportInfo->flags = flags;
-    exportInfo->swfNameChars = (exportInfo->SWFName & ~3ULL) + 0xC;
-    exportInfo->prefixChars = (exportInfo->Prefix & ~3ULL) + 0xC;
+    exportInfo->SI.ExportFlags = flags;
+    exportInfo->SI.pSWFName = (void *)((((unsigned long long)exportInfo->SWFName) & ~3ULL) + 0xC);
+    exportInfo->SI.pPrefix = (void *)((((unsigned long long)exportInfo->Prefix) & ~3ULL) + 0xC);
 
-    GArrayData_Resize_f6770((unsigned long long*)&exportInfo->codeOffsets, finalSize);
-    uint64_t outCount = exportInfo->outCount;
+    GArrayData_Resize_f6770((unsigned long long*)&exportInfo->CodeOffsets, finalSize);
+    uint64_t outCount = exportInfo->CodeOffsets_Size;
     for (uint64_t i = 0; i < outCount; ++i) {
-        ((uint32_t*)exportInfo->codeOffsets)[i] = finalData[i];
+        ((uint32_t*)exportInfo->CodeOffsets)[i] = finalData[i];
     }
 
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, dataPtr);

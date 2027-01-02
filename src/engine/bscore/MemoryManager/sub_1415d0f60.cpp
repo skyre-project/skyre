@@ -2,6 +2,7 @@
 // sub_1415d0f60: empties a category of the Creations menu; the home page's list that shows this category, if there is one, drops its entries.
 #include "marketplace_category.h"
 #include "types/UI_homePage.h"
+#include "types/UI_Manager.h"
 #include "types/UI_ScrollingList.h"
 #include "global_names.h"  // global names
 struct UI_ScrollingList;
@@ -11,12 +12,6 @@ extern "C" long long std_vector_Emplace_reallocate_36360(void* lists, void* plac
 
 namespace {
 
-// Struct_1415d0f60_menu: the Creations menu; src: SHAPE (unk<offset>, no class identity)
-struct Struct_1415d0f60_menu {
-    unsigned char _pad_0[0x18];
-    UI_homePage* homePage;  // 18
-};
-static_assert(sizeof(Struct_1415d0f60_menu) == 0x20, "Struct_1415d0f60_menu layout");
 
 // Slot 0xE of the lists. Retail's copy also holds the body of the plain class (the list's category, unkC0, is of the same kind).
 struct ListSlots {
@@ -51,7 +46,7 @@ __forceinline void CopyLists(Lists* lists, const UI_homePage* page) {
 
 }  // namespace
 
-extern "C" Struct_1415d0f60_menu* DAT_14369acb8;
+extern "C" UI_Manager* DAT_14369acb8;
 
 extern "C" void sub_1415d0f60(MarketplaceCategory* category /* src: GUESS (high) */) {
     category->items.last = category->items.first;
@@ -59,7 +54,7 @@ extern "C" void sub_1415d0f60(MarketplaceCategory* category /* src: GUESS (high)
         return;
 
     Lists lists = {};  // src: GUESS (high)
-    CopyLists(&lists, g_MemoryManager_Shutdown_bb9b0_pGlobalMgr->homePage);
+    CopyLists(&lists, (UI_homePage *)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr->homePage);
     const size_t count = lists.last - lists.first;  // src: GUESS (high)
     for (size_t i = 0; i < count; ++i) {  // src: GUESS (high)
         if (((ListSlots*)lists.first[i])->Shows(category)) {

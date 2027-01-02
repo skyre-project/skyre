@@ -1,6 +1,7 @@
 // ProcessListMovementInterface: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ProcessListMovementInterface.h
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/Actor.h"
 #include "polymorphic_object.h"
 #include "types/ProcessLists.h"
@@ -19,24 +20,6 @@ struct Struct_140779e30_actor {
     int unk28;  // 28
 };
 static_assert(sizeof(Struct_140779e30_actor) == 0x2C, "Struct_140779e30_actor layout");
-}
-
-namespace {
-// Struct_140779e30_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140779e30_ctrl {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140779e30_ctrl) == 0xC, "Struct_140779e30_ctrl layout");
-}
-
-namespace {
-// Struct_140779f00_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140779f00_ctrl {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140779f00_ctrl) == 0xC, "Struct_140779f00_ctrl layout");
 }
 
 namespace {
@@ -147,12 +130,12 @@ void ProcessListMovementInterface::ForOneMovementController(unsigned int aID /* 
         ActorRefGuard formGuard{(char*)actor};  // src: GUESS (medium)
         _InterlockedIncrement((volatile long*)&(((Actor*)actor)->_refCount));
         Struct_140779e30_ctrlSlot* ctrlSlot = (Struct_140779e30_ctrlSlot*)Actor_QMovementControllerNPC((char*)actor);  // src: GUESS (medium)
-        Struct_140779e30_ctrl* ctrl = (Struct_140779e30_ctrl*)ctrlSlot->ctrl;  // src: GUESS (medium)
+        CountedObject* ctrl = (CountedObject*)ctrlSlot->ctrl;  // src: GUESS (medium)
         ControllerGuard ctrlGuard{(char*)ctrl};  // src: GUESS (medium)
         volatile long* rc = (volatile long*)&ctrl->refCount;  // src: GUESS (medium)
         if (ctrl) {
             _InterlockedIncrement(rc);
-            ctrl = (Struct_140779e30_ctrl*)ctrlGuard.p;
+            ctrl = (CountedObject*)ctrlGuard.p;
         }
         if (ctrl) {
             (*(void (**)(void*, void*))(*(char**)arFunctor + 8))(arFunctor, ctrl);
@@ -179,13 +162,13 @@ void ProcessListMovementInterface::ForEachMovementController(Opaque_140779f00_di
         actorGuard.p = actorRef;
         if (actorRef) {
             Struct_140779e30_ctrlSlot* ctrlSlot = (Struct_140779e30_ctrlSlot*)Actor_QMovementControllerNPC(actorRef);  // src: GUESS (low)
-            Struct_140779f00_ctrl* ctrl = (Struct_140779f00_ctrl*)ctrlSlot->ctrl;  // src: GUESS (low)
+            CountedObject* ctrl = (CountedObject*)ctrlSlot->ctrl;  // src: GUESS (low)
             ControllerGuard_140779f00 ctrlGuard{(char*)ctrl};  // src: GUESS (medium)
             if (ctrl) {
                 // Extra reference taken on the controller before dispatch
                 _InterlockedIncrement((volatile long*)&ctrl->refCount);
                 actorRef = actor;
-                ctrl = (Struct_140779f00_ctrl*)ctrlGuard.p;
+                ctrl = (CountedObject*)ctrlGuard.p;
             }
             if (ctrl) {
                 void* volatile* vt = (void* volatile*)adapter;  // src: GUESS (low)

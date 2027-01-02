@@ -290,14 +290,6 @@ struct Struct_14049aa90_a1 {
 static_assert(sizeof(Struct_14049aa90_a1) == 0xE8, "Struct_14049aa90_a1 layout");
 }
 namespace {
-// Struct_14049aa90_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14049aa90_p {
-    unsigned char _pad_0[0x60];
-    void* parentCell;  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14049aa90_p) == 0x68, "Struct_14049aa90_p layout");
-}
-namespace {
 // Struct_14049aa90_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14049aa90_v5 {
     unsigned char _pad_0[0x8];
@@ -1077,14 +1069,14 @@ void* TESPackage::GetSecondLocationCell(Actor* queryPerson /* src: GUESS (medium
                     RefHandleGuard guardHolder;
                     ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(hPtr, &guardHolder.p);
                     if (guardHolder.p)
-                        res = ((Struct_14049aa90_p*)guardHolder.p)->parentCell;
+                        res = ((TESObjectREFR*)guardHolder.p)->parentCell;
                     else
                         res = queryPerson->parentCell;
                 } else if ((char*)queryPerson == g_pPlayer && self_->packData.packType == 0x1C) {
                     RefHandleGuard guardTarget;
                     BSPointerHandleManagerInterface_GetSmartPointer(&ownerRec->targetHandle, &guardTarget.p);
                     if (guardTarget.p)
-                        res = ((Struct_14049aa90_p*)guardTarget.p)->parentCell;
+                        res = ((TESObjectREFR*)guardTarget.p)->parentCell;
                 }
                 break;
             case 6:

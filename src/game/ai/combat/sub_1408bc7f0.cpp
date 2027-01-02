@@ -2,6 +2,9 @@
 // Reconstructed sub_1408bc7f0 from SkyrimSE.exe 1.7.104.0
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
+#include "tls_block.h"
 #include "types/CombatController.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
@@ -20,30 +23,12 @@ static_assert(sizeof(Struct_1408bc7f0_resObj) == 0xD8, "Struct_1408bc7f0_resObj 
 }
 
 namespace {
-// Struct_1408bc7f0_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408bc7f0_threadBlock {
-    unsigned char _pad_0[0x6A0];
-    unsigned long long currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408bc7f0_threadBlock) == 0x6A8, "Struct_1408bc7f0_threadBlock layout");
-}
-
-namespace {
 // Struct_1408bc7f0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bc7f0_tlsSlot {
     unsigned char _pad_0[0x158];
     unsigned long long tlsSub;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bc7f0_tlsSlot) == 0x160, "Struct_1408bc7f0_tlsSlot layout");
-}
-
-namespace {
-// Struct_1408bc7f0_tlsSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408bc7f0_tlsSub {
-    unsigned char _pad_0[0x20];
-    void* handleSrc;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408bc7f0_tlsSub) == 0x28, "Struct_1408bc7f0_tlsSub layout");
 }
 
 // 16 bytes kept at a 4/8-aligned offset by retail: __m128 & co would force 16-byte alignment and shift the
@@ -187,10 +172,10 @@ static_assert(offsetof(AllocatedObj, f58) == 0x58, "AllocatedObj layout");
 
 extern "C" void sub_1408bc7f0(RefObj** outRef /* src: GUESS (medium) */) {
     // thread-local block -> per-thread state chain (offsets from the TLS index DAT_14369a278)
-    Struct_1408bc7f0_threadBlock* threadBlock = (Struct_1408bc7f0_threadBlock*)((uintptr_t*)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
+    ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((uintptr_t*)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     Struct_1408bc7f0_tlsSlot* tlsSlot = (Struct_1408bc7f0_tlsSlot*)threadBlock->currentThread;  // src: GUESS (medium)
-    Struct_1408bc7f0_tlsSub* tlsSub = (Struct_1408bc7f0_tlsSub*)tlsSlot->tlsSub;  // src: GUESS (medium)
-    CombatController* handleSrc = (CombatController*)tlsSub->handleSrc;  // src: GUESS (medium)
+    TESObjectREFR* tlsSub = (TESObjectREFR*)tlsSlot->tlsSub;  // src: GUESS (medium)
+    CombatController* handleSrc = (CombatController*)(*(void **)&static_cast<BSHandleRefObject&>(*tlsSub));  // src: GUESS (medium)
 
     char* refPtr;  // src: GUESS (medium)
     unsigned int handleId;  // src: GUESS (medium)

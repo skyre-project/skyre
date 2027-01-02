@@ -4,6 +4,8 @@
 // and the entity owning what was hit go to `out`, returns 0. No hit: `out` gets the end point, the constant normal and
 // key -1, returns 1.
 #include "havok_simd.h"
+#include "types/hkpLinearCastInput.h"
+#include "types/hkpTypedBroadPhaseHandle.h"
 #include "havok_thread_heap.h"
 #include "global_names.h"  // global names
 
@@ -15,15 +17,6 @@ struct Struct_140ba6bf0_transform {  // hkTransform
     __m128 translation;                 // 30
 };
 
-struct Struct_140ba6bf0_handle {  // hkpTypedBroadPhaseHandle
-    unsigned int id;                    // 00
-    signed char type;                   // 04 1: an entity
-    signed char ownerOffset;            // 05 from the handle to its collidable
-    signed char objectQualityType;      // 06
-    unsigned char _pad_7[0x1];
-    unsigned int collisionFilterInfo;  // 08
-};
-static_assert(sizeof(Struct_140ba6bf0_handle) == 0xC, "Struct_140ba6bf0_handle layout");
 
 struct Struct_140ba6bf0_collidable {  // hkpCollidable
     void* shape;                        // 00
@@ -34,20 +27,13 @@ struct Struct_140ba6bf0_collidable {  // hkpCollidable
     signed char ownerOffset;                   // 20 from the collidable to its owner
     unsigned char forceCollideOntoPpu;         // 21
     unsigned short shapeSizeOnSpu;             // 22
-    Struct_140ba6bf0_handle broadPhaseHandle;  // 24
+    hkpTypedBroadPhaseHandle broadPhaseHandle;  // 24
     unsigned char boundingVolumeData[0x38];    // 30
     float allowedPenetrationDepth;             // 68
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140ba6bf0_collidable) == 0x70, "Struct_140ba6bf0_collidable layout");
 
-struct Struct_140ba6bf0_castInput {  // hkpLinearCastInput
-    __m128 to;                          // 00
-    float maxExtraPenetration;          // 10
-    float startPointTolerance;          // 14
-    unsigned char _pad_18[0x8];
-};
-static_assert(sizeof(Struct_140ba6bf0_castInput) == 0x20, "Struct_140ba6bf0_castInput layout");
 
 struct Struct_140ba6bf0_collector {  // hkpClosestCdPointCollector
     const void* vtbl;                   // 00
@@ -91,7 +77,7 @@ extern "C" char vtbl_1419568f0[];  // hkpClosestCdPointCollector
 extern "C" __m128 DAT_1419ba670;  // the normal reported when nothing was hit
 extern "C" void* hkpSphereShape_ctor(void* self, float radius);  // 140b3a8f0: hkpSphereShape::hkpSphereShape
 extern "C" void* hkpCollidable_BoundingVolumeData_ctor(void* boundingVolumeData);  // 140b3b520: hkpCollidable::BoundingVolumeData::BoundingVolumeData
-extern "C" void hkpWorld_LinearCast(void* world, const Struct_140ba6bf0_collidable* collidable, const Struct_140ba6bf0_castInput* input,
+extern "C" void hkpWorld_LinearCast(void* world, const Struct_140ba6bf0_collidable* collidable, const hkpLinearCastInput* input,
                                     Struct_140ba6bf0_collector* castCollector, void* startCollector);  // hkpWorld::linearCast
 extern "C" void hkReferencedObject_RemoveReference(void* object);  // 140aa2770: hkReferencedObject::removeReference
 
@@ -121,8 +107,8 @@ extern "C" int sub_140ba6bf0(void* world /* src: GUESS (high) */, const __m128* 
     collidable.allowedPenetrationDepth = -1.0f;
     collidable.broadPhaseHandle.ownerOffset = (char*)&collidable - (char*)&collidable.broadPhaseHandle;
 
-    Struct_140ba6bf0_castInput input;
-    input.to = *end;
+    hkpLinearCastInput input;
+    (*(__m128*)&input.to) = *end;
     input.maxExtraPenetration = kRealEpsilon;
     input.startPointTolerance = kRealEpsilon;
 

@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/hkMemoryAllocator.h"
 
 namespace {
 // Struct_14113cf10_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -13,15 +14,6 @@ struct Struct_14113cf10_a1 {
     unsigned char nodeManager[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14113cf10_a1) == 0x28, "Struct_14113cf10_a1 layout");
-}
-
-namespace {
-// Struct_14113cf10_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14113cf10_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14113cf10_DAT_1420bce08) == 0x28, "Struct_14113cf10_DAT_1420bce08 layout");
 }
 
 struct ArrData;
@@ -188,7 +180,7 @@ extern "C" void __fastcall sub_14113cf10(__m128* tree /* src: GUESS (medium) */,
 
     stack.size = 0;
     if (stack.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, uint16_t**, unsigned int))((Struct_14113cf10_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+        (*(void(__fastcall**)(void***, uint16_t**, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             (void***)(&hkContainerHeapAllocator_s_alloc),
             stack.data,
             (stack.capAndFlags & 0x3FFFFFFF) << 3);

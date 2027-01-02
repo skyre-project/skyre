@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 #include "mem_context.h"
 #include "types/IMovementQueryDeltas.h"
+#include "types/GuardActorPackageData.h"
 #include "polymorphic_object.h"
 #include "types/PackageLocation.h"
 #include "types/PackageProcedureNodeState.h"
@@ -48,22 +49,6 @@ struct Struct_1406804d0_ptr {
     unsigned int unk08;  // 08
 };
 static_assert(sizeof(Struct_1406804d0_ptr) == 0xC, "Struct_1406804d0_ptr layout");
-}
-
-namespace {
-// Struct_1406804d0_packDataPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406804d0_packDataPtr {
-    unsigned char _pad_0[0x8];
-    unsigned int state;  // 08  src: GUESS (low)
-    unsigned char _pad_C[0xC];
-    float posX;                        // 18  src: GUESS (low)
-    float posY;                        // 1C  src: GUESS (low)
-    float posZ;                        // 20  src: GUESS (low)
-    unsigned char _pad_24[0xC];
-    unsigned char isActive;  // 30  src: GUESS (low)
-    unsigned char _pad_31[0x3];
-};
-static_assert(sizeof(Struct_1406804d0_packDataPtr) == 0x34, "Struct_1406804d0_packDataPtr layout");
 }
 
 // Opaque_1406804d0_fallbackRef: an object the code only passes on; src: SHAPE (class not known)
@@ -361,17 +346,17 @@ void Actor::InitiateImmediateWarningGuardPackage(unsigned* formId /* src: GUESS 
         PackageProcedureNodeState* procEntry = AIProcess_GetActorPackage(this->currentProcess);  // src: GUESS (low)
         TESPackage* procPackage;  // src: GUESS (low)
         if (procEntry && (procPackage = (TESPackage*)procEntry->package) != nullptr && procPackage->packData.packType == 0xE) {
-            Struct_1406804d0_packDataPtr* packDataPtr = (Struct_1406804d0_packDataPtr*)procEntry->ownerNode;  // src: GUESS (low)
+            GuardActorPackageData* packDataPtr = (GuardActorPackageData*)procEntry->ownerNode;  // src: GUESS (low)
             packDataPtr->state = 1;
             unsigned srcId2 = *formId;  // src: GUESS (low)
             GuardActorPackageData_SetWarnedActor((char*)packDataPtr, &srcId2);
             unsigned handleArg = handleVal;  // src: GUESS (low)
             this->currentProcess->SetTarget(this, &handleArg);
-            packDataPtr->posX = posX;
-            packDataPtr->posY = posY;
-            packDataPtr->posZ = posZ;
+            packDataPtr->warnOnlyRadius = posX;
+            packDataPtr->warnAndAttackRadius = posY;
+            packDataPtr->attackImmediatelyRadius = posZ;
             GuardActorPackageData_SetSuspiciousOf((char*)packDataPtr, extra);
-            packDataPtr->isActive = 1;
+            packDataPtr->unk30[0] = 1;
         } else {
             this->EndInterruptPackage(0);
         }

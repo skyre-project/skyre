@@ -3,6 +3,7 @@
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with bhkWorld.cpp.
 #include "mem_context.h"
 #include "types/hkpAction.h"
+#include "types/_nested.h"
 #include "types/bhkWorldObject.h"
 #include "slot_call.h"
 #include "types/bhkRigidBody.h"
@@ -40,16 +41,6 @@ struct Struct_14104ee70_14104ee70 {
     unsigned char _pad_0[0x10];
     char* world;  // 10  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_14104a1f0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14104a1f0_arr {
-    void* items;                        // 00  src: GUESS (medium)
-    int count;                          // 08  src: GUESS (medium)
-    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14104a1f0_arr) == 0x10, "Struct_14104a1f0_arr layout");
 }
 
 namespace {
@@ -406,14 +397,14 @@ void bhkWorld::AddEntity(BGSAcousticSpaceListener* item /* src: GUESS (medium) *
         WorldLock g(this);  // src: GUESS (low) -- scope guard holding the world lock
         hkArray_pushBack_58e40((ahkpWorld*)world, (long long)item);  // src: GUESS (low)
     }
-    Struct_14104a1f0_arr* arr = (Struct_14104a1f0_arr*)&this->ownedListeners;  // src: GUESS (medium) -- BSTArray<void*> at C560 (size at +8, capacity at +0xc)
-    int n = arr->count;  // src: GUESS (medium) -- current element count
+    clib::hkArray* arr = (clib::hkArray*)&this->ownedListeners;  // src: GUESS (medium) -- BSTArray<void*> at C560 (size at +8, capacity at +0xc)
+    int n = arr->size;  // src: GUESS (medium) -- current element count
     if ((unsigned)n == (arr->capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil_reserveMore((void***)fn_1420bce08, arr, 8);
-        n = arr->count;
+        n = arr->size;
     }
-    ((void**)arr->items)[n] = item;
-    (arr->count)++;
+    ((void**)arr->data)[n] = item;
+    (arr->size)++;
 }
 
 // sub_14104a300  name: bhkWorld::AddTrapListener  // src: FO4_PDB (?AddTrapListener@bhkWorld@@QEAAXPEAVbhkTrapListener@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 15.4, 2.6 above the next one)

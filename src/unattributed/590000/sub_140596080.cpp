@@ -4,18 +4,10 @@
 #include <stddef.h>
 #include <new>
 #include "skd_ints.h"
+#include "types/MarketplaceDataProducer.h"
 #include "global_names.h"  // global names
 struct BSStringPool__Entry;
 struct MarketplaceContent;
-
-namespace {
-// Struct_140596080_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140596080_ctx {
-    unsigned char _pad_0[0x8];
-    void* unk08;  // 08
-};
-static_assert(sizeof(Struct_140596080_ctx) == 0x10, "Struct_140596080_ctx layout");
-}
 
 namespace {
 struct Rec;
@@ -170,7 +162,7 @@ struct SrcVec {
 
 }  // namespace
 
-extern "C" void sub_140596080(Struct_140596080_ctx* ctx /* src: GUESS (low) */, SrcVec*** srcHolder /* src: GUESS (medium) */) {
+extern "C" void sub_140596080(MarketplaceDataProducer* ctx /* src: GUESS (low) */, SrcVec*** srcHolder /* src: GUESS (medium) */) {
     SrcVec* srcVec = **srcHolder;  // src: GUESS (medium)
     if (!srcVec) {
         return;
@@ -203,6 +195,6 @@ extern "C" void sub_140596080(Struct_140596080_ctx* ctx /* src: GUESS (low) */, 
     }
 
     if (sub_140a696a0(g_Main_Init_ptr, &elems)) {
-        SetFlag_At49(ctx->unk08);
+        SetFlag_At49((void *)ctx->marketplaceMenu);
     }
 }

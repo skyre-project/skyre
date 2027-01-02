@@ -2,6 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dd4300: builds a 0x20-stride buffer entry, allocates a 0x58-byte record, links it, and returns sub_140d3f180(buf).
 #include "types/Struct_140dd3dc0.h"
+#include "types/GASEnvironment.h"
+#include "types/GFxASCharacter.h"
+#include "types/GASStringNode.h"
 #include "types/GFxMovieRoot__ActionEntry.h"
 #include "types/GFxIMEManager.h"
 #include <windows.h>
@@ -24,42 +27,6 @@ struct Struct_140dd4300_unkF0 {
     void* unk4F8;  // 4F8
 };
 static_assert(sizeof(Struct_140dd4300_unkF0) == 0x500, "Struct_140dd4300_unkF0 layout");
-}
-
-namespace {
-// Struct_140dd4300_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd4300_v5 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dd4300_v5) == 0x14, "Struct_140dd4300_v5 layout");
-}
-
-namespace {
-// Struct_140dd4300_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd4300_v4 {
-    unsigned char _pad_0[0xF0];
-    Struct_140dd4300_unkF0* StringContext_pContext;  // F0  src: GUESS (low) (field of GASEnvironment)
-};
-static_assert(sizeof(Struct_140dd4300_v4) == 0xF8, "Struct_140dd4300_v4 layout");
-}
-
-namespace {
-// Struct_140dd4300_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd4300_v6 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dd4300_v6) == 0x14, "Struct_140dd4300_v6 layout");
-}
-
-namespace {
-// Struct_140dd4300_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd4300_v9 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dd4300_v9) == 0xC, "Struct_140dd4300_v9 layout");
 }
 
 namespace {
@@ -95,32 +62,32 @@ extern "C" long long sub_140dd4300(GFxIMEManager* self, char* string) {
     buffer.cap = 0;
     if (impl->movieRoot) {
         char* obj = ((Struct_140dd4300_unk00*)impl->movieRoot)->mainMovie;
-        Struct_140dd4300_v4* environment = (Struct_140dd4300_v4*)(*(char* (**)(void*))(*(char**)obj + 0xe0))(obj);
-        Struct_140dd4300_v5* stringNode = (Struct_140dd4300_v5*)GASStringManager_CreateStringNode_09c80(environment->StringContext_pContext->unk4F8, string);
+        GASEnvironment* environment = (GASEnvironment*)(*(char* (**)(void*))(*(char**)obj + 0xe0))(obj);
+        GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_09c80(((Struct_140dd4300_unkF0 *)environment->StringContext_pContext)->unk4F8, string);
         Ent ent;
         ent.tag = 5;
         ent.ptr = (char*)stringNode;
-        Struct_140dd4300_v6* stringRef = (Struct_140dd4300_v6*)stringNode;
-        stringNode->refCount += 2;
+        GASStringNode* stringRef = stringNode;
+        stringNode->RefCount += 2;
         GArrayDataBase_GASValue_ResizeNoConstruct(&buffer, &buffer, 1u);
         GASValue_ctor_0b700(buffer.begin + (buffer.size << 5) - 0x20, (char*)&ent);
         GASValue_dtor((char*)&ent);
         GFxMovieRoot__ActionEntry* actionEntry = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry(((Struct_140dd4300_unk00*)impl->movieRoot)->ActionQueue, 4);
-        Struct_140dd4300_v9* unk58 = (Struct_140dd4300_v9*)((Struct_140dd4300_unk00*)impl->movieRoot)->mainMovie;
+        GFxASCharacter* unk58 = (GFxASCharacter*)((Struct_140dd4300_unk00*)impl->movieRoot)->mainMovie;
         (*(int32_t*)&actionEntry->Type) = 4;
         if (unk58)
-            ++unk58->refCount;
+            ++unk58->RefCount;
         char* unk10 = (char*)actionEntry->pCharacter;
         if (unk10)
             GRefCountNTSImpl_Release(unk10);
-        actionEntry->pCharacter = (GFxASCharacter*)unk58;
+        actionEntry->pCharacter = unk58;
         char* unk18 = (char*)actionEntry->pActionBuffer;
         if (unk18)
             GRefCountNTSImpl_Release(unk18);
         actionEntry->pActionBuffer = 0;
         (*(void**)&actionEntry->CFunction) = (void*)sub_140dd58f0;
         GArray_GASValue_assign(&(*(void**)&actionEntry->FunctionParams), &buffer);
-        if (--stringRef->refCount == 0)
+        if (--stringRef->RefCount == 0)
             GASStringNode_ReleaseNode((char*)stringRef);
     }
     return GArray_GASValue_2_GArrayDefaultPolicy_dtor(&buffer);

@@ -2,17 +2,13 @@
 // sub_141129d30: orders the three axes of a MOPP tree node by its extent along them (an axis the parent node was split
 // on counts only 0.66 of its extent) and gives the two shorter axes a weight from how much shorter they are than the
 // longest: ((longest - extent) / longest)^3 * 16 * 0.05. Without a node: axes 0, 1, 2 and weights 0.
+#include "types/hkpMoppDefaultSplitter.h"
 namespace {
 struct Struct_141129d30_plane {  // hkpMoppSplittingPlaneDirection
     unsigned char _pad_0[0x20];
 };
 static_assert(sizeof(Struct_141129d30_plane) == 0x20, "Struct_141129d30_plane layout");
 
-struct Struct_141129d30_splitter {  // hkpMoppDefaultSplitter
-    unsigned char _pad_0[0x68];
-    const Struct_141129d30_plane* planes;  // 68 the splitting planes, the first three along x, y and z
-};
-static_assert(sizeof(Struct_141129d30_splitter) == 0x70, "Struct_141129d30_splitter layout");
 
 struct Struct_141129d30_extent {
     float min;                          // 00
@@ -37,7 +33,7 @@ float AxisWeight(float shortfall, float inverseLongest) {
 }
 }
 
-extern "C" void sub_141129d30(const Struct_141129d30_splitter* splitter /* src: GUESS (high) */, const Struct_141129d30_node* node /* src: GUESS (high) */,
+extern "C" void sub_141129d30(const hkpMoppDefaultSplitter* splitter /* src: GUESS (high) */, const Struct_141129d30_node* node /* src: GUESS (high) */,
                               int* axes /* src: GUESS (high) */, float* weights /* src: GUESS (medium) */) {
     if (!node) {
         axes[0] = 0;
@@ -54,7 +50,7 @@ extern "C" void sub_141129d30(const Struct_141129d30_splitter* splitter /* src: 
     int longestAxis = 0;
     for (int axis = 0; axis < 3; ++axis) {
         extent[axis] = node->extents[axis].max - node->extents[axis].min;
-        if (node->splitPlane == &splitter->planes[axis])
+        if (node->splitPlane == &((Struct_141129d30_plane *const)splitter->splitPlanes)[axis])
             extent[axis] *= kParentAxisScale;
         if (extent[axis] > longest) {
             longest = extent[axis];

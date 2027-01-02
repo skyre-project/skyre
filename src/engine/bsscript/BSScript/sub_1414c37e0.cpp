@@ -1,5 +1,6 @@
 // name: BSScript::SerializeRecordArray  // src: GUESS (confidence: low) (loops 0x18-byte records writing byte, dword, bool fields then a per-record callback; shape only, no )
 #include "types/Struct_1414c37e0.h"
+#include "types/_nested.h"
 #include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/BSMemStorage.h"
 #include <intrin.h>
@@ -26,25 +27,15 @@ static_assert(sizeof(Struct_1414c37e0_data) == 0x18, "Struct_1414c37e0_data layo
 // Opaque_1414c37e0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414c37e0_ctx;
 
-namespace {
-// Struct_1414c37e0_records: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414c37e0_records {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1414c37e0_records) == 0x18, "Struct_1414c37e0_records layout");
-}
 // sub_1414c37e0: iterate 0x18-byte records, serialize byte/dword/bool fields to stream, then per-record callback.
 struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" bool BSScript_Internal_IFuncCallQuery_WriteQuery(BSScript__Internal__IFuncCallQuery* a, void* b, void* c);  // 1414dd8f0
 
-extern "C" int sub_1414c37e0(Struct_1414c37e0_records* records /* src: GUESS (low) */, Struct_1414c37e0* stream /* src: GUESS (low) */) {
-    unsigned count = records->count;  // src: GUESS (medium) record count
+extern "C" int sub_1414c37e0(clib::BSTArray<void>* records /* src: GUESS (low) */, Struct_1414c37e0* stream /* src: GUESS (low) */) {
+    unsigned count = records->size;  // src: GUESS (medium) record count
     if (!count) return 1;
-    Struct_1414c37e0_data* data = (Struct_1414c37e0_data*)records->entries;  // src: GUESS (medium) record array base
+    Struct_1414c37e0_data* data = (Struct_1414c37e0_data*)records->data;  // src: GUESS (medium) record array base
     char* end = (char*)((Struct_1414c37e0_data_el*)data)[count].unk00;  // src: GUESS (medium) one past last record
     if ((char*)data == end) return 1;
     unsigned char res = stream->unk10;  // src: GUESS (medium) running success flag

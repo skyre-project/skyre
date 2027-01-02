@@ -497,18 +497,6 @@ struct Struct_14042a470_entry {
 static_assert(sizeof(Struct_14042a470_entry) == 0x18, "Struct_14042a470_entry layout");
 }
 // sub_14042a470: destroy entry array at a1+0x20 (count a1+4), free via sub_14042c600, zero header.
-namespace {
-// Struct_14042a470_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14042a470_self {
-    unsigned char _pad_0[0x4];
-    int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
-    unsigned char _pad_10[0x10];
-    void* entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14042a470_self) == 0x28, "Struct_14042a470_self layout");
-}
 extern "C" void EmptyFunction_2edb0(void*, void*);  // 14042edb0
 extern "C" void BSResource_DeallocateTagged_2c600(void* block);  // 14042c600
 // sub_14042a500: clear 0x18-byte entry array at obj+0x20 (count at obj+4), then reset header fields.
@@ -527,18 +515,6 @@ struct Struct_14042a500_entries {
     long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042a500_entries) == 0x18, "Struct_14042a500_entries layout");
-}
-namespace {
-// Struct_14042a500_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14042a500_self {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
-    unsigned char _pad_10[0x10];
-    void* entries;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14042a500_self) == 0x28, "Struct_14042a500_self layout");
 }
 extern "C" void EmptyFunction_2edc0(void*, void*);  // 14042edc0
 extern "C" long long sub_14042c690(void*);
@@ -1329,16 +1305,6 @@ static_assert(sizeof(Struct_14063c720_self) == 0x28, "Struct_14063c720_self layo
 extern "C" void EmptyFunction_3d480(void*, void*);  // 14063d480
 struct BSStringPool__Entry;
 struct BSSystemFileStorage;
-namespace {
-// Struct_140647fd0_outArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140647fd0_outArray {
-    void* elements;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x1];  // 10 only its address is used: extent unknown  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140647fd0_outArray) == 0x18, "Struct_140647fd0_outArray layout");
-}
 extern "C" void* BSSystemFileStorage_ctor(BSSystemFileStorage*, const void*, unsigned int, unsigned int);  // 140ec3260
 extern "C" unsigned char BSSystemFileStorage_IsGood(BSSystemFileStorage*);  // 140ec3320
 extern "C" void BSSystemFileStorage_dtor_c32f0(BSSystemFileStorage*);  // 140ec32f0
@@ -2238,7 +2204,7 @@ void* BSResource::DrainDeferredReleases(void* bucketList__p, void* ctx__p, void*
 // static
 long long BSResource::ClearEntryArray(void* self__p) {
     SKD_FN(14042a470);
-    Struct_14042a470_self* self /* src: GUESS (medium) */ = (Struct_14042a470_self*)self__p;
+    clib::BSTScatterTableBody* self /* src: GUESS (medium) */ = (clib::BSTScatterTableBody*)self__p;
     s64 retval = 0;  // src: GUESS (low)
     Struct_14042a470_entry* entry = (Struct_14042a470_entry*)self->entries;  // src: GUESS (medium) (base of the entry array)
     if (entry) {
@@ -2258,11 +2224,11 @@ long long BSResource::ClearEntryArray(void* self__p) {
         BSResource_DeallocateTagged_2c600(entry);  // free the array block
         *(long long*)&self->capacity = 0;
         self->entries = 0;
-        self->unk0C = 0;
+        self->good = 0;
     } else {
         // no array allocated: only reset the header
         *(long long*)&self->capacity = 0;
-        self->unk0C = 0;
+        self->good = 0;
     }
     return retval;  // src: GUESS (low)
 }
@@ -2272,7 +2238,7 @@ long long BSResource::ClearEntryArray(void* self__p) {
 // static
 long long BSResource::ClearEntryTable(void* self__p) {
     SKD_FN(14042a500);
-    Struct_14042a500_self* self /* src: GUESS (medium) */ = (Struct_14042a500_self*)self__p;
+    clib::BSTScatterTableBody* self /* src: GUESS (medium) */ = (clib::BSTScatterTableBody*)self__p;
     long long ret = 0;  // src: GUESS (low)
     Struct_14042a500_entries* entries = (Struct_14042a500_entries*)self->entries;  // src: GUESS (high)
     if (entries) {
@@ -2292,10 +2258,10 @@ long long BSResource::ClearEntryTable(void* self__p) {
         ret = sub_14042c690(entries);  // src: GUESS (low)
         *(long long*)&self->capacity = 0;
         self->entries = 0;
-        self->unk0C = 0;
+        self->good = 0;
     } else {
         *(long long*)&self->capacity = 0;
-        self->unk0C = 0;
+        self->good = 0;
     }
     return ret;  // src: GUESS (low)
 }
@@ -3262,7 +3228,7 @@ void BSResource::ClearEntryArray_14063c720(void* self__p) {
 // static
 unsigned BSResource::EnumerateLooseFileNames(const char* path /* src: GUESS (high) */, long long filterFlags /* src: GUESS (low) */, void* outArray__p) {
     SKD_FN(140647fd0);
-    Struct_140647fd0_outArray* outArray /* src: GUESS (high) */ = (Struct_140647fd0_outArray*)outArray__p;
+    clib::BSTArray<void>* outArray /* src: GUESS (high) */ = (clib::BSTArray<void>*)outArray__p;
     Finish fin;
     fin.p = (void*)path;
     unsigned status;  // src: GUESS (medium) -- holds the first failing step's code
@@ -3303,9 +3269,9 @@ unsigned BSResource::EnumerateLooseFileNames(const char* path /* src: GUESS (hig
                     Functor f;
                     f.vt = vtbl_1417e16e8;
                     f.arr = outArray;
-                    unsigned idx = BSTArrayBase_AddUninitialized(&outArray->count, &f, outArray->capacity, 8);  // src: GUESS (low)
+                    unsigned idx = BSTArrayBase_AddUninitialized(&outArray->size, &f, outArray->capacity, 8);  // src: GUESS (low)
                     f.vt = vtbl_1417e1408;
-                    BSFixedString_ctor_b1090(&((unsigned long long*)outArray->elements)[idx], r);
+                    BSFixedString_ctor_b1090(&((unsigned long long*)outArray->data)[idx], r);
                 }
             }
         }

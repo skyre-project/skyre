@@ -80,30 +80,12 @@ struct Struct_1406a9e50_pCombatManager {
 }
 
 namespace {
-// Struct_1406a9e50_killerRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a9e50_killerRef {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406a9e50_killerRef) == 0x2C, "Struct_1406a9e50_killerRef layout");
-}
-
-namespace {
 // Struct_1406a9e50_vb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a9e50_vb {
     unsigned char _pad_0[0xD8];
     unsigned char fullName[0x8];  // D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a9e50_vb) == 0xE0, "Struct_1406a9e50_vb layout");
-}
-
-namespace {
-// Struct_1406a9e50_victimRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a9e50_victimRef {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406a9e50_victimRef) == 0x2C, "Struct_1406a9e50_victimRef layout");
 }
 
 namespace {
@@ -126,17 +108,6 @@ struct Struct_1406a9e50_ref {
     char* currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a9e50_ref) == 0x100, "Struct_1406a9e50_ref layout");
-}
-
-namespace {
-// Struct_1406a9e50_g: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406a9e50_g {
-    unsigned char _pad_0[0x130];
-    char* unk130;  // 130
-    unsigned char _pad_138[0x1E0];
-    char* unk318;  // 318
-};
-static_assert(sizeof(Struct_1406a9e50_g) == 0x320, "Struct_1406a9e50_g layout");
 }
 
 namespace {
@@ -218,15 +189,6 @@ struct Opaque_1406a9e50_kb;
 
 // Opaque_1406a9e50_o: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a9e50_o;
-
-namespace {
-// Struct_1406a9e50_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a9e50_actor {
-    unsigned char _pad_0[0xF8];
-    void* currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406a9e50_actor) == 0x100, "Struct_1406a9e50_actor layout");
-}
 
 namespace {
 // Struct_1406a9e50_graphPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -600,7 +562,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
             if (!hl) continue;
             for (unsigned j = 0; j < hl->memberCount; ++j) {
                 unsigned h = hl->members[j].unk00;
-                Struct_1406a9e50_actor* actor = nullptr;
+                Actor* actor = nullptr;
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h, (char**)&actor);
                 if (actor && (char*)actor != *(char**)TESObjectREFR_pPlayerRefr && actor->currentProcess) {
                     unsigned sh = selfHandle;
@@ -658,8 +620,8 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
 
     ActionData act;
     {
-        Struct_1406a9e50_g* g = (Struct_1406a9e50_g*)BGSDefaultObjectManager_func();
-        char* action = ((BGSDefaultObjectManager*)g)->objectInit[95] ? (char*)((BGSDefaultObjectManager*)g)->objects[95] : nullptr;
+        BGSDefaultObjectManager* g = (BGSDefaultObjectManager*)BGSDefaultObjectManager_func();
+        char* action = g->objectInit[95] ? (char*)g->objects[95] : nullptr;
         actionCtor(act, (char*)self, action, target);
         *(char**)act.b = vtbl_1418058f8;
         ((Struct_1406a9e50_b*)act.b)->actionStage = 1;
@@ -856,8 +818,8 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
             arg.ref = tgt;
             Actor_RagdollInstant((char*)self, &arg);
         } else {
-            Struct_1406a9e50_g* g = (Struct_1406a9e50_g*)BGSDefaultObjectManager_func();
-            char* action = ((BGSDefaultObjectManager*)g)->objectInit[95] ? (char*)((BGSDefaultObjectManager*)g)->objects[95] : nullptr;
+            BGSDefaultObjectManager* g = (BGSDefaultObjectManager*)BGSDefaultObjectManager_func();
+            char* action = g->objectInit[95] ? (char*)g->objects[95] : nullptr;
             ActionData a;
             actionCtor(a, (char*)self, action, tgt);
             ((Struct_1406a9e50_b_2*)a.b)->actionStage = 0;
@@ -896,19 +858,19 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
 
     {
         unsigned killerHandle = self->myKiller;
-        Struct_1406a9e50_killerRef* killerRef = nullptr;
+        TESObjectREFR* killerRef = nullptr;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&killerHandle, (char**)&killerRef);
         unsigned tmp;
         unsigned* ph = self->GetHandle(&tmp);
-        Struct_1406a9e50_victimRef* victimRef = nullptr;
+        TESObjectREFR* victimRef = nullptr;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(ph, (char**)&victimRef);
         HighProcessData* src = (HighProcessData*)ScriptEventSourceHolder_GetSingleton();
         NiPtrPair evt;
         evt.a = (char*)victimRef;
-        if (victimRef) _InterlockedIncrement((volatile long*)&victimRef->refCount);
+        if (victimRef) _InterlockedIncrement((volatile long*)&victimRef->_refCount);
         evt.a = (char*)victimRef;
         evt.b = (char*)killerRef;
-        if (killerRef) _InterlockedIncrement((volatile long*)&killerRef->refCount);
+        if (killerRef) _InterlockedIncrement((volatile long*)&killerRef->_refCount);
         evt.b = (char*)killerRef;
         evt.flag = 0;
         BSTEventSource_Notify_bfdb0((char*)&src->faceGenGeomHandle, &evt);
@@ -986,8 +948,8 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
             BGSLocation_SetRefMetaDataFlag(self->formID, 0, true);
             BGSLocation* loc = self->editorLocation;
             if (loc && !loc->cleared) {
-                Struct_1406a9e50_g* g = (Struct_1406a9e50_g*)BGSDefaultObjectManager_func();
-                char* cur = ((BGSDefaultObjectManager*)g)->objectInit[34] ? (char*)((BGSDefaultObjectManager*)g)->objects[34] : nullptr;
+                BGSDefaultObjectManager* g = (BGSDefaultObjectManager*)BGSDefaultObjectManager_func();
+                char* cur = g->objectInit[34] ? (char*)g->objects[34] : nullptr;
                 if (TESObjectREFR_GetLocationRefType((char*)self) == cur) BGSLocation_CheckLocationCleared((char*)self->editorLocation, 0, true);
             }
         }

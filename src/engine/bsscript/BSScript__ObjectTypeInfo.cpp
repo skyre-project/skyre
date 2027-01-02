@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "array_element.h"
 #include "types/BSScript__ObjectTypeInfo.h"
+#include "engine_views.h"
 #include "types/BSScript__IFunction.h"
 #include "polymorphic_object.h"
 #include <stddef.h>
@@ -35,14 +36,6 @@ namespace {
 struct Struct_COLLECT_o_ {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
-};
-}
-
-namespace {
-// Struct_141493250_obj: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141493250_obj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -135,14 +128,6 @@ static_assert(sizeof(Struct_1414923a0_target) == 0x8, "Struct_1414923a0_target l
 }
 extern "C" long long BSScript_ObjectTypeInfo_FindLinkedStaticFunction(void* self, const char* name);  // 1414967d0
 namespace {
-// Struct_141492470_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141492470_newObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141492470_newObj) == 0x10, "Struct_141492470_newObj layout");
-}
-namespace {
 // Struct_141492470_handleKey: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141492470_handleKey {
     void* name;  // 00  src: GUESS (medium)
@@ -163,15 +148,6 @@ static_assert(sizeof(Struct_141492780_key) == 0x8, "Struct_141492780_key layout"
 }
 extern "C" long long BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction(void* self, const char* name);  // 141496580
 extern "C" void* BSScript_ObjectTypeInfo_BinarySearch(void* a1, void* a2, unsigned int a3, const char* a4);  // 141495500
-namespace {
-// Struct_1414928d0_prevRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414928d0_prevRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1414928d0_prevRef) == 0x10, "Struct_1414928d0_prevRef layout");
-}
 namespace {
 // Struct_1414928d0_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414928d0_handle {
@@ -391,7 +367,7 @@ unsigned long long BSScript__ObjectTypeInfo::ReleaseData(char keepLive /* src: G
                 do {
                     next = (U64*)*n;
                     U64 obj = n[1];
-                    if (obj && _InterlockedExchangeAdd((volatile long*)&((Struct_141493250_obj*)obj)->refCount[0], -1) == 1)
+                    if (obj && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)obj)->refCount)[0], -1) == 1)
                         ((PolymorphicObject*)obj)->DeletingDtor(1);
                     operator_delete_sized(n, 0x10);
                     n = next;
@@ -564,14 +540,14 @@ char BSScript__ObjectTypeInfo::GetStaticFunction(void* handleKey__p, void** outR
         void** entry = (void**)BSScript_ObjectTypeInfo_FindLinkedStaticFunction(self_, (const char*)handleKey->name);  // src: GUESS (medium)
         if (!entry)
             return 0;
-        Struct_141492470_newObj* newObj = (Struct_141492470_newObj*)*entry;  // src: GUESS (medium)
-        Struct_141492470_newObj* oldObj = (Struct_141492470_newObj*)*outRef;  // src: GUESS (medium)
+        CountedObject* newObj = (CountedObject*)*entry;  // src: GUESS (medium)
+        CountedObject* oldObj = (CountedObject*)*outRef;  // src: GUESS (medium)
         if (newObj != *outRef) {
             // Refcount swap: take a ref on the new object, drop the old one.
             if (newObj)
-                _InterlockedIncrement((volatile long*)newObj->refCount);
+                _InterlockedIncrement((volatile long*)&newObj->refCount);
             *outRef = newObj;
-            if (oldObj && _InterlockedExchangeAdd((volatile long*)oldObj->refCount, -1) == 1)
+            if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1) == 1)
                 ((PolymorphicObject*)oldObj)->DeletingDtor(1);
         }
         return 1;
@@ -666,7 +642,7 @@ __int64 BSScript__ObjectTypeInfo::GetStateFunction(void* key__p, void* handle__p
     Struct_1414928d0_handle* handle /* src: GUESS (low) */ = (Struct_1414928d0_handle*)handle__p;
     Struct_1414928d0_handle* outRef /* src: GUESS (medium) */ = (Struct_1414928d0_handle*)outRef__p;
     unsigned char result = 0;  // src: GUESS (low)
-    Struct_1414928d0_prevRef* prevRef = (Struct_1414928d0_prevRef*)outRef->ref;  // src: GUESS (medium)
+    CountedObject* prevRef = (CountedObject*)outRef->ref;  // src: GUESS (medium)
     char* found = 0;  // src: GUESS (medium)
     if (prevRef) {
         // drop the old reference held in *outRef before storing a new one

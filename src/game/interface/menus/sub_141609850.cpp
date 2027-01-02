@@ -1,6 +1,7 @@
 // name: UIMenu::CreateButtonWidget  // src: GUESS (confidence: medium) (allocates 0xE8 widget, sets rect and label, appends to child list and callback vector, called by Add)
 // sub_141609850: initializes UI rect/label child widget (0xE8), appends it to child list, and registers std::function callback
 #include "types/UI_Text2.h"
+#include "types/std__function.h"
 #include "types/Struct_141609050.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
@@ -25,15 +26,6 @@ struct Struct_141609850_owner {
     unsigned char callbacks[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141609850_owner) == 0x80, "Struct_141609850_owner layout");
-}
-
-namespace {
-// Struct_141609850_funcSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141609850_funcSlot {
-    unsigned char _pad_0[0x38];
-    void* impl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141609850_funcSlot) == 0x40, "Struct_141609850_funcSlot layout");
 }
 
 namespace {
@@ -214,7 +206,7 @@ extern "C" void sub_141609850(Struct_141609050* owner /* src: GUESS (medium) */,
         SetColorFromPackedARGB(owner, owner->normalBackgroundColor);
 
     Vec* funcVec /* src: GUESS (medium) */ = (Vec*)((Struct_141609850_owner*)owner)->callbacks;
-    Struct_141609850_funcSlot* funcSlot /* src: GUESS (medium) */ = (Struct_141609850_funcSlot*)funcVec->last;
+    std__function* funcSlot /* src: GUESS (medium) */ = (std__function*)funcVec->last;
     if (funcVec->end == (char*)funcSlot) {
         std_vector_function_Emplace_reallocate(funcVec, (char*)funcSlot, &callback);
     } else {

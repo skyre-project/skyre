@@ -2,6 +2,7 @@
 // Layout: types/BGSProcedureGuard.h
 #include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
+#include "types/BGSProcessParams.h"
 #include "types/PackageTarget.h"
 #include "ref_handle.h"
 #include "types/NiRefObject.h"
@@ -26,23 +27,6 @@ struct Struct_140473390_a1 {
     unsigned char _pad_0[0x8];
     void* execState;  // 08  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140473390_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140473390_arContext {
-    unsigned char _pad_0[0x34];
-    unsigned int processLevel;  // 34  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140473420_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140473420_found {
-    unsigned char _pad_0[0x40];
-    char* baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140473420_found) == 0x48, "Struct_140473420_found layout");
 }
 
 namespace {
@@ -170,7 +154,7 @@ void BGSProcedureGuard::Process(void** arContext /* name src: FO4_PDB */) {
         if (!(target && ((unsigned char (*)(void*))(*(IAIWorldLocation_vtbl**)target)->IsValid)(target)))
             return;
     }
-    if (((Struct_140473390_arContext*)(*arContext))->processLevel <= 1u)
+    if (((unsigned int)((BGSProcessParams*)(*arContext))->processLevel) <= 1u)
         BGSProcedureGuardExecState_ProcessHigh(this, arContext);
 }
 
@@ -192,7 +176,7 @@ bool BGSProcedureGuard::CheckGuardWarnTargets(Struct_140473420* arContext /* nam
     outPtr = 0;
     // Resolve the handle; the out pointer receives the referenced object (or null).
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &outPtr);
-    Struct_140473420_found* found = (Struct_140473420_found*)outPtr;  // src: GUESS (medium)
+    TESObjectREFR* found = (TESObjectREFR*)outPtr;  // src: GUESS (medium)
     RefRel g;
     g.p = (char*)found;
     bool result;  // src: GUESS (medium)
@@ -200,7 +184,7 @@ bool BGSProcedureGuard::CheckGuardWarnTargets(Struct_140473420* arContext /* nam
         if ((int)BGSListForm_GetItemIndex(arFormList, (char*)found) >= 0)
             result = true;
         else
-            result = (int)BGSListForm_GetItemIndex(arFormList, found->baseObject) >= 0;
+            result = (int)BGSListForm_GetItemIndex(arFormList, (char *)found->data.objectReference) >= 0;
     } else {
         TESForm* altRef = (TESForm*)((*(char* (**)(char*))(*(char**)cur + 0x40))(cur));  // src: GUESS (low)
         result = (int)BGSListForm_GetItemIndex(arFormList, (char*)altRef) >= 0;

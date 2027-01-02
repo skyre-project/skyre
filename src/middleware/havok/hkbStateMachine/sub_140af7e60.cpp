@@ -1,6 +1,7 @@
 // name: hkbStateMachine::setStateInternal  // src: LE_MAP (?setStateInternal@hkbStateMachine@@AAEXH_NABVhkbContext@@0@Z, matched by unique string "Ttchildenterevents")
 // sub_140af7e60 -- hkbStateMachine: switch to state `stateId`.
 #include "types/hkbStateMachine.h"
+#include "types/hkbStateMachine__StateInfo.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -28,14 +29,6 @@ namespace {
 struct Struct_void_r {
     unsigned char _pad_0[0xB8];
     void* unkB8;  // B8
-};
-}
-
-namespace {
-// Struct_140af7e60_idx: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140af7e60_idx {
-    unsigned char _pad_0[0x50];
-    char* transitions;  // 50  src: GUESS (medium)
 };
 }
 
@@ -105,8 +98,8 @@ __forceinline void walkChildren(char* sm, void** ctx) {
 
 extern "C" void sub_140af7e60(hkbStateMachine* self, unsigned int stateId, unsigned long long isReturnToPreviousState /* name src: FO4_PDB */, void** context /* name src: FO4_PDB */, bool isGlobalTransition /* name src: FO4_PDB */) {
     long long idx = hkbStateMachine_getStateIndex((char*)self, stateId, isReturnToPreviousState);
-    hkbStateMachine_reserveTransitionIntervals((char*)self, ((Struct_140af7e60_idx*)((((char**)self->states.data))[idx]))->transitions, (char*)&self->transitionFlags);
-    hkbStateMachine_initTransitionIntervals(self, ((Struct_140af7e60_idx*)((((char**)self->states.data))[idx]))->transitions, (unsigned char**)&self->transitionFlags);
+    hkbStateMachine_reserveTransitionIntervals((char*)self, (char *)((hkbStateMachine__StateInfo*)((((char**)self->states.data))[idx]))->transitions, (char*)&self->transitionFlags);
+    hkbStateMachine_initTransitionIntervals(self, (char *)((hkbStateMachine__StateInfo*)((((char**)self->states.data))[idx]))->transitions, (unsigned char**)&self->transitionFlags);
     if (self->wildcardTransitions) hkbStateMachine_initTransitionIntervals(self, (char*)self->wildcardTransitions, (unsigned char**)&self->wildcardTransitionFlags);
     if (self->isActive) {
         self->sendCurrentStateOnExit(context);

@@ -2,6 +2,7 @@
 // Layout: types/bhkConstraintChain.h
 #include "mem_context.h"
 #include "types/hkMemoryRouter.h"
+#include "types/hkpWorldObject.h"
 #include "types/hkpConstraintChainInstanceAction.h"
 #include "types/hkReferencedObject.h"
 #include "types/hkThreadMemory.h"
@@ -97,25 +98,6 @@ static_assert(sizeof(Struct_1410ecf30_srcOrDefault) == 0x8, "Struct_1410ecf30_sr
 
 // Opaque_1410ecf30_srcData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410ecf30_srcData;
-
-namespace {
-// Struct_1410ecf30_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410ecf30_block {
-    unsigned char _pad_0[0x8];
-    unsigned short memSize;  // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_1410ecf30_block) == 0x10, "Struct_1410ecf30_block layout");
-}
-
-namespace {
-// Struct_1410ed450_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410ed450_info {
-    unsigned char _pad_0[0x4C];
-    unsigned int collisionFilterInfo;  // 4C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410ed450_info) == 0x50, "Struct_1410ed450_info layout");
-}
 
 namespace {
 // Struct_1410ed450_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -326,8 +308,8 @@ __int64 bhkConstraintChain::BuildInstanceFromData(char* src /* src: GUESS (low) 
 
     hkMemoryRouter* tlsVal = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread Havok state
     hkThreadMemory* alloc = (hkThreadMemory*)tlsVal->heap;  // src: GUESS (medium) Havok TLS allocator [retyped alloc -> hkThreadMemory: GUESS (confidence: medium), read off the code]
-    Struct_1410ecf30_block* block = (Struct_1410ecf30_block*)alloc->blockAlloc(0x88);  // src: GUESS (medium)
-    block->memSize = 0x88;
+    hkpConstraintChainInstance* block = (hkpConstraintChainInstance*)alloc->blockAlloc(0x88);  // src: GUESS (medium)
+    block->memSizeAndFlags = 0x88;
 
     hkpConstraintChainInstance* clone = (hkpConstraintChainInstance*)hkpConstraintChainInstance_ctor((char*)block, (char*)srcData);  // src: GUESS (medium)
 
@@ -411,8 +393,8 @@ unsigned int bhkConstraintChain::ProcessEntities(char* world /* src: GUESS (low)
                     if (target) {
                         Struct_1410ed450_inner* inner = (Struct_1410ed450_inner*)target->havokBody;
                         if (!inner || !inner->world) {
-                            Struct_1410ed450_info* info = (Struct_1410ed450_info*)((char* (*)(char*))(*(const bhkConstraintChain_vtbl**)this)->GethkEntityA)((char*)this);
-                            unsigned int highBits = info->collisionFilterInfo & 0xFFFF0000u;
+                            hkpWorldObject* info = (hkpWorldObject*)((char* (*)(char*))(*(const bhkConstraintChain_vtbl**)this)->GethkEntityA)((char*)this);
+                            unsigned int highBits = info->collidable.broadPhaseHandle.collisionFilterInfo & 0xFFFF0000u;
                             unsigned int lowBits = item->lowBits;
                             *(unsigned int*)&item->lowBits = highBits | lowBits;
                         }

@@ -4,6 +4,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "engine_slots.h"
 #include "types/MemoryManager.h"
+#include "types/BSFixedString.h"
 #include "types/TESForm.h"
 #include "types/TESIdleForm.h"
 #include "types/NiTLargePrimitiveArray.h"
@@ -42,9 +43,6 @@ struct Opaque_1403b6ce0_copyMap;
 
 // Opaque_1403b6930_copySrc: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403b6930_copySrc;
-
-// Opaque_1403b6be0_r: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403b6be0_r;
 
 // Opaque_1403b6be0_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403b6be0_src;
@@ -309,7 +307,7 @@ void TESIdleForm::InitializeData() {
     this->data.flags = 0;
     this->parentIdle = nullptr;
     this->prevIdle = nullptr;
-    Opaque_1403b6be0_r* r = (Opaque_1403b6be0_r*)BSFixedString_ctor_b0f90((char**)&tmp, 0);  // src: GUESS (low) returned string handle
+    BSFixedString* r = (BSFixedString*)BSFixedString_ctor_b0f90((char**)&tmp, 0);  // src: GUESS (low) returned string handle
     BSFixedString_MoveAssign((char*)&this->animFileName, (char*)r);
     BSFixedString_Release((clib::BSFixedString*)&tmp);
     BSFixedString_ctor_b0f90((char**)&tmp, 0);

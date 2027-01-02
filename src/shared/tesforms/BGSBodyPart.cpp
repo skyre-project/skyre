@@ -1,6 +1,7 @@
 // BGSBodyPart: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSBodyPart.h
 #include "types/BGSBodyPart.h"
+#include "engine_views.h"
 #include "types/TESModel.h"
 #include "types/TESFile.h"
 #include <stdint.h>
@@ -32,13 +33,6 @@ struct Struct_14038a300_refs {
 };
 }
 
-namespace {
-// Struct_14038aca0_prevObj: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14038aca0_prevObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 namespace {
 // Struct_140389ed0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140389ed0_self_2 {
@@ -335,7 +329,7 @@ long long BGSBodyPart::QueueModels(BSAutoQueuedResourceCollection* request /* sr
                 if (obj)
                     _InterlockedIncrement((volatile long*)&obj->refCount);
                 request->queuedHandles = obj;
-                if (prevObj && _InterlockedExchangeAdd((volatile long*)&((Struct_14038aca0_prevObj*)prevObj)->refCount[0], -1) == 1)
+                if (prevObj && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)prevObj)->refCount)[0], -1) == 1)
                     ((PolymorphicObject*)prevObj)->DeletingDtor(1);
             }
         }

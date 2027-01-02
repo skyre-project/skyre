@@ -128,14 +128,6 @@ struct Struct_1406f72c0_e {
 };
 static_assert(sizeof(Struct_1406f72c0_e) == 0x18, "Struct_1406f72c0_e layout");
 }
-namespace {
-// Struct_1406f72c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406f72c0_node {
-    void* location;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406f72c0_node) == 0x10, "Struct_1406f72c0_node layout");
-}
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elem, unsigned flag);  // 140639f00
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(char* buf, char* form, unsigned long long r8);  // 140639b00
 extern "C" void BGSSaveGameBuffer_WriteVariableSizedInt(char* buf, unsigned long long v, unsigned long long off, void* a4);  // 140639de0
@@ -277,9 +269,9 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
     // BSSimpleList<TESForm*> at +0x70 {item, next}.
     unsigned count = 0;
     unsigned pos = buf->StartVariableSizedValue();
-    for (Struct_1406f72c0_node* node = (Struct_1406f72c0_node*)&((AIProcess*)self)->genericLocations.item; node; node = (Struct_1406f72c0_node*)node->next) {
-        if (node->location) {
-            F((char*)buf, (char*)node->location);
+    for (clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)&((AIProcess*)self)->genericLocations.item; node; node = node->next) {
+        if (node->item) {
+            F((char*)buf, (char*)node->item);
             ++count;
         }
     }

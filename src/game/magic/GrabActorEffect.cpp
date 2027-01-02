@@ -1,6 +1,7 @@
 // GrabActorEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GrabActorEffect.h
 #include "types/Effect.h"
+#include "types/BSHandleRefObject.h"
 #include "types/NiNode.h"
 #include "types/PlayerCharacter.h"
 #include "types/GrabActorEffect.h"
@@ -18,16 +19,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/DetectLifeEffect.h"
-
-namespace {
-// Struct_1405c6f60_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405c6f60_refObj {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405c6f60_refObj) == 0x2C, "Struct_1405c6f60_refObj layout");
-}
 
 // Opaque_1405c6f60_chainObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405c6f60_chainObj;
@@ -152,7 +143,7 @@ long long GrabActorEffect::Start_1405c6f60() {
     unsigned casterHandle = this->caster;  // src: GUESS (medium)
     char* ownerObj = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&casterHandle, &ownerObj);
-    Struct_1405c6f60_refObj* refObj = (Struct_1405c6f60_refObj*)ownerObj;  // src: GUESS (medium)
+    TESObjectREFR* refObj = (TESObjectREFR*)ownerObj;  // src: GUESS (medium)
     s64 result;  // src: GUESS (low)
     if (refObj && (*(void* (**)(void*, unsigned))(*(char**)refObj + 0x2e0))(refObj, this->castingSource) != 0 && 0) {
     }
@@ -194,10 +185,10 @@ long long GrabActorEffect::Start_1405c6f60() {
         result = 0;
     }
     if (refObj) {
-        unsigned newRefCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) - 1;  // src: GUESS (medium)
+        unsigned newRefCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) - 1;  // src: GUESS (medium)
         result = newRefCount;
         if ((newRefCount & 0x3ff) == 0) {
-            char* ownerRef = (char*)&refObj->handleRefObject;  // src: GUESS (medium)
+            char* ownerRef = (char*)&static_cast<BSHandleRefObject&>(*refObj);  // src: GUESS (medium)
             return ((long long (*)(void*))(*(const NiRefObject_vtbl**)ownerRef)->DeleteThis)(ownerRef);
         }
     }

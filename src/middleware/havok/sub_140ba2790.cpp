@@ -2,6 +2,8 @@
 // sub_140ba2790: angular spring/damper between two rigid bodies: measures the rotation error of body A against body B
 // (with the wanted relative rotation) and the angular velocity difference, and applies opposite angular impulses to both.
 #include "types/hkpAngularDashpotAction.h"
+#include "polymorphic_object.h"
+#include "types/hkpEntity.h"
 #include <cstddef>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
@@ -22,23 +24,8 @@ static_assert(offsetof(Struct_140ba2790_action, strength) == 0x50, "strength off
 static_assert(offsetof(Struct_140ba2790_action, damping) == 0x54, "damping offset");
 
 // the motion object embedded in an hkpEntity; src: SHAPE
-struct Struct_140ba2790_motion {
-    void** vtbl;  // 00
-};
 
 // hkpEntity as this function reads it; src: SHAPE
-struct Struct_140ba2790_entity {
-    unsigned char _pad_0[0x150];
-    Struct_140ba2790_motion motion;  // 150  // src: GUESS (confidence: high) (hkpEntity::m_motion)
-    unsigned char _pad_158[0x88];
-    float rotation[4];  // 1E0  // src: GUESS (confidence: high) (motion state rotation quaternion)
-    unsigned char _pad_1f0[0x50];
-    float angularVelocity[4];  // 240  // src: GUESS (confidence: high) (hkpMotion::m_angularVelocity)
-};
-static_assert(sizeof(Struct_140ba2790_entity) == 0x250, "Struct_140ba2790_entity layout");
-static_assert(offsetof(Struct_140ba2790_entity, motion) == 0x150, "motion offset");
-static_assert(offsetof(Struct_140ba2790_entity, rotation) == 0x1E0, "rotation offset");
-static_assert(offsetof(Struct_140ba2790_entity, angularVelocity) == 0x240, "angularVelocity offset");
 
 // hkStepInfo; src: SHAPE
 struct Struct_140ba2790_stepInfo {
@@ -78,26 +65,26 @@ __forceinline __m128 QuatMul(__m128 p, __m128 q) {
     return _mm_shuffle_ps(vec, _mm_unpackhi_ps(vec, scalar), _MM_SHUFFLE(3, 0, 1, 0));
 }
 
-__forceinline void ApplyAngularImpulse(Struct_140ba2790_entity* entity, __m128* impulse) {
+__forceinline void ApplyAngularImpulse(hkpEntity* entity, __m128* impulse) {
     hkpEntity_Activate((char*)entity);
-    Struct_140ba2790_motion* motion = &entity->motion;
-    ((void (*)(Struct_140ba2790_motion*, __m128*))motion->vtbl[0xA8 / 8])(motion, impulse);
+    PolymorphicObject* motion = (PolymorphicObject*)&entity->motion;
+    ((void (*)(PolymorphicObject*, __m128*))(*(void ***)motion)[0xA8 / 8])(motion, impulse);
 }
 
 }  // namespace
 
 extern "C" void sub_140ba2790(hkpAngularDashpotAction* self /* src: GUESS (high) */,
                               Struct_140ba2790_stepInfo* stepInfo /* src: GUESS (high) */) {
-    Struct_140ba2790_entity* bodyA = (Struct_140ba2790_entity*)(char*)self->entityA;
-    Struct_140ba2790_entity* bodyB = (Struct_140ba2790_entity*)(char*)self->entityB;
+    hkpEntity* bodyA = self->entityA;
+    hkpEntity* bodyB = self->entityB;
 
     // inverse of (rotation of B * wanted relative rotation), then the error rotation of A against it
-    __m128 target = QuatMul(_mm_load_ps(bodyB->rotation), _mm_load_ps(((float*)&self->rotation)));
+    __m128 target = QuatMul(_mm_load_ps((float*)&bodyB->motion.motionState.sweptTransform.rotation1), _mm_load_ps(((float*)&self->rotation)));
     __m128 targetInverse = _mm_xor_ps(target, _mm_load_ps((const float*)kMask_SSS0));
-    __m128 error = QuatMul(_mm_load_ps(bodyA->rotation), targetInverse);
+    __m128 error = QuatMul(_mm_load_ps((float*)&bodyA->motion.motionState.sweptTransform.rotation1), targetInverse);
 
     float scale = stepInfo->deltaTime * kFloat_200;
-    __m128 velocityDiff = _mm_sub_ps(_mm_load_ps(bodyA->angularVelocity), _mm_load_ps(bodyB->angularVelocity));
+    __m128 velocityDiff = _mm_sub_ps(_mm_load_ps((float*)&bodyA->motion.angularVelocity), _mm_load_ps((float*)&bodyB->motion.angularVelocity));
 
     __m128 absMask = _mm_load_ss((const float*)&kMask_AllA);
     __m128 cosHalf = _mm_and_ps(SplatW(error), absMask);

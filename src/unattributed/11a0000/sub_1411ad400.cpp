@@ -1,20 +1,5 @@
 #include "types/png_struct.h"
 
-namespace {
-// Struct_1411ad400_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411ad400_self {
-    unsigned char _pad_0[0x158];
-    unsigned char zstream[0x18];         // 158  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int pendingStart;                // 170  src: GUESS (low)
-    unsigned char _pad_174[0x2C];
-    int unk1A0;  // 1A0
-    unsigned char _pad_1A4[0xC];
-    void* zBuffer;                       // 1B0  src: GUESS (medium)
-    long long count;                   // 1B8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1411ad400_self) == 0x1C0, "Struct_1411ad400_self layout");
-}
-
 // Opaque_1411ad400_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411ad400_entry;
 // name: ReleaseSlotsAndPendingRange  // src: GUESS (confidence: low) (frees slot array entries and a pending range at self+0x1B0, then resets self+0x1A0; looks like a cle)
@@ -38,7 +23,7 @@ extern "C" void png_write_data_a1850(char* self, void* p, long long n);  // 1411
 extern "C" void png_free(void* self, void* p);  // 1411a6ee0
 extern "C" void deflateReset(char* self);  // 140a99960
 
-extern "C" void sub_1411ad400(Struct_1411ad400_self* self /* src: GUESS (medium) */, Struct_1411ad400_slots* slots /* src: GUESS (low) */) {
+extern "C" void sub_1411ad400(png_struct* self /* src: GUESS (medium) */, Struct_1411ad400_slots* slots /* src: GUESS (low) */) {
     if (slots->input) {
         if (self) {
             int n = slots->inputLength;  // src: GUESS (low)
@@ -55,8 +40,8 @@ extern "C" void sub_1411ad400(Struct_1411ad400_self* self /* src: GUESS (medium)
             do {
                 char* slotArr = (char*)slots->slotArr;  // src: GUESS (medium)
                 Opaque_1411ad400_entry* entry = (Opaque_1411ad400_entry*)*(void**)(slotArr + byteOff);  // src: GUESS (medium)
-                if (entry && self->count) {
-                    long long count = self->count;  // src: GUESS (medium)
+                if (entry && self->zbuf_size) {
+                    long long count = self->zbuf_size;  // src: GUESS (medium)
                     ((void (*)(char*, void*, long long))(void*)png_calculate_crc)((char*)self, entry, count);
                     png_write_data_a1850((char*)self, entry, count);
                 }
@@ -69,14 +54,14 @@ extern "C" void sub_1411ad400(Struct_1411ad400_self* self /* src: GUESS (medium)
         if (slots->chunkCapacity)
             png_free(self, slots->slotArr);
         slots->slotArr = 0;
-        unsigned int pendingStart = self->pendingStart;  // src: GUESS (low)
-        if (pendingStart < *(unsigned int*)&self->count && self->zBuffer &&
-            (self->count - (long long)pendingStart) != 0) {
-            long long count = self->count - (long long)pendingStart;  // src: GUESS (low)
-            ((void (*)(char*, void*, long long))(void*)png_calculate_crc)((char*)self, self->zBuffer, count);
-            png_write_data_a1850((char*)self, self->zBuffer, count);
+        unsigned int pendingStart = self->zstream.avail_out;  // src: GUESS (low)
+        if (pendingStart < *(unsigned int*)&self->zbuf_size && self->zbuf &&
+            ((long long)self->zbuf_size - (long long)pendingStart) != 0) {
+            long long count = (long long)self->zbuf_size - (long long)pendingStart;  // src: GUESS (low)
+            ((void (*)(char*, void*, long long))(void*)png_calculate_crc)((char*)self, (void *)self->zbuf, count);
+            png_write_data_a1850((char*)self, self->zbuf, count);
         }
         deflateReset((char*)&self->zstream);
-        self->unk1A0 = 0;
+        self->zstream.data_type = 0;
     }
 }

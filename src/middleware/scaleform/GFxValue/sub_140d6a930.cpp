@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Init object vtables, then for each (name, flags) table entry: intern name via pool, invoke virtual lookup, release.
 #include "types/GASArrayCtorFunction.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASStringNode.h"
 #include <stddef.h>
 #include "types/GASCFunctionObject.h"
 #include "global_names.h"
@@ -33,15 +35,6 @@ static_assert(sizeof(Struct_140d6a930_unk20) == 0x58, "Struct_140d6a930_unk20 la
 }
 
 namespace {
-// Struct_140d6a930_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d6a930_v15 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d6a930_v15) == 0x14, "Struct_140d6a930_v15 layout");
-}
-
-namespace {
 // Struct_140d6a930_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d6a930_e {
     unsigned char _pad_0[0x8];
@@ -49,15 +42,6 @@ struct Struct_140d6a930_e {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d6a930_e) == 0x10, "Struct_140d6a930_e layout");
-}
-
-namespace {
-// Struct_140d6a930_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d6a930_v8 {
-    unsigned char _pad_0[0x4F8];
-    void* stringManager;  // 4F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d6a930_v8) == 0x500, "Struct_140d6a930_v8 layout");
 }
 
 struct Obj;
@@ -86,18 +70,18 @@ extern "C" unsigned long long* sub_140d6a930(GASArrayCtorFunction* self, long lo
             v12_ff_t& propertyBuffer = *reinterpret_cast<v12_ff_t*>(v12_ff + 0x0);
             Struct_140d6a930_e* e = (Struct_140d6a930_e*)&((Struct_140d6a930_DAT_141a2c480_el*)GASArray_SortFlagTable)[i];
             ((Struct_140d6a930_v12*)propertyBuffer)->flagValue = e->flagValue;
-            Struct_140d6a930_v8* globalContext = (Struct_140d6a930_v8*)*(char**)stringContext;
+            GASGlobalContext* globalContext = (GASGlobalContext*)*(char**)stringContext;
             char propertyFlags = 3;
             propertyBuffer[0] = 4;
             size_t n = -1;
             do {
                 ++n;
             } while (flagName[n]);
-            Struct_140d6a930_v15* constStringNode = (Struct_140d6a930_v15*)GASStringManager_CreateConstStringNode((char*)globalContext->stringManager, flagName, n, 0);
-            ++constStringNode->refCount;
+            GASStringNode* constStringNode = (GASStringNode*)GASStringManager_CreateConstStringNode((char*)globalContext->StringManager, flagName, n, 0);
+            ++constStringNode->RefCount;
             (*(unsigned char (**)(char*, long long*, long long*, char*, unsigned char*))((Struct_140d6a930_unk20*)self->objectInterface)->unk50)(
                 (char*)&self->objectInterface, stringContext, (long long*)&constStringNode, (char*)propertyBuffer, (unsigned char*)&propertyFlags);
-            if (--constStringNode->refCount == 0)
+            if (--constStringNode->RefCount == 0)
                 GASStringNode_ReleaseNode((Obj*)constStringNode);
             GASValue_dtor((char*)propertyBuffer);
             ++i;

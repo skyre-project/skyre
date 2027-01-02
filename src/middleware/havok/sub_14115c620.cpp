@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <xmmintrin.h>
 #include "global_names.h"
+#include "types/hkpWorldRayCastCommand.h"
 
 namespace {
 // one ray of the bundle command, 0x30 bytes; src: SHAPE (hkpWorldRayCastInput-like: from, to, flag, filter info)
@@ -33,22 +34,6 @@ static_assert(offsetof(Struct_14115c620_bundle, results) == 0xC8, "results");
 static_assert(offsetof(Struct_14115c620_bundle, numResultsOut) == 0xF0, "numResultsOut");
 
 // one single-ray command built on the stack, 0x50 bytes; src: SHAPE (hkpWorldRayCastCommand-like)
-struct Struct_14115c620_command {
-    __m128 from;                                // 00
-    __m128 to;                                  // 10
-    unsigned char enableShapeCollectionFilter;  // 20
-    unsigned char _pad_21[0x3];
-    unsigned int filterInfo;            // 24
-    unsigned long long userData;           // 28  src: GUESS (low)
-    void* results;                      // 30  // src: GUESS (confidence: medium)
-    int resultsCapacity;                // 38  // src: GUESS (confidence: medium) (always 1)
-    int numResultsOut;                  // 3C  // src: GUESS (confidence: medium) (read back into the bundle)
-    unsigned char useCollector;         // 40  // src: GUESS (confidence: low)
-    unsigned char stopAfterFirstHit;    // 41  // src: GUESS (confidence: low)
-    unsigned char _pad_42[0xE];
-};
-static_assert(sizeof(Struct_14115c620_command) == 0x50, "Struct_14115c620_command layout");
-static_assert(offsetof(Struct_14115c620_command, numResultsOut) == 0x3C, "numResultsOut");
 
 // hkCpuWorldRayCastCollector on the stack, 0xA0 bytes, four base vtables; src: SHAPE
 struct Struct_14115c620_collector {
@@ -120,12 +105,12 @@ extern "C" void sub_14115c620(Struct_14115c620_tree* tree /* src: GUESS (high) *
     sub_1411387a0(&rays, &bundle->rays[0].from, &bundle->rays[0].to, &bundle->rays[1].from, &bundle->rays[1].to,
                   &bundle->rays[2].from, &bundle->rays[2].to, &bundle->rays[3].from, &bundle->rays[3].to, 0xF);
 
-    Struct_14115c620_command commands[4];
+    hkpWorldRayCastCommand commands[4];
     for (int i = 0; i < 4; ++i) {
-        commands[i].enableShapeCollectionFilter = 0;
-        commands[i].filterInfo = 0;
-        commands[i].useCollector = 0;
-        commands[i].stopAfterFirstHit = 0;
+        (*(unsigned char*)&commands[i].rayInput.enableShapeCollectionFilter) = 0;
+        commands[i].rayInput.filterInfo = 0;
+        (*(unsigned char*)&commands[i].useCollector) = 0;
+        (*(unsigned char*)&commands[i].stopAfterFirstHit) = 0;
     }
 
     Struct_14115c620_collector collectors[4];
@@ -144,16 +129,16 @@ extern "C" void sub_14115c620(Struct_14115c620_tree* tree /* src: GUESS (high) *
     void* castCollectors[4];
     for (int i = 0; i < 4; ++i) {
         const Struct_14115c620_rayInput& ray = bundle->rays[i];
-        Struct_14115c620_command& command = commands[i];
+        hkpWorldRayCastCommand& command = commands[i];
         Struct_14115c620_collector& collector = collectors[i];
-        command.from = ray.from;
-        command.to = ray.to;
-        command.enableShapeCollectionFilter = ray.enableShapeCollectionFilter;
-        command.filterInfo = ray.filterInfo;
-        command.results = bundle->results[i];
+        (*(__m128*)&command.rayInput.from) = ray.from;
+        (*(__m128*)&command.rayInput.to) = ray.to;
+        (*(unsigned char*)&command.rayInput.enableShapeCollectionFilter) = ray.enableShapeCollectionFilter;
+        command.rayInput.filterInfo = ray.filterInfo;
+        (*(void **)&command.results) = bundle->results[i];
         command.resultsCapacity = 1;
         command.numResultsOut = 0;
-        command.stopAfterFirstHit = bundle->stopAfterFirstHit;
+        (*(unsigned char*)&command.stopAfterFirstHit) = bundle->stopAfterFirstHit;
         collector.filter = filter;
         collector.command38 = &command;
         collector.command30 = &command;

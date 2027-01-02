@@ -1,17 +1,9 @@
 // name: BSTArray<NiPointer<CombatThreat>,BSScrapArrayAllocator>::Insert  // src: FO4_PDB (?Insert@?$BSTArray@V?$NiPointer@VCombatThreat@@@@VBSScrapArrayAllocator@@@@QEAA_NIAEBV?$NiPointer@VCombatThreat@@@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 13.3, 5.6 above the next one)
 // sub_140865d60: BSTArray<T*> index store with refcount bump after scrap-array reserve
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140865d60_item: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140865d60_item {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140865d60_item) == 0x10, "Struct_140865d60_item layout");
-}
 
 namespace {
 // Struct_140865d60_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -44,7 +36,7 @@ extern "C" bool sub_140865d60(clib::BSScrapArray<void>* self /* src: GUESS (medi
         slot->item = src->item;
         Opaque_140865d60_item* item = (Opaque_140865d60_item*)src->item;  // src: GUESS (medium)
         if (item)
-            _InterlockedIncrement((volatile long*)((Struct_140865d60_item*)item)->refCount);  // refcount bump
+            _InterlockedIncrement((volatile long*)&((CountedObject*)item)->refCount);  // refcount bump
         slot->item = item;
     }
     return ok;  // src: GUESS (low)

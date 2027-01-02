@@ -24,16 +24,6 @@ struct Struct_14021ce30_ret {
 }
 
 namespace {
-// Struct_14021ce30_ctl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14021ce30_ctl {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14021ce30_ctl) == 0x10, "Struct_14021ce30_ctl layout");
-}
-
-namespace {
 // Struct_14021ce30_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021ce30_rtti {
     unsigned char _pad_0[0x8];
@@ -177,9 +167,9 @@ NiNode* BipedAnim::ApplySkinnedObjects(NiNode* scene /* src: GUESS (high) */, in
         result = (NiNode*)(char*)clone;
     }
     if (handle) {
-        Struct_14021ce30_ctl* ctl = (Struct_14021ce30_ctl*)(handle + 0x20);  // src: GUESS (medium) (handle control block)
-        if (((_InterlockedExchangeAdd((volatile long*)&ctl->refCount, -1) - 1) & 0x3ff) == 0)
-            ((NiRefObject*)ctl)->DeleteThis();  // class: GUESS (confidence: medium) (read, not recorded)
+        NiRefObject* ctl = (NiRefObject*)(handle + 0x20);  // src: GUESS (medium) (handle control block)
+        if (((_InterlockedExchangeAdd((volatile long*)&ctl->_refCount, -1) - 1) & 0x3ff) == 0)
+            ctl->DeleteThis();  // class: GUESS (confidence: medium) (read, not recorded)
     }
     return result;
 }

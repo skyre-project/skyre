@@ -1,6 +1,7 @@
 // name: ApplyShaderFlagToEntries  // src: GUESS (confidence: low) (locks table, iterates entries, passes flag byte to BSShaderProperty::SetFlags bit 0x37)
 // sub_140511fd0: table visitor toggling bit 0x37 on entry objects
 #include "types/BSResourceEntry.h"
+#include "types/BSGeometry.h"
 #include "types/BSShaderProperty.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -45,10 +46,6 @@ static_assert(sizeof(Struct_140511fd0_entry) == 0x10, "Struct_140511fd0_entry la
 }
 
 namespace {
-struct Struct_140511fd0_inner;
-}
-
-namespace {
 // Struct_140511fd0_flagSrc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140511fd0_flagSrc {
     void* enableFlag;  // 00  src: GUESS (medium)
@@ -57,19 +54,10 @@ static_assert(sizeof(Struct_140511fd0_flagSrc) == 0x8, "Struct_140511fd0_flagSrc
 }
 
 namespace {
-// Struct_140511fd0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140511fd0_inner {
-    unsigned char _pad_0[0x128];
-    void* shaderProperty;  // 128  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140511fd0_inner) == 0x130, "Struct_140511fd0_inner layout");
-}
-
-namespace {
 // Struct_140511fd0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140511fd0_subObj {
     unsigned char _pad_0[0x8];
-    Struct_140511fd0_inner* geometry;  // 08  src: GUESS (low)
+    BSGeometry* geometry;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140511fd0_subObj) == 0x10, "Struct_140511fd0_subObj layout");
 }
@@ -142,7 +130,7 @@ extern "C" void sub_140511fd0(Struct_140511fd0_table* table /* src: GUESS (mediu
                     char* flag = (char*)flagSrc->enableFlag;  // src: GUESS (medium)
                     Struct_140511fd0_subObj* subObj = ((Struct_140511fd0_p*)ref.p)->modelData;  // src: GUESS (medium)
                     if (subObj) {
-                        Struct_140511fd0_inner* inner = subObj->geometry;  // src: GUESS (medium)
+                        BSGeometry* inner = subObj->geometry;  // src: GUESS (medium)
                         BSShaderProperty* target = (BSShaderProperty*)inner->shaderProperty;  // src: GUESS (medium)
                         if (target) {
                             target->SetFlags(0x37, *flag);

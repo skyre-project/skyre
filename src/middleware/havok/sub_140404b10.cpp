@@ -31,15 +31,6 @@ struct Struct_140404b10_data {
 }
 
 namespace {
-// Struct_140404b10_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140404b10_first {
-    unsigned char _pad_0[0x130];
-    void* simulationIsland;  // 130  src: GUESS (low) (field of hkpRigidBody)
-};
-static_assert(sizeof(Struct_140404b10_first) == 0x138, "Struct_140404b10_first layout");
-}
-
-namespace {
 struct Lifo {
     void* pad0[2];
     int32_t slabSize;
@@ -145,10 +136,10 @@ extern "C" void sub_140404b10(void* node /* src: GUESS (medium) */) {
             count = arr.m_size;
             data = arr.m_data;
             for (int32_t i = 1; i < count; ++i) {
-                Struct_140404b10_first* first = (Struct_140404b10_first*)data[0];
+                hkpRigidBody* first = (hkpRigidBody*)data[0];
                 hkpRigidBody* cur = (hkpRigidBody*)data[i];
                 if (world == (char*)cur->world &&
-                    first->simulationIsland != (void*)cur->simulationIsland) {
+                    (void *)first->simulationIsland != (void*)cur->simulationIsland) {
                     hkpWorldOperationUtil_mergeIslands(world, (char*)first, (char*)cur);
                     count = arr.m_size;
                     data = arr.m_data;

@@ -321,28 +321,10 @@ struct Struct_1405e8e30_res {
 };
 static_assert(sizeof(Struct_1405e8e30_res) == 0x20, "Struct_1405e8e30_res layout");
 }
-namespace {
-// Struct_1405e8e30_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405e8e30_form {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e8e30_form) == 0x18, "Struct_1405e8e30_form layout");
-}
 // Opaque_1405e8e30_dummyOut: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405e8e30_dummyOut;
 // Opaque_1405e8e30_table: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405e8e30_table;
-namespace {
-// Struct_1405e8e30_listPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405e8e30_listPtr {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1405e8e30_listPtr) == 0x18, "Struct_1405e8e30_listPtr layout");
-}
 namespace {
 // Struct_1405e8e30_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405e8e30_item {
@@ -664,7 +646,7 @@ void TESAudio::UpdateRegionSounds() {
     if (GetGlobal_cd650() != 0)
         return;
 
-    Struct_1405e8e30_listPtr* listPtr = (Struct_1405e8e30_listPtr*)&((PlayerRegionState*)PlayerRegionState_pInstance)->regionSounds.data;
+    clib::BSTArray<void>* listPtr = (clib::BSTArray<void>*)&((PlayerRegionState*)PlayerRegionState_pInstance)->regionSounds.data;
     SoundHandle* foundVal = nullptr;
 
     BGSAcousticSpace* weather = (BGSAcousticSpace*)pCurrentSpace;
@@ -699,15 +681,15 @@ void TESAudio::UpdateRegionSounds() {
         if (obj38) {
             TESRegionData* res = TESRegionDataList_Find(obj38->dataList, 7);
             if (res) {
-                listPtr = (Struct_1405e8e30_listPtr*)((Struct_1405e8e30_res*)res)->soundList;
+                listPtr = (clib::BSTArray<void>*)((Struct_1405e8e30_res*)res)->soundList;
             }
         }
     }
 
     int diff = GetTickCount() - (DWORD)iLastRegionUpdate;
     unsigned int absDiff = (diff ^ (diff >> 31)) - (diff >> 31);
-    if (absDiff <= 0x1F4 || listPtr->count == 0) {
-        if (!listPtr || listPtr->count == 0) {
+    if (absDiff <= 0x1F4 || listPtr->size == 0) {
+        if (!listPtr || listPtr->size == 0) {
             unsigned int cap = (*(unsigned int*)&g_TESAudio_int);
             if (cap != (*(unsigned int*)&g_TESAudio_count)) {
                 Opaque_1405e8e30_table* table = (Opaque_1405e8e30_table*)(*(char**)&g_TESAudio_qword);
@@ -747,7 +729,7 @@ void TESAudio::UpdateRegionSounds() {
     unsigned int countLeft = uRegionSoundsAllowedPerUpdate_Audio;
     // Sky pointer as stored at TES::sky (+0x100); read as a raw byte pointer for the offset accesses below.
     Sky* sky = g_tes->sky;
-    char** it = (char**)listPtr->entries;
+    char** it = (char**)listPtr->data;
 
     float signMask = *(float*)kMask_AllS_copy3;
     float one = kFloat_1_copy10;
@@ -755,13 +737,13 @@ void TESAudio::UpdateRegionSounds() {
     float invMax = kFloat_2p328306em10;
 
     while (true) {
-        unsigned int count = listPtr->count;
-        char** end = count ? ((char**)listPtr->entries + count) : nullptr;
+        unsigned int count = listPtr->size;
+        char** end = count ? ((char**)listPtr->data + count) : nullptr;
         if (it == end)
             break;
 
         Struct_1405e8e30_item* item = (Struct_1405e8e30_item*)*it;
-        Struct_1405e8e30_form* form = (Struct_1405e8e30_form*)(item ? (char*)item->sound : nullptr);
+        TESForm* form = (TESForm*)(item ? (char*)item->sound : nullptr);
         if (form) {
             BSISoundDescriptor* vobj = (BSISoundDescriptor*)((Struct_1405e8e30_form_2*)form)->descriptor;
             bool active = vobj->DoAudibilityTest(fRegionRandomSoundPlacementBase_Audio);

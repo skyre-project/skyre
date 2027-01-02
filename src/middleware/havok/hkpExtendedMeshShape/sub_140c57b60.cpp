@@ -8,6 +8,7 @@
 #include "havok_simd.h"
 #include "havok_shapes.h"
 #include "types/hkpExtendedMeshShape.h"
+#include "types/hkpConvexTranslateShape.h"
 #include "types/hkpExtendedMeshShape__ShapesSubpart.h"
 #include "types/hkpExtendedMeshShape__TrianglesSubpart.h"
 #include "types/hkpConvexShape.h"
@@ -45,14 +46,6 @@ struct Struct_140c57b60_triangle {  // hkpTriangleShape as getChildShape builds 
 };
 static_assert(sizeof(Struct_140c57b60_triangle) == 0x70, "Struct_140c57b60_triangle layout");
 
-struct Struct_140c57b60_translate {  // hkpConvexTranslateShape, after its base constructor  src: HAVOK_SDK (names only)
-    const void* vtbl;  // 00
-    unsigned char _pad_8[0x30];
-    int childShapeSize;  // 38
-    unsigned char _pad_3C[0x4];
-    __m128 translation;  // 40
-};
-static_assert(sizeof(Struct_140c57b60_translate) == 0x50, "Struct_140c57b60_translate layout");
 
 typedef Struct_140c57b60_triangle Triangle;
 
@@ -150,9 +143,9 @@ extern "C" const hkpShape* sub_140c57b60(const hkpShapeContainer* self /* src: H
         if (!buffer)
             return nullptr;
         hkpConvexTransformShapeBase_ctor(buffer, kConvexTranslateType, child->radius, child, 0);
-        Struct_140c57b60_translate* translate = (Struct_140c57b60_translate*)buffer;
-        translate->vtbl = vtbl_1419e9fa8;
-        translate->translation = _mm_and_ps(Vec(subpart.translation), _mm_castsi128_ps(_mm_setr_epi32(-1, -1, -1, 0)));
+        hkpConvexTranslateShape* translate = (hkpConvexTranslateShape*)buffer;
+        (*(const void **)translate) = vtbl_1419e9fa8;
+        (*(__m128*)&translate->translation) = _mm_and_ps(Vec(subpart.translation), _mm_castsi128_ps(_mm_setr_epi32(-1, -1, -1, 0)));
         translate->childShapeSize = 0;
         return (const hkpShape*)buffer;
     }

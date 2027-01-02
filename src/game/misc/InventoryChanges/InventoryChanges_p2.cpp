@@ -146,30 +146,12 @@ static_assert(sizeof(Struct_14022da70_newRec_n) == 0x14, "Struct_14022da70_newRe
 }
 
 namespace {
-// Struct_14022da70_result: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14022da70_result {
-    unsigned char _pad_0[0x28];
-    unsigned int handleRefCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14022da70_result) == 0x2C, "Struct_14022da70_result layout");
-}
-
-namespace {
 // Struct_140238940_gnode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140238940_gnode {
     unsigned char _pad_0[0x8];
     unsigned char baseForm[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140238940_gnode) == 0x10, "Struct_140238940_gnode layout");
-}
-
-namespace {
-// Struct_140238940_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140238940_form {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140238940_form) == 0x1B, "Struct_140238940_form layout");
 }
 
 // Opaque_14022da70_dropLoc: an object the code only passes on; src: SHAPE (class not known)
@@ -628,27 +610,11 @@ struct EquipArgs {  // the 0x28-byte parameter block retail builds on the stack
 };
 }
 namespace {
-// Struct_1402343b0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402343b0_p {
-    unsigned char _pad_0[0x14];
-    int formID;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402343b0_p) == 0x18, "Struct_1402343b0_p layout");
-}
-namespace {
-// Struct_1402343b0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402343b0_record {
-    unsigned char _pad_0[0x14];
-    int formID;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402343b0_record) == 0x18, "Struct_1402343b0_record layout");
-}
-namespace {
 // Struct_1402343b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402343b0_entry {
     int count;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    Struct_1402343b0_record* form;  // 08  src: GUESS (medium)
+    TESForm* form;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402343b0_entry) == 0x10, "Struct_1402343b0_entry layout");
 }
@@ -733,22 +699,6 @@ __forceinline Record* findRecord(Node* node /* src: GUESS (medium) */, void* for
     }
     return node ? (Record*)node->item : nullptr;
 }
-}
-namespace {
-// Struct_140236bb0_headObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140236bb0_headObj {
-    unsigned char _pad_0[0x19D];
-    char animationType;  // 19D  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140236bb0_headObj) == 0x19E, "Struct_140236bb0_headObj layout");
-}
-namespace {
-// Struct_140236bb0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140236bb0_unk00 {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140236bb0_unk00) == 0x1B, "Struct_140236bb0_unk00 layout");
 }
 namespace {
 // Struct_140236bb0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1215,7 +1165,7 @@ unsigned* InventoryChanges::RemoveItem(unsigned* outHandle, char* ref, char* ite
                                 RefRelease(old);
                         }
                         valid = (slot->flags & 0x4000000) && (slot->flags & 0x3F00000) == age &&
-                                (((Struct_14022da70_result*)result)->handleRefCount >> 11) == index;
+                                (((TESObjectREFR*)result)->_refCount >> 11) == index;
                     }
                     if (!valid && result) {
                         char* old = result;
@@ -1586,7 +1536,7 @@ Finish:
     }
 
 ReturnCreated:
-    if (!result || (((Struct_14022da70_result*)result)->handleRefCount & 0x3FF) != 0)
+    if (!result || (((TESObjectREFR*)result)->_refCount & 0x3FF) != 0)
         CreateRefHandle(outHandle, result);
     else
         *outHandle = BSUntypedPointerHandle_16_10_hNull;
@@ -1655,7 +1605,7 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
             if (found) goto done;
             ll gnode = ((ll*)arr.data)[groupIndex];
             ll form = *(ll*)((Struct_140238940_gnode*)gnode)->baseForm;
-            ll grp = (((Struct_140238940_form*)form)->formType == 0x35) ? form : 0;
+            ll grp = (((TESForm*)form)->formType == 0x35) ? form : 0;
             if (!grp) {
                 // find form in the flat list
                 ll* match = 0;
@@ -2064,7 +2014,7 @@ bool InventoryChanges::HasObjectId(int id /* src: GUESS (medium) */) {
     if (entryCount) {
         do {
             Struct_1402343b0_entry* entry = (Struct_1402343b0_entry*)entries[idx];  // src: GUESS (medium)
-            Struct_1402343b0_record* record = entry->form;  // src: GUESS (medium)
+            TESForm* record = entry->form;  // src: GUESS (medium)
             if (record && record->formID == id) {
                 void** listNode = (void**)this->entryList;  // src: GUESS (medium) head of this list
                 char keepSearching = 1;  // src: GUESS (medium)
@@ -2100,7 +2050,7 @@ bool InventoryChanges::HasObjectId(int id /* src: GUESS (medium) */) {
                     Handle handle;  // src: GUESS (medium)
                     void* resolved = ((unsigned int* (*)(void* p, void* out))ExtraDataList_GetContainerReferenceHandle)((void *)chain->item, &dummy);  // src: GUESS (medium)
                     ((bool (*)(void* a, void* out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(resolved, &handle.p);
-                    if (handle.p && ((Struct_1402343b0_p*)handle.p)->formID == id) return true;
+                    if (handle.p && ((TESForm*)handle.p)->formID == id) return true;
                     chain = chain->next;
                     if (!chain) break;
                 }
@@ -2324,18 +2274,18 @@ long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */,
                 if (entry == 0) break;
                 if (found) goto insert;
                 if (((char (*)(long long, int, unsigned char))ExtraDataList_IsWorn)((long long)entry, 0, forwardFlag) != '\0') {
-                    Struct_140236bb0_headObj* headObj = (Struct_140236bb0_headObj*)head->object;  // src: GUESS (low)
+                    TESObjectWEAP* headObj = (TESObjectWEAP*)head->object;  // src: GUESS (low)
                     char objType = ((TESForm*)headObj)->formType;  // src: GUESS (medium)
                     if (objType == '\x1f') {
                         if (exactFlag != '\0') found = true;
                     } else if (objType == ')') {
                         if (exactFlag == '\0') {
                             if (selector == 0x20) {
-                                if (((unsigned char)(headObj->animationType - 7) & 0xfd) != 0) found = true;
+                                if (((unsigned char)(headObj->weaponData.animationType - 7) & 0xfd) != 0) found = true;
                             } else if ((unsigned int)(selector - 0x20) < 9) {
-                                found = (weaponToBipedObject[headObj->animationType] == selector);  // dword element (was a byte: unequip never matched the hand -> stale +0x260 entry)
+                                found = (weaponToBipedObject[((char)headObj->weaponData.animationType)] == selector);  // dword element (was a byte: unequip never matched the hand -> stale +0x260 entry)
                             } else if (selector == -1 && strictFlag == '\0' &&
-                                       ((unsigned char)(headObj->animationType - 7) & 0xfd) == 0) {
+                                       ((unsigned char)(headObj->weaponData.animationType - 7) & 0xfd) == 0) {
                                 found = true;
                             }
                         }
@@ -2355,7 +2305,7 @@ long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */,
 
             if (found) {
             insert:
-                if (strictFlag == '\0' || ((Struct_140236bb0_unk00*)head->object)->formType == '\x1a') {
+                if (strictFlag == '\0' || ((TESForm*)head->object)->formType == '\x1a') {
                     InventoryEntryData* record = (InventoryEntryData*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
                     entry = 0;
                     if (record != 0) {

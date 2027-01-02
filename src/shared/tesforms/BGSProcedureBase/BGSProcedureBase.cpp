@@ -2,6 +2,7 @@
 // Layout: types/BGSProcedureBase.h
 #include "mem_context.h"
 #include "types/IPackageData.h"
+#include "types/BGSPackageFlagOverrides.h"
 #include "types/IProcedure.h"
 #include "types/IAIWorldLocation.h"
 #include "types/IBSTCreator.h"
@@ -35,9 +36,6 @@ struct Opaque_14045c240_newValue;
 
 // Opaque_14045c020_manager: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14045c020_manager;
-
-// Opaque_14045c240_oldValue: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14045c240_oldValue;
 
 namespace {
 // Struct_14045bf20_records: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -317,7 +315,7 @@ uint64_t BGSProcedureBase::GetRegisteredInstance() {
 // sub_14045c240: if (self->+0x30) sub_1415a743c(old, 0x10); self->+0x30 = a2;
 void BGSProcedureBase::SetFlagOverrides(Opaque_14045c240_newValue* newValue /* src: GUESS (low) */) {
     SKD_FN(14045c240);
-  Opaque_14045c240_oldValue* oldValue = (Opaque_14045c240_oldValue*)this->flagOverrides;  // src: GUESS (medium)
+  BGSPackageFlagOverrides* oldValue = this->flagOverrides;  // src: GUESS (medium)
   if (oldValue) operator_delete_sized(oldValue, 0x10);
   this->flagOverrides = (BGSPackageFlagOverrides*)newValue;
 }

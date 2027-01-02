@@ -4,20 +4,11 @@
 // when node != sentinel: this[1] = node, and node->count(+0x10)++ unless node == this.  Releases the two temp handles
 // (refcount hits zero -> allocator DAT_143275ae0 vfn[0x60](alloc, p)).
 #include "types/GString__DataDesc.h"
+#include "types/GASStringNode.h"
 #include "types/GASStringManager.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140d0aa20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d0aa20_node {
-    unsigned long long chars;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d0aa20_node) == 0x18, "Struct_140d0aa20_node layout");
-}
 typedef unsigned long long u64;
 struct Alloc {
     void** vt;
@@ -36,20 +27,20 @@ extern "C" void sub_140d0aa20(u64* self) {
     }
     GASStringManager* heap = (GASStringManager*)*(char**)((u64)self & ~0x7ffULL);
     const char* str = ((GString__DataDesc*)(t8 & ~3ULL))->Data;
-    Struct_140d0aa20_node* node;
+    GASStringNode* node;
     u64* limit;
     if (str == 0) {
-        node = (Struct_140d0aa20_node*)(void*)heap->pEmptyStringNode;
-        limit = &node->chars;
+        node = heap->pEmptyStringNode;
+        limit = (unsigned long long*)&node->pData;
     } else {
         u64 len = -1;
         do { ++len; } while (str[len] != 0);
-        node = (Struct_140d0aa20_node*)GASStringManager_CreateStringNode_0a130(heap, str, len);
+        node = (GASStringNode*)GASStringManager_CreateStringNode_0a130(heap, str, len);
         limit = (u64*)(void*)heap->pEmptyStringNode;
     }
-    if (&node->chars != limit) {
+    if ((unsigned long long*)&node->pData != limit) {
         self[1] = (u64)node;
-        if (&node->chars != self) ++node->refCount;
+        if ((unsigned long long*)&node->pData != self) ++node->RefCount;
     }
     {
         char* p = (char*)(t8 & ~3ULL);

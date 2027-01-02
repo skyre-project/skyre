@@ -2,6 +2,8 @@
 // Collects reference-able objects whose bounds overlap the AABB a2 over the list a3, de-duplicates them through
 // scrap (LIFO) hkArray-style buffers, and processes each (sub_1404025e0 + vfunc +0x548).
 #include "types/LoadedAreaBound.h"
+#include "types/hkpSimulationIsland.h"
+#include "types/hkpEntity.h"
 #include "types/bhkCharacterController.h"
 #include "types/bhkSerializable.h"
 #include "types/hkpBroadPhase.h"
@@ -43,19 +45,6 @@ static_assert(sizeof(Struct_1404014b0_elem) == 0x20, "Struct_1404014b0_elem layo
 }
 
 namespace {
-// Struct_1404014b0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404014b0_v10 {
-    unsigned char _pad_0[0x20];
-    char* islandWorld;  // 20  src: GUESS (low)
-    unsigned char _pad_28[0x38];
-    void* entities;                        // 60  src: GUESS (medium)
-    int entityCount;                          // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_1404014b0_v10) == 0x70, "Struct_1404014b0_v10 layout");
-}
-
-namespace {
 // Struct_1404014b0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404014b0_v14 {
     long long shape;  // 00  src: GUESS (medium)
@@ -68,15 +57,6 @@ struct Struct_1404014b0_v14 {
     unsigned int filterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404014b0_v14) == 0x30, "Struct_1404014b0_v14 layout");
-}
-
-namespace {
-// Struct_1404014b0_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404014b0_v21 {
-    unsigned char _pad_0[0x160];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404014b0_v21) == 0x161, "Struct_1404014b0_v21 layout");
 }
 
 // hkLifoAllocator in sub_1404014b0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
@@ -176,10 +156,10 @@ extern "C" void sub_1404014b0(LoadedAreaBound* areaBound /* src: GUESS (medium) 
     initArr(candidates);
     int count = islands->count;
     for (int i = 0; i < count; ++i) {
-        Struct_1404014b0_v10* island = (Struct_1404014b0_v10*)((char**)*(char**)islands)[i];
-        ahkpWorld* islandWorld = (ahkpWorld*)island->islandWorld;
-        for (int j = 0; j < island->entityCount; ++j) {
-            Struct_1404014b0_v14* entry = (Struct_1404014b0_v14*)(((char**)island->entities)[j] + 0x20);
+        hkpSimulationIsland* island = (hkpSimulationIsland*)((char**)*(char**)islands)[i];
+        ahkpWorld* islandWorld = (ahkpWorld*)island->world;
+        for (int j = 0; j < island->entities.unk08; ++j) {
+            Struct_1404014b0_v14* entry = (Struct_1404014b0_v14*)(((char**)island->entities.unk00)[j] + 0x20);
             if (entry->shape == 0) continue;
             __m128 box[2];
             bhkSerializable* serializable = islandWorld->GetUserData();
@@ -206,9 +186,9 @@ extern "C" void sub_1404014b0(LoadedAreaBound* areaBound /* src: GUESS (medium) 
             bool in2 = in1 && (_mm_movemask_ps(_mm_and_ps(_mm_cmple_ps(box[0], mx), _mm_cmple_ps(mn, box[1]))) & 7) == 7;
             if (in1 && in2) continue;
             if (entry->ownerType == 1) {
-                Struct_1404014b0_v21* candidate = (Struct_1404014b0_v21*)((char*)entry + entry->ownerOffset);
+                hkpEntity* candidate = (hkpEntity*)((char*)entry + entry->ownerOffset);
                 if (candidate) {
-                    unsigned char c = candidate->motionType;
+                    unsigned char c = candidate->motion.type;
                     if ((((c - 4) & 0xfc) != 0) || c == 6) pushBack(candidates, (char*)candidate);
                 }
             }

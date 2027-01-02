@@ -5,16 +5,6 @@
 #include <windows.h>
 #include <intrin.h>
 
-namespace {
-// Struct_140857e10_refObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140857e10_refObject {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140857e10_refObject) == 0x10, "Struct_140857e10_refObject layout");
-}
-
 // Opaque_140857e10_arrayOwner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140857e10_arrayOwner;
 
@@ -39,11 +29,11 @@ extern "C" void sub_140857e10(Opaque_140857e10_arrayOwner* arrayOwner /* src: GU
         if (*refCount) {
             unsigned remaining = *refCount;  // src: GUESS (medium)
             do {
-                Struct_140857e10_refObject* refObject = (Struct_140857e10_refObject*)*refEntries;  // src: GUESS (medium)
+                NiRefObject* refObject = (NiRefObject*)*refEntries;  // src: GUESS (medium)
                 // Drop one reference; on the last release, call the object's virtual destructor slot.
-                if (refObject && _InterlockedExchangeAdd((volatile long*)&refObject->refCount, -1) == 1) {
-                    void** objVtbl = (void**)refObject->unk00;  // src: GUESS (medium)
-                    ((NiRefObject*)refObject)->DeleteThis();
+                if (refObject && _InterlockedExchangeAdd((volatile long*)&refObject->_refCount, -1) == 1) {
+                    void** objVtbl = (void**)(*(void **)refObject);  // src: GUESS (medium)
+                    refObject->DeleteThis();
                 }
                 ++refEntries;
                 --remaining;

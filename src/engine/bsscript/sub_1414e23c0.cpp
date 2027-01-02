@@ -1,28 +1,19 @@
 // name: BSScript::ObjectTypeInfo::ForEachStateFunction<BSScript::StateTypeCheck>  // src: GUESS (confidence: high) (calls the StateTypeCheck functor for each function of the empty or named state)
 // sub_1414e23c0: recursive walk over a 3-level bitfield-indexed table, calling sub_1414e3d00 per entry (returns combined status).
 #include "types/ScriptObjectTypeEntry.h"
+#include "types/BSScript__StateTypeCheck.h"
 #include "skd_ints.h"
 #include "types/BSScript__ObjectTypeInfo.h"
 #include "global_names.h"  // global names
 struct BSScript__ObjectTypeInfo;
 struct ScriptObjectTypeEntry;
 
-namespace {
-// Struct_1414e23c0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414e23c0_ctx {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    char unk10;                         // 10
-    unsigned char _pad_11[0x7];
-};
-static_assert(sizeof(Struct_1414e23c0_ctx) == 0x18, "Struct_1414e23c0_ctx layout");
-}
 extern "C" long long BSScript_StateTypeCheck_call(void* self, long long a2);  // 1414e3d00
 extern "C" ScriptObjectTypeEntry* BSScript_ObjectTypeInfo_FindLinkedState(BSScript__ObjectTypeInfo* self, const char* key);  // 1414966d0
 extern "C" void* DAT_1433d3b50;
-extern "C" unsigned int sub_1414e23c0(BSScript__ObjectTypeInfo*, const char** key, Struct_1414e23c0_ctx* a3, unsigned int a4);
+extern "C" unsigned int sub_1414e23c0(BSScript__ObjectTypeInfo*, const char** key, BSScript__StateTypeCheck* a3, unsigned int a4);
 
-extern "C" unsigned int sub_1414e23c0(BSScript__ObjectTypeInfo* self /* src: GUESS (medium) */, const char** key /* src: GUESS (medium) */, Struct_1414e23c0_ctx* ctx /* src: GUESS (low) */, unsigned int mode /* src: GUESS (low) */) {
+extern "C" unsigned int sub_1414e23c0(BSScript__ObjectTypeInfo* self /* src: GUESS (medium) */, const char** key /* src: GUESS (medium) */, BSScript__StateTypeCheck* ctx /* src: GUESS (low) */, unsigned int mode /* src: GUESS (low) */) {
     unsigned int status = 1;  // src: GUESS (low)
     // only nodes with both flag bits set hold entries
     if ((self->linkedValid & 3) != 3)

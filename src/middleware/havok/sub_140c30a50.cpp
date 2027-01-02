@@ -2,19 +2,14 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_140c30a50: Havok shape key list writer with TLS timer profiling and Lifo allocator
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpListShape.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkMemoryRouter.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140c30a50_listShape_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c30a50_listShape_h {
-    unsigned char _pad_0[0x70];
-    unsigned char enabledChildren[0x8];  // 70  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140c30a50_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -32,50 +27,6 @@ struct Struct_140c30a50_a1 {
     void* shape;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c30a50_a1) == 0x10, "Struct_140c30a50_a1 layout");
-}
-
-namespace {
-// Struct_140c30a50_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c30a50_v21 {
-    char* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c30a50_v21) == 0x18, "Struct_140c30a50_v21 layout");
-}
-
-namespace {
-// Struct_140c30a50_v31: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c30a50_v31 {
-    void* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c30a50_v31) == 0x18, "Struct_140c30a50_v31 layout");
-}
-
-namespace {
-// Struct_140c30a50_v34: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c30a50_v34 {
-    void* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c30a50_v34) == 0x18, "Struct_140c30a50_v34 layout");
-}
-
-namespace {
-// Struct_140c30a50_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c30a50_v7 {
-    char* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c30a50_v7) == 0x18, "Struct_140c30a50_v7 layout");
 }
 
 namespace {
@@ -103,50 +54,6 @@ static_assert(sizeof(Struct_140c30a50_v11) == 0x28, "Struct_140c30a50_v11 layout
 }
 
 namespace {
-// Struct_140c30a50_v20: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c30a50_v20 {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCommand;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c30a50_v20) == 0x20, "Struct_140c30a50_v20 layout");
-}
-
-namespace {
-// Struct_140c30a50_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c30a50_v3 {
-    unsigned char _pad_0[0x8];
-    unsigned long long current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c30a50_v3) == 0x20, "Struct_140c30a50_v3 layout");
-}
-
-namespace {
-// Struct_140c30a50_v30: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c30a50_v30 {
-    unsigned char _pad_0[0x8];
-    unsigned long long firstCommand;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c30a50_v30) == 0x20, "Struct_140c30a50_v30 layout");
-}
-
-namespace {
-// Struct_140c30a50_v33: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c30a50_v33 {
-    unsigned char _pad_0[0x8];
-    unsigned long long secondCommand;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c30a50_v33) == 0x20, "Struct_140c30a50_v33 layout");
-}
-
-namespace {
 // Struct_140c30a50_v37: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c30a50_v37 {
     unsigned char _pad_0[0x10];
@@ -170,13 +77,13 @@ extern "C" char DAT_1419c09c0[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int* sub_140c30a50(Struct_140c30a50_a1* self /* src: GUESS (medium) */, int* numKeysOut /* src: GUESS (medium) */, Struct_140c30a50_a3* shapeKeyConsumer /* src: GUESS (medium) */) {
-    Struct_140c30a50_v3* monitorStream = (Struct_140c30a50_v3*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c30a50_v7* unk08 = (Struct_140c30a50_v7*)monitorStream->current;
-    if ((uint64_t)unk08 < monitorStream->end) {
+    hkMonitorStream* monitorStream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* unk08 = (hkMonitorStream__TimerCommand*)monitorStream->end;
+    if ((uint64_t)unk08 < ((unsigned long long)monitorStream->capacityMinusPadding)) {
         unk08->name = "TtList3";
         uint64_t t = __rdtsc();
-        unk08->timestamp = t;
-        monitorStream->current = (uint64_t)&unk08->next;
+        unk08->timeStamp = t;
+        monitorStream->end = (char *)(uint64_t)&unk08->next;
     }
 
     Struct_140c30a50_v9* listShape = (Struct_140c30a50_v9*)*(int64_t*)self->shape;
@@ -198,7 +105,7 @@ extern "C" int* sub_140c30a50(Struct_140c30a50_a1* self /* src: GUESS (medium) *
         uint32_t childMask = 1;
         uint32_t* cursor = (uint32_t*)current;
         do {
-            if (innerIndex >= 0x100 || (((uint32_t*)((Struct_140c30a50_listShape_h*)listShape)->enabledChildren)[((uint64_t)innerIndex >> 5)] & childMask) != 0) {
+            if (innerIndex >= 0x100 || (((uint32_t*)((hkpListShape*)listShape)->enabledChildren)[((uint64_t)innerIndex >> 5)] & childMask) != 0) {
                 ++index;
                 *cursor++ = innerIndex;
             }
@@ -208,13 +115,13 @@ extern "C" int* sub_140c30a50(Struct_140c30a50_a1* self /* src: GUESS (medium) *
     }
     *numKeysOut = index;
 
-    Struct_140c30a50_v20* monitorTls = (Struct_140c30a50_v20*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c30a50_v21* timerCommand = (Struct_140c30a50_v21*)monitorTls->timerCommand;
-    if ((uint64_t)timerCommand < monitorTls->end) {
+    hkMonitorStream* monitorTls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* timerCommand = (hkMonitorStream__TimerCommand*)monitorTls->end;
+    if ((uint64_t)timerCommand < ((unsigned long long)monitorTls->capacityMinusPadding)) {
         timerCommand->name = "TtWriteShapeKeys";
         uint64_t t = __rdtsc();
-        timerCommand->timestamp = t;
-        monitorTls->timerCommand = (uint64_t)&timerCommand->next;
+        timerCommand->timeStamp = t;
+        monitorTls->end = (char *)(uint64_t)&timerCommand->next;
     }
 
     uint64_t* keyBlock = (uint64_t*)shapeKeyConsumer->keyBlock;
@@ -245,22 +152,22 @@ extern "C" int* sub_140c30a50(Struct_140c30a50_a1* self /* src: GUESS (medium) *
         i += count;
     }
 
-    Struct_140c30a50_v30* firstStream = (Struct_140c30a50_v30*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c30a50_v31* firstCommand = (Struct_140c30a50_v31*)firstStream->firstCommand;
-    if ((uint64_t)firstCommand < firstStream->end) {
-        firstCommand->name = str_Et;
+    hkMonitorStream* firstStream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* firstCommand = (hkMonitorStream__TimerCommand*)firstStream->end;
+    if ((uint64_t)firstCommand < ((unsigned long long)firstStream->capacityMinusPadding)) {
+        firstCommand->name = (const char *)str_Et;
         uint64_t t = __rdtsc();
-        firstCommand->timestamp = t;
-        firstStream->firstCommand = (uint64_t)&firstCommand->next;
+        firstCommand->timeStamp = t;
+        firstStream->end = (char *)(uint64_t)&firstCommand->next;
     }
 
-    Struct_140c30a50_v33* secondStream = (Struct_140c30a50_v33*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c30a50_v34* secondCommand = (Struct_140c30a50_v34*)secondStream->secondCommand;
-    if ((uint64_t)secondCommand < secondStream->end) {
-        secondCommand->name = str_Et;
+    hkMonitorStream* secondStream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* secondCommand = (hkMonitorStream__TimerCommand*)secondStream->end;
+    if ((uint64_t)secondCommand < ((unsigned long long)secondStream->capacityMinusPadding)) {
+        secondCommand->name = (const char *)str_Et;
         uint64_t t = __rdtsc();
-        secondCommand->timestamp = t;
-        secondStream->secondCommand = (uint64_t)&secondCommand->next;
+        secondCommand->timeStamp = t;
+        secondStream->end = (char *)(uint64_t)&secondCommand->next;
     }
 
     int maskedBits = (keyBytes + 0x7F) & ~0x7F;

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412c48c0: bnet::Mods::UpdateContentPreference request dispatch (rva 0x12c48c0)
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -24,14 +25,6 @@ struct Struct_1412c48c0_a1 {
 static_assert(sizeof(Struct_1412c48c0_a1) == 0x10, "Struct_1412c48c0_a1 layout");
 }
 
-namespace {
-// Struct_1412c48c0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412c48c0_a3 {
-    unsigned char _pad_0[0x38];
-    char* callback;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412c48c0_a3) == 0x40, "Struct_1412c48c0_a3 layout");
-}
 extern "C" char DAT_141adfc10[];
 extern "C" char DAT_141ae0110[];
 extern "C" char DAT_141ad4928[];
@@ -52,7 +45,7 @@ extern "C" void bnet_Mods_StartUpdateContentPreference(void* out, long long a, v
 typedef void (*CallFn)(void*);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_1412c48c0(Struct_1412c48c0_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c48c0_a3* src /* src: GUESS (medium) */) {
+extern "C" long long sub_1412c48c0(Struct_1412c48c0_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, std__function* src /* src: GUESS (medium) */) {
     unsigned long long exceptionState = 0xFFFFFFFFFFFFFFFEull;
     long long result = -1;
     // splitlocal_fix: retail stack record rsp+0x20..0x48 {v12 +0x0, v13 +0x20} as ONE object (were separate locals)
@@ -110,11 +103,11 @@ extern "C" long long sub_1412c48c0(Struct_1412c48c0_a1* self /* src: GUESS (medi
         std_shared_ptr_dtor_84e80(callbackHolder);
     }
     BSPlatform_ContentId_dtor(object);
-    char* unk38 = src->callback;
+    char* unk38 = (char *)src->impl;
     if (unk38) {
         unsigned char isHeapFunction = (unk38 != (char*)src);
         (*(void (**)(char*, unsigned char))(*(char**)unk38 + 0x20))(unk38, isHeapFunction);
-        src->callback = 0;
+        src->impl = 0;
     }
     return result;
 }

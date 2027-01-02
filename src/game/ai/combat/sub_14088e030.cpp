@@ -3,20 +3,12 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14088e030_owner_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14088e030_owner::unk00; class not known)
-struct Struct_14088e030_owner_unk00 {
-    unsigned char _pad_0[0x14];
-    int unk14;  // 14
-};
-static_assert(sizeof(Struct_14088e030_owner_unk00) == 0x18, "Struct_14088e030_owner_unk00 layout");
-}
+#include "types/CombatPath.h"
 
 namespace {
 // Struct_14088e030_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088e030_owner {
-    Struct_14088e030_owner_unk00* path;  // 00  src: GUESS (medium)
+    CombatPath* path;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14088e030_owner) == 0x8, "Struct_14088e030_owner layout");
 }
@@ -32,7 +24,7 @@ extern "C" void CombatPath_Update(void* owner /* src: GUESS (low) */);  // 1408d
 
 extern "C" void sub_14088e030(Struct_14088e030_owner* owner /* src: GUESS (medium) */) {
     CombatPath_Update(owner->path);
-    int state = owner->path->unk14;  // src: GUESS (medium)
+    int state = owner->path->state;  // src: GUESS (medium)
     if (state == 5) {
         // TLS slot lookup: per-thread combat context at +0x6a0
         Opaque_14088e030_thread* thread = (Opaque_14088e030_thread*)*(char**)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6a0);  // src: GUESS (medium)

@@ -14,15 +14,6 @@
 #include "types/BSMemStorage.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140a436b0_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a436b0_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a436b0_newRef) == 0xC, "Struct_140a436b0_newRef layout");
-}
-
 struct VObj;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
@@ -120,11 +111,11 @@ unsigned int SkyrimScript___A0xa72c052e__DropObjectFunctor::Load(BSMemStorage* s
         ok = 0;
     }
     BSScript__IVirtualMachine* oldRef = this->vm;  // src: GUESS (medium)
-    Struct_140a436b0_newRef* newRef = (Struct_140a436b0_newRef*)*(char**)(*(char**)GameVM_pInstance + 0x210);  // src: GUESS (medium)
+    BSScript__IVirtualMachine* newRef = (BSScript__IVirtualMachine*)*(char**)(*(char**)GameVM_pInstance + 0x210);  // src: GUESS (medium)
     if ((char*)newRef != (char*)oldRef) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)&newRef->refCount);
-        this->vm = (BSScript__IVirtualMachine*)newRef;
+            _InterlockedIncrement((volatile long*)&newRef->_refCount);
+        this->vm = newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }

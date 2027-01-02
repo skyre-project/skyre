@@ -1,6 +1,7 @@
 // hkbBehaviorClient: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkbBehaviorClient.h
 #include "types/hkbBehaviorClient.h"
+#include "types/hkbCharacterSkinInfo.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "second_base.h"
@@ -18,8 +19,6 @@ struct Container {
     int count;
 };
 }
-// Opaque_141105490_a2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141105490_a2;
 extern "C" char DAT_1433393c0[];
 extern "C" char DAT_143339440[];
 extern "C" char DAT_1433394c0[];
@@ -63,7 +62,7 @@ void* hkbBehaviorClient::getCharacterStateById(void* key__p) {
 void hkbBehaviorClient::receiveObjectCallback_141105490(void* object__p, void* klass) {
     SKD_FN(141105490);
     const WholeObject<hkbBehaviorClient, 0x10> self(this);  // called through the hkRemoteObjectClientSideListener part at 10
-    Opaque_141105490_a2* object = (Opaque_141105490_a2*)object__p;
+    hkbCharacterSkinInfo* object = (hkbCharacterSkinInfo*)object__p;
     if (klass == g_hkClass_4) {
         hkbBehaviorClient_handleCharacterAddedInfo((char*)self, (char*)object);
     } else if (klass == g_hkClass_5) {

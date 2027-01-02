@@ -5,13 +5,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_VATS_target: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_VATS_target {
-    unsigned char _pad_0[0x20];
-    void* unk20;  // 20
-};
-}
 struct AIProcess;
 struct Actor;
 struct VATS;
@@ -43,7 +36,7 @@ extern "C" int sub_1407898e0(int handle /* src: GUESS (high) */) {
         unsigned newRefCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&actor->_refCount, -1) - 1;  // src: GUESS (medium)
         result = newRefCount;
         if ((newRefCount & 0x3ff) == 0) {
-            result = ((char (*)(char*))((const BSHandleRefObject_vtbl*)((((Struct_VATS_target*)actor)->unk20)))->DeleteThis)((char*)&(((Struct_VATS_target*)actor)->unk20));
+            result = ((char (*)(char*))((const BSHandleRefObject_vtbl*)(((*(void **)&static_cast<BSHandleRefObject&>(*(actor))))))->DeleteThis)((char*)&(static_cast<BSHandleRefObject&>(*(actor))));
         }
     }
     return result;

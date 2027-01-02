@@ -8,6 +8,9 @@
 #include "havok_simd.h"
 #include "havok_timer.h"
 #include "types/hkpCdBody.h"
+#include "types/hkpProcessCollisionOutput__PotentialInfo.h"
+#include "types/hkpProcessCollisionOutput__ContactRef.h"
+#include "types/hkpProcessCdPoint.h"
 
 using namespace hksimd;
 
@@ -63,31 +66,13 @@ struct Struct_140c2ebf0_triangleShape {  // hkpTriangleShape
                                  __m128* separatingNormal) const;  // 80  src: HAVOK_SDK (hkpConvexShape::weldContactPoint)
 };
 
-struct Struct_140c2ebf0_cdPoint {  // hkpProcessCdPoint
-    __m128 position;                    // 00 hkContactPoint
-    __m128 separatingNormal;            // 10 w: the distance
-    unsigned int contactPointId;        // 20
-    unsigned char _pad_24[0xC];
-};
-static_assert(sizeof(Struct_140c2ebf0_cdPoint) == 0x30, "Struct_140c2ebf0_cdPoint layout");
 
-struct Struct_140c2ebf0_contactRef {  // hkpProcessCollisionOutput::ContactRef
-    Struct_140c2ebf0_cdPoint* contactPoint;  // 00
-    void* agentEntry;                        // 08
-    void* agentData;                         // 10
-};
-static_assert(sizeof(Struct_140c2ebf0_contactRef) == 0x18, "Struct_140c2ebf0_contactRef layout");
-
-struct Struct_140c2ebf0_potentialInfo {  // hkpProcessCollisionOutput::PotentialInfo
-    Struct_140c2ebf0_contactRef* firstFreePotentialContact;     // 00
-    Struct_140c2ebf0_cdPoint** firstFreeRepresentativeContact;  // 08
-};
 
 struct Struct_140c2ebf0_output {  // hkpProcessCollisionOutput
-    Struct_140c2ebf0_cdPoint* firstFreeContactPoint;  // 00
+    hkpProcessCdPoint* firstFreeContactPoint;  // 00
     void* constraintOwner;                            // 08
     unsigned char _pad_10[0x3080];
-    Struct_140c2ebf0_potentialInfo* potentialContacts;  // 3090
+    hkpProcessCollisionOutput__PotentialInfo* potentialContacts;  // 3090
 };
 static_assert(offsetof(Struct_140c2ebf0_output, potentialContacts) == 0x3090, "Struct_140c2ebf0_output layout");
 
@@ -180,9 +165,9 @@ extern "C" AgentData* sub_140c2ebf0(const Input* input /* src: GUESS (high) */, 
                     agentData->contactPointIds[i] = id;
                     continue;
                 }
-                Struct_140c2ebf0_contactRef* ref = output->potentialContacts->firstFreePotentialContact++;
+                hkpProcessCollisionOutput__ContactRef* ref = output->potentialContacts->firstFreePotentialContact++;
                 ref->contactPoint = output->firstFreeContactPoint;
-                ref->agentEntry = entry;
+                ref->agentEntry = (hkpAgentEntry *)entry;
                 ref->agentData = agentData;
             } else {
                 id = input->contactMgr->addContactPoint(input->bodyA, input->bodyB, input->input, output, nullptr, &contact);
@@ -208,14 +193,14 @@ extern "C" AgentData* sub_140c2ebf0(const Input* input /* src: GUESS (high) */, 
             if (result == kWeldAccept)
                 contact.normal = WithW(weldedNormal, contact.normal);
         }
-        Struct_140c2ebf0_cdPoint* point = output->firstFreeContactPoint;
+        hkpProcessCdPoint* point = output->firstFreeContactPoint;
         ++numContactPoints;
         output->firstFreeContactPoint = point + 1;
-        point->position = contact.position;
-        point->separatingNormal = contact.normal;
+        (*(__m128*)&point->contact.position) = contact.position;
+        (*(__m128*)&point->contact.separatingNormal) = contact.normal;
         point->contactPointId = id;
         if (i == closest) {
-            if (Struct_140c2ebf0_potentialInfo* potential = output->potentialContacts)
+            if (hkpProcessCollisionOutput__PotentialInfo* potential = output->potentialContacts)
                 *potential->firstFreeRepresentativeContact++ = point;
         }
         agentData->contactPointIds[i] = id;

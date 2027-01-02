@@ -2,6 +2,7 @@
 // Layout: types/bhkEntityListener.h
 #include "mem_context.h"
 #include "types/HavokListenerListNode.h"
+#include "engine_views.h"
 #include "types/MemoryManager.h"
 #include "types/bhkEntityListener.h"
 #include <windows.h>
@@ -10,15 +11,6 @@
 #include "types/NiRefObject.h"
 #include "free_global_block.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141081a20_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141081a20_payload {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141081a20_payload) == 0x10, "Struct_141081a20_payload layout");
-}
 
 namespace {
 // Struct_141081a20_match: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -105,7 +97,7 @@ long long bhkEntityListener::entityRemovedCallback_141081a20(hkpEntity* a_entity
             victim->next->prev = victim->prev;
             victim->prev = 0;
             victim->next = 0;
-            Struct_141081a20_payload* payload = (Struct_141081a20_payload*)victim->item;  // src: GUESS (medium) (refcounted payload of removed node)
+            CountedObject* payload = (CountedObject*)victim->item;  // src: GUESS (medium) (refcounted payload of removed node)
             if (payload) {
                 if (_InterlockedExchangeAdd((volatile long*)&payload->refCount, -1) == 1)
                     ((void (*)(void*, long long))(*(const NiRefObject_vtbl**)payload)->DeleteThis)(payload, 0);  // class: GUESS (confidence: medium) (read, not recorded)

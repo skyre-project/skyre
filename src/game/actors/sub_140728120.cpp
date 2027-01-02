@@ -1,6 +1,7 @@
 // name: AIProcess::AddPerkEntry  // src: FO4_PDB (order: between 140727ae0 and 140728620; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 304, here 415)
 // Lazy-init 0x5C-bucket table at +0x288 and binary-search insert object by sub_140397600 order
 #include "types/BGSPerk.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "types/BGSPerkEntry.h"
 #include "types/AIProcess.h"
@@ -10,23 +11,8 @@
 struct BGSPerkEntry;
 struct MemoryManager;
 
-// Opaque_140728120_elem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140728120_elem;
-
 // Opaque_140728120_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140728120_mem;
-
-namespace {
-// Struct_140728120_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140728120_bucket {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140728120_bucket) == 0x18, "Struct_140728120_bucket layout");
-}
 
 // MiddleHighProcessData in sub_140728120: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
@@ -87,9 +73,9 @@ extern "C" void sub_140728120(AIProcess* mgr /* src: GUESS (low) */, BGSPerkEntr
         return;
 
     state = mgr->middleHigh;
-    Struct_140728120_bucket* bucket = &((Struct_140728120_bucket*)state->perkData)[bucketIdx];  // src: GUESS (medium) 24-byte bucket record
+    clib::BSTArray<void>* bucket = &((clib::BSTArray<void>*)state->perkData)[bucketIdx];  // src: GUESS (medium) 24-byte bucket record
     unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium) insert position, -1 = not found
-    int count = bucket->count;  // src: GUESS (medium) element count
+    int count = bucket->size;  // src: GUESS (medium) element count
     if (count) {
         int hi = count - 1;  // src: GUESS (medium) binary-search upper bound
         if (hi < 0) {
@@ -101,8 +87,8 @@ extern "C" void sub_140728120(AIProcess* mgr /* src: GUESS (low) */, BGSPerkEntr
             // Binary search over the bucket's sorted elements; idx stays -1 until a match or insertion point is found
             while (idx == 0xFFFFFFFFu) {
                 int mid = lo + ((hi - lo) >> 1);  // src: GUESS (high) midpoint
-                Opaque_140728120_elem* elem = (Opaque_140728120_elem*)((char**)(bucket->entries))[mid];  // src: GUESS (medium) probed element
-                int cmp = BGSPerk_PerkEntryPrioritySortFunction(entry, (BGSPerkEntry*)elem);  // src: GUESS (medium) comparison result
+                BGSPerkEntry* elem = (BGSPerkEntry*)((char**)(bucket->data))[mid];  // src: GUESS (medium) probed element
+                int cmp = BGSPerk_PerkEntryPrioritySortFunction(entry, elem);  // src: GUESS (medium) comparison result
                 if (cmp > 0) {
                     lo = mid + 1;
                 } else if (cmp >= 0) {
@@ -124,9 +110,9 @@ extern "C" void sub_140728120(AIProcess* mgr /* src: GUESS (low) */, BGSPerkEntr
     bool ok;  // src: GUESS (medium) insert success flag
     {
         Functor func(((char*)bucket));  // src: GUESS (low) allocator adaptor for insert
-        ok = BSTArrayBase_InsertUninitialized(&bucket->count, &func, bucket->entries, bucket->capacity, idx, 8);
+        ok = BSTArrayBase_InsertUninitialized(&bucket->size, &func, bucket->data, bucket->capacity, idx, 8);
     }
     if (ok) {
-        ((char**)(bucket->entries))[idx] = (char*)entry;
+        ((char**)(bucket->data))[idx] = (char*)entry;
     }
 }

@@ -1,6 +1,7 @@
 // BSEventEveryNEventsModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSEventEveryNEventsModifier.h
 #include "types/hkMemoryRouter.h"
+#include "types/hkbCharacter.h"
 #include "types/hkbEventSequencedDataSequencedEvent.h"
 #include "types/Struct_140bb70c0.h"
 #include "types/hkMemoryAllocator.h"
@@ -9,14 +10,6 @@
 #include <stdint.h>
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140bb70c0_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140bb70c0_unk00 {
-    unsigned char _pad_0[0x80];
-    long long eventQueue;  // 80  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140bb70c0_record: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
@@ -134,10 +127,10 @@ __int64 BSEventEveryNEventsModifier::handleEvent(Struct_140bb70c0* arContext /* 
             if (buffer)
                 retval = arContext->unk18;
             else
-                retval = ((Struct_140bb70c0_unk00*)arContext->unk00)->eventQueue;
+                retval = (long long)((hkbCharacter*)arContext->unk00)->eventQueue;
             if (retval) {
                 if (!buffer)
-                    buffer = (Struct_140bb70c0_buffer*)((Struct_140bb70c0_unk00*)arContext->unk00)->eventQueue;
+                    buffer = (Struct_140bb70c0_buffer*)((hkbCharacter*)arContext->unk00)->eventQueue;
                 Struct_140bb70c0_treeNode* treeNode = (Struct_140bb70c0_treeNode*)buffer->treeNode;  // src: GUESS (low)
                 __int64 idx = this->eventToSendId;  // src: GUESS (low)
                 __m128i record;  // src: GUESS (low)

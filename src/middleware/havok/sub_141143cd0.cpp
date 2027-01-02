@@ -25,15 +25,6 @@ static_assert(sizeof(Struct_141143cd0_data_el) == 0x20, "Struct_141143cd0_data_e
 }
 
 namespace {
-// Struct_141143cd0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141143cd0_a1 {
-    unsigned char _pad_0[0x50];
-    unsigned char tree[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141143cd0_a1) == 0x58, "Struct_141143cd0_a1 layout");
-}
-
-namespace {
 // Struct_141143cd0_n: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141143cd0_n {
     unsigned char _pad_0[0x10];
@@ -68,7 +59,7 @@ __forceinline void Free(void* p, unsigned bytes) {
 }
 
 extern "C" void sub_141143cd0(hkgpMesh* mesh /* src: GUESS (medium) */, float padScale /* src: GUESS (medium) */) {
-    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_clear(((Struct_141143cd0_a1*)mesh)->tree);
+    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_clear(&mesh->faceTree);
     int count = (*(uint32_t*)&mesh->faceCount);
     Arr boxes = {0, 0, 0x80000000u};
     Arr nodes = {0, 0, 0x80000000u};
@@ -129,7 +120,7 @@ extern "C" void sub_141143cd0(hkgpMesh* mesh /* src: GUESS (medium) */, float pa
         }
     }
     Arr remap = {0, 0, 0x80000000u};
-    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_build(((Struct_141143cd0_a1*)mesh)->tree, boxes.data, nodes.data, boxes.size, &remap);
+    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_build(&mesh->faceTree, boxes.data, nodes.data, boxes.size, &remap);
     for (Struct_141143cd0_n* n = (Struct_141143cd0_n*)mesh->firstFace; n; n = (Struct_141143cd0_n*)*(char**)n) {
         int v = n->index;
         if (v != 0x7FFFFFFF)

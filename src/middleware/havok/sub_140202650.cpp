@@ -4,21 +4,12 @@
 #include <intrin.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140202650_a1_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140202650_a1::unk00; class not known)
-struct Struct_140202650_a1_unk00 {
-    unsigned char _pad_0[0x28];
-    unsigned char unk28[0x98];          // 28  src: SHAPE (embedded object: address only)
-    unsigned int unkC0;                 // C0
-};
-static_assert(sizeof(Struct_140202650_a1_unk00) == 0xC4, "Struct_140202650_a1_unk00 layout");
-}
+#include "types/DECAL_CREATION_DATA.h"
 
 namespace {
 // Struct_140202650_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140202650_a1 {
-    Struct_140202650_a1_unk00* decalInfo;  // 00  src: GUESS (medium)
+    DECAL_CREATION_DATA* decalInfo;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int totalDecalCount;                 // 10  src: GUESS (low)
     unsigned int skinnedDecalCount;                 // 14  src: GUESS (medium)
@@ -112,7 +103,7 @@ extern "C" unsigned sub_140202650(Struct_140202650_a1* object /* src: GUESS (low
     }
     unsigned c = object->shapeIndex + 1;
     object->shapeIndex = c;
-    if (((unsigned char*)object)[9] && c != object->decalInfo->unkC0)
+    if (((unsigned char*)object)[9] && c != object->decalInfo->sceneGraphIndex)
         return 0;
     Struct_140202650_v8* unk128 = (Struct_140202650_v8*)node->shaderProperty;
     Struct_140202650_v9* unk120 = (Struct_140202650_v9*)node->alphaProperty;
@@ -120,7 +111,7 @@ extern "C" unsigned sub_140202650(Struct_140202650_a1* object /* src: GUESS (low
         return r;
     if (unk120 && (unk120->alphaFlags & 0x201) != 0 && !bAllowDecalsOnAlpha_Decals)
         return 0;
-    NiPointer_NiAVObject_assign((unsigned char*)&object->decalInfo->unk28, node);
+    NiPointer_NiAVObject_assign((unsigned char*)&object->decalInfo->avObject, node);
     if (node->skinInstance) {
         if ((object->totalDecalCount < DAT_142079258 || ((unsigned char*)object)[8]) &&
             (object->skinnedDecalCount < DAT_142079228 || ((unsigned char*)object)[8]) &&
@@ -129,7 +120,7 @@ extern "C" unsigned sub_140202650(Struct_140202650_a1* object /* src: GUESS (low
             return r;
         }
     } else if (object->decalCount < iMaxDecalsPerFrame_Display || ((unsigned char*)object)[8]) {
-        object->decalInfo->unkC0 = object->shapeIndex;
+        object->decalInfo->sceneGraphIndex = object->shapeIndex;
         int handlerIndex = BGSDecalManager_InitializeNonSkinnedDecal(BGSDecalManager_pInstance, object->decalInfo, ((unsigned char*)object)[8] != 0);
         if (handlerIndex != -1) {
             Struct_140202650_v11* unk20 = (Struct_140202650_v11*)(unsigned char*)object->decalHandles;

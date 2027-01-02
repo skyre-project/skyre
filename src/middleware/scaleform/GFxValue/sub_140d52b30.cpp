@@ -1,6 +1,8 @@
 // name: GFxMovieRoot::SetVariableArray  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.626, 9 matched callees agree; declared bool GFxMovieRoot::SetVariableArray(GFxMovie::SetArrayType,char const *,unsigned int,void const *,unsigned int,GFxMovie::SetVarType))
 // sub_140d52b30: sets a range of typed elements on a Scaleform ActionScript array variable
 #include "types/GMemoryHeap.h"
+#include "types/GASObject.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASStringNode.h"
 #include "types/GFxSprite.h"
 #include "types/GFxMovieRoot.h"
@@ -8,15 +10,6 @@
 #include "types/GASArrayObject.h"
 #include "types/GFxValue.h"
 #include "types/GASEnvironment.h"
-
-namespace {
-// Struct_140d52b30_sOwner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d52b30_sOwner {
-    unsigned char _pad_0[0x4F8];
-    long long stringManager;  // 4F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d52b30_sOwner) == 0x500, "Struct_140d52b30_sOwner layout");
-}
 
 namespace {
 // Struct_140d52b30_arrObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -30,24 +23,6 @@ static_assert(sizeof(Struct_140d52b30_arrObj) == 0x7C, "Struct_140d52b30_arrObj 
 }
 
 // GASEnvironment in sub_140d52b30: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-
-namespace {
-// Struct_140d52b30_obj16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d52b30_obj16 {
-    unsigned char _pad_0[0x20];
-    char* objectInterface;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d52b30_obj16) == 0x28, "Struct_140d52b30_obj16 layout");
-}
-
-namespace {
-// Struct_140d52b30_strMgrOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d52b30_strMgrOwner {
-    unsigned char _pad_0[0x4F8];
-    long long stringManager;  // 4F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d52b30_strMgrOwner) == 0x500, "Struct_140d52b30_strMgrOwner layout");
-}
 
 namespace {
 struct Obj {
@@ -90,8 +65,8 @@ extern "C" bool sub_140d52b30(GFxMovieRoot* root /* src: GUESS (medium) */, int 
         return false;
 
     GASEnvironment* env = (GASEnvironment*)((char* (*)(char*))baseMovie->vtbl->vf1C)((char*)baseMovie);
-    Struct_140d52b30_strMgrOwner* strMgrOwner = (Struct_140d52b30_strMgrOwner*)env->StringContext_pContext;
-    Obj* strNode = (Obj*)GASStringManager_CreateStringNode_09c80(strMgrOwner->stringManager, str);
+    GASGlobalContext* strMgrOwner = env->StringContext_pContext;
+    Obj* strNode = (Obj*)GASStringManager_CreateStringNode_09c80((long long)strMgrOwner->StringManager, str);
 
     unsigned int i = 0;
     Obj* pathStr = strNode;
@@ -101,8 +76,8 @@ extern "C" bool sub_140d52b30(GFxMovieRoot* root /* src: GUESS (medium) */, int 
     val39.type = 0;
 
     Struct_140d52b30_arrObj* arrObj;
-    Struct_140d52b30_obj16* obj16;
-    if (GASEnvironment_GetVariable((char*)env, &pathStr, &val39.type, nullptr, nullptr, nullptr, 0) && val39.type == 6 && (obj16 = (Struct_140d52b30_obj16*)GASValue_ToObject((char*)&val39, (char*)env), (arrObj = (Struct_140d52b30_arrObj*)obj16) != nullptr) && (*(unsigned int (**)(char*))(obj16->objectInterface + 0x10))((char*)&obj16->objectInterface) == 7) {
+    GASObject* obj16;
+    if (GASEnvironment_GetVariable((char*)env, &pathStr, &val39.type, nullptr, nullptr, nullptr, 0) && val39.type == 6 && (obj16 = (GASObject*)GASValue_ToObject((char*)&val39, (char*)env), (arrObj = (Struct_140d52b30_arrObj*)obj16) != nullptr) && (*(unsigned int (**)(char*))((char *)obj16->objectInterfaceVtable + 0x10))((char*)&obj16->objectInterfaceVtable) == 7) {
         arrObj->refCount = (arrObj->refCount + 1) & 0x8FFFFFFFu;
     } else {
         GMemoryHeap* heap = (GMemoryHeap*)root->pHeap;
@@ -167,8 +142,8 @@ extern "C" bool sub_140d52b30(GFxMovieRoot* root /* src: GUESS (medium) */, int 
         if (count) {
             char** p = (char**)srcData;
             do {
-                Struct_140d52b30_sOwner* sOwner = (Struct_140d52b30_sOwner*)root->pGlobalContext;
-                Obj* s = (Obj*)GASStringManager_CreateStringNode_09c80(sOwner->stringManager, *p);
+                GASGlobalContext* sOwner = root->pGlobalContext;
+                Obj* s = (Obj*)GASStringManager_CreateStringNode_09c80((long long)sOwner->StringManager, *p);
                 ++s->refCount;
                 elemVal.type = 5;
                 elemVal.pVal = s;
@@ -186,8 +161,8 @@ extern "C" bool sub_140d52b30(GFxMovieRoot* root /* src: GUESS (medium) */, int 
         if (count) {
             void** p = (void**)srcData;
             do {
-                Struct_140d52b30_sOwner* sOwner = (Struct_140d52b30_sOwner*)root->pGlobalContext;
-                Obj* s = (Obj*)GASStringManager_CreateStringNode_0a300(sOwner->stringManager, *p);
+                GASGlobalContext* sOwner = root->pGlobalContext;
+                Obj* s = (Obj*)GASStringManager_CreateStringNode_0a300((long long)sOwner->StringManager, *p);
                 ++s->refCount;
                 elemVal.type = 5;
                 elemVal.pVal = s;

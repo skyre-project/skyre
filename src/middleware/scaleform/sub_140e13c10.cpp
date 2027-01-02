@@ -2,13 +2,12 @@
 // sub_140e13c10: deleting-style dtor: base dtor, then vfunc+0x60 on global or sized free(0x28) on flags&5==5
 #include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
+#include "types/GMutex.h"
 #include "global_names.h"  // global names
-// Opaque_140e13c10_a1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e13c10_a1;
 extern "C" void GMutex_dtor(void* self);  // 140e13a00
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140e13c10(Opaque_140e13c10_a1* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
+extern "C" void* sub_140e13c10(GMutex* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     GMutex_dtor(self);
     gfx::FinishDelete(self, flags, 0x28);
     return self;

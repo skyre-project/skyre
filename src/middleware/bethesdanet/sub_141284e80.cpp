@@ -2,15 +2,8 @@
 // sub_141284e80 -- release a (object*, controlblock*) shared handle { void** obj; CB* cb }:
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "engine_views.h"
 
-namespace {
-// Struct_141284e80_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141284e80_p {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141284e80_p) == 0xC, "Struct_141284e80_p layout");
-}
 // if cb: under cb's critical section (cb+0x10) call obj->vt[4]() (if obj) and null obj; then
 // drop one cb reference (xadd on cb+8); if that was the last, call cb->vt[0](cb,0) and the
 // optional global free hook (DAT_143356368 flag / DAT_143356370 fn); finally null cb.
@@ -39,7 +32,7 @@ extern "C" void sub_141284e80(void** self) {
                 (*(void (**)(void*))((char*)*obj + 0x20))(obj);
             self[0] = 0;
         }
-        Struct_141284e80_p* p = (Struct_141284e80_p*)self[1];
+        CountedObject* p = (CountedObject*)self[1];
         long left = _InterlockedExchangeAdd((volatile long*)&p->refCount, -1) - 1;
         if (left <= 0 && p) {
             (*(void (**)(void*, int)) * (void**)p)(p, 0);

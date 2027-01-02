@@ -1,6 +1,8 @@
 // name: hkpWorldOperationUtil::setRigidBodyMotionType  // src: HAVOK_SDK (called from a matched function 0.717, 17 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkpWorldOperationUtil::setRigidBodyMotionType(hkpRigidBody *,hkpMotion::MotionType,hkpEntityActivation,hkpUpdateCollisionFilterOnEntityMode))
 // sub_140b60eb0: transitions entity motion type, updating simulation island, constraints, and actions
 #include "types/hkpConstraintInstance.h"
+#include "types/hkpCollidable.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/hkpWorldObject.h"
 #include "types/hkpEntity.h"
 #include "types/hkReferencedObject.h"
@@ -10,24 +12,6 @@
 #include "types/hkpRigidBody.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b60eb0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b60eb0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b60eb0_DAT_1420bce08) == 0x28, "Struct_140b60eb0_DAT_1420bce08 layout");
-}
-
-namespace {
-// Struct_140b60eb0_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b60eb0_ptr {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b60eb0_ptr) == 0x21, "Struct_140b60eb0_ptr layout");
-}
 
 namespace {
 struct RefObj;
@@ -167,7 +151,7 @@ extern "C" void sub_140b60eb0(hkpRigidBody* entity, unsigned int newMotionType, 
             hkpLinkedCollidable_getCollisionEntriesSorted((char*)&entity->collidable, &arr16);
             int count = arr16.size;
             for (int i = 0; i < count; ++i) {
-                Struct_140b60eb0_ptr* ptr = (Struct_140b60eb0_ptr*)arr16.data[i].b;
+                hkpCollidable* ptr = (hkpCollidable*)arr16.data[i].b;
                 hkpRigidBody* other = (hkpRigidBody*)((char*)ptr + ptr->ownerOffset);
                 if (entity->motion.type != 5 &&
                     other->motion.type != 5 &&
@@ -203,7 +187,7 @@ extern "C" void sub_140b60eb0(hkpRigidBody* entity, unsigned int newMotionType, 
         typedef void (*FreeFn)(void*, void*, unsigned int);
         arr16.size = 0;
         if (arr16.capAndFlags >= 0) {
-            (*(FreeFn*)((Struct_140b60eb0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            (*(FreeFn*)&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 &hkContainerHeapAllocator_s_alloc, arr16.data, (arr16.capAndFlags & 0x3FFFFFFF) << 4);
         }
         arr16.data = nullptr;
@@ -211,7 +195,7 @@ extern "C" void sub_140b60eb0(hkpRigidBody* entity, unsigned int newMotionType, 
 
         small1.size = 0;
         if (small1.capAndFlags >= 0) {
-            (*(FreeFn*)((Struct_140b60eb0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            (*(FreeFn*)&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 &hkContainerHeapAllocator_s_alloc, small1.data, (small1.capAndFlags & 0x3FFFFFFF) << 3);
         }
         small1.data = nullptr;
@@ -219,7 +203,7 @@ extern "C" void sub_140b60eb0(hkpRigidBody* entity, unsigned int newMotionType, 
 
         small2.size = 0;
         if (small2.capAndFlags >= 0) {
-            (*(FreeFn*)((Struct_140b60eb0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            (*(FreeFn*)&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 &hkContainerHeapAllocator_s_alloc, small2.data, (small2.capAndFlags & 0x3FFFFFFF) << 3);
         }
         small2.data = nullptr;
@@ -227,7 +211,7 @@ extern "C" void sub_140b60eb0(hkpRigidBody* entity, unsigned int newMotionType, 
 
         arrConstraints.size = 0;
         if (arrConstraints.capAndFlags >= 0) {
-            (*(FreeFn*)((Struct_140b60eb0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            (*(FreeFn*)&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 &hkContainerHeapAllocator_s_alloc, arrConstraints.data, (arrConstraints.capAndFlags & 0x3FFFFFFF) << 3);
         }
         arrConstraints.data = nullptr;
@@ -235,7 +219,7 @@ extern "C" void sub_140b60eb0(hkpRigidBody* entity, unsigned int newMotionType, 
 
         arrActions.size = 0;
         if (arrActions.capAndFlags >= 0) {
-            (*(FreeFn*)((Struct_140b60eb0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            (*(FreeFn*)&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 &hkContainerHeapAllocator_s_alloc, arrActions.data, (arrActions.capAndFlags & 0x3FFFFFFF) << 3);
         }
     }

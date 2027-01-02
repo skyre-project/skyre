@@ -1,6 +1,7 @@
 // name: ApplyEffectShaderRecursive  // src: GUESS (confidence: medium) (recurses over node children array, allocates BSEffectShaderProperty for geometry lacking a shader, t)
 // sub_140224530: recursive walk of a node tree; if the node has no owner, allocate a 0xA0 object and init a 0x30 record, then hand off to sub_140226a00.
 #include "types/MemoryManager.h"
+#include "types/NiNode.h"
 #include "types/BSShaderProperty.h"
 #include "types/BSEffectShaderProperty.h"
 #include "types/BSGeometry.h"
@@ -8,20 +9,6 @@
 
 // Opaque_140224530_child: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140224530_child;
-
-namespace {
-// Struct_140224530_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140224530_node {
-    unsigned char _pad_0[0xF0];
-    int unkF0;  // F0
-    unsigned char _pad_F4[0x24];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140224530_node) == 0x128, "Struct_140224530_node layout");
-}
 
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -32,17 +19,17 @@ extern "C" void sub_140224530(char* self);
 extern "C" void sub_140224530(char* self) {
     BSGeometry* geometry = (BSGeometry*)(((void* (*)(void*))(*(BSGeometry_vtbl**)self)->AsGeometry)(self));  // src: GUESS (medium)
     if (!geometry || geometry->shaderProperty) {
-        Struct_140224530_node* node = (Struct_140224530_node*)((void* (*)(void*))(*(BSGeometry_vtbl**)self)->AsNode)(self);  // src: GUESS (medium)
+        NiNode* node = (NiNode*)((void* (*)(void*))(*(BSGeometry_vtbl**)self)->AsNode)(self);  // src: GUESS (medium)
         if (node) {
-            if (node->unkF0) {
+            if ((*(int*)&node->worldBound.radius)) {
                 unsigned int i = 0;  // src: GUESS (high)
-                if (node->childCount) {
+                if (node->children.freeIdx) {
                     do {
-                        Opaque_140224530_child* child = (Opaque_140224530_child*)((char**)node->children)[(unsigned long long)i];  // src: GUESS (medium)
+                        Opaque_140224530_child* child = (Opaque_140224530_child*)((char**)node->children.data)[(unsigned long long)i];  // src: GUESS (medium)
                         if (child)
                             sub_140224530((char*)child);
                         ++i;
-                    } while (i < node->childCount);
+                    } while (i < node->children.freeIdx);
                 }
             }
         }

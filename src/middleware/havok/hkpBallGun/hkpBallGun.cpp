@@ -1,6 +1,7 @@
 // hkpBallGun: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpBallGun.h
 #include "types/hkpRigidBodyCinfo.h"
+#include "types/hkpEntity.h"
 #include "types/hkpWorld.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
@@ -11,14 +12,6 @@
 #include "types/hkpRigidBody.h"
 #include "types/hkpSphereShape.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_140ba7190_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ba7190_body {
-    unsigned char _pad_0[0xE8];
-    unsigned int damageMultiplier;  // E8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ba7190_body) == 0xEC, "Struct_140ba7190_body layout");
-}
 namespace {
 // Struct_140ba7190_oldBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba7190_oldBody {
@@ -115,10 +108,10 @@ void hkpBallGun::fireGun_140ba7190(hkpWorld* world /* src: GUESS (medium) */, vo
     hkpRigidBody* rawBody = (hkpRigidBody*)mem2->blockAlloc(0x2D0);
     rawBody->memSizeAndFlags = 0x2D0;
 
-    Struct_140ba7190_body* body = (Struct_140ba7190_body*)rawBody->ctor((char*)&cinfo);
+    hkpEntity* body = (hkpEntity*)rawBody->ctor((char*)&cinfo);
     hkReferencedObject_RemoveReference((RefObj*)cinfo.shape);
 
-    body->damageMultiplier = *(uint32_t*)&this->damageMultiplier;
+    (*(unsigned int*)&body->damageMultiplier) = *(uint32_t*)&this->damageMultiplier;
     if (this->listeners.size > 0) {
         for (int i = 0; i < this->listeners.size; ++i) {
             void* listener = *(void**)((uint64_t)this->listeners.data + (int64_t)i * 8);

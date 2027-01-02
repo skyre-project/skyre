@@ -2,6 +2,7 @@
 // Layout: types/CombatDisableActionController.h
 #include "static_name_hash.h"
 #include "types/CombatDisableActionController.h"
+#include "types/BSHandleRefObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
 #include <intrin.h>
@@ -22,15 +23,6 @@ struct Struct_1408bcc40_unk20 {
 static_assert(sizeof(Struct_1408bcc40_unk20) == 0x10, "Struct_1408bcc40_unk20 layout");
 }
 
-namespace {
-// Struct_1408bcc40_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408bcc40_refObj {
-    unsigned char _pad_0[0x20];
-    Struct_1408bcc40_unk20* handleRefObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408bcc40_refObj) == 0x30, "Struct_1408bcc40_refObj layout");
-}
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_141962d30[];
 extern "C" long DAT_14331c620;
@@ -103,13 +95,13 @@ __int64 CombatDisableActionController::GetTarget(BGSSaveGameBuffer* dest /* src:
     CombatObject_SaveGame();
     s.handle = this->actor;
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&s.handle, &s.obj);
-    Struct_1408bcc40_refObj* refObj = (Struct_1408bcc40_refObj*)s.obj;  // src: GUESS (medium)
+    TESObjectREFR* refObj = (TESObjectREFR*)s.obj;  // src: GUESS (medium)
     dest->WriteTag3((unsigned long long)refObj);
     if (refObj) {
         // Drop one reference; when the count hits a multiple of 0x400, release via the object's vtable slot.
-        unsigned remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) - 1;  // src: GUESS (medium)
+        unsigned remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) - 1;  // src: GUESS (medium)
         if ((remaining & 0x3FF) == 0)
-            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&refObj->handleRefObject)->DeleteThis)(&refObj->handleRefObject);
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*refObj))->DeleteThis)((Struct_1408bcc40_unk20 **)&static_cast<BSHandleRefObject&>(*refObj));
         return remaining;  // src: GUESS (low)
     }
     return 0;

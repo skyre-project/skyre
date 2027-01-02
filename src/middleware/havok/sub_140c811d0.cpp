@@ -1,6 +1,8 @@
 // name: hkpPhantomAgent::createNoPhantomAgent  // src: HAVOK_SDK (similar code, object vote 0.918; the same declaration in the 2010.2.0-r1 x86 libraries; declared static hkpCollisionAgent * hkpPhantomAgent::createNoPhantomAgent(hkpCdBody const &,hkpCdBody const &,hkpCollisionInput const &,hkpContactMgr *))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/hkpCollisionInput.h"
+#include "types/hkpShape.h"
+#include "types/hkpCollidable.h"
 #include "types/hkpCollisionAgent.h"
 #include "types/hkpPhantomAgent.h"
 
@@ -14,14 +16,10 @@ static_assert(sizeof(Struct_140c811d0_unk00) == 0x60, "Struct_140c811d0_unk00 la
 }
 
 namespace {
-struct Struct_140c811d0_p;
-}
-
-namespace {
 // Struct_140c811d0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c811d0_a2 {
     unsigned char _pad_0[0x18];
-    Struct_140c811d0_p* parent;  // 18  src: GUESS (medium)
+    hkpCollidable* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c811d0_a2) == 0x20, "Struct_140c811d0_a2 layout");
 }
@@ -57,32 +55,12 @@ static_assert(sizeof(Struct_140c811d0_m) == 0x20, "Struct_140c811d0_m layout");
 }
 
 namespace {
-// Struct_140c811d0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c811d0_p {
-    unsigned char _pad_0[0x18];
-    Struct_140c811d0_p* parent;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c811d0_p) == 0x20, "Struct_140c811d0_p layout");
-}
-
-namespace {
 // Struct_140c811d0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c811d0_v3 {
     unsigned char _pad_0[0x18];
     Struct_140c811d0_k* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c811d0_v3) == 0x20, "Struct_140c811d0_v3 layout");
-}
-
-namespace {
-// Struct_140c811d0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c811d0_v11 {
-    Struct_140c811d0_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];
-    int shapeType;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140c811d0_v11) == 0x20, "Struct_140c811d0_v11 layout");
 }
 
 namespace {
@@ -101,21 +79,21 @@ extern "C" hkpCollisionAgent* sub_140c811d0(hkpPhantomAgent* bodyA, Struct_140c8
     Struct_140c811d0_v6* currentBody = (Struct_140c811d0_v6*)bodyB;
     if (shapeA->shapeType == 0x1E) {
         void** i = (void**)bodyB;
-        Struct_140c811d0_p* p = bodyB->parent;
+        hkpCollidable* p = bodyB->parent;
         while (p) {
             i = (void**)p;
-            p = p->parent;
+            p = (hkpCollidable *)p->parent;
         }
         void** j = (void**)bodyA;
-        p = (Struct_140c811d0_p*)bodyA->collidableA;
+        p = bodyA->collidableA;
         while (p) {
             j = (void**)p;
-            p = p->parent;
+            p = (hkpCollidable *)p->parent;
         }
         (*(void (**)(void*, void**, void**, __int64))(shapeA->vtbl)->unk58)(shapeA, j, i, (__int64)input);
     }
-    Struct_140c811d0_v11* shapeB = (Struct_140c811d0_v11*)*(void**)currentBody;
-    if (shapeB->shapeType == 0x1E) {
+    hkpShape* shapeB = (hkpShape*)*(void**)currentBody;
+    if (shapeB->type == 0x1E) {
         Struct_140c811d0_k* k = curBodyA->parent;
         while (k) {
             curBodyA = (Struct_140c811d0_v3*)k;
@@ -126,7 +104,7 @@ extern "C" hkpCollisionAgent* sub_140c811d0(hkpPhantomAgent* bodyA, Struct_140c8
             currentBody = (Struct_140c811d0_v6*)m;
             m = m->parent;
         }
-        (*(void (**)(void*, void**, void**, __int64))(shapeB->vtbl)->unk58)(shapeB, (void**)currentBody, (void**)curBodyA, (__int64)input);
+        (*(void (**)(void*, void**, void**, __int64))((*(Struct_140c811d0_unk00 **)shapeB))->unk58)(shapeB, (void**)currentBody, (void**)curBodyA, (__int64)input);
     }
     return nullptr;
 }

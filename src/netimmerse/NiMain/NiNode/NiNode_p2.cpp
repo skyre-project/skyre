@@ -2,6 +2,8 @@
 // Layout: types/NiNode.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiNode.cpp.
 #include "types/BSLightingShaderMaterialBase.h"
+#include "types/BSShaderTextureSet.h"
+#include "types/BSScrapMap.h"
 #include "engine_slots.h"
 #include "types/NiObject.h"
 #include "types/NiRefObject.h"
@@ -27,25 +29,6 @@ struct Struct_o_o_2 {
 }
 
 namespace {
-// Struct_1401ee0e0_newResource: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401ee0e0_newResource {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401ee0e0_newResource) == 0xC, "Struct_1401ee0e0_newResource layout");
-}
-
-namespace {
-// Struct_1401ee0e0_oldResource: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401ee0e0_oldResource {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1401ee0e0_oldResource) == 0x10, "Struct_1401ee0e0_oldResource layout");
-}
-
-namespace {
 // Struct_1401ee0e0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401ee0e0_node {
     unsigned char _pad_0[0xF4];
@@ -54,15 +37,6 @@ struct Struct_1401ee0e0_node {
     char* shaderProperty;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ee0e0_node) == 0x130, "Struct_1401ee0e0_node layout");
-}
-
-namespace {
-// Struct_1401ee0e0_map: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401ee0e0_map {
-    unsigned char _pad_0[0x18];
-    int entryCount;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401ee0e0_map) == 0x1C, "Struct_1401ee0e0_map layout");
 }
 
 namespace {
@@ -323,18 +297,18 @@ bool NiNode::SwapTexturesRecurse(char* map__p /* src: GUESS (medium) */, unsigne
         } else {
             BSShaderProperty* proxy = (BSShaderProperty*)((Struct_1401ee0e0_node*)node)->shaderProperty;  // src: GUESS (medium) -- proxy object
             if (proxy && (proxy->GetRTTI() == BSLightingShaderProperty_ms_RTTI || proxy->GetRTTI() == BSGrassShaderProperty_ms_RTTI)) {
-                Struct_1401ee0e0_newResource* newResource = (Struct_1401ee0e0_newResource*)BGSTextureSet_CreateShaderTextureSet((void*)(*entryData));  // src: GUESS (medium) -- resource to bind
+                BSShaderTextureSet* newResource = (BSShaderTextureSet*)BGSTextureSet_CreateShaderTextureSet((void*)(*entryData));  // src: GUESS (medium) -- resource to bind
                 Struct_1401ee0e0_material* material = (Struct_1401ee0e0_material*)*(char**)&proxy->material;  // src: GUESS (medium) -- proxy material
                 if (!material->unk30) {
                     proxy->SetMaterial((BSShaderMaterial*)material, true);  // BSShaderProperty::SetMaterial
                     material = (Struct_1401ee0e0_material*)*(char**)&proxy->material;
                 }
-                Struct_1401ee0e0_oldResource* oldResource = (Struct_1401ee0e0_oldResource*)material->resource;  // src: GUESS (medium) -- currently bound resource
+                NiRefObject* oldResource = (NiRefObject*)material->resource;  // src: GUESS (medium) -- currently bound resource
                 if ((char*)oldResource != (char*)newResource) {
-                    if (newResource) _InterlockedIncrement((volatile long*)&newResource->refCount);
+                    if (newResource) _InterlockedIncrement((volatile long*)&newResource->_refCount);
                     material->resource = newResource;
-                    if (oldResource && _InterlockedExchangeAdd((volatile long*)&oldResource->refCount, -1) == 1)
-                        ((NiRefObject*)oldResource)->DeleteThis();
+                    if (oldResource && _InterlockedExchangeAdd((volatile long*)&oldResource->_refCount, -1) == 1)
+                        oldResource->DeleteThis();
                 }
                 ((BSLightingShaderMaterialBase*)material)->ClearTextures();
                 BSLightingShaderProperty_LoadTextureSet(proxy, 0);
@@ -371,11 +345,11 @@ bool NiNode::SwapTexturesRecurse(char* map__p /* src: GUESS (medium) */, unsigne
                 }
             }
             ((void (*)(void*, void*))(*(BSMapBase_vtbl**)map)->DeleteItem)(map, erased);  // class: RECORDED (receiver seen in the original game)
-            --((Struct_1401ee0e0_map*)map)->entryCount;
+            --((BSScrapMap*)map)->entryCount;
         }
     }
 L39:
-    if (((Struct_1401ee0e0_map*)map)->entryCount) goto L13;
+    if (((BSScrapMap*)map)->entryCount) goto L13;
     return true;
 L13:
     ++*cursor;

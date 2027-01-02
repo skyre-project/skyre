@@ -56,14 +56,6 @@
 #include "array_element.h"
 
 namespace {
-// Struct_140231280_rec29: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140231280_rec29 {
-    unsigned char _pad_0[0x19D];
-    signed char animationType;  // 19D  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_listRemove_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 6 accesses, class not known)
 struct Struct_listRemove_a0 {
     unsigned char _pad_0[0x8];
@@ -362,14 +354,6 @@ struct Opaque_140230cc0_hit;
 // Opaque_140230cc0_inner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140230cc0_inner;
 namespace {
-// Struct_140230cc0_in: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140230cc0_in {
-    long long hit;                    // 00  src: GUESS (low)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140230cc0_in) == 0x10, "Struct_140230cc0_in layout");
-}
-namespace {
 // Struct_1402310f0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402310f0_p {
     unsigned char _pad_0[0x14];
@@ -612,12 +596,6 @@ struct UnequipArmorFunctor {
 }
 extern "C" unsigned char TESContainer_IsGold(char* form /* src: GUESS (medium) */);  // 1401e0d00
 namespace {
-// Struct_140239cd0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140239cd0_node {
-    void* item;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140239cd0_node) == 0x10, "Struct_140239cd0_node layout");
 // Struct_140239cd0_cobj: a record only this function uses (one container entry, CommonLib's ContainerObject, which has no definition in include/ yet: count, then the object at +8); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_140239cd0_cobj {
     unsigned char _pad_0[0x8];
@@ -787,22 +765,6 @@ static_assert(sizeof(Struct_14023a960_foundEntry) == 0x8, "Struct_14023a960_foun
 }
 typedef uint8_t _BYTE;
 extern "C" bool ExtraDataList_HasQuestObjectAlias(void* self);  // 140172d30
-namespace {
-// Struct_14023b240_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14023b240_form {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14023b240_form) == 0x1B, "Struct_14023b240_form layout");
-}
-namespace {
-// Struct_14023b240_curNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14023b240_curNode {
-    long long entry;                    // 00  src: GUESS (medium)
-    long long nextNode;                    // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14023b240_curNode) == 0x10, "Struct_14023b240_curNode layout");
-}
 namespace {
 // Struct_14023b240_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14023b240_entry {
@@ -1658,32 +1620,32 @@ bool InventoryChanges::RemoveReference(TESObjectREFR* obj /* src: GUESS (medium)
     Struct_140230bf0* outer = (Struct_140230bf0*)this->entryList;  // src: GUESS (medium) (outer list head of the container)
     Opaque_140230cc0_inner* inner = 0;  // src: GUESS (low) (scratch slot reset while scanning outer)
     Opaque_140230cc0_hit* hit = 0;  // src: GUESS (medium) (first inner item whose id matches)
-    Struct_140230cc0_in* it = 0;  // src: GUESS (medium) (outer node whose key matches obj)
+    clib::BSSimpleList<void *>* it = 0;  // src: GUESS (medium) (outer node whose key matches obj)
     int formKey[4];  // src: GUESS (medium) (id produced by sub_1402f60c0)
     char buf[16];  // src: GUESS (low) (out-buffer passed to RemoveItem)
     if (outer != 0) {
         do {
             if ((long long)outer->next == 0 && outer->item == nullptr) break;
             if (it != 0) goto second;
-            it = (Struct_140230cc0_in*)outer->item;
-            if (it->hit != (long long)obj->data.objectReference) {
-                it = (Struct_140230cc0_in*)inner;
+            it = (clib::BSSimpleList<void *>*)outer->item;
+            if ((*(long long*)&it->item) != (long long)obj->data.objectReference) {
+                it = (clib::BSSimpleList<void *>*)inner;
                 outer = outer->next;
             }
         } while (outer != 0);
         if (it != 0) {
         second:
             obj->GetHandle((unsigned*)formKey);
-            Struct_140230cc0_in* in = (Struct_140230cc0_in*)it->next;  // src: GUESS (medium) (inner list cursor)
+            clib::BSSimpleList<void *>* in = it->next;  // src: GUESS (medium) (inner list cursor)
             if (in == 0) return false;
             do {
-                if (in->next == 0 && in->hit == 0) break;
+                if ((*(long long*)&in->next) == 0 && (*(long long*)&in->item) == 0) break;
                 if (hit != 0) goto fire;
-                int* idPtr = ExtraDataList_GetContainerReferenceHandle((void*)in->hit, buf);  // src: GUESS (medium) (id of the inner item)
+                int* idPtr = ExtraDataList_GetContainerReferenceHandle((void*)(*(long long*)&in->item), buf);  // src: GUESS (medium) (id of the inner item)
                 if (*idPtr == formKey[0]) {
-                    hit = (Opaque_140230cc0_hit*)in->hit;
+                    hit = (Opaque_140230cc0_hit*)(*(long long*)&in->item);
                 } else {
-                    in = (Struct_140230cc0_in*)in->next;
+                    in = in->next;
                 }
             } while (in != 0);
             if (hit == 0) return false;
@@ -2071,7 +2033,7 @@ void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUE
                             TaskQueueInterface_QueueAttachWeapon(TaskQueueInterface_pInstance, actor, rec29[0], equipIndex, checkFlag ^ 1);
                         }
                     } else {
-                        ((void**)g_pPlayer->queuedWeaponAttachs)[(equipIndex + 2LL * ((Struct_140231280_rec29*)rec29[0])->animationType)] = rec29[0];
+                        ((void**)g_pPlayer->queuedWeaponAttachs)[(equipIndex + 2LL * (*(signed char*)&((TESObjectWEAP*)rec29[0])->weaponData.animationType))] = rec29[0];
                     }
                 }
             }
@@ -3203,12 +3165,12 @@ long long** InventoryChanges::RemoveGold(Actor* target /* src: GUESS (low) compa
                 break;
         }
     }
-    Struct_140239cd0_node* node = (Struct_140239cd0_node*)*(long long***)this;  // src: GUESS (medium) list head
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)*(long long***)this;  // src: GUESS (medium) list head
     if (node) {
-        Struct_140239cd0_node** next;  // src: GUESS (medium) next link
+        clib::BSSimpleList<void *>** next;  // src: GUESS (medium) next link
         do {
-            next = (Struct_140239cd0_node**)&node->next;
-            if (!node->next && !node->item)
+            next = &node->next;
+            if (!(*(void **)&node->next) && !node->item)
                 break;
             s64* item = (s64*)node->item;  // src: GUESS (medium) node payload
             TESBoundObject* itemTarget = (TESBoundObject*)(*item);  // src: GUESS (medium) target of payload
@@ -3616,7 +3578,7 @@ bool InventoryChanges::ProcessEntryNode(void* foundEntry__p, u64* outEntry /* sr
 void InventoryChanges::RemoveStolenItems(TESObjectREFR* targetForm /* src: GUESS (low) */, TESObjectREFR* filterRef /* src: GUESS (low) */, s64 ownerId /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */) {
     SKD_FN(14023b240);
     long long* node;  // src: GUESS (medium) list cursor
-    Struct_14023b240_curNode* curNode;  // src: GUESS (medium) current list node
+    clib::BSSimpleList<void *>* curNode;  // src: GUESS (medium) current list node
     long long* nextNode;  // src: GUESS (medium) next list node
     Struct_14023b240_entry* entry;  // src: GUESS (medium) container payload
     TESBoundObject* entryKey;  // src: GUESS (low) first field of entry [retyped entryKey -> TESBoundObject: GUESS (confidence: low), read off the code]
@@ -3637,11 +3599,11 @@ void InventoryChanges::RemoveStolenItems(TESObjectREFR* targetForm /* src: GUESS
     node = (long long*)*((long long*)this);
     ownerFilter = ownerId;
     for (;;) {
-        curNode = (Struct_14023b240_curNode*)node;
+        curNode = (clib::BSSimpleList<void *>*)node;
         if (curNode == 0) return;
-        nextNode = (long long*)curNode->nextNode;
-        if (nextNode == 0 && curNode->entry == 0) return;
-        entry = (Struct_14023b240_entry*)curNode->entry;
+        nextNode = (long long*)(*(long long*)&curNode->next);
+        if (nextNode == 0 && (*(long long*)&curNode->item) == 0) return;
+        entry = (Struct_14023b240_entry*)(*(long long*)&curNode->item);
         onlyOne = false;
         node = nextNode;
         if (entry == 0 || entry->countDelta < 0) continue;
@@ -3659,7 +3621,7 @@ void InventoryChanges::RemoveStolenItems(TESObjectREFR* targetForm /* src: GUESS
             removedForm = 0;
             if (form != 0 && (flag = ((char (*)(long long))ExtraDataList_HasQuestObjectAlias)((long long)item), flag == '\0')) {
                 candidateForm = form;
-                if (((Struct_14023b240_form*)form)->formType == '\v') {
+                if ((*(char*)&((TESForm*)form)->formType) == '\v') {
                     candidateForm = 0;
                     removedForm = (TESFaction*)form;
                 }
@@ -3696,7 +3658,7 @@ void InventoryChanges::RemoveStolenItems(TESObjectREFR* targetForm /* src: GUESS
                             }
                             itemCount16 = ((short (*)(long long))ExtraDataList_GetCount_648f0)((long long)item);
                             this->RemoveItem((unsigned*)outResult, (char*)targetForm, (char*)entryKey, itemCount16, 4, (char*)item, (char*)filterRef, 0, 0);
-                            curNode = (Struct_14023b240_curNode*)*((long long*)this);
+                            curNode = (clib::BSSimpleList<void *>*)*((long long*)this);
                             node = (long long*)curNode;
                             if (onlyOne || 1 < count) break;
                         }
@@ -3707,7 +3669,7 @@ void InventoryChanges::RemoveStolenItems(TESObjectREFR* targetForm /* src: GUESS
             if ((long long*)itemNode != (long long*)itemNextSlot->entryList) itemNode = (InventoryChanges*)entry->itemNode;
             if (itemNode == 0) {
                 node = nextNode;
-                if (nextNode != (long long*)curNode->nextNode) node = (long long*)*((long long*)this);
+                if (nextNode != (long long*)(*(long long*)&curNode->next)) node = (long long*)*((long long*)this);
                 break;
             }
             item = (InventoryEntryData*)itemNode->entryList;

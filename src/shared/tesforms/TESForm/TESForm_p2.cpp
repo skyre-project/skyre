@@ -3,6 +3,9 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESForm.cpp.
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
+#include "types/TESAttackDamageForm.h"
+#include "types/BSHandleRefObject.h"
 #include "types/TESFileArray.h"
 #include "types/TESWorldSpace.h"
 #include "types/Struct_14036efb0.h"
@@ -348,19 +351,6 @@ extern "C" __declspec(dllimport) int _stricmp(const char*, const char*);
 extern "C" void* PTR_DAT_142078218[];
 #include "form_components.h"
 #include "singletons.h"
-namespace {
-// Struct_1401e6eb0_tbl2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401e6eb0_tbl2 {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;                 // 04  src: GUESS (medium)
-    unsigned int freeCount;                 // 08  src: GUESS (medium)
-    unsigned int lastFreeIndex;                 // 0C  src: GUESS (medium)
-    void* sentinel;                        // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    void* entries;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401e6eb0_tbl2) == 0x28, "Struct_1401e6eb0_tbl2 layout");
-}
 extern "C" unsigned long _tls_index;
 extern "C" char DAT_142078f3c[];
 extern "C" char DAT_142078f38[];
@@ -527,24 +517,6 @@ struct Struct_1406b82a0_self {
 static_assert(sizeof(Struct_1406b82a0_self) == 0x14, "Struct_1406b82a0_self layout");
 }
 namespace {
-// Struct_1406b82a0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406b82a0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406b82a0_unk20) == 0x10, "Struct_1406b82a0_unk20 layout");
-}
-namespace {
-// Struct_1406b82a0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b82a0_ref {
-    unsigned char _pad_0[0x20];
-    Struct_1406b82a0_unk20* handleRefBase;      // 20  src: GUESS (medium)
-    unsigned char refCount[0xD0];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    void* handler;                        // F8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406b82a0_ref) == 0x100, "Struct_1406b82a0_ref layout");
-}
-namespace {
 // Struct_1406b82a0_sourceFile: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b82a0_sourceFile {
     unsigned char _pad_0[0x20];
@@ -573,8 +545,6 @@ extern "C" int DAT_14219e55c;
 extern "C" void* DAT_143250798;
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 extern "C" char DAT_1417eaaa0[];
-// Opaque_1401e37d0_atk: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401e37d0_atk;
 namespace {
 // Struct_1401e37d0_health: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e37d0_health {
@@ -1018,7 +988,7 @@ void TESForm::InitializeFormDataStructures() {
         char* table1Obj;  // src: GUESS (medium) (result stored to DAT_1421a3808)
         char* obj = (char*)new Obj;  // src: GUESS (medium) (freshly allocated 0x30-byte object)
         if (obj) {
-            Struct_1401e6eb0_tbl2* tbl1 = (Struct_1401e6eb0_tbl2*)(obj + 8);  // src: GUESS (low) (hash-table header inside object)
+            clib::BSTScatterTableBody* tbl1 = (clib::BSTScatterTableBody*)(obj + 8);  // src: GUESS (low) (hash-table header inside object)
             unsigned cap1 = 1;  // src: GUESS (medium) (power-of-two bucket count)
             int shifts1 = 0x1f;  // src: GUESS (medium) (remaining doublings allowed)
             do {
@@ -1026,8 +996,8 @@ void TESForm::InitializeFormDataStructures() {
                 cap1 *= 2;
             } while (cap1 < 0x40000);
             tbl1->capacity = cap1;
-            tbl1->freeCount = cap1;
-            tbl1->lastFreeIndex = cap1;
+            tbl1->free = cap1;
+            tbl1->good = cap1;
             tbl1->sentinel = g_TESForm_InitializeFormDataStructures_data_2;
             unsigned long long* entries = (unsigned long long*)MemoryManager::Instance().Allocate(0x18ull * cap1, 0, 0);  // src: GUESS (medium) (24-byte entry table)
             tbl1->entries = entries;
@@ -1052,14 +1022,14 @@ void TESForm::InitializeFormDataStructures() {
         char* table2Obj;  // src: GUESS (medium) (result stored to DAT_1421a3c60)
         char* obj = (char*)new Obj;  // src: GUESS (medium) (freshly allocated 0x30-byte object)
         if (obj) {
-            Struct_1401e6eb0_tbl2* tbl2 = (Struct_1401e6eb0_tbl2*)(obj + 8);  // src: GUESS (low) (hash-table header inside object)
+            clib::BSTScatterTableBody* tbl2 = (clib::BSTScatterTableBody*)(obj + 8);  // src: GUESS (low) (hash-table header inside object)
             do {
                 if (!shifts2--) break;
                 cap2 *= 2;
             } while (cap2 < 0xfa1);
             tbl2->capacity = cap2;
-            tbl2->freeCount = cap2;
-            tbl2->lastFreeIndex = cap2;
+            tbl2->free = cap2;
+            tbl2->good = cap2;
             tbl2->sentinel = g_TESForm_InitializeFormDataStructures_data;
             unsigned long long* entries = (unsigned long long*)MemoryManager::Instance().Allocate(0x18ull * cap2, 0, 0);  // src: GUESS (medium) (24-byte entry table)
             tbl2->entries = entries;
@@ -1475,12 +1445,12 @@ __int64 TESForm::DispatchActionToReferences(int* actionCode /* src: GUESS (low) 
                 if (sourceFile->handleCount > 0) {
                     do {
                         unsigned handle = sourceFile->handles[(__int64)handleIndex].unk00;  // src: GUESS (medium)
-                        Struct_1406b82a0_ref* resolvedRef = 0;  // src: GUESS (medium)
+                        Actor* resolvedRef = 0;  // src: GUESS (medium)
                         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, (char**)&resolvedRef);
-                        Struct_1406b82a0_ref* ref = resolvedRef;  // src: GUESS (medium)
+                        Actor* ref = resolvedRef;  // src: GUESS (medium)
                         if (ref) {
                             if ((char*)ref != ((char*)TESObjectREFR_pPlayerRefr)) {
-                                AIProcess* handler = (AIProcess*)(ref->handler);  // src: GUESS (medium)
+                                AIProcess* handler = (AIProcess*)(ref->currentProcess);  // src: GUESS (medium)
                                 if (handler) {
                                     int actionArg = *actionCode;  // src: GUESS (medium)
                                     AIProcess_AddActorToDeadBodyArray(handler, &actionArg);
@@ -1488,9 +1458,9 @@ __int64 TESForm::DispatchActionToReferences(int* actionCode /* src: GUESS (low) 
                             }
                         }
                         if (ref) {
-                            long oldRefCount = _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1);  // src: GUESS (medium)
+                            long oldRefCount = _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1);  // src: GUESS (medium)
                             if (((oldRefCount - 1) & 0x3FF) == 0)
-                                ((NiRefObject*)&ref->handleRefBase)->DeleteThis();
+                                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*ref))->DeleteThis();
                         }
                         ++handleIndex;
                     } while (handleIndex < sourceFile->handleCount);
@@ -1828,7 +1798,7 @@ void TESForm::LoadData(TESFile* rec /* src: GUESS (medium) */, char* dst /* src:
     TESValueForm* value = (TESValueForm*)__RTDynamicCast(self, 0, TESForm_TypeDescriptor, TESValueForm_TypeDescriptor, 0);  // src: GUESS (high) TESValueForm mix-in
     Struct_1401e37d0_health* health = (Struct_1401e37d0_health*)__RTDynamicCast(self, 0, TESForm_TypeDescriptor, TESHealthForm_TypeDescriptor, 0);  // src: GUESS (high) TESHealthForm mix-in
     Struct_1401e37d0_health* weight = (Struct_1401e37d0_health*)__RTDynamicCast(self, 0, TESForm_TypeDescriptor, TESWeightForm_TypeDescriptor, 0);  // src: GUESS (high) TESWeightForm mix-in
-    Opaque_1401e37d0_atk* atk = (Opaque_1401e37d0_atk*)__RTDynamicCast(self, 0, TESForm_TypeDescriptor, TESAttackDamageForm_TypeDescriptor, 0);  // src: GUESS (high) TESAttackDamageForm mix-in
+    TESAttackDamageForm* atk = (TESAttackDamageForm*)__RTDynamicCast(self, 0, TESForm_TypeDescriptor, TESAttackDamageForm_TypeDescriptor, 0);  // src: GUESS (high) TESAttackDamageForm mix-in
     if (rec->currentform.formVersion < 0x11 && self->formType == FormType::kAmmo)
         used -= 4;
     if (value) {

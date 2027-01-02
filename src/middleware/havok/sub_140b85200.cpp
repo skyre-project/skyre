@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/hkpVelocityAccumulator.h"
+#include "types/hkpMotion.h"
 
 namespace {
 // Struct_140b85200_v13_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -41,26 +42,6 @@ struct Struct_140b85200_out_2 {
 static_assert(sizeof(Struct_140b85200_out_2) == 0x64, "Struct_140b85200_out_2 layout");
 }
 
-namespace {
-// Struct_140b85200_v13: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b85200_v13 {
-    unsigned char _pad_0[0xE0];
-    unsigned char linearVelocity[0x10];          // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char angularVelocity[0x8];           // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b85200_v13) == 0xF8, "Struct_140b85200_v13 layout");
-}
-
-namespace {
-// Struct_140b85200_out: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b85200_out {
-    unsigned char _pad_0[0x4];
-    unsigned int deactivationClass;                 // 04  src: GUESS (low) (field of hkpVelocityAccumulator)
-    float gravityFactor;                        // 08  src: GUESS (low) (field of hkpVelocityAccumulator)
-};
-static_assert(sizeof(Struct_140b85200_out) == 0xC, "Struct_140b85200_out layout");
-}
-
 extern "C" void* GetGlobal_86ac0();  // 140b86ac0
 extern "C" void* GetGlobal_86ad0();  // 140b86ad0
 extern "C" void* GetGlobal_86ae0();  // 140b86ae0
@@ -84,7 +65,7 @@ extern "C" char DAT_141b5be28[];  // 1.0f
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char* sub_140b85200(float* stepInfo /* src: GUESS (medium) */, char** arr /* src: GUESS (low) */, int numMotions /* src: GUESS (medium) */, int motionOffset /* src: GUESS (medium) */, char* outPtr /* src: GUESS (low) */) {
     for (int i = numMotions - 1; i >= 0; --i, ++arr, outPtr += 0x80) {
-        Struct_140b85200_v13* motion = (Struct_140b85200_v13*)(arr[0] + motionOffset);
+        hkpMotion* motion = (hkpMotion*)(arr[0] + motionOffset);
         switch (sub_140b86b20((char*)((Struct_140b85200_v13_2*)motion)->motionType)) {
         case 0u:
         case 3u:
@@ -92,11 +73,11 @@ extern "C" char* sub_140b85200(float* stepInfo /* src: GUESS (medium) */, char**
             float dt = stepInfo[2];
             float f1 = hkMath_Max2(0.0f, (*(const float*)kFloat_1_copy10) - dt * hkHalf_ToFloat((char*)((Struct_140b85200_v13_2*)motion)->linearDamping));
             __m128 fadeVec = _mm_shuffle_ps(_mm_set_ss(f1), _mm_set_ss(f1), 0);
-            _mm_storeu_ps((float*)&motion->linearVelocity, _mm_mul_ps(fadeVec, *(__m128*)motion->linearVelocity));
+            _mm_storeu_ps((float*)&motion->linearVelocity, _mm_mul_ps(fadeVec, *(__m128*)&motion->linearVelocity));
 
             float f2 = hkMath_Max2(0.0f, (*(const float*)kFloat_1_copy10) - dt * hkHalf_ToFloat((char*)((Struct_140b85200_v13_2*)motion)->angularDamping));
             __m128 shuffled = _mm_shuffle_ps(_mm_set_ss(f2), _mm_set_ss(f2), 0);
-            _mm_storeu_ps((float*)&motion->angularVelocity, _mm_mul_ps(shuffled, *(__m128*)motion->angularVelocity));
+            _mm_storeu_ps((float*)&motion->angularVelocity, _mm_mul_ps(shuffled, *(__m128*)&motion->angularVelocity));
 
             char* out = outPtr;
             sub_140b86b10(out, 0);
@@ -163,8 +144,8 @@ extern "C" char* sub_140b85200(float* stepInfo /* src: GUESS (medium) */, char**
             __m128 m2 = _mm_mul_ps(_mm_loadu_ps((const float*)&coreMatrix[2]), z);
             _mm_storeu_ps((float*)&((hkpVelocityAccumulator*)out)->angularVel, _mm_add_ps(_mm_add_ps(m0, m1), m2));
 
-            ((Struct_140b85200_out*)out)->deactivationClass = sub_140b86b80((char*)motion);
-            ((Struct_140b85200_out*)out)->gravityFactor = hkHalf_ToFloat((char*)((Struct_140b85200_v13_2*)motion)->gravityFactor);
+            ((hkpVelocityAccumulator*)out)->deactivationClass = sub_140b86b80((char*)motion);
+            ((hkpVelocityAccumulator*)out)->gravityFactor = hkHalf_ToFloat((char*)((Struct_140b85200_v13_2*)motion)->gravityFactor);
             break;
         }
         case 7u:
@@ -177,13 +158,13 @@ extern "C" char* sub_140b85200(float* stepInfo /* src: GUESS (medium) */, char**
             float dt = stepInfo[2];
             float f1 = hkMath_Max2(0.0f, (*(const float*)kFloat_1_copy10) - dt * hkHalf_ToFloat((char*)((Struct_140b85200_v13_2*)motion)->linearDamping));
             __m128 fadeVecB = _mm_shuffle_ps(_mm_set_ss(f1), _mm_set_ss(f1), 0);
-            _mm_storeu_ps((float*)&motion->linearVelocity, _mm_mul_ps(fadeVecB, *(__m128*)motion->linearVelocity));
+            _mm_storeu_ps((float*)&motion->linearVelocity, _mm_mul_ps(fadeVecB, *(__m128*)&motion->linearVelocity));
 
             float f2 = hkMath_Max2(0.0f, (*(const float*)kFloat_1_copy10) - dt * hkHalf_ToFloat((char*)((Struct_140b85200_v13_2*)motion)->angularDamping));
             __m128 shuffled = _mm_shuffle_ps(_mm_set_ss(f2), _mm_set_ss(f2), 0);
-            _mm_storeu_ps((float*)&motion->angularVelocity, _mm_mul_ps(shuffled, *(__m128*)motion->angularVelocity));
+            _mm_storeu_ps((float*)&motion->angularVelocity, _mm_mul_ps(shuffled, *(__m128*)&motion->angularVelocity));
 
-            Struct_140b85200_out* out = (Struct_140b85200_out*)outPtr;
+            hkpVelocityAccumulator* out = (hkpVelocityAccumulator*)outPtr;
             _mm_storeu_ps(&((Struct_140b85200_out_2*)out)->invMasses, _mm_loadu_ps(&((Struct_140b85200_v13_2*)motion)->invMasses));
 
             char* b0 = (char*)((Struct_140b85200_v13_2*)motion)->motionState;
@@ -214,7 +195,7 @@ extern "C" char* sub_140b85200(float* stepInfo /* src: GUESS (medium) */, char**
             char* out = outPtr;
             sub_140b86b00(out + 1, 0);
             sub_140b86b10(out, 1);
-            ((Struct_140b85200_out*)out)->gravityFactor = 0.0f;
+            ((hkpVelocityAccumulator*)out)->gravityFactor = 0.0f;
             _mm_storeu_ps((float*)&((hkpVelocityAccumulator*)out)->invMasses, _mm_setzero_ps());
             _mm_storeu_ps((float*)&((hkpVelocityAccumulator*)out)->linearVel, _mm_setzero_ps());
             _mm_storeu_ps((float*)&((hkpVelocityAccumulator*)out)->angularVel, _mm_setzero_ps());
@@ -235,7 +216,7 @@ extern "C" char* sub_140b85200(float* stepInfo /* src: GUESS (medium) */, char**
             _mm_storeu_ps((float*)&((hkpVelocityAccumulator*)out)->scratch0, _mm_loadu_ps((const float*)GetGlobal_86ac0()));
             _mm_storeu_ps((float*)&((hkpVelocityAccumulator*)out)->scratch1, _mm_loadu_ps((const float*)GetGlobal_86ad0()));
             _mm_storeu_ps((float*)&((hkpVelocityAccumulator*)out)->scratch2, _mm_loadu_ps((const float*)GetGlobal_86ae0()));
-            ((Struct_140b85200_out*)out)->gravityFactor = hkHalf_ToFloat((char*)((Struct_140b85200_v13_2*)motion)->gravityFactor);
+            ((hkpVelocityAccumulator*)out)->gravityFactor = hkHalf_ToFloat((char*)((Struct_140b85200_v13_2*)motion)->gravityFactor);
             break;
         }
         default:

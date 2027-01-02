@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Clears -2 state in the record table at *a1, calls DAT_143275ae0->vt[0x60](*a1), then nulls *a1.
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -12,21 +13,13 @@ struct Struct_140e6e980_offset {
 };
 }
 
-namespace {
-// Struct_140e6e980_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e6e980_result {
-    unsigned char _pad_0[0x8];
-    long long hashMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e6e980_result) == 0x10, "Struct_140e6e980_result layout");
-}
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e6e980(long long* self) {
-    Struct_140e6e980_result* result = (Struct_140e6e980_result*)(*self);
+    GHashSetBase__TableType* result = (GHashSetBase__TableType*)(*self);
     if (result) {
         unsigned long long offset = 0;
-        long long remaining = result->hashMask + 1;
+        long long remaining = (long long)result->SizeMask + 1;
         do {
             if (((Struct_140e6e980_offset*)((char*)offset + *self))->nextInChain != -2)
                 *(long long*)&((Struct_140e6e980_offset*)((char*)offset + *self))->nextInChain = -2;
@@ -34,7 +27,7 @@ extern "C" long long sub_140e6e980(long long* self) {
             --remaining;
         } while (remaining);
         GMemoryHeap* obj = GMemory_pGlobalHeap;
-        result = (Struct_140e6e980_result*)(((long long (*)(void*, long long))obj->vtbl->Free)(obj, *self));
+        result = (GHashSetBase__TableType*)(((long long (*)(void*, long long))obj->vtbl->Free)(obj, *self));
         *self = 0;
     }
     return (long long)result;

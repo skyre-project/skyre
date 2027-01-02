@@ -1,6 +1,7 @@
 // name: hkpSuspendInactiveAgentsUtil::islandDeactivatedCallback  // src: HAVOK_SDK (slot of the vtable at +16 of hkpSuspendInactiveAgentsUtil; the class has there hkpSuspendInactiveAgentsUtil::islandDeactivatedCallback there (same slot count); `this` is the subobject at that offset)
 // sub_1410a5a50: processes collision agent tracks with temporary filter overrides
 #include "types/hkpSimulationIsland.h"
+#include "types/hkpWorld.h"
 #include <stdint.h>
 #include <xmmintrin.h>
 #include "types/hkpSuspendInactiveAgentsUtil.h"
@@ -46,16 +47,6 @@ struct Struct_1410a5a50_dispatcher_b {
     unsigned char _pad_0[0x1CF0];
     void* updateFilterFunc;  // 1CF0  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_1410a5a50_world: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410a5a50_world {
-    unsigned char _pad_0[0xC8];
-    void* collisionInput;                        // C8  src: GUESS (medium)
-    unsigned long long unkD0;           // D0
-};
-static_assert(sizeof(Struct_1410a5a50_world) == 0xD8, "Struct_1410a5a50_world layout");
 }
 
 extern "C" char* hkpCollisionFilter_ctor(char* a);  // 140b3cda0
@@ -143,8 +134,8 @@ struct AgentTrack {
 extern "C" void sub_1410a5a50(void* basePart /* src: GUESS (low) */, hkpSimulationIsland* island /* src: GUESS (low) */) {
     const WholeObject<hkpSuspendInactiveAgentsUtil, 0x10> self(basePart);  // called through the hkpIslandActivationListener part at 10
     NeverCollideFilter neverFilter;
-    Struct_1410a5a50_world* world = (Struct_1410a5a50_world*)self->world;  // src: GUESS (low)
-    Clear1nTracksFilter clearFilter(world->unkD0);
+    hkpWorld* world = self->world;  // src: GUESS (low)
+    Clear1nTracksFilter clearFilter((unsigned long long)world->collisionFilter);
 
     CollisionInput* srcInput = (CollisionInput*)world->collisionInput;
     CollisionInput localInput = *srcInput;

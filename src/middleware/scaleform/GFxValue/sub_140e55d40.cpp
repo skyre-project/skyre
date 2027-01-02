@@ -2,15 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e55d40: cloned from sub_140da55e0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140e55d40: dual-slot identity check; dispatches to sub_140d12b80 on match, else sub_140d12990.
-
-namespace {
-// Struct_140e55d40_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e55d40_v7 {
-    unsigned char _pad_0[0x8];
-    long long lowercaseNode;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e55d40_v7) == 0x10, "Struct_140e55d40_v7 layout");
-}
+#include "types/GASStringNode.h"
 
 namespace {
 // Struct_140e55d40_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -55,16 +47,16 @@ extern "C" unsigned char GASPrototypeBase_GetMemberRawConstructor(long long prot
 
 extern "C" char sub_140e55d40(long long objectInterface /* src: GUESS (medium) */, Struct_140e55d40_a2* stringContext, long long* name, void* value) {
     Struct_140e55d40_v12* unk00 = (Struct_140e55d40_v12*)stringContext->globalContext;
-    Struct_140e55d40_v7* object = (Struct_140e55d40_v7*)*name;
+    GASStringNode* object = (GASStringNode*)*name;
     bool matchesConstructor;
     if (stringContext->swfVersion > 6) {
         matchesConstructor = (long long)unk00->constructorName == (long long)object;
     } else {
-        if (!object->lowercaseNode) {
+        if (!object->pLower) {
             GASString_ResolveLowercase_Impl((unsigned long long*)object);
-            object = (Struct_140e55d40_v7*)*name;
+            object = (GASStringNode*)*name;
         }
-        matchesConstructor = unk00->constructorName->unk08 == object->lowercaseNode;
+        matchesConstructor = unk00->constructorName->unk08 == (long long)object->pLower;
     }
     char isConstructor2 = matchesConstructor;
     if (matchesConstructor)
@@ -75,11 +67,11 @@ extern "C" char sub_140e55d40(long long objectInterface /* src: GUESS (medium) *
         if (stringContext->swfVersion > 6) {
             matchesProto = (long long)globalContext->prototypeName == (long long)object;
         } else {
-            if (!object->lowercaseNode) {
+            if (!object->pLower) {
                 GASString_ResolveLowercase_Impl((unsigned long long*)object);
-                object = (Struct_140e55d40_v7*)*name;
+                object = (GASStringNode*)*name;
             }
-            matchesProto = globalContext->prototypeName->unk08 == object->lowercaseNode;
+            matchesProto = globalContext->prototypeName->unk08 == (long long)object->pLower;
         }
         if (matchesProto)
             goto L_match;

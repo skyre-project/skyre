@@ -41,14 +41,6 @@ struct Struct_14018a070_resolved {
 static_assert(sizeof(Struct_14018a070_resolved) == 0x134, "Struct_14018a070_resolved layout");
 }
 
-namespace {
-// Struct_14018a070_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14018a070_entry {
-    unsigned char _pad_0[0x30];
-    long long parent;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14018a070_entry) == 0x38, "Struct_14018a070_entry layout");
-}
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 extern "C" float DAT_142077628;
 extern "C" char DAT_1420d663c;
@@ -115,7 +107,7 @@ void ExtraAttachedArrows3D::Update(char forceRetire /* src: GUESS (low) */) {
             long long ring /* src: GUESS (medium) */ = (long long)this->data.data;
             {
                 AutoMemContext tagScope(MC_GAME_EXTRADATA);  // src: GUESS (medium) -- TLS alloc-tag scope for release
-                Struct_14018a070_entry* entry /* src: GUESS (medium) */ = (Struct_14018a070_entry*)*(long long*)&((Struct_ExtraAttachedArrows3D_data_data_el*)ring)[slot].unk00;
+                NiAVObject* entry /* src: GUESS (medium) */ = (NiAVObject*)*(long long*)&((Struct_ExtraAttachedArrows3D_data_data_el*)ring)[slot].unk00;
                 if (entry != 0 && entry->parent != 0) {
                     char useQueue /* src: GUESS (medium) */ = TaskQueueInterface_ShouldUseTaskQueue();
                     if (useQueue == 0) {

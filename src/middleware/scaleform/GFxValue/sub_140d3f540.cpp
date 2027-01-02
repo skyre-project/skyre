@@ -2,29 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d3f540: tears down a linked list of nodes at a1->0x98, releasing refcounted members and calling the vtable slot 0x60 on each node.
 #include "types/GMemoryHeap.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/GFxMovieRoot.h"
 #include "global_names.h"  // global names
 
-
-namespace {
-// Struct_140d3f540_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d3f540_v6 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d3f540_v6) == 0x18, "Struct_140d3f540_v6 layout");
-}
-
-namespace {
-// Struct_140d3f540_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d3f540_v8 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d3f540_v8) == 0x18, "Struct_140d3f540_v8 layout");
-}
 
 namespace {
 // Struct_140d3f540_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -75,11 +56,11 @@ extern "C" long long sub_140d3f540(GFxMovieRoot* self) {
             GArray_GASValue_2_GArrayDefaultPolicy_dtor((char*)&unk98->arguments);
             unsigned char unk40 = unk98->functionFlags;
             if (!(unk40 & 2)) {
-                Struct_140d3f540_v6* unk30 = (Struct_140d3f540_v6*)unk98->function;
+                GRefCountBaseGC_323* unk30 = (GRefCountBaseGC_323*)unk98->function;
                 if (unk30) {
-                    int unk10 = unk30->refCount;
+                    int unk10 = unk30->RefCount;
                     if (unk10 & 0x3ffffff) {
-                        unk30->refCount = unk10 - 1;
+                        unk30->RefCount = unk10 - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
                         unk40 = unk98->functionFlags;
                     }
@@ -87,11 +68,11 @@ extern "C" long long sub_140d3f540(GFxMovieRoot* self) {
             }
             unk98->function = 0;
             if (!(unk40 & 1)) {
-                Struct_140d3f540_v8* unk38 = (Struct_140d3f540_v8*)unk98->localFrame;
+                GRefCountBaseGC_323* unk38 = (GRefCountBaseGC_323*)unk98->localFrame;
                 if (unk38) {
-                    int unk10 = unk38->refCount;
+                    int unk10 = unk38->RefCount;
                     if (unk10 & 0x3ffffff) {
-                        unk38->refCount = unk10 - 1;
+                        unk38->RefCount = unk10 - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)unk38);
                     }
                 }

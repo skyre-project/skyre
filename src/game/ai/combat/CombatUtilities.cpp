@@ -265,15 +265,6 @@ extern "C" float sub_1406874a0(long long);
 extern "C" float CombatUtilities_GetAttackerTargetExtents(Actor* p1, Actor* p2);  // 1408669a0
 extern "C" bool CombatUtilities_IsOffensiveItem(char* p);  // 14086b1b0
 extern "C" void CombatUtilities_CalculateItemRanges(Actor* self, char* obj, int* pi, float* pf, void* extra);  // 14086aca0
-namespace {
-// Struct_140866220_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140866220_holder {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140866220_holder) == 0x10, "Struct_140866220_holder layout");
-}
 extern "C" void* DAT_1421a0598;
 extern "C" char DAT_143254bc0[];
 extern "C" void* bhkWorld_GetGravity(void*);  // 141049b50
@@ -545,7 +536,7 @@ LABEL_16:
 // static
 __int64 CombatUtilities::Init() {
     SKD_FN(140866220);
-    Struct_140866220_holder* holder = (Struct_140866220_holder*)bhkWorld_GetGravity(*(void**)ExteriorCellSingleton_pInstance);  // src: GUESS (low)
+    NiPoint3* holder = (NiPoint3*)bhkWorld_GetGravity(*(void**)ExteriorCellSingleton_pInstance);  // src: GUESS (low)
     *(float*)CombatUtilities_fWorldGravity = holder->z * -69.991249f;
     return (__int64)holder;
 }

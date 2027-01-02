@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructed sub_1407cead0: per-frame actor/anim update; dispatches virtual calls and sets state flags.
 #include "types/TESObjectCELL.h"
+#include "types/bhkCharacterController.h"
+#include "types/IAnimationGraphManagerHolder.h"
 #include "types/FixedStrings.h"
 #include "types/Actor.h"
 #include "types/GetUpStartHandler.h"
@@ -9,23 +11,6 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1407cead0_a1: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1407cead0_a1 {
-    unsigned char _pad_0[0x38];
-    void* graphHolder;  // 38  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1407cead0_v6_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407cead0_v6_2 {
-    unsigned char _pad_0[0x24C];
-    unsigned char unk24C[0x4];  // 24C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407cead0_v6_2) == 0x250, "Struct_1407cead0_v6_2 layout");
-}
 
 namespace {
 // Struct_1407cead0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -39,14 +24,6 @@ static_assert(sizeof(Struct_1407cead0_unk00) == 0x20, "Struct_1407cead0_unk00 la
 namespace {
 // Struct_1407cead0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of bhkCharacterController at the same offsets
-struct Struct_1407cead0_v6 {
-    Struct_1407cead0_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x214];
-    int wantState;  // 21C
-    unsigned char _pad_220[0xC];
-    unsigned int calculatePitchTimer;  // 22C
-};
-static_assert(sizeof(Struct_1407cead0_v6) == 0x230, "Struct_1407cead0_v6 layout");
 }
 
 extern "C" void* FixedStrings_GetSingleton(void);  // 1401544f0
@@ -74,15 +51,15 @@ extern "C" char sub_1407cead0(GetUpStartHandler* self, Actor* actor) {
     int getUpType;
     (void)((void*)self);
     FixedStrings* r = (FixedStrings*)FixedStrings_GetSingleton();
-    (*(void (**)(void*, void*, int*))((char*)((((Struct_1407cead0_a1*)actor)->graphHolder)) + 0x88))(&(((Struct_1407cead0_a1*)actor)->graphHolder), &r->iGetUpType, &getUpType);
+    (*(void (**)(void*, void*, int*))((char*)(((*(void **)&static_cast<IAnimationGraphManagerHolder&>(*(actor))))) + 0x88))((void **)&(static_cast<IAnimationGraphManagerHolder&>(*(actor))), &r->iGetUpType, &getUpType);
     TESObjectCELL* parentCell = actor->parentCell;
     long long worldHandle;
     if (parentCell)
         worldHandle = (long long)parentCell->GetbhkWorld();
     else
         worldHandle = 0;
-    Struct_1407cead0_v6* object = (Struct_1407cead0_v6*)Actor_GetCharController((char*)actor);
-    *(long long*)((Struct_1407cead0_v6_2*)object)->unk24C = 0;
+    bhkCharacterController* object = (bhkCharacterController*)Actor_GetCharController((char*)actor);
+    *(long long*)&object->pitchAngle = 0;
     float t = actor->data.angle.z * kFloat_Neg0p5;
     __m128 s = sincosf_a8050(t);  // retail +0x6e: [rsp+0x28] = sin, shufps xmm2,xmm0,1 -> [rsp+0x2c] = cos
     float r0 = _mm_cvtss_f32(s);
@@ -97,8 +74,8 @@ extern "C" char sub_1407cead0(GetUpStartHandler* self, Actor* actor) {
     zeroVector[0] = actor->data.location.x * k;
     zeroVector[2] = actor->data.location.z * k;
     zeroVector[1] = actor->data.location.y * k;
-    (*(void (**)(void*, float*, bool, int))(object->vtbl)->unk18)(object, zeroVector, true, 0);
-    object->calculatePitchTimer = bhkCharacterController_fCalculatePitchTimeOut;
+    (*(void (**)(void*, float*, bool, int))((*(Struct_1407cead0_unk00 **)object))->unk18)(object, zeroVector, true, 0);
+    (*(unsigned int*)&object->calculatePitchTimer) = bhkCharacterController_fCalculatePitchTimeOut;
     int unk21C = 5;
     if (getUpType != 2)
         unk21C = 2;

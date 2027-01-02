@@ -1,6 +1,7 @@
 // BSModelDB__QueuedHandles: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSModelDB__QueuedHandles.h
 #include "types/BSModelDB__QueuedHandles.h"
+#include "types/_nested.h"
 #include "types/BSResource__IEntryDB__PostFlushNotify.h"
 #include "types/BSQueuedResourceCollectionBase.h"
 #include <stddef.h>
@@ -8,8 +9,6 @@
 #include "global_names.h"  // global names
 struct QueuedFile;
 
-namespace {
-}
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" long long sub_1401afd00(void* array /* src: GUESS (medium) */);
 extern "C" void BSResource_IEntryDB_PostFlushNotify_dtor(void* member /* src: GUESS (low) */);  // 140ecd3f0
@@ -20,19 +19,9 @@ struct BSModelDB__QueuedHandles;
 extern "C" BSModelDB__QueuedHandles* BSModelDB_QueuedHandles_delete_527f0(void* self, char freeSelf);
 // Opaque_140fc9cb0_arg4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fc9cb0_arg4;
-namespace {
-// Struct_140fc9cb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fc9cb0_node {
-    void* modelPath;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fc9cb0_node) == 0x10, "Struct_140fc9cb0_node layout");
-}
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, size_t n, const char* src);
 extern "C" __declspec(dllimport) int strcat_s(char* dst, size_t n, const char* src);
 extern "C" void BSModelDB_QueuedHandles_AddRequest(void* context /* src: GUESS (low) */, const char* str /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */);
-namespace {
-}
 extern "C" volatile long DAT_14331f578;
 extern "C" volatile long DAT_14331f57c;
 
@@ -71,13 +60,13 @@ BSModelDB__QueuedHandles* BSModelDB__QueuedHandles::sub_140152448(char deleteFla
 void BSModelDB__QueuedHandles::AddRequestList(void* arModelList__p, const char* apBasePath /* name src: FO4_PDB */, void* arArgs__p) {
     SKD_FN(140fc9cb0);
     BSQueuedResourceCollectionBase* context /* src: GUESS (low) */ = (BSQueuedResourceCollectionBase*)this;
-    Struct_140fc9cb0_node* arModelList /* name src: FO4_PDB */ = (Struct_140fc9cb0_node*)arModelList__p;
+    clib::BSSimpleList<void *>* arModelList /* name src: FO4_PDB */ = (clib::BSSimpleList<void *>*)arModelList__p;
     Opaque_140fc9cb0_arg4* arArgs /* name src: FO4_PDB */ /* src: GUESS (low) */ = (Opaque_140fc9cb0_arg4*)arArgs__p;
     if (arModelList) {
-        Struct_140fc9cb0_node* node = arModelList;  // src: GUESS (medium) walks list via next pointer at +8
+        clib::BSSimpleList<void *>* node = arModelList;  // src: GUESS (medium) walks list via next pointer at +8
         do {
-            char* str = (char*)node->modelPath;  // src: GUESS (medium) string pointer at offset 0 of node
-            if (node->modelPath) {
+            char* str = (char*)node->item;  // src: GUESS (medium) string pointer at offset 0 of node
+            if (node->item) {
                 if (apBasePath) {
                     // Build "prefix + str" in a fixed 260-char scratch buffer before forwarding.
                     char combined[272];  // src: GUESS (medium) 0x104 byte buffer
@@ -87,7 +76,7 @@ void BSModelDB__QueuedHandles::AddRequestList(void* arModelList__p, const char* 
                 }
                 BSModelDB_QueuedHandles_AddRequest(context, str, arArgs);
             }
-            node = (Struct_140fc9cb0_node*)node->next;
+            node = node->next;
         } while (node);
     }
 }

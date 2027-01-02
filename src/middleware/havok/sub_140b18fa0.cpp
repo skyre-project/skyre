@@ -2,16 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Accumulates a1+0x68 by a3; if the window test passes, pushes a 24-byte record (idx, a1+0x60, sub_140ace660 result) into a ring buffer.
 #include "types/hkbTimerModifier.h"
-
-namespace {
-// Struct_140b18fa0_context: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140b18fa0_context {
-    unsigned char _pad_0[0x58];
-    char* behaviorGraph;  // 58  src: GUESS (medium)
-    unsigned char _pad_60[0x20];
-    void* eventQueue;  // 80  src: GUESS (medium)
-};
-}
+#include "types/hkbCharacter.h"
 
 namespace {
 // Struct_140b18fa0_tmp_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -69,8 +60,8 @@ extern "C" void sub_140b18fa0(hkbTimerModifier* self, void** context /* name src
     }
     RingBuf* ringBuf = (RingBuf*)context[3];
     if (!ringBuf)
-        ringBuf = *(RingBuf**)&((Struct_140b18fa0_context*)context[0])->eventQueue;
-    char* unk10 = hkbBehaviorGraph_getNodeClone_ce660(((Struct_140b18fa0_context*)context[0])->behaviorGraph, (char*)self);
+        ringBuf = *(RingBuf**)&((hkbCharacter*)context[0])->eventQueue;
+    char* unk10 = hkbBehaviorGraph_getNodeClone_ce660((char *)((hkbCharacter*)context[0])->behaviorGraph, (char*)self);
     Struct_140b18fa0_v8* source = (Struct_140b18fa0_v8*)ringBuf->src;
     int id = self->alarmEvent.id;
     Rec tmp;

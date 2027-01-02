@@ -1,6 +1,9 @@
 // name: GFxEditTextCharacter::ReplaceSel  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.500, 5 matched callees agree; declared static void GFxEditTextCharacter::ReplaceSel(GASFnCall const &))
 // sub_140d89860: Scaleform GFx TextField replaceSelectedText handler
 #include "types/GASFnCall.h"
+#include "types/GASStringNode.h"
+#include "types/GFxTextEditorKit.h"
+#include "types/GFxTextDocView.h"
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
 #include "types/GMemoryHeap.h"
@@ -10,15 +13,6 @@
 namespace {
 struct Struct_140d89860_ed;
 }
-namespace {
-// Struct_140d89860_unk180: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d89860_unk180 {
-    unsigned char _pad_0[0x10];
-    Struct_140d89860_ed* selection;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d89860_unk180) == 0x18, "Struct_140d89860_unk180 layout");
-}
-
 namespace {
 // Struct_140d89860_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d89860_unk00 {
@@ -67,33 +61,11 @@ static_assert(sizeof(Struct_140d89860_ed) == 0x48, "Struct_140d89860_ed layout")
 }
 
 namespace {
-// Struct_140d89860_str: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d89860_str {
-    void* text;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d89860_str) == 0x18, "Struct_140d89860_str layout");
-}
-
-namespace {
-// Struct_140d89860_tf_unk118: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d89860_tf::unk118; class not known)
-struct Struct_140d89860_tf_unk118 {
-    unsigned char _pad_0[0x10];
-    Struct_140d89860_docInner* unk10;  // 10
-    unsigned char _pad_18[0x168];
-    char* unk180;  // 180
-};
-static_assert(sizeof(Struct_140d89860_tf_unk118) == 0x188, "Struct_140d89860_tf_unk118 layout");
-}
-
-namespace {
 // Struct_140d89860_tf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d89860_tf {
     Struct_140d89860_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x110];
-    Struct_140d89860_tf_unk118* doc;  // 118  src: GUESS (low)
+    GFxTextDocView* doc;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x50];
     void* styleSheet;  // 170  src: GUESS (low)
 };
@@ -136,14 +108,14 @@ extern "C" void sub_140d89860(GASFnCall* fnCall /* src: GUESS (medium) */) {
     long long str;
     GASValue_ToStringImpl(arg, &str, ctx, -1, 0);
 
-    Struct_140d89860_docInner* docInner = tf->doc->unk10;
+    Struct_140d89860_docInner* docInner = (Struct_140d89860_docInner *)tf->doc->pDocument;
     void* cb38 = docInner->textFormat;
     void* cb30 = docInner->paragraphFormat;
 
     unsigned int len = GASString_GetLength(&str);
     unsigned long long len64 = len;
 
-    Struct_140d89860_ed* ed = ((Struct_140d89860_unk180*)tf->doc->unk180)->selection;
+    Struct_140d89860_ed* ed = (Struct_140d89860_ed *)tf->doc->pEditorKit->pDocView;
     unsigned long long endPos = ed->endPos;
     unsigned long long pos38 = ed->startPos;
     unsigned long long startPos = endPos;
@@ -166,7 +138,7 @@ extern "C" void sub_140d89860(GASFnCall* fnCall /* src: GUESS (medium) */) {
     }
 
     unsigned long long newPos = startPos + len64;
-    GFxTextEditorKit_SetCursorPos(tf->doc->unk180, newPos, false);
+    GFxTextEditorKit_SetCursorPos((char *)tf->doc->pEditorKit, newPos, false);
 
     if (cb30)
         GFxTextDocView_SetParagraphFormat((char*)tf->doc, cb30, startPos, newPos);
@@ -177,7 +149,7 @@ extern "C" void sub_140d89860(GASFnCall* fnCall /* src: GUESS (medium) */) {
     if (root)
         root->movieFlags |= 0x400u;
 
-    Struct_140d89860_str* snode = (Struct_140d89860_str*)str;
-    if ((snode->refCount += -1) == 0)
+    GASStringNode* snode = (GASStringNode*)str;
+    if ((snode->RefCount += -1) == 0)
         GASStringNode_ReleaseNode(snode);
 }

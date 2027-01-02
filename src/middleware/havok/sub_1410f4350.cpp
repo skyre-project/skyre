@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410f4350: checks buildMassProperties was run (else reports + debugbreak), copies convex-hull mass blocks to two out-params, returns the source pointer.
 #include "types/hkError.h"
+#include "types/hkgpConvexHull.h"
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
@@ -31,11 +32,6 @@ static_assert(sizeof(Struct_1410f4350_a1_unk10) == 0x1C8, "Struct_1410f4350_a1_u
 namespace {
 // Struct_1410f4350_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of hkgpConvexHull at the same offsets
-struct Struct_1410f4350_a1 {
-    unsigned char _pad_0[0x10];
-    Struct_1410f4350_a1_unk10* data;  // 10
-};
-static_assert(sizeof(Struct_1410f4350_a1) == 0x18, "Struct_1410f4350_a1 layout");
 }
 
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
@@ -44,14 +40,14 @@ extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf
 extern "C" char* hkOstream_write_unsigned_int(char* self, int a);  // 140aaf120
 extern "C" void* DAT_14325a898;
 
-extern "C" char* sub_1410f4350(Struct_1410f4350_a1* self, __m128* inertiaSpace /* name src: FO4_PDB */, __m128* inertiaDiagonal /* name src: FO4_PDB */) {
-    if (!self->data->unk1C4) {
+extern "C" char* sub_1410f4350(hkgpConvexHull* self, __m128* inertiaSpace /* name src: FO4_PDB */, __m128* inertiaDiagonal /* name src: FO4_PDB */) {
+    if (!((Struct_1410f4350_a1_unk10 *)self->data)->unk1C4) {
         void* errorStream[4];
         char buffer[512];
         hkErrStream_ctor(errorStream, buffer, 0x200);
         void* messageStream = ((void* (*)(void*, const char*))hkOstream_write_char_const)(errorStream,
                                                                                           "No mass properties available (");
-        char* numberStream = hkOstream_write_unsigned_int((char*)messageStream, self->data->unk1C0);
+        char* numberStream = hkOstream_write_unsigned_int((char*)messageStream, ((Struct_1410f4350_a1_unk10 *)self->data)->unk1C0);
         hkOstream_write_char_const(numberStream,
                                    ") hkgpConvexHull::buildMassProperties need to be called before this operation.");
         void* obj = hkSingleton_hkError_s_instance;

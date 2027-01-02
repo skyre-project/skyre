@@ -62,8 +62,6 @@ struct Obj {
     unsigned size;
 };
 }
-// Opaque_14039b440_entry: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14039b440_entry;
 struct BGSQuestObjective;
 struct HUDData;
 namespace {
@@ -384,7 +382,7 @@ void BGSQuestObjective::ClearTargetList() {
         // Count is re-read on each pass; the array pointer is reloaded because the free call may change it.
         for (unsigned index = 0; index < self->numTargets; index++) {  // src: GUESS (medium) loop index over entries
             entries = (void**)self->targets;
-            Opaque_14039b440_entry* entry = (Opaque_14039b440_entry*)entries[index];  // src: GUESS (medium) current element
+            TESQuestTarget* entry = (TESQuestTarget*)entries[index];  // src: GUESS (medium) current element
             if (entry) {
                 TESQuestTarget_dtor(entry);
                 // Sized free of the 0x60-byte entry object.

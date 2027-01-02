@@ -1,6 +1,7 @@
 // BSModelDB__DBTraits: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSModelDB__DBTraits.h
 #include "types/BSModelDB__DBTraits.h"
+#include "engine_views.h"
 #include "types/BSModelDB__BSModelProcessor.h"
 #include "types/NiNode.h"
 #include "types/IRendererResourceManager.h"
@@ -159,21 +160,9 @@ struct Struct_140fc8ac0_tlsBlock {
 static_assert(sizeof(Struct_140fc8ac0_tlsBlock) == 0x9E5, "Struct_140fc8ac0_tlsBlock layout");
 }
 namespace {
-struct Struct_140fc8ac0_refObj;
-}
-namespace {
-// Struct_140fc8ac0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fc8ac0_refObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140fc8ac0_refObj) == 0x10, "Struct_140fc8ac0_refObj layout");
-}
-namespace {
 // Struct_140fc8ac0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc8ac0_slot {
-    Struct_140fc8ac0_refObj* model;  // 00  src: GUESS (medium)
+    CountedObject* model;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc8ac0_slot) == 0x8, "Struct_140fc8ac0_slot layout");
 }
@@ -297,7 +286,7 @@ bool BSModelDB__DBTraits::IsReleasable(long long, void* slot__p) {
     Struct_140fc8ac0_tlsBlock* tlsBlock = (Struct_140fc8ac0_tlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);  // src: GUESS (medium) (per-thread TLS block)
     if (tlsBlock->isReleaseForced)  // per-thread flag byte
         return true;
-    Struct_140fc8ac0_refObj* refObj = slot->model;  // src: GUESS (medium) (object held by slot)
+    CountedObject* refObj = slot->model;  // src: GUESS (medium) (object held by slot)
     if (!refObj)
         return true;
     return refObj->refCount == 1;  // refcount == 1

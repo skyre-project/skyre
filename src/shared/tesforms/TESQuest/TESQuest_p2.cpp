@@ -2,6 +2,7 @@
 // Layout: types/TESQuest.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESQuest.cpp.
 #include "types/Struct_1403d34a0.h"
+#include "types/_nested.h"
 #include "types/BGSDynamicPersistenceManager.h"
 #include "types/BGSScene.h"
 #include "types/BGSBaseAlias.h"
@@ -19,16 +20,6 @@ struct Struct_1403d4fa0_e {
 static_assert(sizeof(Struct_1403d4fa0_e) == 0x8, "Struct_1403d4fa0_e layout");
 }
 
-namespace {
-// Struct_1403d4fa0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403d4fa0_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int size;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403d4fa0_arr) == 0x14, "Struct_1403d4fa0_arr layout");
-}
 struct IAllocatorFunctor;
 extern "C" void* BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void* guard);  // 1402057e0
 extern "C" unsigned long BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(void* guard);  // 140205810
@@ -127,7 +118,7 @@ void TESQuest::ForceRefIntoAlias(unsigned stage, TESForm* ref) {
     if (stored != curHandle) {
         this->ClearRefAlias(q);
 
-        Struct_1403d4fa0_arr* arr = (Struct_1403d4fa0_arr*)&this->promotedRefs;  // BSTArray<u32> {data, cap, size}
+        clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->promotedRefs;  // BSTArray<u32> {data, cap, size}
         unsigned size = arr->size;
         unsigned idx = 0xffffffffu;
         unsigned i = 0;

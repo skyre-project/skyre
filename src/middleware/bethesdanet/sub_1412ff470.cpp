@@ -1,17 +1,7 @@
 // name: std::_Tree::_Erase_1412ff470  // src: GUESS (confidence: high) (frees all nodes of a subtree, the right side by calling itself)
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412ff470_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412ff470_v6 {
-    long unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int useCount;                          // 08  src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412ff470_v6) == 0x10, "Struct_1412ff470_v6 layout");
-}
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_1412ff470_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -34,7 +24,7 @@ extern "C" __int64 sub_1412ff470(__int64 a1, __int64* root /* src: GUESS (low) *
     while (!*(char*)&i->isNil) {
         result = sub_1412ff470(a1, (__int64*)((__int64*)i)[2]);
         i = (Struct_1412ff470_i*)*(__int64*)i;
-        volatile Struct_1412ff470_v6* control = (Struct_1412ff470_v6*)parent[6];
+        volatile std__Ref_count_base* control = (std__Ref_count_base*)parent[6];
         if (control) {
             volatile long* rc = (volatile long*)&control->useCount;
             result = (unsigned int)_InterlockedExchangeAdd(rc, 0xFFFFFFFF);

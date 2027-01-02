@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Variant-slot rebind: classify a2 via vcall, update tagged handle at a1 with refcount juggling.
 #include "types/GASValue.h"
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GFxASCharacter.h"
 #include "types/GFxCharacterHandle.h"
 #include "types/Struct_140d0cbf0.h"
 
@@ -16,30 +18,12 @@ static_assert(sizeof(Struct_140d0d810_unk20) == 0x68, "Struct_140d0d810_unk20 la
 }
 
 namespace {
-// Struct_140d0d810_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d0d810_p {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0d810_p) == 0x14, "Struct_140d0d810_p layout");
-}
-
-namespace {
 // Struct_140d0d810_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0d810_v10 {
     unsigned char _pad_0[0x10];
     unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0d810_v10) == 0x14, "Struct_140d0d810_v10 layout");
-}
-
-namespace {
-// Struct_140d0d810_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d0d810_v5 {
-    unsigned char _pad_0[0xD0];
-    char* characterHandle;  // D0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d0d810_v5) == 0xD8, "Struct_140d0d810_v5 layout");
 }
 
 namespace {
@@ -88,9 +72,9 @@ extern "C" char sub_140d0d810(GASValue* self /* src: GUESS (medium) */, char* ob
             if ((t.f & 2) == 0) {
                 long long heldFunction = t.p;
                 if (t.p) {
-                    unsigned int refCountBits = ((Struct_140d0d810_p*)t.p)->refCount;
+                    unsigned int refCountBits = ((GRefCountBaseGC_323*)t.p)->RefCount;
                     if ((refCountBits & 0x3ffffff) != 0) {
-                        ((Struct_140d0d810_p*)t.p)->refCount = refCountBits - 1;
+                        ((GRefCountBaseGC_323*)t.p)->RefCount = refCountBits - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)heldFunction);
                         unk10 = t.f;
                     }
@@ -100,9 +84,9 @@ extern "C" char sub_140d0d810(GASValue* self /* src: GUESS (medium) */, char* ob
             if ((unk10 & 1) == 0) {
                 long long boundFrame = t.q;
                 if (boundFrame) {
-                    unk10 = ((Struct_140d0d810_p*)t.q)->refCount;
+                    unk10 = ((GRefCountBaseGC_323*)t.q)->RefCount;
                     if ((unk10 & 0x3ffffff) != 0) {
-                        ((Struct_140d0d810_p*)t.q)->refCount = unk10 - 1;
+                        ((GRefCountBaseGC_323*)t.q)->RefCount = unk10 - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)boundFrame);
                     }
                 }
@@ -117,12 +101,12 @@ extern "C" char sub_140d0d810(GASValue* self /* src: GUESS (medium) */, char* ob
             }
         }
     } else {
-        Struct_140d0d810_v5* character = (Struct_140d0d810_v5*)(objectInterface - 0x98);
+        GFxASCharacter* character = (GFxASCharacter*)(objectInterface - 0x98);
         char* characterHandle;
         if (!character) {
             characterHandle = 0;
         } else {
-            characterHandle = character->characterHandle;
+            characterHandle = (char *)character->pNameHandle;
             if (!characterHandle)
                 characterHandle = (char*)GFxASCharacter_CreateCharacterHandle((long long*)character);
         }

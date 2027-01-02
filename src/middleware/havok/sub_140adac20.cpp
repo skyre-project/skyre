@@ -33,14 +33,6 @@ struct Struct_140adac20_unk140 {
 static_assert(sizeof(Struct_140adac20_unk140) == 0x28, "Struct_140adac20_unk140 layout");
 }
 
-namespace {
-// Struct_140adac20_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140adac20_tls {
-    unsigned char _pad_0[0x58];
-    void* heap;  // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140adac20_tls) == 0x60, "Struct_140adac20_tls layout");
-}
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" __declspec(dllimport) void DeleteCriticalSection(void*);
 extern "C" unsigned long DAT_14325a844;
@@ -73,7 +65,7 @@ extern "C" __int64 sub_140adac20(Struct_140ad9980* self /* src: GUESS (high) */)
                 char* d = ((Struct_140adac20_unk140*)self->workingData)->ownedBuffers;
                 if (*(char*)&((Struct_140adac20_d*)((char*)d + off))->isOwned) {
                     void* q = *(void**)(off + (__int64)d);
-                    Struct_140adac20_tls* tls = (Struct_140adac20_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                     hkMemoryAllocator_SizedHeaderFree(tls->heap, q);
                 }
                 ++j;

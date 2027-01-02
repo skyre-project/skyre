@@ -1,18 +1,10 @@
 // name: CombatBehaviorThread::OnObjectTypeChanged  // src: GUESS (confidence: low) (Clears a flag for type 5, then dispatches to thread-local CombatBehaviorThread::Ascend; the name is )
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/CombatPath.h"
 
 // Opaque_1408bc610_thread: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408bc610_thread;
-
-namespace {
-// Struct_1408bc610_ctx_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408bc610_ctx::unk00; class not known)
-struct Struct_1408bc610_ctx_unk00 {
-    unsigned char _pad_0[0x14];
-    int unk14;  // 14
-};
-static_assert(sizeof(Struct_1408bc610_ctx_unk00) == 0x18, "Struct_1408bc610_ctx_unk00 layout");
-}
 
 namespace {
 // Struct_1408bc610_ctx_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408bc610_ctx::unk08; class not known)
@@ -26,7 +18,7 @@ static_assert(sizeof(Struct_1408bc610_ctx_unk08) == 0x30, "Struct_1408bc610_ctx_
 namespace {
 // Struct_1408bc610_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408bc610_ctx {
-    Struct_1408bc610_ctx_unk00* combatPath;  // 00  src: GUESS (medium)
+    CombatPath* combatPath;  // 00  src: GUESS (medium)
     Struct_1408bc610_ctx_unk08* unk08;  // 08
 };
 static_assert(sizeof(Struct_1408bc610_ctx) == 0x10, "Struct_1408bc610_ctx layout");
@@ -39,7 +31,7 @@ extern "C" unsigned int DAT_14369a278;
 
 extern "C" void sub_1408bc610(Struct_1408bc610_ctx* ctx /* src: GUESS (medium) */) {
     CombatPath_Update(ctx->combatPath);
-    int objType = ctx->combatPath->unk14;  // src: GUESS (medium)
+    int objType = ctx->combatPath->state;  // src: GUESS (medium)
     if (objType == 5) {
         // type 5: clear the flag on the secondary object, then hand the thread to Ascend
         *(char*)&ctx->unk08->unk2C = 0;

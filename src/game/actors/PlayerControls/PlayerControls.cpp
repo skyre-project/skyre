@@ -261,16 +261,6 @@ struct Rec {
     unsigned char b;
 };
 }
-namespace {
-// Struct_1407af6f0_listBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407af6f0_listBase {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char size[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407af6f0_listBase) == 0x18, "Struct_1407af6f0_listBase layout");
-}
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 namespace {
 struct Functor_1407af6f0 {
@@ -953,11 +943,11 @@ unsigned PlayerControls::RegisterActor(unsigned* value /* src: GUESS (medium) */
     unsigned result;  // src: GUESS (medium)
     unsigned* slot;  // src: GUESS (medium)
     clib::BSSpinLock* lockState;  // src: GUESS (low)
-    Struct_1407af6f0_listBase* listBase;  // src: GUESS (medium)
+    clib::BSTArray<void>* listBase;  // src: GUESS (medium)
 
     // Lock lives at +0x168; the array header sits at +0x150 (ptr at +0, size at +8, allocator at +0x10).
     BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&this->actorArrayLock);
-    listBase = (Struct_1407af6f0_listBase*)&this->actionInterestedActor;
+    listBase = (clib::BSTArray<void>*)&this->actionInterestedActor;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.owner = listBase;
     result = BSTArrayBase_AddUninitialized((unsigned*)&listBase->size, (IAllocatorFunctor*)&f, listBase->capacity, 4);

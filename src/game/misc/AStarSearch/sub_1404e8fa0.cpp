@@ -5,21 +5,13 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "engine_views.h"
 
 namespace {
 // Struct_1404e8fa0_dataPtr_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1404e8fa0_dataPtr_el {
     unsigned char costFilter[0x10];  // 00  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_1404e8fa0_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404e8fa0_refPtr {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404e8fa0_refPtr) == 0xC, "Struct_1404e8fa0_refPtr layout");
 }
 
 namespace {
@@ -128,7 +120,7 @@ extern "C" char* sub_1404e8fa0(Struct_1404e8fa0_self* self /* src: GUESS (medium
         ((Struct_1404e8fa0_self_2*)self)->upperFlags |= 0x10u;
     unsigned flagsLow = srcFlags & 0xC;  // src: GUESS (medium)
     self->unk178 = (unsigned long long)src->unkC8;
-    Struct_1404e8fa0_refPtr* refPtr = (Struct_1404e8fa0_refPtr*)src->unkC8;  // src: GUESS (medium)
+    CountedObject* refPtr = (CountedObject*)src->unkC8;  // src: GUESS (medium)
     if (refPtr)
         _InterlockedIncrement((volatile long*)&refPtr->refCount);
     self->unk180 = flagsLow != 8;

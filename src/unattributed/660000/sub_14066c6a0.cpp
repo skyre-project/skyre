@@ -1,6 +1,7 @@
 // name: ProcessScatterTableEntries  // src: GUESS (confidence: low) (walks scatter table nodes, calls vtbl+0x28 check, then refcounts children and queues them via sub_14)
 // sub_14066c6a0: iterates scatter table entries and dispatches or queues refcounted children
 #include "types/NiObject.h"
+#include "types/BSJobs__JobList.h"
 #include "types/BSFadeNode.h"
 #include "types/TESFullName.h"
 #include "types/NiRefObject.h"
@@ -19,9 +20,6 @@ static_assert(sizeof(Struct_14066c6a0_vtbl) == 0x30, "Struct_14066c6a0_vtbl layo
 }
 // Opaque_140ebb070_first: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ebb070_first;
-
-// Opaque_14066c370_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14066c370_owner;
 
 extern "C" char DAT_1420d663c;
 extern "C" void sub_14066c180(void* obj);
@@ -105,7 +103,7 @@ extern "C" uint64_t sub_14066c6a0(Table* table /* src: GUESS (medium) */, char**
                         } else {
                             refCountPtr = (volatile long*)8;
                         }
-                        Opaque_14066c370_owner* queue = (Opaque_14066c370_owner*)*ctxInner;  // src: GUESS (low)
+                        BSJobs__JobList* queue = (BSJobs__JobList*)*ctxInner;  // src: GUESS (low)
                         if (child) {
                             BSFadeNode* childInfo = ((NiObject*)child)->AsFadeNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
                             if (!childInfo ||

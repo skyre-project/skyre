@@ -48,17 +48,6 @@ struct Struct_140db1ad0_q {
 static_assert(sizeof(Struct_140db1ad0_q) == 0x20, "Struct_140db1ad0_q layout");
 }
 
-namespace {
-// Struct_140db1ad0_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140db1ad0_v15 {
-    void* chars;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140db1ad0_v15) == 0x18, "Struct_140db1ad0_v15 layout");
-}
-
 struct Obj;
 
 extern "C" char DAT_14183dd78[];
@@ -93,8 +82,8 @@ extern "C" void sub_140db1ad0(GASFnCall* fnCall /* src: GUESS (medium) */) {
         char* argStr = (char*)GASFnCall_Arg((char*)fnCall, i);
         GASValue_ToStringImpl(argStr, &argText, (long long)unk30, -1, 0);
         Scaleform_StringBuffer_AppendString(buffer, *(const void**)argText, 0xFFFFFFFFFFFFFFFFull);
-        Struct_140db1ad0_v15* argNode = (Struct_140db1ad0_v15*)argText;
-        if (--argNode->refCount == 0)
+        GASStringNode* argNode = (GASStringNode*)argText;
+        if (--argNode->RefCount == 0)
             GASStringNode_ReleaseNode((Obj*)argNode);
     }
     char* sourceCopy = str_Empty_19;

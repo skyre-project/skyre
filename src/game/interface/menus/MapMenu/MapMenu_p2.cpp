@@ -4,6 +4,9 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/TESObjectREFR.h"
+#include "types/NiPoint3.h"
+#include "types/BSHandleRefObject.h"
 #include "types/MapLookHandler.h"
 #include "types/GFxMovieView.h"
 #include "types/MenuOpenCloseEvent.h"
@@ -26,27 +29,6 @@
 #include "free_global_block.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14099ea50_smartObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14099ea50_smartObj {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int refCount;                          // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x28];
-    unsigned char location[0x4];  // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14099ea50_smartObj) == 0x58, "Struct_14099ea50_smartObj layout");
-}
-
-namespace {
-// Struct_14099ea50_posSrc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14099ea50_posSrc {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14099ea50_posSrc) == 0xC, "Struct_14099ea50_posSrc layout");
-}
 struct PlayerCharacter;
 
 // Opaque_14099d000_unusedCtx: an object the code only passes on; src: SHAPE (class not known)
@@ -131,14 +113,6 @@ struct ScrapGuard {
     Scrap* s;
     ~ScrapGuard() { NiPick_dtor((char*)s); }
 };
-}
-namespace {
-// Struct_14099b4e0_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14099b4e0_refPtr {
-    unsigned char _pad_0[0x54];
-    float position;  // 54  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14099b4e0_refPtr) == 0x58, "Struct_14099b4e0_refPtr layout");
 }
 namespace {
 // Struct_14099b4e0_marker: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -423,15 +397,15 @@ unsigned long long MapMenu::ExecutePick() {
                         MapMarker_UpdatePlayerSetMarker(&copyC, markers);
                         long long handleBuf;  // src: GUESS (low) (handle scratch)
                         unsigned* markerHandle = (unsigned*)MapMarker_UpdatePlayerSetMarker(&handleBuf, markers);  // src: GUESS (medium)
-                        Struct_14099ea50_smartObj* smartObj = 0;  // src: GUESS (low) (smart pointer out-param)
+                        TESObjectREFR* smartObj = 0;  // src: GUESS (low) (smart pointer out-param)
                         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(markerHandle, (char**)&smartObj);
-                        Struct_14099ea50_posSrc* posSrc = (Struct_14099ea50_posSrc*)(smartObj ? (char*)&smartObj->location : NiPoint3_ZERO);  // src: GUESS (low)
+                        NiPoint3* posSrc = (NiPoint3*)(smartObj ? (char*)&smartObj->data.location : NiPoint3_ZERO);  // src: GUESS (low)
                         g_MapMenu_float = posSrc->x;
                         g_MapMenu_float_2 = posSrc->y;
                         g_MapMenu_float_3 = posSrc->z;
                         if (smartObj) {
-                            char* refCounted = (char*)&smartObj->unk20;  // src: GUESS (low)
-                            if ((_InterlockedDecrement((volatile long*)&smartObj->refCount) & 0x3ff) == 0)
+                            char* refCounted = (char*)&static_cast<BSHandleRefObject&>(*smartObj);  // src: GUESS (low)
+                            if ((_InterlockedDecrement((volatile long*)&smartObj->_refCount) & 0x3ff) == 0)
                                 ((NiRefObject*)refCounted)->DeleteThis();
                         }
                     } else {
@@ -480,8 +454,8 @@ void MapMenu::MarkerClick(FxDelegateArgs* self /* src: GUESS (low) */) {
         uint32_t handle = marker->refHandle;
         RefGuard ref;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &ref.p);
-        Struct_14099b4e0_refPtr* refPtr = (Struct_14099b4e0_refPtr*)ref.p;  // src: GUESS (medium)
-        if (refPtr && TESWorldSpace_IsPointInBorderRegion((char*)TESObjectREFR_GetWorldSpace((void**)(*(char**)&g_pPlayer)), &refPtr->position)) {
+        TESObjectREFR* refPtr = (TESObjectREFR*)ref.p;  // src: GUESS (medium)
+        if (refPtr && TESWorldSpace_IsPointInBorderRegion((char*)TESObjectREFR_GetWorldSpace((void**)(*(char**)&g_pPlayer)), &refPtr->data.location.x)) {
             target = marker->refHandle;
         } else {
             target = BSUntypedPointerHandle_16_10_hNull;

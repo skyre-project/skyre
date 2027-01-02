@@ -2,6 +2,8 @@
 // sub_140e73fa0: hash-map insert (grow-if-needed, linear probe, place 0x30-byte node, relocate colliding chain)
 // Node = 0x30 bytes {next@+0x10, naturalHash@+0x18, key@+0x20, value@+0x28, 16 bytes of payload@+0x30}; header {count, mask}.
 #include "types/Struct_140e743f0.h"
+#include "types/GHashSetBase__TableType.h"
+#include "types/BSTScatterTableEntry_64_64.h"
 #include "types/Struct_140e73fa0.h"
 #include "skd_ints.h"
 
@@ -26,24 +28,6 @@ static_assert(sizeof(Struct_140e73fa0_node_2) == 0x30, "Struct_140e73fa0_node_2 
 }
 
 namespace {
-// Struct_140e73fa0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e73fa0_base {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e73fa0_base) == 0x10, "Struct_140e73fa0_base layout");
-}
-
-namespace {
-// Struct_140e73fa0_keyValue: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e73fa0_keyValue {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long valueSource;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e73fa0_keyValue) == 0x10, "Struct_140e73fa0_keyValue layout");
-}
-
-namespace {
 // Struct_140e73fa0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e73fa0_node {
     unsigned char _pad_0[0x10];
@@ -64,7 +48,7 @@ extern "C" unsigned long long GStringLH_CopyConstructHelper(void* out, void* src
 extern "C" char* GHashsetCachedNodeEntry_ctor_74190(void* dst, void* src);  // 140e74190
 extern "C" void* HashMap_SetCapacity(void* a1, void* a2, unsigned long long a3, void* a4);  // 140e74a50
 
-extern "C" unsigned long long sub_140e73fa0(Struct_140e743f0* table /* src: GUESS (medium) */, Struct_140e743f0* heap /* src: GUESS (low) */, Struct_140e73fa0_keyValue* keyValue /* src: GUESS (medium) */, unsigned long long hash /* src: GUESS (medium) */) {
+extern "C" unsigned long long sub_140e73fa0(Struct_140e743f0* table /* src: GUESS (medium) */, Struct_140e743f0* heap /* src: GUESS (low) */, BSTScatterTableEntry_64_64* keyValue /* src: GUESS (medium) */, unsigned long long hash /* src: GUESS (medium) */) {
     unsigned long long newCap;  // src: GUESS (medium)
     Struct_140e73fa0* header = table->table;  // src: GUESS (medium)
     if (table->table) {
@@ -87,7 +71,7 @@ LABEL_6: {
         // empty slot: place node directly
         node->freeSlot = 0xFFFFFFFFFFFFFFFFULL;
         GStringLH_CopyConstructHelper(&node->_pad_20, (unsigned long long*)keyValue->key);  // src: GUESS (confidence: low) (read off the code: member Struct_140e73fa0_node)
-        unsigned int* srcVal = (unsigned int*)keyValue->valueSource;  // src: GUESS (medium)
+        unsigned int* srcVal = (unsigned int*)keyValue->value;  // src: GUESS (medium)
         GString_ctor_fc640((GString*)&((Struct_140e73fa0_node_2*)node)->unk28, srcVal);
         node->unk30 = srcVal[2];
         node->unk34 = srcVal[3];
@@ -98,14 +82,14 @@ LABEL_6: {
         // occupied: probe for a free slot
         unsigned long long freeSlot = bucket;  // src: GUESS (medium)
         do {
-            freeSlot = ((Struct_140e73fa0_base*)base)->sizeMask & (freeSlot + 1);
+            freeSlot = ((GHashSetBase__TableType*)base)->SizeMask & (freeSlot + 1);
         } while (((Struct_140e743f0_unk00_el*)base)[freeSlot].unk10 != 0xFFFFFFFFFFFFFFFEULL);
         unsigned long long naturalHash = node->homeBucket;  // src: GUESS (medium)
         if (naturalHash == bucket) {
             // occupant belongs to this chain: move it to the free slot
             GHashsetCachedNodeEntry_ctor_74190((char*)&((Struct_140e743f0_unk00_el*)base)[freeSlot].unk10, &node->freeSlot);
             GString_assign_fd1f0(&((Struct_140e73fa0_node_2*)node)->key, (unsigned long long*)keyValue->key);
-            unsigned int* srcVal = (unsigned int*)keyValue->valueSource;  // src: GUESS (medium)
+            unsigned int* srcVal = (unsigned int*)keyValue->value;  // src: GUESS (medium)
             GString_assign_fd1f0(&((Struct_140e73fa0_node_2*)node)->unk28, srcVal);
             node->unk30 = srcVal[2];
             node->unk3C = srcVal[5];
@@ -121,7 +105,7 @@ LABEL_6: {
             GHashsetCachedNodeEntry_ctor_74190((char*)&((Struct_140e743f0_unk00_el*)base)[freeSlot].unk10, &node->freeSlot);
             *prevLink = freeSlot;
             GString_assign_fd1f0(&((Struct_140e73fa0_node_2*)node)->key, (unsigned long long*)keyValue->key);
-            unsigned int* srcVal = (unsigned int*)keyValue->valueSource;  // src: GUESS (medium)
+            unsigned int* srcVal = (unsigned int*)keyValue->value;  // src: GUESS (medium)
             GString_assign_fd1f0(&((Struct_140e73fa0_node_2*)node)->unk28, srcVal);
             node->unk30 = srcVal[2];
             node->unk3C = srcVal[5];

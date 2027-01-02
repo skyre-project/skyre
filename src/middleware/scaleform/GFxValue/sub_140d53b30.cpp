@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d53b30: iterate a 0x10-stride table at a1+0x40 to find a valid entry, call a virtual getter, resolve a ref-counted object, compute scaled vector and write a 2-float result.
 #include "types/GFxASCharacter.h"
+#include "types/GASEnvironment.h"
 #include "types/GFxMovieRoot.h"
 
 namespace {
@@ -20,15 +21,6 @@ struct Struct_140d53b30_unkF0 {
     void* unk4F8;  // 4F8
 };
 static_assert(sizeof(Struct_140d53b30_unkF0) == 0x500, "Struct_140d53b30_unkF0 layout");
-}
-
-namespace {
-// Struct_140d53b30_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d53b30_v14 {
-    unsigned char _pad_0[0xF0];
-    Struct_140d53b30_unkF0* globalContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d53b30_v14) == 0xF8, "Struct_140d53b30_v14 layout");
 }
 
 namespace {
@@ -57,7 +49,7 @@ extern "C" unsigned char sub_140d53b30(GFxMovieRoot* self, void* pathToCharacter
     char* movieLevels;
     unsigned long long levelSlot;
     char* rootCharacter;
-    Struct_140d53b30_v14* environmentOwner;
+    GASEnvironment* environmentOwner;
     void* charEnv;
     Struct_140d53b30_v25* varname;
     char variable;
@@ -98,10 +90,10 @@ extern "C" unsigned char sub_140d53b30(GFxMovieRoot* self, void* pathToCharacter
     L5:
         rootCharacter = 0;
     }
-    environmentOwner = (Struct_140d53b30_v14*)(*(void* (**)(void*, unsigned))(*(char**)rootCharacter + 0xE0))(rootCharacter, levelIndex);
+    environmentOwner = (GASEnvironment*)(*(void* (**)(void*, unsigned))(*(char**)rootCharacter + 0xE0))(rootCharacter, levelIndex);
     presult[0] = 0;
     charEnv = environmentOwner;
-    varname = (Struct_140d53b30_v25*)GASStringManager_CreateStringNode_09c80(environmentOwner->globalContext->unk4F8, pathToCharacter);
+    varname = (Struct_140d53b30_v25*)GASStringManager_CreateStringNode_09c80(((Struct_140d53b30_unkF0 *)environmentOwner->StringContext_pContext)->unk4F8, pathToCharacter);
     ++varname->refCount;
     variable = GASEnvironment_GetVariable(charEnv, &varname, presult, 0, 0, 0, 0);
     if (--varname->refCount == 0)

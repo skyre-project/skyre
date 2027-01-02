@@ -5,15 +5,10 @@
 #include <cstddef>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/std__function.h"
 
 namespace {
 // std::function-like object: inline storage, impl pointer at +0x38; src: SHAPE (MSVC std::function layout)
-struct Struct_1412c0980_function {
-    void* storage[7];                   // 00
-    void* impl;                         // 38  // src: GUESS (confidence: high) (copied via impl vtbl[0], deleted via vtbl[4](impl != this))
-};
-static_assert(sizeof(Struct_1412c0980_function) == 0x40, "Struct_1412c0980_function layout");
-static_assert(offsetof(Struct_1412c0980_function, impl) == 0x38, "impl offset");
 
 // the lambda std::function handed to each provider; src: SHAPE
 struct Struct_1412c0980_lambdaFunction {
@@ -106,7 +101,7 @@ extern "C" void* vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
 extern "C" void* sub_1412c0980(Struct_1412c0980_service* self /* src: GUESS (medium) */,
                                Struct_1412c0980_shared* out /* src: GUESS (high) */,
                                Struct_1412c0980_query* query /* src: GUESS (medium) */,
-                               Struct_1412c0980_function* callback /* src: GUESS (high) */) {
+                               std__function* callback /* src: GUESS (high) */) {
     int category = 0;  // src: GUESS (confidence: low)
     switch (query->kind) {
     case 2:
@@ -121,7 +116,7 @@ extern "C" void* sub_1412c0980(Struct_1412c0980_service* self /* src: GUESS (med
         break;
     }
 
-    Struct_1412c0980_function copy;
+    std__function copy;
     copy.impl = nullptr;
     if (callback->impl)
         copy.impl = ((void* (*)(void*, void*))VTable(callback->impl)[0])(callback->impl, &copy);

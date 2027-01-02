@@ -39,15 +39,6 @@ struct Struct_1410935d0_obj {
 static_assert(sizeof(Struct_1410935d0_obj) == 0x48, "Struct_1410935d0_obj layout");
 }
 
-// Opaque_1410935d0_shapeData: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410935d0_shapeData;
-
-// Opaque_1410937f0_nodeA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410937f0_nodeA;
-
-// Opaque_1410937f0_shapeB: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410937f0_shapeB;
-
 // hkpCompressedSampledHeightFieldShape in sub_1410937f0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
@@ -256,7 +247,7 @@ bhkSerializable* bhkTriSampledHeightFieldBvTreeShape::GetOrCreateSerializable(bo
             bhkBvTreeShape_CopyCinfo(this, obj);
             hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium)
             if (refObj) {
-                Opaque_1410935d0_shapeData* shapeData = (Opaque_1410935d0_shapeData*)((hkpTriSampledHeightFieldBvTreeShape*)refObj)->childContainer.childShape;  // src: GUESS (low)
+                hkpTriSampledHeightFieldCollection* shapeData = (hkpTriSampledHeightFieldCollection*)((hkpTriSampledHeightFieldBvTreeShape*)refObj)->childContainer.childShape;  // src: GUESS (low)
                 if (shapeData) {
                     Struct_1410935d0_info* info = (Struct_1410935d0_info*)hkpTriSampledHeightFieldCollection_GetHeightfield((char*)shapeData);  // src: GUESS (low)
                     if (info) {
@@ -306,13 +297,13 @@ void** bhkTriSampledHeightFieldBvTreeShape::Init(void* src /* src: GUESS (medium
     hkMemoryAllocator* heapA = routerA->heap;  // src: GUESS (low)
     hkpCompressedSampledHeightFieldShape* compressedBlock = (hkpCompressedSampledHeightFieldShape*)heapA->blockAlloc(0x90);  // src: GUESS (low)
     compressedBlock->memSizeAndFlags = 0x90;
-    Opaque_1410937f0_nodeA* nodeA = (Opaque_1410937f0_nodeA*)hkpCompressedSampledHeightFieldShape_ctor_48490(compressedBlock, &buf);  // src: GUESS (low)
+    hkpCompressedSampledHeightFieldShape* nodeA = (hkpCompressedSampledHeightFieldShape*)hkpCompressedSampledHeightFieldShape_ctor_48490(compressedBlock, &buf);  // src: GUESS (low)
 
     hkMemoryRouter* routerB = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low)
     hkMemoryAllocator* heapB = routerB->heap;  // src: GUESS (low)
     hkpTriSampledHeightFieldCollection* collectionBlock = (hkpTriSampledHeightFieldCollection*)heapB->blockAlloc(0x60);  // src: GUESS (low)
     collectionBlock->memSizeAndFlags = 0x60;
-    Opaque_1410937f0_shapeB* shapeB = (Opaque_1410937f0_shapeB*)hkpTriSampledHeightFieldCollection_ctor(collectionBlock, (char*)nodeA, kFloat_0p005);  // src: GUESS (low)
+    hkpTriSampledHeightFieldCollection* shapeB = (hkpTriSampledHeightFieldCollection*)hkpTriSampledHeightFieldCollection_ctor(collectionBlock, (char*)nodeA, kFloat_0p005);  // src: GUESS (low)
 
     hkMemoryRouter* routerC = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low)
     hkMemoryAllocator* heapC = routerC->heap;  // src: GUESS (low)

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/bhkAction.h"
+#include "types/ahkpWorld.h"
 #include "types/hkpAction.h"
 #include "types/bhkSerializable.h"
 #include "types/bhkWorld.h"
@@ -15,14 +16,6 @@ extern "C" char DAT_141865328[];
 extern "C" int DAT_143337a98;
 extern "C" unsigned DAT_14369a278;
 extern "C" void bhkWorld_AddAction(bhkSerializable* a, void* b);  // 14104a040
-namespace {
-// Struct_1410932b0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410932b0_v5 {
-    unsigned char _pad_0[0x430];
-    void* userData;  // 430  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410932b0_v5) == 0x438, "Struct_1410932b0_v5 layout");
-}
 extern "C" bool bhkWorld_RemoveEntity(bhkWorld* self, void* entity);
 // 14104a860
 // sub_1403f9250  name: bhkAction::~bhkAction  // src: COMMONLIB (vtable slot 0x0: ~bhkAction() override)
@@ -94,8 +87,8 @@ unsigned int bhkAction::RemoveFromCurrentWorld_1410932b0() {
     SKD_FN(1410932b0);
     AutoMemContext scope(MC_HAVOK_ACTION);
     bool res = false;
-    Struct_1410932b0_v5* worldHolder = (Struct_1410932b0_v5*)((char* (*)(void**))(*(const bhkAction_vtbl**)((void**)this))->GetWorld1)((void**)this);  // class: GUESS (confidence: medium) (read, not recorded)
-    bhkWorld* world = (bhkWorld*)(worldHolder ? worldHolder->userData : nullptr);  // src: GUESS (confidence: medium)
+    ahkpWorld* worldHolder = (ahkpWorld*)((char* (*)(void**))(*(const bhkAction_vtbl**)((void**)this))->GetWorld1)((void**)this);  // class: GUESS (confidence: medium) (read, not recorded)
+    bhkWorld* world = (bhkWorld*)(worldHolder ? ((void *)worldHolder->userData) : nullptr);  // src: GUESS (confidence: medium)
     if (world) {
         res = bhkWorld_RemoveEntity(world, this->referencedObject);
     }

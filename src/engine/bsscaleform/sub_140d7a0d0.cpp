@@ -1,6 +1,7 @@
 // name: BSTScatterTable::Insert  // src: GUESS (confidence: medium) (open-addressed node table with free-slot probing, chain relocation on collision, key/flags/payload r)
 // sub_140d7a0d0: hash-map insert of a {key,int,int,ptr} record into a 0x20-byte-node table (relocates colliding chain node).
 #include "types/Struct_140d7a0d0.h"
+#include "types/GHashSetBase__TableType.h"
 #include "skd_ints.h"
 
 namespace {
@@ -10,15 +11,6 @@ struct Struct_140d7a0d0_nodes_el {
     unsigned long long nextInChain;           // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];         // 18
 };
-}
-
-namespace {
-// Struct_140d7a0d0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d7a0d0_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d7a0d0_unk00) == 0x10, "Struct_140d7a0d0_unk00 layout");
 }
 
 namespace {
@@ -57,7 +49,7 @@ extern "C" void GFxResource_Release_07fb0(void* self);  // 140d07fb0
 extern "C" long long sub_140d7a0d0(Struct_140d7a0d0_table* table /* src: GUESS (medium) */, long long sizeHint /* src: GUESS (low) */, Struct_140d7a0d0* record /* src: GUESS (medium) */, unsigned long long hashMask /* src: GUESS (medium) */) {
     long long retval;  // src: GUESS (medium)
     GHashSetBase_CheckExpand_7e8e0(table, (void*)sizeHint);
-    unsigned long long bucket = ((Struct_140d7a0d0_unk00*)table->nodes)->sizeMask & hashMask;  // src: GUESS (medium)
+    unsigned long long bucket = ((GHashSetBase__TableType*)table->nodes)->SizeMask & hashMask;  // src: GUESS (medium)
     ++*(unsigned long long*)table->nodes;
     char* nodes = (char*)table->nodes;  // src: GUESS (medium)
     Struct_140d7a0d0_freeNode* slot = (Struct_140d7a0d0_freeNode*)&((Struct_140d7a0d0_nodes_el*)nodes)[bucket];  // src: GUESS (medium)
@@ -75,7 +67,7 @@ extern "C" long long sub_140d7a0d0(Struct_140d7a0d0_table* table /* src: GUESS (
                 return GFxResource_AddRef_077d0(payload);
         }
     } else {
-        unsigned long long capMask = ((Struct_140d7a0d0_unk00*)nodes)->sizeMask;  // src: GUESS (low)
+        unsigned long long capMask = ((GHashSetBase__TableType*)nodes)->SizeMask;  // src: GUESS (low)
         unsigned long long probe = bucket;  // src: GUESS (low)
         do {
             probe = capMask & (probe + 1);

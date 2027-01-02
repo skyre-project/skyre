@@ -1,6 +1,7 @@
 // BGSCellNumericIDArrayMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSCellNumericIDArrayMap.h
 #include "types/BGSCellNumericIDArrayMap.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_1406313e0_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -16,16 +17,6 @@ struct Struct_1406313e0_table {
     unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406313e0_table) == 0x18, "Struct_1406313e0_table layout");
-}
-namespace {
-// Struct_1406313e0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406313e0_obj {
-    void* items;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1406313e0_obj) == 0x18, "Struct_1406313e0_obj layout");
 }
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
@@ -46,13 +37,13 @@ __int64 BGSCellNumericIDArrayMap::Clear() {
             do {
                 --remaining;
                 if (*(void**)slot) {
-                    Struct_1406313e0_obj* obj = (Struct_1406313e0_obj*)((Struct_1406313e0_slot*)slot)[-1].cellArray;  // src: GUESS (medium)
+                    clib::BSTArray<void>* obj = (clib::BSTArray<void>*)((Struct_1406313e0_slot*)slot)[-1].cellArray;  // src: GUESS (medium)
                     if (obj) {
-                        if (obj->items) {
+                        if (obj->data) {
                             BSTArrayHeapAllocator_Deallocate(obj);
-                            obj->count = 0;
+                            obj->size = 0;
                         }
-                        BSTArrayBase_dtor_e0ca0(&obj->count);
+                        BSTArrayBase_dtor_e0ca0(&obj->size);
                         BSTArrayHeapAllocator_dtor(obj);
                         freeRet = ((__int64 (*)(void*, unsigned))operator_delete_sized)(obj, 0x18);
                     }

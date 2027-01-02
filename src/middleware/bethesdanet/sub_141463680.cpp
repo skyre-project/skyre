@@ -3,6 +3,7 @@
 // Teardown of object at this: releases members, resets vptr, optional sized delete (sub_141463680).
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_141463680_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -14,21 +15,11 @@ static_assert(sizeof(Struct_141463680_unk00) == 0x10, "Struct_141463680_unk00 la
 }
 
 namespace {
-// Struct_141463680_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141463680_v6 {
-    Struct_141463680_unk00* vtbl;      // 00  src: GUESS (medium)
-    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141463680_v6) == 0x10, "Struct_141463680_v6 layout");
-}
-
-namespace {
 // Struct_141463680_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141463680_p {
     void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    Struct_141463680_v6* controlBlock;         // 20  src: GUESS (medium)
+    std__Ref_count_base* controlBlock;         // 20  src: GUESS (medium)
     void* begin;                        // 28  src: GUESS (medium)
     void* end;                        // 30  src: GUESS (medium)
     void* capacityEnd;                        // 38  src: GUESS (medium)
@@ -61,12 +52,12 @@ extern "C" void* sub_141463680(void* self, unsigned flags) noexcept {
         p->end = 0;
         p->capacityEnd = 0;
     }
-    Struct_141463680_v6* unk20 = p->controlBlock;
+    std__Ref_count_base* unk20 = p->controlBlock;
     if (unk20) {
         if (_InterlockedExchangeAdd((volatile long*)&unk20->useCount, -1) == 1) {
             (*(void (**)(void*))(unk20->vtbl))(unk20);
             if (_InterlockedExchangeAdd((volatile long*)&unk20->weakCount, -1) == 1)
-                (*(void (**)(void*))(unk20->vtbl)->unk08)(unk20);
+                (*(void (**)(void*))(((Struct_141463680_unk00 *)unk20->vtbl))->unk08)(unk20);
         }
     }
     p->vtbl = bnet_Job_vftable;

@@ -31,14 +31,6 @@
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
-namespace {
-// Struct_1408b5a10_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b5a10_currentThread {
-    unsigned char _pad_0[0x128];
-    unsigned char currentNodeRef[0x30];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    char* controller;                       // 158  src: GUESS (low)
-};
-}
 // Opaque_1408b5a10_combatCtx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408b5a10_combatCtx;
 extern "C" char sub_1406cbc60(Actor* self, int a2);
@@ -94,7 +86,7 @@ void CombatBehaviorPrepareDualCast::Update() {
         return;
     }
 
-    Pair128 actorPair = *(Pair128*)((Struct_1408b5a10_currentThread*)tls_currentThread)->currentNodeRef;  // src: GUESS (low)
+    Pair128 actorPair = *(Pair128*)&((CombatBehaviorThread*)tls_currentThread)->currentContextPtr;  // src: GUESS (low)
     CombatBehaviorTreeNode* actorRef = (CombatBehaviorTreeNode*)(actorPair.base ? (*actorPair.base + actorPair.offset) : nullptr);  // src: GUESS (low)
 
     if (!CombatBehaviorContextMagic_CheckDualCastSpells((char*)actorRef)) {
@@ -104,7 +96,7 @@ void CombatBehaviorPrepareDualCast::Update() {
         return;
     }
 
-    CombatThreadContext* dialogueState = (CombatThreadContext*)*(char**)(((Struct_1408b5a10_currentThread*)tls_currentThread)->controller + 0x20);  // src: GUESS (low)
+    CombatThreadContext* dialogueState = (CombatThreadContext*)*(char**)((char *)((CombatBehaviorThread*)tls_currentThread)->controller + 0x20);  // src: GUESS (low)
     Actor* speakerRef;  // src: GUESS (medium) [retyped speakerRef -> Actor: GUESS (confidence: medium), read off the code]
     unsigned speakerHandle;  // src: GUESS (medium)
     if (dialogueState->useActorPointers != 0) {

@@ -1,19 +1,11 @@
 // name: hkpCollisionDispatcher::debugPrintTable  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.667, 4 matched callees agree; declared void hkpCollisionDispatcher::debugPrintTable(void))
 // sub_140b349d0: hkpCollisionDispatcher::debugPrintTable
 #include "types/hkError.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/hkpCollisionDispatcher.h"
 #include <stdint.h>
 #include "types/hkOstream.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b349d0_DAT_1420bce00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b349d0_DAT_1420bce00 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b349d0_DAT_1420bce00) == 0x28, "Struct_140b349d0_DAT_1420bce00 layout");
-}
 
 extern "C" int hkString_snprintf(char* buf, int n, const char* fmt, ...);  // 140aa57b0
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
@@ -85,7 +77,7 @@ extern "C" void sub_140b349d0(hkpCollisionDispatcher* self) {
 
         sbuf.size = 0;
         if (sbuf.capAndFlags >= 0) {
-            (*(void (**)(void*, void*, unsigned int))((Struct_140b349d0_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->unk20)(
+            (*(void (**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerTempAllocator_s_alloc)->bufFree)(
                 &hkContainerTempAllocator_s_alloc, sbuf.data, sbuf.capAndFlags & 0x3FFFFFFF);
         }
 
@@ -126,7 +118,7 @@ extern "C" void sub_140b349d0(hkpCollisionDispatcher* self) {
 
         sbuf.size = 0;
         if (sbuf.capAndFlags >= 0) {
-            (*(void (**)(void*, void*, unsigned int))((Struct_140b349d0_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->unk20)(
+            (*(void (**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerTempAllocator_s_alloc)->bufFree)(
                 &hkContainerTempAllocator_s_alloc, sbuf.data, sbuf.capAndFlags & 0x3FFFFFFF);
         }
 

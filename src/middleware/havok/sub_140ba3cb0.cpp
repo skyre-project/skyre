@@ -1,6 +1,9 @@
 // name: hkpTriggerVolume::~hkpTriggerVolume  // src: HAVOK_SDK (between matched neighbours of the same object 0.668, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkpTriggerVolume::~hkpTriggerVolume(void))
 // hkpTriggerVolume teardown: resets vtables, releases internal arrays, restores base vtable.
 #include "types/hkpWorldObject.h"
+#include "types/hkpWorldPostSimulationListener.h"
+#include "types/hkpEntityListener.h"
+#include "types/hkpContactListener.h"
 #include "types/hkpRigidBody.h"
 #include "types/hkpEntity.h"
 #include "types/hkpTriggerVolume.h"
@@ -15,16 +18,6 @@ struct Struct_140ba3cb0_data {
 };
 }
 
-namespace {
-// Struct_140ba3cb0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ba3cb0_a1 {
-    unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-};
-static_assert(sizeof(Struct_140ba3cb0_a1) == 0x28, "Struct_140ba3cb0_a1 layout");
-}
 struct RefObj;
 extern "C" char DAT_1419fb010[];
 extern "C" char DAT_1419fb040[];
@@ -43,16 +36,16 @@ extern "C" void hkReferencedObject_removeReferences(void* p, int n, int sz);  //
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140ba3cb0(hkpTriggerVolume* self /* src: GUESS (high) */) {
     *(void**)self = hkpTriggerVolume_vftable;
-    ((Struct_140ba3cb0_a1*)self)->unk10 = hkpTriggerVolume_vftable_10;
-    ((Struct_140ba3cb0_a1*)self)->unk18 = hkpTriggerVolume_vftable_18;
-    ((Struct_140ba3cb0_a1*)self)->unk20 = hkpTriggerVolume_vftable_20;
+    (*(void **)&static_cast<hkpContactListener&>(*(self))) = hkpTriggerVolume_vftable_10;
+    (*(void **)&static_cast<hkpWorldPostSimulationListener&>(*(self))) = hkpTriggerVolume_vftable_18;
+    (*(void **)&static_cast<hkpEntityListener&>(*(self))) = hkpTriggerVolume_vftable_20;
     hkpRigidBody* s = self->triggerBody;
     if (s) {
         void* tmp;
         hkpWorldObject_removeProperty(s, &tmp, 0x1130);
         hkpWorldObject_removeProperty(self->triggerBody, &tmp, 0x1310);
-        hkpEntity_removeEntityListener(self->triggerBody, &((Struct_140ba3cb0_a1*)self)->unk20);
-        self->triggerBody->RemoveContactListener((long long)(&((Struct_140ba3cb0_a1*)self)->unk10));
+        hkpEntity_removeEntityListener(self->triggerBody, &static_cast<hkpEntityListener&>(*(self)));
+        self->triggerBody->RemoveContactListener((long long)(&static_cast<hkpContactListener&>(*(self))));
     }
     hkReferencedObject_removeReferences(self->overlappingBodies.data, self->overlappingBodies.size, 8);
     long long n = self->eventQueue.size;
@@ -76,9 +69,9 @@ extern "C" void** sub_140ba3cb0(hkpTriggerVolume* self /* src: GUESS (high) */) 
         ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->overlappingBodies.data, 8u * (bodyCap & 0x3fffffff));
     self->overlappingBodies.data = 0;
     self->overlappingBodies.capacityAndFlags = 0x80000000;
-    ((Struct_140ba3cb0_a1*)self)->unk20 = hkpEntityListener_vftable;
-    ((Struct_140ba3cb0_a1*)self)->unk18 = hkpWorldPostSimulationListener_vftable;
-    ((Struct_140ba3cb0_a1*)self)->unk10 = hkpContactListener_vftable;
+    (*(void **)&static_cast<hkpEntityListener&>(*(self))) = hkpEntityListener_vftable;
+    (*(void **)&static_cast<hkpWorldPostSimulationListener&>(*(self))) = hkpWorldPostSimulationListener_vftable;
+    (*(void **)&static_cast<hkpContactListener&>(*(self))) = hkpContactListener_vftable;
     *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

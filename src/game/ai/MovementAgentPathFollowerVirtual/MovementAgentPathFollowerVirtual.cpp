@@ -2,6 +2,7 @@
 // Layout: types/MovementAgentPathFollowerVirtual.h
 #include "static_fixed_name.h"
 #include "types/IMovementMessageInterface.h"
+#include "engine_views.h"
 #include "types/IMovementState.h"
 #include "polymorphic_object.h"
 #include "types/PathingRequestStopMoving.h"
@@ -27,42 +28,6 @@
 #include "win_macro_names.h"
 #include "global_names.h"  // global names
 #include "second_base.h"
-
-namespace {
-// Struct_14122a080_newFirst: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14122a080_newFirst {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14122a080_cache: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14122a080_cache {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14122a080_oldFirst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14122a080_oldFirst {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14122a080_oldFirst) == 0x10, "Struct_14122a080_oldFirst layout");
-}
-
-namespace {
-// Struct_14122a480_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14122a480_rc {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14122a480_rc) == 0x10, "Struct_14122a480_rc layout");
-}
 
 // Opaque_141229fe0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141229fe0_ctx;
@@ -251,11 +216,11 @@ void MovementAgentPathFollowerVirtual::SetNewPath(int64_t* newFirst /* src: GUES
     LockGuard_14122a080 g((char*)self->_pad_38);
     if (*newSecond != (volatile long*)self->path) {
         int64_t newFirstVal = *newFirst;  // src: GUESS (medium)
-        Struct_14122a080_oldFirst* oldFirst = (Struct_14122a080_oldFirst*)self->request;  // src: GUESS (medium)
+        PathingRequest* oldFirst = self->request;  // src: GUESS (medium)
         if ((char*)newFirstVal != (char*)oldFirst) {
-            if (newFirstVal) _InterlockedIncrement((volatile long*)&((Struct_14122a080_newFirst*)newFirstVal)->refCount[0]);
+            if (newFirstVal) _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)newFirstVal)->refCount)[0]);
             *(int64_t*)&self->request = newFirstVal;
-            if (oldFirst && _InterlockedExchangeAdd((volatile long*)&oldFirst->refCount, -1) == 1)
+            if (oldFirst && _InterlockedExchangeAdd((volatile long*)&oldFirst->_refCount, -1) == 1)
                 ((PolymorphicObject*)oldFirst)->DeletingDtor(1);
         }
         volatile long* newSecondPtr = *newSecond;  // src: GUESS (medium)
@@ -277,13 +242,13 @@ void MovementAgentPathFollowerVirtual::SetNewPath(int64_t* newFirst /* src: GUES
             Struct_14122a080_firstNow* firstNow = (Struct_14122a080_firstNow*)self->request;  // src: GUESS (medium)
             PathingRequestFlee* oldCache = (PathingRequestFlee*)firstNow->cache;  // src: GUESS (medium) [retyped oldCache -> PathingRequestFlee: GUESS (confidence: medium), read off the code]
             if ((char*)cache != (char*)oldCache) {
-                if (cache) _InterlockedIncrement((volatile long*)&((Struct_14122a080_cache*)cache)->refCount[0]);
+                if (cache) _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)cache)->refCount)[0]);
                 *(int64_t*)&firstNow->cache = cache;
                 if (oldCache && _InterlockedExchangeAdd((volatile long*)&oldCache->_refCount, -1) == 1)
                     ((PolymorphicObject*)oldCache)->DeletingDtor(1);
             }
             char* cacheObj = (char*)cache;  // src: GUESS (medium)
-            if (cache && _InterlockedExchangeAdd((volatile long*)&((Struct_14122a080_cache*)cache)->refCount[0], -1) == 1)
+            if (cache && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)cache)->refCount)[0], -1) == 1)
                 ((PolymorphicObject*)cacheObj)->DeletingDtor(1);
         }
         self->state = 1;
@@ -391,10 +356,10 @@ unsigned int MovementAgentPathFollowerVirtual::StopMoving(int release /* src: GU
     unsigned int esi = 0;
     if (!release) {
         self->state = 3;
-        Struct_14122a480_rc* rc = (Struct_14122a480_rc*)self->request;
+        PathingRequest* rc = self->request;
         if (rc) {
             self->request = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&rc->refCount, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) == 1)
                 ((PolymorphicObject*)rc)->DeletingDtor(1);
         }
         volatile long* p = (volatile long*)self->path;

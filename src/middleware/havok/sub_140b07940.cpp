@@ -2,16 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Ring-buffer push: append {index, a1+0x58 qword, sub_140ace660 result} at head, growing when full.
 #include "types/hkbDetectCloseToGroundModifier.h"
-
-namespace {
-// Struct_140b07940_contextPtr: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140b07940_contextPtr {
-    unsigned char _pad_0[0x58];
-    char* behaviorGraph;  // 58  src: GUESS (medium)
-    unsigned char _pad_60[0x20];
-    void* eventQueue;  // 80  src: GUESS (medium)
-};
-}
+#include "types/hkbCharacter.h"
 
 namespace {
 // Struct_140b07940_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -51,8 +42,8 @@ extern "C" void sub_140b07940(hkbDetectCloseToGroundModifier* self, char** conte
     if (self->isCloseToGround && self->closeToGroundEvent.id != -1) {
         RingBuf* ringBuf = (RingBuf*)contextPtr[3];
         if (!ringBuf)
-            ringBuf = *(RingBuf**)&((Struct_140b07940_contextPtr*)(*contextPtr))->eventQueue;
-        char* nodeClone = hkbBehaviorGraph_getNodeClone_ce660(((Struct_140b07940_contextPtr*)(*contextPtr))->behaviorGraph, (char*)self);
+            ringBuf = *(RingBuf**)&((hkbCharacter*)(*contextPtr))->eventQueue;
+        char* nodeClone = hkbBehaviorGraph_getNodeClone_ce660((char *)((hkbCharacter*)(*contextPtr))->behaviorGraph, (char*)self);
         Struct_140b07940_v5* owner = (Struct_140b07940_v5*)ringBuf->owner;
         int id = self->closeToGroundEvent.id;
         long long s = (long long)self->closeToGroundEvent.payload;

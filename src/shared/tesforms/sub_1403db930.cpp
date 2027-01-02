@@ -1,6 +1,8 @@
 // name: BSTArray<BGSBaseAlias *,BSTArrayHeapAllocator>::ForEach  // src: GUESS (confidence: medium) (walks quest aliases, resets text data of filled reference aliases; FO4 PDB has ForEach with TextDataClearFunc)
 // Iterates a pointer array, filters entries via vtable check + flag/table lookup, performs locked map lookup and refcounted release; returns 1.
 #include "types/BGSBaseAlias.h"
+#include "types/_nested.h"
+#include "types/TESObjectREFR.h"
 #include "types/NiRefObject.h"
 #include "types/ExtraTextDisplayData.h"
 #include <windows.h>
@@ -18,15 +20,6 @@ struct Struct_RefRel_p {
 }
 
 namespace {
-// Struct_1403db930_refr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403db930_refr {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403db930_refr) == 0x78, "Struct_1403db930_refr layout");
-}
-
-namespace {
 // Struct_1403db930_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403db930_unk00 {
     unsigned char _pad_0[0x18];
@@ -41,17 +34,6 @@ struct Struct_1403db930_refHandle {
     void* typeName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403db930_refHandle) == 0x8, "Struct_1403db930_refHandle layout");
-}
-
-namespace {
-// Struct_1403db930_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403db930_list {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1403db930_list) == 0x18, "Struct_1403db930_list layout");
 }
 
 namespace {
@@ -122,10 +104,10 @@ struct LockRel {
 };
 }
 
-extern "C" long long sub_1403db930(Struct_1403db930_list* list /* src: GUESS (low) */) {
-    unsigned count = list->count;  // src: GUESS (medium)
+extern "C" long long sub_1403db930(clib::BSTArray<void>* list /* src: GUESS (low) */) {
+    unsigned count = list->size;  // src: GUESS (medium)
     if (count) {
-        char** p = (char**)list->entries;
+        char** p = (char**)list->data;
         char** last = p + count;  // src: GUESS (medium)
         if (p != last) {
             do {
@@ -181,7 +163,7 @@ extern "C" long long sub_1403db930(Struct_1403db930_list* list /* src: GUESS (lo
                             RefRel g;
                             g.p = 0;
                             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &g.p);
-                            Struct_1403db930_refr* refr = (Struct_1403db930_refr*)g.p;  // src: GUESS (low)
+                            TESObjectREFR* refr = (TESObjectREFR*)g.p;  // src: GUESS (low)
                             if (refr) {
                                 ExtraTextDisplayData* linked = ExtraDataList_GetTextData(&refr->extraList);  // src: GUESS (low)
                                 if (linked)

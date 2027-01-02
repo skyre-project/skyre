@@ -4,6 +4,7 @@
 // path, wrap the cast (and optional start-point) collectors in hkpSymmetricAgentFlipCastCollector
 // (vtable 0x141a19af8, early-out 0x7F7FFFEE, original path) and forward to the heightfield agent.
 #include "types/hkpSymmetricAgentFlipCastCollector.h"
+#include "types/hkpCdBody.h"
 #include <intrin.h>
 #include "global_names.h"
 
@@ -24,8 +25,7 @@ struct FlipCastCollector {
 }
 
 struct Opaque_140c86570_bodyA;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-struct Opaque_140c86570_bodyB;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140c86570(Opaque_140c86570_bodyA* bodyA, Opaque_140c86570_bodyB* bodyB, const __m128* input, hkpSymmetricAgentFlipCastCollector* castCollector,
+extern "C" void sub_140c86570(Opaque_140c86570_bodyA* bodyA, hkpCdBody* bodyB, const __m128* input, hkpSymmetricAgentFlipCastCollector* castCollector,
                               void* startCollector) {
     CastInput flipped;
     flipped.v[0] = input[0];

@@ -2,6 +2,7 @@
 // Layout: types/BGSSaveLoadManager__Thread.h
 #include "mem_context.h"
 #include "types/bgs__saveload__Request.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/BSTMessageQueue.h"
 #include "types/BSTCommonStaticMessageQueue.h"
@@ -23,15 +24,6 @@ struct Struct_14062a300_g_2 {
     unsigned char eventSource[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062a300_g_2) == 0x20, "Struct_14062a300_g_2 layout");
-}
-
-namespace {
-// Struct_14062a030_requestObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14062a030_requestObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14062a030_requestObj) == 0xC, "Struct_14062a030_requestObj layout");
 }
 
 namespace {
@@ -134,7 +126,7 @@ uint32_t BGSSaveLoadManager__Thread::ThreadProc() {
             }
         }
         this->isBusy = false;
-        Struct_14062a030_requestObj* requestObj = (Struct_14062a030_requestObj*)request;  // src: GUESS (medium)
+        CountedObject* requestObj = (CountedObject*)request;  // src: GUESS (medium)
         if (request && _InterlockedExchangeAdd((volatile long*)&requestObj->refCount, -1) == 1)
             ((void (*)(void*, int))(*(const bgs__saveload__Request_vtbl**)requestObj)->__vecDelDtor)(requestObj, 1);
     }

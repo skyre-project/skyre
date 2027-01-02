@@ -199,15 +199,6 @@ static_assert(sizeof(Struct_141564a80_psCbSlot) == 0x10, "Struct_141564a80_psCbS
 }
 
 namespace {
-// Struct_141564e30_guard: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141564e30_guard {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141564e30_guard) == 0x8, "Struct_141564e30_guard layout");
-}
-
-namespace {
 // Struct_14158c1a0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14158c1a0_dst {
     long long unk00;                    // 00
@@ -1435,17 +1426,17 @@ long long BSImagespaceShader::Render(BSTriShape* shape, ImageSpaceShaderParam* p
     }
     self->PreRender();
     BSSpinLockState* passContext = (BSSpinLockState*)BSGraphics_GetThreadRenderContext();  // src: GUESS (low)
-    Struct_141564e30_guard* guardHandle = 0;  // src: GUESS (low)
+    clib::BSSpinLock* guardHandle = 0;  // src: GUESS (low)
     BSAutoLock_BSSpinLock_ctor((void**)&guardHandle, (volatile unsigned long*)passContext);
     BSRenderPass* renderPass = (BSRenderPass*)BSShader_MakeRenderPass((BSShader*)self, 0, shape, 0x5C006076u, 0, 0);  // src: GUESS (medium)
     BSBatchRenderer_RenderPassImmediately(renderPass, 0x5C006076u, 0, 0);
     BSRenderPass_ClearRenderPass(renderPass);
-    Struct_141564e30_guard* guard = guardHandle;  // src: GUESS (low)
+    clib::BSSpinLock* guard = guardHandle;  // src: GUESS (low)
     if (guard) {
         _mm_lfence();
-        if (guard->ownerThread == GetCurrentThreadId()) {
+        if (guard->owningThread == GetCurrentThreadId()) {
             if (guard->lockCount == 1) {
-                guard->ownerThread = 0;
+                guard->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&guard->lockCount, 0, 1);
             } else {

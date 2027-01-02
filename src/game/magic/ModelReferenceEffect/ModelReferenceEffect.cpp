@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/TESModelTextureSwap.h"
+#include "types/BSHandleRefObject.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "types/NiObject.h"
 #include "types/TESObjectREFR.h"
@@ -51,26 +52,6 @@ struct Struct_RefRel_p {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
 };
-}
-
-namespace {
-// Struct_1405d8150_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405d8150_obj_2 {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d8150_obj_2) == 0x30, "Struct_1405d8150_obj_2 layout");
-}
-
-namespace {
-// Struct_1405d8150_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405d8150_obj {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-    unsigned char _pad_1B[0x5];
-    char* handleRefObject;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405d8150_obj) == 0x28, "Struct_1405d8150_obj layout");
 }
 
 namespace {
@@ -602,7 +583,7 @@ unsigned int ModelReferenceEffect::CreateAnimationChannels(char* animGraphChanne
     char* resolved = 0;  // src: GUESS (medium) out-param of handle lookup
     BSAnimationGraphChannel* channel = 0;  // src: GUESS (medium) newly allocated data channel
     BSPointerHandleManagerInterface_GetSmartPointer(&self->target, &resolved);
-    Struct_1405d8150_obj* obj = (Struct_1405d8150_obj*)resolved;  // src: GUESS (medium) object found by handle
+    TESObjectREFR* obj = (TESObjectREFR*)resolved;  // src: GUESS (medium) object found by handle
     if (obj) {
         char* target = 0;  // src: GUESS (medium) obj if its type is 0x3e
         if (obj->formType == 0x3e)
@@ -628,15 +609,15 @@ unsigned int ModelReferenceEffect::CreateAnimationChannels(char* animGraphChanne
                 ((void**)animGraphChannels->data)[index] = channel;
                 if (channel) {
                     _InterlockedIncrement((volatile long*)&channel->_refCount);
-                    obj = (Struct_1405d8150_obj*)resolved;
+                    obj = (TESObjectREFR*)resolved;
                 }
             }
         }
     }
     if (obj) {
-        long prevCount = _InterlockedExchangeAdd((volatile long*)((Struct_1405d8150_obj_2*)obj)->refCount, -1);  // src: GUESS (medium) release of temp ref
+        long prevCount = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);  // src: GUESS (medium) release of temp ref
         if (((prevCount - 1) & 0x3ff) == 0)
-            ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*obj))->DeleteThis();
     }
     return 1;
 }

@@ -25,18 +25,6 @@ struct Struct_1411c2fa0_a3_el {
 }
 
 namespace {
-// Struct_1411c2fa0_nav: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411c2fa0_nav {
-    unsigned char _pad_0[0x40];
-    long long extraEdgeInfo;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x8];
-    unsigned int extraEdgeInfoCount;  // 50  src: GUESS (medium)
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_1411c2fa0_nav) == 0x58, "Struct_1411c2fa0_nav layout");
-}
-
-namespace {
 // Struct_1411c2fa0_dstTriRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c2fa0_dstTriRec {
     unsigned char _pad_0[0xC];
@@ -180,8 +168,8 @@ extern "C" long long sub_1411c2fa0(Struct_1411c2fa0_ctx* ctx /* src: GUESS (medi
                     int mask = ((Struct_BSNavmesh_triangles_data_el_2*)navData)[(unsigned long long)S.tri].unk0C;
                     if ((mask >> edge) & 1) {
                         unsigned edgeIdx = ((unsigned short*)((clib::BSNavmeshTriangle*)navData)->triangles)[((int)edge + 8LL * S.tri)];  // src: GUESS (medium)
-                        if (edgeIdx < ((Struct_1411c2fa0_nav*)S.nav)->extraEdgeInfoCount)
-                            edgeRec = (int*)&((Struct_1411c2fa0_a3_el*)(((Struct_1411c2fa0_nav*)S.nav)->extraEdgeInfo))[(unsigned long long)edgeIdx];
+                        if (edgeIdx < ((BSNavmesh*)S.nav)->extraEdgeInfo.size)
+                            edgeRec = (int*)&((Struct_1411c2fa0_a3_el*)(((BSNavmesh*)S.nav)->extraEdgeInfo.data))[(unsigned long long)edgeIdx];
                     }
                 }
                 if (BSNavmesh_GetMatchingEdge_e0100(&S, &N)) {

@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSAutoWater.cpp.
 #include "mem_context.h"
 #include "types/NiNode.h"
+#include "engine_views.h"
 #include "types/MemoryManager.h"
 #include "types/TESObjectREFR.h"
 #include "types/NiRefObject.h"
@@ -22,24 +23,6 @@
 #include <new>
 #include "types/BSMultiBoundShape.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1405220c0_shape_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405220c0_shape_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405220c0_shape_2) == 0x10, "Struct_1405220c0_shape_2 layout");
-}
-
-namespace {
-// Struct_1405220c0_vtbl8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405220c0_vtbl8 {
-    unsigned char _pad_0[0x420];
-    unsigned char unk420[0x8];  // 420  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405220c0_vtbl8) == 0x428, "Struct_1405220c0_vtbl8 layout");
-}
 
 namespace {
 // Struct_1405220c0_tmpNode: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -155,9 +138,9 @@ void BGSAutoWater::GeneratePlaceableWater(TESObjectCELL* cell /* src: GUESS (hig
     Struct_1405220c0_p1* blockOffsetX = (Struct_1405220c0_p1*)TESObjectLAND_GetWorldOffsetForBlock((char*)cell->GetLand(), (char*)&tmp2);
     float x = blockOffsetX->x;
 
-    Struct_1405220c0_vtbl8* vtbl8 = (Struct_1405220c0_vtbl8*)*(void**)placeable;
+    TESObjectREFR_vtbl* vtbl8 = (TESObjectREFR_vtbl*)*(void**)placeable;
     TESObjectACTI* name = TESWaterForm_GetProceduralWater((char*)cell->GetWaterType());
-    ((void (*)(char*, void*))((const TESObjectREFR_vtbl*)vtbl8)->SetObjectReference)((char*)placeable, name);
+    ((void (*)(char*, void*))vtbl8->SetObjectReference)((char*)placeable, name);
 
     NiAVObject* tmpNode = (NiAVObject*)(new Obj158());  // src: GUESS (medium)
     tmpNode->flags |= 0x8000u;
@@ -203,7 +186,7 @@ after_lock:
     BSMultiBound* holder = (BSMultiBound*)(new Obj20());  // src: GUESS (medium)
     BSMultiBoundShape* oldShape = holder->data;
     if ((char*)oldShape != (char*)shape) {
-        _InterlockedIncrement((volatile long*)((Struct_1405220c0_shape_2*)shape)->refCount);
+        _InterlockedIncrement((volatile long*)&((CountedObject*)shape)->refCount);
         *(char**)&holder->data = (char*)shape;
         if (oldShape) {
             if (_InterlockedExchangeAdd((volatile long*)&oldShape->_refCount, -1) == 1)

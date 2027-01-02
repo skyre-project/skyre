@@ -38,15 +38,6 @@
 #include "types/MagicItem.h"
 
 namespace {
-// Struct_1407deca0_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407deca0_parent {
-    unsigned char _pad_0[0x122];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407deca0_parent) == 0x124, "Struct_1407deca0_parent layout");
-}
-
-namespace {
 // Struct_1407deca0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407deca0_vtbl {
     unsigned char _pad_0[0x1A8];
@@ -64,9 +55,6 @@ struct Struct_1407deca0_vtbl_2 {
 };
 static_assert(sizeof(Struct_1407deca0_vtbl_2) == 0x1B0, "Struct_1407deca0_vtbl_2 layout");
 }
-
-// Opaque_1407def90_box: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407def90_box;
 
 namespace {
 // Struct_1407def90_cb: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -457,7 +445,7 @@ NiAVObject* BarrierProjectile::Load3D(char backgroundLoading /* src: GUESS (medi
             Node_1407deca0* newNode = new Node_1407deca0();  // src: GUESS (medium)
             NiPtr<Node_1407deca0> newNodePtr(newNode);  // src: GUESS (medium)
             unsigned int i = 0;  // src: GUESS (low)
-            while (((Struct_1407deca0_parent*)parent)->childCount != 0) {
+            while (((NiNode*)parent)->children.freeIdx != 0) {
                 NiPtr<RefObj> child;  // src: GUESS (medium)
                 (*(void(__fastcall**)(RefObj*, unsigned int, RefObj**))((Struct_1407deca0_vtbl*)parent->vtbl)->unk1C8)(parent, i, &child.p);
                 (*(void(__fastcall**)(Node_1407deca0*, RefObj*, bool))((Struct_1407deca0_vtbl_2*)newNode->vtbl)->unk1A8)(newNode, child.p, true);
@@ -519,7 +507,7 @@ void BarrierProjectile::InitHavok() {
         tls_memContext = MC_HAVOK_SHAPE;
         hkpBoxShape* boxMem = (hkpBoxShape*)HkAlloc(0x40);
         boxMem->memSizeAndFlags = 0x40;
-        Opaque_1407def90_box* box = (Opaque_1407def90_box*)hkpBoxShape_ctor(boxMem, &he, hkConvexShapeDefaultRadius);
+        hkpBoxShape* box = (hkpBoxShape*)hkpBoxShape_ctor(boxMem, &he, hkConvexShapeDefaultRadius);
         Struct_1407def90_cb* cb = (Struct_1407def90_cb*)HkAlloc(0x20);
         cb->refCountFlags = 0x1ffff;
         cb->unk10 = 0;

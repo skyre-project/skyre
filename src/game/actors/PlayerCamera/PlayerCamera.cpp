@@ -78,24 +78,6 @@ static_assert(sizeof(Struct_1408fa5d0_sB8) == 0x60, "Struct_1408fa5d0_sB8 layout
 }
 
 namespace {
-// Struct_1408fa5d0_v47: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408fa5d0_v47 {
-    unsigned char _pad_0[0xF8];
-    void* currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408fa5d0_v47) == 0x100, "Struct_1408fa5d0_v47 layout");
-}
-
-namespace {
-// Struct_1408fa5d0_hitRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408fa5d0_hitRef {
-    unsigned char _pad_0[0x28];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408fa5d0_hitRef) == 0x2C, "Struct_1408fa5d0_hitRef layout");
-}
-
-namespace {
 // Struct_1408f9bb0_nextState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f9bb0_nextState {
     unsigned char _pad_0[0xD4];
@@ -1313,7 +1295,7 @@ bool PlayerCamera::ApplyCameraCaster(float* cameraPos /* src: GUESS (low) */, bo
             fadeRef.p = p2_raw;
 
             Struct_1408fa5d0_v46* fadePrevRef = (Struct_1408fa5d0_v46*)fadeRef.p;
-            Struct_1408fa5d0_v47* fadeCurrentRef = (Struct_1408fa5d0_v47*)hitRef;
+            Actor* fadeCurrentRef = (Actor*)hitRef;
             if ((char*)fadePrevRef == (char*)fadeCurrentRef) {
                 PlayerCamera* cameraInstance = PlayerCamera_pInstance;
                 if ((char*)cameraInstance->currentState == (char*)cameraInstance->cameraStates[0] &&
@@ -1327,7 +1309,7 @@ bool PlayerCamera::ApplyCameraCaster(float* cameraPos /* src: GUESS (low) */, bo
                     if (fadeProcess) {
                         if (fadeProcess->GetFadeState() == 2)
                             Actor_FadeIn((char*)fadePrevRef);
-                        fadeCurrentRef = (Struct_1408fa5d0_v47*)hitRef;
+                        fadeCurrentRef = (Actor*)hitRef;
                     }
                 }
                 if (fadeCurrentRef && allowFade && ((AIProcess*)fadeCurrentRef->currentProcess)->GetFadeState() == 0) {
@@ -1337,7 +1319,7 @@ bool PlayerCamera::ApplyCameraCaster(float* cameraPos /* src: GUESS (low) */, bo
                         mountRef.p = p3_raw;
                         Actor_FadeOut(hitRef);
                         unsigned new_h;
-                        if (!hitRef || (((Struct_1408fa5d0_hitRef*)hitRef)->refCount & 0x3FF) == 0) {
+                        if (!hitRef || (((TESObjectREFR*)hitRef)->_refCount & 0x3FF) == 0) {
                             new_h = BSUntypedPointerHandle_16_10_hNull;
                         } else {
                             unsigned tmp_h;

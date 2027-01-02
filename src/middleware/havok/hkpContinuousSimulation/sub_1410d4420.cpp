@@ -2,22 +2,12 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410d4420: view-transform setup, per-item passes gated by flag bits, refcounted finish.
 #include "types/hkpProcessCollisionInput.h"
+#include "types/hkpEntity.h"
 #include "types/hkpWorld.h"
 #include "types/hkpContinuousSimulation.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
-
-namespace {
-// Struct_1410d4420_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d4420_v15 {
-    unsigned char _pad_0[0x160];
-    char motionType;  // 160  src: GUESS (medium)
-    unsigned char _pad_161[0xF];
-    unsigned char motionState[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d4420_v15) == 0x178, "Struct_1410d4420_v15 layout");
-}
 
 extern "C" void hkRigidMotionUtilStep_833f0(void* a, void* b, int c, int d);  // 140b833f0
 extern "C" void hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(char* a, void* b, int c, hkpWorld* d, long long e);  // 1410d4790
@@ -48,9 +38,9 @@ extern "C" __int64 sub_1410d4420(hkpContinuousSimulation* self, void** entityBat
         long long i = 0;
         if (numEntities > 0) {
             do {
-                Struct_1410d4420_v15* entity = (Struct_1410d4420_v15*)entityBatch[i];
-                if (entity->motionType != 5)
-                    hkSweptTransformUtil_freezeMotionState_02bd0(self->currentTime, &entity->motionState);
+                hkpEntity* entity = (hkpEntity*)entityBatch[i];
+                if (entity->motion.type != 5)
+                    hkSweptTransformUtil_freezeMotionState_02bd0(self->currentTime, &entity->motion.motionState);
                 ++i;
             } while (i < batchCount);
         }

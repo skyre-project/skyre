@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/bhkShape.h"
+#include "types/hkpShape.h"
 #include "types/hkpShapePhantom.h"
 #include "types/hkpEntity.h"
 #include "placeholder_slots.h"
@@ -79,15 +80,6 @@ struct Struct_140404540_unk00_2 {
     unsigned char unk1B0[0x8];  // 1B0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140404540_unk00_2) == 0x1B8, "Struct_140404540_unk00_2 layout");
-}
-
-namespace {
-// Struct_141069be0_srcRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141069be0_srcRef {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141069be0_srcRef) == 0x1C, "Struct_141069be0_srcRef layout");
 }
 
 namespace {
@@ -615,8 +607,8 @@ char* bhkRefObject::sub_141069be0(bhkRefObject* source /* src: GUESS (medium) */
     r.d2 = 0;
     r.s2 = 0;
     r.c2 = 0x80000000u;
-    Struct_141069be0_srcRef* srcRef = (Struct_141069be0_srcRef*)*(char**)&source->referencedObject;  // src: GUESS (low)
-    if (srcRef && srcRef->shapeType == 9) {
+    hkpShape* srcRef = (hkpShape*)*(char**)&source->referencedObject;  // src: GUESS (low)
+    if (srcRef && srcRef->type == 9) {
         Opaque_141069be0_srcRecs* srcRecs = (Opaque_141069be0_srcRecs*)((bhkSerializable*)source)->CreateCinfo((bool*)skelOut);  // src: GUESS (low)
         sub_1410693a0(&r, srcRecs);
         ((void (*)(char*, long long))(*(const bhkSerializable_vtbl**)source)->KillCinfo)((char*)source, 1);  // class: GUESS (confidence: medium) (read, not recorded)

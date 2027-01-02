@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiObject.h"
+#include "types/BSFixedString.h"
+#include "engine_views.h"
 #include "types/NiParticleInfo.h"
 #include "types/NiParticleSystem.h"
 #include "types/NiCloningProcess.h"
@@ -39,15 +41,6 @@ static_assert(sizeof(Struct_140fa9e10_a4_el) == 0xC, "Struct_140fa9e10_a4_el lay
 }
 
 namespace {
-// Struct_140fa9da0_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fa9da0_a3 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fa9da0_a3) == 0x10, "Struct_140fa9da0_a3 layout");
-}
-
-namespace {
 // Struct_140fa9e10_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fa9e10_unk00 {
     unsigned char _pad_0[0x130];
@@ -55,9 +48,6 @@ struct Struct_140fa9e10_unk00 {
 };
 static_assert(sizeof(Struct_140fa9e10_unk00) == 0x138, "Struct_140fa9e10_unk00 layout");
 }
-
-// Opaque_140fa9da0_v5: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140fa9da0_v5;
 
 // Opaque_140fa9ff0_cloning: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fa9ff0_cloning;
@@ -192,13 +182,13 @@ bool NiPSysColliderManager::IsEqual(NiObject* other__p /* src: GUESS (medium) */
 NiPSysColliderManager* NiPSysColliderManager::Construct_140fa9da0(const char* fixedText /* src: GUESS (high) */, void* colliderManager /* src: GUESS (medium) */) {
     SKD_FN(140fa9da0);
     NiPSysColliderManager* pSysColliderManager = this;
-    Opaque_140fa9da0_v5* nameHandle = (Opaque_140fa9da0_v5*)BSFixedString_ctor_b0f90((char**)&pSysColliderManager, fixedText);
+    BSFixedString* nameHandle = (BSFixedString*)BSFixedString_ctor_b0f90((char**)&pSysColliderManager, fixedText);
     this->Construct_140fa12f0((char**)nameHandle, 0x1388);
     BSFixedString_Release((clib::BSFixedString*)&pSysColliderManager);
     *((void**)this) = NiPSysColliderManager_vftable;
     ((void**)this)[6] = colliderManager;
     if (colliderManager)
-        _InterlockedIncrement((volatile long*)((Struct_140fa9da0_a3*)colliderManager)->refCount);
+        _InterlockedIncrement((volatile long*)&((CountedObject*)colliderManager)->refCount);
     return this;
 }
 

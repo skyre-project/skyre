@@ -2,6 +2,7 @@
 // Layout: types/BGSProcedureUseIdleMarker.h
 #include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
+#include "types/BSFixedString.h"
 #include "types/BGSPackageDataList.h"
 #include "types/Struct_14048d500.h"
 #include "types/IAITarget.h"
@@ -88,8 +89,6 @@ extern "C" char DAT_1418d1650[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_14048d760_creatorSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14048d760_creatorSlot;
-// Opaque_14048d760_key: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14048d760_key;
 extern "C" char DAT_1431ec9d0[];
 extern "C" char DAT_1418d1850[];
 // sub_14048d500  name: BGSProcedureUseIdleMarker::InitExecState  // src: LE_MAP (?InitExecState@BGSProcedureUseIdleMarker@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0x9 of BGSProcedureUseIdleMarker)

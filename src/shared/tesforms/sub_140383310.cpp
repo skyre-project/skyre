@@ -13,17 +13,7 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "types/BSScript__ObjectTypeInfo.h"
-
-namespace {
-// Struct_140383310_resultArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140383310_resultArr {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140383310_resultArr) == 0x18, "Struct_140383310_resultArr layout");
-}
+#include "types/_nested.h"
 
 namespace {
 // Struct_140383310_typeInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -42,7 +32,7 @@ struct Functor {
 };
 }  // namespace
 
-extern "C" unsigned sub_140383310(BSScript__ObjectTypeInfo* typeInfo /* src: GUESS (high) */, Struct_140383310_resultArr* resultArr /* src: GUESS (high) */,
+extern "C" unsigned sub_140383310(BSScript__ObjectTypeInfo* typeInfo /* src: GUESS (high) */, clib::BSTArray<void>* resultArr /* src: GUESS (high) */,
                                   unsigned mode /* src: GUESS (high) */) {
     unsigned result = 1;  // src: GUESS (medium)
     unsigned typeWord = typeInfo->linkedValid;  // src: GUESS (medium)
@@ -73,11 +63,11 @@ extern "C" unsigned sub_140383310(BSScript__ObjectTypeInfo* typeInfo /* src: GUE
         Functor functor;  // src: GUESS (medium)
         functor.vtbl = vtbl_1417e16e8;
         functor.arr = resultArr;
-        unsigned nameIdx = BSTArrayBase_AddUninitialized(&resultArr->count, &functor,  // src: GUESS (medium)
+        unsigned nameIdx = BSTArrayBase_AddUninitialized(&resultArr->size, &functor,  // src: GUESS (medium)
                                                          resultArr->capacity, 8);
         functor.vtbl = vtbl_1417e1408;
         if (nameIdx != 0xFFFFFFFFu)
-            BSFixedString_ctor_b1040((void**)resultArr->entries + nameIdx, rec);
+            BSFixedString_ctor_b1040((void**)resultArr->data + nameIdx, rec);
         result = 1;
     }
     (void)counter;

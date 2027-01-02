@@ -1,20 +1,12 @@
 // CombatCoverEdge: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatCoverEdge.h
 #include "types/CombatCoverEdge.h"
+#include "types/NiPoint3.h"
 #include <string.h>
 #include <stdint.h>
 #include "types/BSNavmeshInfoMap.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_140813280_probe: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140813280_probe {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140813280_probe) == 0x10, "Struct_140813280_probe layout");
-}
 extern "C" char BSNavmeshMath_Find2DIntersection_fb320(void*, void*, void*, void*, void*);
 extern "C" float DAT_1420a2518;
 extern "C" float DAT_1420a2500;
@@ -40,7 +32,7 @@ struct Guard {
 // Range test: calls sub_1411fb320 with a local out-pair, compares clamped byte*16 + probe->f8 against const + out.b.
 bool CombatCoverEdge::CheckCover(void* probe__p, long long pos /* src: GUESS (low) */) {
     SKD_FN(140813280);
-    Struct_140813280_probe* probe /* src: GUESS (low) */ = (Struct_140813280_probe*)probe__p;
+    NiPoint3* probe /* src: GUESS (low) */ = (NiPoint3*)probe__p;
     OutPair hit;  // src: GUESS (medium) out-pair filled by sub_1411fb320
     hit.a = 0;
     hit.b = 0.0f;

@@ -1,9 +1,9 @@
 // name: GHashNode<GFxResourceId, GFxResourceHandle, GFxResourceId::HashOp>::operator=  // src: SCALEFORM_SDK (between matched neighbours of the same object 1.000, 1 matched callees agree; declared void GHashNode<GFxResourceId,GFxResourceHandle,GFxResourceId::HashOp>::operator=(GHashNode<GFxResourceId,GFxResourceHandle,GFxResourceId::HashOp>::NodeRef const &))
 // sub_140d7ca20: copy int + ptr record from **a2 / a2[1] into a1, releasing old refs via callees.
 #include "types/GFxObjectMapEntry.h"
+#include "types/GFxResource.h"
 #include "types/Struct_140d7a450.h"
 struct Opaque_140d7ca20_newRef;
-struct Opaque_140d7ca20_oldPtr;
 struct Opaque_140d7ca20_oldRef;
 
 namespace {
@@ -29,7 +29,7 @@ extern "C" void* sub_140d7ca20(Struct_140d7ca20_dst* dst /* src: GUESS (medium) 
             GFxResource_AddRef_077d0(oldRef);
     }
     if (dst->valueType == 0) {
-        Opaque_140d7ca20_oldPtr* oldPtr = (Opaque_140d7ca20_oldPtr*)(dst->ref);  // src: GUESS (medium)
+        GFxResource* oldPtr = (GFxResource*)(dst->ref);  // src: GUESS (medium)
         if (oldPtr)
             GFxResource_Release_07fb0(oldPtr);
     }

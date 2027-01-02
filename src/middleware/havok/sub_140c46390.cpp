@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_140c46390_a1_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140c46390_a1::unk00; class not known)
@@ -13,16 +14,6 @@ struct Struct_140c46390_a1_unk00 {
 static_assert(sizeof(Struct_140c46390_a1_unk00) == 0x28, "Struct_140c46390_a1_unk00 layout");
 }
 
-namespace {
-// Struct_140c46390_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c46390_a1 {
-    Struct_140c46390_a1_unk00* elements;   // 00  src: GUESS (medium)
-    int size;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140c46390_a1) == 0x10, "Struct_140c46390_a1 layout");
-}
-
 extern "C" __m128* hkVectorN_length(void* self, __m128* outVec);  // 140c46360
 extern "C" void sub_140c46150(void* self, void* v);
 extern "C" char DAT_14181aba0[];
@@ -31,7 +22,7 @@ extern "C" float DAT_1419f6244;
 
 // Conditional vector fill/normalise helper: zero-fills an array tail or dispatches a divided vector to sub_140c46150.
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __m128* sub_140c46390(Struct_140c46390_a1* self, __m128* outVec /* src: GUESS (medium) */) {
+extern "C" __m128* sub_140c46390(clib::hkArray* self, __m128* outVec /* src: GUESS (medium) */) {
     hkVectorN_length(self, outVec);
     __m128 lengthVal = *outVec;
     volatile float s = _mm_cvtss_f32(lengthVal);
@@ -42,11 +33,11 @@ extern "C" __m128* sub_140c46390(Struct_140c46390_a1* self, __m128* outVec /* sr
         return outVec;
     } else {
         long long byteCount = 0x10LL * ((self->size + 3) >> 2);
-        *(__m128*)self->elements = *(__m128*)kVec4_1_0_0_0;
-        unsigned long long vectorEnd = (unsigned long long)((char*)self->elements + byteCount);
-        char* unk10 = (char*)&self->elements->unk10;
+        *(__m128*)self->data = *(__m128*)kVec4_1_0_0_0;
+        unsigned long long vectorEnd = (unsigned long long)((char*)self->data + byteCount);
+        char* unk10 = (char*)&((Struct_140c46390_a1_unk00 *)self->data)->unk10;
         if ((unsigned long long)unk10 < vectorEnd) {
-            char* unk20 = (char*)&self->elements->unk20;
+            char* unk20 = (char*)&((Struct_140c46390_a1_unk00 *)self->data)->unk20;
             *(__m128*)unk10 = _mm_setzero_ps();
             unsigned long long n = (((vectorEnd - (unsigned long long)unk10) - 1) >> 3) & 0x1ffffffffffffffeULL;
             __movsq((unsigned long long*)unk20, (unsigned long long*)unk10, n);

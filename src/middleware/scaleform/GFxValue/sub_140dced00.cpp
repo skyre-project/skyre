@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dced00: rebuild (a3 = new capacity) or free a 32-byte-entry refcounted table at *a1.
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
+#include "types/GASStringNode.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -24,14 +26,6 @@ struct Struct_140dced00_oldTable {
 }
 
 namespace {
-// Struct_140dced00_object: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140dced00_object {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140dced00_tableData: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140dced00_tableData {
     unsigned char _pad_0[0x10];
@@ -43,38 +37,12 @@ struct Struct_140dced00_tableData {
 }
 
 namespace {
-// Struct_140dced00_x18: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140dced00_x18 {
-    unsigned char _pad_0[0x14];
-    unsigned int HashFlags;  // 14  src: GUESS (low) (field of GASStringNode)
-};
-}
-
-namespace {
 // Struct_140dced00_o: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dced00_o {
     unsigned char _pad_0[0x10];
     int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dced00_o) == 0x14, "Struct_140dced00_o layout");
-}
-
-namespace {
-// Struct_140dced00_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dced00_result {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dced00_result) == 0x10, "Struct_140dced00_result layout");
-}
-
-namespace {
-// Struct_140dced00_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dced00_v23 {
-    unsigned long long entryCount;           // 00  src: GUESS (medium)
-    unsigned long long sizeMask;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dced00_v23) == 0x10, "Struct_140dced00_v23 layout");
 }
 
 struct Obj;
@@ -90,12 +58,12 @@ extern "C" float DAT_141b5c090;
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_140dced00(void** tableHandle /* src: GUESS (low) */, long long heapOwner /* src: GUESS (low) */, unsigned long long newSize /* src: GUESS (medium) */) {
-    Struct_140dced00_result* result;
+    GHashSetBase__TableType* result;
     if (!newSize) {
-        result = (Struct_140dced00_result*)*tableHandle;
+        result = (GHashSetBase__TableType*)*tableHandle;
         if (*tableHandle) {
             long long offset = 0;
-            unsigned long long remaining = result->sizeMask + 1;
+            unsigned long long remaining = result->SizeMask + 1;
             do {
                 char* oldTable = (char*)*tableHandle;
                 if (((Struct_140dced00_oldTable*)((char*)oldTable + offset))->nextInChain != -2) {
@@ -114,7 +82,7 @@ extern "C" void* sub_140dced00(void** tableHandle /* src: GUESS (low) */, long l
                 }
                 offset += 0x20;
             } while (--remaining);
-            result = (Struct_140dced00_result*)((void* (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *tableHandle);
+            result = (GHashSetBase__TableType*)((void* (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *tableHandle);
             *tableHandle = 0;
         }
     } else {
@@ -128,9 +96,9 @@ extern "C" void* sub_140dced00(void** tableHandle /* src: GUESS (low) */, long l
             roundedSize = 8;
         }
         int statId = 0x143;
-        Struct_140dced00_v23* object = (Struct_140dced00_v23*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)heapOwner, (roundedSize << 5) + 0x10, &statId);
-        object->entryCount = 0;
-        object->sizeMask = roundedSize - 1;
+        GHashSetBase__TableType* object = (GHashSetBase__TableType*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)heapOwner, (roundedSize << 5) + 0x10, &statId);
+        object->EntryCount = 0;
+        object->SizeMask = roundedSize - 1;
         if (roundedSize) {
             unsigned long long n = roundedSize;
             long long i = 0;
@@ -141,11 +109,11 @@ extern "C" void* sub_140dced00(void** tableHandle /* src: GUESS (low) */, long l
         }
         if (*tableHandle) {
             long long tableOffset = 0;
-            unsigned long long remaining = ((Struct_140dced00_object*)(*tableHandle))->sizeMask + 1;
+            unsigned long long remaining = ((GHashSetBase__TableType*)(*tableHandle))->SizeMask + 1;
             do {
                 char* tableData = (char*)*tableHandle;
                 if (((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->nextInChain != -2) {
-                    GHashSetBase_add_cc410(&object, heapOwner, tableData + tableOffset + 0x18, ((Struct_140dced00_x18*)(((Struct_140dced00_tableData_b*)((char*)tableData + tableOffset))->key))->HashFlags);
+                    GHashSetBase_add_cc410(&object, heapOwner, tableData + tableOffset + 0x18, ((GASStringNode*)(((Struct_140dced00_tableData_b*)((char*)tableData + tableOffset))->key))->HashFlags);
                     ((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->gasSharedObjectPtrVtbl = GASSharedObjectPtr_vftable;
                     Struct_140dced00_o* o = (Struct_140dced00_o*)((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->sharedObject;
                     if (o) {
@@ -163,7 +131,7 @@ extern "C" void* sub_140dced00(void** tableHandle /* src: GUESS (low) */, long l
             } while (--remaining);
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *tableHandle);
         }
-        result = (Struct_140dced00_result*)object;
+        result = object;
         *tableHandle = object;
     }
     return result;

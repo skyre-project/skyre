@@ -3,6 +3,7 @@
 // Part 10: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
 #include "mem_context.h"
 #include "types/bhkRigidBodyCinfo.h"
+#include "types/BGSReferenceEffect.h"
 #include "types/_nested.h"
 #include "types/ShadowSceneNode.h"
 #include "types/hkMemoryAllocator.h"
@@ -73,28 +74,12 @@
 #include "types/TESRace.h"
 
 namespace {
-// Struct_1402eb8f0_enchantVisuals: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402eb8f0_enchantVisuals {
-    unsigned char _pad_0[0x28];
-    char* effectShader;  // 28  src: GUESS (low)
-};
-}
-
-namespace {
 // Struct_ExtraModelSwap_modelSwap_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_ExtraModelSwap_modelSwap_el {
     unsigned char unk00[0x8];  // 00
 };
 }
 struct PlayerCharacter;
-namespace {
-// Struct_1402e7860_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402e7860_listHead {
-    long long item;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402e7860_listHead) == 0x10, "Struct_1402e7860_listHead layout");
-}
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" long long* ExtraDataList_GetLight(void*);  // 140164450
 extern "C" long long* ExtraDataList_GetSpellEffectLight(void*);  // 140169dc0
@@ -326,8 +311,6 @@ struct Struct_1402ed6a0_callbackShape {
 };
 static_assert(sizeof(Struct_1402ed6a0_callbackShape) == 0x20, "Struct_1402ed6a0_callbackShape layout");
 }
-// Opaque_1402ed6a0_boxShape: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402ed6a0_boxShape;
 // module TLS +0x768: the allocation-tag word
 extern "C" void* hkpBoxShape_ctor(hkpBoxShape* mem, float* halfExt, float radius);  // 140b36fe0
 extern "C" void hkReferencedObject_RemoveReference(void* shape);  // 140aa2770
@@ -450,8 +433,8 @@ void TESObjectREFR::AddLight(char flag /* src: GUESS (low) (selects lookup varia
     if (((flags >> 5) & 1) == 0 && ((flags >> 11) & 1) == 0 && (void*)this != g_pPlayer) {
         long long* lookup = flag == 0 ? ExtraDataList_GetLight((long long*)this + 0xe) : ExtraDataList_GetSpellEffectLight((long long*)this + 0xe);  // src: GUESS (low) (lookup result, +0x70 list)
         if (lookup != 0 && *lookup != 0 && this->data.objectReference->formType == 0x1f) {
-            Struct_1402e7860_listHead* listHead = (Struct_1402e7860_listHead*)ExtraDataList_GetWaterLightRefs_6cfd0((long long*)this + 0xe);  // src: GUESS (low) (list head at +0x70)
-            if (listHead == 0 || ((listHead = (Struct_1402e7860_listHead*)ExtraDataList_GetWaterLightRefs_6cfd0((long long*)this + 0xe)) != 0 && (listHead = (Struct_1402e7860_listHead*)ExtraDataList_GetWaterLightRefs_6cfd0((long long*)this + 0xe), listHead->next == 0) && listHead->item == 0)) {
+            clib::BSSimpleList<void *>* listHead = (clib::BSSimpleList<void *>*)ExtraDataList_GetWaterLightRefs_6cfd0((long long*)this + 0xe);  // src: GUESS (low) (list head at +0x70)
+            if (listHead == 0 || ((listHead = (clib::BSSimpleList<void *>*)ExtraDataList_GetWaterLightRefs_6cfd0((long long*)this + 0xe)) != 0 && (listHead = (clib::BSSimpleList<void *>*)ExtraDataList_GetWaterLightRefs_6cfd0((long long*)this + 0xe), listHead->next == 0) && listHead->item == 0)) {
                 TESObjectLIGH* record = (TESObjectLIGH*)(*(long long*)&this->data.objectReference);  // src: GUESS (low) (base form record, type 0x1f)
                 NiAVObject* node3D = this->Get3D2();  // src: GUESS (medium) (3D root passed to GenDynamic)
                 TESObjectLIGH_GenDynamic(record, this, node3D, 0, 0, 0);
@@ -766,7 +749,7 @@ skip:
                 if (entry->GetCastingType() == 0 || ExtraDataList_GetCurrentCharge(&this->extraList) != 0.0f) {  // vtbl slot 0x55 check
                     EffectSetting* effect = (EffectSetting*)entry->GetAVEffect();  // src: GUESS (medium)
                     if (effect != nullptr) {
-                        TESEffectShader* effectTarget = (TESEffectShader*)((effect->data).enchantVisuals ? ((Struct_1402eb8f0_enchantVisuals*)((effect->data).enchantVisuals))->effectShader : *(char**)&(effect->data).enchantShader);  // src: GUESS (low)
+                        TESEffectShader* effectTarget = (TESEffectShader*)((effect->data).enchantVisuals ? ((char *)((BGSReferenceEffect*)((effect->data).enchantVisuals))->data.effectShader) : *(char**)&(effect->data).enchantShader);  // src: GUESS (low)
                         if (effectTarget != nullptr) this->ApplyEffectShader(effectTarget, -1.0f, 0, 0, 0, nullptr, 0);
                     }
                 }
@@ -1238,13 +1221,13 @@ void TESObjectREFR::BuildAcousticSpaceRigidBody() {
     halfExtents[2] = primitive->halfExtent.z * kFloat_0p0142875;
     *(unsigned*)&halfExtents[3] = 0;
 
-    Opaque_1402ed6a0_boxShape* boxShape;  // src: GUESS (medium)
+    hkpBoxShape* boxShape;  // src: GUESS (medium)
     hkpBvShape* shapeList;  // src: GUESS (low)
     {
         AutoMemContext t35(MC_HAVOK_SHAPE);
         hkpBoxShape* mem = (hkpBoxShape*)hkAlloc(0x40);  // src: GUESS (low)
         mem->memSizeAndFlags = 0x40;
-        boxShape = (Opaque_1402ed6a0_boxShape*)hkpBoxShape_ctor(mem, halfExtents, hkConvexShapeDefaultRadius);
+        boxShape = (hkpBoxShape*)hkpBoxShape_ctor(mem, halfExtents, hkConvexShapeDefaultRadius);
         Struct_1402ed6a0_callbackShape* callbackShape = (Struct_1402ed6a0_callbackShape*)hkAlloc(0x20);  // src: GUESS (low)
         callbackShape->unk0C = 0;
         callbackShape->unk1C = 0;

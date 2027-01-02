@@ -211,8 +211,8 @@ unsigned int BSSkyShader::SetupTechnique_141552280(unsigned int techniqueID /* s
             break;
         }
 
-        Struct_14153df60* texHolder = (Struct_14153df60*)(*(char**)&g_pNiSourceTexture_13->rendererTexture);  // src: GUESS (low) (object at global +0x48)
-        void* texture = texHolder ? texHolder->unk10 : nullptr;  // src: GUESS (medium) (texture slot +0x10)
+        BSGraphics__Texture* texHolder = g_pNiSourceTexture_13->rendererTexture;  // src: GUESS (low) (object at global +0x48)
+        void* texture = texHolder ? texHolder->resourceView : nullptr;  // src: GUESS (medium) (texture slot +0x10)
         if (g_BSGraphics_Renderer_Init_07b70_ptr_3 != texture) {
             g_BSGraphics_Renderer_Init_07b70_ptr_3 = texture;
             g_BSGraphics_Renderer_Init_07b70_index |= 4u;

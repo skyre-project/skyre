@@ -12,6 +12,7 @@
 // The draft spilled the float distance into the a5 home slot and later dereferenced a5: retail keeps a5 in
 // r14 (the slot is only a spill), so here it is an ordinary local.
 #include "types/hkpSphereBoxAgent.h"
+#include "types/hkpConvexShape.h"
 #include "types/hkpProcessCollisionInput.h"
 #include "types/hkpProcessCollisionOutput.h"
 #include <windows.h>
@@ -38,15 +39,6 @@ struct Struct_140c86710_box {
     unsigned char halfExtents[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c86710_box) == 0x38, "Struct_140c86710_box layout");
-}
-
-namespace {
-// Struct_140c86710_sphere: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c86710_sphere {
-    unsigned char _pad_0[0x20];
-    float radius;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c86710_sphere) == 0x24, "Struct_140c86710_sphere layout");
 }
 
 extern "C" void hkVector4_setTransformedInversePos(__m128* out, const void* transform, const __m128* point);  // 140aa7200
@@ -109,7 +101,7 @@ extern "C" void sub_140c86710(hkpSphereBoxAgent* agent, CdBody* a, CdBody* b, hk
     __m128 local;
     hkVector4_setTransformedInversePos(&local, b->transform, &ta[3]);
     Struct_140c86710_box* box = (Struct_140c86710_box*)b->shape;
-    Struct_140c86710_sphere* sphere = (Struct_140c86710_sphere*)a->shape;
+    hkpConvexShape* sphere = (hkpConvexShape*)a->shape;
     __m128 absPos = _mm_and_ps(local, kMask_AllA_copy2);
     __m128 halfExt = *(__m128*)&box->halfExtents;
     __m128 delta = _mm_sub_ps(_mm_min_ps(absPos, halfExt), absPos);

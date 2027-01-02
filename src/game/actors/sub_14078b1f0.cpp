@@ -9,23 +9,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14078b1f0_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14078b1f0_p {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14078b1f0_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14078b1f0_DAT_143230778 {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14078b1f0_DAT_143230778) == 0x30, "Struct_14078b1f0_DAT_143230778 layout");
-}
-
-namespace {
 // Struct_14078b1f0_bestRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078b1f0_bestRef {
     float distanceSquared;  // 00  src: GUESS (medium)
@@ -42,7 +25,7 @@ namespace {
 // Drops one reference; frees via the object's vtable slot 1 when the count hits zero.
 __forceinline void release_obj(TESObjectREFR* base) {
     long m1 = -1;
-    long old = _InterlockedExchangeAdd((volatile long*)&((TESObjectREFR*)base)->_refCount, m1);
+    long old = _InterlockedExchangeAdd((volatile long*)&base->_refCount, m1);
     if (((old - 1) & 0x3FF) == 0)
         ((NiRefObject*)(&static_cast<BSHandleRefObject&>(*base)))->DeleteThis();
 }
@@ -77,7 +60,7 @@ extern "C" long long sub_14078b1f0(ProcessLists* handleList /* src: GUESS (mediu
                 char** slot = (char**)bestRef->refSlot;  // src: GUESS (medium)
                 char* old = *slot;
                 if (old != h.p) {
-                    _InterlockedIncrement((volatile long*)&((Struct_14078b1f0_p*)h.p)->refCount[0]);
+                    _InterlockedIncrement((volatile long*)&((unsigned char*)&((TESObjectREFR*)h.p)->_refCount)[0]);
                     *slot = h.p;
                     if (old)
                         release_obj((TESObjectREFR*)old);
@@ -96,7 +79,7 @@ extern "C" long long sub_14078b1f0(ProcessLists* handleList /* src: GUESS (mediu
     if (playerDistSq < searchRadius * searchRadius) {
         PlayerCharacter* playerRef = g_pPlayer;  // src: GUESS (medium)
         if (g_pPlayer)
-            _InterlockedIncrement((volatile long*)((Struct_14078b1f0_DAT_143230778*)g_pPlayer)->refCount);
+            _InterlockedIncrement((volatile long*)&((TESObjectREFR*)g_pPlayer)->_refCount);
         result = playerRef;
         if (playerDistSq < bestRef->distanceSquared) {
             bestRef->distanceSquared = playerDistSq;

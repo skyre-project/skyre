@@ -2,16 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // hkpStorageExtendedMeshShape ctor: set vtables, fill two entry tables from pointer arrays
 #include "types/hkpStorageExtendedMeshShape.h"
+#include "types/hkpShapeContainer.h"
 #include "global_names.h"
-
-namespace {
-// Struct_140c2a360_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c2a360_p {
-    unsigned char _pad_0[0x20];
-    void* hkpStorageExtendedMeshShapeVtbl;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c2a360_p) == 0x28, "Struct_140c2a360_p layout");
-}
 
 namespace {
 // Struct_140c2a360_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -94,7 +86,7 @@ extern "C" void* sub_140c2a360(void* self, unsigned int flag) {
     hkpStorageExtendedMeshShape* p = (hkpStorageExtendedMeshShape*)self;
     hkpExtendedMeshShape_ctor_58660(self, flag);
     *(void**)p = hkpStorageExtendedMeshShape_vftable;
-    ((Struct_140c2a360_p*)p)->hkpStorageExtendedMeshShapeVtbl = hkpStorageExtendedMeshShape_vftable_20;
+    (*(void **)&static_cast<hkpShapeContainer&>(*(p))) = hkpStorageExtendedMeshShape_vftable_20;
     if (!*pa)
         return self;
     int index = 0;

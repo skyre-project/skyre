@@ -1,6 +1,7 @@
 // hkaQuantizedAnimation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkaQuantizedAnimation.h
 #include "types/hkaQuantizedAnimation.h"
+#include "types/hkaAnimationBinding.h"
 #include <windows.h>
 #include <stdint.h>
 #include "types/hkMemoryAllocator.h"
@@ -17,15 +18,6 @@ struct Struct_ReleaseArr_a0 {
 }
 
 namespace {
-// Struct_140bfe6a0_binding: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140bfe6a0_binding {
-    unsigned char _pad_0[0x18];
-    long long animation;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bfe6a0_binding) == 0x20, "Struct_140bfe6a0_binding layout");
-}
-
-namespace {
 // Struct_140bfe6a0_skeleton: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bfe6a0_skeleton {
     unsigned char _pad_0[0x30];
@@ -36,14 +28,6 @@ struct Struct_140bfe6a0_skeleton {
 static_assert(sizeof(Struct_140bfe6a0_skeleton) == 0x64, "Struct_140bfe6a0_skeleton layout");
 }
 
-namespace {
-// Struct_140bfeaf0_binding: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140bfeaf0_binding {
-    unsigned char _pad_0[0x18];
-    char* animation;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bfeaf0_binding) == 0x20, "Struct_140bfeaf0_binding layout");
-}
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141a0ba70[];
 extern "C" char* sub_140bfef30(char* a, char* b);
@@ -108,7 +92,7 @@ char* hkaQuantizedAnimation::ctor(char* binding /* name src: FO4_PDB */, char* s
     Q16* quantTemplate = (Q16*)a4__p;
     long long secondBuf = 0;
     int sz;
-    hkaAnimation_ctor((char*)this, ((Struct_140bfe6a0_binding*)binding)->animation, skeleton);
+    hkaAnimation_ctor((char*)this, (long long)((hkaAnimationBinding*)binding)->animation, skeleton);
     *(void**)this = hkaQuantizedAnimation_vftable;
     this->data.data = nullptr;
     this->data.size = 0;
@@ -184,7 +168,7 @@ char* hkaQuantizedAnimation::ctor(char* binding /* name src: FO4_PDB */, char* s
 char* hkaQuantizedAnimation::ctor_feaf0(char* binding /* name src: FO4_PDB */, long long skeleton /* name src: FO4_PDB */, char* transformParamsPerTrack /* name src: FO4_PDB */, char* floatParamsPerTrack /* name src: FO4_PDB */) {
     SKD_FN(140bfeaf0);
     char builderState[56];
-    ((void (*)(char* a, char* b, int))hkaAnimation_ctor)((char*)this, ((Struct_140bfeaf0_binding*)binding)->animation, skeleton);
+    ((void (*)(char* a, char* b, int))hkaAnimation_ctor)((char*)this, (char *)((hkaAnimationBinding*)binding)->animation, skeleton);
     *(void**)this = hkaQuantizedAnimation_vftable;
     this->data.data = nullptr;
     this->data.size = 0;

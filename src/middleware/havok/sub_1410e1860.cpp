@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Constructs hkMemoryAllocator/bhkThreadMemorySource: vtables, critical section, VirtualAlloc'd arenas.
 #include "types/MemoryManager.h"
+#include "types/bhkThreadMemorySource.h"
+#include "types/IMemoryHeap.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -18,33 +20,6 @@ static_assert(sizeof(Struct_1410e1860_a1_2) == 0xC8, "Struct_1410e1860_a1_2 layo
 namespace {
 // Struct_1410e1860_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of bhkThreadMemorySource at the same offsets
-struct Struct_1410e1860_a1 {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    unsigned char memoryHeap[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char lock[0x28];          // 10  src: SHAPE (embedded object: address only)
-    unsigned long long rows;           // 38
-    unsigned long long smallRowIndexes;           // 40
-    unsigned long long largeRowIndexes;           // 48
-    unsigned long long lists;           // 50
-    unsigned long long largeFreeTrees;           // 58
-    unsigned long long firstBlock;           // 60
-    unsigned long long lastBlock;           // 68
-    void* memoryRoot;                        // 70
-    void* allocBase;                        // 78
-    unsigned long long blockStart;           // 80
-    void* allocEnd;                        // 88
-    void* commitEnd;                        // 90
-    void* blockPageCommit;                        // 98
-    void* addressSpaceEnd;                        // A0
-    unsigned long long megaBlockPageList;           // A8
-    unsigned long long currMegaBlockPageAlloc;           // B0
-    unsigned int addressSpaceSize;                 // B8
-    unsigned char _pad_BC[0x10];
-    unsigned int totalBlocks;                 // CC
-    unsigned char allowDecommits;                // D0
-    unsigned char _pad_D1[0x7];
-};
-static_assert(sizeof(Struct_1410e1860_a1) == 0xD8, "Struct_1410e1860_a1 layout");
 }
 
 extern "C" char DAT_1419ba2b0[];
@@ -56,11 +31,11 @@ extern "C" void** IMemoryStore_ctor(void** a);  // 140cebd60
 extern "C" void hkFreeListAllocator_initSizeTables(char* a);  // 1410e2ac0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_1410e1860(Struct_1410e1860_a1* self, int flags /* src: GUESS (low) */) {
-    self->vtbl = hkMemoryAllocator_vftable;
-    char* unk08 = (char*)&self->memoryHeap;
+extern "C" char* sub_1410e1860(bhkThreadMemorySource* self, int flags /* src: GUESS (low) */) {
+    (*(void **)self) = hkMemoryAllocator_vftable;
+    char* unk08 = (char*)&static_cast<IMemoryHeap&>(*self);
     IMemoryStore_ctor((void**)unk08);
-    self->vtbl = bhkThreadMemorySource_vftable;
+    (*(void **)self) = bhkThreadMemorySource_vftable;
     *(void**)unk08 = bhkThreadMemorySource_vftable_IMemoryHeap;
     InitializeCriticalSection((LPCRITICAL_SECTION)&self->lock);
     self->rows = 0;
@@ -94,7 +69,7 @@ extern "C" char* sub_1410e1860(Struct_1410e1860_a1* self, int flags /* src: GUES
             char* unk78 = (char*)self->allocBase;
             self->allocEnd = unk78;
             self->commitEnd = unk78 + 0x40000;
-            self->blockPageCommit = self->addressSpaceEnd;
+            self->blockPageCommit = (char *)self->addressSpaceEnd;
             hkFreeListAllocator_initSizeTables((char*)self);
             MemoryManager_SetExternalHavokAllocator((char*)&MemoryManager::Instance(), (unsigned long long)unk08);
         }

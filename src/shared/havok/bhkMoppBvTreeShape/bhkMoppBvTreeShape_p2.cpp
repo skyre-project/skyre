@@ -3,29 +3,13 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkMoppBvTreeShape.cpp.
 #include "mem_context.h"
 #include "types/bhkMoppBvTreeShape.h"
+#include "types/hkpMoppCachedShapeMediator.h"
 #include "types/bhkShape.h"
 #include "types/bhkRefObject.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1410b2870_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410b2870_inner {
-    unsigned char _pad_0[0x20];
-    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b2870_inner) == 0x28, "Struct_1410b2870_inner layout");
-}
-
-namespace {
-// Struct_1410b2870_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410b2870_a2 {
-    unsigned char _pad_0[0x10];
-    void* referencedObject;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b2870_a2) == 0x18, "Struct_1410b2870_a2 layout");
-}
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 extern "C" void* hkpMoppCompilerInput_ctor(void* a1);  // 1410ec5f0
 extern "C" void* hkpMoppUtility_buildCode(void* container, char* input, void* reindexedTerminals);  // 1410ec6c0
@@ -77,13 +61,13 @@ bhkMoppBvTreeShape* bhkMoppBvTreeShape::Construct(void* sourceData /* src: GUESS
         cd.f0 = 0;
         cd.f10 = nullptr;
         cd.f18 = kFloat_1_copy10;
-        cd.f8 = ((Struct_1410b2870_a2*)sourceData)->referencedObject;
+        cd.f8 = ((bhkRefObject*)sourceData)->referencedObject;
 
         char buf[0x30];
         hkpMoppCompilerInput_ctor(buf);
         buf[0x1e] = buildFlag;
 
-        Struct_1410b2870_inner* inner = (Struct_1410b2870_inner*)*(char**)&((Struct_1410b2870_a2*)sourceData)->referencedObject;
+        hkpMoppCachedShapeMediator* inner = (hkpMoppCachedShapeMediator*)*(char**)&((bhkRefObject*)sourceData)->referencedObject;
         void* moppInput = inner ? (char*)&inner->shapeContainer : nullptr;
         cd.f10 = hkpMoppUtility_buildCode(moppInput, buf, nullptr);
 

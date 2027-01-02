@@ -8,15 +8,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1415f2bd0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415f2bd0_unk00 {
-    unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1415f2bd0_unk00) == 0x48, "Struct_1415f2bd0_unk00 layout");
-}
-
-namespace {
 // Struct_1415f2a10_frameWidget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f2a10_frameWidget {
     char* vtbl;  // 00  src: GUESS (medium)
@@ -216,9 +207,9 @@ void** LoadOrder_SSB::UpdateLayout() {
     bottomEdge = bottom2;
     float edgeB = (double)edgeA + spanA;  // src: GUESS (low)
     rightEdge = edgeB;
-    Struct_1415f2bd0_unk00* ret = (Struct_1415f2bd0_unk00*)*(void***)other;  // src: GUESS (medium)
+    UI_image_vtbl* ret = (UI_image_vtbl*)*(void***)other;  // src: GUESS (medium)
     if ((void**)ret != (void**)UI_image3_vftable) {
-        return (void**)(*(void* (**)(void*, float*))ret->unk40)(other, &leftEdge);
+        return (void**)(*(void* (**)(void*, float*))&ret->vf8)(other, &leftEdge);
     }
     other->left = edgeA;
     *(int*)&other->top = top2;

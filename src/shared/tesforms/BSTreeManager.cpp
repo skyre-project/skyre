@@ -385,16 +385,6 @@ extern "C" long long BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_dto
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_dtor(void* p);  // 140441100
 namespace {
-// Struct_14043eb50_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14043eb50_list {
-    char* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14043eb50_list) == 0x18, "Struct_14043eb50_list layout");
-}
-namespace {
 // Struct_14043eb50_bone: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14043eb50_bone {
     unsigned char _pad_0[0xB0];
@@ -960,13 +950,13 @@ void BSTreeManager::AddTree(BSLeafAnimNode* target /* src: GUESS (medium) */) {
             target->leafFrequency = bone->data.leafFrequency;
             clib::BSSpinLock* guard;  // src: GUESS (medium)
             ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &this->objectLock);
-            Struct_14043eb50_list* list = (Struct_14043eb50_list*)this->trees;  // src: GUESS (low)
+            clib::BSTArray<void>* list = (clib::BSTArray<void>*)this->trees;  // src: GUESS (low)
             Struct_14043eb50_fn functorArgs;  // src: GUESS (low)
             functorArgs.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             functorArgs.owner = list;
-            unsigned index = BSTArrayBase_AddUninitialized(&list->count, &functorArgs, list->capacity, 8);  // src: GUESS (low)
+            unsigned index = BSTArrayBase_AddUninitialized(&list->size, &functorArgs, list->capacity, 8);  // src: GUESS (low)
             if (index != 0xFFFFFFFF) {
-                ((void**)list->entries)[index] = target;
+                ((void**)list->data)[index] = target;
                 _InterlockedIncrement(&target->_refCount);
             }
             clib::BSSpinLock* lockOwner = guard;  // src: GUESS (medium)

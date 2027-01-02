@@ -2,6 +2,7 @@
 // Layout: types/SettingCollectionList.h
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "types/SettingCollectionList.h"
 #include "types/INISettingCollection.h"
 #include <string.h>
@@ -39,14 +40,6 @@ static_assert(sizeof(Struct_140192450_this) == 0x120, "Struct_140192450_this lay
 // Opaque_14019e0f0_callbackArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14019e0f0_callbackArg;
 
-namespace {
-// Struct_140192450_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140192450_node {
-    unsigned long long setting;           // 00  src: GUESS (medium)
-    Struct_140192450_node* next;       // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140192450_node) == 0x10, "Struct_140192450_node layout");
-}
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -163,9 +156,9 @@ unsigned int SettingCollectionList::WriteAllSettings() {
     if (((Struct_140192450_this*)this)->unk110 == 0) {
         return (unsigned int)(bool)(false);
     }
-    Struct_140192450_node* node = (Struct_140192450_node*)((Struct_140192450_this*)this)->head;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)((Struct_140192450_this*)this)->head;  // src: GUESS (medium)
     while (node != nullptr) {
-        bool node_ok = ((bool (*)(void*, unsigned long long))((*(void***)this)[3]))(this, node->setting);  // src: GUESS (medium)
+        bool node_ok = ((bool (*)(void*, unsigned long long))((*(void***)this)[3]))(this, (unsigned long long)node->item);  // src: GUESS (medium)
         all_true = all_true & node_ok;
         node = node->next;
     }

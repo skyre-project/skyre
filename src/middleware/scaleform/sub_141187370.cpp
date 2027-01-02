@@ -1,17 +1,10 @@
 // name: GArray<GPtr>::~GArray_141187370  // src: GUESS (confidence: medium) (drops the counted objects from the last to the first and frees the block; the renderer uses it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GMemoryHeap.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141187370_x: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141187370_x {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_141187370_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -29,7 +22,7 @@ extern "C" __int64 sub_141187370(Struct_141187370_a1* self) {
     __int64* i = (__int64*)self->entries + (unk08 - 1);
     for (; unk08; --unk08) {
         __int64 object = *i;
-        if (object && _InterlockedExchangeAdd((volatile long*)&((Struct_141187370_x*)object)->refCount[0], -1) == 1 && object)
+        if (object && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)object)->refCount)[0], -1) == 1 && object)
             (*(void (**)(__int64, int))(*(char**)object))(object, 1);
         i += -1;
     }

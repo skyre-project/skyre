@@ -3,15 +3,7 @@
 #include <stdint.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141140880_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141140880_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141140880_DAT_1420bce08) == 0x28, "Struct_141140880_DAT_1420bce08 layout");
-}
+#include "types/hkMemoryAllocator.h"
 
 namespace {
 // Struct_141140880_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -124,7 +116,7 @@ extern "C" uint32_t sub_141140880(Struct_141140880_a1* mesh /* src: GUESS (mediu
 
     stack.size = 0;
     if (stack.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, Item*, unsigned int))((Struct_141140880_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+        (*(void(__fastcall**)(void***, Item*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, stack.data, (stack.capAndFlags & 0x3FFFFFFF) << 4);
     }
     return count;

@@ -1,6 +1,9 @@
 // hkbEvaluateExpressionModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkbEvaluateExpressionModifier.h
 #include "types/hkStringBuf.h"
+#include "types/hkbCharacter.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkbBehaviorGraphStringData.h"
 #include "types/hkbBehaviorGraphData.h"
 #include "types/hkbBehaviorGraph.h"
@@ -15,14 +18,6 @@
 #include "types/hkCachedHashMap.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/Struct_140b084a0.h"
-
-namespace {
-// Struct_140b08130_ctx: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140b08130_ctx {
-    unsigned char _pad_0[0x80];
-    void* eventQueue;  // 80  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140b08130_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -59,50 +54,6 @@ struct Struct_140b08130_map {
 static_assert(sizeof(Struct_140b08130_map) == 0x28, "Struct_140b08130_map layout");
 }
 
-namespace {
-// Struct_140b08130_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b08130_ptr {
-    char* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b08130_ptr) == 0x18, "Struct_140b08130_ptr layout");
-}
-
-namespace {
-// Struct_140b08130_ptrEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b08130_ptrEnd {
-    char* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b08130_ptrEnd) == 0x18, "Struct_140b08130_ptrEnd layout");
-}
-
-namespace {
-// Struct_140b083f0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b083f0_c {
-    char* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b083f0_c) == 0x18, "Struct_140b083f0_c layout");
-}
-
-namespace {
-// Struct_140b083f0_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b083f0_c2 {
-    char* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b083f0_c2) == 0x18, "Struct_140b083f0_c2 layout");
-}
-
 // hkbCompiledExpressionSet in sub_140b084a0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
@@ -112,28 +63,6 @@ struct Struct_140b084a0_p88 {
     char* unk78;  // 78
 };
 static_assert(sizeof(Struct_140b084a0_p88) == 0x80, "Struct_140b084a0_p88 layout");
-}
-
-namespace {
-// Struct_140b08130_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b08130_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long ptrEnd;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b08130_tls) == 0x20, "Struct_140b08130_tls layout");
-}
-
-namespace {
-// Struct_140b083f0_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b083f0_v2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b083f0_v2) == 0x20, "Struct_140b083f0_v2 layout");
 }
 
 namespace {
@@ -308,17 +237,17 @@ void hkbEvaluateExpressionModifier::update(uint64_t* ctx) {
     if (!list || list->expressionsData.size == 0)
         return;
 
-    Struct_140b08130_tls* tls = (Struct_140b08130_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b08130_ptr* ptr = (Struct_140b08130_ptr*)tls->ptrEnd;
-    if ((uint64_t)ptr < tls->timerEnd) {
-        *(const char**)&ptr->label = "TthkbEvaluateExpressionModifier::update";
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* ptr = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((uint64_t)ptr < ((unsigned long long)tls->capacityMinusPadding)) {
+        *(const char**)&ptr->name = "TthkbEvaluateExpressionModifier::update";
         ptr->timeStamp = (uint32_t)__rdtsc();
-        tls->ptrEnd = (uint64_t)&ptr->unk10;
+        tls->end = (char *)(uint64_t)&ptr->next;
     }
 
     RingBuf* queue = (RingBuf*)ctx[3];
     if (!queue)
-        queue = *(RingBuf**)&((Struct_140b08130_ctx*)ctx[0])->eventQueue;
+        queue = *(RingBuf**)&((hkbCharacter*)ctx[0])->eventQueue;
 
     int i = 0;
     if (*(int*)&this->expressions->expressionsData.size > 0) {
@@ -386,12 +315,12 @@ void hkbEvaluateExpressionModifier::update(uint64_t* ctx) {
         } while (i < *(int*)&this->expressions->expressionsData.size);
     }
 
-    Struct_140b08130_tls* tlsEnd = (Struct_140b08130_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b08130_ptrEnd* ptrEnd = (Struct_140b08130_ptrEnd*)tlsEnd->ptrEnd;
-    if ((uint64_t)ptrEnd < tlsEnd->timerEnd) {
-        ptrEnd->label = str_Et;
+    hkMonitorStream* tlsEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* ptrEnd = (hkMonitorStream__TimerCommand*)tlsEnd->end;
+    if ((uint64_t)ptrEnd < ((unsigned long long)tlsEnd->capacityMinusPadding)) {
+        ptrEnd->name = str_Et;
         ptrEnd->timeStamp = (uint32_t)__rdtsc();
-        tlsEnd->ptrEnd = (uint64_t)&ptrEnd->unk10;
+        tlsEnd->end = (char *)(uint64_t)&ptrEnd->next;
     }
 }
 
@@ -400,13 +329,13 @@ void hkbEvaluateExpressionModifier::update(uint64_t* ctx) {
 // TthkbEvaluateExpressionModifier::activate: TLS event logging + clear 16-bit flags in list at +0x50
 unsigned long long hkbEvaluateExpressionModifier::activate() {
     SKD_FN(140b083f0);
-    Struct_140b083f0_v2* value = (Struct_140b083f0_v2*)TlsGetValue((*(unsigned int*)&hkMonitorStream_m_instance));
-    Struct_140b083f0_c* c = (Struct_140b083f0_c*)value->timerCursor;
-    if ((unsigned long long)c < value->timerEnd) {
-        c->label = str_TthkbEvaluateExpressionModifierActivate;
+    hkMonitorStream* value = (hkMonitorStream*)TlsGetValue((*(unsigned int*)&hkMonitorStream_m_instance));
+    hkMonitorStream__TimerCommand* c = (hkMonitorStream__TimerCommand*)value->end;
+    if ((unsigned long long)c < ((unsigned long long)value->capacityMinusPadding)) {
+        c->name = str_TthkbEvaluateExpressionModifierActivate;
         unsigned long long t = __rdtsc();
         c->timeStamp = (unsigned int)t;
-        value->timerCursor = (unsigned long long)&c->unk10;
+        value->end = (char *)(unsigned long long)&c->next;
     }
     hkbExpressionDataArray* p = this->expressions;
     if (p) {
@@ -420,14 +349,14 @@ unsigned long long hkbEvaluateExpressionModifier::activate() {
             } while (n);
         }
     }
-    Struct_140b083f0_v2* traceState = (Struct_140b083f0_v2*)TlsGetValue((*(unsigned int*)&hkMonitorStream_m_instance));
+    hkMonitorStream* traceState = (hkMonitorStream*)TlsGetValue((*(unsigned int*)&hkMonitorStream_m_instance));
     unsigned long long ret = (unsigned long long)traceState;
-    Struct_140b083f0_c2* c2 = (Struct_140b083f0_c2*)traceState->timerCursor;
-    if ((unsigned long long)c2 < traceState->timerEnd) {
-        c2->label = str_Et;
+    hkMonitorStream__TimerCommand* c2 = (hkMonitorStream__TimerCommand*)traceState->end;
+    if ((unsigned long long)c2 < ((unsigned long long)traceState->capacityMinusPadding)) {
+        c2->name = str_Et;
         unsigned long long t2 = __rdtsc();
         c2->timeStamp = (unsigned int)t2;
-        traceState->timerCursor = (unsigned long long)&c2->unk10;
+        traceState->end = (char *)(unsigned long long)&c2->next;
         ret = t2;
     }
     return ret;

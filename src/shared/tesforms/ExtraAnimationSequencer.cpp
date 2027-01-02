@@ -1,20 +1,8 @@
 // ExtraAnimationSequencer: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraAnimationSequencer.h
 #include "types/MemoryManager.h"
+#include "types/BGSAnimationSequencer.h"
 #include "types/ExtraAnimationSequencer.h"
-
-namespace {
-// Struct_140189260_owned: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140189260_owned {
-    unsigned int unk00;  // 00
-    unsigned char _pad_4[0x18];
-    unsigned int unk1C;                 // 1C
-    void* unk20;                        // 20
-    unsigned char _pad_28[0x8];
-    unsigned long long unk30;  // 30
-};
-static_assert(sizeof(Struct_140189260_owned) == 0x38, "Struct_140189260_owned layout");
-}
 
 namespace {
 // Struct_1401891c0_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -62,7 +50,7 @@ ExtraAnimationSequencer* ExtraAnimationSequencer::Construct() {
 // ExtraAnimationSequencer scalar deleting-style dtor body: resets vptr, frees owned object at +0x10 (sized 0x38), leaves BSExtraData vptr.
 void* ExtraAnimationSequencer::Destruct() {
     SKD_FN(140189260);
-    Struct_140189260_owned* owned = (Struct_140189260_owned*)((void**)this)[2];  // src: GUESS (medium) (object at +0x10 freed below)
+    BGSAnimationSequencer* owned = (BGSAnimationSequencer*)((void**)this)[2];  // src: GUESS (medium) (object at +0x10 freed below)
     ((void**)this)[0] = ExtraAnimationSequencer_vftable;
     // Free the owned object only when it is present.
     if (owned) {

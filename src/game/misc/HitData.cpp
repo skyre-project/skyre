@@ -118,14 +118,6 @@ struct Struct_1407f1040_candPart {
 static_assert(sizeof(Struct_1407f1040_candPart) == 0x81, "Struct_1407f1040_candPart layout");
 }
 
-namespace {
-// Struct_1407efac0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407efac0_ref {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407efac0_ref) == 0x1B, "Struct_1407efac0_ref layout");
-}
 struct PlayerCharacter;
 
 namespace {
@@ -555,7 +547,7 @@ void HitData::InitializeHitData(char* ownerRef /* src: GUESS (low) */) {
         guard.p = 0;
         char* looked = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)(ownerRef + 0xC), &looked);
-        Struct_1407efac0_ref* ref = (Struct_1407efac0_ref*)looked;  // src: GUESS (medium)
+        Actor* ref = (Actor*)looked;  // src: GUESS (medium)
         guard.p = (char*)ref;
         if (ref) {
             *(char**)&this->VATSCommand = ownerRef;
@@ -563,7 +555,7 @@ void HitData::InitializeHitData(char* ownerRef /* src: GUESS (low) */) {
             Actor* target = 0;  // src: GUESS (medium)
             // Only form type 0x3E is passed through as the target.
             if (ref->formType == 0x3E)
-                target = (Actor*)ref;
+                target = ref;
             InventoryEntryData* weapon = player->currentProcess->GetCurrentWeapon(0);  // src: GUESS (medium)
             this->InitializeHitData((char*)player, target, (char**)weapon, false);
         }
@@ -587,7 +579,7 @@ void HitData::InitializeHitData(char* aggr /* src: GUESS (high) attacker ref */,
     }
     if (tgt) {
         char tmp[8];  // src: GUESS (low) scratch for handle lookup
-        this->target = *((Actor*)tgt)->GetActorHandle((unsigned*)tmp);
+        this->target = *tgt->GetActorHandle((unsigned*)tmp);
     }
     HitFlags& fl = *(HitFlags*)&this->flags;  // src: GUESS (medium) flags field
     bool h2h = Actor_IsAttackState6(aggr);  // src: GUESS (medium) hand-to-hand attacker

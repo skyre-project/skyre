@@ -5,6 +5,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/RagdollSystemUtils__SetRagdollGraphSyncFunctor.h"
+#include "engine_views.h"
 #include "types/_nested.h"
 #include "types/BSAnimationGraphManager.h"
 #include "types/IAnimationGraphManagerHolder.h"
@@ -15,46 +16,6 @@
 #include "global_names.h"  // global names
 #include "types/Struct_1406b7c40_a1_el.h"
 #include "array_element.h"
-
-namespace {
-// Struct_1406b7c40_holderPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b7c40_holderPtr {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1406b7c40_holderPtr) == 0x10, "Struct_1406b7c40_holderPtr layout");
-}
-
-namespace {
-// Struct_1406b7f70_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b7f70_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1406b7f70_refObj) == 0x10, "Struct_1406b7f70_refObj layout");
-}
-
-namespace {
-// Struct_1406b8080_holderObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b8080_holderObj {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1406b8080_holderObj) == 0x10, "Struct_1406b8080_holderObj layout");
-}
-
-namespace {
-// Struct_1406b7b30_ownerRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b7b30_ownerRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1406b7b30_ownerRef) == 0x10, "Struct_1406b7b30_ownerRef layout");
-}
 
 namespace {
 // Struct_1406b7f70_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -106,15 +67,6 @@ struct TagScope_1406b7f70 {
 };
 }
 extern "C" int RagdollSystemUtils_SetRagdollGraphSyncFunctor_call(void* arg, void* elem);  // 1405561a0
-namespace {
-// Struct_1406b8190_holderObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b8190_holderObj {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1406b8190_holderObj) == 0x10, "Struct_1406b8190_holderObj layout");
-}
 extern "C" int RagdollSystemUtils_InitRagdollFunctor_call(void* arg, void* elem);  // 1405560b0
 
 // sub_1406b7b30  name: IAnimationGraphManagerHolder::ChangeRagdollMotion  // src: GUESS (confidence: medium) (runs RagdollSystemUtils::ChangeMotionOnAttachments over every graph; argument is a motion type and a flag)
@@ -122,10 +74,10 @@ extern "C" int RagdollSystemUtils_InitRagdollFunctor_call(void* arg, void* elem)
 __int64 IAnimationGraphManagerHolder::ChangeRagdollMotion(unsigned int* target /* src: GUESS (low) */) {
     SKD_FN(1406b7b30);
     __int64 queryResult;  // src: GUESS (medium) return of vtable slot 2
-    Struct_1406b7b30_ownerRef* ownerRef = 0;  // src: GUESS (medium) object handed back by the query, released at the end
+    BSAnimationGraphManager* ownerRef = 0;  // src: GUESS (medium) object handed back by the query, released at the end
     queryResult = ((__int64 (*)(void*, __int64*))(*(IAnimationGraphManagerHolder_vtbl**)(this))->GetAnimationGraphManagerImpl)(this, (__int64*)&ownerRef);
     if ((char)queryResult) {
-        BSAnimationGraphManager* obj = (BSAnimationGraphManager*)ownerRef;  // src: GUESS (low) object whose lock and array are used below
+        BSAnimationGraphManager* obj = ownerRef;  // src: GUESS (low) object whose lock and array are used below
         // TLS slot save/restore around the locked section
         unsigned int* tlsFlag = &tls_memContext;  // src: GUESS (medium)
         unsigned int savedTlsValue = *tlsFlag;  // src: GUESS (medium)
@@ -144,7 +96,7 @@ __int64 IAnimationGraphManagerHolder::ChangeRagdollMotion(unsigned int* target /
     }
     // Drop the owner reference taken by the query; last release runs its slot-0 destructor.
     if (ownerRef) {
-        queryResult = _InterlockedExchangeAdd((volatile long*)&ownerRef->refCount, -1);
+        queryResult = _InterlockedExchangeAdd((volatile long*)&ownerRef->_refCount, -1);
         if ((int)queryResult == 1)
             return (long long)((PolymorphicObject*)ownerRef)->DeletingDtor(1);
     }
@@ -178,7 +130,7 @@ void IAnimationGraphManagerHolder::HasRagdoll(void* arg) {
             } while (idx < container->graphs.size);
         }
     }
-    Struct_1406b7c40_holderPtr* holderPtr = (Struct_1406b7c40_holderPtr*)holder.p;  // src: GUESS (medium)
+    CountedObject* holderPtr = (CountedObject*)holder.p;  // src: GUESS (medium)
     if (holderPtr) {
         if (_InterlockedExchangeAdd((volatile long*)&holderPtr->refCount, -1) == 1) ((PolymorphicObject*)holderPtr)->DeletingDtor(1);
     }
@@ -221,7 +173,7 @@ __int64 IAnimationGraphManagerHolder::VisitChildRefs(void* ctx /* src: GUESS (lo
         }
         ret = tg.old;
     }
-    Struct_1406b7f70_refObj* refObj = (Struct_1406b7f70_refObj*)childOut;  // src: GUESS (medium)
+    CountedObject* refObj = (CountedObject*)childOut;  // src: GUESS (medium)
     if (refObj) {
         ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);
         if ((unsigned int)ret == 1)
@@ -258,7 +210,7 @@ void IAnimationGraphManagerHolder::ForEachContainerElement(RagdollSystemUtils__S
             } while (idx < container->graphs.size);
         }
     }
-    Struct_1406b8080_holderObj* holderObj = (Struct_1406b8080_holderObj*)holder.ptr;  // src: GUESS (medium)
+    CountedObject* holderObj = (CountedObject*)holder.ptr;  // src: GUESS (medium)
     if (holderObj) {
         // last reference drops -> release through vfn[0]
         if (_InterlockedExchangeAdd((volatile long*)&holderObj->refCount, -1) == 1) ((PolymorphicObject*)holderObj)->DeletingDtor(1);
@@ -292,7 +244,7 @@ void IAnimationGraphManagerHolder::InitRagdoll(void* context /* src: GUESS (low)
             } while (index < container->graphs.size);
         }
     }
-    Struct_1406b8190_holderObj* holderObj = (Struct_1406b8190_holderObj*)holder.p;  // src: GUESS (medium)
+    CountedObject* holderObj = (CountedObject*)holder.p;  // src: GUESS (medium)
     if (holderObj) {
         // refcount release; last reference destroys via vfn[0]
         if (_InterlockedExchangeAdd((volatile long*)&holderObj->refCount, -1) == 1) ((PolymorphicObject*)holderObj)->DeletingDtor(1);

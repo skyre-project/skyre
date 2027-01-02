@@ -1,6 +1,7 @@
 // SkyrimScript__DelayFunctor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript__DelayFunctor.h
 #include "types/BSStorage.h"
+#include "engine_views.h"
 #include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/SkyrimScript__DelayFunctor.h"
 #include <intrin.h>
@@ -22,14 +23,6 @@ struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" char DAT_14198a5d8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-namespace {
-// Struct_1409b2780_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b2780_oldRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b2780_oldRef) == 0xC, "Struct_1409b2780_oldRef layout");
-}
 namespace {
 // Struct_1409b2780_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409b2780_slot {
@@ -107,7 +100,7 @@ bool SkyrimScript__DelayFunctor::LoadAndCreate(BSMemStorage* self /* src: GUESS 
     SKD_FN(1409b2780);
     Struct_1409b2780_slot* slot /* src: GUESS (medium) */ = (Struct_1409b2780_slot*)slot__p;
     void* entry = 0;  // src: GUESS (medium)
-    Struct_1409b2780_oldRef* oldRef = (Struct_1409b2780_oldRef*)slot->ref;  // src: GUESS (medium)
+    CountedObject* oldRef = (CountedObject*)slot->ref;  // src: GUESS (medium)
     if (oldRef) {
         // Release the previously bound object before rebinding.
         slot->ref = 0;

@@ -238,20 +238,12 @@ struct Struct_140953800_shout {
 };
 static_assert(sizeof(Struct_140953800_shout) == 0x20, "Struct_140953800_shout layout");
 }
-namespace {
-// Struct_140953800_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140953800_unk00 {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140953800_unk00) == 0xC0, "Struct_140953800_unk00 layout");
-}
 // Opaque_140953800_unusedArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140953800_unusedArg;
 namespace {
 // Struct_140953800_effect: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140953800_effect {
-    Struct_140953800_unk00* vtbl;  // 00  src: GUESS (medium)
+    Actor* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xA];
     unsigned char wordFlags;  // 12  src: GUESS (medium)
     unsigned char _pad_13[0x5];
@@ -521,7 +513,7 @@ __int64 MagicMenu::SpendSoul() {
                     Struct_140953800_effect* effect;  // src: GUESS (low) first entry that passes the check
                     for (;; entry += 0x18) {
                         effect = (Struct_140953800_effect*)*(void**)entry;
-                        bool ok = (*(bool (**)(void*))(effect->vtbl)->actorValueOwner)(effect);  // src: GUESS (low)
+                        bool ok = (*(bool (**)(void*))&static_cast<ActorValueOwner&>(*(effect->vtbl)))(effect);  // src: GUESS (low)
                         if (ok) {
                             if ((effect->wordFlags & 1) == 0)
                                 break;
@@ -538,7 +530,7 @@ __int64 MagicMenu::SpendSoul() {
                         UIUtils_PlayMenuSound_920a0("UIShoutLearnSingle");
                     }
                     TESForm_SetUnlockedFlag(effect, true);
-                    ActorValueOwner* uiObj = (ActorValueOwner*)((Struct_140953800_unk00*)g_pPlayer)->actorValueOwner;  // src: GUESS (low)
+                    ActorValueOwner* uiObj = &static_cast<ActorValueOwner&>(*((Actor*)g_pPlayer));  // src: GUESS (low)
                     uiObj->ModActorValue(0, 0x85, kFloat_Neg1);
                     FxArgs0 responseArgs;  // src: GUESS (medium) DragonSoulSpent response payload
                     Opaque_140953800_unusedArg* unusedArg;  // src: GUESS (low) passed through, never set

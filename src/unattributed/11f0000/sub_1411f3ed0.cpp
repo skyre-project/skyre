@@ -1,6 +1,7 @@
 // name: HashCache_GetValueByKey  // src: GUESS (confidence: low) (locks obj+0x1090, CRC32-hashes a 64-bit key, walks a bucket chain, returns entry+0x40 with a refcoun)
 #include "polymorphic_object.h"
 #include "types/BSPathManager.h"
+#include "types/BSTScatterTableEntry_64_64.h"
 #include "types/Struct_140ec3aa0.h"
 #include <intrin.h>
 #include "skd_ints.h"

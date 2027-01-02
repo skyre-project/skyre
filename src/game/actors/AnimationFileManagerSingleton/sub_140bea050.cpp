@@ -39,18 +39,9 @@ static_assert(sizeof(Struct_140bea050_taskManager) == 0x22C, "Struct_140bea050_t
 }
 
 namespace {
-// Struct_140bea050_entry_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140bea050_entry::unk00; class not known)
-struct Struct_140bea050_entry_unk00 {
-    unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
-};
-static_assert(sizeof(Struct_140bea050_entry_unk00) == 0x10, "Struct_140bea050_entry_unk00 layout");
-}
-
-namespace {
 // Struct_140bea050_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bea050_entry {
-    Struct_140bea050_entry_unk00* handle;  // 00  src: GUESS (medium)
+    BSResourceEntry* handle;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bea050_entry) == 0x8, "Struct_140bea050_entry layout");
 }
@@ -110,7 +101,7 @@ extern "C" bool sub_140bea050(Struct_140bea050_self* self /* src: GUESS (medium)
                 Struct_140bea050_entry* entry = &self->currentAnimation[entryIndex];  // src: GUESS (medium)
                 Struct_140bea050_manager* manager = (Struct_140bea050_manager*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium)
                 if (entry->handle) {
-                    int stateBits = entry->handle->unk0C & 0x70000000;  // src: GUESS (medium)
+                    int stateBits = entry->handle->refCount & 0x70000000;  // src: GUESS (medium)
                     unsigned pollCount = 0;  // src: GUESS (medium)
                     int yieldBudget = 8;  // src: GUESS (low)
                     while (stateBits && stateBits != 0x30000000 && stateBits != 0x40000000 && stateBits != 0x50000000) {
@@ -128,10 +119,10 @@ extern "C" bool sub_140bea050(Struct_140bea050_self* self /* src: GUESS (medium)
                                 --yieldBudget;
                             }
                         reload:
-                            stateBits = entry->handle->unk0C & 0x70000000;
+                            stateBits = entry->handle->refCount & 0x70000000;
                         } else {
                             BSQueuedResourceCollection_FinishJob(&manager->jobQueue, entry->handle);
-                            stateBits = entry->handle->unk0C & 0x70000000;
+                            stateBits = entry->handle->refCount & 0x70000000;
                         }
                     }
                     self = self;

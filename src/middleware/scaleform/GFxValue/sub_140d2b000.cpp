@@ -2,22 +2,12 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d2b000: conditional node release, virtual-dispatch check, stack-pointer rebalance; returns tagged slot.
 #include "types/GASExecutionContext.h"
+#include "types/GASObject.h"
 #include "types/Struct_140d2b000.h"
 #include "types/GASEnvironment.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
-
-namespace {
-// Struct_140d2b000_a: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d2b000_a {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0xC];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d2b000_a) == 0x28, "Struct_140d2b000_a layout");
-}
 
 namespace {
 // Struct_140d2b000_b: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -26,20 +16,6 @@ struct Struct_140d2b000_b {
     unsigned int unk10;  // 10
 };
 static_assert(sizeof(Struct_140d2b000_b) == 0x14, "Struct_140d2b000_b layout");
-}
-
-namespace {
-// Struct_140d2b000_st: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d2b000_st {
-    unsigned char _pad_0[0x10];
-    void* stackTop;                        // 10  src: GUESS (medium)
-    unsigned long long stackPageStart;           // 18  src: GUESS (medium)
-    unsigned long long unk20;           // 20
-    long long prevPageTop;                    // 28  src: GUESS (medium)
-    unsigned char _pad_30[0xC0];
-    void* unkF0;  // F0
-};
-static_assert(sizeof(Struct_140d2b000_st) == 0xF8, "Struct_140d2b000_st layout");
 }
 
 extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
@@ -62,11 +38,11 @@ struct Tmp {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" Struct_140d2b000* sub_140d2b000(GASExecutionContext* self) {
-    Struct_140d2b000_st* unk00 = (Struct_140d2b000_st*)self->environment;
-    char* unk10 = (char*)unk00->stackTop;
+    GASEnvironment* unk00 = (GASEnvironment*)self->environment;
+    char* unk10 = (char*)unk00->Stack;
     char* unk28 = unk10 - 0x20;
-    if ((unsigned long long)unk10 <= unk00->stackPageStart)
-        unk28 = (char*)(unk00->prevPageTop);
+    if ((unsigned long long)unk10 <= ((unsigned long long)unk00->Stack_pPageStart))
+        unk28 = (char*)(unk00->Stack_pPrevPageTop);
     unsigned char unk08 = 0;
     if (*unk10 == 8 || *unk10 == 0xB) {
         Tmp t;
@@ -76,7 +52,7 @@ extern "C" Struct_140d2b000* sub_140d2b000(GASExecutionContext* self) {
             if (testedObject) {
                 GASEnvironment* environment = (GASEnvironment*)self->environment;
                 t.v24[0] = 0;
-                char* obj = (char*)((Struct_140d2b000_a*)t.a)->objectInterface;
+                char* obj = (char*)&((GASObject*)t.a)->objectInterfaceVtable;
                 if ((*(unsigned char (**)(void*, void*, void*, void*))(*(char**)obj + 0x58))(
                         obj,
                         &environment->StringContext_pContext,
@@ -91,9 +67,9 @@ extern "C" Struct_140d2b000* sub_140d2b000(GASExecutionContext* self) {
         }
         if ((t.flags & 2) == 0) {
             if (t.a) {
-                unsigned int c = ((Struct_140d2b000_a*)t.a)->refCount;
+                unsigned int c = ((GASObject*)t.a)->RefCount;
                 if (c & 0x3ffffff) {
-                    ((Struct_140d2b000_a*)t.a)->refCount = c - 1;
+                    ((GASObject*)t.a)->RefCount = c - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)t.a);
                 }
             }

@@ -1,6 +1,7 @@
 // ScrapArray: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ScrapArray.h
 #include "types/ScrapArray.h"
+#include "engine_views.h"
 #include "skd_ints.h"
 #include "polymorphic_object.h"
 #include <intrin.h>
@@ -33,16 +34,6 @@ struct ScrapArray_1409c5200 {
 extern "C" void BSScript_Variable_Cleanup(Variant* v);
 // Releases scrap-array entries at +0x8/+0x18, runs cleanup, zeroes count, tail-calls nullsub.
 extern "C" void RefCountImpl_Release(void* p);
-namespace {
-// Struct_141226870_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141226870_obj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141226870_obj) == 0x10, "Struct_141226870_obj layout");
-}
-
 // sub_14082b780  name: ScrapArray::Clear  // src: GUESS (confidence: medium) (frees storage when +0x8 is set, zeroes +0x18 count, then calls helper on it)
 // Clears scrap-array state at +0x18 if non-empty, then calls the nullsub helper with &self->+0x18.
 void ScrapArray::Clear() {
@@ -113,7 +104,7 @@ void ScrapArray::Clear_141226870() {
             char* entry = entryBuffer + 0x30;  // src: GUESS (medium)  first refcounted pointer in each 0x58 entry
             size_t remaining = *countPtr;  // src: GUESS (medium)
             do {
-                Struct_141226870_obj* obj = (Struct_141226870_obj*)*(void**)entry;  // src: GUESS (medium)
+                CountedObject* obj = (CountedObject*)*(void**)entry;  // src: GUESS (medium)
                 // refcount at +0x8; release calls vtable slot 0 with delete flag
                 if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                     ((PolymorphicObject*)obj)->DeletingDtor(1);

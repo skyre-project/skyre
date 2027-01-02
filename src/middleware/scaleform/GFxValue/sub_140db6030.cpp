@@ -2,6 +2,7 @@
 // sub_140db6030: ctor-like init of a 0xB0-byte object (3 vptrs, base inits), optional virtual notify or sized free by flags
 #include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
+#include "polymorphic_object.h"
 #include "types/GVClass_141a33e28.h"
 #include "global_names.h"  // global names
 
@@ -14,13 +15,6 @@ struct Struct_140db6030_self {
 static_assert(sizeof(Struct_140db6030_self) == 0x78, "Struct_140db6030_self layout");
 }
 
-namespace {
-// Struct_140db6030_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140db6030_v {
-    void* vtbl;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140db6030_v) == 0x8, "Struct_140db6030_v layout");
-}
 struct Rec;
 extern "C" char DAT_141a33d30[];
 extern "C" char DAT_141a33d78[];
@@ -32,8 +26,8 @@ extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
 extern "C" GVClass_141a33e28* sub_140db6030(GVClass_141a33e28* self, unsigned flags /* src: GUESS (medium) */) {
     *(char**)self = GASPrototype_GASBooleanObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASBooleanObject_GASEnvironment_vftable_20;
-    Struct_140db6030_v* v = (Struct_140db6030_v*)((Struct_140db6030_self*)self)->prototypeBase;
-    v->vtbl = GASPrototype_GASBooleanObject_GASEnvironment_vftable_70;
+    PolymorphicObject* v = (PolymorphicObject*)((Struct_140db6030_self*)self)->prototypeBase;
+    (*(void **)v) = GASPrototype_GASBooleanObject_GASEnvironment_vftable_70;
     GASPrototypeBase_dtor((Rec*)v);
     GASObject_dtor((char*)self);
     gfx::FinishDelete(self, flags, 0xB0);

@@ -4,17 +4,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "global_names.h"
-
-namespace {
-// Struct_1412be160_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412be160_a2 {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1412be160_a2) == 0x18, "Struct_1412be160_a2 layout");
-}
+#include "types/_nested.h"
 
 namespace {
 // Struct_1412be160_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -65,11 +55,11 @@ struct Release {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned int sub_1412be160(void** owner /* src: GUESS (medium) */, Struct_1412be160_a2* requests /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_1412be160(void** owner /* src: GUESS (medium) */, clib::BSTArray<void>* requests /* src: GUESS (medium) */) {
     unsigned status = 2;
-    void** arr = (void**)requests->entries;
+    void** arr = (void**)requests->data;
     if (arr) {
-        size_t n = requests->count;
+        size_t n = requests->size;
         if (n) {
             char* e = (char*)arr;
             do {
@@ -80,7 +70,7 @@ extern "C" unsigned int sub_1412be160(void** owner /* src: GUESS (medium) */, St
             } while (n);
         }
         BSTArrayHeapAllocator_Deallocate((void**)requests);
-        requests->count = 0;
+        requests->size = 0;
     }
     if (*owner && ((unsigned char*)*owner)[0xa]) {
         Caps v11 = {(void*)requests, &status};

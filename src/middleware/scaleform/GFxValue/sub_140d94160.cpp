@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d94160: lazily create and cache a 0x78-byte object at self+0x1a8 (refcounted swap)
 #include "types/GRefCountBaseGC_323.h"
+#include "types/GASEnvironment.h"
 #include "types/GFxValueStorage.h"
 #include "types/GFxEditTextCharacter.h"
 #include "types/GMemoryHeap.h"
@@ -10,15 +11,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d94160_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d94160_v6 {
-    unsigned char _pad_0[0xF0];
-    long long stringContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d94160_v6) == 0xF8, "Struct_140d94160_v6 layout");
-}
 
 namespace {
 // Struct_140d94160_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -66,9 +58,9 @@ extern "C" void* sub_140d94160(GFxEditTextCharacter* self) {
         *(void**)textFieldObject = vtbl_141a2f730;
         textFieldObject->unk20 = off_141a2f778;
         *(long long*)&textFieldObject->pTextField = GRefCountWeakSupportImpl_CreateWeakProxy((char*)self);
-        Struct_140d94160_v6* asEnvironment = (Struct_140d94160_v6*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)(self);
+        GASEnvironment* asEnvironment = (GASEnvironment*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)(self);
         GFxValueStorage* unkA8 = (GFxValueStorage*)self->prototype;
-        long long* unkF0 = &asEnvironment->stringContext;
+        long long* unkF0 = (long long*)&asEnvironment->StringContext_pContext;
         if (!textFieldObject->pProto) {
             Struct_140d94160_v9* unk20 = (Struct_140d94160_v9*)textFieldObject->unk20;
             long long constructorName = *(long long*)unkF0 + 0x280;

@@ -2,6 +2,7 @@
 // sub_140da2910: ctor/dtor-style vtable setup, base dtors, conditional free of 0xA8-byte object
 #include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
+#include "polymorphic_object.h"
 #include "types/GVClass_141a30fe0.h"
 #include "global_names.h"  // global names
 
@@ -14,13 +15,6 @@ struct Struct_140da2910_self {
 static_assert(sizeof(Struct_140da2910_self) == 0x70, "Struct_140da2910_self layout");
 }
 
-namespace {
-// Struct_140da2910_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140da2910_m {
-    void* vtbl;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140da2910_m) == 0x8, "Struct_140da2910_m layout");
-}
 struct Rec;
 extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
@@ -32,8 +26,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" GVClass_141a30fe0* sub_140da2910(GVClass_141a30fe0* self, unsigned flag) {
     *(void**)self = GASPrototype_GASMatrixObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASMatrixObject_GASEnvironment_vftable_20;
-    Struct_140da2910_m* m = (Struct_140da2910_m*)((Struct_140da2910_self*)self)->prototypeBase;
-    m->vtbl = GASPrototype_GASMatrixObject_GASEnvironment_vftable_68;
+    PolymorphicObject* m = (PolymorphicObject*)((Struct_140da2910_self*)self)->prototypeBase;
+    (*(void **)m) = GASPrototype_GASMatrixObject_GASEnvironment_vftable_68;
     GASPrototypeBase_dtor(reinterpret_cast<Rec*>(m));
     GASObject_dtor((char*)self);
     gfx::FinishDelete(self, flag, 0xA8);

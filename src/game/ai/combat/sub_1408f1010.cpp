@@ -3,21 +3,12 @@
 // sub_1408f1010: acquire handle via sub_1402676c0, call sub_1406a56b0 with a ref-held owner, then release refs.
 #include "polymorphic_object.h"
 #include "types/BSHandleRefObject.h"
+#include "engine_views.h"
 #include "types/Actor.h"
 #include "types/CombatPathT.h"
 #include <windows.h>
 #include <intrin.h>
 struct Actor;
-
-namespace {
-// Struct_1408f1010_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408f1010_owner {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408f1010_owner) == 0x10, "Struct_1408f1010_owner layout");
-}
 
 namespace {
 // Struct_1408f1010_owner_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -42,14 +33,14 @@ extern "C" unsigned char sub_1408f1010(Struct_1408f1010_owner_slot* owner_slot /
     handle_key = ctx->actor;
     handle_state = 0;
     Actor* handle_out = 0;  // src: GUESS (medium)
-    Struct_1408f1010_owner* owner = 0;  // src: GUESS (medium)
+    CountedObject* owner = 0;  // src: GUESS (medium)
     bool owner_held = false;  // src: GUESS (medium)
     unsigned char result = 0;  // src: GUESS (high)
 
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle_key, &handle_out);
     Actor* obj = handle_out;  // src: GUESS (medium)
     if (obj) {
-        owner = (Struct_1408f1010_owner*)owner_slot->request;
+        owner = (CountedObject*)owner_slot->request;
         if (owner)
             _InterlockedIncrement((volatile long*)&owner->refCount);
         obj = handle_out;

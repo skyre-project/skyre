@@ -1,19 +1,10 @@
 // name: MovementSelectIdleUtils::ComputeRelativeIdleTransform  // src: GUESS (confidence: medium) (fills transform via virtual getters, subtracts offsets, wraps angle with fmodf, called from SelectCl)
 // sub_141236ad0: fills a transform record from virtual getters, wraps an angle into [-pi,pi] via fmodf, returns 1.
 #include "types/IMovementQueryPathFollowing.h"
+#include "types/NiPoint3.h"
 #include "types/IMovementState.h"
 #include "global_names.h"  // global names
 struct NiPoint3;
-
-namespace {
-// Struct_141236ad0_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141236ad0_DAT_14331c458 {
-    unsigned char _pad_0[0x4];
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141236ad0_DAT_14331c458) == 0xC, "Struct_141236ad0_DAT_14331c458 layout");
-}
 
 namespace {
 // Struct_141236ad0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -92,11 +83,11 @@ extern "C" char sub_141236ad0(Struct_141236ad0_self* self /* src: GUESS (medium)
     out->unk38 = self->unk28;
     out->unk3C = 0;
     out->unk40 = *(float*)(NiPoint3_ZERO);
-    out->unk44 = ((Struct_141236ad0_DAT_14331c458*)NiPoint3_ZERO)->y;
-    out->unk48 = ((Struct_141236ad0_DAT_14331c458*)NiPoint3_ZERO)->z;
+    out->unk44 = ((NiPoint3*)NiPoint3_ZERO)->y;
+    out->unk48 = ((NiPoint3*)NiPoint3_ZERO)->z;
     out->unk1C = *(float*)(NiPoint3_ZERO);
-    out->unk20 = ((Struct_141236ad0_DAT_14331c458*)NiPoint3_ZERO)->y;
-    out->unk24 = ((Struct_141236ad0_DAT_14331c458*)NiPoint3_ZERO)->z;
+    out->unk20 = ((NiPoint3*)NiPoint3_ZERO)->y;
+    out->unk24 = ((NiPoint3*)NiPoint3_ZERO)->z;
     char* node = (char*)self->pathFollowing;  // src: GUESS (low)
     // splitlocal_fix: retail stack record rsp+0x50..0x5c {closestPoint +0x0, closestPointZ +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v19[0x0 + 0x10];
@@ -144,8 +135,8 @@ extern "C" char sub_141236ad0(Struct_141236ad0_self* self /* src: GUESS (medium)
         return 1;
     } else {
         out->negOffsetX = *(float*)(NiPoint3_ZERO);
-        out->adjustedY = ((Struct_141236ad0_DAT_14331c458*)NiPoint3_ZERO)->y;
-        out->headingOffset = ((Struct_141236ad0_DAT_14331c458*)NiPoint3_ZERO)->z;
+        out->adjustedY = ((NiPoint3*)NiPoint3_ZERO)->y;
+        out->headingOffset = ((NiPoint3*)NiPoint3_ZERO)->z;
     }
     return 1;
 }

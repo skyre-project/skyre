@@ -1,6 +1,7 @@
 // name: FindClosestTrackedRefToPlayer  // src: GUESS (confidence: medium) (scans scatter table entries, measures distance to the player ref, keeps the closest; called from Gui)
 // sub_1405c82a0: iterates scatter table entries and finds the closest element to the player
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
 #include "types/TESQuestTarget.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
@@ -8,17 +9,6 @@
 #include "global_names.h"  // global names
 struct TESQuest;
 struct PlayerCharacter;
-
-namespace {
-// Struct_1405c82a0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405c82a0_list {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1405c82a0_list) == 0x18, "Struct_1405c82a0_list layout");
-}
 
 namespace {
 // Struct_1405c82a0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -93,14 +83,14 @@ extern "C" uintptr_t sub_1405c82a0(Struct_1405c82a0_table* table /* src: GUESS (
 
     if (entry != endEntry) {
         while (true) {
-            Struct_1405c82a0_list* list = (Struct_1405c82a0_list*)entry[1];  // src: GUESS (medium) per-entry element array
+            clib::BSTArray<void>* list = (clib::BSTArray<void>*)entry[1];  // src: GUESS (medium) per-entry element array
             if (TESQuest_GetActive((TESQuest*)entry[0])) {
                 char** item = nullptr;  // src: GUESS (low) element cursor
-                if (list->count)
-                    item = (char**)list->entries;
+                if (list->size)
+                    item = (char**)list->data;
                 while (true) {
-                    unsigned int count = list->count;  // src: GUESS (low) element count
-                    char** end = count ? ((char**)list->entries + count) : nullptr;  // src: GUESS (low) past-the-end element cursor
+                    unsigned int count = list->size;  // src: GUESS (low) element count
+                    char** end = count ? ((char**)list->data + count) : nullptr;  // src: GUESS (low) past-the-end element cursor
                     if (item == end)
                         break;
                     TESQuestTarget* form = (TESQuestTarget*)(*item);  // src: GUESS (medium) candidate element

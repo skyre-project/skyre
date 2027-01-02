@@ -2,6 +2,7 @@
 // Layout: types/MovementAgentActorState.h
 #include "static_fixed_name.h"
 #include "types/IMovementQueryPathFollowing.h"
+#include "types/BSPathingFaceTarget.h"
 #include "types/IMovementSetState.h"
 #include "polymorphic_object.h"
 #include "types/Struct_1411ca920.h"
@@ -25,17 +26,6 @@
 #include "global_names.h"  // global names
 #include "second_base.h"
 
-namespace {
-// Struct_1411cac80_unk40: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1411cac80_unk40 {
-    unsigned char _pad_0[0x1C];
-    float maxRotationSpeedMult;                        // 1C  src: GUESS (medium)
-    float rotationAcceleration;                        // 20  src: GUESS (medium)
-};
-}
-
-// Opaque_1411cad90_candidate: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1411cad90_candidate;
 extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p);  // 140ce3230
 extern "C" char DAT_141abd018[];
 extern "C" char DAT_141abd088[];
@@ -302,8 +292,8 @@ void MovementAgentActorState::SetFaceTarget(int* arNewFaceTargetC /* name src: F
     *(int*)&self->currentFaceTargetPoint.y = arNewFaceTargetC[2];
     *(int*)&self->currentFaceTargetPoint.z = arNewFaceTargetC[3];
     self->currentFaceTargetAngleToleranceCCW = arNewFaceTargetC[5];
-    ((Struct_1411cac80_unk40*)self->parameters)->maxRotationSpeedMult = afMaxRotationSpeedMultC;
-    ((Struct_1411cac80_unk40*)self->parameters)->rotationAcceleration = afNormalizedRotationAccelerationC;
+    self->parameters->maxRotationSpeed = afMaxRotationSpeedMultC;
+    self->parameters->angleAcceleration = afNormalizedRotationAccelerationC;
     if ((int)self->state != 2) {
         if (!BSPathingFaceTarget_HasFaceTarget((char*)&self->currentFaceTargetType))
             self->state = 0;
@@ -328,7 +318,7 @@ char* MovementAgentActorState::GetLockedSubobject() {
 bool MovementAgentActorState::IsMovementBlocked() {
     SKD_FN(1411cad90);
     const WholeObject<MovementAgentActorState, 0x28> self(this);  // called through the IMovementQueryState part at 28
-    Opaque_1411cad90_candidate* candidate = (Opaque_1411cad90_candidate*)((char* (*)(char*))(*(IMovementQueryState_vtbl**)this)->QFaceTarget)((char*)this);  // src: GUESS (low)
+    BSPathingFaceTarget* candidate = (BSPathingFaceTarget*)((char* (*)(char*))(*(IMovementQueryState_vtbl**)this)->QFaceTarget)((char*)this);  // src: GUESS (low)
     if (!BSPathingFaceTarget_HasFaceTarget((char*)candidate))
         return true;
     if (((bool (*)(char* a))::IMovementState_CanStrafe)((char*)self->movementState))

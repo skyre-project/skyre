@@ -1,6 +1,7 @@
 // name: ResolveDottedNameRecord  // src: GUESS (confidence: low) (strips leading '.', hashes name, finds or allocates 0x68 record, appends to outArr)
 // sub_140e36770: table lookup/insert of a dotted name record; appends record ptr to array a3
 #include "types/Struct_140e34760.h"
+#include "types/GMemoryHeap.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <windows.h>
@@ -38,14 +39,6 @@ struct Struct_140e36770_node {
     long long hashKey;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e36770_node) == 0x20, "Struct_140e36770_node layout");
-}
-
-namespace {
-// Struct_140e36770_alloc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e36770_alloc {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_140e36770_alloc) == 0x8, "Struct_140e36770_alloc layout");
 }
 
 namespace {
@@ -175,12 +168,12 @@ extern "C" long long sub_140e36770(Struct_140e36770_map* map /* src: GUESS (medi
         sub_140e378a0(record);
     } else {
         void* heap = GMemory_pGlobalHeap;  // src: GUESS (medium)
-        Struct_140e36770_alloc* alloc = (Struct_140e36770_alloc*)((void* (*)(void*, void*))(*(void***)heap)[15])(heap, node);  // src: GUESS (medium)
-        record = (Struct_140e36770_record*)((void* (*)(void*, unsigned int, int))((void**)alloc->unk00)[10])(alloc, 0x68, 0);
+        GMemoryHeap* alloc = (GMemoryHeap*)((void* (*)(void*, void*))(*(void***)heap)[15])(heap, node);  // src: GUESS (medium)
+        record = (Struct_140e36770_record*)((void* (*)(void*, unsigned int, int))((void**)alloc->vtbl)[10])(alloc, 0x68, 0);
         if (record) {
             record->refCount = 1;
-            GFxValue_ctor_fcc30(&record->fontList, (GMemoryHeap*)alloc);
-            GFxValue_ctor_fcc30(&record->url, (GMemoryHeap*)alloc);
+            GFxValue_ctor_fcc30(&record->fontList, alloc);
+            GFxValue_ctor_fcc30(&record->url, alloc);
             record->imageDesc = 0;
             record->fontHandle = 0;
             record->color = 0xFF000000;

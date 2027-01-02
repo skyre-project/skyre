@@ -2,6 +2,7 @@
 // sub_140d40980: teardown of two refcounted members at +0x30/+0x38, clears slots, optional virtual/free dispatch on a2 flags; returns this.
 #include "gfx_delete.h"
 #include "types/Struct_140d42df0.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/GMemoryHeap.h"
 #include "types/Struct_140d40980.h"
 #include "global_names.h"  // global names
@@ -15,15 +16,6 @@ struct Struct_140d40980_self {
 static_assert(sizeof(Struct_140d40980_self) == 0x58, "Struct_140d40980_self layout");
 }
 
-namespace {
-// Struct_140d40980_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d40980_q {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d40980_q) == 0x18, "Struct_140d40980_q layout");
-}
 extern "C" void GArray_GASValue_2_GArrayDefaultPolicy_dtor(void* p);  // 140d3f180
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
@@ -46,11 +38,11 @@ extern "C" Struct_140d40980* sub_140d40980(Struct_140d40980* self, unsigned flag
     }
     self->function = 0;
     if ((ownFlags & 1) == 0) {
-        Struct_140d40980_q* q = (Struct_140d40980_q*)self->localFrame;
+        GRefCountBaseGC_323* q = (GRefCountBaseGC_323*)self->localFrame;
         if (q) {
-            unsigned int w = q->refCount;
+            unsigned int w = q->RefCount;
             if ((w & 0x3ffffff) != 0) {
-                q->refCount = w - 1;
+                q->RefCount = w - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)q);
             }
         }

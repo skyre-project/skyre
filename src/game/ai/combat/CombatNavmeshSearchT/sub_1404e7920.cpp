@@ -1,6 +1,8 @@
 // name: NavMeshSearchClosePoint::BuildNodePath  // src: LE_MAP (?BuildNodePath@NavMeshSearchClosePoint@@QAE_NABV?$BSTSmartPointer@VPathingRequestClosePoint@@UBSTSmartPointerIntrusiveRefCount@@@@ABUBSFastNavmeshTriLocation@@AAV?$BSTArray@UBSFastNavmeshTriLocation@@VBSTArrayHeapAllocator@@@@AAV?$BSTArray@UBSFastNavmeshEdgeHandle@@VBSTArrayHeapAllocator@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1404e7920: navmesh pathfinding search execution with priority queue and RAII cleanup
 #include "types/BSTaskletManager.h"
+#include "types/BSPathingAvoidNodeArray.h"
+#include "engine_views.h"
 #include "types/NiRefObject.h"
 #include "types/BSNavmesh.h"
 #include "polymorphic_object.h"
@@ -20,14 +22,6 @@
 #include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/_nested.h"
-
-namespace {
-// Struct_1404e7920_unk160: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404e7920_unk160 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1404e7920_v42: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -55,9 +49,6 @@ struct Struct_1404e7920_navObj {
 };
 static_assert(sizeof(Struct_1404e7920_navObj) == 0xD1, "Struct_1404e7920_navObj layout");
 }
-
-// Opaque_1404e7920_v17: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404e7920_v17;
 
 namespace {
 // Struct_1404e7920_v40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -264,7 +255,7 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
                 _InterlockedIncrement((volatile long*)&(*(unsigned char(*)[200])((Struct_1404e7920_navObj_2*)navObj)->refCount));
             }
             self->currentRequest = (int64_t)navObj;
-            if (prevObj && _InterlockedExchangeAdd((volatile long*)&((Struct_1404e7920_unk160*)prevObj)->refCount[0], -1) == 1) {
+            if (prevObj && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)prevObj)->refCount)[0], -1) == 1) {
                 ((PolymorphicObject*)prevObj)->DeletingDtor(1);
             }
         }
@@ -294,7 +285,7 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
         *(uint32_t*)&self->distanceUpperBound = 0;
 
         Struct_1404e7920_v16* requestState = (Struct_1404e7920_v16*)self->currentRequest;
-        Opaque_1404e7920_v17* avoidNodes = (Opaque_1404e7920_v17*)requestState->avoidNodes;
+        BSPathingAvoidNodeArray* avoidNodes = (BSPathingAvoidNodeArray*)requestState->avoidNodes;
         float upperBound = 0.0f;
         if (avoidNodes) {
             upperBound = BSPathingAvoidNodeArray_ComputeCenter((long long*)avoidNodes, pt, centerPos);

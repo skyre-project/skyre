@@ -1,6 +1,7 @@
 // name: GASMovieClipLoader::NotifyOnLoadStart  // src: SCALEFORM_SDK (slot of a matched vtable 0.587, 3 matched callees agree; declared void GASMovieClipLoader::NotifyOnLoadStart(GASEnvironment *,GFxASCharacter *))
 // sub_140d86240: append a 0x20-byte entry to a2's buffer, dispatch "onLoadStart" event via sub_140db8f50, then pop 0x20 and advance.
 #include "types/GASGlobalContext.h"
+#include "types/GASStringNode.h"
 #include "types/GASEnvironment.h"
 #include "types/GASMovieClipLoader.h"
 #include <stddef.h>
@@ -13,15 +14,6 @@ struct Struct_140d86240_v12 {
     int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d86240_v12) == 0x14, "Struct_140d86240_v12 layout");
-}
-
-namespace {
-// Struct_140d86240_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d86240_v9 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d86240_v9) == 0x14, "Struct_140d86240_v9 layout");
 }
 
 struct Obj;
@@ -59,8 +51,8 @@ extern "C" char* sub_140d86240(GASMovieClipLoader* self, GASEnvironment* environ
     char* pthis = (char*)&self->__vftable_GASObjectInterface;
     if (!self) pthis = 0;
     GASAsBroadcaster_BroadcastMessage((char*)environment, pthis, &constStringNode, 1, firstArgBottomIndex);
-    Struct_140d86240_v9* nameNode = (Struct_140d86240_v9*)constStringNode;
-    if (--nameNode->refCount == 0)
+    GASStringNode* nameNode = (GASStringNode*)constStringNode;
+    if (--nameNode->RefCount == 0)
         GASStringNode_ReleaseNode((Obj*)nameNode);
     GASValue_dtor((char*)environment->Stack);
     *(long long*)&environment->Stack -= 0x20;

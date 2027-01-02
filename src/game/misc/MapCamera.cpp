@@ -2,6 +2,8 @@
 // Layout: types/MapCamera.h
 #include "mem_context.h"
 #include "types/_nested.h"
+#include "types/NiUpdateData.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/MapCameraStates__Transition.h"
 #include "types/IMapCameraCallbacks.h"
@@ -34,8 +36,6 @@ struct Struct_140996740_vtbl {
 static_assert(sizeof(Struct_140996740_vtbl) == 0x10, "Struct_140996740_vtbl layout");
 }
 
-// Opaque_140996740_arg: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140996740_arg;
 extern "C" void TESCamera_ctor(TESCamera* self);  // 140558c80
 extern "C" void sub_140997130(void* p);
 extern "C" void BSTSmartPointer_MapCameraStates_World_dtor(void* p);  // 1409971a0
@@ -318,14 +318,6 @@ struct ActorGuard {
 }
 struct MapCameraState;
 namespace {
-// Struct_140997010_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140997010_held {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140997010_held) == 0xC, "Struct_140997010_held layout");
-}
-namespace {
 // Struct_140997010_param2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140997010_param2 {
     unsigned int unk00;                 // 00
@@ -483,7 +475,7 @@ void MapCamera::SetMapCameraRoot(void* newRoot__p, const float* mapPos /* src: G
         _mm_storeu_ps(&rootNode->local.rotate.entry[1][1], rootMat);
         rootNode->local.rotate.entry[2][2] = cosF;
 
-        Opaque_140996740_arg* arg = nullptr;  // src: GUESS (low)
+        NiUpdateData* arg = nullptr;  // src: GUESS (low)
         NiAVObject_Update(this->cameraRoot, &arg);
 
         float* dstPos = (float*)&this->mapPosition;  // src: GUESS (medium)
@@ -702,7 +694,7 @@ __int64 MapCamera::TransitionToTarget(void* param2__p, float seconds /* src: GUE
         *(char*)(*(char**)((char*)this + 8 * (__int64)otherIdx + 0x68) + 0x70) = 0;
         Ref11 r;  // src: GUESS (medium)
         r.p = *(void**)((char*)this + 8 * (__int64)otherIdx + 0x68);
-        Struct_140997010_held* held = (Struct_140997010_held*)*(char**)((char*)this + 8 * (__int64)otherIdx + 0x68);  // src: GUESS (medium)
+        CountedObject* held = (CountedObject*)*(char**)((char*)this + 8 * (__int64)otherIdx + 0x68);  // src: GUESS (medium)
         if (held)
             _InterlockedIncrement((volatile long*)&held->refCount);
         this->transitionState->moveMode = 0;

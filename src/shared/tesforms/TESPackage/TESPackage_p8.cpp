@@ -1,6 +1,8 @@
 // TESPackage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESPackage.h
 #include "types/TESObjectREFR.h"
+#include "types/TESForm.h"
+#include "types/NiPoint3.h"
 #include "types/TESBoundObject.h"
 #include "types/BSHandleRefObject.h"
 #include "types/TESPackage.h"
@@ -9,23 +11,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14049e410_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14049e410_form {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14049e410_form) == 0x1B, "Struct_14049e410_form layout");
-}
-
-namespace {
-// Struct_14049e410_bound: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14049e410_bound {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14049e410_bound) == 0xC, "Struct_14049e410_bound layout");
-}
 struct TESDataHandler;
 extern "C" char* PackageTarget_GetTargReference(void*, void*);  // 1404a6610
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, long long* out);  // 14017ed00
@@ -95,7 +80,7 @@ void TESPackage::SetNeverRun(long long target, char on) {
 // NiPointer dtor yields the -2 EH frame.
 float TESPackage::GetPackageRadiusActorToRefTarget(long long* form /* src: GUESS (low) */, long long resolveCtx /* src: GUESS (low) */, long long resolveFlags /* src: GUESS (low) */) {
     SKD_FN(14049e410);
-    Actor* ownerRef = (Actor*)((((Struct_14049e410_form*)form)->formType == '>') ? form : 0);  // src: GUESS (low)
+    Actor* ownerRef = (Actor*)((((TESForm*)form)->formType == '>') ? form : 0);  // src: GUESS (low)
     char resolveOut[8];  // src: GUESS (low)
     char boundBuf1[12];  // src: GUESS (low)
     char boundBuf2[44];  // src: GUESS (low)
@@ -134,11 +119,11 @@ float TESPackage::GetPackageRadiusActorToRefTarget(long long* form /* src: GUESS
                     value = Actor_GetEyeLevel(ownerRef);  // src: GUESS (low)
                     float dist = (value + ownerRef->data.location.z) - halfSize;  // src: GUESS (low)
                     value = baseObj->data.location.z;
-                    Struct_14049e410_bound* bound;  // src: GUESS (low)
+                    NiPoint3* bound;  // src: GUESS (low)
                     if (value < dist &&
-                        (bound = (Struct_14049e410_bound*)((VF)(*(const TESObjectREFR_vtbl**)form)->GetBoundMax)(form, boundBuf1),  // class: GUESS (confidence: medium) (read, not recorded)
+                        (bound = (NiPoint3*)((VF)(*(const TESObjectREFR_vtbl**)form)->GetBoundMax)(form, boundBuf1),  // class: GUESS (confidence: medium) (read, not recorded)
                          dist - value < bound->z * 0.5f)) {
-                        bound = (Struct_14049e410_bound*)((VF)(*(const TESObjectREFR_vtbl**)form)->GetBoundMax)(form, boundBuf2);  // class: GUESS (confidence: medium) (read, not recorded)
+                        bound = (NiPoint3*)((VF)(*(const TESObjectREFR_vtbl**)form)->GetBoundMax)(form, boundBuf2);  // class: GUESS (confidence: medium) (read, not recorded)
                         cost = cost + (int)(bound->z * 0.5f);
                     }
                 }

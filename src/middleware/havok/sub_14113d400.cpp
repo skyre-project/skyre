@@ -3,15 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14113d400_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14113d400_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14113d400_DAT_1420bce08) == 0x28, "Struct_14113d400_DAT_1420bce08 layout");
-}
+#include "types/hkMemoryAllocator.h"
 
 namespace {
 // Struct_14113d400_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -148,7 +140,7 @@ extern "C" void sub_14113d400(Struct_14113d400_a1* tree /* src: GUESS (medium) *
     stack.size = 0;
     if ((int)stack.capAndFlags >= 0) {
         unsigned int byteSize = (stack.capAndFlags & 0x3FFFFFFFu) << 3;
-        (*(void(__fastcall**)(void***, void**, unsigned int))((Struct_14113d400_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+        (*(void(__fastcall**)(void***, void**, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, stack.data, byteSize);
     }
 }

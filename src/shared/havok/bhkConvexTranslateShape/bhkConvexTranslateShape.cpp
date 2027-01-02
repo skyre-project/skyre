@@ -81,10 +81,6 @@ struct Struct_1410ada00_record {
 static_assert(sizeof(Struct_1410ada00_record) == 0x18, "Struct_1410ada00_record layout");
 }
 
-namespace {
-struct Struct_1410adbe0_leaf;
-}
-
 // Opaque_1410ad640_scratchA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410ad640_scratchA;
 
@@ -101,16 +97,6 @@ struct Struct_1410ad6e0_target {
     void* dataPtr;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ad6e0_target) == 0x10, "Struct_1410ad6e0_target layout");
-}
-
-namespace {
-// Struct_1410adbe0_leaf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410adbe0_leaf {
-    unsigned char _pad_0[0x20];
-    unsigned int materialID;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_1410adbe0_leaf) == 0x28, "Struct_1410adbe0_leaf layout");
 }
 
 namespace {
@@ -390,7 +376,7 @@ void bhkConvexTranslateShape::InitFromShapeInfo(char* shapeInfo /* src: GUESS (l
     if (referenced) {
         hkpShape* inner = ((hkpConvexTranslateShape*)referenced)->childShape.childShape;  // src: GUESS (low)
         if (inner) {
-            Struct_1410adbe0_leaf* leaf = (Struct_1410adbe0_leaf *)inner->userData;  // src: GUESS (low)
+            bhkShape* leaf = inner->userData;  // src: GUESS (low)
             if (leaf) {
                 this->materialID = leaf->materialID;
             }

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BSUIMessageData.h"
+#include "types/NiAVObject.h"
 #include "types/UI.h"
 #include "ref_release.h"
 #include "types/FxDelegateHandler__CallbackProcessor.h"
@@ -53,23 +54,6 @@
 #include "types/FxDelegateArgs.h"
 #include "types/_nested.h"
 #include "second_base.h"
-
-namespace {
-// Struct_14099c180_unk08: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14099c180_unk08 {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14099d2d0_outObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14099d2d0_outObj {
-    unsigned char _pad_0[0x54];
-    float locationX;  // 54  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14099d2d0_outObj) == 0x58, "Struct_14099d2d0_outObj layout");
-}
 
 namespace {
 // Struct_14099ac90_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1222,7 +1206,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             float widthLeft = (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_33 - adjustedLeft;
             MenuCursor_SetCursorBounds(g_pMenuCursor, adjustedLeft, adjustedTop, widthLeft, heightLeft);
             g_tes->ShowCellNode(0, 0, 0);
-            ((Struct_14099c180_unk08*)(((Struct_14099c180_entry*)g_ScreenSplatter_Init_pScreenSplatter)->reference))->flags |= 1u;
+            ((NiAVObject*)(((Struct_14099c180_entry*)g_ScreenSplatter_Init_pScreenSplatter)->reference))->flags |= 1u;
             NiNode* grassRoot = (NiNode*)((Struct_14099c180_DAT_1421a05f8*)BGSGrassManager_pInstance)->grassNode;
             if (grassRoot) {
                 grassRoot->flags |= 1u;
@@ -1323,7 +1307,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                 }
             }
             g_tes->ShowCellNode(0, 1, 0);
-            ((Struct_14099c180_unk08*)(((Struct_14099c180_entry*)g_ScreenSplatter_Init_pScreenSplatter)->reference))->flags &= ~1u;
+            ((NiAVObject*)(((Struct_14099c180_entry*)g_ScreenSplatter_Init_pScreenSplatter)->reference))->flags &= ~1u;
             SendHUDMessage_PopHUDMode("WorldMapMode");
             if (!((UI*)UI_pInstance)->closingAllMenus) {
                 ShowFaderMenu(0, 1, fMapTransitionSpeed_MapMenu * kFloat_0p75, 0, 0.0f);
@@ -1636,12 +1620,12 @@ void MapMenu::RefreshMapMarkers() {
     int handleTmp;
     int* hPtr = MapMarker_UpdatePlayerSetMarker(&handleTmp, (long long*)arr1);
     RefGuard ref;
-    Struct_14099d2d0_outObj* outObj = nullptr;
+    TESObjectREFR* outObj = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)hPtr, (char**)&outObj);
     ref.p = (char*)outObj;
 
     // fall back to the default position when no reference resolved
-    float* posSrc = outObj ? (float*)&outObj->locationX : &NiPoint3_ZERO;
+    float* posSrc = outObj ? (float*)&outObj->data.location.x : &NiPoint3_ZERO;
     g_MapMenu_float = posSrc[0];
     g_MapMenu_float_2 = posSrc[1];
     g_MapMenu_float_3 = posSrc[2];

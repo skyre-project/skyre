@@ -2,17 +2,7 @@
 // BSTArray push-back of a 16-byte refcounted pair; returns slot index or -1.
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141270060_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141270060_self {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char size[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141270060_self) == 0x18, "Struct_141270060_self layout");
-}
+#include "types/_nested.h"
 
 struct IAllocatorFunctor;
 
@@ -28,7 +18,7 @@ struct AllocFunctor {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned sub_141270060(Struct_141270060_self* self, unsigned long long* src) {
+extern "C" unsigned sub_141270060(clib::BSTArray<void>* self, unsigned long long* src) {
     AllocFunctor f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.owner = self;

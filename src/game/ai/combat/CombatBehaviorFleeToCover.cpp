@@ -1,6 +1,7 @@
 // CombatBehaviorFleeToCover: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFleeToCover.h
 #include "types/CombatBehaviorFleeToCover.h"
+#include "types/CombatController.h"
 #include "types/CombatPath.h"
 #include "polymorphic_object.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -22,13 +23,6 @@
 #include "global_names.h"  // global names
 #include "new_object.h"
 
-namespace {
-// Struct_1408a05f0_g_tls_index: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408a05f0_g_tls_index {
-    unsigned char _pad_0[0x6A0];
-    char* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-}
 namespace {
 // Struct_1408a01f0_mem60_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408a01f0_mem60_2 {
@@ -62,18 +56,6 @@ struct Struct_1408a01f0_subObj {
     unsigned char _pad_D4[0x4];
 };
 static_assert(sizeof(Struct_1408a01f0_subObj) == 0xD8, "Struct_1408a01f0_subObj layout");
-}
-namespace {
-// Struct_1408a01f0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408a01f0_ctx {
-    unsigned char _pad_0[0x28];
-    unsigned int handleVal;  // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x9C];
-    unsigned int useActorPointers;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* ptrVal;  // D0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408a01f0_ctx) == 0xD8, "Struct_1408a01f0_ctx layout");
 }
 extern "C" unsigned _tls_index;
 extern "C" float DAT_1417ed6a8;
@@ -255,15 +237,15 @@ void CombatBehaviorFleeToCover::Enter() {
     SKD_FN(1408a01f0);
     RefObj** coverNode = (RefObj**)this;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_1408a01f0_ctx* ctx = (Struct_1408a01f0_ctx*)*(char**)(*(char**)((char*)tls->currentThread + 0x158) + 0x20);
+    CombatController* ctx = (CombatController*)*(char**)(*(char**)((char*)tls->currentThread + 0x158) + 0x20);
 
     unsigned handleVal;
     char* ptrVal;
-    if (ctx->useActorPointers != 0) {
-        ptrVal = (char*)ctx->ptrVal;
+    if (ctx->cacheCount != 0) {
+        ptrVal = (char*)ctx->cachedAttacker;
         handleVal = 0;
     } else {
-        handleVal = ctx->handleVal;
+        handleVal = ctx->attackerHandle;
         ptrVal = nullptr;
     }
 
@@ -406,7 +388,7 @@ void CombatBehaviorFleeToCover::Update() {
         // States 1..3 are not handled here; only the TLS target is ascended.
         if ((unsigned int)(stateType - 1) > 2) {
             char** tlsBlock = (char**)__readgsqword(0x58);  // src: GUESS (medium)
-            Opaque_1408a05f0_obj* obj = (Opaque_1408a05f0_obj*)((Struct_1408a05f0_g_tls_index*)tlsBlock[g_tls_index])->currentThread;  // src: GUESS (medium)
+            Opaque_1408a05f0_obj* obj = (Opaque_1408a05f0_obj*)((ModuleTlsBlock*)tlsBlock[g_tls_index])->currentThread;  // src: GUESS (medium)
             CombatBehaviorThread_Ascend(obj);
         }
     }

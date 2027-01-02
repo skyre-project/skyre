@@ -2,6 +2,7 @@
 // sub_140dd5a40: if obj->+0x30 is set, resolve a handle via sub_140d0c7f0/0ead0, release it through sub_140dd2c90, and free the object when its refcount hits zero.
 #include "gfx_fn_call.h"
 #include "types/GASFnCall.h"
+#include "types/GASStringNode.h"
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
 

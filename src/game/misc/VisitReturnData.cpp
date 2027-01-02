@@ -2,6 +2,7 @@
 // Layout: types/VisitReturnData.h
 #include "polymorphic_object.h"
 #include "types/Struct_141227280.h"
+#include "engine_views.h"
 #include "types/Struct_141227190.h"
 #include "types/ContainerVisitCursor.h"
 #include "types/VisitReturnData.h"
@@ -9,44 +10,6 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141227190_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141227190_newPtr {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141227190_newPtr) == 0xC, "Struct_141227190_newPtr layout");
-}
-
-namespace {
-// Struct_141227190_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141227190_oldPtr {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141227190_oldPtr) == 0x10, "Struct_141227190_oldPtr layout");
-}
-
-namespace {
-// Struct_141227280_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141227280_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141227280_newRef) == 0xC, "Struct_141227280_newRef layout");
-}
-
-namespace {
-// Struct_141227280_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141227280_oldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141227280_oldRef) == 0x10, "Struct_141227280_oldRef layout");
-}
 
 namespace {
 // Struct_141227190_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -137,8 +100,8 @@ bool VisitReturnData::GetFirst(Struct_141227190* out /* src: GUESS (medium) */) 
         ((Struct_141227190_this*)this)->unk10 = 0;
         Struct_141227190_entry* entry = (Struct_141227190_entry*)((char*)table->container + ((Struct_141227190_this*)this)->entryOffset);  // src: GUESS (medium)
         out->unk00 = entry->unk00;
-        Struct_141227190_newPtr* newPtr = (Struct_141227190_newPtr*)entry->ref;  // src: GUESS (medium)
-        Struct_141227190_oldPtr* oldPtr = (Struct_141227190_oldPtr*)out->unk08;  // src: GUESS (medium)
+        CountedObject* newPtr = (CountedObject*)entry->ref;  // src: GUESS (medium)
+        CountedObject* oldPtr = (CountedObject*)out->unk08;  // src: GUESS (medium)
         // Swap the refcounted pointer: take a ref on the new one, release the old one.
         if ((char*)newPtr != (char*)oldPtr) {
             if (newPtr)
@@ -202,8 +165,8 @@ unsigned int VisitReturnData::GetNext(Struct_141227280* out /* src: GUESS (low) 
     if (count > index) {
         Struct_141227190_entry* entry = (Struct_141227190_entry*)&((unsigned char(*)[0x58])((char*)owner->container + ((Struct_141227280_this*)this)->entryOffset))[index];  // src: GUESS (medium) (0x58-byte record)
         out->unk00 = entry->unk00;
-        Struct_141227280_newRef* newRef = (Struct_141227280_newRef*)entry->ref;  // src: GUESS (medium) (refcounted pointer from record)
-        Struct_141227280_oldRef* oldRef = (Struct_141227280_oldRef*)out->unk08;  // src: GUESS (medium) (previous refcounted pointer held by out)
+        CountedObject* newRef = (CountedObject*)entry->ref;  // src: GUESS (medium) (refcounted pointer from record)
+        CountedObject* oldRef = (CountedObject*)out->unk08;  // src: GUESS (medium) (previous refcounted pointer held by out)
         if ((char*)newRef != (char*)oldRef) {
             if (newRef)
                 _InterlockedIncrement((volatile long*)&newRef->refCount);  // addref new

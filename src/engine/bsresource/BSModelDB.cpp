@@ -1,6 +1,7 @@
 // BSModelDB: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSModelDB.h
 #include "types/BSModelDB.h"
+#include "engine_views.h"
 #include <string.h>
 #include <stdint.h>
 #include "skd_ints.h"
@@ -108,8 +109,6 @@ extern "C" char DAT_142077698[];
 extern "C" unsigned int BSResource_RemoveEntryByKey(unsigned int, void*);  // 140ece880
 extern "C" char sub_140fcb2f0(void*, char);
 extern "C" void BSResource_EntryDB_QueueReleasedEntry(void* base, void* val, unsigned int param3);  // 14019d710
-// Opaque_140fc8e80_found: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140fc8e80_found;
 namespace {
 // Struct_140fc8e80_manager: a record only this function uses (the resource manager at DAT_14219dee8; its loader is embedded at +0xD0); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_140fc8e80_manager {
@@ -219,18 +218,10 @@ struct Struct_140fc9560_EntryGuard_mgr {
 static_assert(sizeof(Struct_140fc9560_EntryGuard_mgr) == 0x34, "Struct_140fc9560_EntryGuard_mgr layout");
 }
 namespace {
-// Struct_140fc9560_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fc9560_newObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fc9560_newObj) == 0xC, "Struct_140fc9560_newObj layout");
-}
-namespace {
 // Struct_140fc9560_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fc9560_p {
     unsigned char _pad_0[0x28];
-    Struct_140fc9560_newObj* modelNode;  // 28  src: GUESS (medium)
+    CountedObject* modelNode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc9560_p) == 0x30, "Struct_140fc9560_p layout");
 }
@@ -436,7 +427,7 @@ int BSModelDB::Request(const char* name /* src: GUESS (high) */, void** loadCtx 
     char useNewPath = BSModelDB_bCreateIfNotExist;  // src: GUESS (medium) (global mode flag)
     Struct_140fc8e80_manager* manager = (Struct_140fc8e80_manager*)(*(char**)&BSResource_EntryDB_BSModelDB_D_pInstance);  // src: GUESS (medium) (resource manager; +0xd0 is its loader)
     if (useNewPath == 0) {
-        Opaque_140fc8e80_found* found = 0;  // src: GUESS (medium) (cache entry output)
+        BSResourceEntry* found = 0;  // src: GUESS (medium) (cache entry output)
         if (!BSResource_EntryDB_GetOrCreateEntry_0bd20(manager->entryDatabase, key1, &found, 0)) goto skip;
         status = MeshRequestQueue_QueueRequest(manager->entryDatabase, 0, found, loadCtx, loadFlags, loadOwner);  // src: GUESS (low)
     } else {
@@ -677,7 +668,7 @@ bool BSModelDB::Demand_140fc9560(char* source /* src: GUESS (medium) (normalized
         result = (found != nullptr);
         if (found) {
             NiRefObject* oldObj = (NiRefObject*)outPtr->node;  // src: GUESS (medium) (previously held node)
-            Struct_140fc9560_newObj* newObj = ((Struct_140fc9560_p*)guard.p)->modelNode;  // src: GUESS (medium) (node of found entry)
+            CountedObject* newObj = ((Struct_140fc9560_p*)guard.p)->modelNode;  // src: GUESS (medium) (node of found entry)
             if (((char*)oldObj) != (char*)newObj) {
                 if (newObj) {
                     _InterlockedIncrement((volatile long*)&newObj->refCount);

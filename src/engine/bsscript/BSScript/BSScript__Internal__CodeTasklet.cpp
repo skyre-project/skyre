@@ -1,6 +1,7 @@
 // BSScript__Internal__CodeTasklet: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__CodeTasklet.h
 #include "types/BSScript__IFunction.h"
+#include "types/BSScript__Variable.h"
 #include "types/BSScript__StackFrame.h"
 #include "polymorphic_object.h"
 #include "types/BSScript__ErrorLogger.h"
@@ -63,9 +64,6 @@ struct Struct_1414d45c0_st {
 };
 static_assert(sizeof(Struct_1414d45c0_st) == 0x8, "Struct_1414d45c0_st layout");
 }
-
-// Opaque_1414d45c0_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414d45c0_obj;
 
 // Opaque_1414d4cc0_castV: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414d4cc0_castV;
@@ -1594,7 +1592,7 @@ bool BSScript__Internal__CodeTasklet::AssignVariable(int* op /* src: GUESS (medi
                 } else if (idx == 1) {
                     BSFixedString_assign_b11e0(&name, g_strState);
                 } else {
-                    Opaque_1414d45c0_obj* obj = (Opaque_1414d45c0_obj*)(((char*)this->topFrame) + 0x28);  // src: GUESS (low)
+                    BSScript__Variable* obj = (BSScript__Variable*)(((char*)this->topFrame) + 0x28);  // src: GUESS (low)
                     if (BSScript_Variant_IsObjectRef(obj, this->vm) && !BSScript_Variant_IsNoneOrNullObject((unsigned long long*)obj))
                         BSScript_ObjectTypeInfo_GetNameForVariable(((BSScript__Object*)(*BSScript_Variable_AsObjectReference(obj)))->type, &name, idx - 2);
                 }

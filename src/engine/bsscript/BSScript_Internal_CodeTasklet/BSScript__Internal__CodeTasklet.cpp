@@ -4,6 +4,7 @@
 #include "polymorphic_object.h"
 #include "ref_release.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
+#include "types/_nested.h"
 #include "types/BSScript__StackFrame.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/BSScriptBitStreamCursor.h"
@@ -113,15 +114,6 @@ static_assert(sizeof(Struct_1414cf440_elemArray) == 0x10, "Struct_1414cf440_elem
 }
 
 namespace {
-// Struct_1414cfb10_bitStream: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414cfb10_bitStream {
-    unsigned char _pad_0[0x8];
-    unsigned int bitOffset;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414cfb10_bitStream) == 0xC, "Struct_1414cfb10_bitStream layout");
-}
-
-namespace {
 // Struct_1414d5f10_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414d5f10_p {
     unsigned char _pad_0[0x10];
@@ -152,15 +144,6 @@ static_assert(sizeof(Struct_1414d5f10_sa) == 0x8, "Struct_1414d5f10_sa layout");
 
 // Opaque_1414ce660_defVal: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414ce660_defVal;
-
-namespace {
-// Struct_1414ce660_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414ce660_p {
-    unsigned long long currentWord;           // 00  src: GUESS (medium)
-    unsigned long long nextWord;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414ce660_p) == 0x10, "Struct_1414ce660_p layout");
-}
 
 namespace {
 // Struct_1414cf2f0_buf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -851,10 +834,10 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
         if (bitPosition < this->instructionDataBitCount) {
             uint64_t b = cursor.b;
             u64 nextBit = b + 6;
-            Struct_1414ce660_p* p = (Struct_1414ce660_p*)cursor.p;
-            uint64_t sum = p->currentWord >> (uint8_t)b;
+            clib::BSSimpleList<void *>* p = (clib::BSSimpleList<void *>*)cursor.p;
+            uint64_t sum = ((unsigned long long)p->item) >> (uint8_t)b;
             if (nextBit > 0x40) {
-                sum += p->nextWord << (0x40 - (uint8_t)b);
+                sum += ((unsigned long long)p->next) << (0x40 - (uint8_t)b);
             }
             unsigned opcode = (unsigned)sum & 0x3F;
             uint64_t bitInWord = nextBit & 0x3F;
@@ -1328,20 +1311,20 @@ unsigned long long BSScript__Internal__CodeTasklet::ExecuteNextOpcode(unsigned l
     unsigned long long skipCount = 0;  // src: GUESS (medium) (repeat count of skipped steps)
     unsigned skipIdx = 0;  // src: GUESS (medium) (loop counter for skipped steps)
     unsigned fnRel = *(unsigned*)bitStream - *(unsigned*)&this->instructionDataStart;  // src: GUESS (low) (function-relative index)
-    unsigned fnOff = ((Struct_1414cfb10_bitStream*)bitStream)->bitOffset + fnRel * 8;  // src: GUESS (low) (byte offset of instruction)
+    unsigned fnOff = (*(unsigned int*)&((BSScriptBitStreamCursor*)bitStream)->bitOffset) + fnRel * 8;  // src: GUESS (low) (byte offset of instruction)
     if (fnOff >= this->instructionDataBitCount) {
         BSScript_FormatError_9ab10(this->stack, "Instruction pointer went beyond the end of the function after returning from a function call.", 2, serrorText, 0x400u);
         BSScript_ErrorLogger_PostError_99d90((char*)this->errorLogger, serrorText, 2u);
         return 0;
     }
-    unsigned long long bitPos = *(unsigned long long*)&((Struct_1414cfb10_bitStream*)bitStream)->bitOffset;  // src: GUESS (medium) (current bit offset in word)
+    unsigned long long bitPos = *(unsigned long long*)&((BSScriptBitStreamCursor*)bitStream)->bitOffset;  // src: GUESS (medium) (current bit offset in word)
     BSScriptBitStreamCursor* bufPtr = (BSScriptBitStreamCursor*)bitStream[0];  // src: GUESS (medium) (current 64-bit word)
     unsigned long long nextBitPos = bitPos + 6;  // src: GUESS (medium) (bit position after 6-bit field)
     unsigned long long bitWindow = bufPtr->data >> bitPos;  // src: GUESS (medium) (bit window spanning up to two words)
     if (nextBitPos > 0x40)
         bitWindow += bufPtr->bitOffset << (0x40 - bitPos);
     unsigned opcode = (unsigned)bitWindow & 0x3f;  // src: GUESS (medium) (6-bit opcode)
-    *(unsigned long long*)&((Struct_1414cfb10_bitStream*)bitStream)->bitOffset = nextBitPos & 0x3f;
+    *(unsigned long long*)&((BSScriptBitStreamCursor*)bitStream)->bitOffset = nextBitPos & 0x3f;
     bitStream[0] = (unsigned long long)((unsigned long long*)bufPtr + (nextBitPos >> 6));
     opBuf[0] = 0;
     *(unsigned long long*)&opBuf[1] = 0;

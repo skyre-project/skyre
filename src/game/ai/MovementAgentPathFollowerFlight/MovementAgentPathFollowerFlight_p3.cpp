@@ -1,6 +1,7 @@
 // MovementAgentPathFollowerFlight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementAgentPathFollowerFlight.h
 #include "types/_nested.h"
+#include "types/NiPoint3.h"
 #include "types/PathingRequestFlyHover.h"
 #include "types/BSPathingSolution.h"
 #include "types/MovementAgentPathFollowerFlight.h"
@@ -22,16 +23,6 @@ struct Struct_141228b80_unk90_el {
 static_assert(sizeof(Struct_141228b80_unk90_el) == 0x48, "Struct_141228b80_unk90_el layout");
 }
 
-namespace {
-// Struct_141228b80_pathPt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141228b80_pathPt {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141228b80_pathPt) == 0x10, "Struct_141228b80_pathPt layout");
-}
 extern "C" void BSTArrayBase_InitialReserve(void* base, void* functor, unsigned newCap, unsigned elemSize);  // 140ce09f0
 extern "C" void CurveSampler_ResampleWithArcLength(void* spline, void* points, unsigned flags);  // 1415743c0
 extern "C" float BSBezierCurve_QApproximateLength(void* spline);  // 141574900
@@ -98,7 +89,7 @@ void MovementAgentPathFollowerFlight::NextCurve(const float* pos /* src: GUESS (
             BSPathingSolution* curPath = (BSPathingSolution*)this->path;  // src: GUESS (medium)
             if (pathIdx >= curPath->currentPathingNodes.size)
                 break;
-            Struct_141228b80_pathPt* pathPt = (Struct_141228b80_pathPt*)(((Struct_141228b80_unk90_el *)curPath->currentPathingNodes.data))[pathIdx].unk00;  // src: GUESS (medium)
+            NiPoint3* pathPt = (NiPoint3*)(((Struct_141228b80_unk90_el *)curPath->currentPathingNodes.data))[pathIdx].unk00;  // src: GUESS (medium)
             {
                 ScrapFunctor scrapFunctor(&scrapPoints);  // src: GUESS (low)
                 slot = BSTArrayBase_AddUninitialized(&scrapPoints.size, &scrapFunctor, scrapPoints.cap, 0xc);  // src: GUESS (low)

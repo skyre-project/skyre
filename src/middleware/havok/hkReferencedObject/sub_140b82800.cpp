@@ -1,6 +1,7 @@
 // name: hkpWorldConstraintUtil::addConstraint  // src: HAVOK_SDK (between matched neighbours of the same object 0.616, 4 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkpWorldConstraintUtil::addConstraint(hkpWorld *,hkpConstraintInstance *))
 // Reconstructs sub_140b82800: registers a constraint into its island, inserts its entry, and allocates/initialises runtime data.
 #include "types/hkpConstraintData.h"
+#include "types/hkpRigidBody.h"
 #include "types/hkpEntity.h"
 #include "types/hkReferencedObject.h"
 #include "types/hkpConstraintInstance.h"
@@ -18,15 +19,6 @@ struct Struct_140b82800_elem_b {
 }
 
 namespace {
-// Struct_140b82800_base: the fields this code uses; src: SHAPE (5 accesses, class not known)
-struct Struct_140b82800_base {
-    unsigned char _pad_0[0x30];
-    char* runtime;                        // 30  src: GUESS (medium)
-    unsigned short runtimeSize;               // 38  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140b82800_elem: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140b82800_elem {
     unsigned char _pad_0[0x8];
@@ -36,15 +28,6 @@ struct Struct_140b82800_elem {
     unsigned char _pad_24[0x1C];
 };
 static_assert(sizeof(Struct_140b82800_elem) == 0x40, "Struct_140b82800_elem layout");
-}
-
-namespace {
-// Struct_140b82800_constraint: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b82800_constraint {
-    unsigned char _pad_0[0x18];
-    char* constraintData;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b82800_constraint) == 0x20, "Struct_140b82800_constraint layout");
 }
 
 namespace {
@@ -95,19 +78,6 @@ struct Struct_140b82800_chosenEnt {
     Struct_140b82800_island* island;    // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b82800_chosenEnt) == 0x138, "Struct_140b82800_chosenEnt layout");
-}
-
-namespace {
-// Struct_140b82800_entA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b82800_entA {
-    unsigned char _pad_0[0x10];
-    char* world;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x118];
-    unsigned char island[0x30];         // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char motionType;               // 160  src: GUESS (medium)
-    unsigned char _pad_161[0x7];
-};
-static_assert(sizeof(Struct_140b82800_entA) == 0x168, "Struct_140b82800_entA layout");
 }
 
 namespace {
@@ -215,7 +185,7 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
 
     uint16_t* mod = (uint16_t*)constraintInst->constraintModifiers;
     uint16_t* atoms = info.atoms;
-    Struct_140b82800_entA* entA = (Struct_140b82800_entA*)*(char**)&constraintInst->entities[0];
+    hkpRigidBody* entA = (hkpRigidBody*)*(char**)&constraintInst->entities[0];
     hkpEntity* entB = (hkpEntity*)*(char**)&constraintInst->entities[1];
     if (mod)
         atoms = mod;
@@ -228,13 +198,13 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
     entry.atomsSize = mod ? mod[8] : info.atomsSize;
     entry.priority = constraintInst->priority;
 
-    bool isFixedA = (entA->motionType == 5);
+    bool isFixedA = (entA->motion.type == 5);
     if (!isFixedA) {
-        if (entB->motion.type != 5 && *(uintptr_t*)&entA->island != (uintptr_t)entB->simulationIsland) {
-            hkpWorldOperationUtil_mergeIslands(entA->world, (char*)entA, (char*)entB);
-            entA = (Struct_140b82800_entA*)entry.entityA;
+        if (entB->motion.type != 5 && *(uintptr_t*)&entA->simulationIsland != (uintptr_t)entB->simulationIsland) {
+            hkpWorldOperationUtil_mergeIslands((char *)entA->world, (char*)entA, (char*)entB);
+            entA = (hkpRigidBody*)entry.entityA;
         }
-        isFixedA = (entA->motionType == 5);
+        isFixedA = (entA->motion.type == 5);
     }
     entry.idxFlag = isFixedA ? 1 : 0;
 
@@ -363,7 +333,7 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
     }
 
     EntryStruct* ePtr = (EntryStruct*)constraintInst->internal;
-    char* d2 = ((Struct_140b82800_constraint*)ePtr->constraint)->constraintData;
+    char* d2 = (char *)((hkpConstraintInstance*)ePtr->constraint)->data;
     (*(void (**)(char*, uint32_t, uint32_t*))(*(uintptr_t*)d2 + 0x60))(d2, *(uint8_t*)&constraintInst->wantRuntime, &var48);
 
     uint32_t reqSize = (var48 + 0xF) & 0xFFFFFFF0;
@@ -394,11 +364,11 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
             afterIdx = insertIdx;
             do {
                 char* base = arr->entries;
-                char* rt = ((Struct_140b82800_base*)((char*)base + off))->runtime;
+                char* rt = (char *)((hkConstraintInternal*)((char*)base + off))->runtime;
                 if (rt) {
-                    uint16_t sz = *(uint16_t*)&((Struct_140b82800_base*)((char*)base + off))->runtimeSize;
+                    uint16_t sz = *(uint16_t*)&((hkConstraintInternal*)((char*)base + off))->runtimeSize;
                     rt += delta;
-                    ((Struct_140b82800_base*)((char*)base + off))->runtime = rt;
+                    ((hkConstraintInternal*)((char*)base + off))->runtime = (void *)rt;
                     rtPos = rt + sz;
                 }
                 off += 0x40;
@@ -416,17 +386,17 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
             int64_t off = (int64_t)idx << 6;
             do {
                 char* base = arr->entries;
-                char* rt = ((Struct_140b82800_base*)((char*)base + off))->runtime;
+                char* rt = (char *)((hkConstraintInternal*)((char*)base + off))->runtime;
                 if (rt)
                     rt += delta;
-                ((Struct_140b82800_base*)((char*)base + off))->runtime = rt;
+                ((hkConstraintInternal*)((char*)base + off))->runtime = (void *)rt;
                 ++idx;
                 off += 0x40;
             } while (idx < arr->count);
         }
     }
 
-    hkpConstraintData* d3 = (hkpConstraintData*)((Struct_140b82800_constraint*)ePtr->constraint)->constraintData;
+    hkpConstraintData* d3 = (hkpConstraintData*)((hkpConstraintInstance*)ePtr->constraint)->data;
     d3->addInstance(constraintInst, ePtr->runtime, ePtr->runtimeSize);
 
     Struct_140b82800_otherEnt* otherEnt = (Struct_140b82800_otherEnt*)(&ePtr->entityA)[1 - ePtr->idxFlag];

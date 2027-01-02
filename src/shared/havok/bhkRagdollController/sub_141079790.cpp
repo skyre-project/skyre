@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "skd_ints.h"
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -20,18 +21,6 @@ struct Struct_141079790_nextNode {
 static_assert(sizeof(Struct_141079790_nextNode) == 0x18, "Struct_141079790_nextNode layout");
 }
 
-namespace {
-// Struct_141079790_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141079790_table {
-    unsigned char _pad_0[0x4];
-    int capacity;                          // 04  src: GUESS (medium)
-    int freeCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    Struct_141079790_nextNode* sentinel;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141079790_table) == 0x18, "Struct_141079790_table layout");
-}
-
 extern "C" char DAT_1417c8fa0[];  // api-ms-win-crt-runtime-l1-1-0.dll _errno
 typedef void* (*sub_100000000000001a1_fn)(void);
 #define sub_100000000000001a1 ((sub_100000000000001a1_fn) * (void**)import_errno)
@@ -39,10 +28,10 @@ extern "C" char DAT_1417c8fb0[];  // api-ms-win-crt-runtime-l1-1-0.dll _invalid_
 typedef void (*sub_100000000000001a3_fn)(void);
 #define sub_100000000000001a3 ((sub_100000000000001a3_fn) * (void**)import_invalid_parameter_noinfo)
 
-extern "C" unsigned char sub_141079790(Struct_141079790_table* table /* src: GUESS (low) */, char* buckets /* src: GUESS (medium) */, unsigned int hash /* src: GUESS (medium) */, u64* key /* src: GUESS (medium) */, volatile signed __int32*** outValue /* src: GUESS (medium) */) {
+extern "C" unsigned char sub_141079790(clib::BSTScatterTableBody* table /* src: GUESS (low) */, char* buckets /* src: GUESS (medium) */, unsigned int hash /* src: GUESS (medium) */, u64* key /* src: GUESS (medium) */, volatile signed __int32*** outValue /* src: GUESS (medium) */) {
     unsigned char found = 0;  // src: GUESS (high)
     if (buckets) {
-        unsigned __int64 bucketIndex = (unsigned __int64)(unsigned int)(table->capacity - 1) & (unsigned __int64)hash;  // src: GUESS (medium)
+        unsigned __int64 bucketIndex = (unsigned __int64)(unsigned int)((int)table->capacity - 1) & (unsigned __int64)hash;  // src: GUESS (medium)
         Struct_141079790_nextNode* node = (Struct_141079790_nextNode*)(buckets + 0x18 * bucketIndex);  // src: GUESS (medium)
         if (node->next) {
             Struct_141079790_nextNode* prevNode = 0;  // src: GUESS (medium)
@@ -67,7 +56,7 @@ extern "C" unsigned char sub_141079790(Struct_141079790_table* table /* src: GUE
             }
             found = 1;
             Struct_141079790_nextNode* nextNode = (Struct_141079790_nextNode*)node->next;  // src: GUESS (medium)
-            Struct_141079790_nextNode* sentinel = table->sentinel;  // src: GUESS (medium)
+            Struct_141079790_nextNode* sentinel = (Struct_141079790_nextNode *)table->sentinel;  // src: GUESS (medium)
             if (nextNode == sentinel) {
                 if (prevNode)
                     prevNode->next = (unsigned __int64)sentinel;
@@ -95,7 +84,7 @@ extern "C" unsigned char sub_141079790(Struct_141079790_table* table /* src: GUE
                 }
                 nextNode->next = 0;
             }
-            ++table->freeCount;
+            ++table->free;
         }
     }
     return found;  // src: GUESS (low)

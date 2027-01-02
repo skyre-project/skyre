@@ -3,6 +3,8 @@
 //  1 = found live entry (addref'd via CAS), 2 = entry is being loaded (state!=0, waits on it), 3 = created a new
 //  0x98-byte resource-slot node bound to `key`, 4 = allocation failed.
 #include "types/GMemoryHeap.h"
+#include "types/GFxResourceKey.h"
+#include "types/GRefCountImplCore.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -33,24 +35,6 @@ struct Struct_140d07810_e {
     long long resource;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d07810_e) == 0x10, "Struct_140d07810_e layout");
-}
-
-namespace {
-// Struct_140d07810_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d07810_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d07810_obj) == 0xC, "Struct_140d07810_obj layout");
-}
-
-namespace {
-// Struct_140d07810_key: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d07810_key {
-    long long keyInterface;                    // 00  src: GUESS (medium)
-    long long keyData;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d07810_key) == 0x10, "Struct_140d07810_key layout");
 }
 
 namespace {
@@ -88,12 +72,12 @@ struct LocalRec {
     void* p;
 };
 }
-extern "C" unsigned sub_140d07810(Struct_140d07810_self* self, Struct_140d07810_out* out, Struct_140d07810_key* key) {
+extern "C" unsigned sub_140d07810(Struct_140d07810_self* self, Struct_140d07810_out* out, GFxResourceKey* key) {
     unsigned ret;
     EnterCriticalSection(&self->lock);
     Struct_140d07810_e* e = (Struct_140d07810_e*)GHashSet_GFxResourceWeakLib_ResourceNode_GetAlt(&self->resourceSet, key);
     if (e) {
-        Struct_140d07810_obj* obj = (Struct_140d07810_obj*)e->resource;
+        GRefCountImplCore* obj = (GRefCountImplCore*)e->resource;
         if (e->nodeType != 0) {
             out->resource = (long long)obj;
             *(int*)out = 2;
@@ -101,15 +85,15 @@ extern "C" unsigned sub_140d07810(Struct_140d07810_self* self, Struct_140d07810_
             ret = *(int*)out;
             goto done;
         }
-        int c = obj->refCount;
+        int c = obj->_refCount;
         while (c != 0) {
-            if (_InterlockedCompareExchange((long*)&obj->refCount, c + 1, c) == c) {
+            if (_InterlockedCompareExchange((long*)&obj->_refCount, c + 1, c) == c) {
                 ret = 1;
                 out->resource = e->resource;
                 *(int*)out = 1;
                 goto done;
             }
-            c = obj->refCount;
+            c = obj->_refCount;
         }
         GHashSetBase_RemoveAlt(&self->resourceSet, key);
     }
@@ -131,12 +115,12 @@ extern "C" unsigned sub_140d07810(Struct_140d07810_self* self, Struct_140d07810_
             p->weakLib = self;
             p->unk18 = 0;
             p->unk20 = 0;
-            void** k = (void**)key->keyInterface;
-            if (k) (*(void (**)(void*, long long))(*(char**)k + 8))(k, key->keyData);
+            void** k = (void**)key->pKeyInterface;
+            if (k) (*(void (**)(void*, long long))(*(char**)k + 8))(k, (long long)key->hKeyData);
             void** o = (void**)p->keyInterface;
             if (o) (*(void (**)(void*, long long))(*(char**)o + 0x10))(o, p->keyData);
-            *(long long*)&p->keyInterface = key->keyInterface;
-            p->keyData = key->keyData;
+            *(long long*)&p->keyInterface = (long long)key->pKeyInterface;
+            p->keyData = (long long)key->hKeyData;
             LocalRec lr;
             lr.st = 1;
             lr.p = p;

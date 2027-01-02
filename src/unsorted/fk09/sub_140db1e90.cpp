@@ -1,6 +1,7 @@
 // name: GASStringProto::LastIndexOf  // src: GUESS (confidence: high) (header comment names it; searches backward-style for last match, returns index or -1, takes optional)
 // sub_140db1e90: Scaleform GASStringProto::LastIndexOf (ActionScript String.lastIndexOf)
 #include "types/GASValue.h"
+#include "types/GASFnCall.h"
 #include <stdint.h>
 struct GASEnvironment;
 struct GASFnCall;
@@ -34,20 +35,6 @@ static_assert(sizeof(Struct_140db1e90_strSearch) == 0x18, "Struct_140db1e90_strS
 }
 
 namespace {
-// Struct_140db1e90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140db1e90_a1 {
-    unsigned char _pad_0[0x8];
-    void* result;                        // 08  src: GUESS (medium)
-    void* thisObject;                        // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x18];
-    void* env;                        // 30  src: GUESS (low)
-    int argCount;                          // 38  src: GUESS (medium)
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140db1e90_a1) == 0x40, "Struct_140db1e90_a1 layout");
-}
-
-namespace {
 struct Obj;
 struct Val;
 }
@@ -64,15 +51,15 @@ extern "C" long long* GASValue_ToStringImpl(void* v, void* out, GASEnvironment* 
 extern "C" void GASValue_SetNumber(GASValue* self, double number);  // 140d2e430
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140db1e90(Struct_140db1e90_a1* call /* src: GUESS (medium) */) {
-    if (!GASFnCall_CheckThisPtr((GASFnCall*)call, 8)) {
+extern "C" void sub_140db1e90(GASFnCall* call /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr(call, 8)) {
         GASFnCall_ThisPtrError(call, "String", 0, 0);
         return;
     }
 
-    Struct_140db1e90_obj* obj = (Struct_140db1e90_obj*)call->thisObject;
-    if (call->argCount < 1) {
-        GASValue* res = (GASValue*)call->result;  // src: GUESS (confidence: low) (read off the code: res -> GASValue)
+    Struct_140db1e90_obj* obj = (Struct_140db1e90_obj*)call->ThisPtr;
+    if (call->NArgs < 1) {
+        GASValue* res = (GASValue*)call->Result;  // src: GUESS (confidence: low) (read off the code: res -> GASValue)
         if (res->T >= 5) {
             GASValue_DropRefs(res);
         }
@@ -84,7 +71,7 @@ extern "C" void sub_140db1e90(Struct_140db1e90_a1* call /* src: GUESS (medium) *
     Struct_140db1e90_strSearch* strThis = (Struct_140db1e90_strSearch*)*(long long*)(obj ? (char*)&obj->stringNode : (char*)0x68);
     strThis->refCount += 1;
 
-    long long env = (long long)call->env;
+    long long env = (long long)call->Env;
     char* firstSlot = GASFnCall_Arg(call, 0);
     int lastIndex = -1;
     Struct_140db1e90_strSearch* strSearch;
@@ -92,14 +79,14 @@ extern "C" void sub_140db1e90(Struct_140db1e90_a1* call /* src: GUESS (medium) *
 
     if ((unsigned int)GASString_GetLength((GASString*)&strSearch) == 0) {
         unsigned int len = GASString_GetLength((GASString*)&strThis);
-        GASValue_SetNumber((GASValue*)call->result, (double)(int64_t)len);
+        GASValue_SetNumber((GASValue*)call->Result, (double)(int64_t)len);
     } else {
         int maxIdx = 0x7FFFFFF;
         Opaque_140db1e90_pThis* pThis = (Opaque_140db1e90_pThis*)strThis->text;
         Opaque_140db1e90_pSearch* pSearch = (Opaque_140db1e90_pSearch*)strSearch->text;
-        if (call->argCount > 1) {
+        if (call->NArgs > 1) {
             Val* secondSlot = (Val*)GASFnCall_Arg(call, 1);
-            maxIdx = GASValue_ToNumber(secondSlot, (GASEnvironment*)call->env);
+            maxIdx = GASValue_ToNumber(secondSlot, (GASEnvironment*)call->Env);
         }
 
         int firstSearch = Scaleform_UTF8Util_DecodeNextChar_Advance0(&pSearch);
@@ -127,7 +114,7 @@ extern "C" void sub_140db1e90(Struct_140db1e90_a1* call /* src: GUESS (medium) *
             ++i;
         }
 
-        GASValue* res = (GASValue*)call->result;
+        GASValue* res = (GASValue*)call->Result;
         if (res->T >= 5) {
             GASValue_DropRefs(res);
         }

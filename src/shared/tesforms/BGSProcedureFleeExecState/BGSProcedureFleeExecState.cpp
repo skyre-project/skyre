@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BGSProcedureFleeExecState.h"
+#include "types/DoorTeleportData.h"
+#include "engine_views.h"
 #include <windows.h>
 #include "types/AIProcess.h"
 #include "types/Actor.h"
@@ -160,14 +162,6 @@ struct Struct_14046a120_p39 {
     unsigned char unk1A;  // 1A
 };
 static_assert(sizeof(Struct_14046a120_p39) == 0x1B, "Struct_14046a120_p39 layout");
-}
-namespace {
-// Struct_14046a120_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14046a120_p {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14046a120_p) == 0x14, "Struct_14046a120_p layout");
 }
 struct TESDataHandler;
 namespace {
@@ -372,16 +366,6 @@ extern "C" unsigned char AIProcess_ProcessGreet_f45c0(AIProcess* self, Actor* ac
 extern "C" bool PlayerCharacter_IsImportantConversationRunning(PlayerCharacter* a);  // 140756930
 extern "C" float DAT_1420a4d90;
 extern "C" float DAT_1420a4da8;
-namespace {
-// Struct_14046c5d0_v63: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14046c5d0_v63 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14046c5d0_v63) == 0x10, "Struct_14046c5d0_v63 layout");
-}
-// Opaque_14046c5d0_loc: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14046c5d0_loc;
 // Opaque_14046c5d0_v46: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14046c5d0_v46;
 namespace {
@@ -474,14 +458,6 @@ __forceinline void ReleaseObj18(void* p) {
     }
 }
 
-}
-namespace {
-// Struct_14046bc90_DAT_1431ec7b8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14046bc90_DAT_1431ec7b8 {
-    unsigned char _pad_0[0x28];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14046bc90_DAT_1431ec7b8) == 0x2C, "Struct_14046bc90_DAT_1431ec7b8 layout");
 }
 extern "C" char sub_14046c370(char* self, char* a2);
 extern "C" long long DAT_1431ec7b8;
@@ -843,7 +819,7 @@ LABEL_20:
             bool clear64 = false;
             if (this->forgetDeadThreats && chaserRef->IsDead(nullptr)) {
                 clear64 = true;
-            } else if (((((Struct_14046a120_p*)chaserGuard.p)->formFlags >> 11) & 1) != 0) {
+            } else if (((((Actor*)chaserGuard.p)->formFlags >> 11) & 1) != 0) {
                 clear64 = true;
             } else if (chaser) {
                 if (chaser->IsInCombat() || !Actor_CanMove(chaser)) {
@@ -1375,7 +1351,7 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
         MoveParams* oldMoveParams = (MoveParams*)request->defaultParameters;
         if (moveParams != oldMoveParams) {
             if (moveParams)
-                _InterlockedIncrement((volatile long*)((Struct_14046c5d0_v63*)moveParams)->refCount);
+                _InterlockedIncrement((volatile long*)&((CountedObject*)moveParams)->refCount);
             request->defaultParameters = (IMovementParameters *)moveParams;
             ReleaseObj08(oldMoveParams);
         }
@@ -1428,7 +1404,7 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
         newPathRequest->searchParameters.flags |= 1u;
 
         if (doorGuard.p) {
-            Opaque_14046c5d0_loc* loc = (Opaque_14046c5d0_loc*)TESObjectREFR_GetTeleport(doorGuard.p);
+            DoorTeleportData* loc = (DoorTeleportData*)TESObjectREFR_GetTeleport(doorGuard.p);
             struct {
                 float x, y, z;
                 int pad;
@@ -1481,7 +1457,7 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
         MoveParams* oldRunParams = (MoveParams*)newPathRequest->defaultParameters;
         if (runParams != oldRunParams) {
             if (runParams)
-                _InterlockedIncrement((volatile long*)((Struct_14046c5d0_v63*)runParams)->refCount);
+                _InterlockedIncrement((volatile long*)&((CountedObject*)runParams)->refCount);
             *(MoveParams**)&newPathRequest->defaultParameters = runParams;
             ReleaseObj08(oldRunParams);
         }
@@ -1513,7 +1489,7 @@ unsigned int BGSProcedureFleeExecState::FindNearestValidTarget(TESObjectREFR* ta
     ctx.flag = self->forgetDeadThreats;
     ctx.target = (char*)target;
     g_pTESDataHandler->EnumReferencesCloseToRef(target, limit, &target->data.location, limit, (void*)sub_14046c370, (TESObjectREFR*)&ctx);
-    if (!g_Actor_FindNearestValidTarget_pTESObjectREFR || (((Struct_14046bc90_DAT_1431ec7b8*)g_Actor_FindNearestValidTarget_pTESObjectREFR)->refCount & 0x3ff) != 0) {
+    if (!g_Actor_FindNearestValidTarget_pTESObjectREFR || (((TESObjectREFR*)g_Actor_FindNearestValidTarget_pTESObjectREFR)->_refCount & 0x3ff) != 0) {
         unsigned handle;  // src: GUESS (medium) - filled by CreateRefHandle
         ((unsigned int* (*)(void* param_1, TESObjectREFR* param_2))CreateRefHandle)(&handle, (TESObjectREFR*)g_Actor_FindNearestValidTarget_pTESObjectREFR);
         foundHandle = handle;

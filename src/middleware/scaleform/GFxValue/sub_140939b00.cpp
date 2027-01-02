@@ -1,19 +1,9 @@
 // name: FloatingQuestMarker::Init  // src: LE_MAP (?Init@FloatingQuestMarker@@QAEXXZ, matched by unique string "FloatingQuestMarkerInstance")
 // Reconstructs sub_140939b00: initializes HUD floating quest marker bounds and 48 target instances via Scaleform GFxValue.
 #include "types/FloatingQuestMarker.h"
+#include "types/GRect_float.h"
 #include <stdint.h>
 #include <stddef.h>
-
-namespace {
-// Struct_140939b00_rectBuf: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140939b00_rectBuf {
-    float left;                        // 00  src: GUESS (medium)
-    float top;                        // 04  src: GUESS (medium)
-    float right;                        // 08  src: GUESS (medium)
-    float bottom;                        // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140939b00_rectBuf) == 0x10, "Struct_140939b00_rectBuf layout");
-}
 
 namespace {
 struct VObj;
@@ -165,10 +155,10 @@ after_resize:
         char rectBuf[16];
         void* view = marker->view;
         (*(void(__fastcall**)(void*, char*))(*(char**)view + 0xF8))(view, rectBuf);
-        marker->screenLeft = ((Struct_140939b00_rectBuf*)rectBuf)->left;
-        marker->screenTop = ((Struct_140939b00_rectBuf*)rectBuf)->top;
-        marker->screenRight = ((Struct_140939b00_rectBuf*)rectBuf)->right;
-        marker->screenBottom = ((Struct_140939b00_rectBuf*)rectBuf)->bottom;
+        marker->screenLeft = ((GRect_float*)rectBuf)->Left;
+        marker->screenTop = ((GRect_float*)rectBuf)->Top;
+        marker->screenRight = ((GRect_float*)rectBuf)->Right;
+        marker->screenBottom = ((GRect_float*)rectBuf)->Bottom;
     } else {
         *(unsigned int*)&marker->markerMinX = 0x42C80000;
         *(unsigned int*)&*(float*)&marker->unk2C = 0x42C80000;

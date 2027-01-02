@@ -232,14 +232,6 @@ __forceinline unsigned FindPtr(void* arr /* src: GUESS (medium) */,
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p) throw(...);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder) throw(...);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* holder) throw(...);  // 140ce0f30
-namespace {
-// Struct_1405eb300_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405eb300_guard {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405eb300_guard) == 0x8, "Struct_1405eb300_guard layout");
-}
 extern "C" void BSTArray_push_back_eb030(void* self, void** out);  // 1405eb030
 namespace {
 // recursive owner/count lock guard (acquire = sub_140199fa0)
@@ -605,14 +597,6 @@ struct HeapFunctor {
 }
 // Opaque_140cfa8f0_event: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cfa8f0_event;
-namespace {
-// Struct_140cfa8f0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cfa8f0_owner {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cfa8f0_owner) == 0x8, "Struct_140cfa8f0_owner layout");
-}
 struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
@@ -630,31 +614,6 @@ __forceinline unsigned FindIdx(void** data, unsigned count, void* val) {
 }
 // Opaque_14116cf60_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14116cf60_arg;
-namespace {
-// Struct_14116cf60_lockPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14116cf60_lockPtr {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14116cf60_lockPtr) == 0x8, "Struct_14116cf60_lockPtr layout");
-}
-namespace {
-// Struct_14116d200_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14116d200_owner {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14116d200_owner) == 0x8, "Struct_14116d200_owner layout");
-}
-namespace {
-// Struct_14116d4a0_guardRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14116d4a0_guardRec {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14116d4a0_guardRec) == 0x8, "Struct_14116d4a0_guardRec layout");
-}
-
 // sub_14053d760  name: BSTEventSource::SendEvent  // src: GUESS (confidence: medium) (applies deferred add/remove lists at +0x18/+0x30, dispatches to list at +0x0 via vtable+8 with early)
 // Lock-guarded sweep over the two pointer lists at a1+0x18 and a1+0x30, then lock release on a1+0x48.
 unsigned BSTEventSource::SendEvent_14053d760(Opaque_14053d760_ctx* ctx /* src: GUESS (low) */) {
@@ -853,7 +812,7 @@ void BSTEventSource::RemovePointerFromLockedLists(PlayerRegionState* item /* src
     if (!item)
         return;
     PlayerRegionState* itemRef = item;  // copy of item, passed by address to sub_1405eb030 (src: GUESS (low))
-    Struct_1405eb300_guard* guard;  // src: GUESS (high) BSAutoLock<BSSpinLock> guard
+    clib::BSSpinLock* guard;  // src: GUESS (high) BSAutoLock<BSSpinLock> guard
     BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&this->lock);
 
     BSTEventSource* arrBase;  // src: GUESS (medium) array base for the removal scan
@@ -927,12 +886,12 @@ L18:
         --this->pendingUnregisters.size;
     }
 L27: {
-    Struct_1405eb300_guard* lockRec = guard;  // src: GUESS (medium) spin lock record: owner thread id at +0, recursion count at +4
+    clib::BSSpinLock* lockRec = guard;  // src: GUESS (medium) spin lock record: owner thread id at +0, recursion count at +4
     if (lockRec) {
         _mm_lfence();
-        if (lockRec->ownerThread == GetCurrentThreadId()) {
+        if (lockRec->owningThread == GetCurrentThreadId()) {
             if (lockRec->lockCount == 1) {
-                lockRec->ownerThread = 0;
+                lockRec->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&lockRec->lockCount, 0, 1);
             } else {
@@ -1201,7 +1160,7 @@ unsigned long BSTEventSource::SendEvent_140cf2b60(void* event__p) {
 void BSTEventSource::SendEvent_140cfa8f0(void* event__p) {
     SKD_FN(140cfa8f0);
     Opaque_140cfa8f0_event* event /* src: GUESS (low) */ = (Opaque_140cfa8f0_event*)event__p;
-    Struct_140cfa8f0_owner* guard = 0;  // src: GUESS (medium)
+    clib::BSSpinLock* guard = 0;  // src: GUESS (medium)
     Opaque_140cfa8f0_event* eventCopy = event;  // src: GUESS (medium)
     ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &this->lock);
     unsigned char reentered = *(unsigned char*)&this->notifying;  // src: GUESS (medium)
@@ -1275,12 +1234,12 @@ void BSTEventSource::SendEvent_140cfa8f0(void* event__p) {
             this->pendingUnregisters.size = 0;
     }
 
-    Struct_140cfa8f0_owner* owner = guard;  // src: GUESS (medium)
+    clib::BSSpinLock* owner = guard;  // src: GUESS (medium)
     if (owner) {
         _mm_lfence();
-        if (owner->ownerThread == GetCurrentThreadId()) {
+        if (owner->owningThread == GetCurrentThreadId()) {
             if (owner->lockCount == 1) {
-                owner->ownerThread = 0;
+                owner->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
             } else {
@@ -1296,7 +1255,7 @@ void BSTEventSource::FlushPendingChanges(void* arg__p) {
     SKD_FN(14116cf60);
     Opaque_14116cf60_arg* arg /* src: GUESS (medium) */ = (Opaque_14116cf60_arg*)arg__p;
     BSTEventSource* self = this;
-    Struct_14116cf60_lockPtr* spinLockGuard;  // src: GUESS (medium) // BSAutoLock output, lock this record
+    clib::BSSpinLock* spinLockGuard;  // src: GUESS (medium) // BSAutoLock output, lock this record
     ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&spinLockGuard, &self->lock);
     unsigned char prevFlushing = *(unsigned char*)&self->notifying;  // src: GUESS (medium) // re-entrancy flag at +0x50
     *(unsigned char*)&self->notifying = 1;
@@ -1402,12 +1361,12 @@ void BSTEventSource::FlushPendingChanges(void* arg__p) {
         if (self->pendingUnregisters.data)
             self->pendingUnregisters.size = 0;
     }
-    Struct_14116cf60_lockPtr* lockPtr = spinLockGuard;  // src: GUESS (medium)
+    clib::BSSpinLock* lockPtr = spinLockGuard;  // src: GUESS (medium)
     if (lockPtr) {
         _mm_lfence();
-        if (lockPtr->ownerThread == GetCurrentThreadId()) {
+        if (lockPtr->owningThread == GetCurrentThreadId()) {
             if (lockPtr->lockCount == 1) {
-                lockPtr->ownerThread = 0;
+                lockPtr->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&lockPtr->lockCount, 0, 1);
             } else {
@@ -1421,7 +1380,7 @@ void BSTEventSource::FlushPendingChanges(void* arg__p) {
 // event dispatcher (sub_140cfa650 family), sub_14116d200: lock-guarded BSTArray pending-add / callback / pending-remove pass over self (size 0x670 bytes).
 void BSTEventSource::ProcessPendingListeners(char* ctx /* src: GUESS (low) */) {
     SKD_FN(14116d200);
-    Struct_14116d200_owner* guard = 0;  // src: GUESS (medium) lock-owner record filled by BSAutoLock
+    clib::BSSpinLock* guard = 0;  // src: GUESS (medium) lock-owner record filled by BSAutoLock
     char* cbArg = ctx;  // src: GUESS (low) argument forwarded to callbacks
     ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &this->lock);
     unsigned char wasBusy = *(unsigned char*)&this->notifying;  // src: GUESS (medium) re-entrancy flag
@@ -1495,12 +1454,12 @@ void BSTEventSource::ProcessPendingListeners(char* ctx /* src: GUESS (low) */) {
             this->pendingUnregisters.size = 0;
     }
 
-    Struct_14116d200_owner* owner = guard;  // src: GUESS (medium) lock owner record
+    clib::BSSpinLock* owner = guard;  // src: GUESS (medium) lock owner record
     if (owner) {
         _mm_lfence();
-        if (owner->ownerThread == GetCurrentThreadId()) {
+        if (owner->owningThread == GetCurrentThreadId()) {
             if (owner->lockCount == 1) {
-                owner->ownerThread = 0;
+                owner->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
             } else {
@@ -1514,7 +1473,7 @@ void BSTEventSource::ProcessPendingListeners(char* ctx /* src: GUESS (low) */) {
 // event dispatcher (sub_140cfa650 family), sub_14116d4a0: lock-guarded BSTArray pending-add / callback / pending-remove pass over self (size 0x670 bytes).
 void BSTEventSource::SendEvent_14116d4a0(char* evt /* src: GUESS (low) */) {
     SKD_FN(14116d4a0);
-    Struct_14116d4a0_guardRec* autoLock = 0;  // src: GUESS (medium)
+    clib::BSSpinLock* autoLock = 0;  // src: GUESS (medium)
     char* cbArg = evt;  // src: GUESS (medium)
     ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&autoLock, &this->lock);
     unsigned char wasBusy = *(unsigned char*)&this->notifying;  // src: GUESS (medium)
@@ -1588,12 +1547,12 @@ void BSTEventSource::SendEvent_14116d4a0(char* evt /* src: GUESS (low) */) {
             this->pendingUnregisters.size = 0;
     }
 
-    Struct_14116d4a0_guardRec* guardRec = autoLock;  // src: GUESS (medium)
+    clib::BSSpinLock* guardRec = autoLock;  // src: GUESS (medium)
     if (guardRec) {
         _mm_lfence();
-        if (guardRec->ownerThread == GetCurrentThreadId()) {
+        if (guardRec->owningThread == GetCurrentThreadId()) {
             if (guardRec->lockCount == 1) {
-                guardRec->ownerThread = 0;
+                guardRec->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&guardRec->lockCount, 0, 1);
             } else {

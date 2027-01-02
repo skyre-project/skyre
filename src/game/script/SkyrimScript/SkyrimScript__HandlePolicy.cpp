@@ -25,15 +25,6 @@
 #include "hash_map.h"
 
 namespace {
-// Struct_1409b9760_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409b9760_obj_2 {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b9760_obj_2) == 0x78, "Struct_1409b9760_obj_2 layout");
-}
-
-namespace {
 // Struct_1409b9610_object: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b9610_object {
     unsigned char _pad_0[0x10];
@@ -46,15 +37,6 @@ struct Struct_1409b9610_object {
     unsigned char _pad_86[0x2];
 };
 static_assert(sizeof(Struct_1409b9610_object) == 0x88, "Struct_1409b9610_object layout");
-}
-
-namespace {
-// Struct_1409b9760_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409b9760_obj {
-    unsigned char _pad_0[0x40];
-    char* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b9760_obj) == 0x48, "Struct_1409b9760_obj layout");
 }
 
 namespace {
@@ -367,12 +349,12 @@ unsigned __int64 SkyrimScript__HandlePolicy::GetBaseObjectHandle(unsigned __int6
     TESForm* target = nullptr;  // src: GUESS (medium) (resolved form whose formID is returned)
 
     if ((unsigned short)high == 0) {
-        Struct_1409b9760_obj* obj = (Struct_1409b9760_obj*)this->GetObjectForHandle(0x3D, handle);  // src: GUESS (low)
+        TESObjectREFR* obj = (TESObjectREFR*)this->GetObjectForHandle(0x3D, handle);  // src: GUESS (low)
         if (!obj)
             return defHandle;
-        target = ExtraDataList_GetLevCreaOriginalBase(((Struct_1409b9760_obj_2*)obj)->extraList);
+        target = ExtraDataList_GetLevCreaOriginalBase(&obj->extraList);
         if (!target) {
-            target = (TESForm*)obj->baseForm;
+            target = (TESForm*)obj->data.objectReference;
             if (!target)
                 return defHandle;
         }

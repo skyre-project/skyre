@@ -1,6 +1,7 @@
 // CombatBehaviorContextFlee: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorContextFlee.h
 #include "types/CombatBehaviorContextFlee.h"
+#include "types/BSHandleRefObject.h"
 #include "types/CombatBehaviorThread.h"
 #include "types/CombatBehaviorController.h"
 #include "types/TESWorldSpace.h"
@@ -47,16 +48,6 @@ __forceinline void ReleaseRef(char* p /* src: GUESS (high) */) {
     if (((_InterlockedExchangeAdd((volatile long*)(body + 8), -1) - 1) & 0x3ff) == 0)
         ((NiRefObject*)body)->DeleteThis();
 }
-}
-namespace {
-// Struct_14089f020_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14089f020_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-}
-namespace {
-static_assert(sizeof(Struct_14089f020_unk158) == 0x28, "Struct_14089f020_unk158 layout");
 }
 namespace {
 // Struct_1408d9950_movementObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -123,16 +114,6 @@ struct Struct_14089f020_unk6A0 {
 }
 namespace {
 static_assert(sizeof(Struct_14089f020_unk6A0) == 0x160, "Struct_14089f020_unk6A0 layout");
-}
-namespace {
-// Struct_14089f020_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14089f020_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-}
-namespace {
-static_assert(sizeof(Struct_14089f020_unk20) == 0x10, "Struct_14089f020_unk20 layout");
 }
 namespace {
 // Struct_1408d9000_node: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -241,17 +222,6 @@ struct Struct_140882fb0_pathSub {
 }
 namespace {
 static_assert(sizeof(Struct_140882fb0_pathSub) == 0x30, "Struct_140882fb0_pathSub layout");
-}
-namespace {
-// Struct_14089f020_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14089f020_heldRef {
-    unsigned char _pad_0[0x20];
-    Struct_14089f020_unk20* handleRefObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
-namespace {
-static_assert(sizeof(Struct_14089f020_heldRef) == 0x30, "Struct_14089f020_heldRef layout");
 }
 namespace {
 struct Struct_14089f020_list;
@@ -517,7 +487,7 @@ unsigned int CombatBehaviorContextFlee::CheckShouldFlee() {
     TESObjectREFR* target;  // src: GUESS (medium)
     unsigned targetHandle;  // src: GUESS (medium)
     if (controller->useActorPointers) {
-        target = (TESObjectREFR*)controller->target;
+        target = controller->target;
         targetHandle = 0;
     } else {
         targetHandle = controller->targetHandle;
@@ -547,7 +517,7 @@ void CombatBehaviorContextFlee::AddFleeAvoidNodes(CombatPath* self, float radius
         if (radius > 0.0f) {
             Opaque_14089f020_tls* tls = (Opaque_14089f020_tls*)__readgsqword(0x58);
             Struct_14089f020_procCtx* procCtx = (Struct_14089f020_procCtx*)((char**)tls)[_tls_index];  // src: GUESS (low) (TLS slot holding the process context)
-            Struct_14089f020_listMgr2* listMgr = (Struct_14089f020_listMgr2*)((Struct_14089f020_unk158*)procCtx->combatThread->unk158)->combatController;  // src: GUESS (low) (nearby-actor container manager)
+            Struct_14089f020_listMgr2* listMgr = (Struct_14089f020_listMgr2*)((CombatBehaviorController*)procCtx->combatThread->unk158)->combatController;  // src: GUESS (low) (nearby-actor container manager)
             unsigned handleId;  // src: GUESS (low) (handle id or 0 when the list uses a pointer)
             TESObjectREFR* listHead;  // src: GUESS (low) (object pointer alternative to handleId) [retyped listHead -> TESObjectREFR: GUESS (confidence: medium), read off the code]
             if (listMgr->cacheCount) {
@@ -568,10 +538,10 @@ void CombatBehaviorContextFlee::AddFleeAvoidNodes(CombatPath* self, float radius
             slf_v15_t1& anchorPtr = *reinterpret_cast<slf_v15_t1*>(slf_v15 + 0x0 + 0x8);
             static_assert(sizeof(slf_v15_t1) <= 0x8, "splitlocal_fix: anchorPtr overruns its retail slot");
             anchorRef = 0;
-            Struct_14089f020_heldRef* heldRef = 0;  // src: GUESS (low) (reference held for release at the end)
+            TESObjectREFR* heldRef = 0;  // src: GUESS (low) (reference held for release at the end)
             if (handleId) {
                 ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handle, &anchorRef);
-                heldRef = (Struct_14089f020_heldRef*)anchorRef;
+                heldRef = (TESObjectREFR*)anchorRef;
                 listHead = (TESObjectREFR*)anchorRef;
                 anchorPtr = anchorRef;
             } else {
@@ -579,7 +549,7 @@ void CombatBehaviorContextFlee::AddFleeAvoidNodes(CombatPath* self, float radius
             }
             char pos[24];  // src: GUESS (low) (position/location output of sub_1402f0b70)
             listHead->GetWorldLocation(pos);
-            Struct_14089f020_listMgr2* listMgr2 = (Struct_14089f020_listMgr2*)((Struct_14089f020_unk158*)procCtx->combatThread->unk158)->combatController;  // src: GUESS (low)
+            Struct_14089f020_listMgr2* listMgr2 = (Struct_14089f020_listMgr2*)((CombatBehaviorController*)procCtx->combatThread->unk158)->combatController;  // src: GUESS (low)
             Struct_14089f020_list* list = listMgr2->list;  // src: GUESS (low) (entry array container)
             unsigned idx = 0;  // src: GUESS (medium) (loop index over entries)
             if (list->targetCount) {
@@ -612,12 +582,12 @@ void CombatBehaviorContextFlee::AddFleeAvoidNodes(CombatPath* self, float radius
                     }
                     ++idx;
                 } while (idx < list->targetCount);
-                heldRef = (Struct_14089f020_heldRef*)anchorRef;
+                heldRef = (TESObjectREFR*)anchorRef;
             }
             if (heldRef) {
-                long old = _InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1);
+                long old = _InterlockedExchangeAdd((volatile long*)&heldRef->_refCount, -1);
                 if (((old - 1) & 0x3FF) == 0)
-                    ((NiRefObject*)&heldRef->handleRefObject)->DeleteThis();
+                    ((NiRefObject*)&static_cast<BSHandleRefObject&>(*heldRef))->DeleteThis();
             }
         }
     } catch (...) { throw; }

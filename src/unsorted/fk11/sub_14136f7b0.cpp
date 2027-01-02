@@ -3,6 +3,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/BookmarkRequest.h"
+#include "bnet_owned_pointer.h"
 
 namespace {
 // Struct_14136f7b0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -13,31 +15,11 @@ struct Struct_14136f7b0_self_2 {
 static_assert(sizeof(Struct_14136f7b0_self_2) == 0x21FC0, "Struct_14136f7b0_self_2 layout");
 }
 
-namespace {
-// Struct_14136f7b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14136f7b0_self {
-    unsigned char _pad_0[0x23028];
-    unsigned long long callback;        // 23028  src: GUESS (medium)
-    unsigned long long callbackDeleter;        // 23030  src: GUESS (medium)
-    unsigned long long error;        // 23038  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14136f7b0_self) == 0x23040, "Struct_14136f7b0_self layout");
-}
-
 // Opaque_14136f7b0_a5: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14136f7b0_a5;
 
 // Opaque_14136f7b0_acceptMime: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14136f7b0_acceptMime;
-
-namespace {
-// Struct_14136f7b0_a6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14136f7b0_a6 {
-    unsigned long long result;           // 00  src: GUESS (low)
-    unsigned long long resultDeleter;           // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14136f7b0_a6) == 0x10, "Struct_14136f7b0_a6 layout");
-}
 
 namespace {
 struct SP {
@@ -115,7 +97,7 @@ struct PathBuilder {
 };
 }  // namespace
 
-extern "C" void* sub_14136f7b0(Struct_14136f7b0_self* self, SP session /* src: GUESS (medium) */, const char* pathSuffix /* src: GUESS (medium) */, const char* versionSuffix /* src: GUESS (medium) */, Opaque_14136f7b0_a5* notes /* src: GUESS (medium) */, Struct_14136f7b0_a6* payload /* src: GUESS (medium) */) {
+extern "C" void* sub_14136f7b0(BookmarkRequest* self, SP session /* src: GUESS (medium) */, const char* pathSuffix /* src: GUESS (medium) */, const char* versionSuffix /* src: GUESS (medium) */, Opaque_14136f7b0_a5* notes /* src: GUESS (medium) */, bnet::OwnedPointer* payload /* src: GUESS (medium) */) {
     {
         PathBuilder pb(str_UgcmodsV2Content);
         bnet_Url_AppendPath(&pb, pathSuffix);
@@ -130,11 +112,11 @@ extern "C" void* sub_14136f7b0(Struct_14136f7b0_self* self, SP session /* src: G
         bnet_Request_ctor_d39a0(self, 10, pathPtr, 2, 0, 0);
         *(void**)self = vtbl_141af34b8;
         JsonWriter_ctor_ffec0(((Struct_14136f7b0_self_2*)self)->jsonWriter);
-        self->callback = payload->result;
-        self->callbackDeleter = payload->resultDeleter;
-        payload->result = 0;
-        payload->resultDeleter = 0;
-        self->error = 0;
+        self->callback = (void *)(unsigned long long)payload->object;
+        self->callbackDeleter = (void *)(unsigned long long)payload->deleter;
+        payload->object = 0;
+        payload->deleter = 0;
+        self->unk23038 = 0;
         bnet_Request_AddAgentHeader_51490(self);
 
         Opaque_14136f7b0_acceptMime* acceptMime = (Opaque_14136f7b0_acceptMime*)wstr_ApplicationJson;

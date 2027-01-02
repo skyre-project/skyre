@@ -4,15 +4,9 @@
 // When freeArr is set, free the array through the MM singleton and reset it. Writes the final count to +8 and +0xc.
 #include "polymorphic_object.h"
 #include "types/_nested.h"
+#include "engine_views.h"
 #include "types/MemoryManager.h"
 
-namespace {
-// Struct_140199a40_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140199a40_unk08 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -52,7 +46,7 @@ extern "C" void sub_140199a40(clib::BSTScatterTableBody* self, void* visitor /* 
                 entry->next = 0;
                 if (value != nullptr) {
                     // interlocked release of the refcount at +8; last reference runs the destructor
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140199a40_unk08*)value)->refCount[0], -1) == 1) {
+                    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)value)->refCount)[0], -1) == 1) {
                         ((PolymorphicObject*)value)->DeletingDtor(1);
                     }
                 }

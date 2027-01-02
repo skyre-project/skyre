@@ -2,25 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e19c80: allocate+init refcounted node (0x28 bytes), bind handles, store into a1 via sub_140d06930.
 #include "types/GMemoryHeap.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "types/GFxResourceKey.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140e19c80_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e19c80_xFFFFFFFFFFFFFFFCull {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140e19c80_xFFFFFFFFFFFFFFFCull_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e19c80_xFFFFFFFFFFFFFFFCull_b {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140e19c80_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -64,9 +49,9 @@ extern "C" unsigned long long* sub_140e19c80(unsigned long long* object /* src: 
         void** r = GString_ctor_fc860((void**)&nameString, str);
         GString_ToLower((unsigned long long*)r, &lowerString);
         GString_assign_fd1f0((unsigned long long*)&keyData->name, &lowerString);
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e19c80_xFFFFFFFFFFFFFFFCull*)(lowerString & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(lowerString & 0xFFFFFFFFFFFFFFFCull))->refCount)[0], -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(lowerString & 0xFFFFFFFFFFFFFFFCull));
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e19c80_xFFFFFFFFFFFFFFFCull_b*)(nameString & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(nameString & 0xFFFFFFFFFFFFFFFCull))->refCount)[0], -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(nameString & 0xFFFFFFFFFFFFFFFCull));
         keyData->styleFlags = fontFlags & 3;
         if (provider)

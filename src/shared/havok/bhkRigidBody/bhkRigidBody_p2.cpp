@@ -32,15 +32,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_141056e80_cloneRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141056e80_cloneRef {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141056e80_cloneRef) == 0x28, "Struct_141056e80_cloneRef layout");
-}
-
-namespace {
 // Struct_1410588c0_referenced: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410588c0_referenced {
     unsigned char _pad_0[0x1A0];
@@ -71,7 +62,7 @@ namespace {
 // Struct_141056e80_clone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141056e80_clone {
     unsigned char _pad_0[0x10];
-    Struct_141056e80_cloneRef* cloneRef;  // 10  src: GUESS (low)
+    hkpWorldObject* cloneRef;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     unsigned short world;  // 20  src: GUESS (low) (field of bhkRigidBody)
     unsigned char _pad_22[0x6];
@@ -99,17 +90,6 @@ static_assert(sizeof(Struct_1410572a0_stateMem) == 0x10, "Struct_1410572a0_state
 }
 
 struct bhkWorldObject;
-namespace {
-// Struct_141056e80_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141056e80_data {
-    unsigned char _pad_0[0x40];
-    void* localFrame;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0xB4];
-    char unkFC;  // FC
-    unsigned char _pad_FD[0x3];
-};
-static_assert(sizeof(Struct_141056e80_data) == 0x100, "Struct_141056e80_data layout");
-}
 extern "C" void bhkWorldObject_UpdateCFilter(void* self);  // 141047ba0
 extern "C" void bhkRigidBody_AddLinkedObject(char* self, bhkConstraint* obj);  // 141059220
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
@@ -228,13 +208,13 @@ NiObject* bhkRigidBody::CreateClone(void* ctx__p /* src: GUESS (medium) (NiCloni
         clone = 0;
     SpinLock_Acquire();
     ((void (*)(char*, bool))(*(bhkRigidBody_vtbl**)(this))->SetHavokAssertState)((char*)this, false);
-    Struct_141056e80_data* data = (Struct_141056e80_data*)this->CreateCinfo((bool*)&mem);  // src: GUESS (low) (per-object data block)
+    bhkRigidBodyCinfo* data = (bhkRigidBodyCinfo*)this->CreateCinfo((bool*)&mem);  // src: GUESS (low) (per-object data block)
     if (bit(*(unsigned short*)&this->world, 9))
-        data->unkFC = 1;
+        data->hk.motionType = 1;
     float unitScale = kFloat_1_copy10;  // src: GUESS (medium) (compared against ctx scale, default 1.0)
     if (ctx->scale.x != unitScale)
         bhkRigidBody_ApplyScale((char*)data, ctx->scale.x);
-    data->localFrame = ((hkpEntity*)this->referencedObject)->localFrame;
+    data->hk.localFrame = ((hkpEntity*)this->referencedObject)->localFrame;
     bhkWorldObject_CopyMembers(this, (char*)clone, (char*)ctx);
     clone->world =
         (*(unsigned short*)&this->world | clone->world) & 0xfc07;
@@ -246,7 +226,7 @@ NiObject* bhkRigidBody::CreateClone(void* ctx__p /* src: GUESS (medium) (NiCloni
         refFlags = refExtra->broadPhaseHandle.collisionFilterInfo;
     // Re-flag the clone's node when the source has bit 13 or the scale differs
     if (bit(refFlags, 13) || unitScale != ctx->scale.x) {
-        Struct_141056e80_cloneRef* cloneRef = clone->cloneRef;  // src: GUESS (medium) (referenced object of clone)
+        hkpWorldObject* cloneRef = clone->cloneRef;  // src: GUESS (medium) (referenced object of clone)
         Struct_141056e80_cloneExtra* cloneExtra = (Struct_141056e80_cloneExtra*)(cloneRef ? (char*)&cloneRef->collidable : 0);  // src: GUESS (medium) (extra data block of cloneRef)
         unsigned cloneFlags = 0;  // src: GUESS (medium) (flags read from cloneExtra)
         if (cloneRef && cloneExtra)

@@ -1,6 +1,7 @@
 // name: EventSourceBase::RemoveKeyedSink  // src: GUESS (confidence: low) (two slot tables at self+0x118 and self+0xD8, keyed lookup then per-entry callbacks on removal)
 // Two-slot record update: keyed lookup, then per-slot cleanup callbacks. Returns the flag byte at bytes[1].
 #include "types/TESObjectREFR.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include "skd_ints.h"
 
@@ -14,16 +15,6 @@ struct Struct_1403d8ee0_it {
 static_assert(sizeof(Struct_1403d8ee0_it) == 0x18, "Struct_1403d8ee0_it layout");
 }
 
-namespace {
-// Struct_1403d8ee0_slotRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403d8ee0_slotRec {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    unsigned long long entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403d8ee0_slotRec) == 0x28, "Struct_1403d8ee0_slotRec layout");
-}
 // TESObjectREFR::GetHandle
 // FindMatchingEntryByType
 extern "C" bool BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach(void* self, void* query);  // 1403dbb90
@@ -69,9 +60,9 @@ extern "C" long long sub_1403d8ee0(long long self /* src: GUESS (medium) */, int
     {
         unsigned long long end = 0;  // src: GUESS (medium)
         unsigned long long limit = 0;  // src: GUESS (medium)
-        Struct_1403d8ee0_slotRec* slotRec = (Struct_1403d8ee0_slotRec*)(self + 0x30LL * (f.slotIdx + 6));  // src: GUESS (medium)
+        clib::BSTScatterTableBody* slotRec = (clib::BSTScatterTableBody*)(self + 0x30LL * (f.slotIdx + 6));  // src: GUESS (medium)
         Struct_1403d8ee0_it* it = 0;  // src: GUESS (medium)
-        unsigned long long begin = slotRec->entries;  // src: GUESS (medium)
+        unsigned long long begin = (unsigned long long)slotRec->entries;  // src: GUESS (medium)
         if (begin) {
             char found = 0;  // src: GUESS (low)
             it = (Struct_1403d8ee0_it*)begin;

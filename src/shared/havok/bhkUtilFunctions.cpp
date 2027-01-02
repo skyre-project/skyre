@@ -2,6 +2,8 @@
 // Layout: types/bhkUtilFunctions.h
 #include "mem_context.h"
 #include "types/bhkUtilFunctions.h"
+#include "types/hkpMoppCachedShapeMediator.h"
+#include "types/ahkpWorld.h"
 #include "types/hkpMoppBvTreeShape.h"
 #include "types/hkpEntity.h"
 #include "types/hkpCollidable.h"
@@ -110,13 +112,6 @@ namespace {
 struct Struct_1410527f0_v25 {
     unsigned char _pad_0[0x18];
     void* userData;  // 18  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1410527f0_v44: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410527f0_v44 {
-    unsigned char _pad_0[0x430];
-    void* userData;  // 430  src: GUESS (low)
 };
 }
 struct IAllocatorFunctor;
@@ -319,14 +314,6 @@ static_assert(sizeof(Struct_141051b70_unk20) == 0x30, "Struct_141051b70_unk20 la
 }
 // Opaque_141051b70_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141051b70_ctx;
-namespace {
-// Struct_141051b70_childNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141051b70_childNode {
-    unsigned char _pad_0[0x20];
-    Struct_141051b70_unk20* shapeContainer;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141051b70_childNode) == 0x28, "Struct_141051b70_childNode layout");
-}
 extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(void* tmp, hkpWorldObject* self, int mode /* src: GUESS (low) */);  // 141047d80
 extern "C" void* bhkWorldObject_GetAVObject_48090(void* p, int a);  // 141048090
 extern "C" void ScaleDynamicMassRecursive(void* ctx, float* buf);  // 141054670
@@ -477,7 +464,7 @@ unsigned int bhkUtilFunctions::ReplaceConstraints(NiAVObject* self, int kind /* 
                     } while (++idx < nodeObj->count);
                 }
 
-                Struct_1410527f0_v44* worldHandle = (Struct_1410527f0_v44*)(*(char*(__fastcall**)(Node1402fa190_1410527f0*))(nodeObj->vftable)->unk138)(nodeObj);
+                ahkpWorld* worldHandle = (ahkpWorld*)(*(char*(__fastcall**)(Node1402fa190_1410527f0*))(nodeObj->vftable)->unk138)(nodeObj);
                 Opaque_1410527f0_v45* worldObj = (Opaque_1410527f0_v45*)(worldHandle ? (char*)worldHandle->userData : nullptr);
 
                 for (unsigned int i = 0; i < arr.size; ++i) {
@@ -577,9 +564,9 @@ hkpTriangleShape* bhkUtilFunctions::GetChildShape(hkpShape* node /* src: GUESS (
     for (; depth != 0xFFFFFFFFu; --depth) {
         if (depth < minDepth || !curNode)
             break;
-        Struct_141051b70_childNode* childNode = (Struct_141051b70_childNode*)*(char**)&((bhkRefObject*)curNode)->referencedObject;  // src: GUESS (medium)
+        hkpMoppCachedShapeMediator* childNode = (hkpMoppCachedShapeMediator*)*(char**)&((bhkRefObject*)curNode)->referencedObject;  // src: GUESS (medium)
         if (childNode)
-            found = (hkpShape*)((long long (*)(void*, unsigned int, void*))(*(const hkpShapeContainer_vtbl**)&childNode->shapeContainer)->getChildShape)(&childNode->shapeContainer, indices[depth], ctx);
+            found = (hkpShape*)((long long (*)(void*, unsigned int, void*))(*(const hkpShapeContainer_vtbl**)&childNode->shapeContainer)->getChildShape)((Struct_141051b70_unk20 **)&childNode->shapeContainer, indices[depth], ctx);
         else
             found = 0;
         curNode = 0;

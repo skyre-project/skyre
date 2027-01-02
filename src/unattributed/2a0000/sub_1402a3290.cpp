@@ -3,16 +3,8 @@
 // +0x10 sentinel, +0x20 bucket array (stride 0x18). Entry: +0 u32 key, +8 refcounted value, +0x10 chain next.
 // Result pair written to out[0]=next position, out[1]=end; returns out.
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1402a3290_newValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a3290_newValue {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402a3290_newValue) == 0xC, "Struct_1402a3290_newValue layout");
-}
 
 namespace {
 // Struct_1402a3290_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -117,7 +109,7 @@ extern "C" char** sub_1402a3290(clib::BSTScatterTableBody* table /* src: GUESS (
                 // Compact: copy the following entry over the current one and swap in its value.
                 *(unsigned int*)cur = next->key;
                 char* oldValue = cur->mappedRef;  // src: GUESS (medium)
-                Struct_1402a3290_newValue* newValue = (Struct_1402a3290_newValue*)next->mappedRef;  // src: GUESS (medium)
+                CountedObject* newValue = (CountedObject*)next->mappedRef;  // src: GUESS (medium)
                 if (oldValue != (char*)newValue) {
                     if (newValue)
                         _InterlockedIncrement((volatile long*)&newValue->refCount);

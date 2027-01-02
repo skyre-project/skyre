@@ -2,6 +2,7 @@
 // Layout: types/BeamProjectile.h
 #include "shared_names.h"
 #include "types/NiRefObject.h"
+#include "types/BSHandleRefObject.h"
 #include "types/Actor.h"
 #include "types/Struct_1408002d0.h"
 #include "types/Projectile.h"
@@ -29,16 +30,6 @@ struct Struct_1407dfe20_src {
     unsigned char useDesiredTarget;  // A2  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407dfe20_src) == 0xA3, "Struct_1407dfe20_src layout");
-}
-
-namespace {
-// Struct_1407e0630_shooterRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407e0630_shooterRef {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407e0630_shooterRef) == 0x2C, "Struct_1407e0630_shooterRef layout");
 }
 
 namespace {
@@ -448,7 +439,7 @@ void BeamProjectile::Handle3DLoaded() {
 unsigned int BeamProjectile::ShouldUseDesiredTarget_1407e0630() {
     SKD_FN(1407e0630);
     unsigned shooterHandle = this->shooter;  // src: GUESS (high)
-    Struct_1407e0630_shooterRef* shooterRef = 0;  // src: GUESS (medium)
+    TESObjectREFR* shooterRef = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&shooterHandle, (char**)&shooterRef);
     bool isPlayerShooter = shooterRef && (void*)shooterRef == ((void*)TESObjectREFR_pPlayerRefr);  // src: GUESS (medium)
     unsigned char result = (this->flags & 0x20000000) != 0;  // src: GUESS (medium)
@@ -462,9 +453,9 @@ unsigned int BeamProjectile::ShouldUseDesiredTarget_1407e0630() {
         }
     }
     if (shooterRef) {
-        char* handleRefBase = (char*)&shooterRef->handleRefObject;  // src: GUESS (low)
+        char* handleRefBase = (char*)&static_cast<BSHandleRefObject&>(*shooterRef);  // src: GUESS (low)
         // Drop the handle's reference; free through the object's vtable when the count reaches zero.
-        if (((_InterlockedExchangeAdd((volatile long*)&shooterRef->refCount, -1) - 1) & 0x3FF) == 0)
+        if (((_InterlockedExchangeAdd((volatile long*)&shooterRef->_refCount, -1) - 1) & 0x3FF) == 0)
             ((NiRefObject*)handleRefBase)->DeleteThis();
     }
     return (unsigned int)(unsigned char)(result);

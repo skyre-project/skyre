@@ -26,15 +26,6 @@ static_assert(sizeof(Struct_1414c1fe0_data_el) == 0x10, "Struct_1414c1fe0_data_e
 }
 
 namespace {
-// Struct_1414c1fe0_first: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414c1fe0_first {
-    unsigned char _pad_0[0x80];
-    unsigned int stackID;  // 80  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414c1fe0_first) == 0x84, "Struct_1414c1fe0_first layout");
-}
-
-namespace {
 // Struct_1414c1fe0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c1fe0_cur {
     unsigned int stackID;  // 00  src: GUESS (medium)
@@ -267,7 +258,7 @@ extern "C" bool sub_1414c1fe0(BSScript__Internal__VirtualMachine* vm /* src: GUE
             vm->PostErrorToLogger_3("Failed to read suspended stack from save game", 2);
             *outValid = false;
             if (entry.first) {
-                unsigned stackId = ((Struct_1414c1fe0_first*)entry.first)->stackID;
+                unsigned stackId = ((BSScript__Stack*)entry.first)->stackID;
                 IAllocatorFunctor func;
                 func.vtbl = vtbl_1417efb40;
                 func.alloc = &failedIds;

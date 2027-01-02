@@ -4,6 +4,8 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiIntegerExtraData.h"
+#include "types/BSFixedString.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "types/IMovementQueryPathFollowing.h"
 #include "types/IMovementControllerRegisterInterface.h"
@@ -123,31 +125,12 @@ extern "C" char* DoorTeleportData_GetTeleportRotation(char* a);  // 140191890
 extern "C" long long GetLinkedTeleportData(unsigned* pid);  // 140304bd0
 extern "C" char DAT_14331c458[];
 namespace {
-// Struct_1403011f0_heldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403011f0_heldObj {
-    unsigned char _pad_0[0x20];
-    unsigned char refObjectBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403011f0_heldObj) == 0x2C, "Struct_1403011f0_heldObj layout");
-}
-namespace {
 // Struct_1403011f0_holderSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403011f0_holderSub {
     unsigned char _pad_0[0x6E0];
     unsigned char lockEventSource[0x8];  // 6E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403011f0_holderSub) == 0x6E8, "Struct_1403011f0_holderSub layout");
-}
-namespace {
-// Struct_1403011f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403011f0_obj {
-    unsigned char _pad_0[0x20];
-    char* refObjectBase;                        // 20  src: GUESS (medium)
-    unsigned char refCount[0x48];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char extraList[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403011f0_obj) == 0x78, "Struct_1403011f0_obj layout");
 }
 extern "C" void* ExtraDataList_GetLock(void* self);  // 140164480
 extern "C" void ExtraDataList_RemoveLockPtr(char* a);  // 14016e7d0
@@ -296,14 +279,6 @@ struct TmpStr {
 }
 extern "C" float ExtraDataList_GetActivateChildrenTimer(void* p);  // 140169100
 namespace {
-// Struct_140302d50_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140302d50_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140302d50_unk20) == 0x10, "Struct_140302d50_unk20 layout");
-}
-namespace {
 // Struct_140302d50_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140302d50_entry {
     unsigned char _pad_0[0x4];
@@ -311,28 +286,10 @@ struct Struct_140302d50_entry {
 };
 static_assert(sizeof(Struct_140302d50_entry) == 0x8, "Struct_140302d50_entry layout");
 }
-namespace {
-// Struct_140302d50_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140302d50_outRef {
-    unsigned char _pad_0[0x20];
-    Struct_140302d50_unk20* handleRefBase;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140302d50_outRef) == 0x30, "Struct_140302d50_outRef layout");
-}
 extern "C" char DAT_143275608[];
 extern "C" void TESObjectREFR_ActivateRef(char* a, char* b, int c, int d, int e, bool f);  // 1402f11b0
 extern "C" void ExtraDataList_SetActivateChildrenTimer(char* list, float f);  // 1401690d0
 extern "C" void ExtraDataList_GetEnableStateParent(void* p, void* q);  // 140165560
-namespace {
-// Struct_140303590_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140303590_ret {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRef[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140303590_ret) == 0x2C, "Struct_140303590_ret layout");
-}
 struct Obj;
 struct RefrPtr;
 extern "C" void ExtraDataList_GetAttachRef(char* list, RefrPtr* out);  // 140165bb0
@@ -351,8 +308,6 @@ static_assert(sizeof(Struct_1403037b0_v2) == 0x10, "Struct_1403037b0_v2 layout")
 namespace {
 struct Struct_1403037b0_v3;
 }
-// Opaque_1403037b0_v4: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403037b0_v4;
 namespace {
 // Struct_1403037b0_v3_1403037b0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403037b0_v3_1403037b0 {
@@ -435,14 +390,6 @@ struct Vec3Pad {
     float x, y, z, pad;
     unsigned long long w;
 };
-}
-namespace {
-// Struct_1405532c0_lockOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405532c0_lockOwner {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405532c0_lockOwner) == 0x8, "Struct_1405532c0_lockOwner layout");
 }
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned char BSAnimationGraphManager_RevertManager(BSAnimationGraphManager* self);  // 140bc14e0
@@ -885,11 +832,11 @@ char TESObjectREFR::RemoveLock() {
     unsigned handleOut;  // src: GUESS (low) out-param of sub_1402f60c0
     unsigned handleValue;  // src: GUESS (medium) formID-like value read from result
     char* heldRef;  // src: GUESS (medium) ref obtained from sub_14017ed00
-    Struct_1403011f0_heldObj* heldObj;  // src: GUESS (medium) ref obtained from sub_14017ed00
+    TESObjectREFR* heldObj;  // src: GUESS (medium) ref obtained from sub_14017ed00
     unsigned* handle;  // src: GUESS (medium) handle returned by sub_1402f60c0
     ScriptEventSourceHolder* holder;  // src: GUESS (low) singleton returned by sub_1401da8f0
     long long result;  // src: GUESS (low) return value accumulator
-    Struct_1403011f0_obj* obj;  // src: GUESS (medium) ref held across the second branch
+    TESObjectREFR* obj;  // src: GUESS (medium) ref held across the second branch
     Struct_1403011f0_holderSub* holderSub;  // src: GUESS (low) holder + 0x6e0 subobject base
     char* subobj;  // src: GUESS (low) obj + 0x20 subobject
     unsigned unusedMask = 0xffffffffu;  // src: GUESS (low) unused initialiser, kept for code layout
@@ -905,8 +852,8 @@ char TESObjectREFR::RemoveLock() {
         holder = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();
         ScriptEventSourceHolder_SendLockChangedEvent((char*)holder, (char**)&heldObj);
         if (heldObj) {
-            subobj = (char*)&heldObj->refObjectBase;
-            if ((_InterlockedDecrement((volatile long*)&heldObj->refCount) & 0x3ff) == 0)
+            subobj = (char*)&static_cast<BSHandleRefObject&>(*heldObj);
+            if ((_InterlockedDecrement((volatile long*)&heldObj->_refCount) & 0x3ff) == 0)
                 ((NiRefObject*)subobj)->DeleteThis();
         }
     }
@@ -915,13 +862,13 @@ char TESObjectREFR::RemoveLock() {
         handleValue = *(unsigned*)result;
         heldRef = 0;
         result = ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&handleValue, &heldRef);
-        obj = (Struct_1403011f0_obj*)heldRef;
+        obj = (TESObjectREFR*)heldRef;
         if (obj) {
             ExtraDataList_RemoveLockPtr((char*)&obj->extraList);
             (*(void (**)(void*, int))(*(char**)obj + 0x50))(obj, 0x1000);
             holderSub = (Struct_1403011f0_holderSub*)ScriptEventSourceHolder::GetSingleton();
-            _InterlockedIncrement((volatile long*)&obj->refCount);
-            obj = (Struct_1403011f0_obj*)heldRef;
+            _InterlockedIncrement((volatile long*)&obj->_refCount);
+            obj = (TESObjectREFR*)heldRef;
             ptrSlots[0] = heldRef;
             BSTEventSource_Notify_fb290((char*)&holderSub->lockEventSource, ptrSlots);
             result = (long long)ptrSlots[0];
@@ -930,11 +877,11 @@ char TESObjectREFR::RemoveLock() {
                 result = (long long)(short)_InterlockedDecrement((volatile long*)(ptrSlots[0] + 0x28));
                 if ((result & 0x3ff) == 0)
                     result = (*(long long (**)(void*))(*(char**)subobj + 8))(subobj);
-                obj = (Struct_1403011f0_obj*)heldRef;
+                obj = (TESObjectREFR*)heldRef;
             }
         }
-        if (obj && (_InterlockedDecrement((volatile long*)&obj->refCount) & 0x3ff) == 0)
-            result = ((long long (*)(void*))(*(const NiRefObject_vtbl**)&obj->refObjectBase)->DeleteThis)(&obj->refObjectBase);
+        if (obj && (_InterlockedDecrement((volatile long*)&obj->_refCount) & 0x3ff) == 0)
+            result = ((long long (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*obj))->DeleteThis)((char **)&static_cast<BSHandleRefObject&>(*obj));
     }
     return result;
 }
@@ -1389,12 +1336,12 @@ long long TESObjectREFR::UpdateChildActivates() {
             if (entryTime > limit) {
                 hasFutureEntry = true;
             } else {
-                Struct_140302d50_outRef* outRef = 0;  // src: GUESS (medium) out-param of sub_14017ebe0
+                TESObjectREFR* outRef = 0;  // src: GUESS (medium) out-param of sub_14017ebe0
                 BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)entry, (char**)&outRef);
-                Struct_140302d50_outRef* ref = outRef;  // src: GUESS (medium)
+                TESObjectREFR* ref = outRef;  // src: GUESS (medium)
                 if (outRef) TESObjectREFR_ActivateRef((char*)outRef, (char*)this, 0, 0, 1, 0);
-                if (ref && ((_InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) - 1) & 0x3FF) == 0)
-                    ((NiRefObject*)&ref->handleRefBase)->DeleteThis();
+                if (ref && ((_InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) - 1) & 0x3FF) == 0)
+                    ((NiRefObject*)&static_cast<BSHandleRefObject&>(*ref))->DeleteThis();
                 cursor = (LinkedRefListNode*)*nextLink;
             }
         }
@@ -1424,7 +1371,7 @@ long long TESObjectREFR::AttachToParentRef3D() {
     long long parentNode = 0;  // src: GUESS (medium)
     long long refHandle = 0;  // src: GUESS (medium)
     ExtraDataList_GetAttachRef((char*)&this->extraList, (RefrPtr*)&refHandle);
-    Struct_140303590_ret* ret = (Struct_140303590_ret*)refHandle;  // src: GUESS (low)
+    TESObjectREFR* ret = (TESObjectREFR*)refHandle;  // src: GUESS (low)
     if (ret) {
         if (((TESObjectREFR*)refHandle)->Get3D2() &&
             this->Get3D2()) {
@@ -1439,12 +1386,12 @@ long long TESObjectREFR::AttachToParentRef3D() {
             NiAVObject* avObj = this->Get3D2();  // src: GUESS (low)
             sub_1403044d0(parentNode, this, avObj);
         }
-        ret = (Struct_140303590_ret*)refHandle;
+        ret = (TESObjectREFR*)refHandle;
     }
     if (ret) {
-        NiRefObject* handleBase = (NiRefObject*)&ret->handleRef;  // src: GUESS (medium)
+        NiRefObject* handleBase = (NiRefObject*)&static_cast<BSHandleRefObject&>(*ret);  // src: GUESS (medium)
         // drop the handle reference taken above; destroy the handle when the count hits zero
-        ret = (Struct_140303590_ret*)((unsigned int)_InterlockedExchangeAdd((volatile long*)&ret->refCount, -1) - 1);
+        ret = (TESObjectREFR*)((unsigned int)_InterlockedExchangeAdd((volatile long*)&ret->_refCount, -1) - 1);
         if (((long long)ret & 0x3FF) == 0)
             return ((long long (*)(void*))(*(const NiRefObject_vtbl**)handleBase)->DeleteThis)(handleBase);
     }
@@ -1460,7 +1407,7 @@ int TESObjectREFR::AttachAllChildRef3D() {
     Struct_1403037b0_v3_1403037b0* childCursor = (Struct_1403037b0_v3_1403037b0*)childList;
     if (childList && (childList->next || childList->handle)) {
         char* slot[1];
-        Opaque_1403037b0_v4* attachName = (Opaque_1403037b0_v4*)BSFixedString_ctor_b0f90(slot, (const char*)(*(void**)&sRefAttachNodeName));
+        BSFixedString* attachName = (BSFixedString*)BSFixedString_ctor_b0f90(slot, (const char*)(*(void**)&sRefAttachNodeName));
         NiAVObject* obj = this->Get3D2();
         NiNode* attachPoint = (NiNode*)((unsigned long long (*)(Obj* obj, void* key, bool fallback))BSUtilities_GetObjectByName)((Obj*)obj, attachName, true);  // src: GUESS (confidence: low) (read off the code: attachPoint -> NiNode)
         BSFixedString_Release((clib::BSFixedString*)slot);
@@ -1539,7 +1486,7 @@ unsigned char TESObjectREFR::CheckChildrenLoaded() {
             BSAnimationGraphManager* obj = heldObj;  // src: GUESS (medium)
             {
                 AutoMemContext tag(MC_HAVOK_BEHAVIOR);
-                Struct_1405532c0_lockOwner* lockGuard;  // src: GUESS (low)
+                clib::BSSpinLock* lockGuard;  // src: GUESS (low)
                 BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)&obj->updateLock);
                 for (unsigned int i = 0; i < obj->graphs.size; ++i) {  // src: GUESS (medium)
                     char* child = (char*)&obj->graphs.data;  // src: GUESS (medium)
@@ -1547,12 +1494,12 @@ unsigned char TESObjectREFR::CheckChildrenLoaded() {
                         child = (char*)obj->graphs.data;
                     allChildrenOk = this->LoadPartial((TESFile*)(child + (size_t)i * 8)) && allChildrenOk;
                 }
-                Struct_1405532c0_lockOwner* lockOwner = lockGuard;  // src: GUESS (medium)
+                clib::BSSpinLock* lockOwner = lockGuard;  // src: GUESS (medium)
                 if (lockOwner) {
                     _mm_lfence();
-                    if (lockOwner->ownerThread == GetCurrentThreadId()) {
+                    if (lockOwner->owningThread == GetCurrentThreadId()) {
                         if (lockOwner->lockCount == 1) {
-                            lockOwner->ownerThread = 0;
+                            lockOwner->owningThread = 0;
                             _mm_mfence();
                             _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
                         } else {

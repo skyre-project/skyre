@@ -1,6 +1,8 @@
 // BSLookAtModifierUtils: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLookAtModifierUtils.h
 #include "types/BSLookAtModifierUtils.h"
+#include "types/hkbCharacter.h"
+#include "types/hkMonitorStream.h"
 #include "types/BSLookAtModifierBoneData.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/HavokError.h"
@@ -15,14 +17,6 @@
 #include <math.h>
 #include "global_names.h"  // global names
 #include "types/Struct_BSLookAtModifier_bonesData_el.h"
-
-namespace {
-// Struct_140bbeab0_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140bbeab0_unk00 {
-    unsigned char _pad_0[0x80];
-    void* eventQueue;  // 80  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140bbeab0_base1: the fields this code uses; src: SHAPE (4 accesses, class not known)
@@ -179,16 +173,6 @@ struct Struct_140bbeab0_posePtr {
 static_assert(sizeof(Struct_140bbeab0_posePtr) == 0x8, "Struct_140bbeab0_posePtr layout");
 }
 namespace {
-// Struct_140bbeab0_tls0: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bbeab0_tls0 {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long writeEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bbeab0_tls0) == 0x20, "Struct_140bbeab0_tls0 layout");
-}
-namespace {
 // Struct_140bbeab0_rb: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bbeab0_rb {
     Struct_140bbeab0_dst* entries;        // 00  src: GUESS (medium)
@@ -258,12 +242,12 @@ extern "C" char str_141a050c0[];
 // static
 void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* src: GUESS (medium) */, hkaPose* pose /* src: GUESS (medium) */, hkbGeneratorOutput__Tracks** outputHandle /* src: GUESS (medium) */, Struct_140bbeab0* context /* src: GUESS (medium) */) {
     SKD_FN(140bbeab0);
-    Struct_140bbeab0_tls0* tls0 = (Struct_140bbeab0_tls0*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bbeab0_cur0* cur0 = (Struct_140bbeab0_cur0*)tls0->writeCursor;
-    if ((uint64_t)cur0 < tls0->writeEnd) {
+    hkMonitorStream* tls0 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140bbeab0_cur0* cur0 = (Struct_140bbeab0_cur0*)tls0->end;
+    if ((uint64_t)cur0 < ((unsigned long long)tls0->capacityMinusPadding)) {
         *(char**)cur0 = str_TtBSLookAtModifier;
         cur0->timestamp = __rdtsc();
-        tls0->writeCursor = (uint64_t)cur0 + 0x10;
+        tls0->end = (char *)((uint64_t)cur0 + 0x10);
     }
 
     hkbGeneratorOutput__Tracks* generatorOutput = *outputHandle;
@@ -275,13 +259,13 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
     int count1 = lookAtModifier->bonesSize;
     Struct_140bbeab0_lastElem* lastElem = (Struct_140bbeab0_lastElem*)&((Struct_BSLookAtModifier_bonesData_el*)lookAtModifier->bonesData)[((int64_t)(count1 - 1))];
     if ((int16_t)lastElem->boneIndex < numBones) {
-        Struct_140bbeab0_tls0* tls1 = (Struct_140bbeab0_tls0*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140bbeab0_cur1* cur1 = (Struct_140bbeab0_cur1*)tls1->writeCursor;
-        if ((uint64_t)cur1 < tls1->writeEnd) {
+        hkMonitorStream* tls1 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+        Struct_140bbeab0_cur1* cur1 = (Struct_140bbeab0_cur1*)tls1->end;
+        if ((uint64_t)cur1 < ((unsigned long long)tls1->capacityMinusPadding)) {
             *(char**)cur1 = str_LtDoModification;
             cur1->stageName = str_StDetermineLookatTarget;
             cur1->timestamp = __rdtsc();
-            tls1->writeCursor = (uint64_t)cur1 + 0x18;
+            tls1->end = (char *)((uint64_t)cur1 + 0x18);
         }
 
         __m128 zero = _mm_setzero_ps();
@@ -375,7 +359,7 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
                     if (context) {
                         Struct_140bbeab0_rb* rb = (Struct_140bbeab0_rb*)context->unk18;
                         if (!rb) {
-                            rb = (Struct_140bbeab0_rb*)*(uint64_t**)&((Struct_140bbeab0_unk00*)context->unk00)->eventQueue;
+                            rb = (Struct_140bbeab0_rb*)*(uint64_t**)&((hkbCharacter*)context->unk00)->eventQueue;
                         }
                         Struct_140bbeab0_mapPtr* mapPtr = rb->mapPtr;
                         int64_t evId = (int)lookAtModifier->targetOutOfLimitEventId;
@@ -499,12 +483,12 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
             lookAtModifier->targetOutsideLimits = 0;
         }
 
-        Struct_140bbeab0_tls0* tls2 = (Struct_140bbeab0_tls0*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140bbeab0_cur2* cur2 = (Struct_140bbeab0_cur2*)tls2->writeCursor;
-        if ((uint64_t)cur2 < tls2->writeEnd) {
+        hkMonitorStream* tls2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+        Struct_140bbeab0_cur2* cur2 = (Struct_140bbeab0_cur2*)tls2->end;
+        if ((uint64_t)cur2 < ((unsigned long long)tls2->capacityMinusPadding)) {
             *(char**)cur2 = str_StApplyLookat;
             cur2->timestamp = __rdtsc();
-            tls2->writeCursor = (uint64_t)cur2 + 0x10;
+            tls2->end = (char *)((uint64_t)cur2 + 0x10);
         }
 
         int bonesCount = lookAtModifier->bonesSize;
@@ -569,12 +553,12 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
             } while (idx2 < lookAtModifier->eyeBonesSize);
         }
 
-        Struct_140bbeab0_tls0* tls3 = (Struct_140bbeab0_tls0*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140bbeab0_cur3* cur3 = (Struct_140bbeab0_cur3*)tls3->writeCursor;
-        if ((uint64_t)cur3 < tls3->writeEnd) {
+        hkMonitorStream* tls3 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+        Struct_140bbeab0_cur3* cur3 = (Struct_140bbeab0_cur3*)tls3->end;
+        if ((uint64_t)cur3 < ((unsigned long long)tls3->capacityMinusPadding)) {
             *(char**)cur3 = str_StCopyPose;
             cur3->timestamp = __rdtsc();
-            tls3->writeCursor = (uint64_t)cur3 + 0x10;
+            tls3->end = (char *)((uint64_t)cur3 + 0x10);
         }
 
         Struct_140bbeab0_posePtr* posePtr = (Struct_140bbeab0_posePtr*)hkaPose_getSyncedPoseLocalSpace(pose);
@@ -589,12 +573,12 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
             __stosd((unsigned long*)maskPtr, 0xFFFFFFFFu, dwords);
         }
 
-        Struct_140bbeab0_tls0* tls4 = (Struct_140bbeab0_tls0*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140bbeab0_cur4* cur4 = (Struct_140bbeab0_cur4*)tls4->writeCursor;
-        if ((uint64_t)cur4 < tls4->writeEnd) {
+        hkMonitorStream* tls4 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+        Struct_140bbeab0_cur4* cur4 = (Struct_140bbeab0_cur4*)tls4->end;
+        if ((uint64_t)cur4 < ((unsigned long long)tls4->capacityMinusPadding)) {
             *(char**)cur4 = str_lt;
             cur4->timestamp = __rdtsc();
-            tls4->writeCursor = (uint64_t)cur4 + 0x10;
+            tls4->end = (char *)((uint64_t)cur4 + 0x10);
         }
 
         if ((int32_t)flags >= 0) {
@@ -602,11 +586,11 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
         }
     }
 
-    Struct_140bbeab0_tls0* tls5 = (Struct_140bbeab0_tls0*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bbeab0_cur5* cur5 = (Struct_140bbeab0_cur5*)tls5->writeCursor;
-    if ((uint64_t)cur5 < tls5->writeEnd) {
+    hkMonitorStream* tls5 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140bbeab0_cur5* cur5 = (Struct_140bbeab0_cur5*)tls5->end;
+    if ((uint64_t)cur5 < ((unsigned long long)tls5->capacityMinusPadding)) {
         *(char**)cur5 = str_Et;
         cur5->timestamp = __rdtsc();
-        tls5->writeCursor = (uint64_t)cur5 + 0x10;
+        tls5->end = (char *)((uint64_t)cur5 + 0x10);
     }
 }

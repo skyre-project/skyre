@@ -12,15 +12,6 @@ struct Struct_140e64fe0_a0_el {
 };
 }
 
-namespace {
-// Struct_140e64fe0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e64fe0_a1 {
-    unsigned char _pad_0[0x80];
-    unsigned char subShapes[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e64fe0_a1) == 0x88, "Struct_140e64fe0_a1 layout");
-}
-
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GArrayDataBase_GFxCachedStroke_Reserve(void** self, void* pheapAddr, unsigned long long newCapacity);  // 140e67b90
 extern "C" void GArrayDataBase_GFxMeshSet_MeshSubShape_Reserve_67c30(void** container, void* a2, unsigned long long a3);  // 140e67c30
@@ -75,7 +66,7 @@ extern "C" unsigned int sub_140e64fe0(GFxMeshSet* meshSet /* src: GUESS (medium)
     arr->size = newSize;
     GFxTexture9Grid_ctor((char*)&((Struct_140e64fe0_a0_el*)base)[newSize], other);
 
-    ArrayHeader* arr2 = (ArrayHeader*)((Struct_140e64fe0_a1*)meshSet)->subShapes;
+    ArrayHeader* arr2 = (ArrayHeader*)&meshSet->Shapes;
     uint64_t oldSize2 = arr2->size;
     uint64_t cap2 = arr2->capacity;
     uint64_t newSize2 = oldSize2 + 1;

@@ -1,6 +1,9 @@
 // name: GFxASCharacter::SetMember  // src: SCALEFORM_SDK (slot of a matched vtable 0.586, 15 matched callees agree; declared bool GFxASCharacter::SetMember(GASEnvironment *,GASString const &,GASValue const &,GASPropFlags const &))
 // sub_140d37740: GFx::AS2 display object standard member setter
 #include "types/GASValue.h"
+#include "types/GFxASCharacter__GeomDataType.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASObject.h"
 #include "types/GASStringNode.h"
 #include "types/GASString.h"
 #include "types/GASPropFlags.h"
@@ -20,24 +23,6 @@ struct Struct_GASEnvironment_StringContext_pContext {
     unsigned char _pad_0[0x280];
     long long unk280;  // 280
 };
-}
-
-namespace {
-// Struct_140d37740_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d37740_unkF0 {
-    unsigned char _pad_0[0x558];
-    unsigned char gfxExtensions;  // 558  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d37740_unkF0) == 0x559, "Struct_140d37740_unkF0 layout");
-}
-
-namespace {
-// Struct_140d37740_r0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d37740_r0 {
-    unsigned char _pad_0[0xF0];
-    long long globalContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d37740_r0) == 0xF8, "Struct_140d37740_r0 layout");
 }
 
 namespace {
@@ -97,34 +82,6 @@ static_assert(sizeof(Struct_140d37740_obj) == 0x80, "Struct_140d37740_obj layout
 }
 
 namespace {
-// Struct_140d37740_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d37740_target {
-    unsigned char _pad_0[0x8];
-    long long lowercaseName;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d37740_target) == 0x10, "Struct_140d37740_target layout");
-}
-
-namespace {
-// Struct_140d37740_ext: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d37740_ext {
-    unsigned char _pad_0[0x20];
-    long long objectInterface;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d37740_ext) == 0x28, "Struct_140d37740_ext layout");
-}
-
-namespace {
-// Struct_140d37740_p40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d37740_p40 {
-    unsigned char _pad_0[0x48];
-    double xRotation;                       // 48  src: GUESS (medium)
-    double yRotation;                       // 50  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d37740_p40) == 0x58, "Struct_140d37740_p40 layout");
-}
-
-namespace {
 // Struct_140d37740_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d37740_parent {
     unsigned char _pad_0[0xE8];
@@ -162,16 +119,6 @@ struct Struct_140d37740_cur {
     unsigned char _pad_EC[0x4];
 };
 static_assert(sizeof(Struct_140d37740_cur) == 0xF0, "Struct_140d37740_cur layout");
-}
-
-namespace {
-// Struct_140d37740_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d37740_v11 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;                 // 10  src: GUESS (medium)
-    unsigned int hashFlags;                 // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d37740_v11) == 0x18, "Struct_140d37740_v11 layout");
 }
 
 namespace {
@@ -231,13 +178,13 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
         if (!(uint32_t)GASString_GetLength((long long*)nameStr) || (uint32_t)GASString_GetCharAt((char***)nameStr, 0) != 0x5F)
             goto LABEL_84;
         GASString_ToLower((long long*)nameStr, (void**)&lowerRaw);
-        Struct_140d37740_v11* lowerNode = (Struct_140d37740_v11*)lowerRaw;
-        if ((lowerNode->hashFlags & 0x10000000) == 0) {
-            if (--lowerNode->refCount == 0)
+        GASStringNode* lowerNode = (GASStringNode*)lowerRaw;
+        if ((lowerNode->HashFlags & 0x10000000) == 0) {
+            if (--lowerNode->RefCount == 0)
                 GASStringNode_ReleaseNode((Obj*)lowerNode);
             goto LABEL_84;
         }
-        if (--lowerNode->refCount == 0)
+        if (--lowerNode->RefCount == 0)
             GASStringNode_ReleaseNode((Obj*)lowerNode);
     }
 
@@ -249,8 +196,8 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
 
         switch (memberId) {
         case 'W': {
-            Struct_140d37740_r0* r0 = (Struct_140d37740_r0*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
-            if (((Struct_140d37740_unkF0*)r0->globalContext)->gfxExtensions == 1) {
+            GASEnvironment* r0 = (GASEnvironment*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
+            if (r0->StringContext_pContext->GFxExtensions[0] == 1) {
                 long long env = (*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
                 bool b = GASValue_ToBool((char*)newValue, env);
                 uint16_t flags = *((uint16_t*)character - 1);
@@ -271,8 +218,8 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
             break;
         }
         case 'X': {
-            Struct_140d37740_r0* r0 = (Struct_140d37740_r0*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
-            if (((Struct_140d37740_unkF0*)r0->globalContext)->gfxExtensions == 1) {
+            GASEnvironment* r0 = (GASEnvironment*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
+            if (r0->StringContext_pContext->GFxExtensions[0] == 1) {
                 long long env = (*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
                 bool b = GASValue_ToBool((char*)newValue, env);
                 uint32_t f50 = *(uint32_t*)&character->unk50;
@@ -320,8 +267,8 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
             break;
         }
         case 'Y': {
-            Struct_140d37740_r0* r0 = (Struct_140d37740_r0*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
-            if (((Struct_140d37740_unkF0*)r0->globalContext)->gfxExtensions == 1 && newValue->T && (char)newValue->T != 0xA) {
+            GASEnvironment* r0 = (GASEnvironment*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
+            if (r0->StringContext_pContext->GFxExtensions[0] == 1 && newValue->T && (char)newValue->T != 0xA) {
                 long long env = (*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
                 uint16_t idx = GASValue_ToUInt32((char*)newValue, env);
                 ((Struct_140d37740_a1*)character)->unk56 = idx;
@@ -330,8 +277,8 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
             break;
         }
         case 'l': {
-            Struct_140d37740_r0* r0 = (Struct_140d37740_r0*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
-            if (((Struct_140d37740_unkF0*)r0->globalContext)->gfxExtensions == 1) {
+            GASEnvironment* r0 = (GASEnvironment*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
+            if (r0->StringContext_pContext->GFxExtensions[0] == 1) {
                 long long env = (*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
                 double val = GASValue_ToNumber((Val*)newValue, (GASEnvironment*)env);
                 if (newValue->T && (char)newValue->T != 0xA && !Scaleform_GFx_NumberUtil_IsNaN(val)) {
@@ -345,8 +292,8 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
             break;
         }
         case 'm': {
-            Struct_140d37740_r0* r0 = (Struct_140d37740_r0*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
-            if (((Struct_140d37740_unkF0*)r0->globalContext)->gfxExtensions == 1) {
+            GASEnvironment* r0 = (GASEnvironment*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
+            if (r0->StringContext_pContext->GFxExtensions[0] == 1) {
                 long long env = (*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
                 double val = GASValue_ToNumber((Val*)newValue, (GASEnvironment*)env);
                 if (newValue->T && (char)newValue->T != 0xA && !Scaleform_GFx_NumberUtil_IsNaN(val)) {
@@ -361,8 +308,8 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
         }
         case 'n':
         case 'o': {
-            Struct_140d37740_r0* r0 = (Struct_140d37740_r0*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
-            if (((Struct_140d37740_unkF0*)r0->globalContext)->gfxExtensions == 1) {
+            GASEnvironment* r0 = (GASEnvironment*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
+            if (r0->StringContext_pContext->GFxExtensions[0] == 1) {
                 long long env = (*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
                 double val = GASValue_ToNumber((Val*)newValue, (GASEnvironment*)env);
                 if (newValue->T && (char)newValue->T != 0xA && !Scaleform_GFx_NumberUtil_IsNaN(val)) {
@@ -372,19 +319,19 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
                         rem += -360.0;
                     else if (-180.0 > rem)
                         rem += 360.0;
-                    Struct_140d37740_p40* geomData = (Struct_140d37740_p40*)character->unk40;
+                    GFxASCharacter__GeomDataType* geomData = (GFxASCharacter__GeomDataType*)character->unk40;
                     if (memberId == 'n')
-                        geomData->xRotation = rem;
+                        (*(double*)&geomData->XRotation) = rem;
                     else
-                        geomData->yRotation = rem;
+                        (*(double*)&geomData->YRotation) = rem;
                     GFxValue_UpdateTransform(disp);
                 }
             }
             break;
         }
         case 'p': {
-            Struct_140d37740_r0* r0 = (Struct_140d37740_r0*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
-            if (((Struct_140d37740_unkF0*)r0->globalContext)->gfxExtensions == 1) {
+            GASEnvironment* r0 = (GASEnvironment*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
+            if (r0->StringContext_pContext->GFxExtensions[0] == 1) {
                 Struct_140d37740_obj* obj = (Struct_140d37740_obj*)GASValue_ToObject((char*)newValue, (long long*)environment);
                 if (obj) {
                     if ((*(int(__fastcall**)(char*))(obj->objectInterface + 0x10))((char*)&obj->objectInterface) == 7) {
@@ -438,8 +385,8 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
             break;
         }
         case 'q': {
-            Struct_140d37740_r0* r0 = (Struct_140d37740_r0*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
-            if (((Struct_140d37740_unkF0*)r0->globalContext)->gfxExtensions == 1) {
+            GASEnvironment* r0 = (GASEnvironment*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
+            if (r0->StringContext_pContext->GFxExtensions[0] == 1) {
                 long long env = (*(long long(__fastcall**)(void*))(*(char**)disp + 0xE0))(disp);
                 double val = GASValue_ToNumber((Val*)newValue, (GASEnvironment*)env);
                 if (newValue->T && (char)newValue->T != 0xA && !Scaleform_GFx_NumberUtil_IsNaN(val)) {
@@ -463,8 +410,8 @@ LABEL_84:
             GASString_ResolveLowercase_Impl((u64*)s);
             s = nameStr->pNode;
         }
-        Struct_140d37740_target* target = (Struct_140d37740_target*)((Struct_GASEnvironment_StringContext_pContext*)(*(int64_t*)&environment->StringContext_pContext))->unk280;
-        match = (target->lowercaseName == (long long)s->pLower);
+        GASStringNode* target = (GASStringNode*)((Struct_GASEnvironment_StringContext_pContext*)(*(int64_t*)&environment->StringContext_pContext))->unk280;
+        match = ((long long)target->pLower == (long long)s->pLower);
     } else {
         long long target = ((Struct_GASEnvironment_StringContext_pContext*)(*(int64_t*)&environment->StringContext_pContext))->unk280;
         match = ((long long)nameStr->pNode == target);
@@ -476,10 +423,10 @@ LABEL_84:
     }
 
     long long* disp = (long long*)((char*)character - 0x98);
-    Struct_140d37740_ext* ext = (Struct_140d37740_ext*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0x208))(disp);
+    GASObject* ext = (GASObject*)(*(long long(__fastcall**)(void*))(*(char**)disp + 0x208))(disp);
     if (ext) {
-        return (*(char(__fastcall**)(long long, long long, long long*, char*, long long))(ext->objectInterface + 0x18))(
-            (long long)&ext->objectInterface, (long long)environment, (long long*)nameStr, (char*)newValue, (long long)propFlags);
+        return (*(char(__fastcall**)(long long, long long, long long*, char*, long long))((long long)ext->objectInterfaceVtable + 0x18))(
+            (long long)&ext->objectInterfaceVtable, (long long)environment, (long long*)nameStr, (char*)newValue, (long long)propFlags);
     }
     return (char)(long long)ext;
 }

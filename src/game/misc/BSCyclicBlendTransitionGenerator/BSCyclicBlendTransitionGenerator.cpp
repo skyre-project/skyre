@@ -53,15 +53,6 @@ static_assert(sizeof(Struct_140bb4400_outBuffer) == 0x4F, "Struct_140bb4400_outB
 }
 
 namespace {
-// Struct_140bb3b60_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140bb3b60_ret {
-    unsigned char _pad_0[0x4C];
-    unsigned int blendParameter;  // 4C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bb3b60_ret) == 0x50, "Struct_140bb3b60_ret layout");
-}
-
-namespace {
 // Struct_140bb3da0_arContext: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bb3da0_arContext {
     unsigned char _pad_0[0x30];
@@ -322,7 +313,7 @@ void* BSCyclicBlendTransitionGenerator::activate(void** ctx /* src: GUESS (mediu
             this->transitionEffect = (hkbBlendingTransitionEffect*)handle;
             handle->flags |= 2;
             ret = hkbBehaviorGraph_getOrCreateNodeClone((char*)ctxObj, (char*)this->blenderGenerator);  // src: GUESS (low)
-            ((Struct_140bb3b60_ret*)ret)->blendParameter = *(uint32_t*)&this->blendParameter;
+            (*(unsigned int*)&((hkbBlenderGenerator*)ret)->blendParameter) = *(uint32_t*)&this->blendParameter;
         }
     }
     return ret;  // src: GUESS (low)

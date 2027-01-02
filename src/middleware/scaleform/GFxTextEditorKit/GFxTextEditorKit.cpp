@@ -38,14 +38,6 @@ __forceinline bool bit_u8(unsigned char v, int n) {
 }
 }
 namespace {
-// Struct_140e51dd0_lineBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e51dd0_lineBuffer {
-    unsigned char _pad_0[0x48];
-    unsigned char lines[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e51dd0_lineBuffer) == 0x50, "Struct_140e51dd0_lineBuffer layout");
-}
-namespace {
 // Struct_140e51dd0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e51dd0_found {
     unsigned char _pad_0[0x4];
@@ -198,7 +190,7 @@ void GFxTextEditorKit::Advance(double now /* src: GUESS (high) */) {
         } else {
             Struct_140e50d20_r2* r2 = (Struct_140e50d20_r2*)GFxTextDocView_GetViewRect(docView);
             if (pos >= r2->bottom) {
-                unsigned int next = GFxTextDocView_GetBottomVScroll((GFxTextDocView*)self->pDocView) + 1;
+                unsigned int next = GFxTextDocView_GetBottomVScroll(self->pDocView) + 1;
                 unsigned int count = GFxTextDocView_GetLinesCount(self->pDocView);
                 if (next < count) {
                     long long item = GFxTextDocView_GetCursorPosInLine(self->pDocView, next, self->LastMousePos_y);
@@ -223,7 +215,7 @@ void* GFxTextEditorKit::GFxLineBuffer_FindGlyphAtTextPos(unsigned long long text
     unsigned lineIdx = GFxTextDocView_GetLineIndexOfChar(self->pDocView, textPos);  // src: GUESS (medium)
     if (lineIdx == 0xFFFFFFFFu)
         return nullptr;
-    int* line = (int*)sub_140e33220(((Struct_140e51dd0_lineBuffer*)self->pDocView)->lines, lineIdx);  // src: GUESS (medium)
+    int* line = (int*)sub_140e33220(&self->pDocView->LineBuffer_Lines, lineIdx);  // src: GUESS (medium)
     if (!line)
         return nullptr;
 
@@ -316,7 +308,7 @@ void GFxTextEditorKit::OnMouseDown(float x /* src: GUESS (medium) */, float y /*
     }
 
     ((GFxTextEditorKit*)this)->LastClickTime = ms;
-    GFxTextDocView* doc = (GFxTextDocView*)*(long long*)&((GFxTextEditorKit*)this)->pDocView;  // src: GUESS (medium) (text document)
+    GFxTextDocView* doc = ((GFxTextEditorKit*)this)->pDocView;  // src: GUESS (medium) (text document)
     ((GFxTextEditorKit*)this)->LastMousePos_x = fx;
     ((GFxTextEditorKit*)this)->LastMousePos_y = fy;
 
@@ -342,7 +334,7 @@ void GFxTextEditorKit::OnMouseDown(float x /* src: GUESS (medium) */, float y /*
 
     unsigned long long offInPara;  // src: GUESS (medium) (offset of pos within its paragraph)
     LineIter iter;  // src: GUESS (low) (paragraph array + index)
-    GFxTextDocView* docPtr = (GFxTextDocView*)*(char**)&((GFxTextEditorKit*)this)->pDocView;  // src: GUESS (medium) (text document)
+    GFxTextDocView* docPtr = ((GFxTextEditorKit*)this)->pDocView;  // src: GUESS (medium) (text document)
     GFxStyledText_GetParagraphByIndex((GFxStyledText*)docPtr->pDocument, &iter.arr, pos, &offInPara);
 
     if (!iter.arr || iter.idx < 0 || iter.idx >= ((Struct_140e52cb0_arr*)iter.arr)->size)

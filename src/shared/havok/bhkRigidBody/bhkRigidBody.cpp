@@ -479,14 +479,6 @@ struct RefObj_14105a760 {
     volatile long refCount;
 };
 }
-namespace {
-// Struct_1410586b0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410586b0_p {
-    unsigned char _pad_0[0x430];
-    char* userData;  // 430  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410586b0_p) == 0x438, "Struct_1410586b0_p layout");
-}
 // Opaque_1410586b0_ctrl: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410586b0_ctrl;
 namespace {
@@ -1406,7 +1398,7 @@ char bhkRigidBody::SetMotionType(int newState /* src: GUESS (medium) */) {
     RelGuard_1410586b0 relGuard;  // src: GUESS (low)
     relGuard.p = (char*)refObj->world;
     if (relGuard.p) {
-        Opaque_1410586b0_ctrl* ctrl = (Opaque_1410586b0_ctrl*)((Struct_1410586b0_p*)relGuard.p)->userData;  // src: GUESS (low)
+        Opaque_1410586b0_ctrl* ctrl = (Opaque_1410586b0_ctrl*)((ahkpWorld*)relGuard.p)->userData;  // src: GUESS (low)
         if (ctrl)
             ((void (*)(void* ctrl /* src: GUESS (low) */))bhkWorld_LockForWrite)(ctrl);
     }

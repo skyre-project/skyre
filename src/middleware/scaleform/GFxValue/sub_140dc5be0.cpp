@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds a tagged 0x20-stride item list (3 entries) and fills a new object from a1's sub-table; returns sub_140d3f180 result.
 #include "types/GFxMovieRoot__ActionEntry.h"
+#include "engine_views.h"
 #include "types/GFxTaggedValueSlot.h"
 
 namespace {
@@ -13,14 +14,6 @@ struct Struct_140dc5be0_r11 {
 static_assert(sizeof(Struct_140dc5be0_r11) == 0x2518, "Struct_140dc5be0_r11 layout");
 }
 
-namespace {
-// Struct_140dc5be0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dc5be0_v14 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dc5be0_v14) == 0xC, "Struct_140dc5be0_v14 layout");
-}
 extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
@@ -94,7 +87,7 @@ extern "C" long long sub_140dc5be0(char* environment /* src: GUESS (medium) */, 
     Struct_140dc5be0_r11* r11 = (Struct_140dc5be0_r11*)((Fn27d70)GASEnvironment_GetMovieRoot)(environment);
     GFxMovieRoot__ActionEntry* actionEntry = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&r11->actionQueue, 4);
     char* r13 = (char*)((Fn27d70)GASEnvironment_GetMovieRoot)(environment);
-    Struct_140dc5be0_v14* value = (Struct_140dc5be0_v14*)GFxMovieRoot_GetLevelMovie(r13, 0);
+    CountedObject* value = (CountedObject*)GFxMovieRoot_GetLevelMovie(r13, 0);
     (*(int32_t*)&actionEntry->Type) = 4;
     char* heldCharacter = (char*)value;
     if (value)

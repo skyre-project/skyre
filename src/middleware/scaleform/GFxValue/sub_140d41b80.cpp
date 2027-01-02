@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d41b80: lazy-init table at self+0x24d0, probe for obj, replace/insert entry, release old value
 #include "types/GFxMovieRoot.h"
+#include "types/GHashSetBase__TableType.h"
+#include "types/GASStringNode.h"
 #include "types/GASObject.h"
 #include "global_names.h"  // global names
 
@@ -23,25 +25,6 @@ static_assert(sizeof(Struct_140d41b80_v12_el) == 0x38, "Struct_140d41b80_v12_el 
 }
 
 namespace {
-// Struct_140d41b80_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d41b80_v12 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;           // 08  src: GUESS (medium)
-    unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d41b80_v12) == 0x18, "Struct_140d41b80_v12 layout");
-}
-
-namespace {
-// Struct_140d41b80_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d41b80_v18 {
-    unsigned char _pad_0[0x14];
-    unsigned int hashFlags;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d41b80_v18) == 0x18, "Struct_140d41b80_v18 layout");
-}
-
-namespace {
 // Struct_140d41b80_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d41b80_v19 {
     unsigned char _pad_0[0x18];
@@ -58,16 +41,6 @@ struct Struct_140d41b80_v20 {
     unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d41b80_v20) == 0x14, "Struct_140d41b80_v20 layout");
-}
-
-namespace {
-// Struct_140d41b80_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d41b80_obj {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;                 // 10  src: GUESS (medium)
-    unsigned int hashFlags;                 // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d41b80_obj) == 0x18, "Struct_140d41b80_obj layout");
 }
 
 namespace {
@@ -98,12 +71,12 @@ extern "C" char GFxMovieRoot_InvokeAliasInfo_dtor(long long* p);  // 140d40430
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d41b80(GFxMovieRoot* self, long long* alias /* src: GUESS (medium) */, unsigned int* pthisChar /* src: GUESS (medium) */, GASObject* pthisObj /* src: GUESS (medium) */, long long* func /* src: GUESS (medium) */) {
     long long* invokeAliases;
-    Struct_140d41b80_obj* obj;
-    Struct_140d41b80_v12* aliasTable;
+    GASStringNode* obj;
+    GHashSetBase__TableType* aliasTable;
     unsigned long long unk14, unk08, slotIndex;
     long long unk00;
     Struct_140d41b80_v17* entry;
-    Struct_140d41b80_v18* entryNode;
+    GASStringNode* entryNode;
     Struct_140d41b80_v19* foundEntry;
     Struct_140d41b80_v20* unk18;
     long long* key[2];
@@ -129,26 +102,26 @@ extern "C" char sub_140d41b80(GFxMovieRoot* self, long long* alias /* src: GUESS
     invokeAliasInfo[1] = (long long)pthisChar;
     GASFunctionRefBase_Assign(functionHolder, func);
     invokeAliases = (long long*)self->pInvokeAliases;
-    obj = (Struct_140d41b80_obj*)*alias;
+    obj = (GASStringNode*)*alias;
     key[0] = alias;
     key[1] = invokeAliasInfo;
-    aliasTable = (Struct_140d41b80_v12*)*invokeAliases;
-    unk14 = obj->hashFlags;
+    aliasTable = (GHashSetBase__TableType*)*invokeAliases;
+    unk14 = obj->HashFlags;
     if (!aliasTable) goto L20;
-    unk08 = aliasTable->sizeMask;
+    unk08 = aliasTable->SizeMask;
     slotIndex = unk14 & unk08;
     unk00 = slotIndex;
     entry = (Struct_140d41b80_v17*)&((Struct_140d41b80_aliasTable_el*)aliasTable)[slotIndex].firstEntry[0];
     if (entry->nextInChain == -2 || (entry->entryNode->unk14 & unk08) != slotIndex) goto L20;
     for (;;) {
-        entryNode = (Struct_140d41b80_v18*)entry->entryNode;
-        if ((entryNode->hashFlags & unk08) == slotIndex && (long long)entryNode == (long long)obj) break;
+        entryNode = (GASStringNode*)entry->entryNode;
+        if ((entryNode->HashFlags & unk08) == slotIndex && (long long)entryNode == (long long)obj) break;
         unk00 = entry->nextInChain;
         if (unk00 == -1) goto L20;
         entry = (Struct_140d41b80_v17*)&((Struct_140d41b80_aliasTable_el*)aliasTable)[unk00].firstEntry[0];
     }
     if (unk00 >= 0) {
-        ++obj->refCount;
+        ++obj->RefCount;
         // retail: imul rbx,rdx,0x38 / add rbx,r10 -- the entry is in the TABLE (v12 = *v10), not in the 8-byte
         // holder v10 (was: v10 + 0x38*idx -> re-registering a name wrote past the holder and kept the old callback)
         foundEntry = (Struct_140d41b80_v19*)((Struct_140d41b80_v12_el*)aliasTable)[unk00].unk00;
@@ -158,7 +131,7 @@ extern "C" char sub_140d41b80(GFxMovieRoot* self, long long* alias /* src: GUESS
         GFxMovieRoot_InvokeAliasInfo_assign((long long*)&foundEntry->aliasInfo, invokeAliasInfo);
     } else {
     L20:
-        GHashSetBase_GPtr_GFxVideoProvider_add(invokeAliases, invokeAliases, key, obj->hashFlags);
+        GHashSetBase_GPtr_GFxVideoProvider_add(invokeAliases, invokeAliases, key, obj->HashFlags);
     }
     return GFxMovieRoot_InvokeAliasInfo_dtor(invokeAliasInfo);
 }

@@ -4,6 +4,7 @@
 #include "polymorphic_object.h"
 struct BSPathingRequest;
 #include "types/CombatPathingRequestGeneric.h"
+#include "types/TaskQueueInterface.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/CombatPath.h"
@@ -74,20 +75,6 @@ struct Struct_140890ac0_copy {
 static_assert(sizeof(Struct_140890ac0_copy) == 0x168, "Struct_140890ac0_copy layout");
 }
 
-// Opaque_140890ac0_subReq: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140890ac0_subReq;
-
-namespace {
-// Struct_140890ac0_lockPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140890ac0_lockPtr {
-    unsigned char _pad_0[0x90];
-    void* unk90;  // 90
-    unsigned char _pad_98[0x8];
-    unsigned int unkA0;  // A0
-    unsigned char _pad_A4[0x4];
-};
-static_assert(sizeof(Struct_140890ac0_lockPtr) == 0xA8, "Struct_140890ac0_lockPtr layout");
-}
 namespace {
 // Struct_140890ac0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140890ac0_src {
@@ -310,15 +297,15 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::CloneRequest() {
         copy->unk104 = src->unk104;
         copy->unk108 = src->unk108;
         copy->lockPtr = src->lockPtr;
-        Struct_140890ac0_lockPtr* lockPtr = (Struct_140890ac0_lockPtr*)src->lockPtr;  // src: GUESS (low)
+        TaskQueueInterface* lockPtr = (TaskQueueInterface*)src->lockPtr;  // src: GUESS (low)
         if (lockPtr)
             _InterlockedIncrement((volatile long*)lockPtr);
         copy->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindAttackLocat_vftable;
         Struct_140890ac0_subPtr* subPtr = (Struct_140890ac0_subPtr*)&copy->unk118;  // src: GUESS (low)
         *(void**)subPtr = src->unk118;
-        Opaque_140890ac0_subReq* subReq = (Opaque_140890ac0_subReq*)src->unk118;  // src: GUESS (low)
+        CombatPathingRequest* subReq = (CombatPathingRequest*)src->unk118;  // src: GUESS (low)
         if (subReq)
-            _InterlockedIncrement((volatile long*)&((CombatPathingRequest*)subReq)->_refCount);
+            _InterlockedIncrement((volatile long*)&subReq->_refCount);
         *(void**)subPtr = subReq;
         subPtr->unk08 = src->unk120;
         subPtr->unk0C = src->unk124;

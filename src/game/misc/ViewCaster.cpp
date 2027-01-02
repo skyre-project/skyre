@@ -2,6 +2,9 @@
 // Layout: types/ViewCaster.h
 #include "mem_context.h"
 #include "types/ViewCaster.h"
+#include "msvc_std.h"
+#include "types/NiPoint3.h"
+#include "types/BSHandleRefObject.h"
 #include "types/bhkSimpleShapePhantom.h"
 #include "types/TESRace.h"
 #include "types/TESBoundObject.h"
@@ -66,14 +69,6 @@ namespace {
 struct Struct_140409fd0_pd_b {
     unsigned char _pad_0[0xB8];
     void* rayCollector;  // B8  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_140409fd0_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140409fd0_DAT_14331c458 {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
 };
 }
 namespace {
@@ -158,16 +153,6 @@ struct Struct_140409fd0_body {
     unsigned char translation[0x8];          // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
-namespace {
-// Struct_140409fd0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140409fd0_node {
-    unsigned char _pad_0[0x30];
-    Struct_140409fd0_node* parent;  // 30  src: GUESS (medium)
-    unsigned char _pad_38[0xBC];
-    unsigned char cullFlags;  // F4  src: GUESS (medium)
-    unsigned char _pad_F5[0x3];
-};
-}
 struct bhkCollisionFilter;
 namespace {
 struct Struct_140409fd0_cdb;
@@ -184,12 +169,6 @@ namespace {
 struct Struct_140409fd0_recs_unk00 {
     unsigned char _pad_0[0x20];
     float unk20;  // 20
-};
-}
-namespace {
-// Struct_140409fd0_recs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140409fd0_recs {
-    Struct_140409fd0_recs_unk00* firstRecord;  // 00  src: GUESS (medium)
 };
 }
 namespace {
@@ -394,14 +373,6 @@ __forceinline float Length3(__m128 a) {
 namespace {
 __forceinline unsigned InvalidHandle() { return *(unsigned*)BSUntypedPointerHandle_16_10_hNull; }
 }
-namespace {
-// Struct_14040b1e0_release_ref_obj: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14040b1e0_release_ref_obj {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
-};
-static_assert(sizeof(Struct_14040b1e0_release_ref_obj) == 0x28, "Struct_14040b1e0_release_ref_obj layout");
-}
 struct AIProcess;
 namespace {
 // Struct_14040b1e0_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -421,21 +392,13 @@ struct Struct_14040b1e0_refExtra {
 };
 static_assert(sizeof(Struct_14040b1e0_refExtra) == 0xE8, "Struct_14040b1e0_refExtra layout");
 }
-namespace {
-// Struct_14040b1e0_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14040b1e0_refPtr {
-    unsigned char _pad_0[0x40];
-    long long refExtra;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14040b1e0_refPtr) == 0x48, "Struct_14040b1e0_refPtr layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);
 extern "C" unsigned int* AIProcess_GetOccupiedFurniture(AIProcess* self, void* out);
 // 140725300
 namespace {
-__forceinline void release_ref(Struct_14040b1e0_release_ref_obj* obj) {
-    char* base = (char*)obj->unk20;
-    volatile long* rc = (volatile long*)&((TESObjectREFR*)obj)->_refCount;
+__forceinline void release_ref(TESObjectREFR* obj) {
+    char* base = (char*)&static_cast<BSHandleRefObject&>(*obj);
+    volatile long* rc = (volatile long*)&obj->_refCount;
     if (((_InterlockedExchangeAdd(rc, -1) - 1) & 0x3FF) == 0)
         ((NiRefObject*)base)->DeleteThis();
 }
@@ -453,9 +416,9 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
     self->grabPickRef = InvalidHandle();
     unsigned* actorHandle = &self->targetActor;  // src: GUESS (high) (written as the actor handle at +0x08)
     *actorHandle = InvalidHandle();
-    self->collisionPoint.x = ((Struct_140409fd0_DAT_14331c458*)NiPoint3_ZERO)->x;
-    self->collisionPoint.y = ((Struct_140409fd0_DAT_14331c458*)NiPoint3_ZERO)->y;
-    self->collisionPoint.z = ((Struct_140409fd0_DAT_14331c458*)NiPoint3_ZERO)->z;
+    self->collisionPoint.x = ((NiPoint3*)NiPoint3_ZERO)->x;
+    self->collisionPoint.y = ((NiPoint3*)NiPoint3_ZERO)->y;
+    self->collisionPoint.z = ((NiPoint3*)NiPoint3_ZERO)->z;
 
     if (self->pickCollider && world) {
         PlayerCharacter* player = (PlayerCharacter*)(*(char**)g_pPlayer);
@@ -544,7 +507,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
                 Struct_140409fd0_cdb* cdb = hit->cdb;
                 if (!cdb)
                     continue;
-                Struct_140409fd0_node* node = (Struct_140409fd0_node*)TESHavokUtilities_FindCollidableObject((char*)cdb);
+                NiAVObject* node = (NiAVObject*)TESHavokUtilities_FindCollidableObject((char*)cdb);
                 if (node) {
                     char* ref = TESObjectREFR_FindReferenceFor3D((char*)node);
                     if (ref)
@@ -573,8 +536,8 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
                     unsigned char culled = 0;
                     char* root = (char*)((TESObjectREFR*)cur)->Get3D2();
                     while (node && (char*)node != root) {
-                        culled |= node->cullFlags & 1;
-                        node = node->parent;
+                        culled |= (*(unsigned char*)&node->flags) & 1;
+                        node = (NiAVObject *)node->parent;
                         if (culled)
                             break;
                     }
@@ -774,9 +737,9 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
         bestShapeFrac = bestShapeFrac * range;
         TESObjectREFR* best = 0;
         if (((Struct_140409fd0_raw*)pick.raw)->recordCount) {
-            Struct_140409fd0_recs* recs = (Struct_140409fd0_recs*)*(char***)&((Struct_140409fd0_raw*)pick.raw)->records;
-            best = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(*(char**)recs->firstRecord);
-            float rd = recs->firstRecord->unk20;
+            msvc::String* recs = (msvc::String*)*(char***)&((Struct_140409fd0_raw*)pick.raw)->records;
+            best = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(*(char**)recs->heapChars);
+            float rd = ((Struct_140409fd0_recs_unk00 *)recs->heapChars)->unk20;
             if (rd > bestShapeFrac)
                 best = (TESObjectREFR*)bestShapeRef;
             bestDist = rd < bestShapeFrac ? rd : bestShapeFrac;
@@ -922,19 +885,19 @@ bool ViewCaster::IsActivatable(TESObjectREFR* ref /* src: GUESS (high) */) {
                 long long handle;  // src: GUESS (low)
                 // Resolve the smart pointer handle (sub_14017ed00 = BSPointerHandleManagerInterface::GetSmartPointer)
                 char* smartPtrHandle = (char*)AIProcess_GetOccupiedFurniture(handleMgr, &handle);  // src: GUESS (low)
-                Struct_14040b1e0_refPtr* refPtr = 0;  // src: GUESS (medium)
+                Actor* refPtr = 0;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(smartPtrHandle, &refPtr);
                 if (refPtr) {
-                    Struct_14040b1e0_refExtra* refExtra = (Struct_14040b1e0_refExtra*)refPtr->refExtra;  // src: GUESS (low)
+                    Struct_14040b1e0_refExtra* refExtra = (Struct_14040b1e0_refExtra*)refPtr->data.objectReference;  // src: GUESS (low)
                     if (refExtra) {
                         if ((refExtra->flags & 0x2000000) != 0) {
-                            release_ref((Struct_14040b1e0_release_ref_obj*)(long long)refPtr);
+                            release_ref((TESObjectREFR*)(long long)refPtr);
                             return false;
                         }
                     }
                 }
                 if (refPtr)
-                    release_ref((Struct_14040b1e0_release_ref_obj*)(long long)refPtr);
+                    release_ref((TESObjectREFR*)(long long)refPtr);
             }
         }
     }

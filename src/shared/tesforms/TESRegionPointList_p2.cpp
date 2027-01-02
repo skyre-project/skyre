@@ -48,14 +48,6 @@ static_assert(sizeof(Struct_140259ae0_records) == 0x8, "Struct_140259ae0_records
 }
 // Opaque_140259ae0_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140259ae0_p;
-namespace {
-// Struct_140259ae0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140259ae0_node {
-    unsigned long long unk00;           // 00
-    unsigned long long next;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140259ae0_node) == 0x10, "Struct_140259ae0_node layout");
-}
 struct MemoryManager;
 namespace {
 // TESRegionPointList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -280,15 +272,15 @@ char TESRegionPointList::LoadPoints(TESFile* apFile /* name src: FO4_PDB */) {
             list->maxY = rec[1];
         if (list->item != nullptr) {
             unsigned long long* node = (unsigned long long*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
-            Struct_140259ae0_node* nodeOut = (Struct_140259ae0_node*)node;  // src: GUESS (medium)
+            TESRegionPointList* nodeOut = (TESRegionPointList*)node;  // src: GUESS (medium)
             if (node) {
                 *node = (unsigned long long)list->item;
                 ((Struct_140259ae0_unk00*)node)->unk08 = 0;
             } else {
                 nodeOut = 0;
             }
-            nodeOut->next = (unsigned long long)list->next;
-            list->next = (TESRegionPointList*)(void*)(unsigned long long)nodeOut;
+            nodeOut->next = list->next;
+            list->next = nodeOut;
         }
         list->item = rec;
         ++list->count;

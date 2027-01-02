@@ -6,6 +6,7 @@
 #include "global_names.h"
 #include "havok_map.h"
 #include "types/hkRelocationInfo.h"
+#include "types/hkCachedHashMap.h"
 #include "types/hkRelocationInfo__Global.h"
 #include "types/hkRelocationInfo__Local.h"
 #include "types/hkRelocationInfo__Import.h"
@@ -102,12 +103,6 @@ struct Struct_140c75810_writer {
 static_assert(sizeof(Struct_140c75810_writer) == 0x50, "Struct_140c75810_writer layout");
 using PackfileWriter = Struct_140c75810_writer;
 
-struct Struct_140c75810_string_map {  // hkStringMap<int>
-    void* elem;                         // 00
-    int numElems;                       // 08
-    int hashMod;                        // 0C
-};
-static_assert(sizeof(Struct_140c75810_string_map) == 0x10, "Struct_140c75810_string_map layout");
 
 struct Struct_140c75810_archive {  // hkOArchive
     void* vtbl;  // 00
@@ -131,11 +126,11 @@ extern "C" char DAT_14325b200[];
 extern "C" const char* DAT_1420c8ad8;  // "__data__"  src: GUESS (confidence: medium)
 
 extern "C" const char* hkClass_getName(const hkClass* klass);  // 140ab16c0: hkClass::getName
-extern "C" void hkCachedHashMap_ctor_b5560(Struct_140c75810_string_map* map);  // 140ab5560: hkStringMap's constructor
-extern "C" void hkCachedHashMap_dtor_b55b0(Struct_140c75810_string_map* map);  // 140ab55b0: its destructor
-extern "C" unsigned long long hkCachedHashMap_findKey_b5750(Struct_140c75810_string_map* map, const char* key);  // 140ab5750: findKey
-extern "C" bool* hkCachedHashMap_isValid(Struct_140c75810_string_map* map, bool* result, unsigned long long iterator);  // 140ab5ce0: isValid
-extern "C" void hkCachedHashMap_insert_b5b10(Struct_140c75810_string_map* map, const char* key, unsigned long long value);  // 140ab5b10: insert
+extern "C" void hkCachedHashMap_ctor_b5560(hkCachedHashMap* map);  // 140ab5560: hkStringMap's constructor
+extern "C" void hkCachedHashMap_dtor_b55b0(hkCachedHashMap* map);  // 140ab55b0: its destructor
+extern "C" unsigned long long hkCachedHashMap_findKey_b5750(hkCachedHashMap* map, const char* key);  // 140ab5750: findKey
+extern "C" bool* hkCachedHashMap_isValid(hkCachedHashMap* map, bool* result, unsigned long long iterator);  // 140ab5ce0: isValid
+extern "C" void hkCachedHashMap_insert_b5b10(hkCachedHashMap* map, const char* key, unsigned long long value);  // 140ab5b10: insert
 extern "C" long long hkBinaryPackfileWriter_writeClassName(PackfileWriter* self, SaveContext* context, const hkClass* klass, int dataStart);  // 140c75630: hkBinaryPackfileWriter::writeClassName
 extern "C" long long hkBinaryPackfileWriter_WritePadding(StreamWriter* stream, int alignment);  // 140c767e0: pads the stream
 extern "C" unsigned int hkPackfileWriter_sectionTagToIndex(PackfileWriter* self, const char* sectionTag);  // 140c599f0: hkPackfileWriter::sectionTagToIndex
@@ -182,7 +177,7 @@ extern "C" void sub_140c75810(PackfileWriter* self /* src: GUESS (high) */, Save
     first->absoluteDataStart = Tell(context->stream);
 
     // the class names, each once
-    Struct_140c75810_string_map written;
+    hkCachedHashMap written;
     hkCachedHashMap_ctor_b5560(&written);
     const hkClass* const classClasses[4] = {(const hkClass*)hkClassClass, (const hkClass*)hkClassMemberClass, (const hkClass*)hkClassEnumClass,
                                             (const hkClass*)hkClassEnumItemClass};

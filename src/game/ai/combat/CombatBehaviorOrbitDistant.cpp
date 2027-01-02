@@ -1,6 +1,8 @@
 // CombatBehaviorOrbitDistant: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorOrbitDistant.h
 #include "types/CombatBehaviorOrbitDistant.h"
+#include "tls_block.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/Actor.h"
 #include "types/TESWorldSpace.h"
 #include "types/TESObjectREFR.h"
@@ -19,25 +21,6 @@ struct Struct_1408ace00_unk158 {
     Struct_1408ace00_mgr2* unk20;  // 20
 };
 static_assert(sizeof(Struct_1408ace00_unk158) == 0x28, "Struct_1408ace00_unk158 layout");
-}
-namespace {
-struct Struct_1408ace00_ctx;
-}
-namespace {
-// Struct_1408ace00_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ace00_ctx {
-    unsigned char _pad_0[0x158];
-    Struct_1408ace00_unk158* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ace00_ctx) == 0x160, "Struct_1408ace00_ctx layout");
-}
-namespace {
-// Struct_1408ace00_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ace00_tls {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408ace00_ctx* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408ace00_tls) == 0x6A8, "Struct_1408ace00_tls layout");
 }
 namespace {
 // Struct_1408ace00_mgr2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -113,9 +96,9 @@ __forceinline void AssignRef(long long* dst, void* src) {
 void CombatBehaviorOrbitDistant::Enter() {
     SKD_FN(1408ace00);
     s64* out /* src: GUESS (medium) */ = (s64*)this;
-    Struct_1408ace00_tls* tls = (Struct_1408ace00_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    Struct_1408ace00_ctx* ctx = tls->currentThread;  // src: GUESS (medium)
-    Struct_1408ace00_mgr2* mgr = (ctx->controller)->unk20;  // src: GUESS (medium)
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
+    CombatBehaviorThread* ctx = (CombatBehaviorThread *)tls->currentThread;  // src: GUESS (medium)
+    Struct_1408ace00_mgr2* mgr = (((Struct_1408ace00_unk158 *)ctx->controller))->unk20;  // src: GUESS (medium)
 
     // Pick the target: either a cached pointer or a handle to resolve.
     Actor* targetRef;  // src: GUESS (medium) [retyped targetRef -> Actor: GUESS (confidence: medium), read off the code]
@@ -136,11 +119,11 @@ void CombatBehaviorOrbitDistant::Enter() {
     if (targetHandle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&targetSrc.handle, &targetGuard.ref);
         targetRef = (Actor*)targetGuard.ref;
-        ctx = tls->currentThread;
+        ctx = (CombatBehaviorThread *)tls->currentThread;
     }
     targetGuard.ptr = (char*)targetRef;
 
-    Struct_1408ace00_mgr2* mgr2 = (ctx->controller)->unk20;  // src: GUESS (medium)
+    Struct_1408ace00_mgr2* mgr2 = (((Struct_1408ace00_unk158 *)ctx->controller))->unk20;  // src: GUESS (medium)
     char* provider = (char*)mgr2->provider;  // src: GUESS (medium)
     if (provider) {
         float radius = (*(float (**)(char*))(*(char**)provider + 0x48))(provider);  // src: GUESS (medium)

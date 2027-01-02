@@ -1,6 +1,7 @@
 // name: AccumulatingValueModifierEffect::Create  // src: GUESS (confidence: medium) (allocates 0xA8 bytes via MemoryManager, sets vtable, runs init with caster/target/data, returns new )
 // sub_1405ba180: allocate and initialise an AccumulatingValueModifierEffect-style object (0xA8 bytes) under a TLS tag scope.
 #include "types/ActorValueOwner.h"
+#include "types/Actor.h"
 #include "types/MemoryManager.h"
 #include "types/EffectSetting.h"
 #include "types/MagicItem.h"
@@ -17,15 +18,6 @@
 struct ActiveEffect;
 struct EffectSetting;
 struct MemoryManager;
-
-namespace {
-// Struct_1405ba180_caster: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405ba180_caster {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405ba180_caster) == 0xC0, "Struct_1405ba180_caster layout");
-}
 
 extern "C" char DAT_1418f5420[];
 extern "C" int DAT_14369a278;
@@ -44,13 +36,13 @@ struct TagScope {
 }
 
 // Allocates the 0xA8-byte object (AccumulatingValueModifierEffect layout) and runs its init.
-extern "C" AccumulatingValueModifierEffect* sub_1405ba180(Struct_1405ba180_caster* caster /* src: GUESS (low) */, MagicItem* target /* src: GUESS (low) */, char* effectData /* src: GUESS (low) */) {
+extern "C" AccumulatingValueModifierEffect* sub_1405ba180(Actor* caster /* src: GUESS (low) */, MagicItem* target /* src: GUESS (low) */, char* effectData /* src: GUESS (low) */) {
     TagScope scope(((char**)__readgsqword(0x58))[(unsigned)g_tls_index]);
     AccumulatingValueModifierEffect* effect;  // src: GUESS (medium)
     AccumulatingValueModifierEffect* mem = (AccumulatingValueModifierEffect*)MemoryManager::Instance().Allocate(0xA8, 0, 0);  // src: GUESS (medium)
     effect = mem;
     if (mem) {
-        mem->ValueModifierEffect::Construct((Actor*)caster, target, (long long)effectData);
+        mem->ValueModifierEffect::Construct(caster, target, (long long)effectData);
         (*(void**)effect) = AccumulatingValueModifierEffect_vftable;
         *(int*)&effect->accumulatedMagnitude = 0;
         *(int*)&effect->holdTimer = 0;
@@ -60,7 +52,7 @@ extern "C" AccumulatingValueModifierEffect* sub_1405ba180(Struct_1405ba180_caste
         if (caster && (unsigned)(*(int*)(((char*)ActiveEffect_QEffectSetting(effect /* src: GUESS (low) */)) + 0x78) - 6) <= 0x11) {
             EffectSetting* info = ActiveEffect_QEffectSetting(effect);  // src: GUESS (low)
             unsigned id = (info->data).associatedSkill;  // src: GUESS (medium)
-            ActorValueOwner* listener = (ActorValueOwner*)&caster->actorValueOwner;  // src: GUESS (low)
+            ActorValueOwner* listener = &static_cast<ActorValueOwner&>(*caster);  // src: GUESS (low)
             baseMagnitude = listener->GetActorValue(id);  // from here on the caster's skill
         } else {
             baseMagnitude = 0.0f;

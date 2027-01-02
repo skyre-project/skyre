@@ -1,6 +1,7 @@
 // GASExecutionContext: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GASExecutionContext.h
 #include "types/GASEnvironment.h"
+#include "types/GFxAmpMovieInstructionStats__ScriptBufferStats.h"
 #include "types/GFxASCharacter.h"
 #include "types/GFxSprite.h"
 #include "types/GASExecutionContext.h"
@@ -10,14 +11,6 @@ struct GASEnvironment;
 struct GASPagedStack_GASValue_32;
 struct GASValue;
 struct GFxSprite;
-namespace {
-// Struct_140d2f210_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d2f210_unk10 {
-    unsigned char _pad_0[0x18];
-    unsigned int bufferLength;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d2f210_unk10) == 0x1C, "Struct_140d2f210_unk10 layout");
-}
 namespace {
 // Struct_140d2f210_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2f210_p {
@@ -81,7 +74,7 @@ void GASExecutionContext::WaitForFrameOpCode(Struct_140d1e1b0* actionBuffer /* s
         if (totalFrames && frame >= totalFrames)
             frame = totalFrames - 1;
         if (frame >= GFxSprite_GetLoadingFrame(target)) {
-            uint32_t bufLen = ((Struct_140d2f210_unk10*)actionBuffer->unk10)->bufferLength;
+            uint32_t bufLen = ((GFxAmpMovieInstructionStats__ScriptBufferStats*)actionBuffer->unk10)->BufferLength;
             uint32_t pos = this->nextPC;
             uint32_t i = 0;
             if (skipCount) {

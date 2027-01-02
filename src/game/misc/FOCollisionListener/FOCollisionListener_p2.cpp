@@ -2,6 +2,8 @@
 // Layout: types/FOCollisionListener.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with FOCollisionListener.cpp.
 #include "types/PlayerCharacter.h"
+#include "engine_views.h"
+#include "types/NiCollisionObject.h"
 #include "types/Struct_1403fc3c0.h"
 #include "types/TESObjectREFR.h"
 #include "types/FOCollisionListener.h"
@@ -17,39 +19,12 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1403fc0f0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403fc0f0_ref {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403fc0f0_ref) == 0x10, "Struct_1403fc0f0_ref layout");
-}
-
-namespace {
-// Struct_1403fc3c0_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403fc3c0_refA {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403fc3c0_refA) == 0xC, "Struct_1403fc3c0_refA layout");
-}
-
-namespace {
 // Struct_1403fc2d0_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403fc2d0_record {
     unsigned char _pad_0[0x10];
     char* actorCause;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403fc2d0_record) == 0x18, "Struct_1403fc2d0_record layout");
-}
-
-namespace {
-// Struct_1403fc0f0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403fc0f0_v10 {
-    unsigned char _pad_0[0x10];
-    char* sceneObject;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403fc0f0_v10) == 0x18, "Struct_1403fc0f0_v10 layout");
 }
 
 namespace {
@@ -137,8 +112,8 @@ void FOCollisionListener::DealObjectDamage() {
         Struct_1403fc0f0_handle* handle = (Struct_1403fc0f0_handle*)it->a;  // src: GUESS (low) entry handle
         if (handle && it->f > 0.0f) {
             hkpRigidBody* rigidBody = (hkpRigidBody*)(handle->rigidBody);
-            Struct_1403fc0f0_v10* collisionObj;
-            TESObjectREFR* hitRef = (TESObjectREFR*)((rigidBody && (collisionObj = (Struct_1403fc0f0_v10*)bhkNiCollisionObject_Getbhk(rigidBody)) != 0) ? collisionObj->sceneObject : nullptr);
+            NiCollisionObject* collisionObj;
+            TESObjectREFR* hitRef = (TESObjectREFR*)((rigidBody && (collisionObj = (NiCollisionObject*)bhkNiCollisionObject_Getbhk(rigidBody)) != 0) ? ((char *)collisionObj->sceneObject) : nullptr);
 
             RefGuard guard;
             if (hitRef) {
@@ -173,10 +148,10 @@ void FOCollisionListener::DealObjectDamage() {
                 if (arr->b) {
                     ActorCause_DecRefCount(arr->b);
                 }
-                Struct_1403fc0f0_ref* ref = (Struct_1403fc0f0_ref*)arr->a;  // src: GUESS (medium) refcounted object released below
+                NiRefObject* ref = (NiRefObject*)arr->a;  // src: GUESS (medium) refcounted object released below
                 if (ref) {
-                    if (_InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1) {
-                        ((NiRefObject*)ref)->DeleteThis();
+                    if (_InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1) {
+                        ref->DeleteThis();
                     }
                 }
                 ++arr;
@@ -229,7 +204,7 @@ void FOCollisionListener::StoreObjectDamageHelper(float f /* src: GUESS (low) */
             if (!(damage > 0.0f))
                 return;
 
-            Struct_1403fc3c0_refA* refA = 0;  // src: GUESS (low) (first ref of the triple)
+            CountedObject* refA = 0;  // src: GUESS (low) (first ref of the triple)
             ActorCause* refB = 0;  // src: GUESS (low) (second ref of the triple)
             // splitlocal_fix: retail stack record rsp+0x28..0x44 {allocatorFunctor +0x0, retainedRef +0x10, damageCopy +0x18} as ONE object (were separate locals)
             alignas(16) unsigned char slf_v19[0x8 + 0x20];
@@ -248,7 +223,7 @@ void FOCollisionListener::StoreObjectDamageHelper(float f /* src: GUESS (low) */
                 char* t = (char*)srcRef->unk18;
                 if (t) {
                     _InterlockedIncrement((volatile long*)(t + 8));
-                    refA = (Struct_1403fc3c0_refA*)t;
+                    refA = (CountedObject*)t;
                     retainedRef = t;
                     refB = refBSaved;
                 }
@@ -260,7 +235,7 @@ void FOCollisionListener::StoreObjectDamageHelper(float f /* src: GUESS (low) */
                     _InterlockedIncrement((volatile long*)(t + 0x14));
                     refB = (ActorCause*)t;
                     refBSaved = (ActorCause*)t;
-                    refA = (Struct_1403fc3c0_refA*)retainedRef;
+                    refA = (CountedObject*)retainedRef;
                 }
             }
             char* arrayPtr = (char*)&this->damageImpacts;  // src: GUESS (medium) (address of damageImpacts)
@@ -275,7 +250,7 @@ void FOCollisionListener::StoreObjectDamageHelper(float f /* src: GUESS (low) */
                 if (refA) {
                     _InterlockedIncrement((volatile long*)&refA->refCount);
                     refB = refBSaved;
-                    refA = (Struct_1403fc3c0_refA*)retainedRef;
+                    refA = (CountedObject*)retainedRef;
                 }
                 e->refA = refA;
                 e->damage = damage;
@@ -283,7 +258,7 @@ void FOCollisionListener::StoreObjectDamageHelper(float f /* src: GUESS (low) */
                 if (refB) {
                     _InterlockedIncrement((volatile long*)&refB->refCount);
                     refB = refBSaved;
-                    refA = (Struct_1403fc3c0_refA*)retainedRef;
+                    refA = (CountedObject*)retainedRef;
                 }
                 e->refB = refB;
             }

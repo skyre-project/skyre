@@ -2,6 +2,7 @@
 // Layout: types/AIProcess.h
 #include "mem_context.h"
 #include "types/HighProcessData.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/_nested.h"
 #include "types/MiddleHighProcessData.h"
@@ -27,15 +28,6 @@ struct Struct_140703360_unk1B8_data {
     unsigned char animationRequest[0x8];  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140703360_unk1B8_data) == 0x68, "Struct_140703360_unk1B8_data layout");
-}
-
-namespace {
-// Struct_140703360_oldItem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140703360_oldItem {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140703360_oldItem) == 0xC, "Struct_140703360_oldItem layout");
 }
 
 namespace {
@@ -126,7 +118,7 @@ bool AIProcess::LoadAnimationAndSetupCallbackOrPlayIdle(Actor* auxPtr /* src: GU
                     accepted = job != 0;
                     if (!job) {
                         Struct_140703360_smartSlot* smartSlot = (Struct_140703360_smartSlot*)&this->high->animationSetCallbackFunctor;  // src: GUESS (medium)
-                        Struct_140703360_oldItem* oldItem = (Struct_140703360_oldItem*)smartSlot->callbackFunctor;  // src: GUESS (medium)
+                        CountedObject* oldItem = (CountedObject*)smartSlot->callbackFunctor;  // src: GUESS (medium)
                         if (oldItem) {
                             smartSlot->callbackFunctor = 0;
                             if (!_InterlockedDecrement((volatile long*)&oldItem->refCount))

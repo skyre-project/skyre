@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BSScript__PropertyTypeInfo.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/Struct_140383dd0.h"
 #include <intrin.h>
@@ -22,31 +23,6 @@ struct Struct_140383dd0_unk20 {
 };
 }
 
-namespace {
-// Struct_1414d6740_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1414d6740_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_140383dd0_hiRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140383dd0_hiRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140383dd0_hiRef) == 0x10, "Struct_140383dd0_hiRef layout");
-}
-namespace {
-// Struct_140383dd0_loRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140383dd0_loRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140383dd0_loRef) == 0x10, "Struct_140383dd0_loRef layout");
-}
 namespace {
 // Struct_140383dd0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140383dd0_self {
@@ -78,24 +54,6 @@ struct TagScope {
 };
 }
 namespace {
-// Struct_1414d68c0_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414d68c0_oldObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1414d68c0_oldObj) == 0x10, "Struct_1414d68c0_oldObj layout");
-}
-namespace {
-// Struct_1414d68c0_prevObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414d68c0_prevObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1414d68c0_prevObj) == 0x10, "Struct_1414d68c0_prevObj layout");
-}
-namespace {
 // Struct_1414d68c0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414d68c0_slot {
     void* ptr;  // 00  // src: FO4_PDB (confidence: medium) (BSTSmartPointer<BSScript::IFunction,BSTSmartPointerIntrusiveRefCount>::pPtr)
@@ -109,11 +67,11 @@ void BSScript__PropertyTypeInfo::Destruct_140383dd0() {
     SKD_FN(140383dd0);
     Struct_140383dd0* self /* src: GUESS (high) */ = (Struct_140383dd0*)this;
     BSFixedString_Release(((Struct_140383dd0_self*)self)->unk38);
-    Struct_140383dd0_hiRef* hiRef = (Struct_140383dd0_hiRef*)*(char**)&self->setFunction;  // src: GUESS (low) refcounted member at +0x28
+    CountedObject* hiRef = (CountedObject*)*(char**)&self->setFunction;  // src: GUESS (low) refcounted member at +0x28
     // Last reference drops: release through the object's vtable slot 0.
     if (hiRef && _InterlockedExchangeAdd((volatile long*)&hiRef->refCount, -1) == 1)
         ((PolymorphicObject*)hiRef)->DeletingDtor(1);
-    Struct_140383dd0_loRef* loRef = (Struct_140383dd0_loRef*)*(char**)&self->getFunction;  // src: GUESS (low) refcounted member at +0x20
+    CountedObject* loRef = (CountedObject*)*(char**)&self->getFunction;  // src: GUESS (low) refcounted member at +0x20
     if (loRef && _InterlockedExchangeAdd((volatile long*)&loRef->refCount, -1) == 1)
         ((PolymorphicObject*)loRef)->DeletingDtor(1);
     BSFixedString_Release(&self->propName[0]);
@@ -134,7 +92,7 @@ long long BSScript__PropertyTypeInfo::GetGetFunction(void* handle_slot__p) {
             *(long long*)&handle_slot->ptr = current;
             if (prev_handle) {
                 // Release the previous handle; free it when the count hits zero.
-                current = (unsigned)_InterlockedExchangeAdd((volatile long*)&((Struct_1414d6740_unk00*)prev_handle)->refCount[0], -1);
+                current = (unsigned)_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)prev_handle)->refCount)[0], -1);
                 if ((int)current == 1)
                     return (long long)((PolymorphicObject*)prev_handle)->DeletingDtor(1);
             }
@@ -161,7 +119,7 @@ long long BSScript__PropertyTypeInfo::GetGetFunction(void* handle_slot__p) {
             if (node)
                 _InterlockedIncrement((volatile long*)&node->_refCount);
             handle_slot->ptr = node;
-            if (old_node && _InterlockedExchangeAdd((volatile long*)&((Struct_1414d6740_unk00*)old_node)->refCount[0], -1) == 1)
+            if (old_node && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)old_node)->refCount)[0], -1) == 1)
                 ((PolymorphicObject*)old_node)->DeletingDtor(1);
         }
         return tag_scope.old;
@@ -177,7 +135,7 @@ long long BSScript__PropertyTypeInfo::GetSetFunction(void* slot__p) {
     Struct_1414d68c0_slot* slot /* src: GUESS (medium) */ = (Struct_1414d68c0_slot*)slot__p;
     long long held = (long long)self->setFunction;  // src: GUESS (medium)
     if (held) {
-        Struct_1414d68c0_oldObj* oldObj = (Struct_1414d68c0_oldObj*)slot->ptr;  // src: GUESS (medium)
+        CountedObject* oldObj = (CountedObject*)slot->ptr;  // src: GUESS (medium)
         // Take a reference on the new target before dropping the old one.
         if (held != (long long)oldObj) {
             _InterlockedIncrement((volatile long*)&((BSScript__IFunction*)held)->_refCount);
@@ -206,7 +164,7 @@ long long BSScript__PropertyTypeInfo::GetSetFunction(void* slot__p) {
         } else {
             newObj = 0;
         }
-        Struct_1414d68c0_prevObj* prevObj = (Struct_1414d68c0_prevObj*)slot->ptr;  // src: GUESS (medium)
+        CountedObject* prevObj = (CountedObject*)slot->ptr;  // src: GUESS (medium)
         if ((char*)newObj != (char*)prevObj) {
             if (newObj)
                 _InterlockedIncrement((volatile long*)&newObj->_refCount);

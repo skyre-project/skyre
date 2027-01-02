@@ -15,15 +15,6 @@
 struct AIProcess;
 struct TESObjectREFR;
 
-namespace {
-// Struct_14035a810_scriptRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14035a810_scriptRef {
-    unsigned char _pad_0[0x24];
-    unsigned char stateByte;  // 24  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14035a810_scriptRef) == 0x25, "Struct_14035a810_scriptRef layout");
-}
-
 extern "C" TESPackage* ExtraDataList_GetPackageExtra(void* self);  // 140164cc0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
@@ -51,7 +42,7 @@ struct RefRelease {
 
 extern "C" char sub_14035a810(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* formRef /* src: GUESS (low) */, TESObjectREFR* sourceRef /* src: GUESS (low) */, Script* activeScript /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (low) */, double* flags /* src: GUESS (low) */, int* offset /* src: GUESS (low) */) {
     long long matchedRef = 0;  // src: GUESS (medium) (ref found by the matched-ref check)
-    Struct_14035a810_scriptRef* scriptRef = 0;  // src: GUESS (medium) (out param of sub_140344ca0)
+    TESPackage* scriptRef = 0;  // src: GUESS (medium) (out param of sub_140344ca0)
     char parsed = Script_ParseParameters(self, (char*)data, offset, formRef, sourceRef, activeScript, script, &scriptRef);  // src: GUESS (medium) (parse success flag)
     if (parsed) {
         Actor* actor = (Actor*)RTDynamicCast_a97da(formRef, 0, TESObjectREFR_TypeDescriptor, Actor_TypeDescriptor, 0);  // src: GUESS (medium) (RTTI cast to Actor)
@@ -59,7 +50,7 @@ extern "C" char sub_14035a810(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
             if (scriptRef) {
                 long long packageBase = (long long)actor->GetPackageSetAsPcurrent();  // src: GUESS (low) (package of actor)
                 if (packageBase == (long long)scriptRef || (long long)ExtraDataList_GetPackageExtra((char*)actor + 0x70) == (long long)scriptRef) {
-                    unsigned char stateByte = scriptRef->stateByte;  // src: GUESS (medium) (state switch value)
+                    unsigned char stateByte = scriptRef->packData.packType;  // src: GUESS (medium) (state switch value)
                     if (stateByte == 2) {
                         TESPackage_SetWaiting(scriptRef, 0);
                         AIProcess_SetProcedureIndexRunning(actor->currentProcess, 3);

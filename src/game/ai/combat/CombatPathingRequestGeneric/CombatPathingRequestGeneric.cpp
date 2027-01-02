@@ -2,6 +2,8 @@
 // Layout: types/CombatPathingRequestGeneric.h
 #include "combat_type_hashes.h"
 #include "types/CombatPathingRequestInstances.h"
+#include "types/CombatPathingSearchPolicyFlank.h"
+#include "types/CombatPathingGoalPolicyReturnToCombatArea.h"
 #include "types/CombatNavmeshSearch.h"
 #include "types/CombatPathingGoalPolicySearch.h"
 #include "types/CombatPathingGoalPolicySearchWander.h"
@@ -184,17 +186,11 @@ struct Opaque_140890cb0_block;
 // Opaque_140890cb0_goal: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140890cb0_goal;
 
-// Opaque_140895120_handleB: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140895120_handleB;
-
 // Opaque_1408a48d0_recordB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408a48d0_recordB;
 
 // Opaque_1408c00a0_recB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408c00a0_recB;
-
-// Opaque_1408c0970_first: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408c0970_first;
 
 // Opaque_1408c0970_second: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408c0970_second;
@@ -655,7 +651,7 @@ unsigned int CombatPathingRequestGeneric::RegisterSearchPolicies(char* self /* s
             CombatPathingGoalPolicyFlank_assign(handleA, &request->goalPolicy);
         Struct_14088c5d0_vt* vtblReload = (Struct_14088c5d0_vt*)*(char**)self;  // src: GUESS (medium)
         unsigned int flankIdB = CombatPathingSearchPolicyFlank_GetClassType();  // src: GUESS (low)
-        Opaque_140895120_handleB* handleB = (Opaque_140895120_handleB*)((void* (*)(void*, unsigned int))((const CombatPathingRequestGeneric_vtbl*)vtblReload)->SetupSearch)(self, flankIdB);  // src: GUESS (low)
+        CombatPathingSearchPolicyFlank* handleB = (CombatPathingSearchPolicyFlank*)((void* (*)(void*, unsigned int))((const CombatPathingRequestGeneric_vtbl*)vtblReload)->SetupSearch)(self, flankIdB);  // src: GUESS (low)
         if (handleB)
             CombatPathingSearchPolicyFlank_assign(handleB, &request->searchPolicy);
     }
@@ -1011,7 +1007,7 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyRet
         // vtable slot 0x30 on obj is not in any known header, so the dispatch stays as raw offsets
         Struct_14088c5d0_vt* vt = (Struct_14088c5d0_vt*)*obj;
         unsigned slotArg = CombatPathingGoalPolicyReturnToCombatArea_GetClassType();  // src: GUESS (low)
-        Opaque_1408c0970_first* first = (Opaque_1408c0970_first*)(((void* (*)(void*, unsigned int))vt->unk30))(obj, slotArg);  // src: GUESS (low)
+        CombatPathingGoalPolicyReturnToCombatArea* first = (CombatPathingGoalPolicyReturnToCombatArea*)(((void* (*)(void*, unsigned int))vt->unk30))(obj, slotArg);  // src: GUESS (low)
         if (first)
             // this+0x118 lies past the end of the generated header (last known member ends at 0x118)
             CombatPathingGoalPolicyReturnToCombatArea_assign(first, &request->goalPolicy);

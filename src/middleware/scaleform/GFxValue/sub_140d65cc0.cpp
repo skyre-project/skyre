@@ -1,38 +1,13 @@
 // name: GFxSprite::SetLevel  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.300, 1 matched callees agree; declared void GFxSprite::SetLevel(int))
 // sub_140d65cc0: sets a1->+0x308 from a2, builds a 0x40-entry scratch iterator, walks levels with bump/heap allocation, then queries a1's table and releases the result.
 #include "types/GFxSprite.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASStringNode.h"
 #include "types/GMemoryHeap.h"
 #pragma strict_gs_check(on)
 #include <windows.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d65cc0_unk258: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d65cc0_unk258 {
-    unsigned char _pad_0[0x4F8];
-    void* stringManager;  // 4F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d65cc0_unk258) == 0x500, "Struct_140d65cc0_unk258 layout");
-}
-
-namespace {
-// Struct_140d65cc0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d65cc0_v12 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d65cc0_v12) == 0x14, "Struct_140d65cc0_v12 layout");
-}
-
-namespace {
-// Struct_140d65cc0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d65cc0_v10 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d65cc0_v10) == 0x14, "Struct_140d65cc0_v10 layout");
-}
 
 struct Obj;
 struct InitArg {
@@ -99,12 +74,12 @@ extern "C" unsigned long long sub_140d65cc0(GFxSprite* sprite /* src: GUESS (low
     it[9]++;
     GMsgFormat_FinishFormatD(it);
     GMsgFormat_dtor(it);
-    Struct_140d65cc0_v12* levelName = (Struct_140d65cc0_v12*)GASStringManager_CreateStringNode_09c80(((Struct_140d65cc0_unk258*)sprite->ASEnvironment_StringContext_pContext)->stringManager, f.v21);
-    ++levelName->refCount;
+    GASStringNode* levelName = (GASStringNode*)GASStringManager_CreateStringNode_09c80(((GASGlobalContext*)sprite->ASEnvironment_StringContext_pContext)->StringManager, f.v21);
+    ++levelName->RefCount;
     unsigned long long result =
         ((unsigned long long (*)(char*, char**))sprite->vtbl->vfA)((char*)sprite, (char**)&levelName);
-    Struct_140d65cc0_v10* levelNode = (Struct_140d65cc0_v10*)levelName;
-    if ((levelNode->refCount)-- == 1)
+    GASStringNode* levelNode = levelName;
+    if ((levelNode->RefCount)-- == 1)
         GASStringNode_ReleaseNode((Obj*)levelNode);
     return result;
 }

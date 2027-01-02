@@ -43,13 +43,6 @@ extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 namespace {
-// Struct_14088cff0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14088cff0_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-}
-namespace {
 // Struct_14088cff0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14088cff0_unk00 {
     unsigned char _pad_0[0x128];
@@ -67,17 +60,6 @@ struct Struct_14088cff0_tlsSlot {
 }
 // Opaque_14088cff0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14088cff0_ctx;
-namespace {
-// Struct_14088cff0_aiState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14088cff0_aiState {
-    unsigned char _pad_0[0x28];
-    unsigned int attackerHandle;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x9C];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* actor;  // D0  src: GUESS (low)
-};
-}
 namespace {
 // Struct_14088cff0_cache: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14088cff0_cache {
@@ -132,13 +114,13 @@ extern "C" char DAT_141958cb8[];
 void CombatBehaviorEquipObject::Enter() {
     SKD_FN(14088cff0);
     Struct_14088cff0_tlsSlot* tlsSlot = (Struct_14088cff0_tlsSlot*)(*(char**)(__readgsqword(0x58) + (unsigned long long)(_tls_index) * 8) + 0x6A0);
-    Struct_14088cff0_aiState* aiState = (Struct_14088cff0_aiState*)((Struct_14088cff0_unk158*)tlsSlot->context->unk158)->combatController;  // src: GUESS (low)
+    CombatController* aiState = ((CombatBehaviorController*)tlsSlot->context->unk158)->combatController;  // src: GUESS (low)
 
     unsigned int foundValue = 0;  // src: GUESS (medium)
     Actor* actor;  // src: GUESS (confidence: medium) (read off the code: actor -> Actor)
     unsigned int handle;  // src: GUESS (medium)
     if (aiState->cacheCount != 0) {
-        actor = (Actor*)aiState->actor;
+        actor = (Actor*)aiState->cachedAttacker;
         handle = 0;
     } else {
         handle = aiState->attackerHandle;
@@ -190,7 +172,7 @@ void CombatBehaviorEquipObject::Enter() {
 
         if (equipped != item) {
             if (item != nullptr) {
-                Struct_14088cff0_cache* cache = (Struct_14088cff0_cache*)((Struct_14088cff0_unk20*)(((Struct_14088cff0_unk158*)tlsSlot->context->unk158)->combatController))->inventory;  // src: GUESS (low)
+                Struct_14088cff0_cache* cache = (Struct_14088cff0_cache*)((Struct_14088cff0_unk20*)(((CombatBehaviorController*)tlsSlot->context->unk158)->combatController))->inventory;  // src: GUESS (low)
                 if (!CombatInventoryItemDataMap_GetCount_247e0((char*)cache, item)) {
                     ActorEquipManager_EquipObject_dc310(ActorEquipManager_pInstance, (long long)actor, (long long)item, 0, 1, (long long)equipCtx, 1, 0, 1, 0);
                 } else {

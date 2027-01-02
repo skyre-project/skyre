@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <new>
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
 namespace {
 // Struct_1412e8b90_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -22,15 +23,6 @@ struct Struct_1412e8b90_a3 {
     char* contentId;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412e8b90_a3) == 0x28, "Struct_1412e8b90_a3 layout");
-}
-
-namespace {
-// Struct_1412e8b90_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412e8b90_ctx {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412e8b90_ctx) == 0x1A78, "Struct_1412e8b90_ctx layout");
 }
 
 namespace {
@@ -149,8 +141,8 @@ extern "C" char* sub_1412e8b90(char* self /* src: GUESS (medium) */, unsigned lo
                 Out requestRef(registryOut);
                 char* task = (char*)bnet_Mods_UpdateContentPreferenceRequest_ctor(mem, (unsigned long long*)&requestRef, (char*)info, (unsigned long long*)&h19);
                 Holder hTask(task, (void (*)(char*))&bnet_DeleteObject_d7b40);
-                Struct_1412e8b90_ctx* ctx = (Struct_1412e8b90_ctx*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(ctx->network, self, &hTask);
+                bnet__GlobalContext* ctx = (bnet__GlobalContext*)bnet_GetGlobalContext();
+                bnet_Network_StartRequest((char *)ctx->network, self, &hTask);
                 if (hTask.deleter) {
                     hTask.deleter(hTask.ptr);
                 }

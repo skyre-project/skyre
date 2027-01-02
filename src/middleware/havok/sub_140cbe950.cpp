@@ -2,21 +2,13 @@
 // sub_140cbe950: Populates a temporary array of 48-byte elements, processes each, and frees the buffer
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/hkMemoryAllocator.h"
 
 namespace {
 // Struct_140cbe950_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cbe950_data_el {
     unsigned char unk00[0x30];  // 00
 };
-}
-
-namespace {
-// Struct_140cbe950_DAT_1420bce00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cbe950_DAT_1420bce00 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140cbe950_DAT_1420bce00) == 0x28, "Struct_140cbe950_DAT_1420bce00 layout");
 }
 
 namespace {
@@ -59,7 +51,7 @@ extern "C" void sub_140cbe950(Opaque_140cbe950_a1* clonerObj /* src: GUESS (medi
     arr.size = 0;
     if ((int32_t)cap >= 0) {
         uint32_t byteSize = (cap & 0x3FFFFFFF) * 0x30;
-        (*reinterpret_cast<void (**)(void***, char*, uint32_t)>((char*)((Struct_140cbe950_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->unk20))(
+        (*reinterpret_cast<void (**)(void***, char*, uint32_t)>((char*)&((hkMemoryAllocator_vtbl*)hkContainerTempAllocator_s_alloc)->bufFree))(
             &hkContainerTempAllocator_s_alloc, arr.data, byteSize);
     }
     arr.data = nullptr;

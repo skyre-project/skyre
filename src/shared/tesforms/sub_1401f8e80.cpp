@@ -1,6 +1,7 @@
 // name: TESFormMap::FindOrInsertForwarding  // src: GUESS (confidence: low) (hash lookup by form id, inserts 0x38-byte node, forwards to sub_1401f8d60 or ORs flag bit)
 // Hash-table find-or-insert keyed by 32-bit id (derived from a 64-bit key via sub_140ce2570), then optional forward/flag-or into node.
 #include "types/MemoryManager.h"
+#include "types/BSTScatterTableEntry_32_64.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESForm.h"
 
@@ -25,17 +26,6 @@ struct Struct_1401f8e80_nodeRef {
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1401f8e80_nodeRef) == 0x38, "Struct_1401f8e80_nodeRef layout");
-}
-
-namespace {
-// Struct_1401f8e80_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401f8e80_bucket {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* storedValue;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401f8e80_bucket) == 0x18, "Struct_1401f8e80_bucket layout");
 }
 
 namespace {
@@ -69,7 +59,7 @@ extern "C" long long sub_1401f8e80(clib::BSTScatterTable* table /* src: GUESS (m
     unsigned idCopy;  // src: GUESS (medium)
     Struct_1401f8e80_nodeRef* nodeRef;  // src: GUESS (medium)
     Struct_1401f8e80_node* node;  // src: GUESS (medium)
-    Struct_1401f8e80_bucket* bucket;  // src: GUESS (medium)
+    BSTScatterTableEntry_32_64* bucket;  // src: GUESS (medium)
     if (((*(unsigned char*)&form->cellFlags) & 1) != 0) {
         id = form->formID;
     } else {
@@ -84,16 +74,16 @@ extern "C" long long sub_1401f8e80(clib::BSTScatterTable* table /* src: GUESS (m
         bucket = 0;
         if (buckets) {
             unsigned long long bucketIdx = (unsigned)hashKey & (unsigned)(table->capacity - 1);  // src: GUESS (medium)
-            bucket = (Struct_1401f8e80_bucket*)(buckets + 0x18ULL * bucketIdx);
+            bucket = (BSTScatterTableEntry_32_64*)(buckets + 0x18ULL * bucketIdx);
             if (!bucket->next) goto LABEL_8;
         } else {
             goto LABEL_8;
         }
         while (bucket->key != id) {
-            bucket = (Struct_1401f8e80_bucket*)bucket->next;
+            bucket = (BSTScatterTableEntry_32_64*)bucket->next;
             if ((char*)bucket == (char*)table->sentinel) goto LABEL_8;
         }
-        node = (Struct_1401f8e80_node*)bucket->storedValue;
+        node = (Struct_1401f8e80_node*)bucket->value;
         goto AFTER;
     }
 LABEL_8:

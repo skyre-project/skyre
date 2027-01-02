@@ -3,6 +3,7 @@
 // Part 9: methods whose helper headers / declarations cannot share a translation unit with TESDataHandler.cpp.
 #include "mem_context.h"
 #include "types/TESRegionDataManager.h"
+#include "types/ScriptCompiler.h"
 #include "types/_nested.h"
 #include "types/TESDataHandler.h"
 #include "types/TESRegionList.h"
@@ -84,17 +85,6 @@ extern "C" TESRegionList* TESRegionList_ctor(void* mem, int a);  // 1402550a0
 extern "C" TESRegionDataManager* TESRegionDataManager_ctor(void* mem);  // 140251650
 extern "C" NiFormArray* NiFormArray_ctor(void* mem);  // 140317e60
 extern "C" void sub_140ecf280(void* p);
-namespace {
-// Struct_1401b6530_pool: the fields this code uses; src: SHAPE (6 accesses, class not known)
-struct Struct_1401b6530_pool {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;                 // 0C  src: GUESS (medium)
-    unsigned int freeCount;                 // 10  src: GUESS (low)
-    unsigned int lastFree;                 // 14  src: GUESS (low)
-    unsigned char _pad_18[0x10];
-    char* entries;  // 28  src: GUESS (medium)
-};
-}
 namespace {
 // Struct_1401b6530_node: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1401b6530_node {
@@ -197,8 +187,6 @@ struct HandleSlot {
 };  // 16-byte slot at 0x1421a4280
 }
 extern "C" HandleSlot DAT_1421a4280[];
-// Opaque_1401b7170_copy: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401b7170_copy;
 extern "C" TESForm* TESForm_GetFormByEditorID(const char* name);  // 1401e5a30
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, size_t n, const char* src);
 extern "C" void* _alloca(size_t n);
@@ -626,11 +614,11 @@ void TESDataHandler::Destruct_1401b6530() {
         pCameraPathManager = 0;
         uint count = 0;  // src: GUESS (medium) live entries after the pass
         if (pool != 0) {
-            Struct_1401b6530_entry* entry = (Struct_1401b6530_entry*)((Struct_1401b6530_pool*)pool)->entries;  // src: GUESS (medium) first 24-byte entry
+            Struct_1401b6530_entry* entry = (Struct_1401b6530_entry*)((clib::BSTScatterTable*)pool)->entries;  // src: GUESS (medium) first 24-byte entry
             if (entry == 0) {
-                ((Struct_1401b6530_pool*)pool)->capacity = 0;
+                ((clib::BSTScatterTable*)pool)->capacity = 0;
             } else {
-                int remaining = ((Struct_1401b6530_pool*)pool)->capacity;  // src: GUESS (medium) entries left to visit
+                int remaining = ((clib::BSTScatterTable*)pool)->capacity;  // src: GUESS (medium) entries left to visit
                 count = 0;
                 if (remaining != 0) {
                     do {
@@ -641,11 +629,11 @@ void TESDataHandler::Destruct_1401b6530() {
                         }
                         entry = (Struct_1401b6530_entry*)&entry->unk18;
                     } while (remaining != 0);
-                    count = ((Struct_1401b6530_pool*)pool)->capacity;
+                    count = ((clib::BSTScatterTable*)pool)->capacity;
                 }
             }
-            ((Struct_1401b6530_pool*)pool)->freeCount = count;
-            ((Struct_1401b6530_pool*)pool)->lastFree = count;
+            ((clib::BSTScatterTable*)pool)->free = count;
+            ((clib::BSTScatterTable*)pool)->good = count;
         }
     }  // allocation tag restored
     if (*(void**)&self->unkDC0[0] != 0) {
@@ -757,7 +745,7 @@ long long TESDataHandler::NotUniqueID(const char* name /* src: GUESS (medium) */
     size_t allocSize = copyLen + 0xF;  // round up to 16 bytes, saturating on overflow (src: GUESS (low))
     if (allocSize < copyLen)
         allocSize = 0xFFFFFFFFFFFFFF0ULL;
-    Opaque_1401b7170_copy* copy = (Opaque_1401b7170_copy*)_alloca(allocSize & 0xFFFFFFFFFFFFFFF0ULL);  // src: GUESS (medium)
+    ScriptCompiler* copy = (ScriptCompiler*)_alloca(allocSize & 0xFFFFFFFFFFFFFFF0ULL);  // src: GUESS (medium)
     strcpy_s((char*)copy, copyLen, name);
     TESForm* form = TESForm_GetFormByEditorID((char*)copy);  // src: GUESS (medium)
     if (form)

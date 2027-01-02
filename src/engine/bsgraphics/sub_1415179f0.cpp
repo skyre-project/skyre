@@ -1,5 +1,6 @@
 // name: BSShaderUtil::FindBloodDecalGeometryInTree  // src: GUESS (confidence: medium) (recursive child search for geometry whose shader property has the decal flags; FindBloodDecalGeometry's only helper)
 #include "skd_ints.h"
+#include "types/NiNode.h"
 // Recursive visitor: sets *out_node = node if the flagged node matches, then walks children at +0x118 until a result of 1.
 
 namespace {
@@ -24,17 +25,6 @@ struct Struct_1415179f0_shape {
 static_assert(sizeof(Struct_1415179f0_shape) == 0x40, "Struct_1415179f0_shape layout");
 }
 
-namespace {
-// Struct_1415179f0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415179f0_container {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short count;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1415179f0_container) == 0x128, "Struct_1415179f0_container layout");
-}
 extern "C" int sub_1415179f0(char* node /* src: GUESS (medium) */, s64* out_node /* src: GUESS (medium) */);
 
 extern "C" int sub_1415179f0(char* node /* src: GUESS (medium) */, s64* out_node /* src: GUESS (medium) */) {
@@ -51,10 +41,10 @@ extern "C" int sub_1415179f0(char* node /* src: GUESS (medium) */, s64* out_node
         }
     }
     int matched = *out_node != 0;  // src: GUESS (medium) whether a match has been recorded
-    Struct_1415179f0_container* container = (Struct_1415179f0_container*)(*(void* (**)(void*))(*(char**)node + 0x18))(node);  // src: GUESS (low) object returned by vtbl slot 0x18
+    NiNode* container = (NiNode*)(*(void* (**)(void*))(*(char**)node + 0x18))(node);  // src: GUESS (low) object returned by vtbl slot 0x18
     if (!container)
         return matched;  // src: GUESS (low)
-    unsigned int count = container->count;  // src: GUESS (medium) child count
+    unsigned int count = container->children.freeIdx;  // src: GUESS (medium) child count
     if (count == 0)
         return matched;  // src: GUESS (low)
     int result = matched;  // src: GUESS (medium) propagated child result
@@ -62,7 +52,7 @@ extern "C" int sub_1415179f0(char* node /* src: GUESS (medium) */, s64* out_node
     do {
         if (matched == 1)
             return matched;  // src: GUESS (low)
-        result = sub_1415179f0(*(char**)(offset + (char*)container->children), out_node);
+        result = sub_1415179f0(*(char**)(offset + (char*)container->children.data), out_node);
         idx++;
         offset += 8;
         matched = result;

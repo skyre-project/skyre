@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d4fc80: drain-all (a2==0) or find-by-key-and-remove (a2!=0) of a 16-byte entry array at a1+0x40, count at a1+0x48
 #include "types/GFxMovieRoot.h"
+#include "engine_views.h"
 
 namespace {
 // Struct_140d4fc80_movieLevels_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -33,15 +34,6 @@ struct Struct_140d4fc80_arr_el {
     unsigned char _pad_4[0x4];
     char* movie;  // 08  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140d4fc80_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d4fc80_v16 {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d4fc80_v16) == 0xC, "Struct_140d4fc80_v16 layout");
 }
 
 namespace {
@@ -112,10 +104,10 @@ extern "C" char sub_140d4fc80(GFxMovieRoot* self, unsigned int level /* src: GUE
         if ((unsigned long long)index >= n)
             return 0;
     }
-    Struct_140d4fc80_v16* targetLevel = (Struct_140d4fc80_v16*)((Struct_140d4fc80_arr_el*)arr)[(unsigned long long)index].movie;
+    CountedObject* targetLevel = (CountedObject*)((Struct_140d4fc80_arr_el*)arr)[(unsigned long long)index].movie;
     if (targetLevel) {
         ++targetLevel->refCount;
-        targetLevel = (Struct_140d4fc80_v16*)((Struct_140d4fc80_arr_el*)arr)[(unsigned long long)index].movie;
+        targetLevel = (CountedObject*)((Struct_140d4fc80_arr_el*)arr)[(unsigned long long)index].movie;
     }
     (*(void (**)(void*))(*(char**)targetLevel + 0x110))(targetLevel);
     GFxMovieRoot_DoActions((char*)self);

@@ -1,6 +1,7 @@
 // name: hkpConvexVerticesConnectivityUtil_CreateGeometry  // src: GUESS (confidence: medium) (allocates an object on the thread's heap and fills it with the triangles of the faces, each cut as a fan)
 // sub_1410efd80: builds triangulated polygon index array from fan strips
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpConvexVerticesShape.h"
 #include "types/hkMemoryRouter.h"
 #include <windows.h>
 #include <intrin.h>
@@ -54,9 +55,8 @@ extern "C" void** DAT_1420bce08;
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" long long hkpConvexVerticesShape_getOriginalVertices(void* self, char* verticesOut);  // 140c3abd0
 
-struct Opaque_1410efd80_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void* sub_1410efd80(Opaque_1410efd80_a1* shape /* src: GUESS (low) */, Struct_1410efd80_a2* meshIn /* src: GUESS (low) */) {
+extern "C" void* sub_1410efd80(hkpConvexVerticesShape* shape /* src: GUESS (low) */, Struct_1410efd80_a2* meshIn /* src: GUESS (low) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* allocObj = tls->heap;
     Struct_1410efd80_v7* vertRec = (Struct_1410efd80_v7*)(char*)allocObj->blockAlloc(0x20);

@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
 namespace {
 // Struct_141324000_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -11,15 +12,6 @@ struct Struct_141324000_obj {
     unsigned long long userID;  // 4B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141324000_obj) == 0x4C0, "Struct_141324000_obj layout");
-}
-
-namespace {
-// Struct_141324000_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141324000_ctx {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141324000_ctx) == 0x1A78, "Struct_141324000_ctx layout");
 }
 
 struct Holder;
@@ -93,8 +85,8 @@ extern "C" char* sub_141324000(char* out /* src: GUESS (medium) */, unsigned lon
         Pair2 requestTask;
         requestTask.obj = (long long)bnet_Account_ResendVerificationRequest_ctor(mem, s, &callbackCopy);
         requestTask.fn = (void (*)(long long))bnet_DeleteObject_ede90;
-        Struct_141324000_ctx* ctx = (Struct_141324000_ctx*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(ctx->network, out, &requestTask);
+        bnet__GlobalContext* ctx = (bnet__GlobalContext*)bnet_GetGlobalContext();
+        bnet_Network_StartRequest((char *)ctx->network, out, &requestTask);
         if (requestTask.fn) requestTask.fn(requestTask.obj);
         requestTask.obj = 0;
         release(o.c);

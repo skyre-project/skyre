@@ -26,15 +26,6 @@ struct Struct_140a49470_vtbl_2 {
 static_assert(sizeof(Struct_140a49470_vtbl_2) == 0x18, "Struct_140a49470_vtbl_2 layout");
 }
 
-namespace {
-// Struct_140a49470_vtbl_3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a49470_vtbl_3 {
-    unsigned char _pad_0[0x158];
-    unsigned char unk158[0x8];  // 158  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140a49470_vtbl_3) == 0x160, "Struct_140a49470_vtbl_3 layout");
-}
-
 // Opaque_140a49470_unk: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a49470_unk;
 
@@ -136,8 +127,8 @@ extern "C" bool sub_140a49470(VObj* vm /* src: GUESS (medium) */, unsigned int s
         return GameVM_pInstance->QueuePostRenderCall((void**)&ptr.p);
     }
 
-    Struct_140a49470_vtbl_3* vtbl = (Struct_140a49470_vtbl_3*)vm->vtbl;
+    BSScript__IVirtualMachine_vtbl* vtbl = (BSScript__IVirtualMachine_vtbl*)vm->vtbl;
     Opaque_140a49470_unk* unk = (Opaque_140a49470_unk*)BSScript_GetNoneVariable();  // src: GUESS (low) -- opaque value passed to the VM callback
-    ((void (*)(VObj*, unsigned int, void*))((const BSScript__IVirtualMachine_vtbl*)vtbl)->ReturnFromLatent)(vm, stackId, unk);
+    ((void (*)(VObj*, unsigned int, void*))vtbl->ReturnFromLatent)(vm, stackId, unk);
     return true;
 }

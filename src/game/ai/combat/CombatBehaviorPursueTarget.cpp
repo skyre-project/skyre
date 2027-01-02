@@ -1,6 +1,7 @@
 // CombatBehaviorPursueTarget: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorPursueTarget.h
 #include "types/CombatBehaviorPursueTarget.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/CombatPath.h"
 #include "types/CombatPathT.h"
 #include <intrin.h>
@@ -11,31 +12,12 @@
 struct Actor;
 struct CombatPathT;
 namespace {
-struct Struct_1408b2f60_ctx;
-}
-namespace {
 // Struct_1408b2f60_ctx_unk158: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408b2f60_ctx::unk158; class not known)
 struct Struct_1408b2f60_ctx_unk158 {
     unsigned char _pad_0[0x20];
     char* unk20;  // 20
 };
 static_assert(sizeof(Struct_1408b2f60_ctx_unk158) == 0x28, "Struct_1408b2f60_ctx_unk158 layout");
-}
-namespace {
-// Struct_1408b2f60_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408b2f60_ctx {
-    unsigned char _pad_0[0x158];
-    Struct_1408b2f60_ctx_unk158* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408b2f60_ctx) == 0x160, "Struct_1408b2f60_ctx layout");
-}
-namespace {
-// Struct_1408b2f60_threadLocals: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408b2f60_threadLocals {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408b2f60_ctx* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408b2f60_threadLocals) == 0x6A8, "Struct_1408b2f60_threadLocals layout");
 }
 namespace {
 // Struct_1408b2f60_aiState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -66,9 +48,9 @@ struct Struct_1408b3100_object;
 long long CombatBehaviorPursueTarget::Enter() {
     SKD_FN(1408b2f60);
     s64* slot /* src: GUESS (medium) */ = (s64*)this;
-    Struct_1408b2f60_threadLocals* threadLocals = (Struct_1408b2f60_threadLocals*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    Struct_1408b2f60_ctx* ctx = threadLocals->currentThread;  // src: GUESS (medium)
-    Struct_1408b2f60_aiState* aiState = (Struct_1408b2f60_aiState*)ctx->controller->unk20;  // src: GUESS (medium)
+    ModuleTlsBlock* threadLocals = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
+    CombatBehaviorThread* ctx = (CombatBehaviorThread *)threadLocals->currentThread;  // src: GUESS (medium)
+    Struct_1408b2f60_aiState* aiState = (Struct_1408b2f60_aiState*)((Struct_1408b2f60_ctx_unk158 *)ctx->controller)->unk20;  // src: GUESS (medium)
     long long refA;  // src: GUESS (medium)
     unsigned formIdA;  // src: GUESS (medium)
     long long tempRefB[2];  // src: GUESS (low)
@@ -92,10 +74,10 @@ long long CombatBehaviorPursueTarget::Enter() {
     if (formIdA) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&keyA, &tempRefA[0]);
         refA = tempRefA[0];
-        ctx = threadLocals->currentThread;
+        ctx = (CombatBehaviorThread *)threadLocals->currentThread;
     }
     tempRefA[1] = refA;
-    Struct_1408b2f60_aiState* aiStateB = (Struct_1408b2f60_aiState*)ctx->controller->unk20;  // src: GUESS (medium)
+    Struct_1408b2f60_aiState* aiStateB = (Struct_1408b2f60_aiState*)((Struct_1408b2f60_ctx_unk158 *)ctx->controller)->unk20;  // src: GUESS (medium)
     long long handleB;  // src: GUESS (medium)
     unsigned formIdB;  // src: GUESS (medium)
     if (aiStateB->useActorPointers) {

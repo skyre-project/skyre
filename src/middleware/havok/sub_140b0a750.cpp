@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b0a750: for each active 0x30-byte record in self, resolve an index and append a 0x18-byte entry to a grow-array.
 #include "types/hkbCharacter.h"
+#include "types/_nested.h"
 #include "types/hkbContext.h"
 #include "types/hkbFootIkControlsModifier.h"
 #include <windows.h>
@@ -35,16 +36,6 @@ struct Struct_140b0a750_v12 {
     unsigned char eventIdMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b0a750_v12) == 0x28, "Struct_140b0a750_v12 layout");
-}
-
-namespace {
-// Struct_140b0a750_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b0a750_v6 {
-    void* legs;                        // 00  src: GUESS (medium)
-    int legCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140b0a750_v6) == 0x10, "Struct_140b0a750_v6 layout");
 }
 
 namespace {
@@ -82,8 +73,8 @@ extern "C" __int64 sub_140b0a750(hkbFootIkControlsModifier* self, hkbContext* co
     __int64 result = (__int64)x;
     __int64 footIkDriver = (long long)x->footIkDriver;
     if (footIkDriver) {
-        Struct_140b0a750_v6* legControls = (Struct_140b0a750_v6*)hkbFootIkDriver_getInternalLegData((char*)footIkDriver);
-        result = hkbFootIkControlsModifier_copyLegControls(self, legControls->legs, legControls->legCount);
+        clib::hkArray* legControls = (clib::hkArray*)hkbFootIkDriver_getInternalLegData((char*)footIkDriver);
+        result = hkbFootIkControlsModifier_copyLegControls(self, legControls->data, legControls->size);
     }
     Struct_140b0a750_v7* eventQueue = (Struct_140b0a750_v7*)context->eventQueue;
     if (!eventQueue)

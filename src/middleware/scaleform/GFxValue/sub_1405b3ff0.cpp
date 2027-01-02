@@ -1,10 +1,9 @@
 // name: ModManagerMenu_SetPluginState  // src: GUESS (confidence: low) (reads filename, changes the plugin's state and sorts the load order again)
 // sub_1405b3ff0: query a named variable via sub_140cf5a40, call lookup/release helpers, optional sub_1405b4af0, and conditional sub_140cf6890 cleanup.
 #include "types/GFxValue__ObjectInterface.h"
+#include "types/TESFile.h"
 #include "types/Struct_140571400.h"
 #include "global_names.h"  // global names
-// Opaque_1405b3ff0_r: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405b3ff0_r;
 // Opaque_1405b3ff0_s: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405b3ff0_s;
 struct VObj;
@@ -30,7 +29,7 @@ extern "C" unsigned int sub_1405b3ff0(Struct_140571400* movieObject /* src: GUES
     bool flag = (movieObject->typeFlags & 0x8f) == 8;
     GFxValue_ObjectInterface_GetMember(movieObject->objectInterface, (VObj*)movieObject->payload, str_filename, (char*)&v, flag);
     Opaque_1405b3ff0_s* s = (Opaque_1405b3ff0_s*)((v.flags & 0x40) ? *(const char**)v.p : (const char*)v.p);
-    Opaque_1405b3ff0_r* r = (Opaque_1405b3ff0_r*)(TESDataHandler_GetListFile(g_pTESDataHandler, (char*)s));
+    TESFile* r = (TESFile*)(TESDataHandler_GetListFile(g_pTESDataHandler, (char*)s));
     if (r)
         TESFile_SetChecked((char*)r, nullptr);
     if (saveOrder)

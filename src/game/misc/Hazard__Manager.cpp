@@ -2,6 +2,7 @@
 // Layout: types/Hazard__Manager.h
 #include "mem_context.h"
 #include "types/Hazard__Manager.h"
+#include "types/_nested.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include "types/NiRefObject.h"
@@ -12,16 +13,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-namespace {
-// Struct_1407ed000_hdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407ed000_hdr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407ed000_hdr) == 0x14, "Struct_1407ed000_hdr layout");
-}
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* outLock, void* key);  // 140199fa0
 extern "C" unsigned int* BSPointerHandleManager_TESObjectREFR_CreateHandle(void* out, TESObjectREFR* obj);  // 1405c8a80
@@ -120,9 +111,9 @@ void Hazard__Manager::Add(TESObjectREFR* key /* src: GUESS (medium) -- object wh
     LockRef lock;  // src: GUESS (medium) -- recursive lock on self+4, released in dtor
     BSAutoLock_BSSpinLock_ctor(&lock.p, &self->hazardLock);
     if (id != BSUntypedPointerHandle_16_10_hNull) {
-        Struct_1407ed000_hdr* hdr = (Struct_1407ed000_hdr*)&self->listData;  // src: GUESS (medium) -- array header at self+0x10
+        clib::BSTArray<void>* hdr = (clib::BSTArray<void>*)&self->listData;  // src: GUESS (medium) -- array header at self+0x10
         unsigned matchIdx = 0xFFFFFFFFu;  // src: GUESS (medium) -- index of a matching element, or -1
-        unsigned count = hdr->count;  // src: GUESS (medium) -- element count
+        unsigned count = hdr->size;  // src: GUESS (medium) -- element count
         unsigned scanIdx = 0;  // src: GUESS (medium) -- scan cursor over the array
         if (count) {
             while (matchIdx == 0xFFFFFFFFu) {
@@ -138,7 +129,7 @@ void Hazard__Manager::Add(TESObjectREFR* key /* src: GUESS (medium) -- object wh
             Functor f;  // src: GUESS (medium) -- functor passed to the array insert
             f.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             f.arr = hdr;
-            unsigned idx = BSTArrayBase_AddUninitialized(&hdr->count, &f, hdr->capacity, 4);  // src: GUESS (medium) -- index of the appended slot
+            unsigned idx = BSTArrayBase_AddUninitialized(&hdr->size, &f, hdr->capacity, 4);  // src: GUESS (medium) -- index of the appended slot
             if (idx != 0xFFFFFFFFu) ((int*)(*(char**)hdr))[idx] = id;
         }
     }

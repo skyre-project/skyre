@@ -7,6 +7,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
+#include "types/_nested.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/SkyrimVM.h"
 #include <intrin.h>
@@ -24,29 +25,11 @@ static_assert(sizeof(Struct_1409eac20_cur) == 0x10, "Struct_1409eac20_cur layout
 }
 
 namespace {
-// Struct_1409eac20_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409eac20_unk00 {
-    unsigned char _pad_0[0x210];
-    char* unk210;  // 210
-};
-static_assert(sizeof(Struct_1409eac20_unk00) == 0x218, "Struct_1409eac20_unk00 layout");
-}
-
-namespace {
 // Struct_1409eac20_vmSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409eac20_vmSlot {
-    Struct_1409eac20_unk00* skyrimVm;  // 00  src: GUESS (medium)
+    SkyrimVM* skyrimVm;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409eac20_vmSlot) == 0x8, "Struct_1409eac20_vmSlot layout");
-}
-
-namespace {
-// Struct_1409eac20_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409eac20_mgr {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409eac20_mgr) == 0xC, "Struct_1409eac20_mgr layout");
 }
 
 namespace {
@@ -59,24 +42,13 @@ struct Struct_1409eac20_form {
 static_assert(sizeof(Struct_1409eac20_form) == 0x18, "Struct_1409eac20_form layout");
 }
 
-namespace {
-// Struct_1409eac20_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409eac20_table {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* entries;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1409eac20_table) == 0x28, "Struct_1409eac20_table layout");
-}
-
 extern "C" char DAT_141840210[];
 
 extern "C" void BSFixedString_Release_On_ae100(void);  // 1417ae100
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSScript_ZeroFunctionArguments_dtor(void* a);  // 141496cf0
 
-extern "C" long long sub_1409eac20(Struct_1409eac20_table* table /* src: GUESS (medium) */, char*** vmRef /* src: GUESS (medium) */) {
+extern "C" long long sub_1409eac20(clib::BSTScatterTableBody* table /* src: GUESS (medium) */, char*** vmRef /* src: GUESS (medium) */) {
     char* entries = (char*)table->entries;  // src: GUESS (medium)
     Struct_1409eac20_cur* cur = 0;  // src: GUESS (high)
     char* end = 0;  // src: GUESS (medium)
@@ -103,17 +75,17 @@ extern "C" long long sub_1409eac20(Struct_1409eac20_table* table /* src: GUESS (
         Struct_1409eac20_form* form = (Struct_1409eac20_form*)*(char**)cur;  // src: GUESS (high)
         Struct_1409eac20_vmSlot* vmSlot = (Struct_1409eac20_vmSlot*)*vmRef;  // src: GUESS (medium)
         if (form && !((form->formFlags >> 5) & 1)) {
-            volatile Struct_1409eac20_mgr* mgr = 0;  // src: GUESS (medium)
+            volatile BSScript__IVirtualMachine* mgr = 0;  // src: GUESS (medium)
             void* mgrObj = 0;  // src: GUESS (medium)
-            char* ref = vmSlot->skyrimVm->unk210;  // src: GUESS (medium)
+            char* ref = (char *)vmSlot->skyrimVm->impl;  // src: GUESS (medium)
             if (ref) {
-                mgr = (Struct_1409eac20_mgr*)ref;
+                mgr = (BSScript__IVirtualMachine*)ref;
                 _InterlockedIncrement((volatile long*)(ref + 8));
                 mgrObj = ref;
             }
             BSScript__IObjectHandlePolicy* policy = (BSScript__IObjectHandlePolicy*)((BSScript__IVirtualMachine*)mgr)->GetObjectHandlePolicy1();  // src: GUESS (medium)
             char* handle = (char*)policy->GetHandleForObject(0x3d, form);  // src: GUESS (high)
-            SkyrimVM* vm = (SkyrimVM*)(vmSlot->skyrimVm);  // src: GUESS (high)
+            SkyrimVM* vm = vmSlot->skyrimVm;  // src: GUESS (high)
             static StaticFixedName onCellLoad("OnCellLoad");
             {
                 AutoMemContext tag(MC_VM_SYSTEM);
@@ -122,7 +94,7 @@ extern "C" long long sub_1409eac20(Struct_1409eac20_table* table /* src: GUESS (
                 vm->RelayEvent(handle, (char*)&onCellLoad, &zeroArgs, 0);
                 BSScript_ZeroFunctionArguments_dtor(&zeroArgs);
             }
-            if (_InterlockedExchangeAdd((volatile long*)&mgr->refCount, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&mgr->_refCount, -1) == 1)
                 ((PolymorphicObject*)mgrObj)->DeletingDtor(1);
         }
         do

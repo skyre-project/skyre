@@ -16,17 +16,6 @@ struct Opaque_14033bdb0_arg3;
 // Opaque_14033bdb0_pendingLoc: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14033bdb0_pendingLoc;
 
-namespace {
-// Struct_14033bdb0_tlsBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14033bdb0_tlsBase {
-    unsigned char _pad_0[0x600];
-    char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
-    unsigned char _pad_601[0x1F];
-    void* scopeQuest;  // 620  // src: LE_MAP (Script::pScopeQuest)
-};
-static_assert(sizeof(Struct_14033bdb0_tlsBase) == 0x628, "Struct_14033bdb0_tlsBase layout");
-}
-
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431dfb70;
 extern "C" char DAT_141838bb8[];
@@ -35,7 +24,7 @@ extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 
 extern "C" char sub_14033bdb0(TESObjectREFR* self /* src: GUESS (low) */, Opaque_14033bdb0_arg2* arg2 /* src: GUESS (low) */, Opaque_14033bdb0_arg3* arg3 /* src: GUESS (low) */, double* outValue /* src: GUESS (medium) */) {
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
-    Struct_14033bdb0_tlsBase* tlsBase = (Struct_14033bdb0_tlsBase*)tlsSlots[g_tls_index];  // src: GUESS (medium)
+    ModuleTlsBlock* tlsBase = tlsSlots[g_tls_index];  // src: GUESS (medium)
     *(unsigned long long*)outValue = 0;
     Opaque_14033bdb0_pendingLoc* pendingLoc = (Opaque_14033bdb0_pendingLoc*)tlsBase->scopeQuest;  // src: GUESS (low)
     if (pendingLoc) {

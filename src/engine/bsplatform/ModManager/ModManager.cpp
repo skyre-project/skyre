@@ -313,7 +313,7 @@ void ModManager::LoadPNGIntoScaleformTexture(void* req__p, void* texture__p, voi
             goto skip_upload;
         }
 
-        obj->rendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, width, heightCopy, scrap.ptr, 0, 0x1C, 0);
+        obj->rendererTexture = (BSGraphics__Texture*)BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, width, heightCopy, scrap.ptr, 0, 0x1C, 0);
         BSScaleformExternalTexture_SetTexture((volatile long**)texture, (volatile long*)obj);
         BSScaleformExternalTexture_QGamebryoTexture((char*)texture);
         texture->isLoaded = 1;

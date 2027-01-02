@@ -1,6 +1,9 @@
 // name: GFxIMEManager::HandleFocus  // src: SCALEFORM_SDK (same string literals 0.808, 5 matched callees agree; declared GFxASCharacter * GFxIMEManager::HandleFocus(GFxMovieView *,GFxASCharacter *,GFxASCharacter *,GFxASCharacter *))
 // sub_140dd4cc0: GFx IME focus transition and candidate list state handler
 #include "types/GString__DataDesc.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASEnvironment.h"
+#include "types/GASStringNode.h"
 #include "types/GFxMovieView.h"
 #include "types/GFxIMEManager.h"
 #include "types/GFxASCharacter.h"
@@ -10,22 +13,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140dd4cc0_unkF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140dd4cc0_unkF0 {
-    unsigned char _pad_0[0x4F8];
-    char* stringManager;  // 4F8  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140dd4cc0_unkF0_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140dd4cc0_unkF0_2 {
-    unsigned char _pad_0[0x4F8];
-    char* stringManager;  // 4F8  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140dd4cc0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -43,51 +30,6 @@ struct Struct_140dd4cc0_unk98 {
     unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140dd4cc0_unk98) == 0x60, "Struct_140dd4cc0_unk98 layout");
-}
-
-namespace {
-// Struct_140dd4cc0_o: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dd4cc0_o {
-    unsigned char _pad_0[0x10];
-    int RefCount;  // 10  src: GUESS (low) (field of GASStringNode)
-};
-static_assert(sizeof(Struct_140dd4cc0_o) == 0x14, "Struct_140dd4cc0_o layout");
-}
-
-namespace {
-// Struct_140dd4cc0_strLang: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd4cc0_strLang {
-    unsigned char _pad_0[0x10];
-    unsigned int RefCount;  // 10  src: GUESS (low) (field of GASStringNode)
-};
-static_assert(sizeof(Struct_140dd4cc0_strLang) == 0x14, "Struct_140dd4cc0_strLang layout");
-}
-
-namespace {
-// Struct_140dd4cc0_strStatus: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd4cc0_strStatus {
-    unsigned char _pad_0[0x10];
-    unsigned int RefCount;  // 10  src: GUESS (low) (field of GASStringNode)
-};
-static_assert(sizeof(Struct_140dd4cc0_strStatus) == 0x14, "Struct_140dd4cc0_strStatus layout");
-}
-
-namespace {
-// Struct_140dd4cc0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd4cc0_v14 {
-    unsigned char _pad_0[0xF0];
-    long long stringContext;  // F0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140dd4cc0_v14) == 0xF8, "Struct_140dd4cc0_v14 layout");
-}
-
-namespace {
-// Struct_140dd4cc0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd4cc0_v16 {
-    unsigned char _pad_0[0xF0];
-    long long stringContext;  // F0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140dd4cc0_v16) == 0xF8, "Struct_140dd4cc0_v16 layout");
 }
 
 namespace {
@@ -198,18 +140,18 @@ extern "C" GFxASCharacter* sub_140dd4cc0(GFxIMEManager* imeManager /* src: GUESS
                 matchBuffer[0] = 0;
                 do {
                     unsigned int curFlags = flags | 1;
-                    Struct_140dd4cc0_v14* environment = (Struct_140dd4cc0_v14*)(*(int64_t(__fastcall**)(uint64_t*))(cur->unk00)->unkE0)((uint64_t*)cur);
-                    Struct_140dd4cc0_strLang* strLang = (Struct_140dd4cc0_strLang*)GASStringManager_CreateConstStringNode(
-                        ((Struct_140dd4cc0_unkF0*)environment->stringContext)->stringManager, "isLanguageBar", 0xD, 0);
+                    GASEnvironment* environment = (GASEnvironment*)(*(int64_t(__fastcall**)(uint64_t*))(cur->unk00)->unkE0)((uint64_t*)cur);
+                    GASStringNode* strLang = (GASStringNode*)GASStringManager_CreateConstStringNode(
+                        (char *)environment->StringContext_pContext->StringManager, "isLanguageBar", 0xD, 0);
                     ++strLang->RefCount;
                     int64_t langContext = (*(int64_t(__fastcall**)(uint64_t*))(cur->unk00)->unkE0)((uint64_t*)cur);
                     bool matched = true;
-                    Struct_140dd4cc0_strStatus* strStatus = nullptr;
+                    GASStringNode* strStatus = nullptr;
                     if (!(*(uint8_t(__fastcall**)(uint64_t*, int64_t, unsigned long long**, char*))(cur->objectInterface)->unk58)((uint64_t*)&cur->objectInterface, langContext + 0xF0, (unsigned long long**)&strLang, matchBuffer)) {
                         curFlags |= 2;
-                        Struct_140dd4cc0_v16* statusEnv = (Struct_140dd4cc0_v16*)(*(int64_t(__fastcall**)(uint64_t*))(cur->unk00)->unkE0)((uint64_t*)cur);
-                        strStatus = (Struct_140dd4cc0_strStatus*)GASStringManager_CreateConstStringNode(
-                            ((Struct_140dd4cc0_unkF0_2*)statusEnv->stringContext)->stringManager, "isStatusWindow", 0xE, 0);
+                        GASEnvironment* statusEnv = (GASEnvironment*)(*(int64_t(__fastcall**)(uint64_t*))(cur->unk00)->unkE0)((uint64_t*)cur);
+                        strStatus = (GASStringNode*)GASStringManager_CreateConstStringNode(
+                            (char *)statusEnv->StringContext_pContext->StringManager, "isStatusWindow", 0xE, 0);
                         ++strStatus->RefCount;
                         int64_t statusCtx = (*(int64_t(__fastcall**)(uint64_t*))(cur->unk00)->unkE0)((uint64_t*)cur);
                         if (!(*(uint8_t(__fastcall**)(uint64_t*, int64_t, unsigned long long**, char*))(cur->objectInterface)->unk58)((uint64_t*)&cur->objectInterface, statusCtx + 0xF0, (unsigned long long**)&strStatus, matchBuffer)) {
@@ -219,13 +161,13 @@ extern "C" GFxASCharacter* sub_140dd4cc0(GFxIMEManager* imeManager /* src: GUESS
                     if ((curFlags & 2) != 0) {
                         Obj* o = (Obj*)strStatus;
                         curFlags &= ~2u;
-                        if (--((Struct_140dd4cc0_o*)o)->RefCount == 0)
+                        if (--((GASStringNode*)o)->RefCount == 0)
                             GASStringNode_ReleaseNode(o);
                     }
                     {
                         Obj* o = (Obj*)strLang;
                         flags = curFlags & ~1u;
-                        if (--((Struct_140dd4cc0_o*)o)->RefCount == 0)
+                        if (--((GASStringNode*)o)->RefCount == 0)
                             GASStringNode_ReleaseNode(o);
                     }
                     if (matched) {

@@ -15,19 +15,12 @@ struct Struct_140254e90_head {
 static_assert(sizeof(Struct_140254e90_head) == 0x10, "Struct_140254e90_head layout");
 }
 
-namespace {
-// Struct_140254e90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140254e90_self {
-    void* unk00;                        // 00
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140254e90_self) == 0x10, "Struct_140254e90_self layout");
-}
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
 #include "call_noexcept.h"
+#include "types/_nested.h"
 
-extern "C" void sub_140254e90(Struct_140254e90_self* self /* src: GUESS (medium) */) throw(...) {
+extern "C" void sub_140254e90(clib::BSSimpleList<void *>* self /* src: GUESS (medium) */) throw(...) {
     Struct_140254e90_head* node = (Struct_140254e90_head*)self->next;  // src: GUESS (medium)
     Opaque_140254e90_lastSlot* lastSlot = 0;  // src: GUESS (medium)
     if (node) {
@@ -37,14 +30,14 @@ extern "C" void sub_140254e90(Struct_140254e90_self* self /* src: GUESS (medium)
             *(void**)lastSlot = 0;
             Struct_140254e90_head* head = (Struct_140254e90_head*)self->next;  // src: GUESS (medium)
             if (head) {
-                CallNoexcept(sub_140254e90, (Struct_140254e90_self*)head);
+                CallNoexcept(sub_140254e90, (clib::BSSimpleList<void *>*)head);
                 // free the detached child node (size 0x10)
                 CallNoexcept(operator_delete_sized, (void*)((char*)head), 0x10);
             }
-            self->next = node;
+            self->next = (clib::BSSimpleList<void *> *)node;
         } while (node);
-        self->unk00 = 0;
+        self->item = 0;
     } else {
-        self->unk00 = 0;
+        self->item = 0;
     }
 }

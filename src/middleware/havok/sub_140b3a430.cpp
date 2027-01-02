@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/hkpShapeRayCastOutput.h"
 
 namespace {
 // Struct_trace_rec_cur: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -11,17 +12,6 @@ struct Struct_trace_rec_cur {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
 };
-}
-
-namespace {
-// Struct_140b3a430_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b3a430_a4 {
-    unsigned char _pad_0[0x10];
-    float hitFraction;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x2C];
-    unsigned int shapeKeyIndex;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b3a430_a4) == 0x44, "Struct_140b3a430_a4 layout");
 }
 
 namespace {
@@ -71,8 +61,8 @@ extern "C" char* sub_140b3a430(__m128* self, Struct_140b3a430_a2* out /* src: GU
         __m128 s = _mm_add_ps(_mm_mul_ps(c, *input), _mm_mul_ps(rayEnd, shuffled));
         __m128 m = _mm_and_ps(_mm_sub_ps(s, self[3]), *(__m128*)kMask_AllA_copy2);
         if ((_mm_movemask_ps(_mm_cmple_ps(m, self[4])) & 7) == 7) {
-            unsigned int idx = ((Struct_140b3a430_a4*)results)->shapeKeyIndex;
-            ((Struct_140b3a430_a4*)results)->hitFraction = t;
+            unsigned int idx = ((hkpShapeRayCastOutput*)results)->shapeKeyIndex;
+            ((hkpShapeRayCastOutput*)results)->hitFraction = t;
             *results = self[2];
             ((int*)results)[8 + idx] = -1;
             out->isHit = 1;

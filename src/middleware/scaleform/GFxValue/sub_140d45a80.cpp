@@ -2,20 +2,12 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds an "instance{0}" tag iterator over self's pool, allocates per-instance records, and returns *out = result.
 #include "types/GASGlobalContext.h"
+#include "types/GASStringNode.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GMemoryHeap.h"
 #include <string.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d45a80_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d45a80_v9 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d45a80_v9) == 0x14, "Struct_140d45a80_v9 layout");
-}
 
 extern "C" void GMsgFormat_ctor(char* self, void* args);  // 140d70350
 extern "C" void GMsgFormat_Parse(char* p, const char* s);  // 140d73800
@@ -88,8 +80,8 @@ extern "C" void** sub_140d45a80(GFxMovieRoot* self, void** out) {
     GMsgFormat_FinishFormatD(f.ctx);
     GMsgFormat_dtor(f.ctx);
     void* mgr = (void*)((GASGlobalContext*)((void*)self->pGlobalContext))->StringManager;
-    Struct_140d45a80_v9* stringNode = (Struct_140d45a80_v9*)GASStringManager_CreateStringNode_09c80(mgr, f.v19);
+    GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_09c80(mgr, f.v19);
     *out = stringNode;
-    ++stringNode->refCount;
+    ++stringNode->RefCount;
     return out;
 }

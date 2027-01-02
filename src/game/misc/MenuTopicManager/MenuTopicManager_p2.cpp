@@ -2,6 +2,7 @@
 // Layout: types/MenuTopicManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MenuTopicManager.cpp.
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1405ef4c0.h"
 #include "types/Struct_1405eec80.h"
@@ -43,14 +44,6 @@ static_assert(sizeof(Struct_1405eec80_item) == 0x20, "Struct_1405eec80_item layo
 struct BGSStoryTeller;
 struct PlayerCharacter;
 
-namespace {
-// Struct_1405eec80_in: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405eec80_in {
-    long long item;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405eec80_in) == 0x10, "Struct_1405eec80_in layout");
-}
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" bool sub_1405f2710(void* l);
@@ -146,7 +139,7 @@ void MenuTopicManager::sub_1405eec80(long long* l__p, bool flag) {
             Struct_1405eec80* rec = l->menuTopic;  // src: GUESS (medium) owner record at head of list
             if (rec) {
                 if (!rec->unk48) {
-                    Struct_1405eec80_in* in = (Struct_1405eec80_in*)&(*(unsigned char(*)[8])((Struct_1405eec80_rec*)rec)->responses);  // src: GUESS (medium) inner item list
+                    clib::BSSimpleList<void *>* in = (clib::BSSimpleList<void *>*)&(*(unsigned char(*)[8])((Struct_1405eec80_rec*)rec)->responses);  // src: GUESS (medium) inner item list
                     if (in) {
                         while (!sub_1405ecf20(in)) {
                             Struct_1405eec80_item* item = (Struct_1405eec80_item*)in->item;  // src: GUESS (medium) inner item (0x40 bytes)
@@ -157,8 +150,8 @@ void MenuTopicManager::sub_1405eec80(long long* l__p, bool flag) {
                             }
                             long long* nx = (long long*)in->next;  // src: GUESS (medium) next inner node
                             if (nx) {
-                                in->next = *(long long*)&((SpeechQueueNode*)nx)->next;
-                                in->item = *nx;
+                                in->next = (clib::BSSimpleList<void *> *)*(long long*)&((SpeechQueueNode*)nx)->next;
+                                in->item = (void *)*nx;
                                 *(long long*)&((SpeechQueueNode*)nx)->next = 0;
                                 BSSimpleList_Clear_ece80(nx);
                                 operator_delete_sized(nx, 0x10);

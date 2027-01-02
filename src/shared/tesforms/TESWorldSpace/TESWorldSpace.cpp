@@ -5,6 +5,8 @@
 #include "record_of.h"
 #include "engine_slots.h"
 #include "types/BaseFormComponent.h"
+#include "types/BSHandleRefObject.h"
+#include "types/BGSEncounterZone.h"
 #include "ref_release.h"
 #include "polymorphic_object.h"
 #include <float.h>
@@ -144,15 +146,6 @@ static_assert(sizeof(Struct_14030fa00_p) == 0x130, "Struct_14030fa00_p layout");
 }
 
 namespace {
-// Struct_14030e3b0_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14030e3b0_form {
-    unsigned char _pad_0[0x28];
-    long long location;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14030e3b0_form) == 0x30, "Struct_14030e3b0_form layout");
-}
-
-namespace {
 // Struct_14030eef0_map: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14030eef0_map {
     void* unk00;  // 00
@@ -257,17 +250,6 @@ static_assert(sizeof(Struct_14030eef0_bucketNode) == 0x18, "Struct_14030eef0_buc
 }
 
 namespace {
-// Struct_1403dbec0_refs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403dbec0_refs {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1403dbec0_refs) == 0x18, "Struct_1403dbec0_refs layout");
-}
-
-namespace {
 // Struct_1409976d0_pickResult: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409976d0_pickResult {
     unsigned char _pad_0[0x8];
@@ -284,7 +266,7 @@ namespace {
 struct Struct_1403dbec0_node {
     int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    Struct_1403dbec0_refs* refs;       // 08  src: GUESS (low)
+    clib::BSTArray<void>* refs;       // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403dbec0_node) == 0x18, "Struct_1403dbec0_node layout");
@@ -897,15 +879,6 @@ struct MapTable {
     MapItem** buckets;
 };
 
-}
-namespace {
-// Struct_140310230_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140310230_entry {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140310230_entry) == 0x2C, "Struct_140310230_entry layout");
 }
 namespace {
 // Struct_140310230_slots: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1626,16 +1599,16 @@ long long TESWorldSpace::GetLocation() {
     if (cachedLocation) return cachedLocation;
     long long encounterZone = (long long)this->encounterZone;
     if (!encounterZone) return cachedLocation;
-    Struct_14030e3b0_form* form = (Struct_14030e3b0_form*)encounterZone;  // src: GUESS (medium)
+    BGSEncounterZone* form = (BGSEncounterZone*)encounterZone;  // src: GUESS (medium)
     if (!((unsigned char)(this->formFlags >> 3) & 1)) {
         // zone id is not resolved yet; ask the file/form system for it
         unsigned int uitempint /* name src: FO4_PDB */ = encounterZone;  // name was: formId (GUESS medium)
         TESFile* resolved = TESForm_GetFile(this, 0xFFFFFFFFu);  // src: GUESS (low)
         ((TESForm*)&uitempint)->AddCompileIndex(resolved);
-        form = (Struct_14030e3b0_form*)TESForm_GetFormByNumericID(uitempint);
+        form = (BGSEncounterZone*)TESForm_GetFormByNumericID(uitempint);
     }
     if (!form || (char*)form == BGSEncounterZone_pNoZone) return cachedLocation;
-    return form->location;
+    return (long long)form->data.location;
 }
 
 // sub_14030eef0  name: TESWorldSpace::GetOverlappedMultiBoundRefs  // src: LE_MAP (?GetOverlappedMultiBoundRefs@TESWorldSpace@@QAEPAV?$BSSimpleList@PAVTESObjectREFR@@@@PAVTESObjectCELL@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -2082,12 +2055,12 @@ __int64 TESWorldSpace::ForEachFixedPersistentRef(Opaque_1403dbec0_filter* filter
                         bool done;  // src: GUESS (medium)
                         for (done = node->next == 0; !done; done = (node == this->fixedPersistentRefMap.sentinel)) {
                             if (node->key == (int)key) {
-                                Struct_1403dbec0_refs* refs = node->refs;  // src: GUESS (medium)
+                                clib::BSTArray<void>* refs = node->refs;  // src: GUESS (medium)
                                 if (refs) {
                                     result = 1;
-                                    u64 count = refs->count;  // src: GUESS (medium)
+                                    u64 count = refs->size;  // src: GUESS (medium)
                                     if ((unsigned)count) {
-                                        TESObjectREFR** it = (TESObjectREFR**)refs->entries;  // src: COMMONLIB (fixedPersistentRefMap: BSTArray<NiPointer<TESObjectREFR>>)
+                                        TESObjectREFR** it = (TESObjectREFR**)refs->data;  // src: COMMONLIB (fixedPersistentRefMap: BSTArray<NiPointer<TESObjectREFR>>)
                                         TESObjectREFR** end = &it[count];  // src: GUESS (medium)
                                         // Run the filter over each ref in this cell's bucket; stop on first non-1 result.
                                         for (; it != end; ++it) {
@@ -2593,10 +2566,10 @@ unsigned int TESWorldSpace::ClearPersistentRefData() {
         if (entry_count) {
             size_t remaining = entry_count;  // src: GUESS (medium)
             do {
-                Struct_140310230_entry* entry = (Struct_140310230_entry*)*(char**)entries;  // src: GUESS (medium)
+                TESObjectREFR* entry = (TESObjectREFR*)*(char**)entries;  // src: GUESS (medium)
                 if (entry) {
-                    char* entry_obj = (char*)&entry->handleRefBase;  // src: GUESS (medium)
-                    if (((_InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) - 1) & 0x3FF) == 0)
+                    char* entry_obj = (char*)&static_cast<BSHandleRefObject&>(*entry);  // src: GUESS (medium)
+                    if (((_InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) - 1) & 0x3FF) == 0)
                         ((NiRefObject*)entry_obj)->DeleteThis();
                 }
                 entries += 8;

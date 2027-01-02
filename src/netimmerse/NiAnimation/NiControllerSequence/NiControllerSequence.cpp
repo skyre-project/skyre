@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiTimeController.h"
+#include "types/NiControllerSequence__InterpArrayItem.h"
 #include "types/NiBinaryStream.h"
 #include "ref_release.h"
 #include "types/NiBlendTransformInterpolator.h"
@@ -40,16 +41,6 @@ namespace {
 struct Struct_140f58fb0_a0_el {
     unsigned char unk00[0x28];  // 00
 };
-}
-
-namespace {
-// Struct_140f544d0_elem20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f544d0_elem20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x11];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char priority[0x7];           // 19  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f544d0_elem20) == 0x20, "Struct_140f544d0_elem20 layout");
 }
 
 namespace {
@@ -522,14 +513,14 @@ void NiControllerSequence::LoadBinary(NiStream* stream /* src: GUESS (medium) */
     unsigned int i = 0;  // src: GUESS (medium) (loop index over arraySize)
     if (this->arraySize > 0) {
         do {
-            Struct_140f544d0_elem20* elem20 = (Struct_140f544d0_elem20*)((Struct_140f544d0_unk00_el*)this->interpArray.unk00)[(unsigned long long)i].unk00;  // src: GUESS (medium) (interp array element)
+            NiControllerSequence__InterpArrayItem* elem20 = (NiControllerSequence__InterpArrayItem*)((Struct_140f544d0_unk00_el*)this->interpArray.unk00)[(unsigned long long)i].unk00;  // src: GUESS (medium) (interp array element)
             NiObject* interpLink = NiStream_ResolveLinkID(stream);  // src: GUESS (low)
             AssignSmartPtr((RefObj_140f544d0**)elem20, (RefObj_140f544d0*)interpLink);
 
             NiObject* blendLink = NiStream_ResolveLinkID(stream);  // src: GUESS (low)
-            AssignSmartPtr((RefObj_140f544d0**)&elem20->unk08, (RefObj_140f544d0*)blendLink);
+            AssignSmartPtr((RefObj_140f544d0**)&elem20->interpCtlr, (RefObj_140f544d0*)blendLink);
 
-            NiStreamLoadBinary(*stream, elem20->priority[0]);
+            NiStreamLoadBinary(*stream, ((unsigned char*)&elem20->priority)[0]);
 
             long long* elem28 = (long long*)((Struct_140f544d0_unk00_el_2*)this->idTagArray.unk00)[(unsigned long long)i].unk00;  // src: GUESS (medium) (idTag array element)
             stream->LoadFixedString(elem28);

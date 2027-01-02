@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d3e230: constructs a 0x98-byte object plus a 0x40-byte refcounted helper, wires them into *a1 and returns a1.
 #include "types/GFxMovieDefImpl.h"
+#include "engine_views.h"
 #include "types/GFxLoadXMLTask.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxLoadQueueEntry.h"
@@ -11,14 +12,6 @@
 #include "types/GFxLoadStates.h"
 #include "global_names.h"  // global names
 #include "types/GFxMovieRoot.h"
-
-namespace {
-// Struct_140d3e230_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d3e230_xFFFFFFFFFFFFFFFCull {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d3e230_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -158,7 +151,7 @@ extern "C" unsigned long long* sub_140d3e230(GFxLoadQueueEntryMT_LoadXML* self, 
         RefCountImpl_Release(taskInterface);
     }
 
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d3e230_xFFFFFFFFFFFFFFFCull*)(fileName & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(fileName & 0xFFFFFFFFFFFFFFFCull))->refCount)[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(fileName & 0xFFFFFFFFFFFFFFFCull));
 
     return (unsigned long long*)self;

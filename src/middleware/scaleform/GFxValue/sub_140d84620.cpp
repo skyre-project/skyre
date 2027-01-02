@@ -2,17 +2,13 @@
 // sub_140d84620: MovieClipLoader.getProgress(target): looks up the load progress kept for the target's path and returns
 // a new object with bytesLoaded and bytesTotal set (an empty object when nothing is known), or undefined for a wrong 'this'.
 #include "types/GString__DataDesc.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASStringNode.h"
+#include "types/GASFnCall.h"
+#include "types/GASEnvironment.h"
 #include <cstddef>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_SetIntMember_name: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_SetIntMember_name {
-    unsigned char _pad_0[0x10];
-    int unk10;  // 10
-};
-}
 
 namespace {
 // Struct_140d84620_table_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -22,42 +18,11 @@ struct Struct_140d84620_table_el {
 }
 
 namespace {
-// Struct_140d84620_pathName: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d84620_pathName {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-}
-
-namespace {
 // GASFnCall: the call frame of a native ActionScript function; src: SHAPE (class not known)
-struct Struct_140d84620_fnCall {
-    unsigned char _pad_0[0x8];
-    unsigned char* result;              // 08  GASValue* the return value  // src: GUESS (confidence: high) (set to undefined, then to the object)
-    char* thisPtr;                      // 10  // src: GUESS (confidence: high) (object type 0x19 checked)
-    unsigned char _pad_18[0x18];
-    char* env;                          // 30  // src: GUESS (confidence: high) (environment)
-    int argCount;                       // 38  // src: GUESS (confidence: high) (compared with 1)
-    unsigned char _pad_3c[0x4];
-};
-static_assert(sizeof(Struct_140d84620_fnCall) == 0x40, "Struct_140d84620_fnCall layout");
-static_assert(offsetof(Struct_140d84620_fnCall, argCount) == 0x38, "argCount");
 
 // the global context reached through env+0xF0; src: SHAPE
-struct Struct_140d84620_globalContext {
-    unsigned char _pad_0[0x4F8];
-    char* stringManager;  // 4F8  // src: GUESS (confidence: medium) (strings are created from it)
-    unsigned char _pad_500[0x20];
-    void** heap;  // 520  // src: GUESS (confidence: medium) (object memory is allocated from it)
-};
-static_assert(sizeof(Struct_140d84620_globalContext) == 0x528, "Struct_140d84620_globalContext layout");
 
 // the environment; src: SHAPE
-struct Struct_140d84620_env {
-    unsigned char _pad_0[0xF0];
-    Struct_140d84620_globalContext* stringContext;  // F0  // src: GUESS (confidence: medium) (its address is passed as string context)
-};
-static_assert(sizeof(Struct_140d84620_env) == 0xF8, "Struct_140d84620_env layout");
 
 // the new GASObject; src: SHAPE
 struct Struct_140d84620_object {
@@ -110,41 +75,41 @@ extern "C" void* DAT_143275ae0;  // global heap
 
 namespace {
 // Set one integer member of the new object; src: GUESS (high)
-static __forceinline void SetIntMember(Struct_140d84620_fnCall* fn, Struct_140d84620_object* object, const char* nameText,
+static __forceinline void SetIntMember(GASFnCall* fn, Struct_140d84620_object* object, const char* nameText,
                                        unsigned long long nameLength, int number) {
-    Struct_140d84620_env* env = (Struct_140d84620_env*)fn->env;
+    GASEnvironment* env = fn->Env;
     alignas(16) Struct_140d84620_value value;  // 16-aligned like retail
     value.type = 4;
     value.intValue = number;
     alignas(16) unsigned char flags = 0;
-    char* name = GASStringManager_CreateConstStringNode(env->stringContext->stringManager, nameText, nameLength, 0);
-    ++((Struct_SetIntMember_name*)name)->unk10;
-    ((SetMemberFn)object->memberVtbl[0x50 / 8])(&object->memberVtbl, &env->stringContext, &name, &value, &flags);
-    if (--((Struct_SetIntMember_name*)name)->unk10 == 0)
+    char* name = GASStringManager_CreateConstStringNode((char *)env->StringContext_pContext->StringManager, nameText, nameLength, 0);
+    ++((GASStringNode*)name)->RefCount;
+    ((SetMemberFn)object->memberVtbl[0x50 / 8])(&object->memberVtbl, &env->StringContext_pContext, &name, &value, &flags);
+    if (--((GASStringNode*)name)->RefCount == 0)
         GASStringNode_ReleaseNode(name);
     GASValue_dtor(&value);
 }
 }  // namespace
 
-extern "C" void sub_140d84620(Struct_140d84620_fnCall* fn /* src: GUESS (high) */) {
-    if (fn->argCount < 1)
+extern "C" void sub_140d84620(GASFnCall* fn /* src: GUESS (high) */) {
+    if (fn->NArgs < 1)
         return;
 
-    unsigned char* result = fn->result;
+    unsigned char* result = (unsigned char *)fn->Result;
     GASValue_DropRefs(result);
     *result = 0;
-    if (((GetObjectTypeFn)(*(void***)fn->thisPtr)[0x10 / 8])(fn->thisPtr) != 0x19)
+    if (((GetObjectTypeFn)(*(void***)fn->ThisPtr)[0x10 / 8])((char *)fn->ThisPtr) != 0x19)
         return;
 
-    char* loader = fn->thisPtr;
-    void** heap = ((Struct_140d84620_env*)fn->env)->stringContext->heap;
+    char* loader = (char *)fn->ThisPtr;
+    void** heap = (void **)fn->Env->StringContext_pContext->pHeap;
     void* memory = ((AllocFn)(*(void***)heap)[0x50 / 8])(heap, 0x68, 0);
     Struct_140d84620_object* object = nullptr;
     if (memory)
-        object = (Struct_140d84620_object*)GASObject_ctor_10f50((void**)memory, fn->env);
+        object = (Struct_140d84620_object*)GASObject_ctor_10f50((void**)memory, (char *)fn->Env);
 
     // The target path as a string.
-    char* env = fn->env;
+    char* env = (char *)fn->Env;
     void* argument = GASFnCall_Arg((char*)fn, 0);
     char* pathName;
     GASValue_ToStringImpl(argument, &pathName, env, 0xFFFFFFFFu, 0);
@@ -167,8 +132,8 @@ extern "C" void sub_140d84620(Struct_140d84620_fnCall* fn /* src: GUESS (high) *
         SetIntMember(fn, object, str_bytesTotal, 0xA, progress->bytesTotal);
     }
 
-    GASValue_SetAsObject(fn->result, object);
-    if (--((Struct_140d84620_pathName*)pathName)->refCount == 0)
+    GASValue_SetAsObject((unsigned char *)fn->Result, object);
+    if (--((GASStringNode*)pathName)->RefCount == 0)
         GASStringNode_ReleaseNode(pathName);
     if (object) {
         unsigned int count = object->refCount;

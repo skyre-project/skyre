@@ -1,5 +1,7 @@
 // name: RegisterPrefixMatchedEntries  // src: GUESS (confidence: low) (scans 0x18-byte entries, filters by prefix global via _strnicmp, inserts suffix keys with index valu)
 #include "types/hkbVariableValueSet.h"
+#include "types/_nested.h"
+#include "types/BSFixedString.h"
 #include <string.h>
 #include "global_names.h"  // global names
 
@@ -39,20 +41,6 @@ struct Struct_140be22d0_slot_2 {
     char* next;  // 200  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be22d0_slot_2) == 0x208, "Struct_140be22d0_slot_2 layout");
-}
-
-// Opaque_140be22d0_tmp: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140be22d0_tmp;
-
-namespace {
-// Struct_140be22d0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140be22d0_list {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140be22d0_list) == 0x28, "Struct_140be22d0_list layout");
 }
 
 namespace {
@@ -95,7 +83,7 @@ extern "C" __declspec(dllimport) int _strnicmp(const char*, const char*, unsigne
 
 typedef char* (*FnAlloc208)(char*, char*);
 
-extern "C" long long sub_140be22d0(Struct_140be22d0_list* list /* src: GUESS (medium) */, Struct_140be22d0_table* table /* src: GUESS (medium) */) {
+extern "C" long long sub_140be22d0(clib::BSTScatterTableBody* list /* src: GUESS (medium) */, Struct_140be22d0_table* table /* src: GUESS (medium) */) {
     Struct_140be22d0_cur* cur = 0;  // src: GUESS (medium)
     char* end = 0;  // src: GUESS (medium)
     char* stop;  // src: GUESS (medium)
@@ -128,7 +116,7 @@ extern "C" long long sub_140be22d0(Struct_140be22d0_list* list /* src: GUESS (me
                 char* tmpStr;  // src: GUESS (low)
                 char* nameStr = *(char**)cur;  // src: GUESS (medium)
                 unsigned suffixOff = BSFixedString_length((char* const*)&g_striState_2);  // src: GUESS (low)
-                Opaque_140be22d0_tmp* tmp = (Opaque_140be22d0_tmp*)BSFixedString_ctor_b0f90(&tmpStr, nameStr + suffixOff);  // src: GUESS (low)
+                BSFixedString* tmp = (BSFixedString*)BSFixedString_ctor_b0f90(&tmpStr, nameStr + suffixOff);  // src: GUESS (low)
                 BSFixedString_MoveAssign((char*)&keyStr, (char*)tmp);
                 BSFixedString_Release(&tmpStr);
                 int value = ((int*)(((hkbVariableValueSet*)table->variableValues)->wordVariableValues.data))[index];  // src: GUESS (medium)

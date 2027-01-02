@@ -2,6 +2,8 @@
 // Layout: types/BSPathingLocation.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSPathingLocation.cpp.
 #include "types/BSPathingLocation.h"
+#include "engine_views.h"
+#include "types/BSNavmesh.h"
 #include "types/BSPathingCell.h"
 #include "types/BSPathingCellManager.h"
 #include "types/Struct_1411b6bf0.h"
@@ -35,8 +37,6 @@ struct Tmp {
 struct BSNavmesh;
 // Opaque_1411b66b0_newRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411b66b0_newRef;
-// Opaque_1411b66b0_srcPtr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1411b66b0_srcPtr;
 // BSNavmeshInfo in sub_1411b66b0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1411b66b0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -68,15 +68,6 @@ struct Struct_1411b66b0_src {
 static_assert(sizeof(Struct_1411b66b0_src) == 0x20, "Struct_1411b66b0_src layout");
 }
 extern "C" void* BSNavmesh_QNavmeshInfo(BSNavmesh* p);
-namespace {
-// Struct_1411b6760_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411b6760_oldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411b6760_oldRef) == 0x10, "Struct_1411b6760_oldRef layout");
-}
 // Opaque_1411b6760_srcPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411b6760_srcPtr;
 // BSNavmeshInfo in sub_1411b6760: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
@@ -124,15 +115,6 @@ static_assert(sizeof(Struct_1411b6df0_req) == 0x20, "Struct_1411b6df0_req layout
 extern "C" char BSTArray_CopyTo_b8840(void* src, void* dst);
 extern "C" void BSTScrapArray_Push_b8a50(void* arr, void* val);
 namespace {
-// Struct_1411b6e50_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411b6e50_held {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411b6e50_held) == 0x10, "Struct_1411b6e50_held layout");
-}
-namespace {
 // Struct_1411b6e50_pp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b6e50_pp {
     void* ptr;  // 00  // src: FO4_PDB (confidence: medium) (BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>::pPtr)
@@ -179,8 +161,8 @@ char* BSPathingLocation::ctor_b66b0(void* arLoc__p) {
     out->x = arLoc->x;
     out->y = arLoc->y;
     out->z = arLoc->z;
-    Opaque_1411b66b0_srcPtr* srcPtr = (Opaque_1411b66b0_srcPtr*)arLoc->navmesh;  // src: GUESS (medium) (raw pointer read from src+0)
-    out->navMesh = (srcPtr != nullptr) ? BSNavmesh_QNavmeshInfo((BSNavmesh*)srcPtr) : nullptr;
+    BSNavmesh* srcPtr = (BSNavmesh*)arLoc->navmesh;  // src: GUESS (medium) (raw pointer read from src+0)
+    out->navMesh = (srcPtr != nullptr) ? BSNavmesh_QNavmeshInfo(srcPtr) : nullptr;
     out->navMeshes = 0;
     out->ref = 0;
     out->triangle = arLoc->triangleIndex;
@@ -220,7 +202,7 @@ char* BSPathingLocation::ctor_b6760(Struct_1412418c0* arLoc /* name src: FO4_PDB
     if (obj) {
         // Swap the refcounted pointer at dst+0x20 with obj+0x38, adjusting refcounts.
         BSPathingCell* newRef = (BSPathingCell*)obj->cell;  // src: GUESS (medium)
-        Struct_1411b6760_oldRef* oldRef = (Struct_1411b6760_oldRef*)dst->ref;  // src: GUESS (medium)
+        CountedObject* oldRef = (CountedObject*)dst->ref;  // src: GUESS (medium)
         if ((char*)newRef != (char*)oldRef) {
             if (newRef)
                 _InterlockedIncrement((volatile long*)&newRef->_refCount);
@@ -258,7 +240,7 @@ bool BSPathingLocation::GetNavMesh(void* pp__p) {
     SKD_FN(1411b6e50);
     BSPathingLocation* self = (BSPathingLocation*)this;
     Struct_1411b6e50_pp* pp /* src: GUESS (medium) */ = (Struct_1411b6e50_pp*)pp__p;
-    Struct_1411b6e50_held* held = (Struct_1411b6e50_held*)pp->ptr;  // src: GUESS (medium)
+    CountedObject* held = (CountedObject*)pp->ptr;  // src: GUESS (medium)
     if (held != 0) {
         pp->ptr = 0;
         // refcount at +8; last reference drops through vtable slot 0

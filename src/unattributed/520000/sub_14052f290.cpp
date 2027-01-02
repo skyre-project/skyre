@@ -1,16 +1,9 @@
 // name: BSTArray_PushBackAddRef  // src: GUESS (confidence: medium) (reserves a slot via ReserveSlot, stores the pointer, and interlocked-increments its +8 refcount)
 // sub_14052f290 -- BSTArray push-back of an intrusive-refcounted pointer (atomic addref at +8).
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "skd_ints.h"
-
-namespace {
-// Struct_14052f290_src: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14052f290_src {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
@@ -33,7 +26,7 @@ extern "C" void sub_14052f290(clib::BSTArray<void>* arr /* src: GUESS (medium) *
         s64* slot = &((s64*)(*(char**)arr))[(unsigned long long)slotIndex];  // src: GUESS (medium) -- new element slot
         *slot = *src;
         long long refPtr = *src;  // src: GUESS (medium) -- pointer being stored
-        if (refPtr) _InterlockedIncrement((long*)&((Struct_14052f290_src*)refPtr)->refCount[0]);  // addref before publishing
+        if (refPtr) _InterlockedIncrement((long*)&((unsigned char*)&((CountedObject*)refPtr)->refCount)[0]);  // addref before publishing
         *slot = refPtr;
     }
 }

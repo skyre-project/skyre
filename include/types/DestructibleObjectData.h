@@ -7,6 +7,8 @@
 #include "skd.h"
 
 struct QueuedFile;
+struct DestructibleObjectStage;
+
 struct DestructibleObjectData {
     SKD_METHOD long long Destruct_1401d25e0();          // sub_1401d25e0
 
@@ -15,7 +17,7 @@ struct DestructibleObjectData {
     uint8_t numStages;                        // 04  // src: FO4_PDB (confidence: high) DestructibleObjectData::cNumStages (bound of the loop over the stages)
     uint8_t flags;                            // 05  // src: FO4_PDB (confidence: medium) DestructibleObjectData::cFlags
     unsigned char _pad_6[0x2];
-    void* stagesArray;                        // 08  // src: FO4_PDB (confidence: high) DestructibleObjectData::pStagesArray (one pointer to a stage of 0x28 bytes per entry)
+    DestructibleObjectStage** stagesArray;    // 08  // src: FO4_PDB (confidence: high) DestructibleObjectData::pStagesArray (one pointer to a stage of 0x28 bytes per entry)  // type src: COMMONLIB, FO4_PDB (pointer to one pointer per stage)
     uint32_t replacementModelRefCount;        // 10  // src: FO4_PDB (confidence: medium) DestructibleObjectData::iReplacementModelRefCount
     unsigned char _pad_14[0x4];
     QueuedFile* preloadedReplacementModels;   // 18  // src: FO4_PDB (confidence: high) DestructibleObjectData::spPreloadedReplacementModels (counted reference, released with the data)  // type src: FO4_PDB

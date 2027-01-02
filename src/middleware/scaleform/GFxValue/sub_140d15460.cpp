@@ -4,6 +4,7 @@
 // argument stack of a1+0x30 and a "params" block (vtbl_141a23588), store the result Value into *(a1+8), then
 // pop the pushed args and drop the refs taken on the way.
 #include "types/GASValue.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/GFxASCharacter.h"
 #include "types/Struct_140d0f0b0.h"
 #include "types/GFxValueSlot.h"
@@ -19,62 +20,6 @@ struct Struct_140d15460_unk00 {
 static_assert(sizeof(Struct_140d15460_unk00) == 0x58, "Struct_140d15460_unk00 layout");
 }
 
-namespace {
-// Struct_140d15460_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d15460_v21 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d15460_v21) == 0x14, "Struct_140d15460_v21 layout");
-}
-
-namespace {
-// Struct_140d15460_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d15460_v23 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d15460_v23) == 0x14, "Struct_140d15460_v23 layout");
-}
-
-namespace {
-// Struct_140d15460_v32: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d15460_v32 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d15460_v32) == 0x14, "Struct_140d15460_v32 layout");
-}
-
-namespace {
-// Struct_140d15460_v34: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d15460_v34 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d15460_v34) == 0x14, "Struct_140d15460_v34 layout");
-}
-
-namespace {
-// Struct_140d15460_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d15460_v2 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d15460_v2) == 0x18, "Struct_140d15460_v2 layout");
-}
-
-namespace {
-// Struct_140d15460_v26: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d15460_v26 {
-    Struct_140d15460_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int refCount;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d15460_v26) == 0x18, "Struct_140d15460_v26 layout");
-}
 extern "C" char vtbl_141a23588[];
 extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
@@ -128,7 +73,7 @@ inline void releaseRef(char* o) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d15460(GASFnCall* fnCall) {
     GASValue* result = fnCall->Result;
-    Struct_140d15460_v2* object = 0;
+    GRefCountBaseGC_323* object = 0;
     int count = 0;
     long long interfaceRef = 0;
     GFxValueSlot* valueSlot = 0;
@@ -143,9 +88,9 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
         if (thisInterface) {
             unsigned r = (*(unsigned (**)(char*))(*(char**)thisInterface + 0x10))(environment);
             if (r - 2 > 3) {
-                object = (Struct_140d15460_v2*)(environment - 0x20);
+                object = (GRefCountBaseGC_323*)(environment - 0x20);
                 if (object)
-                    object->refCount = (object->refCount + 1) & 0x8fffffff;
+                    object->RefCount = (object->RefCount + 1) & 0x8fffffff;
             } else {
                 valueSlot = (GFxValueSlot*)GASObjectInterface_ToASCharacter_14730(environment);
                 if (valueSlot)
@@ -183,11 +128,11 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
         char flags = p.flags;
         p.vt = vtbl_141a23588;
         if ((flags & 2) == 0) {
-            Struct_140d15460_v21* own0 = (Struct_140d15460_v21*)p.own0;
+            GRefCountBaseGC_323* own0 = (GRefCountBaseGC_323*)p.own0;
             if (own0) {
-                unsigned unk10 = own0->refCount;
+                unsigned unk10 = own0->RefCount;
                 if ((unk10 & 0x3ffffff) != 0) {
-                    own0->refCount = unk10 - 1;
+                    own0->RefCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)own0);
                     flags = p.flags;
                 }
@@ -195,36 +140,36 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
         }
         p.own0 = 0;
         if ((flags & 1) == 0) {
-            Struct_140d15460_v23* own1 = (Struct_140d15460_v23*)p.own1;
+            GRefCountBaseGC_323* own1 = (GRefCountBaseGC_323*)p.own1;
             if (own1) {
-                unsigned unk10 = own1->refCount;
+                unsigned unk10 = own1->RefCount;
                 if ((unk10 & 0x3ffffff) != 0) {
-                    own1->refCount = unk10 - 1;
+                    own1->RefCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)own1);
                 }
             }
         }
     } else {
         long long thisValue = (long long)fnCall->ThisPtr;
-        Struct_140d15460_v26* calledFunction = (Struct_140d15460_v26*)(thisValue - 0x20);
+        GRefCountBaseGC_323* calledFunction = (GRefCountBaseGC_323*)(thisValue - 0x20);
         if (!thisValue)
             calledFunction = 0;
         if (calledFunction)
-            calledFunction->refCount = (calledFunction->refCount + 1) & 0x8fffffff;
+            calledFunction->RefCount = (calledFunction->RefCount + 1) & 0x8fffffff;
         Struct_140d0f0b0* environment = (Struct_140d0f0b0*)fnCall->Env;
         int nextArgument = ((long long)((long long)environment->stackTop - (long long)environment->unk18) >> 5) +
                            0x20 * environment->unk38 - 0x20;
         Params p;
         initParams(p, &value, (void*)interfaceRef, environment, count, nextArgument);
-        (*(void (**)(char*, Params*, long long, long long))(calledFunction->vtbl)->unk50)((char*)calledFunction, &p, 0, 0);
+        (*(void (**)(char*, Params*, long long, long long))(((Struct_140d15460_unk00 *)calledFunction->unk00))->unk50)((char*)calledFunction, &p, 0, 0);
         char flags = p.flags;
         p.vt = vtbl_141a23588;
         if ((flags & 2) == 0) {
-            Struct_140d15460_v32* own0 = (Struct_140d15460_v32*)p.own0;
+            GRefCountBaseGC_323* own0 = (GRefCountBaseGC_323*)p.own0;
             if (own0) {
-                unsigned unk10 = own0->refCount;
+                unsigned unk10 = own0->RefCount;
                 if ((unk10 & 0x3ffffff) != 0) {
-                    own0->refCount = unk10 - 1;
+                    own0->RefCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)own0);
                     flags = p.flags;
                 }
@@ -232,18 +177,18 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
         }
         p.own0 = 0;
         if ((flags & 1) == 0) {
-            Struct_140d15460_v34* own1 = (Struct_140d15460_v34*)p.own1;
+            GRefCountBaseGC_323* own1 = (GRefCountBaseGC_323*)p.own1;
             if (own1) {
-                unsigned unk10 = own1->refCount;
+                unsigned unk10 = own1->RefCount;
                 if ((unk10 & 0x3ffffff) != 0) {
-                    own1->refCount = unk10 - 1;
+                    own1->RefCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)own1);
                 }
             }
         }
-        unsigned refCount = calledFunction->refCount;
+        unsigned refCount = calledFunction->RefCount;
         if ((refCount & 0x3ffffff) != 0) {
-            calledFunction->refCount = refCount - 1;
+            calledFunction->RefCount = refCount - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)calledFunction);
         }
     }
@@ -262,9 +207,9 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
     if (valueSlot)
         GRefCountNTSImpl_Release(valueSlot);
     if (object) {
-        unsigned unk10 = object->refCount;
+        unsigned unk10 = object->RefCount;
         if ((unk10 & 0x3ffffff) != 0) {
-            object->refCount = unk10 - 1;
+            object->RefCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)object);
         }
     }

@@ -192,9 +192,6 @@ static_assert(sizeof(Struct_1410ca760_collidable) == 0x21, "Struct_1410ca760_col
 // Opaque_1410ca760_shape: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410ca760_shape;
 
-// Opaque_1410ca760_shapeRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410ca760_shapeRef;
-
 namespace {
 // Struct_1410c9ca0_shape: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410c9ca0_shape {
@@ -571,7 +568,7 @@ char bhkQuadOrientationController::FindSupportPoint(bhkCharacterController* cont
         Opaque_1410ca760_shape* shape = nullptr;  // src: GUESS (low)
         bool done = false;  // src: GUESS (medium)
         if (shapeType == 1) {
-            Opaque_1410ca760_shapeRef* shapeRef = (Opaque_1410ca760_shapeRef*)((char*)collidable + (signed char)collidable->ownerOffset);  // src: GUESS (low)
+            hkpWorldObject* shapeRef = (hkpWorldObject*)((char*)collidable + (signed char)collidable->ownerOffset);  // src: GUESS (low)
             if (shapeRef) {
                 result = CastRayAgainstLinkedCollisions((long long)shapeRef, in);
                 done = true;

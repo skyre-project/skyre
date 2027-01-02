@@ -3,6 +3,8 @@
 // Part 18: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "mem_context.h"
 #include "types/PackageTarget.h"
+#include "engine_views.h"
+#include "types/BSHandleRefObject.h"
 #include "mem_context.h"
 #include "types/MenuTopicManager.h"
 #include "types/PlayerCharacter.h"
@@ -60,15 +62,6 @@ extern "C" void Actor_ClearCachedFactionFightReaction_9cf00(Actor* self, char up
 extern "C" long long BSExtraDataList_SetCrimeFaction(void* a, TESFaction* b);  // 140171180
 extern "C" void ExtraDataList_AddFactionChangesExtra(void* a);  // 140170f10
 extern "C" void TESActorBaseData_SetFactionRank(void* a, TESFaction* b, char c);  // 1401dd700
-namespace {
-// Struct_14067f090_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14067f090_found {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14067f090_found) == 0x2C, "Struct_14067f090_found layout");
-}
 struct PlayerCharacter;
 // Opaque_14067f090_listOut: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14067f090_listOut;
@@ -169,15 +162,6 @@ extern "C" void PackageTarget_SetTargReference(char* self, TESObjectREFR* obj); 
 extern "C" void TESObjectREFR_SetTargeted(TESForm* p, bool b);  // 1402e4920
 extern "C" void AIProcess_SetAvoidWaitTimer(char* a, float b);  // 1406f44a0
 extern "C" float DAT_141b5be28;
-namespace {
-// Struct_140681110_heldCopy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140681110_heldCopy {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140681110_heldCopy) == 0x10, "Struct_140681110_heldCopy layout");
-}
 extern "C" unsigned int DAT_14369a278;
 extern "C" int PathingRequestFlyLand_GetClassType(void);  // 1404f6ed0
 extern "C" void Actor_ClearPath(Actor* self);  // 1406a61f0
@@ -363,7 +347,7 @@ __int64 Actor::FindClosestLandingZones(unsigned* outId /* src: GUESS (low) */, v
     __int64 retval;  // src: GUESS (medium)
     unsigned* handle;  // src: GUESS (low)
     BaseExtraList* list;  // src: GUESS (medium)
-    Struct_14067f090_found* found;  // src: GUESS (medium)
+    TESObjectREFR* found;  // src: GUESS (medium)
     Opaque_14067f090_listOut* listOut;  // src: GUESS (low)
     BGSKeyword* flag;  // src: GUESS (low)
     NiRefObject* refObj;  // src: GUESS (medium)
@@ -380,8 +364,8 @@ __int64 Actor::FindClosestLandingZones(unsigned* outId /* src: GUESS (low) */, v
     retval = (__int64)found;
     if (found) {
         // release the extra reference taken by the lookup
-        refObj = (NiRefObject*)&found->handleRefObject;
-        if (((_InterlockedExchangeAdd((volatile long*)&found->refCount, -1) - 1) & 0x3ff) == 0)
+        refObj = (NiRefObject*)&static_cast<BSHandleRefObject&>(*found);
+        if (((_InterlockedExchangeAdd((volatile long*)&found->_refCount, -1) - 1) & 0x3ff) == 0)
             refObj->DeleteThis();
         retval = (__int64)found;
     }
@@ -610,12 +594,12 @@ unsigned int Actor::InitiateLandingPackageAtLocation(PackageLocation* pkgData /*
         held = 0;
         ActorMover* holder = this->GetCurrentActorMover();  // src: GUESS (medium)
         ActorMover_GetCurrentRequest(holder, &held);
-        Struct_140681110_heldCopy* heldCopy = (Struct_140681110_heldCopy*)held;  // src: GUESS (medium)
+        CountedObject* heldCopy = (CountedObject*)held;  // src: GUESS (medium)
         if (held) {
             unsigned int typeId = (*(int (**)(void*))(*(char**)held + 8))(held);  // src: GUESS (low)
             if (typeId == (unsigned int)PathingRequestFlyLand_GetClassType())
                 Actor_ClearPath(this);
-            heldCopy = (Struct_140681110_heldCopy*)held;
+            heldCopy = (CountedObject*)held;
         }
         if (heldCopy && _InterlockedExchangeAdd((volatile long*)&heldCopy->refCount, -1) == 1)
             ((PolymorphicObject*)heldCopy)->DeletingDtor(1);

@@ -2,6 +2,7 @@
 // Layout: types/CraftingSubMenus__EnchantConstructMenu.h
 #include "polymorphic_object.h"
 #include "types/BSHandleRefObject.h"
+#include "engine_views.h"
 #include "types/Struct_140924080.h"
 #include "types/UserEvents.h"
 #include "types/MemoryManager.h"
@@ -48,34 +49,11 @@ struct Struct_GString_node {
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" float DAT_1420a9380;  // the setting fDisenchantSkillUse
 
-namespace {
-// Struct_14091d550_held170: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14091d550_held170 {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14091d550_held170) == 0x10, "Struct_14091d550_held170 layout");
-}
-
-namespace {
-// Struct_14091d550_held178: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14091d550_held178 {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14091d550_held178) == 0x10, "Struct_14091d550_held178 layout");
-}
-
 // Opaque_14091e050_processor__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14091e050_processor__p;
 
 // Opaque_140923350_eventId: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140923350_eventId;
-
-// Opaque_140926150_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140926150_mem;
 
 namespace {
 // Struct_140923350_userEvent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -458,13 +436,13 @@ void* CraftingSubMenus__EnchantConstructMenu::Destruct_14091d550(char flags /* s
     ReleaseRefCountedArray_1ba70(&self->selected.effects);
     {
         // refcounted member at +0x178: release on last reference
-        Struct_14091d550_held178* held178 = (Struct_14091d550_held178*)self->selected.soulGem;  // src: GUESS (low)
+        CountedObject* held178 = (CountedObject*)self->selected.soulGem;  // src: GUESS (low)
         if (held178 && _InterlockedExchangeAdd((volatile long*)&held178->refCount, -1) == 1)
             ((PolymorphicObject*)held178)->DeletingDtor(1);
     }
     {
         // refcounted member at +0x170: release on last reference
-        Struct_14091d550_held170* held170 = (Struct_14091d550_held170*)self->selected.item;  // src: GUESS (low)
+        CountedObject* held170 = (CountedObject*)self->selected.item;  // src: GUESS (low)
         if (held170 && _InterlockedExchangeAdd((volatile long*)&held170->refCount, -1) == 1)
             ((PolymorphicObject*)held170)->DeletingDtor(1);
     }
@@ -652,7 +630,7 @@ void CraftingSubMenus__EnchantConstructMenu::RenameItem_Impl(char* node__p /* sr
         // No owner given: find the first record on the node chain, or create one and attach it.
         void*** chain /* src: GUESS (medium) */ = (void***)node->extraLists;
         if (!chain || (target = (ExtraDataList*)*chain) == 0) {
-            Opaque_140926150_mem* mem /* src: GUESS (medium) */ = (Opaque_140926150_mem*)MemoryManager::Instance().Allocate(0x20, 0, 0);
+            ExtraDataList* mem /* src: GUESS (medium) */ = (ExtraDataList*)MemoryManager::Instance().Allocate(0x20, 0, 0);
             if (mem)
                 target = (ExtraDataList*)ExtraDataList_ctor((char*)mem);
             else

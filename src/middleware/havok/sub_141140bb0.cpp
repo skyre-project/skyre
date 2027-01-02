@@ -2,6 +2,7 @@
 // sub_141140bb0: splits connected components, builds sub-geometries, resolves containment/overlaps, and optionally sorts/scales
 #include "havok_null_edge.h"
 #include "types/hkgpMesh.h"
+#include "types/hkReferencedObject.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/Struct_1411437e0.h"
 #include <windows.h>
@@ -31,15 +32,6 @@ static_assert(sizeof(Struct_141140bb0_newFace) == 0x30, "Struct_141140bb0_newFac
 }
 
 namespace {
-// Struct_141140bb0_mem: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141140bb0_mem {
-    unsigned char _pad_0[0x8];
-    unsigned short allocSize;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141140bb0_mem) == 0xA, "Struct_141140bb0_mem layout");
-}
-
-namespace {
 // Struct_141140bb0_n: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141140bb0_n {
     unsigned char _pad_0[0x20];
@@ -64,15 +56,6 @@ struct Struct_141140bb0_ePtr {
     int componentIndex;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141140bb0_ePtr) == 0x54, "Struct_141140bb0_ePtr layout");
-}
-
-namespace {
-// Struct_141140bb0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141140bb0_obj {
-    unsigned char _pad_0[0x40];
-    void* unk40;  // 40
-};
-static_assert(sizeof(Struct_141140bb0_obj) == 0x48, "Struct_141140bb0_obj layout");
 }
 
 namespace {
@@ -296,9 +279,9 @@ extern "C" int sub_141140bb0(hkgpMesh* mesh /* src: GUESS (low) */, ArrData* set
         if ((int)compIdx != -1) {
             if (!outBase[compIdx]) {
                 void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                Struct_141140bb0_mem* mem = (Struct_141140bb0_mem*)(*(void*(__fastcall**)(void*, intptr_t))(*(char**)tls[11] + 8))(tls[11], 0x120);
-                mem->allocSize = 0x120;
-                Struct_141140bb0_obj* obj = (Struct_141140bb0_obj*)hkgpMesh_ctor(mem);
+                hkReferencedObject* mem = (hkReferencedObject*)(*(void*(__fastcall**)(void*, intptr_t))(*(char**)tls[11] + 8))(tls[11], 0x120);
+                mem->memSizeAndFlags = 0x120;
+                hkgpMesh* obj = (hkgpMesh*)hkgpMesh_ctor(mem);
                 outBase[compIdx] = (char*)obj;
                 obj->unk40 = mesh->unk40;
             }

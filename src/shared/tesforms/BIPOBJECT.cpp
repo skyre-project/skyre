@@ -1,28 +1,13 @@
 // BIPOBJECT: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BIPOBJECT.h
 #include "types/BIPOBJECT.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include "types/BSResourceEntry.h"
 #include "types/Struct_140218000.h"
 #include <intrin.h>
 #include "types/BSTObjectArena.h"
-namespace {
-// Struct_1402178d0_refAt20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402178d0_refAt20 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402178d0_refAt20) == 0x10, "Struct_1402178d0_refAt20 layout");
-}
-namespace {
-// Struct_1402178d0_refAt60: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402178d0_refAt60 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402178d0_refAt60) == 0xC, "Struct_1402178d0_refAt60 layout");
-}
 namespace {
 // Struct_1402178d0_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402178d0_block {
@@ -65,40 +50,6 @@ static_assert(sizeof(Struct_1402178d0_self) == 0x78, "Struct_1402178d0_self layo
 extern "C" void BSModelDB_ReleaseEntry(void* node);  // 14020c650
 extern "C" void Free_e3eb0(void* unused, void* p);  // 140ce3eb0
 namespace {
-// Struct_140217a50_newAux: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140217a50_newAux {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140217a50_newAux) == 0xC, "Struct_140217a50_newAux layout");
-}
-namespace {
-// Struct_140217a50_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140217a50_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140217a50_newRef) == 0xC, "Struct_140217a50_newRef layout");
-}
-namespace {
-// Struct_140217a50_oldAux: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140217a50_oldAux {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140217a50_oldAux) == 0x10, "Struct_140217a50_oldAux layout");
-}
-namespace {
-// Struct_140217a50_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140217a50_oldRef {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140217a50_oldRef) == 0x10, "Struct_140217a50_oldRef layout");
-}
-namespace {
 // Struct_140217a50_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140217a50_dst {
     unsigned char _pad_0[0x8];
@@ -137,14 +88,14 @@ void BIPOBJECT::Clear() {
     self->skinTexture = 0;
 
     // +0x20: refcounted object, released via vfunc +8 when the count hits zero
-    Struct_1402178d0_refAt20* refAt20 = (Struct_1402178d0_refAt20*)self->partClone;  // src: GUESS (medium)
+    NiRefObject* refAt20 = (NiRefObject*)self->partClone;  // src: GUESS (medium)
     if (refAt20) {
         self->partClone = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&refAt20->refCount, -1) == 1)
-            ((NiRefObject*)refAt20)->DeleteThis();
+        if (_InterlockedExchangeAdd((volatile long*)&refAt20->_refCount, -1) == 1)
+            refAt20->DeleteThis();
     }
     // +0x60: refcounted object, released via vfunc +0 with flag 1 when the count hits zero
-    Struct_1402178d0_refAt60* refAt60 = (Struct_1402178d0_refAt60*)self->weaponManager;  // src: GUESS (medium)
+    CountedObject* refAt60 = (CountedObject*)self->weaponManager;  // src: GUESS (medium)
     if (refAt60) {
         self->weaponManager = 0;
         if (_InterlockedExchangeAdd((volatile long*)&refAt60->refCount, -1) == 1)
@@ -233,17 +184,17 @@ void* BIPOBJECT::sub_140217a50(long long* src /* src: GUESS (high) */) {
     ((Struct_140217a50_dst*)dst)->part = ((Struct_140217a50_dst*)src)->part;
     ((Struct_140217a50_dst*)dst)->skinTexture = ((Struct_140217a50_dst*)src)->skinTexture;
     // first smart pointer: addref new, release old (refcount at +8)
-    Struct_140217a50_oldRef* oldRef = (Struct_140217a50_oldRef*)((Struct_140217a50_dst*)dst)->partClone;  // src: GUESS (medium)
-    Struct_140217a50_newRef* newRef = (Struct_140217a50_newRef*)((Struct_140217a50_dst*)src)->partClone;  // src: GUESS (medium)
+    NiRefObject* oldRef = (NiRefObject*)((Struct_140217a50_dst*)dst)->partClone;  // src: GUESS (medium)
+    CountedObject* newRef = (CountedObject*)((Struct_140217a50_dst*)src)->partClone;  // src: GUESS (medium)
     if ((char*)oldRef != (char*)newRef) {
         if (newRef) _InterlockedIncrement((volatile long*)&newRef->refCount);
         ((Struct_140217a50_dst*)dst)->partClone = (long long)newRef;
-        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
-            ((NiRefObject*)oldRef)->DeleteThis();  // class: GUESS (confidence: high) (read, not recorded)
+        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
+            oldRef->DeleteThis();  // class: GUESS (confidence: high) (read, not recorded)
     }
     // second smart pointer: same refcount pattern, release via vtbl slot 0
-    Struct_140217a50_newAux* newAux = (Struct_140217a50_newAux*)((Struct_140217a50_dst*)src)->weaponManager;  // src: GUESS (medium)
-    Struct_140217a50_oldAux* oldAux = (Struct_140217a50_oldAux*)((Struct_140217a50_dst*)dst)->weaponManager;  // src: GUESS (medium)
+    CountedObject* newAux = (CountedObject*)((Struct_140217a50_dst*)src)->weaponManager;  // src: GUESS (medium)
+    CountedObject* oldAux = (CountedObject*)((Struct_140217a50_dst*)dst)->weaponManager;  // src: GUESS (medium)
     if ((char*)newAux != (char*)oldAux) {
         if (newAux) _InterlockedIncrement((volatile long*)&newAux->refCount);
         ((Struct_140217a50_dst*)dst)->weaponManager = (long long)newAux;

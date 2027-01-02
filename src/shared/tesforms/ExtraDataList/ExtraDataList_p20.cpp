@@ -3,6 +3,7 @@
 // Part 20: methods whose helper headers / declarations cannot share a translation unit with ExtraDataList.cpp.
 #include "mem_context.h"
 #include "types/BSExtraData.h"
+#include "types/BSHandleRefObject.h"
 #include "types/ExtraCreatureMovementSound.h"
 #include "types/BaseExtraList.h"
 #include "extra_list_compare_helpers.h"
@@ -334,15 +335,6 @@ static_assert(sizeof(Struct_140165ad0_found) == 0x20, "Struct_140165ad0_found la
 extern "C" void BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(char* self, unsigned* a, int b, Opaque_14017f180_callbackArg* c);
 // 140ce3520
 namespace {
-// Struct_1401664d0_handleObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401664d0_handleObj {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401664d0_handleObj) == 0x2C, "Struct_1401664d0_handleObj layout");
-}
-namespace {
 // Struct_1401664d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401664d0_entry {
     unsigned char _pad_0[0x10];
@@ -404,14 +396,6 @@ struct Struct_14016b9c0_node {
 static_assert(sizeof(Struct_14016b9c0_node) == 0x10, "Struct_14016b9c0_node layout");
 }
 struct DialogueItem;
-namespace {
-// Struct_14016ddf0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14016ddf0_node {
-    unsigned char _pad_0[0x18];
-    char unk18;  // 18
-};
-static_assert(sizeof(Struct_14016ddf0_node) == 0x19, "Struct_14016ddf0_node layout");
-}
 extern "C" void ExtraDataList_RemoveExtraDataIfPresent(void* self);  // 14016df10
 extern "C" bool DialogueItem_FirstResponse(DialogueItem* v);  // 1405ec750
 extern "C" void sub_140186f70(void* node, void* v);
@@ -1590,12 +1574,12 @@ void ExtraDataList::RemoveDroppedItem(long long handleRef /* src: GUESS (low) */
     LockGuard lockGuard;  // src: GUESS (low)
     lockGuard.l = (char*)&self->_lock;
     BSReadWriteLock_LockForWrite(lockGuard.l);  // src: GUESS (low)
-    Struct_1401664d0_handleObj* handleObj = 0;  // src: GUESS (medium)
+    TESObjectREFR* handleObj = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)handleRef, &handleObj);
     if (handleObj) {
         // Drop the reference taken on handleObj; release it when the count hits a multiple of 0x400.
-        char* handleBase = (char*)&handleObj->handleRefBase;  // src: GUESS (medium)
-        long newRefCount = _InterlockedExchangeAdd((volatile long*)&handleObj->refCount, -1) - 1;  // src: GUESS (high)
+        char* handleBase = (char*)&static_cast<BSHandleRefObject&>(*handleObj);  // src: GUESS (medium)
+        long newRefCount = _InterlockedExchangeAdd((volatile long*)&handleObj->_refCount, -1) - 1;  // src: GUESS (high)
         if ((newRefCount & 0x3ff) == 0)
             ((void (*)(char*))(*(const NiRefObject_vtbl**)handleBase)->DeleteThis)(handleBase);
     }
@@ -1715,7 +1699,7 @@ void ExtraDataList::SetExtraSayToTopicDialogueItem(DialogueItem* extraValue /* s
         ExtraDataList_RemoveExtraDataIfPresent(self);
     } else {
         DialogueItem_FirstResponse(extraValue);
-        Struct_14016ddf0_node* node = (Struct_14016ddf0_node*)((BSExtraData * (*)(void* self, unsigned long long type)) BaseExtraList_GetExtraByType)(self, 0x71);  // existing type 0x71 node, if any  // src: GUESS (medium)
+        ExtraSayToTopicInfo* node = (ExtraSayToTopicInfo*)((BSExtraData * (*)(void* self, unsigned long long type)) BaseExtraList_GetExtraByType)(self, 0x71);  // existing type 0x71 node, if any  // src: GUESS (medium)
         if (node != 0) {
             sub_140186f70(node, extraValue);
         } else {
@@ -1723,12 +1707,12 @@ void ExtraDataList::SetExtraSayToTopicDialogueItem(DialogueItem* extraValue /* s
             ExtraSayToTopicInfo* mem = (ExtraSayToTopicInfo*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // 0x40-byte node allocation  // src: GUESS (medium)
             spill = mem;
             if (mem != 0)
-                node = (Struct_14016ddf0_node*)mem->Construct_140186e70((long long)extraValue);
+                node = (ExtraSayToTopicInfo*)mem->Construct_140186e70((long long)extraValue);
             else
                 node = 0;
             ((BSExtraData * (*)(void* self, BSExtraData* node)) ExtraDataList_Add)(self, (BSExtraData*)node);
         }
-        node->unk18 = 0;
+        node->voicePaused = 0;
     }
 }
 

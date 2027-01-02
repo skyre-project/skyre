@@ -4,17 +4,9 @@
 // asks it (vtable +0x18) for its bitmap, builds the 2x3 fill matrix into a2+8 (scaled by 1/w, 1/h from vtable
 // +0x8/+0x10), and stores the repeat/smooth flags (derived from the fill-type byte at a1) at a2+0x20/+0x24.
 #include "types/GFxDisplayContext.h"
+#include "types/GFxRenderConfig.h"
 #include "types/GFxFillStyle.h"
 #include "types/GFxResource.h"
-
-namespace {
-// Struct_140e052a0_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e052a0_unk68 {
-    unsigned char _pad_0[0x18];
-    void* renderer;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e052a0_unk68) == 0x20, "Struct_140e052a0_unk68 layout");
-}
 
 namespace {
 // Struct_140e052a0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -52,7 +44,7 @@ extern "C" char sub_140e052a0(GFxFillStyle* self, Struct_140e052a0_a2* ptexture,
     float matrix[6];  // rsp+0x30 matrix (identity, then fill matrix from the record)
     int imageRect[4];  // rsp+0x20 vtable +0x28 output (origin x, y, ...)
     float m[6];  // rsp+0x48 scale matrix {a4,0,0,0,a4,0}
-    void* unk18 = ((Struct_140e052a0_unk68*)(void*)object->pRenderConfig)->renderer;
+    void* unk18 = object->pRenderConfig->pRenderer;
     GFxMatrix2D_SetIdentity(matrix);
     Struct_140e052a0_v9* resource;
     if (self->pImage != 0 || (resource = (Struct_140e052a0_v9*)self->imageResource) == 0) {

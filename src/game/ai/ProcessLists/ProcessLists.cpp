@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "array_element.h"
 #include "types/GarbageCollector.h"
+#include "types/NiAVObject.h"
+#include "types/ModelReferenceEffect.h"
 #include "types/_nested.h"
 #include "types/TESEffectShader.h"
 #include "types/NiObject.h"
@@ -61,15 +63,6 @@ struct Struct_140783130_entries {
 }
 
 namespace {
-// Struct_140785420_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140785420_entry_2 {
-    unsigned char _pad_0[0x40];
-    unsigned char isFinished[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140785420_entry_2) == 0x48, "Struct_140785420_entry_2 layout");
-}
-
-namespace {
 // Struct_140781c50_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140781c50_obj {
     unsigned char _pad_0[0x4];
@@ -87,17 +80,6 @@ struct Struct_140785310_value {
     unsigned long long baseRtti;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140785310_value) == 0x10, "Struct_140785310_value layout");
-}
-
-namespace {
-// Struct_140785420_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140785420_entry {
-    unsigned char _pad_0[0x38];
-    unsigned int targetHandle;  // 38  src: GUESS (medium)
-    unsigned char _pad_3C[0x7C];
-    char* artObject;  // B8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140785420_entry) == 0xC0, "Struct_140785420_entry layout");
 }
 
 namespace {
@@ -158,32 +140,6 @@ struct Opaque_140781620_pos;
 // Opaque_140781620_tSub: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140781620_tSub;
 
-namespace {
-// Struct_140784cc0_obj30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140784cc0_obj30 {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140784cc0_obj30) == 0xF8, "Struct_140784cc0_obj30 layout");
-}
-
-namespace {
-// Struct_140781c50_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140781c50_newNode {
-    void* item;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140781c50_newNode) == 0x10, "Struct_140781c50_newNode layout");
-}
-
-namespace {
-// Struct_140784960_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140784960_head {
-    long long muzzleFlash;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140784960_head) == 0x10, "Struct_140784960_head layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void Actor_ClearPath(Actor* self);  // 1406a61f0
 // Actor::ClearPath
@@ -658,14 +614,6 @@ struct Struct_SmartPtr_a0 {
 };
 }
 struct TESObjectREFR;
-namespace {
-// Struct_1407836e0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407836e0_p {
-    unsigned char _pad_0[0x28];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407836e0_p) == 0x2C, "Struct_1407836e0_p layout");
-}
 // Opaque_140ebb070_first: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ebb070_first;
 // Opaque_1407836e0_dispatcher: an object the code only passes on; src: SHAPE (class not known)
@@ -987,17 +935,6 @@ struct Struct_14078ad20_scrapArr {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14078ad20_scrapArr) == 0x18, "Struct_14078ad20_scrapArr layout");
-}
-namespace {
-// Struct_14078ad20_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14078ad20_actor {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x2C];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    float posX;                        // 54  src: GUESS (medium)
-    float posY;                        // 58  src: GUESS (medium)
-    float posZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14078ad20_actor) == 0x60, "Struct_14078ad20_actor layout");
 }
 namespace {
 // Struct_14078ad20_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1522,12 +1459,12 @@ void ProcessLists::AddtoGlobalCrimeList(char* obj /* src: GUESS (medium) */) {
         if (node[0] == obj) goto store;
     }
     if (listHead[0] != 0) {
-        Struct_140781c50_newNode* newNode = (Struct_140781c50_newNode*)MMAlloc17(0x10);  // src: GUESS (medium)
+        clib::BSSimpleList<void *>* newNode = (clib::BSSimpleList<void *>*)MMAlloc17(0x10);  // src: GUESS (medium)
         if (newNode != 0) {
             newNode->item = listHead[0];
             newNode->next = 0;
         }
-        newNode->next = listHead[1];
+        newNode->next = (clib::BSSimpleList<void *> *)listHead[1];
         listHead[1] = (char*)newNode;
     }
     listHead[0] = obj;
@@ -1617,30 +1554,30 @@ void ProcessLists::RunActorMagicUpdates() {
 long long ProcessLists::RemoveReferenceMuzzleFlash(TESObjectREFR* srcArg /* src: GUESS (medium) */) {
     SKD_FN(140784960);
     long long result = (long long)srcArg;
-    Struct_140784960_head* head = (Struct_140784960_head*)&this->referenceMuzzleFlashList;  // src: GUESS (medium)
-    if (this->referenceMuzzleFlashListNext || head->muzzleFlash) {
-        Struct_140784960_head* cur = head;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* head = (clib::BSSimpleList<void *>*)&this->referenceMuzzleFlashList;  // src: GUESS (medium)
+    if (this->referenceMuzzleFlashListNext || head->item) {
+        clib::BSSimpleList<void *>* cur = head;  // src: GUESS (medium)
         char first = 1;  // src: GUESS (low)
         unsigned key;  // src: GUESS (medium)
         // key = handle of srcArg (TESObjectREFR::GetHandle), matched against node+0x38
         result = (long long)srcArg->GetHandle(&key);
         do {
-            Struct_140784960_node* node = (Struct_140784960_node*)cur->muzzleFlash;  // src: GUESS (medium)
-            if (!first) cur = (Struct_140784960_head*)cur->next;
+            Struct_140784960_node* node = (Struct_140784960_node*)cur->item;  // src: GUESS (medium)
+            if (!first) cur = cur->next;
             if (!node || (result = node->refHandle, (unsigned)result != key)) {
                 if (first) {
-                    cur = (Struct_140784960_head*)cur->next;
+                    cur = cur->next;
                     first = 0;
                 }
                 continue;
             }
-            Struct_140784960_head* tail = (Struct_140784960_head*)this->referenceMuzzleFlashListNext;  // src: GUESS (medium)
-            if (tail || head->muzzleFlash) {
-                Struct_140784960_head* walker = head;  // src: GUESS (medium)
-                Struct_140784960_head* prev = head;  // src: GUESS (medium)
-                while (walker->muzzleFlash != (long long)node) {
+            clib::BSSimpleList<void *>* tail = (clib::BSSimpleList<void *>*)this->referenceMuzzleFlashListNext;  // src: GUESS (medium)
+            if (tail || head->item) {
+                clib::BSSimpleList<void *>* walker = head;  // src: GUESS (medium)
+                clib::BSSimpleList<void *>* prev = head;  // src: GUESS (medium)
+                while ((long long)walker->item != (long long)node) {
                     prev = walker;
-                    walker = (Struct_140784960_head*)walker->next;
+                    walker = walker->next;
                     if (!walker) goto LABEL_20;
                 }
                 if (walker != head) {
@@ -1653,14 +1590,14 @@ long long ProcessLists::RemoveReferenceMuzzleFlash(TESObjectREFR* srcArg /* src:
                 }
                 if (tail) {
                     // unlink the head node
-                    *(long long*)&this->referenceMuzzleFlashListNext = tail->next;
-                    head->muzzleFlash = tail->muzzleFlash;
+                    *(long long*)&this->referenceMuzzleFlashListNext = (long long)tail->next;
+                    head->item = (void *)(long long)tail->item;
                     tail->next = 0;
                     ClearLinkedList_8c200(tail, 0, 0);
                     ReleaseNode(tail, 0x10);
                     goto LABEL_20;
                 }
-                head->muzzleFlash = 0;
+                head->item = 0;
             }
         LABEL_20:
             // matched node: release its payload, then free the node itself
@@ -1688,7 +1625,7 @@ void ProcessLists::RemoveStateEntriesForOwner(char* owner /* src: GUESS (medium)
             if (end == cursor) break;
             Struct_140784cc0_child* child = (Struct_140784cc0_child*)*cursor;  // src: GUESS (medium)
             if ((*(unsigned (**)(char*))(*(char**)child + 0x160))((char*)child) == 4 && child && child->owner == owner) {
-                Struct_140784cc0_obj30* obj30 = (Struct_140784cc0_obj30*)child->effectData;  // src: GUESS (medium)
+                NiAVObject* obj30 = (NiAVObject*)child->effectData;  // src: GUESS (medium)
                 if (obj30) obj30->flags |= 1u;
                 child->unk18 = 0;
                 Ref r(((char*)child));  // src: GUESS (medium)
@@ -1824,7 +1761,7 @@ int ProcessLists::FinishModelEffect(TESObjectREFR* ref /* src: GUESS (low) (pass
     BSRecursiveLock_Lock((unsigned*)lock, 0);
     for (unsigned i = 0; i < this->magicEffects.size; ++i) {  // src: GUESS (medium) (loop index over callback array)
         char* callbacks = (char*)this->magicEffects.data;  // src: GUESS (medium) (callback array base)
-        Struct_140785420_entry* entry = (Struct_140785420_entry*)((char**)callbacks)[(size_t)i];  // src: GUESS (medium) (callback entry)
+        ModelReferenceEffect* entry = (ModelReferenceEffect*)((char**)callbacks)[(size_t)i];  // src: GUESS (medium) (callback entry)
         if (entry) {
             Struct_140785420_node* node = (Struct_140785420_node*)((NiObject*)entry)->GetRTTI();  // src: GUESS (low) (list head from vfunc slot 2)
             if (node) {
@@ -1833,10 +1770,10 @@ int ProcessLists::FinishModelEffect(TESObjectREFR* ref /* src: GUESS (low) (pass
                     if (!node)
                         goto LABEL_10;
                 }
-                key = entry->targetHandle;
+                key = entry->target;
                 unsigned* ptr = ref->GetHandle(&tmp);  // src: GUESS (low) (lookup result pointer)
-                if (key == *ptr && entry->artObject == (char*)form)
-                    *((char*)((Struct_140785420_entry_2*)entry)->isFinished) = 1;
+                if (key == *ptr && (char *)entry->artObject == (char*)form)
+                    *((char*)&entry->finished) = 1;
             }
         }
     LABEL_10:;
@@ -2174,7 +2111,7 @@ void ProcessLists::NotifyHandleListeners(void* dispatcher__p) {
             do {
                 SmartPtr sp(*cur);  // src: GUESS (medium)
                 unsigned int handle;  // src: GUESS (medium)
-                if (!sp.p || (((Struct_1407836e0_p*)sp.p)->refCount & 0x3FF) != 0) {
+                if (!sp.p || (((TESObjectREFR*)sp.p)->_refCount & 0x3FF) != 0) {
                     BSPointerHandleManager_GetHandle(&handle, (TESObjectREFR*)sp.p);
                 } else {
                     handle = BSUntypedPointerHandle_16_10_hNull;
@@ -2398,11 +2335,11 @@ void ProcessLists::GetActorsbyPtrFunctorFilter(float* center /* src: GUESS (medi
         unsigned* handleList = (unsigned int*)this->highActorHandles.data;  // src: GUESS (medium)
         RefGuard_14078ad20 guard;  // src: GUESS (high) keeps the ref alive while in use
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleList[i], &guard.p);
-        Struct_14078ad20_actor* actor = (Struct_14078ad20_actor*)guard.p;  // src: GUESS (medium)
+        TESObjectREFR* actor = (TESObjectREFR*)guard.p;  // src: GUESS (medium)
         if (actor) {
-            float dz = actor->posZ - center[2];  // src: GUESS (medium)
-            float dy = actor->posY - center[1];  // src: GUESS (medium)
-            float dx = actor->posX - center[0];  // src: GUESS (medium)
+            float dz = actor->data.location.z - center[2];  // src: GUESS (medium)
+            float dy = actor->data.location.y - center[1];  // src: GUESS (medium)
+            float dx = actor->data.location.x - center[0];  // src: GUESS (medium)
             float distSq = dx * dx + dy * dy;  // src: GUESS (medium)
             if (!ignoreZ) {
                 distSq += dz * dz;
@@ -2419,8 +2356,8 @@ void ProcessLists::GetActorsbyPtrFunctorFilter(float* center /* src: GUESS (medi
                     if (slot != 0xFFFFFFFF) {
                         char** items = (char**)scrapArr->items;  // src: GUESS (medium)
                         items[slot] = (char*)actor;
-                        _InterlockedIncrement((volatile long*)&actor->refCount);  // extra ref for stored copy
-                        actor = (Struct_14078ad20_actor*)guard.p;
+                        _InterlockedIncrement((volatile long*)&actor->_refCount);  // extra ref for stored copy
+                        actor = (TESObjectREFR*)guard.p;
                         items[slot] = (char*)actor;
                     }
                 }

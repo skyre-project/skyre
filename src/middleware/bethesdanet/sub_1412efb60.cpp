@@ -3,15 +3,7 @@
 // sub_1412efb60: allocates via IAT, calls sub_141378520 to build a request object, dispatches it via sub_1413485b0, then runs an optional cleanup callback.
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412efb60_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412efb60_p {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412efb60_p) == 0x1A78, "Struct_1412efb60_p layout");
-}
+#include "types/bnet__GlobalContext.h"
 
 extern "C" void* DAT_143356368;
 extern "C" void* bnet_SimpleDownloadRequest_ctor_78520(void* a, int b, int c, int d, long long e, long long f, char g);  // 141378520
@@ -34,7 +26,7 @@ extern "C" void* sub_1412efb60(void* self /* src: GUESS (medium) */, int a2, int
     Cleanup g;
     g.obj = bnet_SimpleDownloadRequest_ctor_78520(memory, a2, body, bodySize, progress, callback, 0);
     g.fn = bnet_DeleteObject_ede90;
-    Struct_1412efb60_p* p = (Struct_1412efb60_p*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(p->network, self, &g.obj);
+    bnet__GlobalContext* p = (bnet__GlobalContext*)bnet_GetGlobalContext();
+    bnet_Network_StartRequest((char *)p->network, self, &g.obj);
     return self;
 }

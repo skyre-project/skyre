@@ -218,16 +218,6 @@ struct Struct_1415199b0_candidate {
     Struct_1415199b0_candidate* unk128;  // 128
 };
 }
-namespace {
-// Struct_1415199b0_node1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415199b0_node1 {
-    unsigned char _pad_0[0x118];
-    void* unk118;  // 118
-    unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
-    unsigned char _pad_124[0x4];
-};
-}
 extern "C" void* BSLightingShaderProperty_FindPerPixelLighting_Recurse(char* self);  // 141519a90
 namespace {
 typedef void* (*VFn0)(void*);
@@ -1554,13 +1544,13 @@ void* BSLightingShaderProperty::FindPerPixelLighting(NiNode* self) {
         idx = next;
         Opaque_1415199b0_entry* entry = ((Opaque_1415199b0_entry*)self->children.data[idx]);  // src: GUESS (medium) array element
         if (entry != nullptr) {
-            Struct_1415199b0_node1* node1 = (Struct_1415199b0_node1*)((VFn0)((const NiObject_vtbl*)(vtab(entry)))->AsNode)(entry);  // src: GUESS (low) first probe result; class: GUESS (confidence: medium) (read, not recorded)
+            NiNode* node1 = (NiNode*)((VFn0)((const NiObject_vtbl*)(vtab(entry)))->AsNode)(entry);  // src: GUESS (low) first probe result; class: GUESS (confidence: medium) (read, not recorded)
             void* node2 = ((VFn0)((const NiObject_vtbl*)(vtab(entry)))->AsGeometry)(entry);  // src: GUESS (low) second probe result; class: GUESS (confidence: medium) (read, not recorded)
             bool go = true;  // src: GUESS (medium) continue-scan flag
             if (node1 == nullptr) {
                 if (node2 == nullptr) go = false;
             } else if (node2 == nullptr) {
-                NiNode* childNode = (NiNode*)node1;  // src: GUESS (low) node1 viewed as bytes
+                NiNode* childNode = node1;  // src: GUESS (low) node1 viewed as bytes
                 if (childNode->children.freeIdx == 0) {
                     go = false;
                 } else {

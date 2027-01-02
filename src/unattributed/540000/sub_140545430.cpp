@@ -1,6 +1,7 @@
 // name: `anonymous namespace'::ReadSetData  // src: LE_MAP (?ReadSetData@?A0xf4fe46cb@@YA_NAAVBSResourceNiBinaryStream@@AAUAnimationSetData@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.8, 6.3 above the next one)
 // sub_140545430: deserializes animation/lip data tables and frame records from a stream
 #include "types/MemoryManager.h"
+#include "types/BSFixedString.h"
 #include "types/NiBinaryStream.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -50,9 +51,6 @@ struct Struct_140545430_dst {
 };
 static_assert(sizeof(Struct_140545430_dst) == 0x10, "Struct_140545430_dst layout");
 }
-
-// Opaque_140545430_r: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140545430_r;
 
 namespace {
 // Struct_140545430_lastElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -297,7 +295,7 @@ extern "C" bool sub_140545430(NiBinaryStream* stream /* src: GUESS (high) */,
             BSResourceNiBinaryStream_GetLine((char*)stream, buf, 0x200, 0xA);
             const char* s = StripTrailingWhitespace(buf);
             char* tmp = nullptr;
-            Opaque_140545430_r* r = (Opaque_140545430_r*)BSFixedString_ctor_b0f90(&tmp, s);
+            BSFixedString* r = (BSFixedString*)BSFixedString_ctor_b0f90(&tmp, s);
             BSFixedString_assign_b11e0((char**)elem, (char**)r);
             BSFixedString_Release(&tmp);
 

@@ -3,6 +3,7 @@
 // `this` to such a method). Methods of BaseExtraList's class files keep their address tags and SKD_FN markers.
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/ExtraCellAcousticSpace.h"
 #include "types/ExtraCanTalkToPlayer.h"
 #include "types/MemoryManager.h"
@@ -61,22 +62,6 @@ namespace {
 struct Struct_RefHold_p {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
-};
-}
-
-namespace {
-// Struct_1401642e0_newPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401642e0_newPtr {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1401642e0_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401642e0_slot {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -733,10 +718,10 @@ bool ExtraDataList::GetAnimationGraphManager(long long* slot /* src: GUESS (medi
     long long newPtr = hold.p;  // src: GUESS (medium) newly acquired refcounted pointer
     if (newPtr != oldPtr) {
         if (newPtr)
-            _InterlockedIncrement((volatile long*)&((Struct_1401642e0_newPtr*)newPtr)->refCount[0]);
+            _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)newPtr)->refCount)[0]);
         *slot = newPtr;
         // release the old reference; destroy the object when the count hits zero
-        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&((Struct_1401642e0_slot*)oldPtr)->refCount[0], -1) == 1)
+        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)oldPtr)->refCount)[0], -1) == 1)
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
     }
     bool result = *slot != 0;  // src: GUESS (medium) return value: slot is non-null

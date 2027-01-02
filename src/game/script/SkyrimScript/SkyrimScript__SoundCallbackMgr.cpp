@@ -2,6 +2,8 @@
 // Layout: types/SkyrimScript__SoundCallbackMgr.h
 #include "mem_context.h"
 #include "types/SkyrimScript__SoundCallbackMgr.h"
+#include "types/_nested.h"
+#include "types/TaskQueueInterface.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/MemoryManager.h"
 #include "types/BSAudioManager.h"
@@ -31,14 +33,6 @@ struct Struct_1409cd360_nodeData {
     unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cd360_nodeData) == 0x18, "Struct_1409cd360_nodeData layout");
-}
-namespace {
-// Struct_1409cd360_nodeRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409cd360_nodeRef {
-    unsigned char _pad_0[0x8];
-    unsigned char callbacks[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409cd360_nodeRef) == 0x10, "Struct_1409cd360_nodeRef layout");
 }
 namespace {
 // Struct_1409cd360_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -79,14 +73,6 @@ struct Struct_1409cd360_node {
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1409cd360_node) == 0x8, "Struct_1409cd360_node layout");
-}
-namespace {
-// Struct_1409cd360_tlsOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409cd360_tlsOwner {
-    int ownerThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409cd360_tlsOwner) == 0x8, "Struct_1409cd360_tlsOwner layout");
 }
 struct IAllocatorFunctor;
 extern "C" unsigned DAT_14369a278;
@@ -275,7 +261,7 @@ bool SkyrimScript__SoundCallbackMgr::WaitForSoundFinished(unsigned key /* src: G
 
     if (!(BSTHashMap_Lookup_ce370(&table->lookupMap, &keyCopy, &guard) && guard)) {
         char* node = (char*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-        Struct_1409cd360_nodeRef* nodeRef = (Struct_1409cd360_nodeRef*)node;  // src: GUESS (medium)
+        TaskQueueInterface* nodeRef = (TaskQueueInterface*)node;  // src: GUESS (medium)
         nodeOut = (Struct_1409cd360_node*)node;
         if (node) {
             *(int*)node = 0;
@@ -299,7 +285,7 @@ bool SkyrimScript__SoundCallbackMgr::WaitForSoundFinished(unsigned key /* src: G
             }
         }
         if (nodeRef && _InterlockedExchangeAdd((volatile long*)nodeRef, -1) == 1) {
-            ReleaseAllEntries(&nodeRef->callbacks);
+            ReleaseAllEntries(&nodeRef->secondaryQueue);
             free_obj(nodeRef, 0x20);
         }
         BSTHashMap_InsertOrUpdate_ce0d0(&table->insertMap, &keyCopy, &guard, &nodeOut);
@@ -333,12 +319,12 @@ bool SkyrimScript__SoundCallbackMgr::WaitForSoundFinished(unsigned key /* src: G
         free_obj((void*)guard, 0x1e);
     }
 
-    Struct_1409cd360_tlsOwner* tlsOwner = (Struct_1409cd360_tlsOwner*)lockGuard;  // src: GUESS (medium)
+    clib::BSSpinLock* tlsOwner = (clib::BSSpinLock*)lockGuard;  // src: GUESS (medium)
     if (tlsOwner) {
         _mm_lfence();
-        if (tlsOwner->ownerThread == (int)GetCurrentThreadId()) {
+        if (tlsOwner->owningThread == (int)GetCurrentThreadId()) {
             if (tlsOwner->lockCount == 1) {
-                tlsOwner->ownerThread = 0;
+                tlsOwner->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&tlsOwner->lockCount, 0, 1);
             } else {

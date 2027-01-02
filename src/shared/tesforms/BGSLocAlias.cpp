@@ -25,9 +25,6 @@ struct Opaque_1403921b0_allocBlock;
 // Opaque_140392280_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140392280_mem;
 
-// Opaque_140392360_lookup: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140392360_lookup;
-
 // Opaque_140392360_lookupMem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140392360_lookupMem;
 extern "C" char* TESCondition_ctor(char* a);  // 1404a67f0
@@ -132,7 +129,7 @@ void* BGSLocAlias::Construct_140392360(Opaque_140392360_parent* parent /* src: G
     BSFixedString_ctor_b1040((void**)&self->aliasName, (void* const*)srcData);
     *(void**)&self_->owningQuest = parent;
     self_->aliasID = value;
-    Opaque_140392360_lookup* lookup = 0;  // src: GUESS (medium)
+    TESCondition* lookup = 0;  // src: GUESS (medium)
     self_->flags = 0;
     self_->fillType = 0;
     *(void**)self = BGSLocAlias_vftable;
@@ -145,7 +142,7 @@ void* BGSLocAlias::Construct_140392360(Opaque_140392360_parent* parent /* src: G
     // one-time init of the memory manager before the first allocation
     Opaque_140392360_lookupMem* lookupMem = (Opaque_140392360_lookupMem*)MemoryManager::Instance().Allocate(8, 0, false);  // src: GUESS (medium)
     if (lookupMem)
-        lookup = (Opaque_140392360_lookup*)TESCondition_ctor((char*)lookupMem);
+        lookup = (TESCondition*)TESCondition_ctor((char*)lookupMem);
     *(void**)&self_->conditions = lookup;
     return obj;  // src: GUESS (low)
 }

@@ -2,6 +2,8 @@
 // Layout: types/BGSProjectile.h
 #include "mem_context.h"
 #include "types/InventoryEntryData.h"
+#include "types/BGSPreloadable.h"
+#include "types/BGSExplosion.h"
 #include "types/BGSCollisionLayer.h"
 #include "types/BSHandleRefObject.h"
 #include "types/BSFadeNode.h"
@@ -65,15 +67,6 @@ struct Struct_140265dd0_refSlot150 {
     void* baseObject;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140265dd0_refSlot150) == 0x8, "Struct_140265dd0_refSlot150 layout");
-}
-
-namespace {
-// Struct_140266630_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140266630_subObj {
-    unsigned char _pad_0[0x80];
-    Struct_140266630_unk80* unk80;  // 80
-};
-static_assert(sizeof(Struct_140266630_subObj) == 0x88, "Struct_140266630_subObj layout");
 }
 
 namespace {
@@ -631,10 +624,10 @@ long long BGSProjectile::QueueModelsImpl(void* queueCollection /* src: GUESS (lo
     rec2 = 0x1010001;
     Struct_1401a83d0* vecB = (Struct_1401a83d0*)BSAutoQueuedResourceCollection_arrow_b3120(queueCollection);  // src: GUESS (low)
     TESModelDB_TESQueuedHandles_AddRequest(vecB->queuedHandles, &self->muzzleFlashModel, &rec0);
-    Struct_140266630_subObj* subObj = (Struct_140266630_subObj*)self->data_80.explosionType;  // src: GUESS (low)
+    BGSExplosion* subObj = self->data_80.explosionType;  // src: GUESS (low)
     if (subObj)
-        return (*(long long (**)(void*, void*, unsigned int, void*))(subObj->unk80)->unk20)(
-            &subObj->unk80, queueCollection, queuePriority, queueSink);
+        return (*(long long (**)(void*, void*, unsigned int, void*))((*(Struct_140266630_unk80 **)&static_cast<BGSPreloadable&>(*subObj)))->unk20)(
+            (Struct_140266630_unk80 **)&static_cast<BGSPreloadable&>(*subObj), queueCollection, queuePriority, queueSink);
     return 0;
 }
 

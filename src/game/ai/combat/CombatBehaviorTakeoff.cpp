@@ -1,6 +1,8 @@
 // CombatBehaviorTakeoff: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTakeoff.h
 #include "types/CombatBehaviorTakeoff.h"
+#include "types/CombatBehaviorThread.h"
+#include "tls_block.h"
 #include "types/CombatController.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
@@ -14,7 +16,6 @@
 
 namespace {
 struct Struct_1408a93b0_playerCtx;
-struct Struct_1408a93b0_tlsCtx;
 }
 namespace {
 // Struct_1408a93b0_playerCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -23,22 +24,6 @@ struct Struct_1408a93b0_playerCtx {
     void* aiState;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a93b0_playerCtx) == 0x28, "Struct_1408a93b0_playerCtx layout");
-}
-namespace {
-// Struct_1408a93b0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408a93b0_threadData {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408a93b0_tlsCtx* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408a93b0_threadData) == 0x6A8, "Struct_1408a93b0_threadData layout");
-}
-namespace {
-// Struct_1408a93b0_tlsCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408a93b0_tlsCtx {
-    unsigned char _pad_0[0x158];
-    Struct_1408a93b0_playerCtx* playerContext;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408a93b0_tlsCtx) == 0x160, "Struct_1408a93b0_tlsCtx layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" unsigned int DAT_14369a278;
@@ -64,9 +49,9 @@ void CombatBehaviorTakeoff::Enter() {
     SKD_FN(1408a93b0);
     Rel r;  // src: GUESS (low) scope guard for holder release
     r.p = 0;
-    Struct_1408a93b0_threadData* threadData = (Struct_1408a93b0_threadData*)*(char**)((char*)__readgsqword(0x58) + (unsigned)g_tls_index * 8);  // src: GUESS (medium) TLS slot block
-    Struct_1408a93b0_tlsCtx* tlsCtx = threadData->currentThread;  // src: GUESS (low) per-thread context
-    Struct_1408a93b0_playerCtx* playerCtx = tlsCtx->playerContext;  // src: GUESS (low) context sub-object
+    ModuleTlsBlock* threadData = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned)g_tls_index * 8);  // src: GUESS (medium) TLS slot block
+    CombatBehaviorThread* tlsCtx = (CombatBehaviorThread *)threadData->currentThread;  // src: GUESS (low) per-thread context
+    Struct_1408a93b0_playerCtx* playerCtx = (Struct_1408a93b0_playerCtx *)tlsCtx->controller;  // src: GUESS (low) context sub-object
     CombatController* aiState = (CombatController*)playerCtx->aiState;  // src: GUESS (low) state object
     unsigned handleId;  // src: GUESS (medium) handle value
     Actor* actor;  // src: GUESS (medium) resolved actor

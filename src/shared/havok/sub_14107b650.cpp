@@ -25,12 +25,6 @@ namespace {
 struct Struct_14107b650_iter;
 }
 
-// Opaque_14107b650_afterBoneA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14107b650_afterBoneA;
-
-// Opaque_14107b650_afterBoneB: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14107b650_afterBoneB;
-
 // Opaque_14107b650_boneA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14107b650_boneA;
 
@@ -135,9 +129,9 @@ extern "C" unsigned char sub_14107b650(hkaSkeletonMapper* self /* src: GUESS (me
                             char msgBuf[544];  // src: GUESS (medium)
                             hkErrStream_ctor(msgBuilder.v, msgBuf, 0x200);
                             hkOstream* afterLabel = (hkOstream*)((StrAppendFn)hkOstream_write_char_const)((char*)msgBuilder.v, "Bones A:");  // src: GUESS (medium)
-                            Opaque_14107b650_afterBoneA* afterBoneA = (Opaque_14107b650_afterBoneA*)hkOstream_write_hkStringPtr_const((char*)afterLabel, (unsigned long long*)boneA);  // src: GUESS (medium)
+                            hkOstream* afterBoneA = (hkOstream*)hkOstream_write_hkStringPtr_const((char*)afterLabel, (unsigned long long*)boneA);  // src: GUESS (medium)
                             hkOstream* afterSep = (hkOstream*)((StrAppendFn)hkOstream_write_char_const)((char*)afterBoneA, " and B:");  // src: GUESS (medium)
-                            Opaque_14107b650_afterBoneB* afterBoneB = (Opaque_14107b650_afterBoneB*)hkOstream_write_hkStringPtr_const((char*)afterSep, (unsigned long long*)boneB);  // src: GUESS (medium)
+                            hkOstream* afterBoneB = (hkOstream*)hkOstream_write_hkStringPtr_const((char*)afterSep, (unsigned long long*)boneB);  // src: GUESS (medium)
                             void* afterErrLabel = ((StrAppendFn)hkOstream_write_char_const)((char*)afterBoneB, " are not fully aligned (error :");  // src: GUESS (medium)
                             Opaque_14107b650_errEnd* errEnd = (Opaque_14107b650_errEnd*)hkOstream_write_af170((char*)afterErrLabel, dist);  // src: GUESS (medium)
                             ((StrAppendFn)hkOstream_write_char_const)((char*)errEnd, ").");

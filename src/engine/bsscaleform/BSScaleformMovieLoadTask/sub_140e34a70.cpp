@@ -1,6 +1,7 @@
 // name: RemoveEntry  // src: GUESS (confidence: medium) (hashes key, finds bucket via FindIndex, frees stored value, unlinks chain node, decrements count)
 // sub_140e34a70: destroy and remove hash table entry by key
 #include "types/GFxTextFormat.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/Struct_140e34a20.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -29,15 +30,6 @@ struct Struct_140e34a70_val {
     unsigned char paragraphFormat[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e34a70_val) == 0x50, "Struct_140e34a70_val layout");
-}
-
-namespace {
-// Struct_140e34a70_base: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e34a70_base {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e34a70_base) == 0x10, "Struct_140e34a70_base layout");
 }
 
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
@@ -84,7 +76,7 @@ extern "C" void sub_140e34a70(long long task /* src: GUESS (high) */, int newRef
     if (!base)
         return;
 
-    unsigned long long mask = ((Struct_140e34a70_base*)base)->sizeMask;  // src: GUESS (medium) bucket mask
+    unsigned long long mask = ((GHashSetBase__TableType*)base)->SizeMask;  // src: GUESS (medium) bucket mask
     unsigned long long curIdx = mask & ((Struct_140e34a70_self*)self_)->hashValue;  // src: GUESS (medium) current bucket index
     Struct_140e34a20* slot = (Struct_140e34a20*)(base + 8ULL * (5ULL * curIdx + 2ULL));  // src: GUESS (medium) current node
     if (slot->nextInChain == ~1ULL || (mask & slot->hashValue) != curIdx)

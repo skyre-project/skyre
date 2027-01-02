@@ -2,6 +2,7 @@
 // Layout: types/BGSProcedureSandboxExecState.h
 #include "mem_context.h"
 #include "types/BSPathingLocation.h"
+#include "engine_views.h"
 #include "types/Calendar.h"
 #include "types/BSPathingRequest.h"
 #include "ref_release.h"
@@ -83,15 +84,6 @@ static_assert(sizeof(Struct_14047e230_req) == 0x5C, "Struct_14047e230_req layout
 }
 
 namespace {
-// Struct_14047e230_v81: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14047e230_v81 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14047e230_v81) == 0xC, "Struct_14047e230_v81 layout");
-}
-
-namespace {
 // Struct_140481630_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140481630_e {
     unsigned int refHandle;                 // 00  src: GUESS (medium)
@@ -103,16 +95,6 @@ static_assert(sizeof(Struct_140481630_e) == 0x10, "Struct_140481630_e layout");
 }
 
 namespace {
-// Struct_140481630_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140481630_v10 {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int handleRefCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140481630_v10) == 0x2C, "Struct_140481630_v10 layout");
-}
-
-namespace {
 // Struct_140481b10_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140481b10_e {
     unsigned char _pad_0[0x4];
@@ -121,15 +103,6 @@ struct Struct_140481b10_e {
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140481b10_e) == 0x10, "Struct_140481b10_e layout");
-}
-
-namespace {
-// Struct_14047e230_v87: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14047e230_v87 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14047e230_v87) == 0x10, "Struct_14047e230_v87 layout");
 }
 
 namespace {
@@ -181,17 +154,8 @@ struct Opaque_14047e0d0_lookupA;
 // Opaque_14047e0d0_lookupB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14047e0d0_lookupB;
 
-// Opaque_14047e230_spotRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14047e230_spotRef;
-
-// Opaque_14047e230_v70: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14047e230_v70;
-
 // Opaque_14047e230_v87: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14047e230_v87;
-
-// Opaque_14047e230_v88: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14047e230_v88;
 
 // Opaque_140481b10_tbl: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140481b10_tbl;
@@ -785,8 +749,8 @@ void BGSProcedureSandboxExecState::ProcessHigh(unsigned long long** context /* s
     AIProcess* activeProcess = process;  // src: GUESS (low) (copy of process, updated after re-check)
     void** reqSlot = (void**)&this->pathRequest;  // src: GUESS (high) (a1+0x30 request slot)
     TESObjectREFR* pathRef = 0;  // src: GUESS (medium) (ref from a1+0x6C handle)
-    Opaque_14047e230_spotRef* spotRef = 0;  // src: GUESS (medium) (ref from a1+0x80 handle)
-    Opaque_14047e230_v88* currentTarget = 0;
+    Actor* spotRef = 0;  // src: GUESS (medium) (ref from a1+0x80 handle)
+    Actor* currentTarget = 0;
     bool needsRepath;
     unsigned stateCode;
     int v49;
@@ -837,7 +801,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(unsigned long long** context /* s
         float* pt = &req->location;
         Opaque_14047e230_v87* pathCell = (Opaque_14047e230_v87*)*BSPathingLocation_GetCell((char*)pt);
         if (pathCell)
-            _InterlockedIncrement((volatile long*)((Struct_14047e230_v87*)pathCell)->refCount);
+            _InterlockedIncrement((volatile long*)&((CountedObject*)pathCell)->refCount);
         Struct_14047e230_v17* cellData = (Struct_14047e230_v17*)Pathing_GetCell(Pathing_pInstance, &pathCell);
         void* pathWorldSpace = Pathing_GetWorldSpace(Pathing_pInstance, &pathCell);
         if (cellData && !(cellData->cellFlags & 1))
@@ -1078,15 +1042,15 @@ L59:
                     c.w = 0;
                     c.c = 0;
                     BGSProcedureWanderExecState_Process(c.owner, &c, 0);
-                    Struct_14047e230_v81* requestCopy = 0;
+                    BSPathingRequest* requestCopy = 0;
                     Actor_GetCurrentPathingRequest(actor, &requestCopy);
                     if (requestCopy) {
-                        int t = ((BSPathingRequest*)requestCopy)->GetType();
+                        int t = requestCopy->GetType();
                         unsigned id = PathingRequestClosePoint_GetClassType();
                         if (t != (int)id) {
                             char* old = (char*)*reqSlot;
                             if ((char*)requestCopy != old) {
-                                _InterlockedIncrement((volatile long*)&requestCopy->refCount);
+                                _InterlockedIncrement((volatile long*)&requestCopy->_refCount);
                                 *reqSlot = requestCopy;
                                 if (old)
                                     relobj((Struct_14047dd90_relobj_o*)old);
@@ -1127,9 +1091,9 @@ L59:
         }
     Ldefault:
         if (toDefault) {
-            Opaque_14047e230_v70* targetHolder = 0;
+            TESObjectREFR* targetHolder = 0;
             BSPointerHandleManagerInterface_GetSmartPointer(&this->currentTargetObjectHandle, (char**)&targetHolder);
-            Opaque_14047e230_v70* targetObj = targetHolder;
+            TESObjectREFR* targetObj = targetHolder;
             if (targetObj) {
                 int n = this->potentialTargets.size;
                 if (n > 0) {
@@ -1143,7 +1107,7 @@ L59:
             }
             this->PickProcedure(context, actor, 0);
             if (targetObj)
-                rel((TESObjectREFR*)targetObj);
+                rel(targetObj);
         }
         if (currentTarget)
             rel((TESObjectREFR*)currentTarget);
@@ -1771,11 +1735,11 @@ void BGSProcedureSandboxExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS
             unsigned handle = e->refHandle;  // src: GUESS (medium)
             char* resolvedRef = nullptr;
             BSPointerHandleManagerInterface_GetSmartPointer(&handle, &resolvedRef);
-            Struct_140481630_v10* resolvedObj = (Struct_140481630_v10*)resolvedRef;
+            TESObjectREFR* resolvedObj = (TESObjectREFR*)resolvedRef;
             BGSSaveGameBuffer_SaveFormID_39b00(buf, resolvedObj, 0);
             if (resolvedObj) {
-                if ((_InterlockedExchangeAdd((volatile long*)&resolvedObj->handleRefCount, -1) - 1 & 0x3ff) == 0) {
-                    BGSAIWorldLocationInteriorCell* o = (BGSAIWorldLocationInteriorCell*)&resolvedObj->handleRefObject;  // src: GUESS (confidence: medium) (read off the code: o -> BGSAIWorldLocationInteriorCell)
+                if ((_InterlockedExchangeAdd((volatile long*)&resolvedObj->_refCount, -1) - 1 & 0x3ff) == 0) {
+                    BGSAIWorldLocationInteriorCell* o = (BGSAIWorldLocationInteriorCell*)&static_cast<BSHandleRefObject&>(*resolvedObj);  // src: GUESS (confidence: medium) (read off the code: o -> BGSAIWorldLocationInteriorCell)
                     o->vf1();
                 }
             }

@@ -2,36 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructed: builds a 0x20-stride object-stack entry, dispatches on a2 (0x55 vs other) and calls a vtable slot 0x40 on the resolved object.
 #include "types/GASExecutionContext.h"
+#include "types/GASEnvironment.h"
 #include "global_names.h"
-
-namespace {
-// Struct_140d1f110_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d1f110_unk00 {
-    unsigned char _pad_0[0x10];
-    char* stackTop;  // 10  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140d1f110_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d1f110_v4 {
-    unsigned char _pad_0[0x10];
-    char* stackTop;                        // 10  src: GUESS (medium)
-    unsigned long long pageStart;           // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1f110_v4) == 0x20, "Struct_140d1f110_v4 layout");
-}
-
-namespace {
-// Struct_140d1f110_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d1f110_v5 {
-    unsigned char _pad_0[0x10];
-    long long stackTop;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    unsigned long long pageEnd;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1f110_v5) == 0x28, "Struct_140d1f110_v5 layout");
-}
 
 namespace {
 // Struct_140d1f110_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -65,20 +37,20 @@ extern "C" void sub_140d1f110(GASExecutionContext* self, int action /* src: GUES
     long long enumeratedObject;
     long long unk00, environment;
 
-    GASValue_ctor_0b700(buffer, ((Struct_140d1f110_unk00*)self->environment)->stackTop);
+    GASValue_ctor_0b700(buffer, (char *)((GASEnvironment*)self->environment)->Stack);
     unk00 = (long long)self->environment;
-    GASValue_dtor(((Struct_140d1f110_v4*)unk00)->stackTop);
-    *(long long*)&((Struct_140d1f110_v4*)unk00)->stackTop -= 0x20;
-    if ((unsigned long long)((Struct_140d1f110_v4*)unk00)->stackTop < ((Struct_140d1f110_v4*)unk00)->pageStart)
-        GASPagedStack_GASValue_32_PopPage((long long*)&((Struct_140d1f110_v4*)unk00)->stackTop);
+    GASValue_dtor((char *)((GASEnvironment*)unk00)->Stack);
+    *(long long*)&((GASEnvironment*)unk00)->Stack -= 0x20;
+    if ((unsigned long long)((GASEnvironment*)unk00)->Stack < ((unsigned long long)((GASEnvironment*)unk00)->Stack_pPageStart))
+        GASPagedStack_GASValue_32_PopPage((long long*)&((GASEnvironment*)unk00)->Stack);
     boolSlot[0] = 0;
     GASValue_DropRefs((unsigned char*)boolSlot);
     environment = (long long)self->environment;
     boolSlot[0] = 1;
-    ((Struct_140d1f110_v5*)environment)->stackTop += 0x20;
-    if (((Struct_140d1f110_v5*)environment)->stackTop >= ((Struct_140d1f110_v5*)environment)->pageEnd)
-        GASPagedStack_GASValue_32_PushPage((long long*)&((Struct_140d1f110_v5*)environment)->stackTop);
-    GASValue_ctor_0b700((char*)((Struct_140d1f110_v5*)environment)->stackTop, boolSlot);
+    (*(long long*)&((GASEnvironment*)environment)->Stack) += 0x20;
+    if (((long long)((GASEnvironment*)environment)->Stack) >= ((GASEnvironment*)environment)->Stack_pPageEnd)
+        GASPagedStack_GASValue_32_PushPage((long long*)&((GASEnvironment*)environment)->Stack);
+    GASValue_ctor_0b700((char*)((GASEnvironment*)environment)->Stack, boolSlot);
     if (action == 0x55) {
         enumeratedObject = GASValue_ToObjectInterface(buffer, (long long)self->environment);
         if (enumeratedObject)

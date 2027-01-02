@@ -2,45 +2,14 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b87360: vfunc-gated TLS trace-record writer ("TtSetSurfVisc"), with conditional 0x30-byte record alloc.
 #include "types/hkMemoryAllocator.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkpDynamicsContactMgr.h"
 #include "types/hkpConstraintOwner.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b87360_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b87360_v11 {
-    void* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b87360_v11) == 0x18, "Struct_140b87360_v11 layout");
-}
-
-namespace {
-// Struct_140b87360_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b87360_v6 {
-    void* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b87360_v6) == 0x18, "Struct_140b87360_v6 layout");
-}
-
-namespace {
-// Struct_140b87360_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b87360_Value {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b87360_Value) == 0x20, "Struct_140b87360_Value layout");
-}
 
 namespace {
 // Struct_140b87360_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -65,12 +34,12 @@ extern "C" void* sub_140b87360(hkpDynamicsContactMgr* manager, hkpConstraintOwne
     void* instance = result;
     if (result) {
         constraintOwner->checkAccessRw();
-        Struct_140b87360_Value* Value = (Struct_140b87360_Value*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140b87360_v6* unk08 = (Struct_140b87360_v6*)Value->timerCursor;
-        if ((unsigned long long)unk08 < Value->timerEnd) {
-            unk08->label = str_TtSetSurfVisc;
+        hkMonitorStream* Value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+        hkMonitorStream__TimerCommand* unk08 = (hkMonitorStream__TimerCommand*)Value->end;
+        if ((unsigned long long)unk08 < ((unsigned long long)Value->capacityMinusPadding)) {
+            unk08->name = (const char *)str_TtSetSurfVisc;
             unk08->timeStamp = __rdtsc();
-            Value->timerCursor = (unsigned long long)&unk08->unk10;
+            Value->end = (char *)(unsigned long long)&unk08->next;
         }
         if (!hkpConstraintInstance_FindModifierAtom(instance, 0x1c)) {
             hkMemoryRouter* tl = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -84,12 +53,12 @@ extern "C" void* sub_140b87360(hkpDynamicsContactMgr* manager, hkpConstraintOwne
         }
         result = TlsGetValue(hkMonitorStream_m_instance);
         Struct_140b87360_v10* savedResult = (Struct_140b87360_v10*)result;
-        Struct_140b87360_v11* monitorEntry = (Struct_140b87360_v11*)savedResult->monitorEntry;
+        hkMonitorStream__TimerCommand* monitorEntry = (hkMonitorStream__TimerCommand*)savedResult->monitorEntry;
         if ((unsigned long long)monitorEntry < savedResult->timerEnd) {
-            monitorEntry->label = str_Et;
+            monitorEntry->name = (const char *)str_Et;
             result = (void*)__rdtsc();
             monitorEntry->timeStamp = (unsigned int)(unsigned long long)result;
-            savedResult->monitorEntry = (unsigned long long)&monitorEntry->unk10;
+            savedResult->monitorEntry = (unsigned long long)&monitorEntry->next;
         }
     }
     return result;

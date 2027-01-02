@@ -2,6 +2,7 @@
 // Layout: types/BGSConstructCellBlocksMap.h
 #include "scatter_body.h"
 #include "types/BGSConstructCellBlocksMap.h"
+#include "types/_nested.h"
 #include "types/TESObjectREFR.h"
 #include "types/MemoryManager.h"
 #include "types/TESForm.h"
@@ -33,18 +34,6 @@ struct Struct_1401f96b0_cacheEntry {
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1401f96b0_cacheEntry) == 0x38, "Struct_1401f96b0_cacheEntry layout");
-}
-namespace {
-// Struct_1401f96b0_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401f96b0_newNode {
-    unsigned char _pad_0[0xC];
-    unsigned char capacity[0x8];           // 0C  src: GUESS (low)
-    int lastFreeIndex;                          // 14  src: GUESS (medium)
-    void* sentinel;                        // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    unsigned long long entries;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401f96b0_newNode) == 0x30, "Struct_1401f96b0_newNode layout");
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" unsigned int TESObjectCELL_GetGroupBlockKey(TESObjectCELL* cell);  // 1402b9650
@@ -102,12 +91,12 @@ long long BGSConstructCellBlocksMap::AddCellForm(TESObjectCELL* ref /* src: GUES
         entry = (char*)node->cellsMap;
     } else {
     LABEL_16:
-        Struct_1401f96b0_newNode* newNode = (Struct_1401f96b0_newNode*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) MemoryManager alloc
+        clib::BSTScatterTable* newNode = (clib::BSTScatterTable*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) MemoryManager alloc
         hashValue = (unsigned long long)newNode;
         entry = (char*)newNode;
         if (newNode) {
             (*(unsigned long long*)&newNode->capacity) = 0;
-            newNode->lastFreeIndex = 0;
+            newNode->good = 0;
             newNode->sentinel = g_BGSConstructCellBlocksMap_AddCellForm_data;
             newNode->entries = 0;
         } else {

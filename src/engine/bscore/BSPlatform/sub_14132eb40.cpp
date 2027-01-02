@@ -5,6 +5,10 @@
 #include <cstddef>
 #include <intrin.h>
 #include "types/MemoryManager.h"
+#include "types/std__Ref_count_base.h"
+#include "types/BSPlatform__BSUserContentSearcherAgent.h"
+#include "types/std__function.h"
+#include "polymorphic_object.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -17,25 +21,6 @@ struct Struct_14132eb40_platform {
 static_assert(offsetof(Struct_14132eb40_platform, unkE8) == 0xE8, "Struct_14132eb40_platform layout");
 static_assert(sizeof(Struct_14132eb40_platform) == 0xF0, "Struct_14132eb40_platform layout");
 
-// Struct_14132eb40_self: the owner; src: SHAPE (unk<offset>)
-struct Struct_14132eb40_self {
-    unsigned char _pad_0[0x8];
-    Struct_14132eb40_platform* bethesdaPlatform;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14132eb40_self) == 0x10, "Struct_14132eb40_self layout");
-
-// Struct_14132eb40_functionImpl: the callable held by a function object; src: SHAPE
-struct Struct_14132eb40_functionImpl {
-    void** vtbl;  // 00  slot 0 = clone into storage, slot 4 = destroy(deallocate)
-};
-
-// Struct_14132eb40_function: std::function-like object, 0x38 bytes of storage then the impl pointer; src: SHAPE
-struct Struct_14132eb40_function {
-    unsigned char storage[0x38];          // 00
-    Struct_14132eb40_functionImpl* impl;  // 38
-};
-static_assert(offsetof(Struct_14132eb40_function, impl) == 0x38, "Struct_14132eb40_function layout");
-static_assert(sizeof(Struct_14132eb40_function) == 0x40, "Struct_14132eb40_function layout");
 
 // Struct_14132eb40_params: the search parameters built on the stack (optional members); src: SHAPE (unk<offset>)
 struct Struct_14132eb40_params {
@@ -99,22 +84,11 @@ static_assert(offsetof(Struct_14132eb40_params, unk3A8) == 0x3A8, "params layout
 static_assert(offsetof(Struct_14132eb40_params, unk3C0) == 0x3C0, "params layout");
 static_assert(sizeof(Struct_14132eb40_params) == 0x3C8, "params layout");
 
-// Struct_14132eb40_search: _Ref_count_obj<pagedAuthorContentSearch>, control block followed by the object; src: SHAPE
-struct Struct_14132eb40_search {
-    void** vtbl;                        // 00
-    volatile long uses;                 // 08
-    volatile long weaks;                // 0C
-    unsigned char _pad_10[0x938];       // 10  the search object starts here
-    unsigned long long requestHandle;   // 948 (object + 0x938)  // src: GUESS (confidence: medium) (return of the start call)
-    unsigned char _pad_950[0x8];
-};
-static_assert(offsetof(Struct_14132eb40_search, requestHandle) == 0x948, "search layout");
-static_assert(sizeof(Struct_14132eb40_search) == 0x958, "search layout");
 
 // shared_ptr<pagedAuthorContentSearch> as passed by value; src: SHAPE
 struct Struct_14132eb40_sharedPtr {
     void* object;
-    Struct_14132eb40_search* control;
+    std__Ref_count_base* control;
 };
 }  // namespace
 
@@ -181,9 +155,9 @@ static __forceinline void CheckHasData(const Struct_14132eb40_params& p) {
 }
 }  // namespace
 
-extern "C" unsigned long long sub_14132eb40(Struct_14132eb40_self* self /* src: GUESS (high) */,
+extern "C" unsigned long long sub_14132eb40(BSPlatform__BSUserContentSearcherAgent* self /* src: GUESS (high) */,
                                             bool flag /* src: GUESS (medium) */,
-                                            Struct_14132eb40_function* onDone /* src: GUESS (high) */) {
+                                            std__function* onDone /* src: GUESS (high) */) {
     unsigned long long handle = ~0ull;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->bethesdaPlatform)) {
         Struct_14132eb40_params params;
@@ -197,22 +171,22 @@ extern "C" unsigned long long sub_14132eb40(Struct_14132eb40_self* self /* src: 
         if (!params.unk3A1)
             params.unk3A1 = 1;
 
-        const char* platformName = self->bethesdaPlatform->unkE8;
+        const char* platformName = ((Struct_14132eb40_platform *)self->bethesdaPlatform)->unkE8;
         const char* name = platformName ? platformName : str_Empty_19;
         CheckHasData(params);
         int value = params.unk30;
 
-        Struct_14132eb40_search* search =
-            (Struct_14132eb40_search*)MemoryManager::Instance().Allocate(0x958, 0, false);
+        std__Ref_count_base* search =
+            (std__Ref_count_base*)MemoryManager::Instance().Allocate(0x958, 0, false);
         if (search) {
-            search->uses = 1;
-            search->weaks = 1;
-            search->vtbl = vtbl_141aef9b8;
-            Struct_14132eb40_function callback;
+            search->useCount = 1;
+            search->weakCount = 1;
+            search->vtbl = (void *)vtbl_141aef9b8;
+            std__function callback;
             callback.impl = nullptr;
             if (onDone->impl)
-                callback.impl = ((Struct_14132eb40_functionImpl * (*)(Struct_14132eb40_functionImpl*, void*))
-                                     onDone->impl->vtbl[0])(onDone->impl, &callback);
+                callback.impl = (void *)((PolymorphicObject * (*)(PolymorphicObject*, void*))
+                                     (*(void ***)((PolymorphicObject *)onDone->impl))[0])((PolymorphicObject *)onDone->impl, &callback);
             sub_141335960((char*)search + 0x10, &callback, &params, value, name);
         } else {
             search = nullptr;
@@ -220,7 +194,7 @@ extern "C" unsigned long long sub_14132eb40(Struct_14132eb40_self* self /* src: 
 
         void* object = (void*)((uintptr_t)search + 0x10);
         if (search)
-            _InterlockedIncrement(&search->uses);
+            _InterlockedIncrement((long*)&search->useCount);
         Struct_14132eb40_sharedPtr copy;
         copy.object = object;
         copy.control = search;
@@ -228,10 +202,10 @@ extern "C" unsigned long long sub_14132eb40(Struct_14132eb40_self* self /* src: 
         *(unsigned long long*)((uintptr_t)object + 0x938) = handle;
 
         if (search) {
-            if (_InterlockedExchangeAdd(&search->uses, -1) == 1) {
-                ((void (*)(void*))search->vtbl[0])(search);
-                if (_InterlockedExchangeAdd(&search->weaks, -1) == 1)
-                    ((void (*)(void*))search->vtbl[1])(search);
+            if (_InterlockedExchangeAdd((long*)&search->useCount, -1) == 1) {
+                ((void (*)(void*))((void **)search->vtbl)[0])(search);
+                if (_InterlockedExchangeAdd((long*)&search->weakCount, -1) == 1)
+                    ((void (*)(void*))((void **)search->vtbl)[1])(search);
             }
         }
 
@@ -242,9 +216,9 @@ extern "C" unsigned long long sub_14132eb40(Struct_14132eb40_self* self /* src: 
         bnet_SearchParams_Clear(&params);
     }
 
-    Struct_14132eb40_functionImpl* impl = onDone->impl;
+    PolymorphicObject* impl = (PolymorphicObject *)onDone->impl;
     if (impl) {
-        ((void (*)(void*, bool))impl->vtbl[4])(impl, (void*)impl != (void*)onDone);
+        ((void (*)(void*, bool))(*(void ***)impl)[4])(impl, (void*)impl != (void*)onDone);
         onDone->impl = nullptr;
     }
     return handle;

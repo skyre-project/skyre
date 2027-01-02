@@ -1,6 +1,9 @@
 // name: hkbLookAtModifier::modify  // src: LE_MAP (?modify@hkbLookAtModifier@@UAEXABVhkbContext@@AAVhkbGeneratorOutput@@@Z, matched by vtable slot 0x17 of hkbLookAtModifier)
 // sub_140b13c20: hkbLookAtModifier pose evaluation
 #include "types/hkbLookAtModifier.h"
+#include "types/hkbCharacterSetup.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -11,14 +14,6 @@ namespace {
 struct Struct_140b13c20_context {
     unsigned char _pad_0[0x50];
     char* setup;  // 50  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140b13c20_x50: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140b13c20_x50 {
-    unsigned char _pad_0[0x20];
-    char* animationSkeleton;  // 20  src: GUESS (low) (field of hkbCharacterSetup)
 };
 }
 
@@ -68,28 +63,6 @@ static_assert(sizeof(Struct_140b13c20_r12_3) == 0x36, "Struct_140b13c20_r12_3 la
 }
 
 namespace {
-// Struct_140b13c20_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b13c20_cur {
-    void* name;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b13c20_cur) == 0x18, "Struct_140b13c20_cur layout");
-}
-
-namespace {
-// Struct_140b13c20_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b13c20_cur2 {
-    void* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b13c20_cur2) == 0x18, "Struct_140b13c20_cur2 layout");
-}
-
-namespace {
 // Struct_140b13c20_skel: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b13c20_skel {
     unsigned char _pad_0[0x30];
@@ -111,28 +84,6 @@ struct Struct_140b13c20_r12_0 {
     unsigned char _pad_36[0x2];
 };
 static_assert(sizeof(Struct_140b13c20_r12_0) == 0x38, "Struct_140b13c20_r12_0 layout");
-}
-
-namespace {
-// Struct_140b13c20_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b13c20_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b13c20_tls) == 0x20, "Struct_140b13c20_tls layout");
-}
-
-namespace {
-// Struct_140b13c20_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b13c20_tls2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b13c20_tls2) == 0x20, "Struct_140b13c20_tls2 layout");
 }
 
 namespace {
@@ -200,13 +151,13 @@ extern "C" void* hkbGeneratorOutputUtils_getPoseLocalSpace(long long* output, vo
 extern "C" unsigned char* hkaLookAtIkSolver_solve(void* outFlag, void* setup, void* targetWS, float weight, void* boneXf, void* limits);  // 140bfd980
 
 extern "C" void sub_140b13c20(hkbLookAtModifier* modifier /* src: GUESS (medium) */, char** context /* name src: FO4_PDB */, long long* inOut /* name src: FO4_PDB */) {
-    Struct_140b13c20_tls* tls = (Struct_140b13c20_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b13c20_cur* cur = (Struct_140b13c20_cur*)tls->current;
-    if ((uint64_t)cur < tls->end) {
-        cur->name = str_TtLookAtModifier;
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((uint64_t)cur < ((unsigned long long)tls->capacityMinusPadding)) {
+        cur->name = (const char *)str_TtLookAtModifier;
         uint64_t tsc = __rdtsc();
-        cur->tsc = tsc;
-        tls->current = (uint64_t)&cur->next;
+        cur->timeStamp = tsc;
+        tls->end = (char *)(uint64_t)&cur->next;
     }
 
     Struct_140b13c20_r12_0* r12_0 = (Struct_140b13c20_r12_0*)*inOut;
@@ -232,7 +183,7 @@ extern "C" void sub_140b13c20(hkbLookAtModifier* modifier /* src: GUESS (medium)
         return;
 
     bool isOn = *(unsigned char*)&modifier->isOn != 0;
-    Struct_140b13c20_skel* skel = (Struct_140b13c20_skel*)((Struct_140b13c20_x50*)(((Struct_140b13c20_context*)(*context))->setup))->animationSkeleton;
+    Struct_140b13c20_skel* skel = (Struct_140b13c20_skel*)((hkbCharacterSetup*)(((Struct_140b13c20_context*)(*context))->setup))->animationSkeleton;
 
     PoseObj pose;
     pose.skeleton = skel;
@@ -464,13 +415,13 @@ extern "C" void sub_140b13c20(hkbLookAtModifier* modifier /* src: GUESS (medium)
         hkbGeneratorOutput_setAllPoseBonesValid((char**)inOut);
     }
 
-    Struct_140b13c20_tls2* tls2 = (Struct_140b13c20_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b13c20_cur2* cur2 = (Struct_140b13c20_cur2*)tls2->current;
-    if ((uint64_t)cur2 < tls2->end) {
-        cur2->name = str_Et;
+    hkMonitorStream* tls2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur2 = (hkMonitorStream__TimerCommand*)tls2->end;
+    if ((uint64_t)cur2 < ((unsigned long long)tls2->capacityMinusPadding)) {
+        cur2->name = (const char *)str_Et;
         uint64_t tsc2 = __rdtsc();
-        cur2->timestamp = tsc2;
-        tls2->current = (uint64_t)&cur2->next;
+        cur2->timeStamp = tsc2;
+        tls2->end = (char *)(uint64_t)&cur2->next;
     }
 
     hkaPose_dtor((char*)&pose);

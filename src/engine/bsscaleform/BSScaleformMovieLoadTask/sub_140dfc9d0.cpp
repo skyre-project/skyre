@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -19,15 +20,6 @@ namespace {
 struct Struct_140dfc9d0_table_el {
     unsigned char unk00[0x18];  // 00
 };
-}
-
-namespace {
-// Struct_140dfc9d0_slots: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dfc9d0_slots {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dfc9d0_slots) == 0x10, "Struct_140dfc9d0_slots layout");
 }
 
 // Opaque_140dfc9d0_alloc2: an object the code only passes on; src: SHAPE (class not known)
@@ -62,12 +54,12 @@ extern "C" void sub_140dfc9d0(u64** table /* src: GUESS (medium) */, Opaque_140d
             ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, refObj);
         }
     }
-    Struct_140dfc9d0_slots* slots = (Struct_140dfc9d0_slots*)*table;  // src: GUESS (medium)
+    GHashSetBase__TableType* slots = (GHashSetBase__TableType*)*table;  // src: GUESS (medium)
     if (!slots) {
         BSTScatterTable_Insert_fcd30(table, alloc2, pval, hash);
         return;
     }
-    u64 bucket = hash & (u64)slots->sizeMask;  // src: GUESS (medium)
+    u64 bucket = hash & (u64)slots->SizeMask;  // src: GUESS (medium)
     u64 index = bucket;  // src: GUESS (medium)
     u64 probe = bucket + 2 * (bucket + 1);  // src: GUESS (low)
     u64* node = &((unsigned long long*)slots)[probe];  // src: GUESS (medium)

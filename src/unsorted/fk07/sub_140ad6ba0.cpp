@@ -1,9 +1,9 @@
 // name: hkbFootIkDriver::calcCentroid  // src: FO4_PDB (order: between 140ad4da0 and 140ad6c00; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 90, here 89)
 // sub_140ad6ba0: average an array of __m128 vectors
 #include <intrin.h>
-struct Opaque_140ad6ba0_a1;
+#include "types/hkbFootIkDriver.h"
 
-extern "C" void sub_140ad6ba0(Opaque_140ad6ba0_a1* character /* src: GUESS (medium) */, const __m128* samples /* src: GUESS (medium) */, int sampleCount /* src: GUESS (medium) */, __m128* average /* src: GUESS (medium) */) {
+extern "C" void sub_140ad6ba0(hkbFootIkDriver* character /* src: GUESS (medium) */, const __m128* samples /* src: GUESS (medium) */, int sampleCount /* src: GUESS (medium) */, __m128* average /* src: GUESS (medium) */) {
     (void)character;
     *average = *samples;
     for (int i = 1; i < sampleCount; ++i) {

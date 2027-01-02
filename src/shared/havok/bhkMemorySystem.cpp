@@ -1,6 +1,7 @@
 // bhkMemorySystem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkMemorySystem.h
 #include "types/bhkMemorySystem.h"
+#include "types/hkThreadMemory.h"
 #include "types/hkMemorySystem.h"
 #include <windows.h>
 #include "global_names.h"  // global names
@@ -41,8 +42,6 @@ static_assert(sizeof(Struct_1410a17f0_gcState) == 0x70, "Struct_1410a17f0_gcStat
 // Opaque_1410a1600_reserved: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410a1600_reserved;
 
-// Opaque_1410a1750_routerTemp: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410a1750_routerTemp;
 extern "C" void hkSolverAllocator_setBuffer(char* self, char* buffer, int size);  // 1410e0820
 extern "C" const char DAT_141a8ae88[];
 extern "C" void hkThreadMemory_setMemory(void* self, void* base, int n);  // 1410e11a0
@@ -106,7 +105,7 @@ void bhkMemorySystem::threadInit(void** arRouter /* name src: FO4_PDB */, const 
     SKD_FN(1410a1750);
     (void)name;
     // router slots are 8-byte pointers: [0xe] = +0x70, [0xa] = +0x50, [0xb] = +0x58, [0xc] = +0x60, [0xd] = +0x68
-    Opaque_1410a1750_routerTemp* routerTemp = (Opaque_1410a1750_routerTemp*)((Struct_1410a1750_arRouter*)arRouter)->threadMemory;  // src: GUESS (medium) router's existing temp allocator slot
+    hkThreadMemory* routerTemp = (hkThreadMemory*)((Struct_1410a1750_arRouter*)arRouter)->threadMemory;  // src: GUESS (medium) router's existing temp allocator slot
     void* tempBlock = &this->threadMemorySource[0];  // src: GUESS (medium) thread-memory block used as temp base
     if (routerTemp) {
         hkThreadMemory_setMemory(routerTemp, &this->threadMemorySource[0], 8);

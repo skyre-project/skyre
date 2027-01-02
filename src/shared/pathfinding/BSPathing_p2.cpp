@@ -5,6 +5,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BSPathing.h"
+#include "engine_views.h"
 #include "types/NiRefObject.h"
 #include "polymorphic_object.h"
 #include "types/BSPathingLocation.h"
@@ -48,15 +49,6 @@
 #include "types/BSNavmeshSearchFilters.h"
 #include "types/_nested.h"
 #include "types/BSPathingSolution.h"
-namespace {
-// Struct_1411b94c0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411b94c0_obj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x48];
-    unsigned char unk54[0x4];  // 54  src: SHAPE (embedded object: address only)
-};
-}
 namespace {
 // Struct_1411b94c0_scrap: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b94c0_scrap {
@@ -172,14 +164,6 @@ struct Struct_1411ba150_navCache {
     unsigned char refCount[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411ba150_navCache) == 0x20, "Struct_1411ba150_navCache layout");
-}
-namespace {
-// Struct_1411ba150_reqObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411ba150_reqObj {
-    unsigned char _pad_0[0x98];
-    char* navCache;  // 98  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411ba150_reqObj) == 0xA0, "Struct_1411ba150_reqObj layout");
 }
 struct Request;
 struct V3_1411df7f0 {
@@ -372,7 +356,7 @@ unsigned BSPathing::FindClosestEdges(BSPathingLocation* self /* src: GUESS (medi
             void** p = data;  // src: GUESS (medium) cursor
             unsigned cnt = n;  // src: GUESS (medium) remaining count
             do {
-                Struct_1411b94c0_obj* obj = (Struct_1411b94c0_obj*)*p;  // src: GUESS (medium)
+                CountedObject* obj = (CountedObject*)*p;  // src: GUESS (medium)
                 // drop our reference; the last release calls the virtual destructor
                 if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                     ((PolymorphicObject*)obj)->DeletingDtor(1);
@@ -755,7 +739,7 @@ bool BSPathing::ComputeApproximatePathingDistance(float* startPos /* src: GUESS 
         _InterlockedIncrement((volatile long*)((Struct_1411ba150_navCache*)navCache)->refCount);
     }
 
-    char** slot98 = &((Struct_1411ba150_reqObj*)reqObj)->navCache;
+    char** slot98 = (char **)&((BSPathingRequest*)reqObj)->restrictions.avoidNodeArray;
     Struct_14046cf60* old98 = (Struct_14046cf60*)(*slot98);
     if (((char*)old98) != (char*)navCache) {
         if (navCache) {

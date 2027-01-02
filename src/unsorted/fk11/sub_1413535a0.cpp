@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "skd_ints.h"
+#include "types/bnet__Request.h"
 #include "bnet_request.h"
 
 namespace {
@@ -14,15 +15,6 @@ struct Struct_1413535a0_dst_2 {
     unsigned char details[0x8];          // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413535a0_dst_2) == 0x2B8, "Struct_1413535a0_dst_2 layout");
-}
-
-namespace {
-// Struct_1413535a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413535a0_a1 {
-    unsigned char _pad_0[0x23028];
-    char* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413535a0_a1) == 0x23030, "Struct_1413535a0_a1 layout");
 }
 
 namespace {
@@ -121,7 +113,7 @@ struct TempRecord {
 
 }  // namespace
 
-extern "C" __int64 sub_1413535a0(Struct_1413535a0_a1* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1413535a0(bnet__Request* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     long long slice_buf[3];
     Struct_1413535a0_slice* slice = (Struct_1413535a0_slice*)bnet_HttpResponse_GetErrorMessage((char*)reply, slice_buf);
 

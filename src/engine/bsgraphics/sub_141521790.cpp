@@ -1,6 +1,7 @@
 // name: BSGraphics::ClearDepthStencilTargets  // src: GUESS (confidence: low) (sets depth-stencil target, builds and clears a render pass under a spin lock, then releases it)
 // The file src/engine/bsgraphics/sub_141521790.cpp has no name comment; purpose is not clear enough to name it.
 #include "types/BSSpinLockState.h"
+#include "types/_nested.h"
 #include "types/BSRenderPass.h"
 #include <windows.h>
 #include <intrin.h>
@@ -8,14 +9,6 @@
 #include "global_names.h"  // global names
 struct BSUtilityShader;
 
-namespace {
-// Struct_141521790_lockRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141521790_lockRecord {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141521790_lockRecord) == 0x8, "Struct_141521790_lockRecord layout");
-}
 extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* p, int a, int b, int c, unsigned char d);  // 141015670: known name: BSGraphics::RenderTargetManager::SetCurrentDepthStencilTarget
 extern "C" BSSpinLockState* BSGraphics_GetThreadRenderContext();  // 141555990
@@ -30,20 +23,20 @@ extern "C" DWORD sub_141521790() throw(...) {
     int threadCount = GetDepthStencilTarget_MAIN();  // src: GUESS (low)
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, threadCount, 2, 0, 0);
     BSSpinLockState* lockSource = BSGraphics_GetThreadRenderContext();  // src: GUESS (low)
-    Struct_141521790_lockRecord* spinLock;  // src: GUESS (medium) filled by BSAutoLock ctor
+    clib::BSSpinLock* spinLock;  // src: GUESS (medium) filled by BSAutoLock ctor
     BSAutoLock_BSSpinLock_ctor((void**)&spinLock, (volatile unsigned long*)lockSource);
     BSRenderPass* renderPass = (BSRenderPass*)(BSShader_MakeRenderPass(BSUtilityShader_pInstance, 0, ImageSpaceManager_pInstance->screenTriShape, 0x122d, 0, 0));  // src: GUESS (medium)
     BSBatchRenderer_RenderPassImmediately(renderPass, renderPass->passEnum, 0, 0);
     renderPass->ClearRenderPass();
     DWORD status = BSBatchRenderer_EndPass(0);  // src: GUESS (low)
-    Struct_141521790_lockRecord* lockRecord = spinLock;  // src: GUESS (medium)
+    clib::BSSpinLock* lockRecord = spinLock;  // src: GUESS (medium)
     if (spinLock) {
         _mm_lfence();
         status = GetCurrentThreadId();
         // Owner check: release the lock only if this thread holds it.
-        if ((DWORD)lockRecord->ownerThread == status) {
+        if ((DWORD)lockRecord->owningThread == status) {
             if (lockRecord->lockCount == 1) {
-                lockRecord->ownerThread = 0;
+                lockRecord->owningThread = 0;
                 _mm_mfence();
                 return _InterlockedCompareExchange((volatile long*)&lockRecord->lockCount, 0, 1);
             } else {

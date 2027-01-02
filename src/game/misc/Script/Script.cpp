@@ -2,6 +2,7 @@
 // Layout: types/Script.h
 #include "module_tls.h"
 #include "types/Struct_140342c80.h"
+#include "tls_block.h"
 #include "types/ScriptVariableEntry.h"
 #include "types/MemoryManager.h"
 #include "types/TESForm.h"
@@ -43,18 +44,6 @@ struct Opaque_140342ac0_v3;
 
 // Opaque_140344ca0_f3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140344ca0_f3;
-
-namespace {
-// Struct_140343d00_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140343d00_tlsBlock {
-    unsigned char _pad_0[0x600];
-    char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
-    unsigned char _pad_601[0x167];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-    unsigned char _pad_76C[0x4];
-};
-static_assert(sizeof(Struct_140343d00_tlsBlock) == 0x770, "Struct_140343d00_tlsBlock layout");
-}
 
 // Opaque_140342ac0_v2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140342ac0_v2;
@@ -191,7 +180,7 @@ unsigned long long Script::Init(Struct_140342c80* apCompileData /* name src: FO4
 int Script::CompileAndRun(ScriptCompiler* ctx /* src: GUESS (low) */, unsigned mode /* src: GUESS (low) */, TESForm* targetRef /* src: GUESS (low) */) {
     SKD_FN(140343d00);
     unsigned tlsSlot = (g_tls_index);  // thread-local slot index (src: GUESS (low))
-    Struct_140343d00_tlsBlock* tlsBlock = (Struct_140343d00_tlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (low)
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (low)
     char ok;  // src: GUESS (medium)
     {
         TlsWordGuard g;

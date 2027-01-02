@@ -5,16 +5,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b8c300_D: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b8c300_D {
-    unsigned char _pad_0[0x8];
-    int count;                          // 08  src: GUESS (medium)
-    int capacity;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b8c300_D) == 0x10, "Struct_140b8c300_D layout");
-}
+#include "types/_nested.h"
 
 namespace {
 // Struct_140b8c300_C: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -76,9 +67,9 @@ extern "C" unsigned int sub_140b8c300(Struct_140b8c300_a1* self, unsigned char a
     Struct_140b8c300_C* C = (Struct_140b8c300_C*)self->scheme;
     ArrData* D = (ArrData*)&C->vectors;
     unsigned int unk18 = C->vectorCount;
-    if (((Struct_140b8c300_D*)D)->count == (((Struct_140b8c300_D*)D)->capacity & 0x3fffffff))
+    if (((clib::hkArray*)D)->size == (((clib::hkArray*)D)->capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, D, 0x10);
-    ((__m128*)D->data)[(((Struct_140b8c300_D*)D)->count)++] = commandVector;
+    ((__m128*)D->data)[(((clib::hkArray*)D)->size)++] = commandVector;
 
     Struct_140b8c300_B* H = (Struct_140b8c300_B*)self->scheme;
     H->sizeInBytes += 0x30;

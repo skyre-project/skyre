@@ -2,6 +2,7 @@
 // Reconstructs sub_140b2cca0: iterates 0x90-byte entries from sub_140aef720 and dispatches via type tables.
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/hkbBehaviorGraph.h"
 
 namespace {
 // Struct_140b2cca0_data: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -50,15 +51,6 @@ static_assert(sizeof(Struct_140b2cca0_unk00) == 0x60, "Struct_140b2cca0_unk00 la
 }
 
 namespace {
-// Struct_140b2cca0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b2cca0_a1 {
-    unsigned char _pad_0[0x80];
-    void* rootGenerator;  // 80  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b2cca0_a1) == 0x88, "Struct_140b2cca0_a1 layout");
-}
-
-namespace {
 // Struct_140b2cca0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b2cca0_elem {
     unsigned char _pad_0[0x50];
@@ -103,7 +95,7 @@ extern "C" char DAT_143260380[];
 extern "C" void* DAT_143260f70;
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void sub_140b2cca0(Struct_140b2cca0_a1* graph /* src: GUESS (medium) */, char restrictFlag /* src: GUESS (low) */) {
+extern "C" void sub_140b2cca0(hkbBehaviorGraph* graph /* src: GUESS (medium) */, char restrictFlag /* src: GUESS (low) */) {
     hkArray90 arr;
     Context40 ctx;
     char stateOut;

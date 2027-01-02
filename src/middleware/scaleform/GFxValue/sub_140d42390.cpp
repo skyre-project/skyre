@@ -7,18 +7,6 @@
 #include "types/GFxLoadQueueEntryMT_LoadMovie.h"
 
 namespace {
-// Struct_140d42390_unk20: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140d42390_unk20 {
-    unsigned char _pad_0[0x78];
-    signed char xmlHolder;  // 78  src: GUESS (low)
-    unsigned char _pad_79[0x27];
-    signed char cssHolder;  // A0  src: GUESS (low)
-    unsigned char _pad_A1[0x27];
-    unsigned char isCanceled[0x8];  // C8  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140d42390_n: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d42390_n {
     unsigned char _pad_0[0x8];
@@ -145,9 +133,9 @@ extern "C" long long sub_140d42390(GFxMovieRoot* pmovieRoot /* src: GUESS (mediu
             long long id = GASValue_ToObject(&queueObj->state->unk78, 0);
             for (Struct_140d42390_n* n = (Struct_140d42390_n*)(GFxLoadQueueEntryMT_LoadMovie*)pmovieRoot->pLoadQueueMTHead; n; n = (Struct_140d42390_n*)n->next) {
                 char* o = n->state;
-                char c = *(char*)&((Struct_140d42390_unk20*)o)->xmlHolder;
-                if (c && c != 0xA && id == GASValue_ToObject((char*)&((Struct_140d42390_unk20*)o)->xmlHolder, 0))
-                    *((char*)&((Struct_140d42390_unk20*)o)->isCanceled[0]) = 1;
+                char c = *(char*)&((GFxLoadQueueEntry*)o)->XMLHolder;
+                if (c && c != 0xA && id == GASValue_ToObject((char*)&((GFxLoadQueueEntry*)o)->XMLHolder, 0))
+                    *((char*)&((unsigned char*)&((GFxLoadQueueEntry*)o)->Canceled)[0]) = 1;
             }
         }
     } else if (flags & 0x10) {
@@ -163,9 +151,9 @@ extern "C" long long sub_140d42390(GFxMovieRoot* pmovieRoot /* src: GUESS (mediu
             long long id = GASValue_ToObject(&queueObj->state->unkA0, 0);
             for (Struct_140d42390_n* n = (Struct_140d42390_n*)(GFxLoadQueueEntryMT_LoadMovie*)pmovieRoot->pLoadQueueMTHead; n; n = (Struct_140d42390_n*)n->next) {
                 char* o = n->state;
-                char c = *(char*)&((Struct_140d42390_unk20*)o)->cssHolder;
-                if (c && c != 0xA && id == GASValue_ToObject((char*)&((Struct_140d42390_unk20*)o)->cssHolder, 0))
-                    *((char*)&((Struct_140d42390_unk20*)o)->isCanceled[0]) = 1;
+                char c = *(char*)&((GFxLoadQueueEntry*)o)->CSSHolder;
+                if (c && c != 0xA && id == GASValue_ToObject((char*)&((GFxLoadQueueEntry*)o)->CSSHolder, 0))
+                    *((char*)&((unsigned char*)&((GFxLoadQueueEntry*)o)->Canceled)[0]) = 1;
             }
         }
     } else {

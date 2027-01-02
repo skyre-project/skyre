@@ -1,6 +1,8 @@
 // name: hkBinaryPackfileWriter::doDeferredWrites  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.300, 3 matched callees agree; declared void hkBinaryPackfileWriter::doDeferredWrites(hkBinaryPackfileWriter::SaveContext &,int))
 // sub_140c760c0: writes section fixup tables, section records, and header fields to a stream
 #include "types/hkBinaryPackfileWriter.h"
+#include "types/hkPackfileSectionHeader.h"
+#include "types/hkMemoryAllocator.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "types/hkOArchive.h"
@@ -63,37 +65,6 @@ struct Struct_140c760c0_data_el {
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_140c760c0_data_el) == 0x28, "Struct_140c760c0_data_el layout");
-}
-
-namespace {
-// Struct_140c760c0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c760c0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140c760c0_DAT_1420bce08) == 0x28, "Struct_140c760c0_DAT_1420bce08 layout");
-}
-
-namespace {
-// Struct_140c760c0_sec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c760c0_sec {
-    unsigned char _pad_0[0x14];
-    int dataStart;  // 14  src: GUESS (medium)
-    unsigned char _pad_18[0x4];
-    int globalFixupsOffset;  // 1C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c760c0_sec) == 0x20, "Struct_140c760c0_sec layout");
-}
-
-namespace {
-// Struct_140c760c0_sec2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c760c0_sec2 {
-    unsigned char _pad_0[0x14];
-    int dataStart;  // 14  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    int virtualFixupsOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c760c0_sec2) == 0x24, "Struct_140c760c0_sec2 layout");
 }
 
 namespace {
@@ -182,7 +153,7 @@ extern "C" void** sub_140c760c0(hkBinaryPackfileWriter* packWriter /* src: GUESS
         long long off30 = 0;
         long long off48 = 0;
         do {
-            Struct_140c760c0_sec* sec = (Struct_140c760c0_sec*)((char*)blob->sectionHeaders + off30);
+            hkPackfileSectionHeader* sec = (hkPackfileSectionHeader*)((char*)blob->sectionHeaders + off30);
             Struct_140c760c0_fix* fix = (Struct_140c760c0_fix*)((char*)blob->sectionFixups + off48);
 
             ArrData arr1;
@@ -218,7 +189,7 @@ extern "C" void** sub_140c760c0(hkBinaryPackfileWriter* packWriter /* src: GUESS
                         char* pairs = (char*)blob->pairs;
                         if (*(int*)(pairs + pairOff) >= 0) {
                             char* base1 = (char*)fix->entries;
-                            int val0 = *(int*)(base1 + inOff) - sec->dataStart;
+                            int val0 = *(int*)(base1 + inOff) - sec->absoluteDataStart;
                             *(int*)((char*)arr1.data + outOff - 8) = val0;
                             *(int*)((char*)arr1.data + outOff - 4) = *(int*)((char*)blob->pairs + pairOff);
                             *(int*)((char*)arr1.data + outOff) = ((Struct_140c760c0_unk18*)((char*)blob->pairs + pairOff))->offset;
@@ -233,20 +204,20 @@ extern "C" void** sub_140c760c0(hkBinaryPackfileWriter* packWriter /* src: GUESS
             void* stream1 = blob->streamWriter;
             (*(void (**)(void*, unsigned int, unsigned int))(*(char**)stream1 + 0x38))(
                 stream1,
-                sec->globalFixupsOffset + sec->dataStart,
+                sec->globalFixupsOffset + sec->absoluteDataStart,
                 0);
             sub_140ab7b90((char*)writer1, (char*)arr1.data, (char*)(uintptr_t)(unsigned int)arr1.size);
 
             arr1.size = 0;
             if ((int)arr1.capAndFlags >= 0) {
-                (*(void (**)(void***, int*, unsigned int))((Struct_140c760c0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                (*(void (**)(void***, int*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                     &hkContainerHeapAllocator_s_alloc,
                     arr1.data,
                     (arr1.capAndFlags & 0x3FFFFFFFu) << 2);
             }
 
             Struct_140c760c0_fix2* fix2 = (Struct_140c760c0_fix2*)((char*)blob->sectionFixups + off48);
-            Struct_140c760c0_sec2* sec2 = (Struct_140c760c0_sec2*)((char*)blob->sectionHeaders + off30);
+            hkPackfileSectionHeader* sec2 = (hkPackfileSectionHeader*)((char*)blob->sectionHeaders + off30);
 
             ArrData arr2;
             arr2.data = nullptr;
@@ -269,7 +240,7 @@ extern "C" void** sub_140c760c0(hkBinaryPackfileWriter* packWriter /* src: GUESS
                 long long outOff2 = 8;
                 do {
                     char* entries2 = (char*)fix2->virtualFixups;
-                    int relOffset = *(int*)(entries2 + inOff2) - sec2->dataStart;
+                    int relOffset = *(int*)(entries2 + inOff2) - sec2->absoluteDataStart;
                     *(int*)((char*)arr2.data + outOff2 - 8) = relOffset;
                     *(int*)((char*)arr2.data + outOff2 - 4) = 0;
                     void* mappedIdx = hkCachedHashMap_getWithDefault(
@@ -286,13 +257,13 @@ extern "C" void** sub_140c760c0(hkBinaryPackfileWriter* packWriter /* src: GUESS
             void* stream2 = blob->streamWriter;
             (*(void (**)(void*, unsigned int, unsigned int))(*(char**)stream2 + 0x38))(
                 stream2,
-                sec2->virtualFixupsOffset + sec2->dataStart,
+                sec2->virtualFixupsOffset + sec2->absoluteDataStart,
                 0);
             sub_140ab7b90((char*)writer1, (char*)arr2.data, (char*)(uintptr_t)(unsigned int)arr2.size);
 
             arr2.size = 0;
             if ((int)arr2.capAndFlags >= 0) {
-                (*(void (**)(void***, int*, unsigned int))((Struct_140c760c0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                (*(void (**)(void***, int*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                     &hkContainerHeapAllocator_s_alloc,
                     arr2.data,
                     (arr2.capAndFlags & 0x3FFFFFFFu) << 2);

@@ -1,6 +1,7 @@
 // name: hkpTransformCollapseUtil::transformTransformShape  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.364, 3 matched callees agree; declared static hkpShape const * hkpTransformCollapseUtil::transformTransformShape(hkpShape const *,hkTransform const &))
 // sub_141101cc0: wraps or simplifies a Havok hkpShape with a transform (hkTransform)
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpConvexShape.h"
 #include "types/hkpShape.h"
 #include <windows.h>
 #include <intrin.h>
@@ -16,15 +17,6 @@ struct Struct_141101cc0_a1_2 {
     unsigned char shapeTransform[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141101cc0_a1_2) == 0x58, "Struct_141101cc0_a1_2 layout");
-}
-
-namespace {
-// Struct_141101cc0_child: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141101cc0_child {
-    unsigned char _pad_0[0x20];
-    float radius;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141101cc0_child) == 0x24, "Struct_141101cc0_child layout");
 }
 
 namespace {
@@ -55,7 +47,7 @@ struct Struct_141101cc0_a1 {
     int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0xC];
     void* childShape;                        // 28  src: GUESS (medium)
-    Struct_141101cc0_child* convexChild;      // 30  src: GUESS (medium)
+    hkpConvexShape* convexChild;      // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141101cc0_a1) == 0x38, "Struct_141101cc0_a1 layout");
 }
@@ -124,7 +116,7 @@ extern "C" hkpShape* sub_141101cc0(Struct_141101cc0_a1* shapeIn /* src: GUESS (m
             return (hkpShape*)child;
         }
         Struct_141101cc0_p* p = (Struct_141101cc0_p*)hkThreadAlloc(0x50);
-        Struct_141101cc0_child* child = shapeIn->convexChild;
+        hkpConvexShape* child = shapeIn->convexChild;
         hkpConvexTransformShapeBase_ctor((char*)p, 0xB, child->radius, (char*)child, 1);
         *(void**)p = vtbl_1419e9fa8;
         *(__m128*)p->transform = _mm_and_ps(t2.translation, kMask_FFF0);

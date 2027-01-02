@@ -4,15 +4,6 @@
 #include <stdint.h>
 #include "global_names.h"
 
-namespace {
-// Struct_140ab8030_a1: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140ab8030_a1 {
-    unsigned char _pad_0[0x28];
-    unsigned char unk28[0x20];          // 28
-    unsigned char unk48[0x8];           // 48
-};
-}
-
 extern "C" char DAT_1419bfc31[];
 extern "C" char DAT_1419bfc34[];
 extern "C" char DAT_1419bfc40[];
@@ -33,7 +24,7 @@ extern "C" unsigned int sub_140ab8030(hkDefaultError* self /* src: GUESS (high) 
 
     char enabled;
     typedef char*(__fastcall * CheckFn)(void*, char*, unsigned int);
-    CheckFn check = *(CheckFn*)&((Struct_140ab8030_a1*)(*(char**)self))->unk28[0];
+    CheckFn check = *(CheckFn*)&((unsigned char*)&((hkDefaultError_vtbl*)(*(char**)self))->isEnabled)[0];
     if (!*check(self, &enabled, id))
         return (unsigned int)(bool)(false);
 
@@ -57,7 +48,7 @@ extern "C" unsigned int sub_140ab8030(hkDefaultError* self /* src: GUESS (high) 
     }
 
     typedef void(__fastcall * PrintFn)(void*, const char*, unsigned int, const char*, const char*, int, bool);
-    PrintFn print = *(PrintFn*)&((Struct_140ab8030_a1*)(*(char**)self))->unk48[0];
+    PrintFn print = *(PrintFn*)&((unsigned char*)&((hkDefaultError_vtbl*)(*(char**)self))->showMessage)[0];
     print(self, msg, id, a4, funcName, line, isError);
 
     return (unsigned int)(bool)((unsigned int)(level - 2) <= 1);

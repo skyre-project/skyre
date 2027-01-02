@@ -1,10 +1,9 @@
 // name: GASStringManager::SetLeakReportLog  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.900; declared void GASStringManager::SetLeakReportLog(GFxLog *,char const *))
 // sub_140d0ab00: swap refcounted pointer at +0x48 and forward string into sub_140cfd440(+0x50, s or Default)
 #include "types/GASStringManager.h"
+#include "types/GRefCountImplCore.h"
 #include "types/GFxLog.h"
 #include "global_names.h"  // global names
-// Opaque_140d0ab00_p: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d0ab00_p;
 // Opaque_140d0ab00_str: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d0ab00_str;
 extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
@@ -12,7 +11,7 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
 extern "C" char DAT_141b58020[];
 
-extern "C" void sub_140d0ab00(GASStringManager* self, Opaque_140d0ab00_p* p, const char* s) {
+extern "C" void sub_140d0ab00(GASStringManager* self, GRefCountImplCore* p, const char* s) {
     if (p)
         RefCountImpl_AddRef(p);
     GFxLog* old = (self->pLog);

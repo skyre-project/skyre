@@ -1,5 +1,6 @@
 // name: BSTArray::~BSTArray  // src: GUESS (confidence: medium) (drops a reference on each 16-byte entry, frees the buffer and runs the array base destructors)
 #include "polymorphic_object.h"
+#include "types/_nested.h"
 #include <intrin.h>
 
 namespace {
@@ -22,27 +23,17 @@ struct Struct_1411f7630_base_unk00 {
 static_assert(sizeof(Struct_1411f7630_base_unk00) == 0x10, "Struct_1411f7630_base_unk00 layout");
 }
 
-namespace {
-// Struct_1411f7630_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411f7630_base {
-    Struct_1411f7630_base_unk00* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int entryCount;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1411f7630_base) == 0x18, "Struct_1411f7630_base layout");
-}
 // sub_1411f7630: release refcounted array entries at a1[1..], reset count at a1+0x10, then tail-call sub_140ce0f30.
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 
-extern "C" void sub_1411f7630(Struct_1411f7630_base* refArray /* src: GUESS (medium) */) {
-    Struct_1411f7630_base* base = refArray;  // src: GUESS (medium)
-    if (refArray->entries) {
-        unsigned entryCount = base->entryCount;  // src: GUESS (medium) entry count
+extern "C" void sub_1411f7630(clib::BSTArray<void>* refArray /* src: GUESS (medium) */) {
+    clib::BSTArray<void>* base = refArray;  // src: GUESS (medium)
+    if (refArray->data) {
+        unsigned entryCount = base->size;  // src: GUESS (medium) entry count
         if (entryCount) {
-            char* entrySlot = (char*)&refArray->entries->unk08;  // src: GUESS (medium) first entry slot
+            char* entrySlot = (char*)&((Struct_1411f7630_base_unk00 *)refArray->data)->unk08;  // src: GUESS (medium) first entry slot
             unsigned remaining = entryCount;  // src: GUESS (high) loop counter
             do {
                 Struct_1411f7630_entryObj* entryObj = (Struct_1411f7630_entryObj*)*(void**)entrySlot;  // src: GUESS (medium) refcounted entry
@@ -54,8 +45,8 @@ extern "C" void sub_1411f7630(Struct_1411f7630_base* refArray /* src: GUESS (med
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate(refArray);
-        base->entryCount = 0;
+        base->size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&base->entryCount);
+    BSTArrayBase_dtor_e0ca0(&base->size);
     BSTArrayHeapAllocator_dtor(refArray);
 }

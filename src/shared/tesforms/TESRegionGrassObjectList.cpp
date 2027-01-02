@@ -2,6 +2,8 @@
 // Layout: types/TESRegionGrassObjectList.h
 #include "polymorphic_object.h"
 #include "types/TESRegionGrassObjectList.h"
+#include "types/_nested.h"
+#include "types/TESForm.h"
 #include <stdint.h>
 #include "types/TESRegionGrassObject.h"
 #include "types/MemoryManager.h"
@@ -81,14 +83,6 @@ struct TESRegionGrassObjectList_140254f10 {
 };
 }
 namespace {
-// Struct_1402547c0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402547c0_cur {
-    void* grassObject;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402547c0_cur) == 0x10, "Struct_1402547c0_cur layout");
-}
-namespace {
 // TESRegionGrassObjectList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of TESRegionGrassObjectList at the same offsets
 }
@@ -104,30 +98,6 @@ __forceinline void* VC(void* o, int off) { return (*(VF1*)(*(char**)o + off))(o)
 }
 // Opaque_140254c30_subObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140254c30_subObj;
-namespace {
-// Struct_140254c30_objType: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140254c30_objType {
-    unsigned char _pad_0[0x14];
-    int formID;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140254c30_objType) == 0x18, "Struct_140254c30_objType layout");
-}
-namespace {
-// Struct_140254c30_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140254c30_node {
-    void* grassObject;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140254c30_node) == 0x10, "Struct_140254c30_node layout");
-}
-namespace {
-// Struct_140254ce0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140254ce0_node {
-    void* grassObject;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140254ce0_node) == 0x10, "Struct_140254ce0_node layout");
-}
 extern "C" char DAT_14180a0b8[];
 extern "C" bool BSSimpleList_PushBackUnique(void* self, void* obj);  // 1402546b0
 namespace {
@@ -148,23 +118,6 @@ struct Struct_140254de0_node {
 };
 static_assert(sizeof(Struct_140254de0_node) == 0x10, "Struct_140254de0_node layout");
 }
-namespace {
-// Struct_1402549f0_entryInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402549f0_entryInfo {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402549f0_entryInfo) == 0x18, "Struct_1402549f0_entryInfo layout");
-}
-namespace {
-// Struct_1402549f0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402549f0_cur {
-    void* grassObject;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402549f0_cur) == 0x10, "Struct_1402549f0_cur layout");
-}
-
 // sub_1402545e0  name: TESRegionGrassObjectList::~TESRegionGrassObjectList  // src: GUESS (confidence: high) (wrapper explicitly calls the class destructor, which drains the item list and resets vtable)
 void TESRegionGrassObjectList::Destruct() {
     SKD_FN(1402545e0);
@@ -195,25 +148,25 @@ void TESRegionGrassObjectList::AddTailSimple(TESRegionGrassObject* payload /* sr
         return;
     }
     void** node = (void**)list->next;  // src: GUESS (medium) head of the chain
-    Struct_1402547c0_cur* tail = (Struct_1402547c0_cur*)&list->item;  // src: GUESS (medium) slot that receives the payload when the chain is empty
-    Struct_1402547c0_cur* cur;  // src: GUESS (medium) walker
+    clib::BSSimpleList<void *>* tail = (clib::BSSimpleList<void *>*)&list->item;  // src: GUESS (medium) slot that receives the payload when the chain is empty
+    clib::BSSimpleList<void *>* cur;  // src: GUESS (medium) walker
     // walk to the last link (or the head slot if the chain is empty)
-    while ((cur = (Struct_1402547c0_cur*)node) != nullptr) {
+    while ((cur = (clib::BSSimpleList<void *>*)node) != nullptr) {
         tail = cur;
         node = (void**)cur->next;
     }
-    if (tail->grassObject != nullptr) {
+    if (tail->item != nullptr) {
         // allocate a 16-byte link node from the pool
         node = (void**)MemoryManager::Instance().Allocate(0x10, 0, 0);
         if (node != nullptr) {
             node[0] = payload;
             node[1] = nullptr;
         }
-        tail->next = node;
+        tail->next = (clib::BSSimpleList<void *> *)node;
         (list->count)++;
         return;
     }
-    tail->grassObject = payload;
+    tail->item = payload;
     (list->count)++;
 }
 
@@ -312,14 +265,14 @@ void TESRegionGrassObjectList::Clear() {
 void* TESRegionGrassObjectList::Find(int typeId /* src: GUESS (medium) */, int subTypeId /* src: GUESS (medium) */) {
     SKD_FN(140254c30);
     TESRegionGrassObjectList* list /* src: GUESS (medium) */ = this;
-    Struct_140254c30_node* node = (Struct_140254c30_node*)(list ? (void**)&list->item : (void**)0);  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)(list ? (void**)&list->item : (void**)0);  // src: GUESS (medium)
     if (!node)
         return 0;
     for (;;) {
-        void* obj = node->grassObject;  // src: GUESS (medium)
+        void* obj = node->item;  // src: GUESS (medium)
         if (!obj)
             return 0;
-        Struct_140254c30_objType* objType = (Struct_140254c30_objType*)(*(void* (**)(void*))(*(char**)obj + 0x10))(obj);  // src: GUESS (medium)
+        TESForm* objType = (TESForm*)(*(void* (**)(void*))(*(char**)obj + 0x10))(obj);  // src: GUESS (medium)
         if (objType->formID == typeId) {
             Opaque_140254c30_subObj* subObj = (Opaque_140254c30_subObj*)(*(void* (**)(void*))(*(char**)obj + 0x18))(obj);  // src: GUESS (medium)
             bool matched;  // src: GUESS (medium)
@@ -328,14 +281,14 @@ void* TESRegionGrassObjectList::Find(int typeId /* src: GUESS (medium) */, int s
             } else {
                 if (!subObj)
                     goto next;
-                Struct_140254c30_objType* subType = (Struct_140254c30_objType*)(*(void* (**)(void*))(*(char**)obj + 0x18))(obj);  // src: GUESS (medium)
+                TESForm* subType = (TESForm*)(*(void* (**)(void*))(*(char**)obj + 0x18))(obj);  // src: GUESS (medium)
                 matched = (subType->formID == subTypeId);
             }
             if (matched)
                 return obj;  // src: GUESS (low)
         }
     next:
-        node = (Struct_140254c30_node*)node->next;
+        node = node->next;
         if (!node)
             return 0;
     }
@@ -345,7 +298,7 @@ void* TESRegionGrassObjectList::Find(int typeId /* src: GUESS (medium) */, int s
 // sub_140254ce0: walk region-grass list from a1, optionally allocating a TESRegionGrassObjectList (0x20 bytes) when a2 is null; returns the list object.
 TESRegionGrassObjectList* TESRegionGrassObjectList::Copy(TESRegionGrassObjectList* existing /* src: GUESS (medium) */) {
     SKD_FN(140254ce0);
-    Struct_140254ce0_node* node = (Struct_140254ce0_node*)(this ? (char**)&this->item : (char**)0);  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)(this ? (char**)&this->item : (char**)0);  // src: GUESS (medium)
     TESRegionGrassObjectList* list = existing;  // src: GUESS (medium)
     if (!existing) {
         // allocate a new grass object list when the caller supplied none
@@ -361,17 +314,17 @@ TESRegionGrassObjectList* TESRegionGrassObjectList::Copy(TESRegionGrassObjectLis
             list = 0;
         }
     }
-    for (; node; node = (Struct_140254ce0_node*)node->next) {
-        if (!node->grassObject)
+    for (; node; node = node->next) {
+        if (!node->item)
             break;
         if (list->ownsTESRegionGrassObjectMemory) {
             // flag set: resolve each node through its virtual getter and release the result if not kept
-            char* entry = (char*)node->grassObject;  // src: GUESS (medium)
+            char* entry = (char*)node->item;  // src: GUESS (medium)
             char* obj = (char*)(*(void* (**)(char*, unsigned long long))(*(char**)entry + 0x28))(entry, 0);  // src: GUESS (low)
             if (!BSSimpleList_PushBackUnique(list, obj) && obj)  // src: GUESS (low)
                 ((PolymorphicObject*)obj)->DeletingDtor(1);
         } else {
-            BSSimpleList_PushBackUnique(list, node->grassObject);  // src: GUESS (low)
+            BSSimpleList_PushBackUnique(list, node->item);  // src: GUESS (low)
         }
     }
     return list;  // src: GUESS (low)
@@ -432,21 +385,21 @@ char TESRegionGrassObjectList::RemoveFormEntry(unsigned key0 /* src: GUESS (low)
         subKey = *(unsigned*)((char*)(*(void* (**)(void*))(*(char**)entry + 0x18))(entry) + 0x14);
     else
         subKey = 0xFFFFFFFF;
-    Struct_1402549f0_entryInfo* entryInfo = (Struct_1402549f0_entryInfo*)(*(void* (**)(void*))(*(char**)entry + 0x10))(entry);  // src: GUESS (medium)
+    TESForm* entryInfo = (TESForm*)(*(void* (**)(void*))(*(char**)entry + 0x10))(entry);  // src: GUESS (medium)
     void* node = TESRegionGrassObjectList_Find(self, entryInfo->formID, subKey);  // src: GUESS (medium)
     if (!node) return 0;
-    Struct_1402549f0_cur* listHead = (Struct_1402549f0_cur*)&self->item;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* listHead = (clib::BSSimpleList<void *>*)&self->item;  // src: GUESS (medium)
     Struct_1402549f0* listFirst = (Struct_1402549f0*)self->next;  // src: GUESS (medium)
-    if (listFirst || listHead->grassObject) {
+    if (listFirst || listHead->item) {
         Struct_1402549f0* cur = (Struct_1402549f0*)listHead;  // src: GUESS (medium)
-        Struct_1402549f0_cur* prev = listHead;  // src: GUESS (medium)
+        clib::BSSimpleList<void *>* prev = listHead;  // src: GUESS (medium)
         while (cur->item != node) {
-            prev = (Struct_1402549f0_cur*)cur;
+            prev = (clib::BSSimpleList<void *>*)cur;
             cur = cur->next;
             if (!cur) goto L19;
         }
-        if ((Struct_1402549f0_cur*)cur != listHead) {
-            prev->next = cur->next;
+        if ((clib::BSSimpleList<void *>*)cur != listHead) {
+            prev->next = (clib::BSSimpleList<void *> *)cur->next;
             cur->next = 0;
             ((void* (*)(Struct_1402549f0* firstKey, void* (*a2)(void*, unsigned long long), unsigned long long secondKey))BSSimpleList_TESRegionGrassObject_RemoveAll)(cur, 0, 0);
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(cur, 0x10);
@@ -454,13 +407,13 @@ char TESRegionGrassObjectList::RemoveFormEntry(unsigned key0 /* src: GUESS (low)
         }
         if (listFirst) {
             self->next = listFirst->next;
-            listHead->grassObject = listFirst->item;
+            listHead->item = listFirst->item;
             listFirst->next = 0;
             ((void* (*)(Struct_1402549f0* firstKey, void* (*a2)(void*, unsigned long long), unsigned long long secondKey))BSSimpleList_TESRegionGrassObject_RemoveAll)(listFirst, 0, 0);
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(listFirst, 0x10);
             goto L19;
         }
-        listHead->grassObject = 0;
+        listHead->item = 0;
     }
 L19:
     // Entry count is decremented after unlinking; the optional release is gated by the byte at +0x18.

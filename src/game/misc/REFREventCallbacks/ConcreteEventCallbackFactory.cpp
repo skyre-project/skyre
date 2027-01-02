@@ -2,6 +2,7 @@
 // Layout: types/ConcreteEventCallbackFactory.h
 #include "polymorphic_object.h"
 #include "types/_A0xa86607c4__ScenePhaseResultsCallBack.h"
+#include "engine_views.h"
 #include "types/_A0xa5eef477__StageItemFinishedCallback.h"
 #include "types/_A0x77e528f2__SceneActionResultsCallBack.h"
 #include "types/_A0x7174c251__TopicResultCallBack.h"
@@ -26,26 +27,6 @@ static_assert(sizeof(Struct_1403a5e40_newObj) == 0x10, "Struct_1403a5e40_newObj 
 }
 
 namespace {
-// Struct_1403a5e40_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403a5e40_oldObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1403a5e40_oldObj) == 0x10, "Struct_1403a5e40_oldObj layout");
-}
-
-namespace {
-// Struct_1403e13b0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403e13b0_prev {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1403e13b0_prev) == 0x10, "Struct_1403e13b0_prev layout");
-}
-
-namespace {
 // Struct_1403f0e80_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f0e80_oldObj {
     char* vtbl;                        // 00  src: GUESS (medium)
@@ -55,14 +36,6 @@ struct Struct_1403f0e80_oldObj {
 static_assert(sizeof(Struct_1403f0e80_oldObj) == 0x10, "Struct_1403f0e80_oldObj layout");
 }
 
-namespace {
-// Struct_1403acca0_oldObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403acca0_oldObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403acca0_oldObj) == 0x10, "Struct_1403acca0_oldObj layout");
-}
 struct Opaque_1403e14a0_result;
 extern "C" char DAT_141858b80[];
 extern "C" char DAT_141858bc0[];
@@ -83,7 +56,7 @@ extern "C" char DAT_141863498[];
 void ConcreteEventCallbackFactory::Create_SceneResultsCallBack(void** slot /* src: GUESS (medium) */) {
     SKD_FN(1403a5e40);
     _A0x01a9fa1f__SceneResultsCallBack* newObj;  // src: GUESS (medium)
-    Struct_1403a5e40_oldObj* oldObj;  // src: GUESS (medium)
+    CountedObject* oldObj;  // src: GUESS (medium)
     _A0x01a9fa1f__SceneResultsCallBack* alloc = (_A0x01a9fa1f__SceneResultsCallBack*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     newObj = alloc;
     if (alloc) {
@@ -94,7 +67,7 @@ void ConcreteEventCallbackFactory::Create_SceneResultsCallBack(void** slot /* sr
     } else {
         newObj = 0;
     }
-    oldObj = (Struct_1403a5e40_oldObj*)*slot;
+    oldObj = (CountedObject*)*slot;
     if ((char*)newObj != (char*)oldObj) {
         if (newObj)
             _InterlockedIncrement((volatile long*)&*(int*)&newObj->_refCount);
@@ -176,7 +149,7 @@ long long ConcreteEventCallbackFactory::Create_SceneActionResultsCallBack(void**
             _InterlockedIncrement((volatile long*)&obj->_refCount);
         *slot = obj;
         if (oldObj) {
-            ret = (unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_1403acca0_oldObj*)oldObj)->refCount, -1);
+            ret = (unsigned)_InterlockedExchangeAdd((volatile long*)&((CountedObject*)oldObj)->refCount, -1);
             if ((int)ret == 1)
                 ret = (*(long long (**)(void*, long long))(*(char**)oldObj))(oldObj, 1);
         }
@@ -296,7 +269,7 @@ ConcreteEventCallbackFactory* ConcreteEventCallbackFactory::DeletingDtor_ScenePh
 void ConcreteEventCallbackFactory::Create_StageItemFinishedCallback(void** slot /* src: GUESS (medium) */) {
     SKD_FN(1403e13b0);
     _A0xa5eef477__StageItemFinishedCallback* obj;  // src: GUESS (medium)
-    Struct_1403e13b0_prev* prev;  // src: GUESS (medium)
+    CountedObject* prev;  // src: GUESS (medium)
     (void)((void*)this);
     // one-time init of the memory manager singleton
     _A0xa5eef477__StageItemFinishedCallback* alloc = (_A0xa5eef477__StageItemFinishedCallback*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
@@ -309,7 +282,7 @@ void ConcreteEventCallbackFactory::Create_StageItemFinishedCallback(void** slot 
     } else {
         obj = 0;
     }
-    prev = (Struct_1403e13b0_prev*)*slot;
+    prev = (CountedObject*)*slot;
     if ((char*)obj != (char*)prev) {
         // take a reference for the slot, then release the old occupant
         if (obj)

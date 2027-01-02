@@ -3,6 +3,7 @@
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include "types/NiRefObject.h"
 #include "types/CombatPath.h"
 #include "types/BGSSaveGameBuffer.h"
@@ -27,15 +28,6 @@ struct Struct_ObjRel_p {
     unsigned char unk20[0x8];  // +20
     unsigned char unk28[0x8];  // 28
 };
-}
-
-namespace {
-// Struct_14085eb50_shared: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14085eb50_shared {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14085eb50_shared) == 0xC, "Struct_14085eb50_shared layout");
 }
 
 namespace {
@@ -362,7 +354,7 @@ void* CombatPathT_Generic_FindTargetLocation_Standard_Ref::CloneRequest_14085eb5
         clone->shared = srcReq->shared;
         {
             // Refcounted pointer at +0x138: take a reference on the shared object (refcount at +8).
-            Struct_14085eb50_shared* shared = (Struct_14085eb50_shared*)srcReq->shared;  // src: GUESS (low)
+            CountedObject* shared = (CountedObject*)srcReq->shared;  // src: GUESS (low)
             if (shared)
                 _InterlockedIncrement((volatile long*)&shared->refCount);
             clone->shared = shared;

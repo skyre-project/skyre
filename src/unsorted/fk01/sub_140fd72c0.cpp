@@ -1,19 +1,9 @@
 // name: BSTaskPool::~BSTaskPool  // src: GUESS (confidence: low) (drains striped task queues, destroys member arrays, then runs base-class dtor via guard)
 // sub_140fd72c0: drains two striped task queue arrays and destroys member arrays + base
 #include <windows.h>
+#include "types/BSTaskPool.h"
 #include <intrin.h>
 #include <stdint.h>
-
-namespace {
-// Struct_140fd72c0_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fd72c0_a1_3 {
-    unsigned char _pad_0[0x40];
-    void* allocation;  // 40  src: GUESS (low)
-    unsigned char _pad_48[0xD8];
-    unsigned char nextQueueIndex[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fd72c0_a1_3) == 0x128, "Struct_140fd72c0_a1_3 layout");
-}
 
 namespace {
 // Struct_140fd72c0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -105,11 +95,11 @@ extern "C" void sub_140fd72c0(Struct_140fd72c0_a1_2* poolState /* src: GUESS (me
 
     size_t count1 = 8;
     do {
-        _m_prefetchw(&(*(unsigned char(*)[8])((Struct_140fd72c0_a1_3*)poolState)->nextQueueIndex));
+        _m_prefetchw(&(*(unsigned char(*)[8])((BSTaskPool*)poolState)->nextQueueIndex));
         uint32_t idx;
         do {
-            idx = *(volatile uint32_t*)&(*(unsigned char(*)[8])((Struct_140fd72c0_a1_3*)poolState)->nextQueueIndex);
-        } while (idx != (uint32_t)_InterlockedCompareExchange((volatile long*)&(*(unsigned char(*)[8])((Struct_140fd72c0_a1_3*)poolState)->nextQueueIndex), (idx + 1) & 7, idx));
+            idx = *(volatile uint32_t*)&(*(unsigned char(*)[8])((BSTaskPool*)poolState)->nextQueueIndex);
+        } while (idx != (uint32_t)_InterlockedCompareExchange((volatile long*)&(*(unsigned char(*)[8])((BSTaskPool*)poolState)->nextQueueIndex), (idx + 1) & 7, idx));
 
         uint64_t off = (uint64_t)idx * 3;
         Struct_140fd72c0_node* node = nullptr;
@@ -207,5 +197,5 @@ extern "C" void sub_140fd72c0(Struct_140fd72c0_a1_2* poolState /* src: GUESS (me
     CRT_EHVectorDestructorIterator(poolState->slotTable, 0x10, 0x400, EmptyFunction_d75a0);
     CRT_EHVectorDestructorIterator(arr2, 0x18, 0x20, EmptyFunction_d7570);
     CRT_EHVectorDestructorIterator(poolState->lock, 0x18, 8, EmptyFunction_d7570);
-    BSResource_DAP_Deallocate((((Struct_140fd72c0_a1_3*)poolState)->allocation));
+    BSResource_DAP_Deallocate((((BSTaskPool*)poolState)->unk40));
 }

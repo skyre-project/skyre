@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BSShaderProperty.h"
+#include "types/NiAVObject.h"
 #include "types/BSGeometry.h"
 #include "ref_release.h"
 #include "types/Struct_1402aa440.h"
@@ -245,14 +246,6 @@ extern "C" TESWorldSpace* TESWorldSpace_GetParentWorld(void*, int);  // 14030e05
 extern "C" __declspec(thread) char tls_hotLoading;
 extern "C" __declspec(thread) char tls_landscapeHotLoaded;
 extern "C" LandTextureLayerData* TESObjectLAND_GetPooledLoadedData() throw(...);  // 1402b4820
-namespace {
-// Struct_1402aee30_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402aee30_entry {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402aee30_entry) == 0xF8, "Struct_1402aee30_entry layout");
-}
 extern "C" char DAT_1431def28[];
 extern "C" bool TESObjectCELL_GetHideLand(TESObjectCELL* obj, unsigned int idx);  // 1402bf880
 extern "C" const clib::NiColorA DAT_1420ceed0;
@@ -1181,7 +1174,7 @@ void TESObjectLAND::UpdateCullState() {
                 visible = true;
             }
         }
-        Struct_1402aee30_entry* entry = (Struct_1402aee30_entry*)((char**)this->loadedData)[(size_t)entryIndex];  // src: GUESS (medium)
+        NiAVObject* entry = (NiAVObject*)((char**)this->loadedData)[(size_t)entryIndex];  // src: GUESS (medium)
         unsigned int flags = entry->flags;  // src: GUESS (medium)
         entry->flags = visible ? (flags | 1u) : (flags & 0xfffffffeu);
     }

@@ -1,6 +1,9 @@
 // name: hkbModifierGenerator::generate  // src: LE_MAP (?generate@hkbModifierGenerator@@UBEXABVhkbContext@@PAPBVhkbGeneratorOutput@@AAV3@M@Z in bsanimation:hkbModifierGenerator.obj, pair by vtable; the FO4 pair, by string, has the same name; CommonLib: hkbModifierGenerator::Generate)
 // sub_140b03d40: profiler zone markers around TthkbModifierGenerator::generate (copy output + conditional modify call)
 #include "types/hkbModifierGenerator.h"
+#include "types/hkbContext.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -11,28 +14,6 @@ struct Struct_ZonePush_cur {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
 };
-}
-
-namespace {
-// Struct_140b03d40_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b03d40_cur {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b03d40_cur) == 0x18, "Struct_140b03d40_cur layout");
-}
-
-namespace {
-// Struct_140b03d40_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b03d40_r {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b03d40_r) == 0x20, "Struct_140b03d40_r layout");
 }
 
 extern "C" unsigned long DAT_14325a8e0;
@@ -53,8 +34,7 @@ __forceinline void ZonePush(const void* name) {
 }
 }
 
-struct Opaque_140b03d40_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140b03d40(hkbModifierGenerator* self, Opaque_140b03d40_a2* object /* src: GUESS (low) */, long long** childOutputs /* src: GUESS (medium) */, long long* output /* src: GUESS (medium) */, float timeOffset /* src: GUESS (medium) */) {
+extern "C" void* sub_140b03d40(hkbModifierGenerator* self, hkbContext* object /* src: GUESS (low) */, long long** childOutputs /* src: GUESS (medium) */, long long* output /* src: GUESS (medium) */, float timeOffset /* src: GUESS (medium) */) {
     ZonePush("TthkbModifierGenerator::generate");
     if (output != *childOutputs) {
         ZonePush("Ttcopy output");
@@ -66,13 +46,13 @@ extern "C" void* sub_140b03d40(hkbModifierGenerator* self, Opaque_140b03d40_a2* 
         hkbModifierUtils_modify(object, self->modifier, output);
         ZonePush(str_Et);
     }
-    Struct_140b03d40_r* r = (Struct_140b03d40_r*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b03d40_cur* cur = (Struct_140b03d40_cur*)r->writeCursor;
-    if ((unsigned long long)cur < r->bufferEnd) {
-        cur->timerName = str_Et;
+    hkMonitorStream* r = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)r->end;
+    if ((unsigned long long)cur < ((unsigned long long)r->capacityMinusPadding)) {
+        cur->name = (const char *)str_Et;
         unsigned long long t = __rdtsc();
-        cur->timestamp = t;
-        r->writeCursor = (unsigned long long)&cur->nextRecord;
+        cur->timeStamp = t;
+        r->end = (char *)(unsigned long long)&cur->next;
         return (void*)t;
     }
     return r;

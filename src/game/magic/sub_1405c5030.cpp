@@ -1,5 +1,7 @@
 // name: `anonymous namespace'::CheckCommandSummonedTarget  // src: FO4_PDB (`anonymous namespace'::CheckCommandSummonedTarget, Diaphora partial match (Local affinity, ratio 0.746), agrees with candidate rank 1)
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/MagicTargetRefHandle.h"
 #include "types/Actor.h"
 #include <intrin.h>
@@ -8,16 +10,6 @@
 struct Actor;
 struct MagicTarget;
 struct MagicTargetRefHandle;
-
-namespace {
-// Struct_1405c5030_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405c5030_ref {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405c5030_ref) == 0x2C, "Struct_1405c5030_ref layout");
-}
 
 struct Obj;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
@@ -40,13 +32,13 @@ extern "C" bool sub_1405c5030(MagicTargetRefHandle* pair /* src: GUESS (low) */)
         return false;
     void* handleBuf;  // src: GUESS (low) scratch output for sub_14069c120
     unsigned* handle = Actor_GetCommandingActor(actor, &handleBuf);  // src: GUESS (medium)
-    Struct_1405c5030_ref* ref = 0;  // src: GUESS (medium) out ref fetched from handle
+    TESObjectREFR* ref = 0;  // src: GUESS (medium) out ref fetched from handle
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(handle, &ref);
     bool differs = ref && (char*)ref != (char*)pair->handle;  // src: GUESS (medium)
     if (ref) {
-        char* handleBase = (char*)&ref->handleRefObject;  // src: GUESS (medium) subobject at +0x20, refcount at +0x28
+        char* handleBase = (char*)&static_cast<BSHandleRefObject&>(*ref);  // src: GUESS (medium) subobject at +0x20, refcount at +0x28
         // Release the ref; free it when the refcount drops to zero.
-        if ((_InterlockedDecrement((volatile long*)&ref->refCount) & 0x3FF) == 0)
+        if ((_InterlockedDecrement((volatile long*)&ref->_refCount) & 0x3FF) == 0)
             ((NiRefObject*)handleBase)->DeleteThis();
     }
     return differs;  // src: GUESS (low)

@@ -1,6 +1,7 @@
 // name: SetAtStart_Execute  // src: EXE (script command table entry 14207efe0 "SetAtStart": its execute function)
 // sub_140350670: builds three basis-vector transforms from virtual getters and writes the result record into the output object at +0x48..+0x74.
 #include "types/NiAVObject.h"
+#include "types/NiPoint3.h"
 #include "types/TESObjectREFR.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/SCRIPT_PARAMETER.h"
@@ -8,16 +9,6 @@
 #include <string.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140350670_vecPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140350670_vecPtr {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140350670_vecPtr) == 0xC, "Struct_140350670_vecPtr layout");
-}
 
 namespace {
 // Struct_140350670_outRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -62,7 +53,7 @@ extern "C" char sub_140350670(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     obj->SetStartingPosition(NiPoint3_ZERO);
 
     // Rotation 1: angle from getter at 0x290, sin/cos via sub_1415a8050.
-    Struct_140350670_vecPtr* vecPtr = (Struct_140350670_vecPtr*)obj->GetStartingAngle(scratch);  // src: GUESS (medium)
+    NiPoint3* vecPtr = (NiPoint3*)obj->GetStartingAngle(scratch);  // src: GUESS (medium)
     float angle = vecPtr->x;  // src: GUESS (medium)
     __m128 trig = sincosf_a8050(angle);  // src: GUESS (low)
     float sine = _mm_cvtss_f32(trig);  // src: GUESS (low)
@@ -79,7 +70,7 @@ extern "C" char sub_140350670(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     *(int*)&basis[8] = *(int*)&mulOut[8];
 
     // Rotation 2: same getter, second component.
-    vecPtr = (Struct_140350670_vecPtr*)obj->GetStartingAngle(scratch);
+    vecPtr = (NiPoint3*)obj->GetStartingAngle(scratch);
     angle = vecPtr->y;
     trig = sincosf_a8050(angle);
     sine = _mm_cvtss_f32(trig);
@@ -96,7 +87,7 @@ extern "C" char sub_140350670(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     *(int*)&basis[8] = *(int*)&mulOut[8];
 
     // Rotation 3: third component; final basis columns kept in registers.
-    vecPtr = (Struct_140350670_vecPtr*)obj->GetStartingAngle(scratch);
+    vecPtr = (NiPoint3*)obj->GetStartingAngle(scratch);
     angle = vecPtr->z;
     trig = sincosf_a8050(angle);
     sine = _mm_cvtss_f32(trig);
@@ -114,7 +105,7 @@ extern "C" char sub_140350670(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     int tail = *(int*)&mulOut[8];  // src: GUESS (low)
 
     // Position from getter at 0x298 goes into the output record.
-    vecPtr = (Struct_140350670_vecPtr*)obj->GetStartingLocation(scratch);
+    vecPtr = (NiPoint3*)obj->GetStartingLocation(scratch);
     *(int*)&outRec->local.translate.x = *(int*)vecPtr;
     outRec->local.translate.y = vecPtr->y;
     outRec->local.translate.z = vecPtr->z;

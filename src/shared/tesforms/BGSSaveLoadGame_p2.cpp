@@ -3,6 +3,8 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSSaveLoadGame.cpp.
 #include "mem_context.h"
 #include "types/Main.h"
+#include "tls_block.h"
+#include "types/BSHandleRefObject.h"
 #include "types/BGSSaveFormBuffer.h"
 #include "types/BGSSaveLoadGame.h"
 #include "types/Projectile.h"
@@ -244,15 +246,6 @@ static_assert(sizeof(Struct_140616740_child) == 0x20, "Struct_140616740_child la
 struct TESObjectREFR;
 // Opaque_140616c40_resolved: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140616c40_resolved;
-namespace {
-// Struct_140616c40_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140616c40_tls {
-    unsigned char _pad_0[0x670];
-    unsigned char threadSpecificFlags;  // 670  // src: LE_MAP (BGSSaveLoadGame::iThreadSpecificFlags)
-    unsigned char _pad_671[0x7];
-};
-static_assert(sizeof(Struct_140616c40_tls) == 0x678, "Struct_140616c40_tls layout");
-}
 extern "C" bool TESDataHandler_IsFormIDCreated(TESDataHandler* a, void* b);  // 1401c3680
 extern "C" bool TESObjectREFR_GetRefPersists(TESObjectREFR* a);  // 1402e4ac0
 extern "C" unsigned int DAT_14369a278;
@@ -323,14 +316,6 @@ extern "C" bool BGSSaveLoadChangesMap_CheckChangeFlags(void* obj /* src: GUESS (
 // sub_140616e00: forwards this->[0x330], out-ptr and a3->[0x14] (dword) to sub_140613330; returns out-ptr.
 // Opaque_140616e00_out: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140616e00_out;
-namespace {
-// Struct_140616e00_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140616e00_src {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140616e00_src) == 0x18, "Struct_140616e00_src layout");
-}
 extern "C" void BGSSaveLoadChangesMap_GetChangeFlags(void*, void*, unsigned int);  // 140613330
 extern "C" __declspec(thread) uint8_t tls_threadSpecificFlags;
 namespace {
@@ -383,22 +368,6 @@ struct StreamHeader {
     uint64_t rest[5];
 };
 
-}
-namespace {
-// Struct_14061aef0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14061aef0_entry {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14061aef0_entry) == 0x28, "Struct_14061aef0_entry layout");
-}
-namespace {
-// Struct_14061aef0_refCountObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14061aef0_refCountObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14061aef0_refCountObj) == 0x10, "Struct_14061aef0_refCountObj layout");
 }
 namespace {
 // Struct_14061aef0_curHead: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -725,9 +694,9 @@ bool BGSSaveLoadGame::ShouldAddChanges(TESForm* apForm /* name src: FO4_PDB */, 
     SKD_FN(140616c40);
     BGSSaveLoadGame* self /* src: GUESS (medium) */ = this;
     bool result = false;
-    Struct_140616c40_tls* tls = (Struct_140616c40_tls*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) per-thread state
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) per-thread state
     // Proceed when the TLS and object flags are clear, or when forced.
-    if ((((tls->threadSpecificFlags) & 1) == 0 && ((*(unsigned char*)&self->globalFlags) & 1) == 0) || abForceAdd) {
+    if (((((*(unsigned char*)&tls->threadSpecificFlags)) & 1) == 0 && ((*(unsigned char*)&self->globalFlags) & 1) == 0) || abForceAdd) {
         unsigned int recordFlags = apForm->formFlags;  // src: GUESS (medium)
         if ((recordFlags & 0x4000) == 0) {
             unsigned int recordSize = apForm->formID;  // src: GUESS (medium)
@@ -874,7 +843,7 @@ void* BGSSaveLoadGame::GetChangeFlags(void* out__p, void* src__p) {
     SKD_FN(140616e00);
     BGSSaveLoadGame* self /* src: GUESS (medium) */ = (BGSSaveLoadGame*)this;
     Opaque_140616e00_out* out /* src: GUESS (medium) */ = (Opaque_140616e00_out*)out__p;
-    Struct_140616e00_src* src /* src: GUESS (medium) */ = (Struct_140616e00_src*)src__p;
+    TESForm* src /* src: GUESS (medium) */ = (TESForm*)src__p;
     // sub_140613330 is BSScatterTable::Lookup (known name, comment only)
     BGSSaveLoadChangesMap_GetChangeFlags(self->changesMap, out, src->formID);  // src: GUESS (low)
     return out;  // src: GUESS (low)
@@ -992,12 +961,12 @@ void BGSSaveLoadGame::Destruct_14061aef0() {
     if (self->queueCount != 0) {
         do {
             Struct_14061aef0_curPage* readSlot = (Struct_14061aef0_curPage*)*(char***)&self->worldspaceFormIDMap;  // src: GUESS (medium) read cursor into the page
-            Struct_14061aef0_entry* entry = (Struct_14061aef0_entry*)readSlot->entry;  // src: GUESS (medium) entry stored at the cursor
+            TESObjectREFR* entry = (TESObjectREFR*)readSlot->entry;  // src: GUESS (medium) entry stored at the cursor
             if (entry) {
-                Struct_14061aef0_refCountObj* refCountObj = (Struct_14061aef0_refCountObj*)&entry->handleRefObject;  // src: GUESS (medium) embedded object with a refcount at +0x08
+                NiRefObject* refCountObj = (NiRefObject*)&static_cast<BSHandleRefObject&>(*entry);  // src: GUESS (medium) embedded object with a refcount at +0x08
                 // Release the ref; when the masked count hits zero, call the object's release slot.
-                if (((_InterlockedExchangeAdd((volatile long*)&refCountObj->refCount, -1) - 1) & 0x3FF) == 0) {
-                    ((NiRefObject*)refCountObj)->DeleteThis();
+                if (((_InterlockedExchangeAdd((volatile long*)&refCountObj->_refCount, -1) - 1) & 0x3FF) == 0) {
+                    refCountObj->DeleteThis();
                 }
             }
             *(uint64_t*)&self->worldspaceFormIDMap += 8;

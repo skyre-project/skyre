@@ -2,6 +2,7 @@
 // Layout: types/NiControllerManager.h
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include "types/NiAVObjectPaletteEntry.h"
 #include "types/NiDefaultAVObjectPalette.h"
 #include "types/NiCloningProcess.h"
@@ -65,15 +66,6 @@ static_assert(sizeof(Struct_140f4f100_paletteClone) == 0xC, "Struct_140f4f100_pa
 }
 
 namespace {
-// Struct_140f523e0_mappedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f523e0_mappedRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f523e0_mappedRef) == 0xC, "Struct_140f523e0_mappedRef layout");
-}
-
-namespace {
 // Struct_1402f9ea0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402f9ea0_this {
     unsigned char _pad_0[0x6C];
@@ -123,7 +115,7 @@ namespace {
 // Struct_140f523e0_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f523e0_n {
     unsigned long long key;           // 00  src: GUESS (medium)
-    Struct_140f523e0_mappedRef* mappedRef;  // 08  src: GUESS (low)
+    CountedObject* mappedRef;  // 08  src: GUESS (low)
     Struct_140f523e0_n* next;          // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f523e0_n) == 0x18, "Struct_140f523e0_n layout");
@@ -567,7 +559,7 @@ long long NiControllerManager::ProcessClone(NiCloningProcess* cloning /* src: GU
             }
         }
         if (hitNode) {
-            Struct_140f523e0_mappedRef* mappedRef = hitNode->mappedRef;  // src: GUESS (medium)
+            CountedObject* mappedRef = hitNode->mappedRef;  // src: GUESS (medium)
             if (mappedRef)
                 _InterlockedIncrement((volatile long*)&mappedRef->refCount);
             appendRef((char*)cloneMgr, (char**)&mappedRef);

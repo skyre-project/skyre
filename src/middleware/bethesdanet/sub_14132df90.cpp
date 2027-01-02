@@ -1,4 +1,5 @@
 #include "global_names.h"
+#include "types/_nested.h"
 // name: BSTArray_DestroyElements_AndForEach_14132df90  // src: GUESS (confidence: low) (empties the array of the answer, then calls the platform with a function that fills it; 5 when the platform is off)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Clears the holder's element vtables, gates on sub_141252f90, then dispatches a func_impl through vfunc +0x68.
@@ -12,16 +13,6 @@ struct Struct_14132df90_a1 {
 static_assert(sizeof(Struct_14132df90_a1) == 0x10, "Struct_14132df90_a1 layout");
 }
 
-namespace {
-// Struct_14132df90_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14132df90_a2 {
-    char* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int entryCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14132df90_a2) == 0x18, "Struct_14132df90_a2 layout");
-}
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
@@ -36,11 +27,11 @@ struct FuncImplNoAlloc {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned sub_14132df90(Struct_14132df90_a1* self /* src: GUESS (medium) */, Struct_14132df90_a2* object /* src: GUESS (low) */) {
-    char* unk00 = object->entries;
+extern "C" unsigned sub_14132df90(Struct_14132df90_a1* self /* src: GUESS (medium) */, clib::BSTArray<void>* object /* src: GUESS (low) */) {
+    char* unk00 = (char *)object->data;
     unsigned result = 2;
     if (unk00) {
-        unsigned unk10 = object->entryCount;
+        unsigned unk10 = object->size;
         if (unk10) {
             unsigned long long remaining = unk10;
             do {
@@ -50,7 +41,7 @@ extern "C" unsigned sub_14132df90(Struct_14132df90_a1* self /* src: GUESS (mediu
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate((void**)object);
-        object->entryCount = 0;
+        object->size = 0;
     }
     if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform))
         return 5;

@@ -9,15 +9,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1403fd650_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403fd650_p {
-    unsigned char _pad_0[0x8];
-    unsigned short memSize;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403fd650_p) == 0xA, "Struct_1403fd650_p layout");
-}
-
-namespace {
 // Struct_1403fd650_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fd650_q {
     void* vtbl;                        // 00  src: GUESS (medium)
@@ -54,8 +45,8 @@ extern "C" void sub_1403fd650() {
     HavokSystem_Init(g_tls_index);
 
     hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Struct_1403fd650_p* p = (Struct_1403fd650_p*)v->heap->blockAlloc(0x138);
-    p->memSize = 0x138;
+    HavokError* p = (HavokError*)v->heap->blockAlloc(0x138);
+    (*(unsigned short*)&p->memSizeAndRefCount) = 0x138;
     HavokError* s = (HavokError*)HavokError_ctor_fdfb0(p);
     if (hkSingleton_hkError_s_instance)
         RefCountedObject_Release(hkSingleton_hkError_s_instance);

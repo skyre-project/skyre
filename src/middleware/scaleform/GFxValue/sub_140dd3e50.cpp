@@ -1,6 +1,9 @@
 // name: GFxIMEManager::BroadcastIMEConversion  // src: SCALEFORM_SDK (slot 6 of vtable 141a389d0 = GFxIMEManager (sf_vdecls.csv: slot count, pure / implemented pattern and inline bodies agree with the GFx 3.3.94 headers), declared by GFxIMEManager)
 // Scaleform GFx TextField event queue helper
 #include "types/GString__DataDesc.h"
+#include "types/GASEnvironment.h"
+#include "engine_views.h"
+#include "types/GASStringNode.h"
 #include "types/Struct_140dd3dc0.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxIMEManager.h"
@@ -51,33 +54,6 @@ static_assert(sizeof(Struct_140dd3e50_entry) == 0x20, "Struct_140dd3e50_entry la
 }
 
 namespace {
-// Struct_140dd3e50_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd3e50_target {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dd3e50_target) == 0xC, "Struct_140dd3e50_target layout");
-}
-
-namespace {
-// Struct_140dd3e50_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd3e50_v5 {
-    unsigned char _pad_0[0xF0];
-    Struct_140dd3e50_unkF0* StringContext_pContext;  // F0  src: GUESS (low) (field of GASEnvironment)
-};
-static_assert(sizeof(Struct_140dd3e50_v5) == 0xF8, "Struct_140dd3e50_v5 layout");
-}
-
-namespace {
-// Struct_140dd3e50_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd3e50_v6 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dd3e50_v6) == 0x14, "Struct_140dd3e50_v6 layout");
-}
-
-namespace {
 struct Obj;
 struct Arr24 {
     unsigned long long data;
@@ -115,17 +91,17 @@ extern "C" void sub_140dd3e50(GFxIMEManager* imeManager /* src: GUESS (low) */, 
     Arr24 arr = {0, 0, 0};
     if (impl->movieRoot) {
         char* disp = ((Struct_140dd3e50_unk00*)impl->movieRoot)->mainMovie;
-        Struct_140dd3e50_v5* environment = (Struct_140dd3e50_v5*)(*(long long (**)(char*))(*(char**)disp + 0xE0))(disp);
-        Struct_140dd3e50_v6* stringNode = (Struct_140dd3e50_v6*)GASStringManager_CreateStringNode_09c80(environment->StringContext_pContext->unk4F8, rawHandle + 0xC);
+        GASEnvironment* environment = (GASEnvironment*)(*(long long (**)(char*))(*(char**)disp + 0xE0))(disp);
+        GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_09c80(((Struct_140dd3e50_unkF0 *)environment->StringContext_pContext)->unk4F8, rawHandle + 0xC);
         Val24 val;
         val.type = 5;
         val.strNode = stringNode;
-        stringNode->refCount += 2;
+        stringNode->RefCount += 2;
         GArrayDataBase_GASValue_ResizeNoConstruct((long long*)&arr, (long long)&arr, 1);
         GASValue_ctor_0b700((char*)(arr.data - 0x20 + (arr.size << 5)), (char*)&val);
         GASValue_dtor((char*)&val);
         Struct_140dd3e50_entry* entry = (Struct_140dd3e50_entry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)((Struct_140dd3e50_unk00*)impl->movieRoot)->ActionQueue, 4);
-        Struct_140dd3e50_target* target = (Struct_140dd3e50_target*)((Struct_140dd3e50_unk00*)impl->movieRoot)->mainMovie;
+        CountedObject* target = (CountedObject*)((Struct_140dd3e50_unk00*)impl->movieRoot)->mainMovie;
         entry->entryType = 4;
         if (target) {
             (target->refCount)++;
@@ -142,7 +118,7 @@ extern "C" void sub_140dd3e50(GFxIMEManager* imeManager /* src: GUESS (low) */, 
         entry->unk18 = nullptr;
         *(void (**)(char*))((Struct_140dd3e50_entry_2*)entry)->actionFunction = sub_140dd5790;
         GArray_GASValue_assign(&((Struct_140dd3e50_entry_2*)entry)->functionParams, (unsigned long long*)&arr);
-        if (--stringNode->refCount == 0) {
+        if (--stringNode->RefCount == 0) {
             GASStringNode_ReleaseNode((Obj*)stringNode);
         }
     }

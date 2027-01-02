@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_141079900_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -10,18 +11,6 @@ struct Struct_141079900_key {
     void* key;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141079900_key) == 0x8, "Struct_141079900_key layout");
-}
-
-namespace {
-// Struct_141079900_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141079900_table {
-    unsigned char _pad_0[0x4];
-    int capacity;                          // 04  src: GUESS (medium)
-    int freeCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* sentinel;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141079900_table) == 0x18, "Struct_141079900_table layout");
 }
 
 extern "C" int* _errno(void);
@@ -36,11 +25,11 @@ struct Node {
 }
 
 // Hash-bucket find-and-erase: unlinks the matching node, moves its value into the out shared_ptr, decrements count.
-extern "C" __int64 sub_141079900(Struct_141079900_table* table /* src: GUESS (medium) */, Node* buckets /* src: GUESS (medium) */, int hash /* src: GUESS (medium) */, Struct_141079900_key* key /* src: GUESS (medium) */, volatile long*** outPtr /* src: GUESS (medium) */) {
+extern "C" __int64 sub_141079900(clib::BSTScatterTableBody* table /* src: GUESS (medium) */, Node* buckets /* src: GUESS (medium) */, int hash /* src: GUESS (medium) */, Struct_141079900_key* key /* src: GUESS (medium) */, volatile long*** outPtr /* src: GUESS (medium) */) {
     unsigned char found = 0;  // src: GUESS (high)
     if (buckets) {
         // bucket count is a power of two, so (count - 1) is a index mask
-        Node* node = buckets + (hash & (unsigned)(table->capacity - 1));  // src: GUESS (medium)
+        Node* node = buckets + (hash & (unsigned)((int)table->capacity - 1));  // src: GUESS (medium)
         if (node->next) {
             Node* prev = nullptr;  // src: GUESS (medium)
             while (node->key != key->key) {
@@ -87,7 +76,7 @@ extern "C" __int64 sub_141079900(Struct_141079900_table* table /* src: GUESS (me
                 }
                 nextNode->next = nullptr;
             }
-            ++table->freeCount;
+            ++table->free;
         }
     }
     return found;  // src: GUESS (low)

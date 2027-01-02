@@ -1,19 +1,10 @@
 // name: CombatData_ReleaseRefCountedMembers  // src: GUESS (confidence: low) (decrements refcounts on owner[5] and owner[0], deleting each at count 1; reads like dtor cleanup)
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include <intrin.h>
 // Release two refcounted members: a1[5] (vcall +8) then a1[0] (vcall +0 with -1).
 #include <windows.h>
-
-namespace {
-// Struct_140887cf0_member0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140887cf0_member0 {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140887cf0_member0) == 0x10, "Struct_140887cf0_member0 layout");
-}
 
 namespace {
 // Struct_140887cf0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -35,7 +26,7 @@ extern "C" void sub_140887cf0(Struct_140887cf0_owner* owner /* src: GUESS (mediu
         }
     }
     // Drop the ref on owner[0]; the last release calls its deleting-destructor slot with -1.
-    Struct_140887cf0_member0* member0 = (Struct_140887cf0_member0*)owner->unk00;  // src: GUESS (low)
+    CountedObject* member0 = (CountedObject*)owner->unk00;  // src: GUESS (low)
     if (member0) {
         long prevRefs = _InterlockedExchangeAdd((volatile long*)&member0->refCount, -1);  // src: GUESS (high)
         if (prevRefs == 1) {

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // TLS scratch bump-allocate (0x30*count, 0x80-aligned), copy/transform into a1's buffers, then re-home slots.
 #include "types/hkMemoryRouter.h"
+#include "types/hkbCharacter.h"
 #include "types/Struct_140ac6ce0.h"
 #include <windows.h>
 #include <stdint.h>
@@ -10,15 +11,6 @@
 namespace {
 struct Struct_140ac6ce0_o;
 }
-namespace {
-// Struct_140ac6ce0_unk80: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ac6ce0_unk80 {
-    unsigned char _pad_0[0x88];
-    Struct_140ac6ce0_o* setup;  // 88  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ac6ce0_unk80) == 0x90, "Struct_140ac6ce0_unk80 layout");
-}
-
 namespace {
 // Struct_140ac6ce0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac6ce0_o {
@@ -61,7 +53,7 @@ extern "C" void sub_140ac6ce0(Struct_140ac6ce0* self, const char* highResPoseLoc
         else
             v->stack.cur = newCurrent;
         hkString_memCpy(current, (char*)highResPoseLocal, (char*)(uintptr_t)(0x30u * numTransforms));
-        Struct_140ac6ce0_o* o = ((Struct_140ac6ce0_unk80*)self->unk80)->setup;
+        Struct_140ac6ce0_o* o = (Struct_140ac6ce0_o *)((hkbCharacter*)self->unk80)->worldFromModel;
         float f = o->scale;
         hkaSampleAndCombineUtils_scaleTranslations(f, current, numTransforms);
 

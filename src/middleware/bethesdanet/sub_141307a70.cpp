@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include "types/_Ref_count_obj.h"
+#include "engine_views.h"
 
 // _Ref_count_obj in sub_141307a70: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
@@ -28,15 +29,6 @@ struct Struct_141307a70_v4 {
 static_assert(sizeof(Struct_141307a70_v4) == 0x18, "Struct_141307a70_v4 layout");
 }
 
-namespace {
-// Struct_141307a70_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141307a70_v5 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141307a70_v5) == 0xC, "Struct_141307a70_v5 layout");
-}
-
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void std_Ref_count_obj_ctor(void* self, void* p);  // 1413074d0
 extern "C" void sub_1413094c0(char* a, char* b);
@@ -51,7 +43,7 @@ extern "C" void** sub_141307a70(void** out /* src: GUESS (medium) */, void* payl
         out[0] = unk10;
         out[1] = obj;
         if (unk10) {
-            Struct_141307a70_v5* weakBlock = (Struct_141307a70_v5*)unk10->weakBlock;
+            CountedObject* weakBlock = (CountedObject*)unk10->weakBlock;
             if (!weakBlock || weakBlock->refCount == 0) {
                 if (obj) {
                     _InterlockedIncrement((volatile long*)&obj->unk08);

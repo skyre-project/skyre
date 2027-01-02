@@ -1,20 +1,10 @@
 // name: ProcessGroupedEntries  // src: GUESS (confidence: low) (nested group/entry loops over list, drains pending items, bumps and unbumps counter at manager+0xF8,)
 // sub_141050500: vtable[0x138] self query, bump +0xF8 counter, iterate nested object lists, drain via sub_140b7eff0, call sub_140b56fd0 per entry.
 #include "types/_nested.h"
+#include "types/hkpSimulationIsland.h"
 #include "skd_ints.h"
 #include "types/hkpEntity.h"
 #include "types/hkpWorld.h"
-
-namespace {
-// Struct_141050500_group: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141050500_group {
-    unsigned char _pad_0[0x60];
-    void* entities;                        // 60  src: GUESS (medium)
-    int entityCount;                          // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_141050500_group) == 0x70, "Struct_141050500_group layout");
-}
 
 // hkpWorld in sub_141050500: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" void hkpWorld_updateCollisionFilterOnEntity(hkpWorld* self, hkpEntity* obj, int p3, int flag);  // 140b56fd0
@@ -32,18 +22,18 @@ extern "C" char* sub_141050500(char* self /* src: GUESS (medium) */, clib::BSTAr
         s64 groupOffset = 0;  // src: GUESS (medium)
         do {
             int entryIdx = 0;  // src: GUESS (medium)
-            Struct_141050500_group* group = (Struct_141050500_group*)*(char**)((char*)list->data + groupOffset);  // src: GUESS (medium)
-            if (group->entityCount > 0) {
+            hkpSimulationIsland* group = (hkpSimulationIsland*)*(char**)((char*)list->data + groupOffset);  // src: GUESS (medium)
+            if (group->entities.unk08 > 0) {
                 s64 entryOffset = 0;  // src: GUESS (medium)
                 do {
-                    hkpEntity* entry = (hkpEntity*)*(char**)((char*)group->entities + entryOffset);  // src: GUESS (medium)
+                    hkpEntity* entry = (hkpEntity*)*(char**)((char*)group->entities.unk00 + entryOffset);  // src: GUESS (medium)
                     // Drain pending items before processing this entry.
                     while (entry->collidable.collisionEntries.size > 0)
                         hkpWorldAgentUtil_removeAgentAndItsToiEvents(*(char**)(entry->collidable.collisionEntries.data));
                     hkpWorld_updateCollisionFilterOnEntity((hkpWorld*)target, entry, 0, 1);
                     ++entryIdx;
                     entryOffset += 8;
-                } while (entryIdx < group->entityCount);
+                } while (entryIdx < group->entities.unk08);
             }
             ++groupIdx;
             groupOffset += 8;

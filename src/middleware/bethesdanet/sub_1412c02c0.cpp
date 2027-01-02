@@ -5,15 +5,10 @@
 #include <cstddef>
 #include <intrin.h>
 #include "global_names.h"
+#include "types/std__function.h"
 
 namespace {
 // std::function<...> as MSVC lays it out: 0x38 bytes of inline storage, then the pointer to the callable; src: SHAPE
-struct Struct_1412c02c0_function {
-    void* storage[7];                   // 00  inline storage (the lambda lives here)
-    void* impl;                         // 38  _Func_base*; null when empty
-};
-static_assert(sizeof(Struct_1412c02c0_function) == 0x40, "Struct_1412c02c0_function layout");
-static_assert(offsetof(Struct_1412c02c0_function, impl) == 0x38, "impl offset");
 
 // the request object the shared pointer refers to; src: SHAPE
 struct Struct_1412c02c0_request {
@@ -81,7 +76,7 @@ typedef uint64_t (*ServiceRequestFn)(void* service, Struct_1412c02c0_lambda* cal
 __forceinline void** VTable(void* object) { return *(void***)object; }
 }  // namespace
 
-extern "C" uint64_t* BSPlatform_BNet_ContentQuery_Make(Struct_1412c02c0_sharedPtr* out, Struct_1412c02c0_function* callback, int a3, ...);  // 1412c0f10
+extern "C" uint64_t* BSPlatform_BNet_ContentQuery_Make(Struct_1412c02c0_sharedPtr* out, std__function* callback, int a3, ...);  // 1412c0f10
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 
 extern "C" const char DAT_141ade720[];  // "Followed"
@@ -91,9 +86,9 @@ extern "C" void* vtbl_1417e1408;  // BSTArrayBase::IAllocatorFunctor
 
 extern "C" Struct_1412c02c0_sharedPtr* sub_1412c02c0(Struct_1412c02c0_self* self /* src: GUESS (medium) */,
                                                      Struct_1412c02c0_sharedPtr* out /* src: GUESS (medium) */,
-                                                     Struct_1412c02c0_function* callback /* src: GUESS (high) */) {
+                                                     std__function* callback /* src: GUESS (high) */) {
     // Copy the callback by value for the request constructor (the callee destroys the copy).
-    Struct_1412c02c0_function copy;
+    std__function copy;
     copy.impl = nullptr;
     if (callback->impl)
         copy.impl = ((FuncCopyFn)VTable(callback->impl)[0])(callback->impl, &copy);

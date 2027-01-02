@@ -3,17 +3,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14159f8a0_out_str: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14159f8a0_out_str {
-    long long heapChars;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    long long length;                    // 10  src: GUESS (medium)
-    long long capacity;                    // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14159f8a0_out_str) == 0x20, "Struct_14159f8a0_out_str layout");
-}
+#include "msvc_std.h"
 
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" void* std_string_Reallocate_grow_by_append(void* Src, unsigned long long extraSize, char a3, const char* text, unsigned long long Size);  // 140115830: std::string::_Reallocate_grow_by
@@ -22,7 +12,7 @@ extern "C" void* crt_memmove(void* dst, const void* src, size_t size);  // 1415a
 extern "C" int DAT_14369a0d0;
 extern "C" char DAT_14369a0d4[];
 
-extern "C" bool sub_14159f8a0(Struct_14159f8a0_out_str* txt /* name src: FO4_PDB */) {
+extern "C" bool sub_14159f8a0(msvc::String* txt /* name src: FO4_PDB */) {
     const char* msg;  // src: GUESS (high) (error message literal for the code)
     size_t len;  // src: GUESS (high) (length of msg literal)
 
@@ -98,9 +88,9 @@ extern "C" bool sub_14159f8a0(Struct_14159f8a0_out_str* txt /* name src: FO4_PDB
 
     if (check_len != 0) {
         size_t cap = txt->capacity;  // src: GUESS (medium) (string capacity field)
-        size_t cur = txt->length;  // src: GUESS (medium) (string size field)
+        size_t cur = txt->size;  // src: GUESS (medium) (string size field)
         if (cap - cur >= 3) {
-            txt->length = cur + 3;
+            txt->size = cur + 3;
             char* base = (char*)txt;  // src: GUESS (medium) (SSO buffer or heap pointer)
             if (cap >= 16)
                 base = (char*)txt->heapChars;
@@ -116,9 +106,9 @@ extern "C" bool sub_14159f8a0(Struct_14159f8a0_out_str* txt /* name src: FO4_PDB
         } while (extra[extra_len] != 0);
 
         size_t cap2 = txt->capacity;  // src: GUESS (medium) (string capacity field)
-        size_t cur2 = txt->length;  // src: GUESS (medium) (string size field)
+        size_t cur2 = txt->size;  // src: GUESS (medium) (string size field)
         if (extra_len <= cap2 - cur2) {
-            txt->length = cur2 + extra_len;
+            txt->size = cur2 + extra_len;
             char* base2 = (char*)txt;  // src: GUESS (medium) (SSO buffer or heap pointer)
             if (cap2 >= 16)
                 base2 = (char*)txt->heapChars;

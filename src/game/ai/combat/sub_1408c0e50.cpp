@@ -3,18 +3,10 @@
 // Creates a CombatPathBuilderOpen (0xD8 bytes) holding refcounted refs to a1 and a2's pass-through; releases pending refs on exit.
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include "types/CombatPathBuilderOpen.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_1408c0e50_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c0e50_owner {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c0e50_owner) == 0xC, "Struct_1408c0e50_owner layout");
-}
 
 // Opaque_1408c0e50_passThrough: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408c0e50_passThrough;
@@ -50,7 +42,7 @@ struct Guard {
 };
 }
 
-extern "C" CombatPathBuilderOpen* sub_1408c0e50(Struct_1408c0e50_owner* owner /* src: GUESS (low) */, Opaque_1408c0e50_passThrough* passThrough /* src: GUESS (low) */) {
+extern "C" CombatPathBuilderOpen* sub_1408c0e50(CountedObject* owner /* src: GUESS (low) */, Opaque_1408c0e50_passThrough* passThrough /* src: GUESS (low) */) {
     Guard g;
     CombatPathBuilderOpen* builder = (CombatPathBuilderOpen*)MemoryManager::Instance().Allocate(0xD8, 0, 0);  // src: GUESS (medium)
     CombatPathBuilderOpen* result;  // src: GUESS (medium)

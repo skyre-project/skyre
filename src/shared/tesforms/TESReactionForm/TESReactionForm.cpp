@@ -27,15 +27,6 @@ struct Struct_1401f05e0_node {
 static_assert(sizeof(Struct_1401f05e0_node) == 0x10, "Struct_1401f05e0_node layout");
 }
 
-namespace {
-// Struct_1401ef9e0_srcLink: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401ef9e0_srcLink {
-    char* reaction;                        // 00  src: GUESS (medium)
-    char* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401ef9e0_srcLink) == 0x10, "Struct_1401ef9e0_srcLink layout");
-}
-
 // Opaque_1401f0920_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401f0920_ctx;
 
@@ -68,15 +59,6 @@ struct Struct_1401efca0_node {
     void* unk00;  // 00
 };
 static_assert(sizeof(Struct_1401efca0_node) == 0x8, "Struct_1401efca0_node layout");
-}
-
-namespace {
-// Struct_1401ef9e0_linkNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401ef9e0_linkNode {
-    void* reaction;                        // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401ef9e0_linkNode) == 0x10, "Struct_1401ef9e0_linkNode layout");
 }
 
 extern "C" char DAT_1417fbb78[];
@@ -244,9 +226,9 @@ TESReactionForm* TESReactionForm::CopyComponent_1401ef9e0(BaseFormComponent* rhs
     if (ret) {
         ret = (char*)this->ClearReactionList();
         tail = &this->reactions;
-        Struct_1401ef9e0_srcLink* srcLink = (Struct_1401ef9e0_srcLink*)&castNode->reactions;  // src: GUESS (medium)
+        clib::BSSimpleList<void *>* srcLink = (clib::BSSimpleList<void *>*)&castNode->reactions;  // src: GUESS (medium)
         while (srcLink) {
-            Struct_1401ef9e0_newNodeSaved* srcData = (Struct_1401ef9e0_newNodeSaved*)srcLink->reaction;  // src: GUESS (medium)
+            Struct_1401ef9e0_newNodeSaved* srcData = (Struct_1401ef9e0_newNodeSaved*)srcLink->item;  // src: GUESS (medium)
             if (!srcData)
                 break;
             Struct_1401ef9e0_newNodeSaved* newNode = (Struct_1401ef9e0_newNodeSaved*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
@@ -258,9 +240,9 @@ TESReactionForm* TESReactionForm::CopyComponent_1401ef9e0(BaseFormComponent* rhs
             for (Struct_1401ef9e0_walk* walk = (Struct_1401ef9e0_walk*)(*(char **)&tail->next); walk; walk = walk->next)
                 last = (clib::BSSimpleList<GROUP_REACTION *>*)walk;
             if ((*(void **)&last->item)) {
-                Struct_1401ef9e0_linkNode* linkNode = (Struct_1401ef9e0_linkNode*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
+                clib::BSSimpleList<void *>* linkNode = (clib::BSSimpleList<void *>*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                 if (linkNode) {
-                    linkNode->reaction = newNodeSaved;
+                    linkNode->item = newNodeSaved;
                     linkNode->next = 0;
                     (*(void **)&last->next) = linkNode;
                 } else {
@@ -270,7 +252,7 @@ TESReactionForm* TESReactionForm::CopyComponent_1401ef9e0(BaseFormComponent* rhs
                 (*(void **)&last->item) = newNode;
             }
             ret = (*(char **)&tail->next);
-            srcLink = (Struct_1401ef9e0_srcLink*)srcLink->next;
+            srcLink = srcLink->next;
             if (!ret)
                 ret = (char*)tail;
             tail = (clib::BSSimpleList<GROUP_REACTION *>*)ret;

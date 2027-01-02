@@ -1,5 +1,6 @@
 // name: SetCollisionEnabledRecursive  // src: GUESS (confidence: medium) (toggles bit 0x20 on an extra-data flags word, then recurses over a child-pointer array at +0x118 wit)
 #include <windows.h>
+#include "types/NiNode.h"
 
 namespace {
 // Struct_141052750_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -18,18 +19,6 @@ struct Struct_141052750_ext {
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_141052750_ext) == 0x20, "Struct_141052750_ext layout");
-}
-
-namespace {
-// Struct_141052750_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141052750_node {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_141052750_node) == 0x128, "Struct_141052750_node layout");
 }
 
 namespace {
@@ -57,15 +46,15 @@ extern "C" __int64 sub_141052750(unsigned char enable /* src: GUESS (medium) */,
         ext->flags = flags;
     }
     __int64 result = (*(__int64 (**)(void*))(obj->vtbl)->unk18)(obj);
-    Struct_141052750_node* node = (Struct_141052750_node*)result;  // src: GUESS (medium)
+    NiNode* node = (NiNode*)result;  // src: GUESS (medium)
     if (result) {
         unsigned childIdx = 0;  // src: GUESS (high)
-        if (node->childCount) {
+        if (node->children.freeIdx) {
             // recurse into each non-null child pointer in the array at +0x118
             do {
-                if (*(__int64*)((char*)node->children + 8 * childIdx))
-                    sub_141052750(enable, (Struct_141052750_obj*)(*(void**)((char*)node->children + 8 * childIdx)));
-                result = node->childCount;
+                if (*(__int64*)((char*)node->children.data + 8 * childIdx))
+                    sub_141052750(enable, (Struct_141052750_obj*)(*(void**)((char*)node->children.data + 8 * childIdx)));
+                result = node->children.freeIdx;
                 childIdx = childIdx + 1;
             } while (childIdx < (unsigned)result);
         }

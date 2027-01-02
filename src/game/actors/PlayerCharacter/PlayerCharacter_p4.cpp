@@ -145,16 +145,6 @@ static_assert(sizeof(Struct_1407508a0_k) == 0x10, "Struct_1407508a0_k layout");
 }
 
 namespace {
-// Struct_1407508a0_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407508a0_v23 {
-    unsigned long long entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407508a0_v23) == 0x18, "Struct_1407508a0_v23 layout");
-}
-
-namespace {
 // Struct_1407508a0_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407508a0_v24 {
     unsigned char _pad_0[0x10];
@@ -164,19 +154,10 @@ static_assert(sizeof(Struct_1407508a0_v24) == 0x18, "Struct_1407508a0_v24 layout
 }
 
 namespace {
-// Struct_1407508a0_v35: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407508a0_v35 {
-    unsigned char _pad_0[0x20];
-    unsigned char refObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407508a0_v35) == 0x28, "Struct_1407508a0_v35 layout");
-}
-
-namespace {
 // Struct_1407508a0_v19: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407508a0_v19 {
     unsigned char _pad_0[0x8];
-    Struct_1407508a0_v23* targetArray;        // 08  src: GUESS (low)
+    clib::BSTArray<void>* targetArray;        // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407508a0_v19) == 0x18, "Struct_1407508a0_v19 layout");
@@ -334,14 +315,6 @@ struct Struct_140741370_scriptHolder {
     unsigned char unkD68[0x8];  // D68  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140741370_scriptHolder) == 0xD70, "Struct_140741370_scriptHolder layout");
-}
-namespace {
-// Struct_140741370_refObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140741370_refObj_2 {
-    unsigned char _pad_0[0x40];
-    void* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140741370_refObj_2) == 0x48, "Struct_140741370_refObj_2 layout");
 }
 struct BGSSaveLoadManager;
 namespace {
@@ -797,22 +770,6 @@ struct Struct_140743d40_target {
 static_assert(sizeof(Struct_140743d40_target) == 0x90, "Struct_140743d40_target layout");
 }
 namespace {
-// Struct_140743d40_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140743d40_unk00 {
-    unsigned char _pad_0[0x3F0];
-    unsigned char unk3F0[0x8];  // 3F0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140743d40_unk00) == 0x3F8, "Struct_140743d40_unk00 layout");
-}
-namespace {
-// Struct_140743d40_unk00_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140743d40_unk00_2 {
-    unsigned char _pad_0[0x2D0];
-    unsigned char unk2D0[0x8];  // 2D0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140743d40_unk00_2) == 0x2D8, "Struct_140743d40_unk00_2 layout");
-}
-namespace {
 // Struct_140743d40_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140743d40_table {
     void* entries;  // 00  src: GUESS (medium)
@@ -874,14 +831,6 @@ struct Vec3 {
 
 }
 struct Actor_140748650;
-namespace {
-// Struct_140748650_prevRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140748650_prevRef {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140748650_prevRef) == 0x28, "Struct_140748650_prevRef layout");
-}
 namespace {
 // Struct_140748650_resolved: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140748650_resolved {
@@ -1238,7 +1187,7 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
     }
 
     char* loadedRef = nullptr;  // src: GUESS (low)
-    Struct_1407508a0_v23* targetArray = (Struct_1407508a0_v23*)loadedRef;
+    clib::BSTArray<void>* targetArray = (clib::BSTArray<void>*)loadedRef;
     Struct_1407508a0_v24* targetBase;
     while (true) {
         targetBase = ((Struct_1407508a0_v24*)this->questTargets.entries);
@@ -1255,12 +1204,12 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
             targetArray = targetEntry->targetArray;
         if (targetArray) {
             char* arrayHeader;
-            if (targetArray->entries) {
+            if (targetArray->data) {
                 BSTArrayHeapAllocator_Deallocate(targetArray);
-                arrayHeader = (char*)&targetArray->count;
+                arrayHeader = (char*)&targetArray->size;
                 *(uint32_t*)arrayHeader = 0;
             } else {
-                arrayHeader = (char*)&targetArray->count;
+                arrayHeader = (char*)&targetArray->size;
             }
             BSTArrayBase_dtor_e0ca0(arrayHeader);
             BSTArrayHeapAllocator_dtor(targetArray);
@@ -1376,13 +1325,13 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
 
     loadedRef = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->assumedIdentity, &loadedRef);
-    Struct_1407508a0_v35* identityObject = (Struct_1407508a0_v35*)loadedRef;
+    TESObjectREFR* identityObject = (TESObjectREFR*)loadedRef;
     if (identityObject) {
-        NiRefObject* identityRef = (NiRefObject*)&identityObject->refObject;
+        NiRefObject* identityRef = (NiRefObject*)&static_cast<BSHandleRefObject&>(*identityObject);
         if (((_InterlockedExchangeAdd(&identityRef->_refCount, -1) - 1) & 0x3ff) == 0) {
             identityRef->DeleteThis();
         }
-        identityObject = (Struct_1407508a0_v35*)loadedRef;
+        identityObject = (TESObjectREFR*)loadedRef;
     }
     if (identityObject) {
         this->assumedIdentity = BSUntypedPointerHandle_16_10_hNull;
@@ -1601,10 +1550,10 @@ void PlayerCharacter::Sleep_140741370(int hour /* src: GUESS (medium) */) {
     void* handle = AIProcess_GetOccupiedFurniture(self->currentProcess, &handleValue);  // src: GUESS (low)
     smartPtr = 0;
     ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)((unsigned*)handle, (char**)&smartPtr);
-    Struct_140741370_refObj_2* refObj = (Struct_140741370_refObj_2*)smartPtr;  // src: GUESS (low)
+    TESObjectREFR* refObj = (TESObjectREFR*)smartPtr;  // src: GUESS (low)
     relGuard.p = (char*)refObj;
     if (refObj) {
-        Struct_140741370_parent* parent = (Struct_140741370_parent*)refObj->baseForm;  // src: GUESS (low)
+        Struct_140741370_parent* parent = (Struct_140741370_parent*)refObj->data.objectReference;  // src: GUESS (low)
         if (parent) {
             Opaque_140741370_child* child = (Opaque_140741370_child*)parent->associatedSpell;  // src: GUESS (low)
             if (child)
@@ -2474,7 +2423,7 @@ void* PlayerCharacter::CopyToInventoryActor(void* other__p) {
     Struct_140743d40_target* target = (*(Struct_140743d40_target **)&other_->data.objectReference);  // src: GUESS (low)
     (*(void (**)(void*, void*))(*(char**)target + 0x178))(target, (*(Struct_140743d40_target **)&self->data.objectReference));
     TESContainer_ClearDataComponent_e0360((TESContainer*)&target->container);  // TESContainer::ClearContainerObjects on target's container  // src: GUESS (low)
-    void* result = (*(void* (**)(void*, int))((Struct_140743d40_unk00*)(*(void **)self))->unk3F0)(self, 0);  // src: GUESS (low)
+    void* result = (*(void* (**)(void*, int))&((PlayerCharacter_vtbl*)(*(void **)self))->GetBiped1)(self, 0);  // src: GUESS (low)
     Struct_140743d40_table* table = (Struct_140743d40_table*)result;  // src: GUESS (low)
     if (table->entries) {
         char* skipRef = (char*)TESNPC_GetSkin((TESNPC*)((TESActorBase * (*)(Actor * a)) Actor_GetActorBase)((Actor*)self));  // entry matching this ref is skipped (src: GUESS (low))
@@ -2485,7 +2434,7 @@ void* PlayerCharacter::CopyToInventoryActor(void* other__p) {
                 if (entryRef) {
                     if (entryRef != skipRef) {
                         if (entryRef[0x1A] != 0x1A || (result = (void*)(*(unsigned char (**)(char*))(*(char**)entryRef + 0xC8))(entryRef), (unsigned char)(size_t)result)) {
-                            result = (*(void* (**)(void*, void*, int, int, int))((Struct_140743d40_unk00_2*)(*(void **)other_))->unk2D0)(
+                            result = (*(void* (**)(void*, void*, int, int, int))&((PlayerCharacter_vtbl*)(*(void **)other_))->AddObjectToContainer)(
                                 other_, entry->entryRef, 0, 1, 0);
                         }
                     }
@@ -2503,14 +2452,14 @@ void PlayerCharacter::SetLastKnownGoodPosition() {
     PlayerCharacter* self /* src: GUESS (high) */ = this;
     RefGuard_140748650 guard;  // src: GUESS (medium)
     if (!Actor_GetMount((Actor_140748650*)self, &guard.p)) {
-        Struct_140748650_prevRef* prevRef = (Struct_140748650_prevRef*)guard.p;  // src: GUESS (medium)
+        TESObjectREFR* prevRef = (TESObjectREFR*)guard.p;  // src: GUESS (medium)
         if ((char*)prevRef != (char*)self) {
             if (self) {
                 _InterlockedIncrement((long*)&self->_refCount);
             }
             guard.p = (char*)self;
             if (prevRef) {
-                char* ctrl = (char*)&prevRef->handleRefObject;  // refcount block (src: GUESS (low))
+                char* ctrl = (char*)&static_cast<BSHandleRefObject&>(*prevRef);  // refcount block (src: GUESS (low))
                 if (((_InterlockedExchangeAdd(&((NiRefObject*)ctrl)->_refCount, -1) - 1) & 0x3FF) == 0) {
                     ((NiRefObject*)ctrl)->DeleteThis();
                 }

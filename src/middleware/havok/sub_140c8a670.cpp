@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c8a670: TLS-fetched allocator builds hkpTransformAgent (0x20 bytes), copies state, dispatches via vtable table.
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpShape.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkpTransformAgent.h"
 #include <intrin.h>
@@ -51,24 +52,6 @@ static_assert(sizeof(Struct_140c8a670_v10) == 0xB0, "Struct_140c8a670_v10 layout
 }
 
 namespace {
-// Struct_140c8a670_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c8a670_v13 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c8a670_v13) == 0x1C, "Struct_140c8a670_v13 layout");
-}
-
-namespace {
-// Struct_140c8a670_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c8a670_v18 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c8a670_v18) == 0x1C, "Struct_140c8a670_v18 layout");
-}
-
-namespace {
 // Struct_140c8a670_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8a670_a3 {
     long long dispatcher;  // 00  src: GUESS (medium)
@@ -113,7 +96,7 @@ extern "C" hkpTransformAgent* sub_140c8a670(__m128** bodyA, __int64* bodyB, Stru
     *(void**)transformAgent = hkpTransformAgent_vftable;
 
     __m128* transform = bodyA[2];
-    Struct_140c8a670_v13* childShape = (Struct_140c8a670_v13*)((unsigned long long*)(*bodyA))[5];
+    hkpShape* childShape = (hkpShape*)((unsigned long long*)(*bodyA))[5];
     __m128* childTransform = *bodyA + 5;
 
     LocalRec L;
@@ -139,7 +122,7 @@ extern "C" hkpTransformAgent* sub_140c8a670(__m128** bodyA, __int64* bodyB, Stru
 
     bool zf = input->useAlternateTypes == 0;
     Struct_140c8a670_v17* unk00 = (Struct_140c8a670_v17*)input->dispatcher;
-    Struct_140c8a670_v18* shapeB = (Struct_140c8a670_v18*)*bodyB;
+    hkpShape* shapeB = (hkpShape*)*bodyB;
 
     Ctx c;
     c.v23 = &L;
@@ -150,7 +133,7 @@ extern "C" hkpTransformAgent* sub_140c8a670(__m128** bodyA, __int64* bodyB, Stru
     char* unk6B0 = (char*)&unk00->alternateAgentTypes;
     if (zf)
         unk6B0 = (char*)&unk00->agentTypes;
-    unsigned char idx = *(unsigned char*)(unk6B0 + shapeB->shapeType + 0x20 * childShape->shapeType);
+    unsigned char idx = *(unsigned char*)(unk6B0 + (int)shapeB->type + 0x20 * ((int)childShape->type));
     Fn fn = *(Fn*)&((Struct_140c8a670_unkAB0_el*)(((Struct_140c8a670_v17_2*)unk00)->agentFuncs))[(unsigned long long)idx].createFunc[0];
 
     *(long long*)&transformAgent->childAgent = fn(&c, bodyB, (__int64*)input, mgr);

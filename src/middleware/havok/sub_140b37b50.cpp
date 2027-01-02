@@ -3,6 +3,7 @@
 // Reviewed against the retail asm (ntD3): the per-edge record at rsp+0x58 is {float angle; hkArray<3 floats>}
 // (sub_140b39dc0 reads angle at +0 and the array at +8), the hit list is an hkInplaceArray<uint,128>.
 #include "types/hkpTriSampledHeightFieldCollection.h"
+#include "types/hkpShapeContainer.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -21,15 +22,6 @@ namespace {
 struct Struct_hkpCdBody_motion_el {
     unsigned char unk00[0x50];  // 00
 };
-}
-
-namespace {
-// Struct_140b37b50_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b37b50_a2 {
-    unsigned char _pad_0[0x20];
-    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b37b50_a2) == 0x28, "Struct_140b37b50_a2 layout");
 }
 
 namespace {
@@ -156,7 +148,7 @@ extern "C" void sub_140b37b50(const __m128* invXf /* src: GUESS (low) */, hkpTri
         return;
     }
 
-    char* container = (char*)((Struct_140b37b50_a2*)collection)->shapeContainer;
+    char* container = (char*)&static_cast<hkpShapeContainer&>(*(collection));
     unsigned int key = (*(unsigned int (**)(char*))(*(char**)container + 0x10))(container);
     uint64_t checkWinding = (weldMode != 5);
 

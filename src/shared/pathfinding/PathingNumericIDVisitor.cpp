@@ -1,20 +1,8 @@
 // PathingNumericIDVisitor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathingNumericIDVisitor.h
 #include "types/PathingNumericIDVisitor.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1404e2fd0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404e2fd0_table {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* buckets;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404e2fd0_table) == 0x30, "Struct_1404e2fd0_table layout");
-}
 
 namespace {
 // Struct_1404e2fd0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -35,10 +23,10 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 void PathingNumericIDVisitor::LookupMappedID(unsigned int* arInOutID /* name src: FO4_PDB */) {
     SKD_FN(1404e2fd0);
     unsigned int newID = *arInOutID;  // src: GUESS (medium) starts as key, replaced by found value
-    const Struct_1404e2fd0_table* table = (const Struct_1404e2fd0_table*)this->checkinIDRemap;  // src: GUESS (medium) hash table header
+    const clib::BSTScatterTable* table = (const clib::BSTScatterTable*)this->checkinIDRemap;  // src: GUESS (medium) hash table header
     unsigned int hash;
     BSCRC32_CRC_4Bytes(&hash, newID);
-    char* buckets = (char*)table->buckets;  // src: GUESS (low)
+    char* buckets = (char*)table->entries;  // src: GUESS (low)
     if (buckets) {
         const Struct_1404e2fd0_node* node = &((const Struct_1404e2fd0_node*)buckets)[hash & (table->capacity - 1)];  // src: GUESS (medium)
         if (node->next) {

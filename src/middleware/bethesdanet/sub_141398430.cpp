@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "engine_views.h"
 
 namespace {
 // Struct_141398430_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -12,16 +13,6 @@ struct Struct_141398430_a1 {
     unsigned char sharedControl[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141398430_a1) == 0x30, "Struct_141398430_a1 layout");
-}
-
-namespace {
-// Struct_141398430_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141398430_ctrl {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char weakCount[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141398430_ctrl) == 0x10, "Struct_141398430_ctrl layout");
 }
 
 namespace {
@@ -88,10 +79,10 @@ struct TempArray {
 
 extern "C" void sub_141398430(Struct_141398430_a1* self /* src: GUESS (medium) */) {
     crt_Lock_shared_ptr_spin_lock();
-    Struct_141398430_ctrl* ctrl = (Struct_141398430_ctrl*)*(char**)&self->sharedControl;
+    CountedObject* ctrl = (CountedObject*)*(char**)&self->sharedControl;
     if (ctrl) {
         _InterlockedIncrement(reinterpret_cast<volatile long*>((char*)&ctrl->refCount));
-        ctrl = (Struct_141398430_ctrl*)*(char**)&self->sharedControl;
+        ctrl = (CountedObject*)*(char**)&self->sharedControl;
     }
     char* ptr = *(char**)&self->sender;
     SharedPtrGuard sp{ptr, (char*)ctrl};

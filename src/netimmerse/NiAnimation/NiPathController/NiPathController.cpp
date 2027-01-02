@@ -2,6 +2,7 @@
 // Layout: types/NiPathController.h
 #include "mem_context.h"
 #include "types/Struct_140f6ecb0.h"
+#include "engine_views.h"
 #include "types/NiFloatData.h"
 #include "types/NiPosData.h"
 #include "ni_stream_binary.h"
@@ -23,15 +24,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140f824c0_handle60: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f824c0_handle60 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f824c0_handle60) == 0x10, "Struct_140f824c0_handle60 layout");
-}
-
-namespace {
 // Struct_140f82aa0_xformDst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f82aa0_xformDst {
     unsigned char _pad_0[0x48];
@@ -49,15 +41,6 @@ struct Struct_140f82aa0_posDst {
     float translateZ;                        // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f82aa0_posDst) == 0x78, "Struct_140f82aa0_posDst layout");
-}
-
-namespace {
-// Struct_140f824c0_handle58: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f824c0_handle58 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f824c0_handle58) == 0xC, "Struct_140f824c0_handle58 layout");
 }
 
 namespace {
@@ -285,7 +268,7 @@ void NiPathController::LinkObject(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f824c0);
     this->NiTimeController::LinkObject(stream);
     // refresh handle at +0x58 from the stream, releasing the previous one
-    Struct_140f824c0_handle58* handle58 = (Struct_140f824c0_handle58*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium)
+    CountedObject* handle58 = (CountedObject*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium)
     NiRefObject* oldHandle58 = (NiRefObject*)this->pathData;  // src: GUESS (medium)
     if ((volatile long*)oldHandle58 != (volatile long*)handle58) {
         if (handle58)
@@ -295,11 +278,11 @@ void NiPathController::LinkObject(NiStream* stream /* src: GUESS (medium) */) {
             oldHandle58->DeleteThis();
     }
     // refresh handle at +0x60 from the stream, releasing the previous one
-    Struct_140f824c0_handle60* handle60 = (Struct_140f824c0_handle60*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium)
+    CountedObject* handle60 = (CountedObject*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium)
     NiFloatData* oldHandle60 = this->pctData;  // src: GUESS (medium)
     if ((volatile long*)oldHandle60 != (volatile long*)handle60) {
         if (handle60)
-            _InterlockedIncrement((volatile long*)handle60->refCount);
+            _InterlockedIncrement((volatile long*)&handle60->refCount);
         *(void**)&this->pctData = handle60;
         if (oldHandle60 && _InterlockedExchangeAdd((volatile long*)&oldHandle60->_refCount, -1) == 1)
             ((NiRefObject*)oldHandle60)->DeleteThis();

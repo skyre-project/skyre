@@ -82,13 +82,6 @@ struct Struct_TESNPC_faceNPC {
 }
 
 namespace {
-// Struct_1406fec80_holder2_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1406fec80_holder2_b {
-    unsigned char _pad_0[0x158];
-    signed char headTracked;  // 158  src: GUESS (medium)
-};
-}
-namespace {
 // Struct_1406f5520_playerRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406f5520_playerRef {
     unsigned char _pad_0[0xB18];
@@ -504,36 +497,10 @@ struct Node {
 };
 }
 namespace {
-// Struct_1406fde70_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406fde70_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406fde70_unk20) == 0x10, "Struct_1406fde70_unk20 layout");
-}
-namespace {
-// Struct_1406fde70_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406fde70_heldRef {
-    unsigned char _pad_0[0x20];
-    Struct_1406fde70_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406fde70_heldRef) == 0x30, "Struct_1406fde70_heldRef layout");
-}
-namespace {
-// Struct_1406fde70_otherRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406fde70_otherRef {
-    unsigned char _pad_0[0xD8];
-    unsigned int procedureType;  // D8  src: GUESS (low)
-    unsigned char _pad_DC[0x4];
-};
-static_assert(sizeof(Struct_1406fde70_otherRef) == 0xE0, "Struct_1406fde70_otherRef layout");
-}
-namespace {
 // Struct_1406fde70_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406fde70_slot {
     unsigned char _pad_0[0x8];
-    Struct_1406fde70_otherRef* otherRef;  // 08  src: GUESS (low)
+    TESPackage* otherRef;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int targetHandle;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
@@ -1366,17 +1333,17 @@ void AIProcess::NotifyGuardAboutActivation(Actor* actor /* src: GUESS (medium) *
                 char* slots[2];  // src: GUESS (low)
                 slots[0] = (char*)&this->middleHigh->runOncePackage;
                 slots[1] = (char*)&this->currentPackage;
-                Struct_1406fde70_heldRef* heldRef = 0;  // src: GUESS (low)
+                TESObjectREFR* heldRef = 0;  // src: GUESS (low)
                 int slotIndex = 0;  // src: GUESS (low)
                 bool foundMatch = false;  // src: GUESS (medium)
                 for (;;) {
                     Struct_1406fde70_slot* slot = (Struct_1406fde70_slot*)slots[slotIndex];  // src: GUESS (low)
-                    Struct_1406fde70_otherRef* otherRef = slot->otherRef;  // src: GUESS (low)
+                    TESPackage* otherRef = slot->otherRef;  // src: GUESS (low)
                     unsigned handle = slot->targetHandle;  // src: GUESS (low)
                     char* resolved[2];  // src: GUESS (low)
                     resolved[0] = 0;
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, resolved);
-                    heldRef = (Struct_1406fde70_heldRef*)resolved[0];
+                    heldRef = (TESObjectREFR*)resolved[0];
                     if (otherRef) {
                         if (otherRef->procedureType == 0x27 && resolved[0] == expectedRef && actor->CanAttackActor((Actor*)validTarget)) {
                             foundMatch = true;
@@ -1385,8 +1352,8 @@ void AIProcess::NotifyGuardAboutActivation(Actor* actor /* src: GUESS (medium) *
                     }
                     // release the handle's ref; the last holder destroys the object
                     if (heldRef) {
-                        if ((_InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1) - 1 & 0x3FF) == 0)
-                            ((NiRefObject*)&heldRef->handleRefObject)->DeleteThis();
+                        if ((_InterlockedExchangeAdd((volatile long*)&heldRef->_refCount, -1) - 1 & 0x3FF) == 0)
+                            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*heldRef))->DeleteThis();
                     }
                     if (++slotIndex >= 2)
                         return;
@@ -1394,8 +1361,8 @@ void AIProcess::NotifyGuardAboutActivation(Actor* actor /* src: GUESS (medium) *
                 if (foundMatch) {
                     AIProcess_EnterCombat(this, actor, (long long)validTarget, 0);
                     // release the ref kept from the matched slot
-                    if (heldRef && (_InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1) - 1 & 0x3FF) == 0)
-                        ((NiRefObject*)&heldRef->handleRefObject)->DeleteThis();
+                    if (heldRef && (_InterlockedExchangeAdd((volatile long*)&heldRef->_refCount, -1) - 1 & 0x3FF) == 0)
+                        ((NiRefObject*)&static_cast<BSHandleRefObject&>(*heldRef))->DeleteThis();
                 }
             } else if (actor->CanAttackActor((Actor*)validTarget)) {
                 AIProcess_EnterCombat(this, actor, (long long)validTarget, 0);
@@ -1596,7 +1563,7 @@ void AIProcess::ClearAllHeadTrackTargets() {
     do {
         if (activeHandle != (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull))
             break;
-        if (((Struct_1406fec80_holder2_b*)((char*)holder2 + slotIdx))->headTracked)
+        if (((HighProcessData*)((char*)holder2 + slotIdx))->headTracked[0])
             activeHandle = *handleSlot;
         --handleSlot;
         --slotIdx;

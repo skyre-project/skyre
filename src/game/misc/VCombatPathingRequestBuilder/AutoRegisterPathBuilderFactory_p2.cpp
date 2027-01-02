@@ -2,6 +2,7 @@
 // Layout: types/AutoRegisterPathBuilderFactory.h
 #include "polymorphic_object.h"
 #include "types/PathingRequestFlyAction.h"
+#include "engine_views.h"
 #include "types/BSPathingRequest.h"
 #include "types/MovementControllerAI.h"
 #include "types/AutoRegisterPathBuilderFactory.h"
@@ -15,43 +16,6 @@ struct Struct_RefRel_p {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
 };
-}
-
-namespace {
-// Struct_1404faf20_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404faf20_held {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404faf20_held) == 0x10, "Struct_1404faf20_held layout");
-}
-
-namespace {
-// Struct_1404fb100_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fb100_ref {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fb100_ref) == 0xC, "Struct_1404fb100_ref layout");
-}
-
-namespace {
-// Struct_1404fb2e0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fb2e0_held {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fb2e0_held) == 0xC, "Struct_1404fb2e0_held layout");
-}
-
-namespace {
-// Struct_1404fb1f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fb1f0_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fb1f0_obj) == 0xC, "Struct_1404fb1f0_obj layout");
 }
 
 // Opaque_1404fb2e0_held: an object the code only passes on; src: SHAPE (class not known)
@@ -90,7 +54,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestFly(char** 
     if (*refHolder) {
         unsigned int vfnResult = ((BSPathingRequest*)(*refHolder))->GetType();  // src: GUESS (medium)
         if (vfnResult == (unsigned)PathingRequestFly_GetClassType()) {
-            Struct_1404faf20_held* held = (Struct_1404faf20_held*)*refHolder;  // src: GUESS (medium)
+            CountedObject* held = (CountedObject*)*refHolder;  // src: GUESS (medium)
             char* localRef = (char*)held;  // src: GUESS (medium)
             if (held)
                 _InterlockedIncrement((volatile long*)&held->refCount);
@@ -171,7 +135,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestFlyHover(ch
     SKD_FN(1404fb100);
     unsigned char result = 0;  // src: GUESS (medium)
     if (*refSlot && (int)((BSPathingRequest*)(*refSlot))->GetType() == PathingRequestFlyHover_GetClassType()) {
-        Struct_1404fb100_ref* ref = (Struct_1404fb100_ref*)*refSlot;  // src: GUESS (medium)
+        CountedObject* ref = (CountedObject*)*refSlot;  // src: GUESS (medium)
         char* refHolder = (char*)ref;  // src: GUESS (medium)
         // take a temporary reference while the callee runs
         if (ref)
@@ -210,7 +174,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestFlyOrbit(vo
     if (*refSlot) {
         int typeId = ((BSPathingRequest*)(*refSlot))->GetType();  // src: GUESS (medium)
         if (typeId == PathingRequestFlyOrbit_GetClassType()) {
-            Struct_1404fb1f0_obj* obj = (Struct_1404fb1f0_obj*)*refSlot;  // src: GUESS (medium)
+            CountedObject* obj = (CountedObject*)*refSlot;  // src: GUESS (medium)
             heldRef = obj;
             // hold an extra reference across the call
             if (obj)
@@ -252,7 +216,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestFlyLand(cha
     if (*holderSlot) {
         int stateId = ((BSPathingRequest*)(*holderSlot))->GetType();  // src: GUESS (medium) (virtual state value compared to the type id)
         if (stateId == PathingRequestFlyLand_GetClassType()) {
-            Struct_1404fb2e0_held* held = (Struct_1404fb2e0_held*)*holderSlot;  // src: GUESS (medium) (object kept alive during the call)
+            CountedObject* held = (CountedObject*)*holderSlot;  // src: GUESS (medium) (object kept alive during the call)
             Opaque_1404fb2e0_held* heldCopy = (Opaque_1404fb2e0_held*)held;  // src: GUESS (medium) (copy passed by address to the callee)
             if (held)
                 _InterlockedIncrement((volatile long*)&held->refCount);

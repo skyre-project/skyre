@@ -2,6 +2,7 @@
 // Layout: types/BGSPackageDataPointerTemplate.h
 #include "polymorphic_object.h"
 #include "types/BGSPackageDataPointerTemplate.h"
+#include "types/PackageTarget.h"
 #include <stdint.h>
 #include "types/BGSPackageDataLocation.h"
 #include "types/BGSPackageDataRef.h"
@@ -15,8 +16,6 @@ struct Struct_140450690_self {
 };
 static_assert(sizeof(Struct_140450690_self) == 0x18, "Struct_140450690_self layout");
 }
-
-struct Opaque_140454360_target;
 
 namespace {
 // Struct_140450620_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -85,7 +84,7 @@ void** BGSPackageDataPointerTemplate::Destruct_IPackageDataAIWorldLocationHandle
 void** BGSPackageDataPointerTemplate::Destruct_140454360() {
     SKD_FN(140454360);
     BGSPackageDataRef* self /* src: GUESS (high) */ = (BGSPackageDataRef*)this;
-    Opaque_140454360_target* target = (Opaque_140454360_target*)(self->packageTarget);  // src: GUESS (medium)
+    PackageTarget* target = self->packageTarget;  // src: GUESS (medium)
     ((void**)self)[0] = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable;
     self->unk08 = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable_IPackageData;
     if (target) {

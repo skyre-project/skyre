@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410559f0: recursive child-collection walk over a1's list, appending qualifying nodes to a2 array.
 #include "types/hkpConstraintData.h"
+#include "types/_nested.h"
 #include "types/hkpConstraintInstance.h"
 #include "types/hkpEntity.h"
 #include <stddef.h>
@@ -27,16 +28,6 @@ static_assert(sizeof(Struct_1410559f0_v4) == 0x438, "Struct_1410559f0_v4 layout"
 }
 
 namespace {
-// Struct_1410559f0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410559f0_a2 {
-    void* entities;                        // 00  src: GUESS (medium)
-    int count;                          // 08  src: GUESS (medium)
-    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410559f0_a2) == 0x10, "Struct_1410559f0_a2 layout");
-}
-
-namespace {
 // Struct_1410559f0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410559f0_v8 {
     unsigned char _pad_0[0x18];
@@ -56,11 +47,11 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" void* hkpConstraintInstance_isEnabled(hkpConstraintInstance* constr, unsigned char* outFlag);  // 140b642c0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
-extern "C" void sub_1410559f0(hkpEntity* entity, Struct_1410559f0_a2* a2);
+extern "C" void sub_1410559f0(hkpEntity* entity, clib::hkArray* a2);
 extern "C" char DAT_1420bce08[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1410559f0(hkpEntity* entity, Struct_1410559f0_a2* object /* src: GUESS (low) */) {
+extern "C" void sub_1410559f0(hkpEntity* entity, clib::hkArray* object /* src: GUESS (low) */) {
     if (!entity) return;
     Struct_1410559f0_v4* world = (Struct_1410559f0_v4*)entity->world;
     int index = 0;
@@ -77,13 +68,13 @@ extern "C" void sub_1410559f0(hkpEntity* entity, Struct_1410559f0_a2* object /* 
                 char* otherEntity = (char*)constraintInstance->entities[0];
                 if (otherEntity == (char*)entity) otherEntity = (char*)constraintInstance->entities[1];
                 sub_1410559f0((hkpEntity*)otherEntity, object);
-                int unk08 = object->count;
+                int unk08 = object->size;
                 if (unk08 == (int)(object->capacityAndFlags & 0x3fffffff)) {
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)object, 8);
-                    unk08 = object->count;
+                    unk08 = object->size;
                 }
-                ((void**)object->entities)[(ptrdiff_t)unk08] = otherEntity;
-                ++object->count;
+                ((void**)object->data)[(ptrdiff_t)unk08] = otherEntity;
+                ++object->size;
             }
             ++index;
             offset += 8;

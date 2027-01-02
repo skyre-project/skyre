@@ -1,23 +1,16 @@
 // SoundMessageStack: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SoundMessageStack.h
 #include "types/SoundMessageStack.h"
+#include "types/BSGameSound.h"
 #include <windows.h>
 #include "mem_tag_scope_alloc_free.h"
 #include "types/Struct_140cd0040.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 namespace {
-// Struct_140cd50a0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cd50a0_unk00 {
-    unsigned char _pad_0[0x30];
-    void* unk30;  // 30
-};
-static_assert(sizeof(Struct_140cd50a0_unk00) == 0x38, "Struct_140cd50a0_unk00 layout");
-}
-namespace {
 // Struct_140cd50a0_pending: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd50a0_pending {
-    Struct_140cd50a0_unk00* message;  // 00  src: GUESS (medium)
+    BSGameSound* message;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd50a0_pending) == 0x8, "Struct_140cd50a0_pending layout");
 }
@@ -75,7 +68,7 @@ void SoundMessageStack::Push(void* pending__p) {
                 return;
             }
         } else {
-            pending->message->unk30 = self->top;
+            pending->message->soundMessageList.head = (BSSoundMessage *)self->top;
             void* entry = pending->message;  // src: GUESS (medium)
             ++*(unsigned*)self;
             self->top = entry;

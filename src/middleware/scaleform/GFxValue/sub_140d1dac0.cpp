@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d1dac0: per-slot table lookup/insert keyed by a2 with refcount inc/dec around it; returns low byte of the slot dword.
 #include "types/GASEnvironment.h"
+#include "types/GHashSetBase__TableType.h"
+#include "types/GASStringNode.h"
 #include <stdint.h>
 
 namespace {
@@ -18,15 +20,6 @@ struct Struct_140d1dac0_v12_2 {
     unsigned char firstValue[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1dac0_v12_2) == 0x28, "Struct_140d1dac0_v12_2 layout");
-}
-
-namespace {
-// Struct_140d1dac0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1dac0_v12 {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1dac0_v12) == 0x10, "Struct_140d1dac0_v12 layout");
 }
 
 namespace {
@@ -47,17 +40,6 @@ struct Struct_140d1dac0_v9 {
     unsigned char variables[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1dac0_v9) == 0x28, "Struct_140d1dac0_v9 layout");
-}
-
-namespace {
-// Struct_140d1dac0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d1dac0_v11 {
-    unsigned char _pad_0[0x8];
-    unsigned long long lowercaseNode;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x4];
-    unsigned int hashFlags;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1dac0_v11) == 0x18, "Struct_140d1dac0_v11 layout");
 }
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
@@ -96,16 +78,16 @@ extern "C" char sub_140d1dac0(GASEnvironment* object /* src: GUESS (low) */, uin
                 key[0] = (uint64_t)&heldFrame->variables;
                 key[1] = entryIndex;
             }
-            Struct_140d1dac0_v12* tableData;
-            if (key[0] && (tableData = (Struct_140d1dac0_v12*)*(char**)key[0]) != 0 &&
-                (long long)key[1] <= tableData->sizeMask) {
+            GHashSetBase__TableType* tableData;
+            if (key[0] && (tableData = (GHashSetBase__TableType*)*(char**)key[0]) != 0 &&
+                (long long)key[1] <= ((long long)tableData->SizeMask)) {
                 GASValue_assign((unsigned char*)&((Struct_140d1dac0_unk20_el*)(((Struct_140d1dac0_v12_2*)tableData)->firstValue))[key[1]],
                                 (unsigned char*)src);
             } else {
-                Struct_140d1dac0_v11* keyNode = (Struct_140d1dac0_v11*)*nameRef;
+                GASStringNode* keyNode = (GASStringNode*)*nameRef;
                 key[0] = (uint64_t)nameRef;
                 key[1] = src;
-                GHashSetBase_GHashNode_GASString_GASValue_add(&heldFrame->variables, &heldFrame->variables, key, keyNode->hashFlags);
+                GHashSetBase_GHashNode_GASString_GASValue_add(&heldFrame->variables, &heldFrame->variables, key, keyNode->HashFlags);
             }
             ret = heldFrame->refCount;
             if ((ret & 0x3ffffff) != 0) {

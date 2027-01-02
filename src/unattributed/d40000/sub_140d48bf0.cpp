@@ -14,15 +14,6 @@ static_assert(sizeof(Struct_140d48bf0_unk10) == 0x14, "Struct_140d48bf0_unk10 la
 }
 
 namespace {
-// Struct_140d48bf0_unk10_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d48bf0_unk10_2 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140d48bf0_unk10_2) == 0x28, "Struct_140d48bf0_unk10_2 layout");
-}
-
-namespace {
 struct Struct_140d48bf0_forward;
 }
 namespace {
@@ -52,7 +43,7 @@ namespace {
 // Struct_140d48bf0_forward: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d48bf0_forward {
     unsigned char _pad_0[0x10];
-    Struct_140d48bf0_unk10_2* stateBag;  // 10  src: GUESS (medium)
+    GFxStateBag* stateBag;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d48bf0_forward) == 0x18, "Struct_140d48bf0_forward layout");
 }

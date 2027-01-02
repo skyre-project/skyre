@@ -6,14 +6,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14033bb80_tlsBlock: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14033bb80_tlsBlock {
-    unsigned char _pad_0[0x600];
-    signed char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
-};
-}
-
 // Opaque_14033bb80_unusedArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14033bb80_unusedArg;
 
@@ -35,7 +27,7 @@ extern "C" char sub_14033bb80(TESObjectREFR* self /* src: GUESS (medium) */, TES
         // TLS slot lookup for the per-thread debug block
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
         char* tlsBlock = (char*)tls[g_tls_index];  // src: GUESS (medium) per-thread block
-        if (((Struct_14033bb80_tlsBlock*)tlsBlock)->systemOutput)
+        if (((ModuleTlsBlock*)tlsBlock)->systemOutput)
             ConsoleLog_PrintLine(g_pConsoleLog, str_InContainerF, *(double*)result);
     }
     return 1;

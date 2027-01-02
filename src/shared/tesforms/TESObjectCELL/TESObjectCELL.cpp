@@ -4,6 +4,8 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSMultiBoundNode.h"
+#include "types/NavMeshArray.h"
+#include "types/BSHandleRefObject.h"
 #include "types/ahkpWorld.h"
 #include "types/hkMemoryAllocator.h"
 #include "ref_release.h"
@@ -50,15 +52,6 @@
 #include "array_element.h"
 
 namespace {
-// Struct_1402b7f10_refBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402b7f10_refBlock {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRef[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402b7f10_refBlock) == 0x28, "Struct_1402b7f10_refBlock layout");
-}
-
-namespace {
 // Struct_1401b5930_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401b5930_e {
     unsigned char _pad_0[0x20];
@@ -66,15 +59,6 @@ struct Struct_1401b5930_e {
     char* rigidBody;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401b5930_e) == 0x30, "Struct_1401b5930_e layout");
-}
-
-namespace {
-// Struct_1402b79e0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402b79e0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1402b79e0_unk20) == 0x10, "Struct_1402b79e0_unk20 layout");
 }
 
 namespace {
@@ -132,24 +116,11 @@ static_assert(sizeof(Struct_1402b79e0_ref) == 0x30, "Struct_1402b79e0_ref layout
 }
 struct TESDataHandler;
 
-// Opaque_1402b7f10_runtimeBlock: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402b7f10_runtimeBlock;
-
 // Opaque_1402b7bc0_pending: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402b7bc0_pending;
 
 // Opaque_1402da3d0_baseObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402da3d0_baseObj;
-
-namespace {
-// Struct_1402b79e0_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402b79e0_heldRef {
-    unsigned char _pad_0[0x20];
-    Struct_1402b79e0_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char handleRefCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402b79e0_heldRef) == 0x30, "Struct_1402b79e0_heldRef layout");
-}
 
 extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL* cell);  // 1402be360
 extern "C" void TESObjectCELL_CullNonMarkerNodeMarkers(TESObjectCELL* cell, unsigned char flag);  // 1402c72b0
@@ -450,23 +421,6 @@ struct NullableRefGuard {
 };
 
 }
-namespace {
-// Struct_1401b5740_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401b5740_root {
-    unsigned char _pad_0[0xF4];
-    unsigned char nodeFlags[0x4];  // F4  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401b5740_root) == 0xF8, "Struct_1401b5740_root layout");
-}
-namespace {
-// Struct_1401b5740_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401b5740_entry {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x38];
-    void* baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401b5740_entry) == 0x48, "Struct_1401b5740_entry layout");
-}
 // type filter token
 namespace {
 struct Slot {
@@ -612,12 +566,12 @@ void TESObjectCELL::UpdateReferences() {
                     char* children = *(char**)&this->loadedData->animatedRefs;  // src: GUESS (medium)
                     Struct_1402b79e0_ref* ref = 0;  // src: GUESS (medium)
                     BSPointerHandleManagerInterface_GetSmartPointer(ARRAY_ELEMENT(unsigned, children, index), (char**)&ref);
-                    Struct_1402b79e0_heldRef* heldRef = (Struct_1402b79e0_heldRef*)ref;  // src: GUESS (medium)
+                    TESObjectREFR* heldRef = (TESObjectREFR*)ref;  // src: GUESS (medium)
                     if (ref) {
-                        Struct_1402b79e0_heldRef* refArg = (Struct_1402b79e0_heldRef*)ref;  // src: GUESS (medium)
+                        TESObjectREFR* refArg = (TESObjectREFR*)ref;  // src: GUESS (medium)
                         _InterlockedIncrement((volatile long*)&ref->handleRefCount);
-                        heldRef = (Struct_1402b79e0_heldRef*)ref;
-                        refArg = (Struct_1402b79e0_heldRef*)ref;
+                        heldRef = (TESObjectREFR*)ref;
+                        refArg = (TESObjectREFR*)ref;
                         this->UpdateHandleListRef(appTime, (void**)&refArg);
                         ++index;
                     } else {
@@ -630,8 +584,8 @@ void TESObjectCELL::UpdateReferences() {
                         --count;
                     }
                     if (heldRef) {
-                        if (((_InterlockedExchangeAdd((volatile long*)&heldRef->handleRefCount, -1) - 1) & 0x3FF) == 0)
-                            ((NiRefObject*)&heldRef->handleRefObject)->DeleteThis();
+                        if (((_InterlockedExchangeAdd((volatile long*)&heldRef->_refCount, -1) - 1) & 0x3FF) == 0)
+                            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*heldRef))->DeleteThis();
                     }
                 } while (index < count);
             }
@@ -771,7 +725,7 @@ void* TESObjectCELL::ReleaseMembers() {
             ((PolymorphicObject*)runtimeObj)->DeletingDtor(1);
             this->cellLand = nullptr;
         }
-        Opaque_1402b7f10_runtimeBlock* runtimeBlock = (Opaque_1402b7f10_runtimeBlock*)*(void**)&(*(clib::BSTScatterTable*)&this->navMeshes).pad00;  // src: GUESS (medium)
+        NavMeshArray* runtimeBlock = (NavMeshArray*)*(void**)&(*(clib::BSTScatterTable*)&this->navMeshes).pad00;  // src: GUESS (medium)
         if (runtimeBlock) {
             NavMeshArray_Clear(runtimeBlock);
             BSTArray_NiPointer_NavMesh_dtor(runtimeBlock);
@@ -816,9 +770,9 @@ void* TESObjectCELL::ReleaseMembers() {
     releaseArray((char*)&this->autoWater.data, (char*)&this->autoWater.size);
     BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(&this->objectList);
 
-    Struct_1402b7f10_refBlock* refBlock = (Struct_1402b7f10_refBlock*)(*(clib::BSTArray<TESObjectREFR*>*)&this->firstReference).data;  // src: GUESS (medium)
+    TESObjectREFR* refBlock = (TESObjectREFR*)(*(clib::BSTArray<TESObjectREFR*>*)&this->firstReference).data;  // src: GUESS (medium)
     if (refBlock) {
-        NiRefObject* refObj = (NiRefObject*)&refBlock->handleRef;  // src: GUESS (medium)
+        NiRefObject* refObj = (NiRefObject*)&static_cast<BSHandleRefObject&>(*refBlock);  // src: GUESS (medium)
         long newCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) - 1;  // src: GUESS (medium)
         if ((newCount & 0x3ff) == 0)
             refObj->DeleteThis();
@@ -1127,17 +1081,17 @@ void TESObjectCELL::SetBoundMarkersHidden(char setFlag /* src: GUESS (medium) */
         while (cursor < slotsEnd && cursor->link == 0) ++cursor;  // skip empty entries
     }
     while (cursor != slotsEnd) {
-        Struct_1401b5740_entry* entry = (Struct_1401b5740_entry*)cursor->obj;  // src: GUESS (medium) (object in slot)
+        TESObjectREFR* entry = (TESObjectREFR*)cursor->obj;  // src: GUESS (medium) (object in slot)
         if (entry != 0) {
             // vtbl slot 0x380/8: get 3D root of the object
-            Struct_1401b5740_root* root = (Struct_1401b5740_root*)((char* (*)(char*))((void**)entry->unk00)[0x380 / 8])((char*)entry);  // src: GUESS (low) (3D root node)
-            if (root != 0 && entry->baseObject == typeFilter) {
+            NiAVObject* root = (NiAVObject*)((char* (*)(char*))((void**)(*(void **)entry))[0x380 / 8])((char*)entry);  // src: GUESS (low) (3D root node)
+            if (root != 0 && (void *)entry->data.objectReference == typeFilter) {
                 // re-query the root after the type check, as the original does
-                root = (Struct_1401b5740_root*)((char* (*)(char*))((void**)entry->unk00)[0x380 / 8])((char*)entry);
+                root = (NiAVObject*)((char* (*)(char*))((void**)(*(void **)entry))[0x380 / 8])((char*)entry);
                 if (setFlag == 0)
-                    *(uint*)&root->nodeFlags &= 0xfffffffe;  // clear bit 0
+                    *(uint*)&root->flags &= 0xfffffffe;  // clear bit 0
                 else
-                    *(uint*)&root->nodeFlags |= 1;  // set bit 0
+                    *(uint*)&root->flags |= 1;  // set bit 0
             }
         }
         do {

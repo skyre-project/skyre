@@ -6,6 +6,10 @@
 // reference is stored at builder +0x108).
 #include <math.h>
 #include "types/Actor.h"
+#include "types/TESObjectREFR.h"
+#include "types/NiPoint3.h"
+#include "engine_views.h"
+#include "types/BSHandleRefObject.h"
 #include "types/NiRefObject.h"
 #include "polymorphic_object.h"
 #include <intrin.h>
@@ -23,51 +27,12 @@ static_assert(sizeof(Struct_1404ffd40_arr_2) == 0x18, "Struct_1404ffd40_arr_2 la
 }
 
 namespace {
-// Struct_1404ffd40_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404ffd40_target_2 {
-    unsigned char _pad_0[0x20];
-    unsigned char refObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404ffd40_target_2) == 0x28, "Struct_1404ffd40_target_2 layout");
-}
-
-namespace {
-// Struct_1404ffd40_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404ffd40_h {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404ffd40_h) == 0x10, "Struct_1404ffd40_h layout");
-}
-
-namespace {
 // Struct_1404ffd40_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ffd40_arr {
     unsigned char _pad_0[0x8];
     unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ffd40_arr) == 0xC, "Struct_1404ffd40_arr layout");
-}
-
-namespace {
-// Struct_1404ffd40_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404ffd40_DAT_14331c458 {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404ffd40_DAT_14331c458) == 0xC, "Struct_1404ffd40_DAT_14331c458 layout");
-}
-
-namespace {
-// Struct_1404ffd40_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404ffd40_target {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-    unsigned char _pad_1B[0x35];
-    float angle;  // 50  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404ffd40_target) == 0x54, "Struct_1404ffd40_target layout");
 }
 
 // Opaque_1404ffd40_bref: an object the code only passes on; src: SHAPE (class not known)
@@ -188,13 +153,13 @@ extern "C" bool sub_1404ffd40(Struct_1404ffd40_path* self, Struct_1404ffd40_path
         BSPathingLocation_assign(b + 0x58, b + 0x10);
         b[0x83] = keep;
     }
-    Struct_1404ffd40_target* target = nullptr;  // src: GUESS (medium)
+    TESObjectREFR* target = nullptr;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&self->unk00->unk100, (char**)&target);
     int formType = 0x56;  // src: GUESS (medium)
     float radius = self->unk00->unkC0;  // src: GUESS (medium)
-    float angle = ((Struct_1404ffd40_DAT_14331c458*)NiPoint3_ZERO)->z;  // src: GUESS (medium)
+    float angle = ((NiPoint3*)NiPoint3_ZERO)->z;  // src: GUESS (medium)
     if (target) {
-        angle = target->angle;
+        angle = target->data.angle.z;
         Actor* actor = (Actor*)(target->formType == 0x3e ? (char*)target : nullptr);  // src: GUESS (medium)
         if (actor) {
             if ((actor->actorState1.lifeState & 0x1c0000u) == 0xc0000u) formType = 0x59;
@@ -268,7 +233,7 @@ extern "C" bool sub_1404ffd40(Struct_1404ffd40_path* self, Struct_1404ffd40_path
     }
     BSTArrayBase_dtor_e0ca0(&pts.size);
     if (target) {
-        Struct_1404ffd40_h* h = (Struct_1404ffd40_h*)((Struct_1404ffd40_target_2*)target)->refObject;  // src: GUESS (medium)
+        CountedObject* h = (CountedObject*)&static_cast<BSHandleRefObject&>(*(target));  // src: GUESS (medium)
         long old = _InterlockedExchangeAdd((volatile long*)&h->refCount, -1);  // src: GUESS (medium)
         if (((old - 1) & 0x3ff) == 0) ((ReleaseFn)(*(const NiRefObject_vtbl**)((char*)h))->DeleteThis)((char*)h);
     }

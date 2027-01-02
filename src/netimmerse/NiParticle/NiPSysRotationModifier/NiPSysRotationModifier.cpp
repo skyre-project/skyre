@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiParticlesData.h"
+#include "types/NiPoint3.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiParticleSystem.h"
 #include "ni_stream_binary.h"
@@ -31,15 +32,6 @@ struct Struct_NiPSysData_particleInfo_el {
     unsigned char _pad_0[0x14];
     float unk14;                        // 14
     unsigned char _pad_18[0x8];         // 18
-};
-}
-
-namespace {
-// Struct_140fb8d60_dirBuf: the fields this code uses; src: SHAPE (6 accesses, class not known)
-struct Struct_140fb8d60_dirBuf {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
 };
 }
 
@@ -234,14 +226,14 @@ void NiPSysRotationModifier::Initialize(void** buffers /* src: GUESS (low) */, u
             float sinVal = sqrtf(t);  // src: GUESS (medium)
             int tableIdx = (int)((float)rand() * kFloat_0p01562548) & 0x1ff;  // src: GUESS (medium)
             float scaledCos = g_UpdateBranchAnimations_Impl_data[tableIdx] * sinVal;  // src: GUESS (medium)
-            *(float*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->x = sinVal * g_TESObjectLIGH_Update_data[tableIdx];
-            *(float*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->z = cosVal;
-            *(float*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->y = scaledCos;
+            *(float*)&((NiPoint3*)(&((unsigned int*)dirBuf)[elemOffset]))->x = sinVal * g_TESObjectLIGH_Update_data[tableIdx];
+            *(float*)&((NiPoint3*)(&((unsigned int*)dirBuf)[elemOffset]))->z = cosVal;
+            *(float*)&((NiPoint3*)(&((unsigned int*)dirBuf)[elemOffset]))->y = scaledCos;
         } else {
             // fixed direction: copy the three stored dwords
-            *(int*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->x = *(int*)&this->initialAxis.x;
-            *(int*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->y = *(int*)&this->initialAxis.y;
-            *(int*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->z = *(int*)&this->initialAxis.z;
+            *(int*)&((NiPoint3*)(&((unsigned int*)dirBuf)[elemOffset]))->x = *(int*)&this->initialAxis.x;
+            *(int*)&((NiPoint3*)(&((unsigned int*)dirBuf)[elemOffset]))->y = *(int*)&this->initialAxis.y;
+            *(int*)&((NiPoint3*)(&((unsigned int*)dirBuf)[elemOffset]))->z = *(int*)&this->initialAxis.z;
         }
     }
     if (((Struct_140fb8d60_buffers*)buffers)->rotationAngles) {

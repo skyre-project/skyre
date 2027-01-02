@@ -1,6 +1,7 @@
 // name: GFxDrawText::ProcessImageTags  // src: EXE ('img://')
 // GFxDrawText::ProcessImageTags (sub_141182f20)
 #include "types/GMemoryHeap.h"
+#include "engine_views.h"
 #include "types/GFxMovieDefImpl.h"
 #include "types/Struct_140e4b740.h"
 #include "types/Struct_140cfea00.h"
@@ -65,16 +66,6 @@ static_assert(sizeof(Struct_141182f20_elem) == 0x18, "Struct_141182f20_elem layo
 }
 
 namespace {
-// Struct_141182f20_imgInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141182f20_imgInfo {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141182f20_imgInfo) == 0x10, "Struct_141182f20_imgInfo layout");
-}
-
-namespace {
 // Struct_141182f20_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141182f20_entries {
     unsigned long long items;           // 00  src: GUESS (medium)
@@ -90,7 +81,7 @@ struct Struct_141182f20_allocRes {
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
-    Struct_141182f20_imgInfo* imageInfo;    // 18  src: GUESS (medium)
+    CountedObject* imageInfo;    // 18  src: GUESS (medium)
     unsigned char resourceKey[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
@@ -208,7 +199,7 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
                         goto log_unable;
                     }
 
-                    Struct_141182f20_imgInfo* imgInfo = (Struct_141182f20_imgInfo*)(*(char* (**)(RefObj*, const char*))(*(char**)imgLoader + 8))(imgLoader, url);
+                    CountedObject* imgInfo = (CountedObject*)(*(char* (**)(RefObj*, const char*))(*(char**)imgLoader + 8))(imgLoader, url);
                     void* heap = (taskState->unk20);
                     Struct_141182f20_allocRes* allocRes = (Struct_141182f20_allocRes*)(*(char* (**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x38, 0);
                     imgRes = (Struct_141182f20_imgRes*)allocRes;
@@ -221,7 +212,7 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
                         GFxResourceKey_ctor_06980((char*)&allocRes->resourceKey);
                         if (imgInfo)
                             ++imgInfo->refCount;
-                        Struct_141182f20_imgInfo* oldInfo = allocRes->imageInfo;
+                        CountedObject* oldInfo = allocRes->imageInfo;
                         if (oldInfo)
                             GRefCountNTSImpl_Release(oldInfo);
                         allocRes->imageInfo = imgInfo;

@@ -1,6 +1,7 @@
 // QueuedItem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/QueuedItem.h
 #include "types/QueuedItem.h"
+#include "types/TESModelDB__TESQueuedHandles.h"
 #include "types/TESModel.h"
 #include "types/TESBoundObject.h"
 #include "types/TESObjectARMA.h"
@@ -26,15 +27,6 @@ struct Struct_140734400_baseForm {
     unsigned char _pad_21C[0x4];
 };
 static_assert(sizeof(Struct_140734400_baseForm) == 0x220, "Struct_140734400_baseForm layout");
-}
-namespace {
-// Struct_140734400_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140734400_handle {
-    unsigned char _pad_0[0x88];
-    void* unk88;                        // 88
-    void* unk90;                        // 90
-};
-static_assert(sizeof(Struct_140734400_handle) == 0x98, "Struct_140734400_handle layout");
 }
 namespace {
 // Struct_140734400_owner_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140734400_owner::unk08; class not known)
@@ -163,7 +155,7 @@ char QueuedItem::QueueFiles(Actor* actor /* src: GUESS (medium) */) {
                     keyLoop[0] = rec.b;
                     keyLoop[1] = 3;
                     keyLoop[2] = 0x1010000;
-                    Struct_140734400_handle* handle = (Struct_140734400_handle*)*BSAutoQueuedResourceCollection_arrow_52160(&coll);  // src: GUESS (low)
+                    TESModelDB__TESQueuedHandles* handle = (TESModelDB__TESQueuedHandles*)*BSAutoQueuedResourceCollection_arrow_52160(&coll);  // src: GUESS (low)
                     int slot = Actor_GetSex(actor);  // src: GUESS (low)
                     TESModel* slotHandle = entry->GetBipedTESModel(slot);  // src: GUESS (low)
                     TESModelDB_TESQueuedHandles_AddRequest((long long)handle, slotHandle, keyLoop);

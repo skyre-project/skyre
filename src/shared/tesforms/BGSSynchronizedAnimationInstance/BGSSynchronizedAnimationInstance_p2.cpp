@@ -23,15 +23,6 @@ struct TESObjectREFR;
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14054d0f0_v7: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14054d0f0_v7 {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14054d0f0_v7) == 0x1B, "Struct_14054d0f0_v7 layout");
-}
-
-namespace {
 // Struct_14054d0f0_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054d0f0_DAT_1431a5720 {
     unsigned char _pad_0[0x80];
@@ -599,7 +590,7 @@ char BGSSynchronizedAnimationInstance::AddCharacter(unsigned* handle /* src: GUE
     bool rejected = false;
     if (reference) {
         long long actor = 0;
-        if (((Struct_14054d0f0_v7*)reference)->formType == 0x3E) actor = reference;
+        if (((TESForm*)reference)->formType == 0x3E) actor = reference;
         if (actor && (Actor_ShouldBeRagdolled(actor) || Actor_IsKnockedDown(actor) ||
                    (actor == TESObjectREFR_pPlayerRefr && ((Struct_14054d0f0_DAT_1431a5720*)VATS_pInstance)->unk80 != 0.0f)))
             rejected = true;

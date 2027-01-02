@@ -10,30 +10,6 @@
 #include <intrin.h>
 
 namespace {
-// Struct_140bab130_unk10: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_140bab130_unk10 {
-    unsigned char _pad_0[0x1C0];
-    unsigned char unk1C0[0x70];         // 1C0
-    unsigned char unk230[0x10];         // 230
-    unsigned char unk240[0x8];          // 240
-};
-}
-
-namespace {
-// Struct_140b7d3b0_v20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b7d3b0_v20 {
-    unsigned char _pad_0[0x1C0];
-    unsigned char centerOfMass[0x6C];         // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    float invMass;                       // 22C  src: GUESS (medium)
-    unsigned char linearVelocity[0x10];         // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char angularVelocity[0x58];         // 240  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned short listenerCount;              // 298  src: GUESS (medium)
-    unsigned char _pad_29A[0x2];
-};
-static_assert(sizeof(Struct_140b7d3b0_v20) == 0x29C, "Struct_140b7d3b0_v20 layout");
-}
-
-namespace {
 // Struct_140b7d3b0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7d3b0_a4 {
     unsigned char _pad_0[0x89];
@@ -106,14 +82,14 @@ extern "C" unsigned int sub_140b7d3b0(
     cpOut[1] = contactFrame[1];
 
     hkpEntity* entity = (hkpEntity*)(uint8_t*)self->setContactPointProperties((char*)contactPointId, (char*)collidableB, 0x2710, (char*)cpi);
-    Struct_140b7d3b0_v20* otherEntity = (Struct_140b7d3b0_v20*)((uintptr_t)((uint8_t*)entity) ^ (uintptr_t)self->constraint.entities[0] ^ (uintptr_t)self->constraint.entities[1]);
+    hkpEntity* otherEntity = (hkpEntity*)((uintptr_t)((uint8_t*)entity) ^ (uintptr_t)self->constraint.entities[0] ^ (uintptr_t)self->constraint.entities[1]);
 
-    __m128 angularVelocity = *(__m128*)&((Struct_140bab130_unk10*)entity)->unk240[0];
+    __m128 angularVelocity = *(__m128*)&((unsigned char*)&entity->motion.angularVelocity)[0];
     __m128 contactPosition = *contactFrame;
     __m128 shuffled = _mm_shuffle_ps(angularVelocity, angularVelocity, 0xD2);
-    __m128 velocityShuffled = _mm_sub_ps(contactPosition, *(__m128*)&((Struct_140bab130_unk10*)entity)->unk1C0[0]);
-    __m128 otherLeverArm = _mm_sub_ps(contactPosition, *(__m128*)otherEntity->centerOfMass);
-    __m128 otherAngularVelocity = *(__m128*)otherEntity->angularVelocity;
+    __m128 velocityShuffled = _mm_sub_ps(contactPosition, *(__m128*)&((unsigned char*)&entity->motion.motionState.sweptTransform.centerOfMass1)[0]);
+    __m128 otherLeverArm = _mm_sub_ps(contactPosition, *(__m128*)&otherEntity->motion.motionState.sweptTransform.centerOfMass1);
+    __m128 otherAngularVelocity = *(__m128*)&otherEntity->motion.angularVelocity;
     __m128 v1_shuf = _mm_shuffle_ps(angularVelocity, angularVelocity, 0xC9);
 
     ContactEvent ev;
@@ -133,10 +109,10 @@ extern "C" unsigned int sub_140b7d3b0(
     ev.f50 = (uint8_t*)processCollisionOutput;
     ev.f3c = 0;
 
-    product = _mm_add_ps(product, *(__m128*)&((Struct_140bab130_unk10*)entity)->unk230[0]);
+    product = _mm_add_ps(product, *(__m128*)&((unsigned char*)&entity->motion.linearVelocity)[0]);
     v4_b = _mm_sub_ps(v4_b, v1_b);
     ev.f58 = result;
-    v4_b = _mm_add_ps(v4_b, *(__m128*)otherEntity->linearVelocity);
+    v4_b = _mm_add_ps(v4_b, *(__m128*)&otherEntity->motion.linearVelocity);
     product = _mm_sub_ps(product, v4_b);
     product = _mm_mul_ps(product, contactFrame[1]);
 
@@ -161,7 +137,7 @@ extern "C" unsigned int sub_140b7d3b0(
     if (entity->contactListeners.size != 0) {
         hkpEntityCallbackUtil_fireContactPointAddedInternal((uint8_t*)entity, &ev);
     }
-    if (*(uint16_t*)&otherEntity->listenerCount != 0) {
+    if (*(uint16_t*)&otherEntity->contactListeners.size != 0) {
         hkpEntityCallbackUtil_fireContactPointAddedInternal(otherEntity, &ev);
     }
 
@@ -174,12 +150,12 @@ extern "C" unsigned int sub_140b7d3b0(
     if (!contactProperties->unk89 ||
         (float)cpi->restitution * 0.0078125f != 0.0f ||
         entity->contactListeners.size > 0 ||
-        *(uint16_t*)&otherEntity->listenerCount > 0) {
+        *(uint16_t*)&otherEntity->contactListeners.size > 0) {
         hkpConstraintOwner* obj = (hkpConstraintOwner*)processCollisionOutput->constraintOwner;
         obj->addCallbackRequest((hkpConstraintInstance*)self->contactConstraintData.constraint, 1);
     } else {
         float m0 = entity->motion.inertiaAndMassInv.w;
-        float m1 = otherEntity->invMass;
+        float m1 = otherEntity->motion.inertiaAndMassInv.w;
         cpi->impulse = ((1.0f / ((m1 + m0) + 1.0e-10f)) * -0.2f) * projectedVelocity;
         cpi->unk04 = 0;
         cpi->distance = contactFrame[1].m128_u32[3];

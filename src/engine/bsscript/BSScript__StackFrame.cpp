@@ -2,6 +2,7 @@
 // Layout: types/BSScript__StackFrame.h
 #include "mem_context.h"
 #include "types/BSScript__StackFrame.h"
+#include "engine_views.h"
 #include "types/BSScript__Stack.h"
 #include "types/ScriptStackFrameData.h"
 #include <intrin.h>
@@ -30,14 +31,6 @@
 #include "types/BSScript__ObjectTypeInfo.h"
 #include "global_names.h"  // global names
 #include "singletons.h"
-
-namespace {
-// Struct_14149ca70_newRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14149ca70_newRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_14149ca70_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -224,8 +217,6 @@ struct Struct_14149d500_resumeFlag {
 };
 static_assert(sizeof(Struct_14149d500_resumeFlag) == 0x8, "Struct_14149d500_resumeFlag layout");
 }
-// Opaque_14149d500_log: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14149d500_log;
 // Opaque_14149d500_zero: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14149d500_zero;
 namespace {
@@ -406,7 +397,7 @@ bool BSScript__StackFrame::InitFrame(Struct_14149ca70* apFunc /* name src: FO4_P
     unsigned long long oldRef = (unsigned long long)self->owningFunction;  // src: GUESS (medium)
     if (newRef != oldRef) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)&((Struct_14149ca70_newRef*)newRef)->refCount[0]);
+            _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)newRef)->refCount)[0]);
         *(unsigned long long*)&self->owningFunction = newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&((BSScript__Internal__AutoPropGetFunction*)oldRef)->_refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
@@ -946,7 +937,7 @@ after_type:
         UnlinkedFunc ufn;
         if (readBytesOk) {
             const char* sgName = g_strSavegame;
-            Opaque_14149d500_log* log = (Opaque_14149d500_log*)logger->GetErrorLogger();
+            BSScript__ErrorLogger* log = (BSScript__ErrorLogger*)logger->GetErrorLogger();
             unsigned short ver2 = ((unsigned short (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)loader)->GetSaveGameVersion)(loader);
             if (BSScript_UnlinkedTypes_Function_ReadFromStorage((char*)&ufn, strtab, reader, firstByte, secondByte, ver2 < 2, 0, sgName, log)) {
                 funcNameOk = true;

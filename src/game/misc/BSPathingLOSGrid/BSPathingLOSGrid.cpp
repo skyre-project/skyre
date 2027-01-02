@@ -1,6 +1,7 @@
 // BSPathingLOSGrid: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathingLOSGrid.h
 #include "types/BSPathingStreamRead.h"
+#include "engine_views.h"
 #include "types/_nested.h"
 #include "types/BSNavmeshInfoMap.h"
 #include "polymorphic_object.h"
@@ -161,15 +162,6 @@ struct Ref {
         }
     }
 };
-}
-namespace {
-// Struct_141201910_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141201910_obj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141201910_obj) == 0x10, "Struct_141201910_obj layout");
 }
 // BSScrapArray: the size block is at +0x18 (sub_1411e71f0 reads and grows it there; it was at +0x14)
 struct ScrapArray {
@@ -587,7 +579,7 @@ unsigned char BSPathingLOSGrid::SetLocationSeen(Struct_141201910* ref /* src: GU
         }
         BSTArrayBase_dtor_e0ca0(&arr.n);
     }
-    Struct_141201910_obj* obj = (Struct_141201910_obj*)resolved;  // src: GUESS (medium) refcounted object behind the handle
+    CountedObject* obj = (CountedObject*)resolved;  // src: GUESS (medium) refcounted object behind the handle
     if (resolved && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1) {
         ((PolymorphicObject*)obj)->DeletingDtor(1);
     }

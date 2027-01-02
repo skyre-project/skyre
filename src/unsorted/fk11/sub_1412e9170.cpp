@@ -1,6 +1,7 @@
 // name: ProcessFormRequest  // src: GUESS (confidence: low) (looks up a form by key, builds a 0x23040-byte request object, and queues it to a global context; the)
 // sub_1412e9170: initializes or dispatches a request object depending on state and key lookup
 #include "types/Callback.h"
+#include "types/bnet__GlobalContext.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -18,15 +19,6 @@ struct Opaque_1412e9170_a3;
 
 // Opaque_1412e9170_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1412e9170_mem;
-
-namespace {
-// Struct_1412e9170_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412e9170_ctx {
-    unsigned char _pad_0[0x1A70];
-    void* network;  // 1A70  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1412e9170_ctx) == 0x1A78, "Struct_1412e9170_ctx layout");
-}
 
 namespace {
 struct RefBlock {
@@ -114,7 +106,7 @@ extern "C" char* sub_1412e9170(char* operation /* src: GUESS (low) */, unsigned 
             volatile long long pad[2];
             pad[0] = 0;
             pad[1] = 0;
-            Struct_1412e9170_ctx* ctx = (Struct_1412e9170_ctx*)bnet_GetGlobalContext();
+            bnet__GlobalContext* ctx = (bnet__GlobalContext*)bnet_GetGlobalContext();
             bnet_Network_StartRequest(ctx->network, operation, &taskHolder);
         }
     }

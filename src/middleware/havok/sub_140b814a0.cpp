@@ -2,18 +2,10 @@
 // sub_140b814a0: sorts the new collisions lo..hi (inclusive) by the unique ids of the two bodies of their contact
 // manager, then by the order they were added in, so that callbacks come in the same order every run.
 #include "types/hkpEntity.h"
+#include "types/hkpEndOfStepCallbackUtil__NewCollision.h"
 #include "types/hkpSimpleConstraintContactMgr.h"
 
 namespace {
-struct Struct_140b814a0_collision {
-    hkpSimpleConstraintContactMgr* mgr;  // 00
-    void* listener;                      // 08
-    int source;                          // 10
-    unsigned char _pad_14[0x4];
-    int sequenceNumber;  // 18  // src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140b814a0_collision) == 0x20, "Struct_140b814a0_collision layout");
 
 struct Struct_140b814a0_less {  // an empty object
     unsigned char unused;
@@ -28,12 +20,12 @@ __forceinline bool Less(unsigned long long keyA, int sequenceA, unsigned long lo
 }
 }
 
-extern "C" void sub_140b814a0(Struct_140b814a0_collision* items /* src: GUESS (high) */, int lo /* src: GUESS (high) */, int hi /* src: GUESS (high) */,
+extern "C" void sub_140b814a0(hkpEndOfStepCallbackUtil__NewCollision* items /* src: GUESS (high) */, int lo /* src: GUESS (high) */, int hi /* src: GUESS (high) */,
                               Struct_140b814a0_less less /* src: GUESS (medium) */) {
     do {
         int i = lo;
         int j = hi;
-        const Struct_140b814a0_collision pivot = items[(lo + hi) >> 1];
+        const hkpEndOfStepCallbackUtil__NewCollision pivot = items[(lo + hi) >> 1];
         do {
             const unsigned long long pivotKey = BodyKey(pivot.mgr);
             while (Less(BodyKey(items[i].mgr), items[i].sequenceNumber, pivotKey, pivot.sequenceNumber))
@@ -43,7 +35,7 @@ extern "C" void sub_140b814a0(Struct_140b814a0_collision* items /* src: GUESS (h
             if (j < i)
                 break;
             if (j != i) {
-                const Struct_140b814a0_collision swapped = items[j];
+                const hkpEndOfStepCallbackUtil__NewCollision swapped = items[j];
                 items[j] = items[i];
                 items[i] = swapped;
             }

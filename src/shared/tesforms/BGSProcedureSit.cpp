@@ -29,14 +29,6 @@ struct Struct_VATS_target {
 }
 
 namespace {
-// Struct_140485e60_smartPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140485e60_smartPtr {
-    unsigned char _pad_0[0x28];
-    unsigned char handleRefCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140486000_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140486000_arContext {
     unsigned char _pad_0[0x10];
@@ -326,7 +318,7 @@ char BGSProcedureSit::InitActorLocation(void** ownerPair /* src: GUESS (low) */,
                     }
                     if (heldRef) {
                         // Release the held smart pointer the same way.
-                        int old2 = _InterlockedExchangeAdd((volatile long*)&((Struct_140485e60_smartPtr*)heldRef)->handleRefCount[0], -1);  // src: GUESS (high)
+                        int old2 = _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((TESObjectREFR*)heldRef)->_refCount)[0], -1);  // src: GUESS (high)
                         if (((old2 - 1) & 0x3FF) == 0)
                             status = ((long long (*)(long long))(*(const NiRefObject_vtbl**)((long long)&heldRef->handleRefObject))->DeleteThis)((long long)&heldRef->handleRefObject);
                     }

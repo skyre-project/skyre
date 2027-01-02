@@ -8,6 +8,7 @@
 // Returns a1.
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/BGSDynamicPersistenceManager.h"
 
 namespace {
 // Struct_141329fa0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -16,15 +17,6 @@ struct Struct_141329fa0_p {
     unsigned long long userKey;  // 4B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141329fa0_p) == 0x4C0, "Struct_141329fa0_p layout");
-}
-
-namespace {
-// Struct_141329fa0_ctrl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141329fa0_ctrl {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141329fa0_ctrl) == 0x10, "Struct_141329fa0_ctrl layout");
 }
 
 namespace {
@@ -45,7 +37,7 @@ static_assert(sizeof(Struct_141329fa0_a3) == 0x38, "Struct_141329fa0_a3 layout")
 namespace {
 struct SP {
     void* obj;
-    Struct_141329fa0_ctrl* ctrl;
+    BGSDynamicPersistenceManager* ctrl;
 };
 struct FnPair {
     void* p;
@@ -119,7 +111,7 @@ extern "C" void* sub_141329fa0(void* out /* src: GUESS (medium) */, unsigned lon
     bnet_UserRegistry_Find(&sp, key);
     SP spCopy = {0, 0};
     if (sp.ctrl)
-        _InterlockedIncrement((volatile long*)(sp.ctrl)->unk08);
+        _InterlockedIncrement((volatile long*)&(sp.ctrl)->taskArray.capacity);
     spCopy = sp;
     if (!std_shared_ptr_ReleaseAndTest(&spCopy)) {
         bnet_MakeErrorResult_0003000000000000_db5d0(out, &cb);
@@ -178,7 +170,7 @@ extern "C" void* sub_141329fa0(void* out /* src: GUESS (medium) */, unsigned lon
     char* mem = (char*)((void* (*)(unsigned long long))g_bnet_ModDetails_dtor_pItem)(0x23040);
     SP spArg = {0, 0};
     if (sp.ctrl)
-        _InterlockedIncrement((volatile long*)(sp.ctrl)->unk08);
+        _InterlockedIncrement((volatile long*)&(sp.ctrl)->taskArray.capacity);
     spArg = sp;
     FnPair task;
     task.p = bnet_UgcModsStatsRequest_ctor(mem, (void**)&spArg, req3, (void**)&cb);

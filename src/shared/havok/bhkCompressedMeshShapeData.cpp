@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiBinaryStream.h"
+#include "types/hkpCompressedMeshShape__BigTriangle.h"
 #include "types/_nested.h"
 #include "types/hkMemoryAllocator.h"
 #include "stored_function.h"
@@ -181,18 +182,6 @@ static_assert(sizeof(Struct_1410a6150_e) == 0x58, "Struct_1410a6150_e layout");
 }
 
 namespace {
-// Struct_1410a6150_data_3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410a6150_data_3 {
-    unsigned char _pad_0[0x2];
-    unsigned char unk02[0x2];           // 02  src: SHAPE (embedded object: address only)
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char weldingInfo[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410a6150_data_3) == 0x10, "Struct_1410a6150_data_3 layout");
-}
-
-namespace {
 // Struct_1410a6150_data_4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a6150_data_4 {
     unsigned char _pad_0[0x10];
@@ -227,18 +216,6 @@ struct Struct_1410a7210_data {
     unsigned char rotation[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a7210_data) == 0x18, "Struct_1410a7210_data layout");
-}
-
-namespace {
-// Struct_1410a7210_data_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410a7210_data_2 {
-    unsigned char _pad_0[0x10];
-    unsigned char vertices[0x20];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x2];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk42[0x6];           // 42  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1410a7210_data_2) == 0x48, "Struct_1410a7210_data_2 layout");
 }
 
 namespace {
@@ -666,10 +643,10 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
         long long off = (long long)i << 4;
         char* base = (char*)this->bigTriangles.data;
         NiStreamLoadBinary(*stream, (unsigned short*)(base + off), 1);
-        NiStreamLoadBinary(*stream, (unsigned short*)((char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->unk02 + off), 1);
-        NiStreamLoadBinary(*stream, (unsigned short*)((char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->unk04 + off), 1);
-        NiStreamLoadBinary(*stream, (unsigned int*)((char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->unk08 + off), 1);
-        NiStreamLoadBinary(*stream, (unsigned short*)((char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->weldingInfo + off), 1);
+        NiStreamLoadBinary(*stream, (unsigned short*)((char*)&((hkpCompressedMeshShape__BigTriangle*)this->bigTriangles.data)->b + off), 1);
+        NiStreamLoadBinary(*stream, (unsigned short*)((char*)&((hkpCompressedMeshShape__BigTriangle*)this->bigTriangles.data)->c + off), 1);
+        NiStreamLoadBinary(*stream, (unsigned int*)((char*)&((hkpCompressedMeshShape__BigTriangle*)this->bigTriangles.data)->material + off), 1);
+        NiStreamLoadBinary(*stream, (unsigned short*)((char*)&((hkpCompressedMeshShape__BigTriangle*)this->bigTriangles.data)->weldingInfo + off), 1);
     }
 
     int chunkCount = 0;  // src: GUESS (medium) count of chunks
@@ -806,10 +783,10 @@ void bhkCompressedMeshShapeData::SaveBinary(NiStream* stream /* src: GUESS (high
     for (int k = 0; k < this->bigTriangles.size; ++k) {  // src: GUESS (low)
         intptr_t off = 0x10LL * k;  // src: GUESS (low)
         NiStreamSaveBinary(*stream, *(const unsigned short*)((char*)this->bigTriangles.data + off));
-        NiStreamSaveBinary(*stream, *(const unsigned short*)((char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->unk02 + off));
-        NiStreamSaveBinary(*stream, *(const unsigned short*)((char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->unk04 + off));
-        NiStreamSaveBinary(*stream, *(const unsigned*)((char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->unk08 + off));
-        NiStreamSaveBinary(*stream, *(const unsigned short*)((char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->weldingInfo + off));
+        NiStreamSaveBinary(*stream, *(const unsigned short*)((char*)&((hkpCompressedMeshShape__BigTriangle*)this->bigTriangles.data)->b + off));
+        NiStreamSaveBinary(*stream, *(const unsigned short*)((char*)&((hkpCompressedMeshShape__BigTriangle*)this->bigTriangles.data)->c + off));
+        NiStreamSaveBinary(*stream, *(const unsigned*)((char*)&((hkpCompressedMeshShape__BigTriangle*)this->bigTriangles.data)->material + off));
+        NiStreamSaveBinary(*stream, *(const unsigned short*)((char*)&((hkpCompressedMeshShape__BigTriangle*)this->bigTriangles.data)->weldingInfo + off));
     }
 
     int countD8 = this->chunks.size;  // src: GUESS (low)
@@ -831,9 +808,9 @@ void bhkCompressedMeshShapeData::SaveBinary(NiStream* stream /* src: GUESS (high
     for (int n = 0; n < this->convexPieces.size; ++n) {  // src: GUESS (low)
         intptr_t off = 0x50LL * n;  // src: GUESS (low)
         NiStreamSaveBinary(*stream, *(const NiStreamBlock<0x10>*)((char*)this->convexPieces.data + off));
-        NiStreamSaveBinary(*stream, *(const unsigned short*)((char*)((Struct_1410a7210_data_2*)this->convexPieces.data)->unk40 + off));
-        NiStreamSaveBinary(*stream, *(const unsigned short*)((char*)((Struct_1410a7210_data_2*)this->convexPieces.data)->unk42 + off));
-        WriteCountedShortArray(stream, (char*)((Struct_1410a7210_data_2*)this->convexPieces.data)->vertices + off);
+        NiStreamSaveBinary(*stream, *(const unsigned short*)((char*)&((hkpCompressedMeshShape__ConvexPiece*)this->convexPieces.data)->reference + off));
+        NiStreamSaveBinary(*stream, *(const unsigned short*)((char*)&((hkpCompressedMeshShape__ConvexPiece*)this->convexPieces.data)->transformIndex + off));
+        WriteCountedShortArray(stream, (char*)&((hkpCompressedMeshShape__ConvexPiece*)this->convexPieces.data)->vertices + off);
 
         char* baseE0 = (char*)this->convexPieces.data;  // src: GUESS (low)
         int subCount = *(int*)(baseE0 + off + 0x28);  // src: GUESS (low)
@@ -842,7 +819,7 @@ void bhkCompressedMeshShapeData::SaveBinary(NiStream* stream /* src: GUESS (high
             NiStreamSaveBinary(*stream, (const unsigned char*)*(const void**)(baseE0 + off + 0x20), subCount);
         }
 
-        WriteCountedShortArray(stream, (char*)((Struct_1410a7210_data_2*)this->convexPieces.data)->unk30 + off);
+        WriteCountedShortArray(stream, (char*)&((hkpCompressedMeshShape__ConvexPiece*)this->convexPieces.data)->faceOffsets + off);
     }
 }
 

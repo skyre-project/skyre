@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412b9850: builds and dispatches bnet::Mods::Telemetry::SendContentUsedEvent async request
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -21,15 +22,6 @@ struct Struct_1412b9850_a1 {
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_1412b9850_a1) == 0x50, "Struct_1412b9850_a1 layout");
-}
-
-namespace {
-// Struct_1412b9850_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412b9850_a2 {
-    unsigned char _pad_0[0x38];
-    unsigned long long impl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412b9850_a2) == 0x40, "Struct_1412b9850_a2 layout");
 }
 
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
@@ -105,7 +97,7 @@ struct ContentUsedFrame {
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" long long sub_1412b9850(Struct_1412b9850_a1* self /* src: GUESS (medium) */, Struct_1412b9850_a2* object /* src: GUESS (low) */) {
+extern "C" long long sub_1412b9850(Struct_1412b9850_a1* self /* src: GUESS (medium) */, std__function* object /* src: GUESS (low) */) {
     long long res_id = -1;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(g_pBSPlatform_BSBethesdaPlatform)) {
         ContentUsedFrame f;
@@ -224,11 +216,11 @@ extern "C" long long sub_1412b9850(Struct_1412b9850_a1* self /* src: GUESS (medi
                 *v18 = (uint64_t)vtbl_141ad47d8;
                 uint64_t* requestFunction = v18 + 9;
                 requestFunction[7] = 0;
-                uint64_t unk38 = object->impl;
+                uint64_t unk38 = (unsigned long long)object->impl;
                 if (unk38) {
                     if (unk38 == (uint64_t)object) {
                         requestFunction[7] = (*(uint64_t (**)(uint64_t, uint64_t*))(*(uint64_t*)unk38 + 8))(unk38, requestFunction);
-                        uint64_t copiedFunction = object->impl;
+                        uint64_t copiedFunction = (unsigned long long)object->impl;
                         if (copiedFunction) {
                             (*(void (**)(uint64_t, bool))(*(uint64_t*)copiedFunction + 0x20))(copiedFunction, copiedFunction != (uint64_t)object);
                             object->impl = 0;
@@ -267,7 +259,7 @@ extern "C" long long sub_1412b9850(Struct_1412b9850_a1* self /* src: GUESS (medi
         }
     }
 
-    uint64_t releasedFunction = object->impl;
+    uint64_t releasedFunction = (unsigned long long)object->impl;
     if (releasedFunction) {
         (*(void (**)(uint64_t, bool))(*(uint64_t*)releasedFunction + 0x20))(releasedFunction, releasedFunction != (uint64_t)object);
         object->impl = 0;

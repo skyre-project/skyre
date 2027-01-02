@@ -11,14 +11,6 @@
 #include <intrin.h>
 #include "skd_ints.h"
 
-namespace {
-// Struct_140ee14a0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ee14a0_c {
-    void* unk00;                        // 00
-};
-static_assert(sizeof(Struct_140ee14a0_c) == 0x8, "Struct_140ee14a0_c layout");
-}
-
 // Opaque_140ee2d60_rhsRtti: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ee2d60_rhsRtti;
 
@@ -90,9 +82,9 @@ void NiNode::CopyMembers(NiNode* dst /* src: GUESS (medium) clone target */, NiC
     unsigned i = 0;  // src: GUESS (medium) child index loop counter
     if (this->children.freeIdx) {
         do {
-            Struct_140ee14a0_c* c = (Struct_140ee14a0_c*)((void**)this->children.data)[(size_t)i];  // src: GUESS (medium) child pointer at index i
+            NiObject* c = (NiObject*)((void**)this->children.data)[(size_t)i];  // src: GUESS (medium) child pointer at index i
             if (c) {
-                NiAVObject* cl = (NiAVObject*)((NiObject*)c)->CreateClone((void*)ctx);  // src: GUESS (medium) cloned child
+                NiAVObject* cl = (NiAVObject*)c->CreateClone((void*)ctx);  // src: GUESS (medium) cloned child
                 // vfunc 0x1E0 == NiNode_vtbl slot 0x3C (SetAt2)
                 (*(const NiNode_vtbl**)(dst))->SetAt2(dst, i, cl);
                 cl->parentIndex = i;

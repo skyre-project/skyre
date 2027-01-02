@@ -1,6 +1,7 @@
 // name: QuestTargetMenu::GetTrackedRefValue  // src: GUESS (confidence: low) (iterates a list, matches items in an array, resolves refs, writes a GFxValue number result)
 // Reconstruct sub_1409a2e20: resolves array element handles and sets GFxValue double result
 #include "types/BGSQuestObjective.h"
+#include "types/_nested.h"
 #include "types/GFxValue.h"
 #include "types/NiRefObject.h"
 #include "types/TESQuest.h"
@@ -9,17 +10,6 @@
 #include "types/PlayerCharacter.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1409a2e20_arrObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409a2e20_arrObj {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int arrCount;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1409a2e20_arrObj) == 0x18, "Struct_1409a2e20_arrObj layout");
-}
 
 namespace {
 // Struct_1409a2e20_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -74,16 +64,16 @@ extern "C" void sub_1409a2e20(BGSQuestObjective* listObj /* src: GUESS (medium) 
     do {
         TESQuestTarget* itemPtr = (TESQuestTarget*)(((char**)listObj->targets)[i]);  // src: GUESS (medium) current list entry
         int status = 1;  // src: GUESS (medium) 1 = not resolved yet
-        Struct_1409a2e20_arrObj* arrObj = (Struct_1409a2e20_arrObj*)ctx->arrObj;  // src: GUESS (medium) array searched for item
+        clib::BSTArray<void>* arrObj = (clib::BSTArray<void>*)ctx->arrObj;  // src: GUESS (medium) array searched for item
         unsigned int foundIdx = 0xFFFFFFFF;  // src: GUESS (medium) index of item in array, -1 if absent
-        unsigned int arrCount = arrObj->arrCount;  // src: GUESS (medium) array length
+        unsigned int arrCount = arrObj->size;  // src: GUESS (medium) array length
         unsigned int idx = 0;  // src: GUESS (high) search index
         if (arrCount) {
             do {
                 if (foundIdx != 0xFFFFFFFF)
                     break;
                 foundIdx = idx;
-                if (((char**)arrObj->entries)[idx] != (char*)itemPtr)
+                if (((char**)arrObj->data)[idx] != (char*)itemPtr)
                     foundIdx = 0xFFFFFFFF;
                 ++idx;
             } while (idx < arrCount);

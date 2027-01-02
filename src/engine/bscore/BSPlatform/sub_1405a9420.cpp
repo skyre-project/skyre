@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "global_names.h"  // global names
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_1405a9420_string: BSString-shaped text buffer (data pointer, length/capacity dword); src: SHAPE (unk<offset>)
@@ -36,18 +37,11 @@ struct Struct_1405a9420_eventData {
 static_assert(offsetof(Struct_1405a9420_eventData, text) == 0x08, "text");
 static_assert(offsetof(Struct_1405a9420_eventData, code) == 0x18, "code");
 
-// Struct_1405a9420_refCount: std::shared_ptr control block; src: SHAPE (unk<offset>)
-struct Struct_1405a9420_refCount {
-    void** vtbl;                        // 00
-    volatile long uses;                 // 08
-    volatile long weaks;                // 0C
-};
-static_assert(sizeof(Struct_1405a9420_refCount) == 0x10, "Struct_1405a9420_refCount layout");
 
 // Struct_1405a9420_sharedEvent: std::shared_ptr passed by value (callee releases it); src: SHAPE
 struct Struct_1405a9420_sharedEvent {
     Struct_1405a9420_eventData* object;  // 00
-    Struct_1405a9420_refCount* ctrl;     // 08
+    std__Ref_count_base* ctrl;     // 08
 };
 static_assert(sizeof(Struct_1405a9420_sharedEvent) == 0x10, "Struct_1405a9420_sharedEvent layout");
 
@@ -137,11 +131,11 @@ extern "C" bool sub_1405a9420(Struct_1405a9420_sharedEvent* event /* src: GUESS 
     FreeBlockAndNull(&text);
     BSPlatform_ContentId_dtor(&content);
 
-    Struct_1405a9420_refCount* ctrl = event->ctrl;
-    if (ctrl && _InterlockedExchangeAdd(&ctrl->uses, -1) == 1) {
-        ((void (*)(Struct_1405a9420_refCount*))ctrl->vtbl[0])(ctrl);
-        if (_InterlockedExchangeAdd(&ctrl->weaks, -1) == 1)
-            ((void (*)(Struct_1405a9420_refCount*))ctrl->vtbl[1])(ctrl);
+    std__Ref_count_base* ctrl = event->ctrl;
+    if (ctrl && _InterlockedExchangeAdd((long*)&ctrl->useCount, -1) == 1) {
+        ((void (*)(std__Ref_count_base*))((void **)ctrl->vtbl)[0])(ctrl);
+        if (_InterlockedExchangeAdd((long*)&ctrl->weakCount, -1) == 1)
+            ((void (*)(std__Ref_count_base*))((void **)ctrl->vtbl)[1])(ctrl);
     }
     return succeeded;
 }

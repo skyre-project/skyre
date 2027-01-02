@@ -8,15 +8,6 @@
 #include "types/GString__DataDesc.h"
 
 namespace {
-// Struct_140d982a0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d982a0_a2 {
-    unsigned char _pad_0[0x48];
-    unsigned char stream[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d982a0_a2) == 0x50, "Struct_140d982a0_a2 layout");
-}
-
-namespace {
 // Struct_140d982a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxEditTextCharacterDef at the same offsets
 struct Struct_140d982a0_a1 {
@@ -99,7 +90,7 @@ __forceinline void SetBit(unsigned short* w, unsigned short mask, bool on) {
 extern "C" void sub_140d982a0(Struct_140d982a0_a1* self, GFxLoadProcess* object /* src: GUESS (low) */) {
     char* unk3E8 = (char*)object->pAltStream;
     if (!unk3E8)
-        unk3E8 = (char*)((Struct_140d982a0_a2*)object)->stream;
+        unk3E8 = (char*)&object->ProcessInfo;
     unsigned short* flags = &self->Flags;
     GFxStream_ReadRect(unk3E8, &self->rectLeft);
     GFxLogBase_LogParse_634c0(unk3E8, "  TextRect = { l: %f, t: %f, r: %f, b: %f }\n", (double)self->rectLeft, (double)self->rectTop,

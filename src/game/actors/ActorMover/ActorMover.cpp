@@ -1,6 +1,8 @@
 // ActorMover: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorMover.h
 #include "types/MovementControllerAI.h"
+#include "engine_views.h"
+#include "types/PathingRequestFly.h"
 #include "types/MovementControllerNPC.h"
 #include "types/BSPathingLocation.h"
 #include "types/MovementMessage.h"
@@ -79,30 +81,12 @@ struct Struct_ReleaseRef_a0 {
 }
 
 namespace {
-// Struct_140790790_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140790790_p {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_14078fca0_Holder_x: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14078fca0_Holder_x {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
 };
 static_assert(sizeof(Struct_14078fca0_Holder_x) == 0x10, "Struct_14078fca0_Holder_x layout");
-}
-
-namespace {
-// Struct_14078fd60_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14078fd60_node {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0xF8];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int targetHandle;                         // 100  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14078fd60_node) == 0x104, "Struct_14078fd60_node layout");
 }
 
 namespace {
@@ -115,14 +99,6 @@ struct Struct_140792260_matchObj {
 static_assert(sizeof(Struct_140792260_matchObj) == 0x18, "Struct_140792260_matchObj layout");
 }
 
-namespace {
-// Struct_140792450_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140792450_ref {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140792450_ref) == 0xC, "Struct_140792450_ref layout");
-}
 struct Pathing;
 struct Opaque_140790400_moveParams;
 
@@ -313,14 +289,6 @@ struct RefGuard_140792570 {
 }
 struct Actor;
 namespace {
-// Struct_140790a90_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140790a90_refObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140790a90_refObj) == 0xC, "Struct_140790a90_refObj layout");
-}
-namespace {
 // Struct_140790a90_flagField: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140790a90_flagField {
     int hasTarget;  // 00  src: GUESS (medium)
@@ -338,33 +306,6 @@ struct RefRelease {
     }
 };
 }
-namespace {
-// Struct_1407918b0_releasedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407918b0_releasedObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1407918b0_releasedObj) == 0x10, "Struct_1407918b0_releasedObj layout");
-}
-namespace {
-// Struct_1407919f0_childIface: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407919f0_childIface {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407919f0_childIface) == 0xC, "Struct_1407919f0_childIface layout");
-}
-namespace {
-// Struct_1407919f0_idRefObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407919f0_idRefObject {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1407919f0_idRefObject) == 0x10, "Struct_1407919f0_idRefObject layout");
-}
-
 // sub_14078fca0  name: ActorMover::SetGoal  // src: LE_MAP (?SetGoal@ActorMover@@QAE_NABV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14078fca0 -- get (addref'd) interface via vcall 3(&IID), forward `a` to its vcall 1
 unsigned char ActorMover::SetGoal(void* a) {
@@ -388,16 +329,16 @@ char ActorMover::SetGoal(long long recordA /* src: GUESS (low) */, TESObjectCELL
     SKD_FN(14078fd60);
     SP slot;
     long long rawNode;  // src: GUESS (medium) raw block from sub_140cde250
-    Struct_14078fd60_node* node = 0;  // src: GUESS (medium) ref-counted effect node
+    PathingRequestFly* node = 0;  // src: GUESS (medium) ref-counted effect node
     unsigned flagBits = this->actor->actorState1.lifeState & 0x1C0000;  // src: GUESS (medium)
     if (!flagBits || flagBits == 0x140000) {
         rawNode = (long long)MemoryManager::Instance().Allocate(0x100, 0, 0);
         if (rawNode)
-            node = (Struct_14078fd60_node*)PathingRequest_ctor_e3260(rawNode);
+            node = (PathingRequestFly*)PathingRequest_ctor_e3260(rawNode);
         if ((long long)node != slot.p) {
             long long prevNode = slot.p;  // src: GUESS (medium) old held node
             if (node)
-                _InterlockedIncrement((volatile long*)&node->refCount);
+                _InterlockedIncrement((volatile long*)&node->_refCount);
             slot.p = (long long)node;
             SP rel;
             rel.p = prevNode;
@@ -405,15 +346,15 @@ char ActorMover::SetGoal(long long recordA /* src: GUESS (low) */, TESObjectCELL
     } else {
         rawNode = (long long)MemoryManager::Instance().Allocate(0x128, 0, 0);
         if (rawNode)
-            node = (Struct_14078fd60_node*)PathingRequestFly_ctor_f5230(rawNode);
+            node = (PathingRequestFly*)PathingRequestFly_ctor_f5230(rawNode);
         SP tmp;
         tmp.p = (long long)node;
         if (node)
-            _InterlockedIncrement((volatile long*)&node->refCount);
-        node->targetHandle = *TESObjectREFR_GetHandle_f60c0((long long)this->actor, &rawNode);
+            _InterlockedIncrement((volatile long*)&node->_refCount);
+        node->refHandle = *TESObjectREFR_GetHandle_f60c0((long long)this->actor, &rawNode);
         long long prevNode = slot.p;  // src: GUESS (medium) old held node
         if (node)
-            _InterlockedIncrement((volatile long*)&node->refCount);
+            _InterlockedIncrement((volatile long*)&node->_refCount);
         slot.p = (long long)node;
         SP rel;
         rel.p = prevNode;
@@ -629,7 +570,7 @@ bool ActorMover::GetNextTeleportDoorOnLoadedPath(unsigned* outValue /* src: GUES
 // sub_140792450  name: Actor_CallWithRefHeld  // src: GUESS (confidence: low) (takes a refcounted handle, AddRefs it, calls a callee with it, then releases via guard)
 unsigned char ActorMover::sub_140792450(void** handle /* src: GUESS (medium) */) {
     SKD_FN(140792450);
-    Struct_140792450_ref* ref = (Struct_140792450_ref*)*handle;  // src: GUESS (medium) refcounted object
+    CountedObject* ref = (CountedObject*)*handle;  // src: GUESS (medium) refcounted object
     if (ref)
         _InterlockedIncrement((volatile long*)&ref->refCount);
     // Holds a reference for the duration of the call; released by the guard.
@@ -658,7 +599,7 @@ void ActorMover::ClearPath() {
     Ref held;  // src: GUESS (low)
     held.p = *((char** (*)(void*))Actor_QMovementControllerNPC)(this->actor);
     if (held.p) {
-        _InterlockedIncrement((volatile long*)&((Struct_140790790_p*)held.p)->refCount[0]);
+        _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)held.p)->refCount)[0]);
         IMovementSetGoal* queried = (IMovementSetGoal*)((IMovementControllerRegisterInterface*)held.p)->GetInterface_3((void*)IMovementSetGoal_TypeString);  // src: GUESS (low)
         if (queried) queried->ClearGoal();
     }
@@ -730,7 +671,7 @@ unsigned char ActorMover::Actor_CallWithRefCountedCopy(void** srcPtr /* src: GUE
 bool ActorMover::HasLookAtTarget() {
     SKD_FN(140790a90);
     bool hasFlag = false;  // src: GUESS (medium)
-    Struct_140790a90_refObj* refObj = (Struct_140790a90_refObj*)*(char**)((char* (*)(Actor* a))Actor_QMovementControllerNPC)(this->actor);  // src: GUESS (medium)
+    CountedObject* refObj = (CountedObject*)*(char**)((char* (*)(Actor* a))Actor_QMovementControllerNPC)(this->actor);  // src: GUESS (medium)
     if (refObj)
         _InterlockedIncrement((volatile long*)&refObj->refCount);
     RefRelease releaser = {(char*)refObj};  // src: GUESS (medium)
@@ -774,7 +715,7 @@ bool ActorMover::IsRequestComplete(s64* queryKey /* src: GUESS (medium) */, bool
             }
             // drop the reference returned by the query; free it when this was the last one
             if (queryResult) {
-                Struct_1407918b0_releasedObj* releasedObj = (Struct_1407918b0_releasedObj*)queryResult;  // src: GUESS (low)
+                CountedObject* releasedObj = (CountedObject*)queryResult;  // src: GUESS (low)
                 if (!_InterlockedDecrement((volatile long*)&releasedObj->refCount))
                     ((PolymorphicObject*)releasedObj)->DeletingDtor(1);
                 cachedRef = heldRef;
@@ -795,11 +736,11 @@ bool ActorMover::IsRequestCompleteResend(s64* expectedId /* src: GUESS (low) */,
     ActorMover* self /* src: GUESS (low) */ = this;
     bool matchResult = 1;  // src: GUESS (medium)
     bool outFlagLocal = 1;  // src: GUESS (medium)
-    Struct_1407919f0_childIface* childIface = (Struct_1407919f0_childIface*)*(char**)((char* (*)(Actor* a))Actor_QMovementControllerNPC)((Actor*)self->actor);  // src: GUESS (medium)
+    CountedObject* childIface = (CountedObject*)*(char**)((char* (*)(Actor* a))Actor_QMovementControllerNPC)((Actor*)self->actor);  // src: GUESS (medium)
     char* heldChildIface = (char*)childIface;  // src: GUESS (medium)
     if (childIface) {
         _InterlockedIncrement((volatile long*)&childIface->refCount);
-        childIface = (Struct_1407919f0_childIface*)heldChildIface;
+        childIface = (CountedObject*)heldChildIface;
     }
     if (childIface) {
         char* resolvedIface = (*(char* (**)(char*, void*))(*(char**)childIface + 0x18))((char*)childIface, IMovementQueryPathingState_TypeString);  // src: GUESS (medium)
@@ -817,11 +758,11 @@ bool ActorMover::IsRequestCompleteResend(s64* expectedId /* src: GUESS (low) */,
                 if (fallbackIface)
                     ((void (*)(char*, long long*))(*(const IMovementSetGoal_vtbl**)fallbackIface)->SetGoal)(fallbackIface, expectedId);  // class: GUESS (confidence: medium) (read, not recorded)
             }
-            Struct_1407919f0_idRefObject* idRefObject = (Struct_1407919f0_idRefObject*)resolvedId;  // src: GUESS (low)
+            CountedObject* idRefObject = (CountedObject*)resolvedId;  // src: GUESS (low)
             if (resolvedId) {
                 if (_InterlockedExchangeAdd((volatile long*)&idRefObject->refCount, -1) == 1)
                     ((PolymorphicObject*)((char*)idRefObject))->DeletingDtor(1);
-                childIface = (Struct_1407919f0_childIface*)heldChildIface;
+                childIface = (CountedObject*)heldChildIface;
             }
         }
     }

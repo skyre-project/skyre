@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSInputDevice.cpp.
 #include "types/BSInputDevice.h"
 #include "hash_map.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
@@ -40,8 +41,6 @@ struct Struct_140d6f320_nameSlot {
 static_assert(sizeof(Struct_140d6f320_nameSlot) == 0x18, "Struct_140d6f320_nameSlot layout");
 }
 
-// Opaque_140d6f320_entryObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d6f320_entryObj;
 struct BSStringPool__Entry;
 extern "C" void EmptyFunction_10e80(void*, void*);  // 140210e80
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -71,7 +70,7 @@ void BSInputDevice::ClearButtonMaps() {
             do {
                 --count;
                 if (*(void**)slot) {
-                    Opaque_140d6f320_entryObj* entryObj = (Opaque_140d6f320_entryObj*)((Struct_140d6f320_slot*)slot)[-1].buttonMapping;  // src: GUESS (medium)
+                    clib::BSFixedString* entryObj = (clib::BSFixedString*)((Struct_140d6f320_slot*)slot)[-1].buttonMapping;  // src: GUESS (medium)
                     if (entryObj) {
                         BSFixedString_Release(entryObj);
                         operator_delete_sized(entryObj, 0x10);

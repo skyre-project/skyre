@@ -3,18 +3,10 @@
 // resolved object matches the query record a2 (same cell id at +0xa8, same owner at +0xc0, and squared distance from the
 // query position below (radius*scale)^2*k); on the first hit set a2[8] = 1 and stop.
 #include "types/Struct_1407ed000.h"
+#include "types/_nested.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1407ef110_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407ef110_self {
-    unsigned char _pad_0[0x4];
-    unsigned char lock[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407ef110_self) == 0x8, "Struct_1407ef110_self layout");
-}
 
 namespace {
 // Struct_1407ef110_ob: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -93,7 +85,7 @@ struct Ref {
 };
 }
 extern "C" void sub_1407ef110(Struct_1407ed000* self, Struct_1407ef110_query* query /* src: GUESS (medium) */) {
-    LockGuard lk((char*)((Struct_1407ef110_self*)self)->lock);
+    LockGuard lk((char*)&((clib::BSSpinLock*)self)->lockCount);
     unsigned count = self->handleCount;  // src: GUESS (medium)
     if (count) {
         unsigned* it = ((unsigned int*)self->handles);  // src: GUESS (medium)

@@ -2,16 +2,9 @@
 // Layout: types/BSPathingLocation.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSPathingLocation.cpp.
 #include "types/BSPathingLocation.h"
+#include "engine_views.h"
 #include "types/_nested.h"
 #include "field_vcall_array_lock_bit_helpers.h"
-namespace {
-// Struct_1411b83e0_newRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411b83e0_newRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411b83e0_newRef) == 0x10, "Struct_1411b83e0_newRef layout");
-}
 namespace {
 // Struct_1411b83e0_aspCell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b83e0_aspCell {
@@ -40,7 +33,7 @@ void BSPathingLocation::SetupData(unsigned* arLocation /* name src: FO4_PDB */, 
     void* oldRef = (*(void**)&((BSPathingLocation*)dstRecord)->pathingCell);  // src: GUESS (medium)
     if (newRef != oldRef) {
         // add-ref the new object before releasing the old one
-        if (newRef) _InterlockedIncrement((volatile long*)((Struct_1411b83e0_newRef*)newRef)->refCount);
+        if (newRef) _InterlockedIncrement((volatile long*)&((CountedObject*)newRef)->refCount);
         (*(void**)&((BSPathingLocation*)dstRecord)->pathingCell) = newRef;
         RelNi(oldRef);
     }

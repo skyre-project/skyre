@@ -1,6 +1,7 @@
 // name: GFxEditTextCharacter::PasteFromClipboard  // src: GUESS (confidence: medium) (ActionScript pasteFromClipboard: puts the clipboard over the selection or a given range)
 // sub_140d8b7e0: resolves a node chain, picks up to 3 sub-values via helpers, calls sub_140e53160 and flags the vtbl+0xa8 result with 0x400.
 #include "types/GASFnCall.h"
+#include "types/GFxMovieRoot.h"
 #include "types/GASEnvironment.h"
 #include "types/GFxTextEditorKit.h"
 #include "types/GFxTextDocView.h"
@@ -13,15 +14,6 @@ struct Struct_140d8b7e0_unk118 {
     char* unk180;  // 180
 };
 static_assert(sizeof(Struct_140d8b7e0_unk118) == 0x188, "Struct_140d8b7e0_unk118 layout");
-}
-
-namespace {
-// Struct_140d8b7e0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d8b7e0_r {
-    unsigned char _pad_0[0x25E0];
-    unsigned int flags;  // 25E0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d8b7e0_r) == 0x25E4, "Struct_140d8b7e0_r layout");
 }
 
 namespace {
@@ -79,9 +71,9 @@ extern "C" void sub_140d8b7e0(GASFnCall* fnCall /* src: GUESS (medium) */) {
                 ebp = ((unsigned long long (*)(char*, long long))GASValue_ToUInt32)(t, (long long)fnCall->Env);
             }
             GFxTextEditorKit_PasteFromClipboard(rsi, r15, ebp, r14 != 0);
-            Struct_140d8b7e0_r* r = (Struct_140d8b7e0_r*)(*(char* (**)(char*))(*(char**)rdi + 0xa8))((char*)rdi);
+            GFxMovieRoot* r = (GFxMovieRoot*)(*(char* (**)(char*))(*(char**)rdi + 0xa8))((char*)rdi);
             if (r)
-                r->flags |= 0x400u;
+                r->Flags |= 0x400u;
         }
     }
 }

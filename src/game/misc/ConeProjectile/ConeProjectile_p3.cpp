@@ -3,6 +3,7 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with ConeProjectile.cpp.
 #include <math.h>
 #include "types/hkpShapeContainer.h"
+#include "types/TESForm.h"
 #include "types/ProjectileImpactRecord.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/NiRefObject.h"
@@ -46,15 +47,6 @@ struct Struct_1407e2e50_DAT_1420a9df8 {
     float settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e2e50_DAT_1420a9df8) == 0xC, "Struct_1407e2e50_DAT_1420a9df8 layout");
-}
-
-namespace {
-// Struct_1407e2e50_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407e2e50_p {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407e2e50_p) == 0x1B, "Struct_1407e2e50_p layout");
 }
 
 namespace {
@@ -207,7 +199,7 @@ void ConeProjectile::CheckEnvironment(float delta /* src: GUESS (high) */) {
     unsigned handle = this->shooter;  // src: GUESS (high) shooter
     ActorRef shooter;  // src: GUESS (high)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &shooter.p);
-    Actor* actor = (Actor*)(shooter.p && ((Struct_1407e2e50_p*)shooter.p)->formType == 0x3e ? shooter.p : nullptr);  // src: GUESS (high)
+    Actor* actor = (Actor*)(shooter.p && ((TESForm*)shooter.p)->formType == 0x3e ? shooter.p : nullptr);  // src: GUESS (high)
     unsigned group;  // src: GUESS (high) collision system group
     if (actor) {
         unsigned info[2];  // src: GUESS (low)

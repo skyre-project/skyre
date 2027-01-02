@@ -1,15 +1,7 @@
 // name: bnet::Callback::~Callback_141390980  // src: GUESS (confidence: high) (destroys the kept answer at +0x78 and releases the function at +8)
 // sub_141390980: run sub-object dtor at +0x78, optional callback at +0x10 on +0x8, clear +0x8, return callback result.
 #include <windows.h>
-
-namespace {
-// Struct_141390980_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141390980_a1_2 {
-    unsigned char _pad_0[0x10];
-    unsigned char deleter[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141390980_a1_2) == 0x18, "Struct_141390980_a1_2 layout");
-}
+#include "types/bnet__CallbackBase.h"
 
 namespace {
 // Struct_141390980_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -34,7 +26,7 @@ extern "C" void* sub_141390980(Struct_141390980_a1* self /* src: GUESS (medium) 
     {
         SubGuard g((char*)&self->response);
     }
-    fn = *(void* (**)(void*))((Struct_141390980_a1_2*)self)->deleter;
+    fn = *(void* (**)(void*))&((bnet__CallbackBase*)self)->deleter;
     void* result = 0;
     if (fn)
         result = fn(self->resource);

@@ -1,11 +1,10 @@
 // name: GHashNode<GFxResourceId, GFxResourcePtr<GFxImageResource>, GFixedSizeHash<GFxResourceId> >::operator=  // src: SCALEFORM_SDK (between matched neighbours of the same object 1.000, 1 matched callees agree; declared void GHashNode<GFxResourceId,GFxResourcePtr<GFxImageResource>,GFixedSizeHash<GFxResourceId> >::operator=(GHashNode<GFxResourceId,GFxResourcePtr<GFxImageResource>,GFixedSizeHash<GFxResourceId> >::NodeRef const &))
 // sub_140e18470: copy {u32 flag, void* ptr} from *(a2+8) into a1, releasing old ptrs when flags are zero; returns new ptr.
 #include "types/Struct_140e18470.h"
+#include "types/GFxResource.h"
 #include "types/Struct_140e17a90.h"
 // Opaque_140e18470_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e18470_result;
-// Opaque_140e18470_v5: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e18470_v5;
 // Opaque_140e18470_v4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e18470_v4;
 
@@ -34,7 +33,7 @@ extern "C" void* sub_140e18470(Struct_140e18470_b* dest /* src: GUESS (medium) *
             GFxResource_AddRef_077d0((void**)resource);
     }
     if (b->handleType == 0) {
-        Opaque_140e18470_v5* unk10 = (Opaque_140e18470_v5*)(b->resource);
+        GFxResource* unk10 = (GFxResource*)(b->resource);
         if (unk10)
             GFxResource_Release_07fb0((void**)unk10);
     }

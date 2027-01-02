@@ -2,6 +2,7 @@
 // Layout: types/bhkCartTether.h
 #include "mem_context.h"
 #include "types/bhkRigidBody.h"
+#include "types/BSTScatterTableEntry_64_64.h"
 #include "types/NiNode.h"
 #include "types/NiAVObject.h"
 #include "types/NiCloningProcess.h"
@@ -42,15 +43,6 @@ struct Struct_1403f7f80_u {
 static_assert(sizeof(Struct_1403f7f80_u) == 0x28, "Struct_1403f7f80_u layout");
 }
 
-namespace {
-// Struct_1403f7bf0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403f7bf0_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f7bf0_node) == 0x18, "Struct_1403f7bf0_node layout");
-}
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141864db8[];
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -236,14 +228,14 @@ inline bool FindClone1403f7bf0(NiCloningProcess* table, void* key, void*& result
     char* entries = (char*)table->cloneMap.entries;
     if (!entries)
         return false;
-    Struct_1403f7bf0_node* entry = (Struct_1403f7bf0_node*)(entries + (unsigned long long)((table->cloneMap.capacity - 1) & hash) * 0x18);
+    BSTScatterTableEntry_64_64* entry = (BSTScatterTableEntry_64_64*)(entries + (unsigned long long)((table->cloneMap.capacity - 1) & hash) * 0x18);
     if (entry->next) {
         do {
-            if (entry->unk00 == (unsigned long long)key) {
-                result = (void*)entry->unk08;
+            if (entry->key == (unsigned long long)key) {
+                result = (void*)entry->value;
                 return true;
             }
-            entry = (Struct_1403f7bf0_node*)entry->next;
+            entry = (BSTScatterTableEntry_64_64*)entry->next;
         } while ((void*)entry != (void*)table->cloneMap.sentinel);
     }
     return false;

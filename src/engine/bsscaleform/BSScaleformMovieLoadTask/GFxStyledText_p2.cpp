@@ -2,6 +2,8 @@
 // Layout: types/GFxStyledText.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with GFxStyledText.cpp.
 #include "types/GFxStyledText.h"
+#include "types/Scaleform__Render__Text__Paragraph.h"
+#include "engine_views.h"
 #include "types/GFxTextParagraphFormat.h"
 #include "types/GMemoryHeap.h"
 #include "types/Struct_140cfea00.h"
@@ -13,15 +15,6 @@
 #include <windows.h>
 #include <stddef.h>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140e3ea10_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e3ea10_p {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e3ea10_p) == 0xC, "Struct_140e3ea10_p layout");
-}
 
 namespace {
 // Struct_140e3ea10_HasUrl_fmt: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -134,17 +127,6 @@ struct Struct_140e3ea10_img {
     unsigned char _pad_65[0x3];
 };
 static_assert(sizeof(Struct_140e3ea10_img) == 0x68, "Struct_140e3ea10_img layout");
-}
-namespace {
-// Struct_140e3ea10_para: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e3ea10_para {
-    void* text;                        // 00  src: GUESS (medium)
-    unsigned long long length;           // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    GFxTextParagraphFormat* paragraphFormat;         // 18  src: GUESS (medium)
-    unsigned char formatRuns[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e3ea10_para) == 0x28, "Struct_140e3ea10_para layout");
 }
 typedef uint64_t u64;
 extern "C" char DAT_143275ae0[];
@@ -410,12 +392,12 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
         if (!list || idx < 0 || idx >= (long long)list->count)
             break;
         ++counter;
-        Struct_140e3ea10_para* para = (Struct_140e3ea10_para*)((char**)list->paragraphs)[idx];
+        Scaleform__Render__Text__Paragraph* para = (Scaleform__Render__Text__Paragraph*)((char**)list->paragraphs)[idx];
         if (counter == last) {
-            u64 len = para->length;
+            u64 len = para->unk08;
             if (len == 0)
                 goto next;
-            uint16_t* t = (uint16_t*)para->text;
+            uint16_t* t = (uint16_t*)para->unk00;
             u64 li = len - 1;
             uint16_t* p = (t && li < len) ? t + li : nullptr;
             if (*p == 0)
@@ -425,7 +407,7 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
         }
         {
             Put(sb, "<TEXTFORMAT");
-            GFxTextParagraphFormat* pf = para->paragraphFormat;
+            GFxTextParagraphFormat* pf = (GFxTextParagraphFormat *)para->paragraphFormat;
             if ((*(unsigned char*)&pf->PresentMask) & 4)
                 FmtLong(sb, " INDENT=\"{0}\"", (short)pf->Indent);
             if ((*(unsigned char*)&pf->PresentMask) & 2) {
@@ -489,7 +471,7 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
             it.pos = 0;
             int* cur = nullptr;
 
-            if ((u64)para->length != 0) {
+            if ((u64)para->unk08 != 0) {
                 do {
                     RunIt* r;
                     {
@@ -527,7 +509,7 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
                         if (fmt->presentMask & 0x200) {
                             char* p = (char*)fmt->imageDesc;
                             if (p) {
-                                ++((Struct_140e3ea10_p*)p)->refCount;
+                                ++((CountedObject*)p)->refCount;
                                 p = (char*)fmt->imageDesc;
                             }
                             img = (Struct_140e3ea10_img*)p;

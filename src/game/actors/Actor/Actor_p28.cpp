@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 28: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "types/IMovementSetWarp.h"
+#include "types/hkpCollidable.h"
 #include "types/hkpLinkedCollidable.h"
 #include "types/hkpWorldObject.h"
 #include "polymorphic_object.h"
@@ -194,24 +195,6 @@ struct Struct_1406be2f0_rb {
 static_assert(sizeof(Struct_1406be2f0_rb) == 0x28, "Struct_1406be2f0_rb layout");
 }
 namespace {
-// Struct_1406be2f0_rbx20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406be2f0_rbx20 {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-    unsigned char _pad_21[0x7];
-    unsigned char type;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406be2f0_rbx20) == 0x29, "Struct_1406be2f0_rbx20 layout");
-}
-namespace {
-// Struct_1406be2f0_v46: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406be2f0_v46 {
-    unsigned char _pad_0[0x430];
-    void* worldLock;  // 430  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406be2f0_v46) == 0x438, "Struct_1406be2f0_v46 layout");
-}
-namespace {
 struct Self;
 struct T {
     char data[48];
@@ -285,7 +268,7 @@ struct LockGuard {
     int flag;
     __forceinline LockGuard(char* base) : obj(nullptr), flag(1) {
         if (base) {
-            ahkpWorld* res = (ahkpWorld*)(char*)((bhkWorld*)base)->GetWorld2();  // class: GUESS (confidence: medium) (read, not recorded)
+            ahkpWorld* res = ((bhkWorld*)base)->GetWorld2();  // class: GUESS (confidence: medium) (read, not recorded)
             obj = (char*)res;
             if (res) {
                 char* lock = (char*)res->userData;
@@ -602,13 +585,13 @@ unsigned int Actor::SnapToNavmeshAndUpdateController(float* startPos /* src: GUE
                     }
                 }
 
-                Struct_1406be2f0_rbx20* rbx20 = (Struct_1406be2f0_rbx20*)&rb->collidable;  // src: GUESS (low) (rigid body sub-object)
-                if (rbx20->type == 1 && ((char*)rbx20 + rbx20->ownerOffset) != nullptr) {
+                hkpCollidable* rbx20 = (hkpCollidable*)&rb->collidable;  // src: GUESS (low) (rigid body sub-object)
+                if (rbx20->broadPhaseHandle.type == 1 && ((char*)rbx20 + rbx20->ownerOffset) != nullptr) {
                     bhkWorldObject* listenerBody = (bhkWorldObject*)((Struct_1406be2f0_ctrl*)ctrl)->rigidBody;  // src: GUESS (low) (controller sub-object)
                     ahkpCharacterRigidBody* bodyListener = (ahkpCharacterRigidBody*)listenerBody->referencedObject;  // src: GUESS (low) (sub-object child)
                     if (bodyListener && bodyListener->listener != nullptr) {
-                        Struct_1406be2f0_v46* worldRecord = (Struct_1406be2f0_v46*)listenerBody->GetWorld1();  // src: GUESS (low) (lock owner)
-                        char* navLock = worldRecord ? (char*)worldRecord->worldLock : nullptr;  // src: GUESS (low) (lock object)
+                        ahkpWorld* worldRecord = (ahkpWorld*)listenerBody->GetWorld1();  // src: GUESS (low) (lock owner)
+                        char* navLock = worldRecord ? (char*)worldRecord->userData : nullptr;  // src: GUESS (low) (lock object)
                         {
                             LockGuard lock(navLock);
                             if (bodyListener->listener != nullptr) {

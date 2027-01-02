@@ -2,6 +2,8 @@
 // Layout: types/Actor.h
 // Part 16: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "types/CombatState.h"
+#include "engine_views.h"
+#include "types/CombatGroup.h"
 #include "types/TESCameraState.h"
 #include "types/CombatSearchLocation.h"
 #include "types/RefrInteraction.h"
@@ -243,14 +245,6 @@ extern "C" const char* DAT_1420af548;
 extern "C" const char* DAT_1420af530;
 extern "C" float DAT_1420b75b0;
 extern "C" const char* DAT_1420af560;
-namespace {
-// Struct_140763170_task: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140763170_task {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140763170_task) == 0x10, "Struct_140763170_task layout");
-}
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void CombatController_ShutdownCombat(char* self);  // 140562710
 extern "C" void Actor_AttackAlarm_82e70(char* self, void* p, unsigned char flag);  // 140682e70
@@ -449,14 +443,6 @@ static_assert(sizeof(Struct_140852300_self) == 0x14, "Struct_140852300_self layo
 namespace {
 // Struct_140852300_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of CombatGroup at the same offsets
-struct Struct_140852300_child {
-    unsigned char _pad_0[0x20];
-    void* memberArray;  // 20
-    unsigned char _pad_28[0x8];
-    unsigned int recordCount;  // 30  src: GUESS (low)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_140852300_child) == 0x38, "Struct_140852300_child layout");
 }
 extern "C" bool CombatGroup_IsTarget_18c50(void*, void*);  // 140818c50
 namespace {
@@ -607,14 +593,6 @@ extern "C" float DAT_1420a1b10;
 extern "C" float DAT_1420a1b28;
 extern "C" float DAT_1420a1b40;
 extern "C" float DAT_1420a1b58;
-namespace {
-// Struct_140688470_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140688470_DAT_143230778 {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140688470_DAT_143230778) == 0xC0, "Struct_140688470_DAT_143230778 layout");
-}
 namespace {
 struct Obj1dd3b0;
 struct Obj_140688470;
@@ -1038,12 +1016,12 @@ void Actor::MountHorse() {
                                 }
                                 Actor_Dismount_5db50(g_pPlayer, 0x16);
                                 CombatController_ShutdownCombat((char *)((Actor*)mountGuard.p)->combatController);
-                                Struct_140763170_task* task = (Struct_140763170_task*)(new MountTask((void*)((Actor*)mountGuard.p)->combatController, (char*)actor, 3));  // src: GUESS (medium)
+                                CountedObject* task = (CountedObject*)(new MountTask((void*)((Actor*)mountGuard.p)->combatController, (char*)actor, 3));  // src: GUESS (medium)
                                 void* current = g_Actor_MountHorse_pNiRefObject;  // src: GUESS (medium)
                                 if (current != task) {
                                     NiRefObject* previous = (NiRefObject*)current;  // src: GUESS (medium)
                                     if (task) {
-                                        _InterlockedIncrement((volatile long*)task->refCount);
+                                        _InterlockedIncrement((volatile long*)&task->refCount);
                                     }
                                     current = task;
                                     g_Actor_MountHorse_pNiRefObject = task;
@@ -1272,13 +1250,13 @@ unsigned Actor::GetActorsTargeting(Actor* key /* src: GUESS (medium) */, void* o
     if (!key) return 0;
     for (unsigned i = 0; i < ((Struct_140852300_self*)self)->groupCount; ++i) {  // src: GUESS (medium)
         char** children = (char**)self->sourceFiles.array;  // src: GUESS (medium)
-        Struct_140852300_child* child = (Struct_140852300_child*)children[i];  // src: GUESS (medium)
+        CombatGroup* child = (CombatGroup*)children[i];  // src: GUESS (medium)
         if (child && CombatGroup_IsTarget_18c50(child, key)) {
-            unsigned recordCount = child->recordCount;  // src: GUESS (medium)
+            unsigned recordCount = child->memberArray.size;  // src: GUESS (medium)
             total += recordCount;
             Rec* rec = 0;  // src: GUESS (medium)
             for (u64 remaining = recordCount; remaining; --remaining, ++rec) {  // src: GUESS (low)
-                unsigned firstDword = ((Rec*)((char*)rec + (unsigned long long)child->memberArray))->id;  // src: GUESS (medium)
+                unsigned firstDword = ((Rec*)((char*)rec + (unsigned long long)child->memberArray.data))->id;  // src: GUESS (medium)
                 unsigned slot;  // src: GUESS (medium)
                 {
                     Functor_140852300 functor(out);  // src: GUESS (low)
@@ -1815,7 +1793,7 @@ int64_t Actor::CalculateBribeAmount() {
     float fPlayerLvl = (float)(int)playerLvl;
     float fTargetLvl = (float)(int)targetLvl * fBribeNPCLevelMult + fPlayerLvl;
 
-    void* avPlayer = ((Struct_140688470_DAT_143230778*)(*(PlayerCharacter**)&g_pPlayer))->actorValueOwner;
+    void* avPlayer = &static_cast<ActorValueOwner&>(*((Actor*)(*(PlayerCharacter**)&g_pPlayer)));
     float playerSkill = (*(GetAVFn*)(*(char**)avPlayer + 0x8))(avPlayer, 0x11);
     float targetSkill = (*(GetAVFn*)(*(char**)avTarget + 0x8))(avTarget, 0x11);
 

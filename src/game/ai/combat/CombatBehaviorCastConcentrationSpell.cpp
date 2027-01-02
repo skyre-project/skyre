@@ -24,14 +24,6 @@ extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
 extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
 struct CombatProjectileAimController;
 namespace {
-// Struct_1408b5580_combatState_3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b5580_combatState_3 {
-    unsigned char _pad_0[0x128];
-    unsigned char currentNodeRef[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408b5580_combatState_3) == 0x130, "Struct_1408b5580_combatState_3 layout");
-}
-namespace {
 // Struct_1408b5580_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b5580_unk158 {
     unsigned char _pad_0[0x20];
@@ -40,23 +32,7 @@ struct Struct_1408b5580_unk158 {
 static_assert(sizeof(Struct_1408b5580_unk158) == 0x28, "Struct_1408b5580_unk158 layout");
 }
 namespace {
-// Struct_1408b5580_combatState_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b5580_combatState_2 {
-    unsigned char _pad_0[0x158];
-    char* controller;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408b5580_combatState_2) == 0x160, "Struct_1408b5580_combatState_2 layout");
-}
-namespace {
 struct Struct_1408b5580_combatState;
-}
-namespace {
-// Struct_1408b5580_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408b5580_threadCtx {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408b5580_combatState* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408b5580_threadCtx) == 0x6A8, "Struct_1408b5580_threadCtx layout");
 }
 extern "C" float DAT_14324430C;
 extern "C" float DAT_1420a2b30;
@@ -104,8 +80,8 @@ void CombatBehaviorCastConcentrationSpell::Update() {
     SKD_FN(1408b5580);
     float* timer /* src: GUESS (low) (pair of timestamp and duration) */ = (float*)this;
     if ((DAT_14324430C - timer[0]) > timer[1]) {
-        Struct_1408b5580_threadCtx* threadCtx = (Struct_1408b5580_threadCtx*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium) (TLS thread-local data)
-        Struct_1408b5580_combatState_2* combatState = (Struct_1408b5580_combatState_2*)threadCtx->currentThread;  // src: GUESS (low) (per-thread combat state)
+        ModuleTlsBlock* threadCtx = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium) (TLS thread-local data)
+        CombatBehaviorThread* combatState = (CombatBehaviorThread*)threadCtx->currentThread;  // src: GUESS (low) (per-thread combat state)
         union {
             __m128i x;
             struct {
@@ -113,7 +89,7 @@ void CombatBehaviorCastConcentrationSpell::Update() {
                 unsigned int hi;
             } s;
         } loaded;  // src: GUESS (low) (16-byte load from combat state)
-        loaded.x = _mm_loadu_si128((const __m128i*)((Struct_1408b5580_combatState_3*)combatState)->currentNodeRef);
+        loaded.x = _mm_loadu_si128((const __m128i*)&combatState->currentContextPtr);
         CombatBehaviorTreeNode* node;  // src: GUESS (low) (behavior node resolved from handle)
         if (loaded.s.p)
             node = (CombatBehaviorTreeNode*)(*(char**)loaded.s.p + loaded.s.hi);

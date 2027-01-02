@@ -1,6 +1,7 @@
 // LockUtils__FindActorToWarn: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LockUtils__FindActorToWarn.h
 #include "types/LockUtils__FindActorToWarn.h"
+#include "types/ActorKnowledge.h"
 #include "types/Character.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESObjectCELL.h"
@@ -13,17 +14,9 @@ struct ActorKnowledge;
 struct DetectionState;
 struct PlayerCharacter;
 namespace {
-// Struct_140477590_refHandle_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140477590_refHandle::unk00; class not known)
-struct Struct_140477590_refHandle_unk00 {
-    unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
-};
-static_assert(sizeof(Struct_140477590_refHandle_unk00) == 0x18, "Struct_140477590_refHandle_unk00 layout");
-}
-namespace {
 // Struct_140477590_refHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140477590_refHandle {
-    Struct_140477590_refHandle_unk00* knowledge;  // 00  src: GUESS (medium)
+    ActorKnowledge* knowledge;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140477590_refHandle) == 0x8, "Struct_140477590_refHandle layout");
 }
@@ -55,7 +48,7 @@ long long LockUtils__FindActorToWarn::sub_140477590(long long unusedArg /* src: 
     Rel guard;  // src: GUESS (high) -- RAII refcount release
     guard.p = 0;
     unsigned int result = 1;  // src: GUESS (medium) -- 1 = not recorded
-    unsigned int handleValue = refHandle->knowledge->unk14;  // src: GUESS (medium)
+    unsigned int handleValue = refHandle->knowledge->target;  // src: GUESS (medium)
     Character* resolvedRef = 0;  // src: GUESS (medium)
     // BSPointerHandle::get
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleValue, &resolvedRef);
@@ -68,7 +61,7 @@ long long LockUtils__FindActorToWarn::sub_140477590(long long unusedArg /* src: 
                 // TESObjectCELL::IsActorCellOwner
                 && !cachedCell->IsActorCellOwner(target)) {
                 // ActorKnowledge::GetValidDetectionTarget
-                DetectionState* data = ActorKnowledge_RequestDetectionState((ActorKnowledge*)refHandle->knowledge, 3);  // src: GUESS (low)
+                DetectionState* data = ActorKnowledge_RequestDetectionState(refHandle->knowledge, 3);  // src: GUESS (low)
                 if (!data) {
                     owner->needToRepeat = 1;
                     result = 0;

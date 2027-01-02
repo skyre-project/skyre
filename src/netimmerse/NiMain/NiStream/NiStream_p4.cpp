@@ -2,6 +2,7 @@
 // Layout: types/NiStream.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with NiStream.cpp.
 #include "types/NiRefObject.h"
+#include "tls_block.h"
 #include "types/Struct_140ee9eb0.h"
 #include <intrin.h>
 #include <windows.h>
@@ -127,14 +128,6 @@ struct Struct_140ee5430_scrap;
 }
 // Opaque_140ee5430_items: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ee5430_items;
-namespace {
-// Struct_140ee5430_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ee5430_threadData {
-    unsigned char _pad_0[0x9B8];
-    Struct_140ee5430_scrap* scrap;  // 9B8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ee5430_threadData) == 0x9C0, "Struct_140ee5430_threadData layout");
-}
 struct IAllocatorFunctor;
 extern "C" char DAT_1417efb40[];
 extern "C" unsigned DAT_14369a278;
@@ -477,8 +470,8 @@ __int64 NiStream::SetNumberOfLinkIDs(unsigned value /* src: GUESS (medium) */) {
     (void)reserved;
     unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
     char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    Struct_140ee5430_threadData* threadData = (Struct_140ee5430_threadData*)*(char**)(tlsArray + 8ull * tlsSlot);  // src: GUESS (medium)
-    Struct_140ee5430_scrap_2* scrap = (Struct_140ee5430_scrap_2*)threadData->scrap;  // src: GUESS (medium)
+    ModuleTlsBlock* threadData = (ModuleTlsBlock*)*(char**)(tlsArray + 8ull * tlsSlot);  // src: GUESS (medium)
+    Struct_140ee5430_scrap_2* scrap = (Struct_140ee5430_scrap_2*)threadData->linkIDBlocks;  // src: GUESS (medium)
     ScrapFunctor functor;  // src: GUESS (medium)
     functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.p = (char*)scrap;

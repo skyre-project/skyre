@@ -1,36 +1,10 @@
 // name: NiTStringTemplateMap<NiTPointerMap<char const *,NiPointer<NiSequence> >,NiPointer<NiSequence> >::SetAt  // src: LE_MAP (?SetAt@?$NiTStringTemplateMap@V?$NiTPointerMap@PBDV?$NiPointer@VNiSequence@@@@@@V?$NiPointer@VNiSequence@@@@@@QAEXPBDV?$NiPointer@VNiSequence@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140f7e1e0: hashtable lookup-or-insert of a refcounted value keyed by a2 (refcount swap, bucket link).
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_140f7e1e0_newValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f7e1e0_newValue {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f7e1e0_newValue) == 0xC, "Struct_140f7e1e0_newValue layout");
-}
-
-namespace {
-// Struct_140f7e1e0_oldValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f7e1e0_oldValue {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f7e1e0_oldValue) == 0x10, "Struct_140f7e1e0_oldValue layout");
-}
-
-namespace {
-// Struct_140f7e1e0_refVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f7e1e0_refVal {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f7e1e0_refVal) == 0xC, "Struct_140f7e1e0_refVal layout");
-}
 
 namespace {
 // Struct_140f7e1e0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -95,8 +69,8 @@ extern "C" long long sub_140f7e1e0(Struct_140f7e1e0_self* self /* src: GUESS (me
         }
         if (!self->_copy)
             node->key = key;
-        Struct_140f7e1e0_oldValue* oldValue = (Struct_140f7e1e0_oldValue*)node->mappedValue;  // src: GUESS (medium)
-        Struct_140f7e1e0_newValue* newValue = (Struct_140f7e1e0_newValue*)valueRef->refVal;  // src: GUESS (medium)
+        CountedObject* oldValue = (CountedObject*)node->mappedValue;  // src: GUESS (medium)
+        CountedObject* newValue = (CountedObject*)valueRef->refVal;  // src: GUESS (medium)
         returnValue = (long long)newValue;
         if ((char*)oldValue != (char*)newValue) {
             if (newValue)
@@ -122,7 +96,7 @@ extern "C" long long sub_140f7e1e0(Struct_140f7e1e0_self* self /* src: GUESS (me
         } else {
             newNode = nullptr;
         }
-        Struct_140f7e1e0_refVal* refVal = (Struct_140f7e1e0_refVal*)valueRef->refVal;  // src: GUESS (medium)
+        CountedObject* refVal = (CountedObject*)valueRef->refVal;  // src: GUESS (medium)
         char* refHolder = (char*)refVal;  // src: GUESS (low)
         if (refVal)
             _InterlockedIncrement((volatile long*)&refVal->refCount);

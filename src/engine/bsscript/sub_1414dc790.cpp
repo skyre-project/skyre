@@ -2,13 +2,11 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "empty_parameter.h"
+#include "types/BSFixedString.h"
 #include "global_names.h"  // global names
 
 // Opaque_1414dc790_initValue: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414dc790_initValue;
-
-// Opaque_1414dc790_staticStorage: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414dc790_staticStorage;
 
 namespace {
 // Struct_1414dc790_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

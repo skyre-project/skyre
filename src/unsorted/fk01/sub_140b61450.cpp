@@ -103,15 +103,6 @@ static_assert(sizeof(Struct_140b61450_a1_2) == 0x298, "Struct_140b61450_a1_2 lay
 }
 
 namespace {
-// Struct_140b61450_v8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b61450_v8 {
-    unsigned char _pad_0[0x12];
-    unsigned char unk12[0x6];  // 12  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b61450_v8) == 0x18, "Struct_140b61450_v8 layout");
-}
-
-namespace {
 // Struct_140b61450_motion: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b61450_motion {
     unsigned char _pad_0[0xC4];
@@ -190,10 +181,10 @@ extern "C" void sub_140b61450(Struct_140b61450_a1_2* body, int newState, bool ne
 
     if (newStateNeedsInertia) {
         if (!oldStateNeedsInertia) {
-            Struct_140b61450_v8* unk278 = (Struct_140b61450_v8*)(((Struct_140b61450_a1_3*)body)->savedMotion);
+            hkpMotion* unk278 = (hkpMotion*)(((Struct_140b61450_a1_3*)body)->savedMotion);
             char* motion = (char*)body->motion;
-            ((hkpMotion*)motion)->getMotionStateAndVelocitiesAndDeactivationType((hkpMotion*)unk278);
-            *(uint32_t*)unk278->unk12 = 0;
+            ((hkpMotion*)motion)->getMotionStateAndVelocitiesAndDeactivationType(unk278);
+            *(uint32_t*)unk278->deactivationNumInactiveFrames = 0;
             int remaining = 0x14;
             uint32_t* unk158 = &body->unk158;
             (((Struct_140b61450_a1_3*)body)->qualityType) = (((Struct_140b61450_a1_3*)body)->savedQualityType);

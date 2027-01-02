@@ -2,6 +2,7 @@
 // Layout: types/MagicTarget.h
 #include "default_objects.h"
 #include "types/ScriptEventSourceHolder.h"
+#include "types/_nested.h"
 #include "types/NiRefObject.h"
 #include "types/MagicCaster.h"
 #include "types/MagicTarget__ForEachActiveEffectVisitor.h"
@@ -118,14 +119,6 @@ struct Struct_1405d0db0_node {
 static_assert(sizeof(Struct_1405d0db0_node) == 0x10, "Struct_1405d0db0_node layout");
 }
 
-namespace {
-// Struct_1405d1390_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d1390_listNode {
-    long long effect;                    // 00  src: GUESS (medium)
-    Struct_1405d1390_listNode* next;   // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d1390_listNode) == 0x10, "Struct_1405d1390_listNode layout");
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1417e9940[];
 extern "C" bool EffectItem_Compare(Effect* self, Effect* b);  // 140148680
@@ -297,14 +290,6 @@ extern "C" void ClearSinglyLinkedList_7f550(void*, void*, long long) throw(...);
 extern "C" void TaskQueueInterface_QueueDeleteActiveEffect(void*, void*);  // 140668f70
 extern "C" void* DAT_143242650;
 namespace {
-// Struct_1405d0ff0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d0ff0_node {
-    void* activeEffect;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d0ff0_node) == 0x10, "Struct_1405d0ff0_node layout");
-}
-namespace {
 // Struct_1405d1570_excluded: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d1570_excluded {
     unsigned char _pad_0[0x48];
@@ -314,14 +299,6 @@ static_assert(sizeof(Struct_1405d1570_excluded) == 0x50, "Struct_1405d1570_exclu
 }
 // Opaque_1405d1570_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405d1570_owner;
-namespace {
-// Struct_1405d1570_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d1570_node {
-    void* activeEffect;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d1570_node) == 0x10, "Struct_1405d1570_node layout");
-}
 namespace {
 // Struct_1405d19b0_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d19b0_vt {
@@ -345,24 +322,8 @@ struct SpellFunctor {
 struct Obj_1405d26e0 {
     void** vt;
 };
-namespace {
-// Struct_1405d2d40_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d2d40_node {
-    void* activeEffect;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d2d40_node) == 0x10, "Struct_1405d2d40_node layout");
-}
 struct ActiveEffect;
 struct EffectSetting;
-namespace {
-// Struct_1405d2da0_rdi: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d2da0_rdi {
-    void* activeEffect;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d2da0_rdi) == 0x10, "Struct_1405d2da0_rdi layout");
-}
 struct Actor;
 struct Effect;
 namespace {
@@ -373,28 +334,12 @@ struct Struct_1405d3000_other {
 };
 static_assert(sizeof(Struct_1405d3000_other) == 0x50, "Struct_1405d3000_other layout");
 }
-namespace {
-// Struct_1405d3000_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d3000_cursor {
-    void* activeEffect;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d3000_cursor) == 0x10, "Struct_1405d3000_cursor layout");
-}
 extern "C" bool ActiveEffect_IsCaster(ActiveEffect* self, const Actor* x);  // 1405bc830
 struct EnchantmentItem;
 struct TESForm;
 extern "C" EnchantmentItem* TESEnchantableForm_GetFormEnchanting(TESForm* form, void* fallback);  // 1401e1fd0
 extern "C" unsigned char EffectItem_IsHostile(Effect* effectRecord /* src: GUESS (low) */);  // 1401489c0
 // sub_1405d2710: walk list from vfunc+0x38, call item vfunc+0x28 (bool=1, float=0) on each non-null entry
-namespace {
-// Struct_1405d2710_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d2710_node {
-    void* activeEffect;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d2710_node) == 0x10, "Struct_1405d2710_node layout");
-}
 // Opaque_1405d4c00_userData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405d4c00_userData;
 // Opaque_1405d5070_cbArg: an object the code only passes on; src: SHAPE (class not known)
@@ -508,12 +453,12 @@ void MagicTarget::Dispel(int ownerKey /* src: GUESS (low) */, Actor* filter /* s
 // (bit 31 of +0x7c when `flag`) and call sub_1405bb3b0(payload, true); stops at an empty terminal node.
 void MagicTarget::Dispel(unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(1405d1390);
-    Struct_1405d1390_listNode* listNode = (Struct_1405d1390_listNode*)this->GetActiveEffectList();  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* listNode = (clib::BSSimpleList<void *>*)this->GetActiveEffectList();  // src: GUESS (medium)
     while (listNode != 0) {
         Opaque_1405d1390_nextNode* nextNode = (Opaque_1405d1390_nextNode*)listNode->next;  // src: GUESS (medium)
-        if (nextNode == 0 && listNode->effect == 0) break;  // terminal node is empty
-        ActiveEffect* payload = (ActiveEffect*)(listNode->effect);  // src: GUESS (medium)
-        listNode = (Struct_1405d1390_listNode*)nextNode;
+        if (nextNode == 0 && listNode->item == 0) break;  // terminal node is empty
+        ActiveEffect* payload = (ActiveEffect*)(listNode->item);  // src: GUESS (medium)
+        listNode = (clib::BSSimpleList<void *>*)nextNode;
         if (payload != nullptr) {
             if (flag != 0) payload->flags |= 0x80000000u;  // mark the effect when requested
             payload->Dispel(true);  // ActiveEffect::Dispel
@@ -547,15 +492,15 @@ char MagicTarget::IsSpellTarget(SpellItem* target /* src: GUESS (medium) */) {
     functor.vt = vtbl_1418f8d60;
     functor.target = target;
     functor.result = 0;
-    Struct_1405d1390_listNode* node = (Struct_1405d1390_listNode*)this->GetActiveEffectList();  // src: GUESS (medium) -- list head from vfn[7]
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)this->GetActiveEffectList();  // src: GUESS (medium) -- list head from vfn[7]
     int keepGoing;  // src: GUESS (medium) -- 1 = continue
-    if (node == 0 || node->effect == 0)
+    if (node == 0 || node->item == 0)
         keepGoing = 0;
     else
         keepGoing = 1;  // src: GUESS (low)
     Fn& functorRef = functor;  // src: GUESS (low) -- alias for the calls below
     while (node != 0 && keepGoing == 1) {
-        keepGoing = ((int (*)(void*, void*))(*(const MagicTarget__ForEachActiveEffectVisitor_vtbl**)&functorRef)->Accept)(&functorRef, (void*)node->effect);  // class: RECORDED (receiver seen in the original game)
+        keepGoing = ((int (*)(void*, void*))(*(const MagicTarget__ForEachActiveEffectVisitor_vtbl**)&functorRef)->Accept)(&functorRef, (void*)node->item);  // class: RECORDED (receiver seen in the original game)
         node = node->next;
     }
     return functorRef.result;
@@ -1092,17 +1037,17 @@ long long MagicTarget::Dispel_1405d0ff0(char* matchAt48 /* src: GUESS (low) */, 
     SKD_FN(1405d0ff0);
     char* container /* src: GUESS (medium) */ = (char*)this;
     long long result;
-    Struct_1405d0ff0_node* node;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node;  // src: GUESS (medium)
     ActiveEffect* entry;  // src: GUESS (medium)
     result = (*(long long (**)(char*))(*(char**)container + 0x38))(container);
-    node = (Struct_1405d0ff0_node*)result;
+    node = (clib::BSSimpleList<void *>*)result;
     if (result) {
         do {
             result = (long long)node->next;
-            if (!result && !node->activeEffect)
+            if (!result && !node->item)
                 break;
-            entry = (ActiveEffect*)node->activeEffect;
-            node = (Struct_1405d0ff0_node*)node->next;
+            entry = (ActiveEffect*)node->item;
+            node = node->next;
             if (entry) {
                 result = entry->flags >> 0x12;
                 // Skip entries flagged 0x40000 and entries whose 0x40 field does not match.
@@ -1130,8 +1075,8 @@ bool MagicTarget::IsLastEffect(void* owner__p, void* excluded /* src: GUESS (med
     if (EffectItem_IsUsageMonitorEffect(((Struct_1405d1570_excluded*)excluded)->effect))
         return false;
     unsigned matchCount = 0;  // src: GUESS (medium)
-    for (Struct_1405d1570_node* node = (Struct_1405d1570_node*)((MagicTarget*)self)->GetActiveEffectList(); node; node = (Struct_1405d1570_node*)node->next) {  // src: GUESS (medium)
-        ActiveEffect* entry = (ActiveEffect*)node->activeEffect;  // src: GUESS (medium)
+    for (clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)((MagicTarget*)self)->GetActiveEffectList(); node; node = node->next) {  // src: GUESS (medium)
+        ActiveEffect* entry = (ActiveEffect*)node->item;  // src: GUESS (medium)
         if (entry && (void *)entry->spell == owner && (entry->flags & 0x8000) == 0 && !EffectItem_IsUsageMonitorEffect(entry->effect) && entry != excluded) {
             ++matchCount;
         }
@@ -1198,16 +1143,16 @@ long long MagicTarget::FindEffect(long long key0 /* src: GUESS (low) */, s64 key
     SKD_FN(1405d2d40);
     char* self /* src: GUESS (high) */ = (char*)this;
     long long result = 0;  // src: GUESS (medium) matched entry, 0 if none
-    Struct_1405d2d40_node* node = (Struct_1405d2d40_node*)(*(char* (**)(char*))(*(char**)self + 0x38))(self);  // src: GUESS (medium) list head from vtable slot 7
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)(*(char* (**)(char*))(*(char**)self + 0x38))(self);  // src: GUESS (medium) list head from vtable slot 7
     do {
         if (!node)
             break;
-        Struct_1407dfa20* entry = (Struct_1407dfa20*)node->activeEffect;  // src: GUESS (medium) payload of list node
+        Struct_1407dfa20* entry = (Struct_1407dfa20*)node->item;  // src: GUESS (medium) payload of list node
         if (!entry)
             break;
         if ((long long)entry->unk40 == key0 && (long long)entry->unk48 == key1)
-            result = (long long)node->activeEffect;
-        node = (Struct_1405d2d40_node*)node->next;
+            result = (long long)node->item;
+        node = node->next;
     } while (!result);
     return result;
 }
@@ -1218,16 +1163,16 @@ char* MagicTarget::FindEffect_1405d2da0(int archetype /* src: GUESS (medium) */,
     SKD_FN(1405d2da0);
     char* magicTarget = (char*)this;
     char* rsi = 0;
-    Struct_1405d2da0_rdi* rdi = (Struct_1405d2da0_rdi*)((MagicTarget*)magicTarget)->GetActiveEffectList();
+    clib::BSSimpleList<void *>* rdi = (clib::BSSimpleList<void *>*)((MagicTarget*)magicTarget)->GetActiveEffectList();
     if (!rdi)
         return 0;
     do {
         if (rsi)
             break;
-        ActiveEffect* rbx = (ActiveEffect*)rdi->activeEffect;
+        ActiveEffect* rbx = (ActiveEffect*)rdi->item;
         if (rbx && *(int*)(((char*)((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)(rbx)) + 0xC0) == archetype && (includeInactive || (rbx->flags & 0x8000) == 0))
             rsi = (char*)rbx;
-        rdi = (Struct_1405d2da0_rdi*)rdi->next;
+        rdi = rdi->next;
     } while (rdi);
     return rsi;
 }
@@ -1255,14 +1200,14 @@ bool MagicTarget::ResetEffectElapsedTime(char* key /* src: GUESS (low) */, Actor
     Struct_1405d3000_other* other /* src: GUESS (low) */ = (Struct_1405d3000_other*)other__p;
     bool found = false;  // src: GUESS (medium)
     // list head comes from the object's virtual getter at slot 7 (+0x38)
-    Struct_1405d3000_cursor* cursor = (Struct_1405d3000_cursor*)(char*)((MagicTarget*)self)->GetActiveEffectList();  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* cursor = (clib::BSSimpleList<void *>*)(char*)((MagicTarget*)self)->GetActiveEffectList();  // src: GUESS (medium)
     ActiveEffect* node;  // src: GUESS (medium)
     do {
         // stop when the cursor or both of its links are null
-        if (!cursor || (!cursor->next && !cursor->activeEffect))
+        if (!cursor || (!cursor->next && !cursor->item))
             break;
-        node = (ActiveEffect*)cursor->activeEffect;
-        cursor = (Struct_1405d3000_cursor*)cursor->next;
+        node = (ActiveEffect*)cursor->item;
+        cursor = cursor->next;
         // match: not flagged at bit 18 of +0x7c, key at +0x40, optional filter and other-name check
         if (node && !((node->flags >> 18) & 1) && (char*)node->spell == key && (!filter || ActiveEffect_IsCaster(node, filter)) && (!other || !((bool (*)(Effect* a, const Effect* b))EffectItem_Compare)((Effect*)node->effect, (const Effect*)other->effect))) {
             // clear the matched node's +0x70 field
@@ -1279,10 +1224,10 @@ long long MagicTarget::EvaluateSpellConditions() {
     SKD_FN(1405d2710);
     void* self /* src: GUESS (medium) */ = this;
     long long retval = (long long)(*(void* (**)(void*))(*(char**)self + 0x38))(self);  // src: GUESS (low)
-    Struct_1405d2710_node* node = (Struct_1405d2710_node*)retval;  // src: GUESS (low)
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)retval;  // src: GUESS (low)
     while (node) {
-        void** item = (void**)node->activeEffect;  // src: GUESS (medium)
-        node = (Struct_1405d2710_node*)node->next;
+        void** item = (void**)node->item;  // src: GUESS (medium)
+        node = node->next;
         if (item) {
             retval = (*(long long (**)(void*, float, bool))(*(char**)item + 0x28))(item, 0.0f, true);  // retail: xmm1 = 0.0, r8b = 1 (rdx was only the vtable base); was (v4, vtbl, true, xmm3=0) (2026-11-12)
         }

@@ -16,16 +16,6 @@
 #include "global_names.h"
 
 namespace {
-// Struct_140b82f10_constraintModifiers: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_140b82f10_constraintModifiers {
-    unsigned char _pad_0[0x12];
-    short childSize;  // 12  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    short* child;  // 18  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140b82f10_psVar1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b82f10_psVar1 {
     short atomType;  // 00  src: GUESS (medium)
@@ -83,9 +73,9 @@ extern "C" void sub_140b82f10(hkpConstraintInstance* self, hkpConstraintOwner* c
             internal->atomsSize = ((short*)object)[8];
         } else {
             *(long long*)&object->child = firstModifier->child;
-            ((short*)object)[9] = ((Struct_140b82f10_constraintModifiers*)self->constraintModifiers)->childSize;
-            ((Struct_140b82f10_constraintModifiers*)self->constraintModifiers)->child = (short*)object;
-            ((Struct_140b82f10_constraintModifiers*)self->constraintModifiers)->childSize = ((short*)object)[8];
+            ((short*)object)[9] = ((hkpModifierConstraintAtom*)self->constraintModifiers)->childSize;
+            ((hkpModifierConstraintAtom*)self->constraintModifiers)->child = (hkpConstraintAtom *)(short*)object;
+            ((hkpModifierConstraintAtom*)self->constraintModifiers)->childSize = ((short*)object)[8];
         }
     }
 

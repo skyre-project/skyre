@@ -19,19 +19,6 @@ struct Struct_14120aac0_src_b {
 }
 
 namespace {
-// Struct_14120aac0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14120aac0_src {
-    unsigned char _pad_0[0x8];
-    unsigned short triangleIndex;  // 08  src: GUESS (medium)
-    unsigned char _pad_A[0xE];
-    float x;                        // 18  src: GUESS (medium)
-    float y;                        // 1C  src: GUESS (medium)
-    float z;                        // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14120aac0_src) == 0x24, "Struct_14120aac0_src layout");
-}
-
-namespace {
 // Struct_14120aac0_srcSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120aac0_srcSlot {
     unsigned char _pad_0[0xC];
@@ -71,16 +58,16 @@ unsigned int PathSmootherRayCastUsePreferredTris::CheckSegmentAgainstNavMesh(cha
     flagBytes[0] = this->isLargeActor;
     flagBytes[1] = this->canSwim;
     flagBytes[2] = this->canWalk;
-    probe.x = ((Struct_14120aac0_src*)src)->x;
-    probe.y = ((Struct_14120aac0_src*)src)->y;
-    probe.z = ((Struct_14120aac0_src*)src)->z;
+    probe.x = ((NavmeshPathPoint*)src)->pos.x;
+    probe.y = ((NavmeshPathPoint*)src)->pos.y;
+    probe.z = ((NavmeshPathPoint*)src)->pos.z;
     probeArgs.a3 = ctx;
     probe.scale = this->paramsPreferredCostMultiplier;
     probeArgs.a2 = src;
     probe.flags = flagBytes;
     probe.outBuf = &outSlot;
     probe.offset = 0.0f;
-    Struct_14120aac0_srcSlot* srcSlot = &((Struct_14120aac0_srcSlot*)(((Struct_14120aac0_src_b*)(*(char**)src))->triangles))[((Struct_14120aac0_src*)src)->triangleIndex];  // src: GUESS (low)
+    Struct_14120aac0_srcSlot* srcSlot = &((Struct_14120aac0_srcSlot*)(((Struct_14120aac0_src_b*)(*(char**)src))->triangles))[((NavmeshPathPoint*)src)->triangleIndex];  // src: GUESS (low)
     if (srcSlot)
         probe.slotFlag = (srcSlot->flags & 0x40) != 0;
     else

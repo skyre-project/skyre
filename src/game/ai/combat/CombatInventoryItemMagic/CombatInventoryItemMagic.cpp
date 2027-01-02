@@ -2,6 +2,7 @@
 // Layout: types/CombatInventoryItemMagic.h
 #include "static_name_hash.h"
 #include "types/MagicCaster.h"
+#include "types/BSHandleRefObject.h"
 #include "types/NiRefObject.h"
 #include "types/CombatController.h"
 #include "types/CombatInventoryItemMagic.h"
@@ -88,23 +89,6 @@ struct MagicItem;
 struct TESAmmo;
 struct TESForm;
 struct TESObjectREFR;
-namespace {
-// Struct_14082e9f0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14082e9f0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14082e9f0_unk20) == 0x10, "Struct_14082e9f0_unk20 layout");
-}
-namespace {
-// Struct_14082e9f0_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14082e9f0_refCounted {
-    unsigned char _pad_0[0x20];
-    Struct_14082e9f0_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14082e9f0_refCounted) == 0x30, "Struct_14082e9f0_refCounted layout");
-}
 extern "C" void CombatUtilities_CalculateItemRanges(TESObjectREFR* p, TESForm* form, void* pa, void* pb, TESAmmo* pc);  // 14086aca0
 struct CombatMagicItemData;
 extern "C" CombatMagicItemData* CombatMagicItemData_ctor(CombatMagicItemData* out, const MagicItem* apMagic, CombatController* apCombatController);  // 140832a90
@@ -318,7 +302,7 @@ float CombatInventoryItemMagic::CalculateScore_14082e9f0(Struct_14082d3c0* self 
     }
     int handleCopy = handleId;  // src: GUESS (medium)
     volatile __int64 ownerSnapshot = (__int64)ownerPtr;  // src: GUESS (low)
-    Struct_14082e9f0_refCounted* refCounted = 0;  // src: GUESS (medium)
+    TESObjectREFR* refCounted = 0;  // src: GUESS (medium)
     // splitlocal_fix: retail stack record rsp+0x38..0x48 {v10 +0x0, v11 +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v10[0x8 + 0x10];
     using slf_v10_t0 = __int64;
@@ -330,7 +314,7 @@ float CombatInventoryItemMagic::CalculateScore_14082e9f0(Struct_14082d3c0* self 
     handlePtr = 0;
     if (handleId) {
         ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handleCopy, &handlePtr);
-        refCounted = (Struct_14082e9f0_refCounted*)handlePtr;
+        refCounted = (TESObjectREFR*)handlePtr;
         ownerPtr = (TESObjectREFR*)handlePtr;
         ownerSave = handlePtr;
     } else {
@@ -340,8 +324,8 @@ float CombatInventoryItemMagic::CalculateScore_14082e9f0(Struct_14082d3c0* self 
     float result = ((float (*)(CombatController* a1, MagicItem* a2, int a3, float a4))CombatInventoryItemMagic_CalculateScore_2eaf0)((CombatController*)self, ctx, flags, *(float*)&resultBits);  // retail xmm3 = the float sub_14086aca0 wrote to v14
     if (refCounted) {
         // Release the handle; free the object when the refcount reaches zero.
-        if ((_InterlockedDecrement((volatile long*)&refCounted->refCount) & 0x3FF) == 0)
-            ((NiRefObject*)&refCounted->handleRefObject)->DeleteThis();
+        if ((_InterlockedDecrement((volatile long*)&refCounted->_refCount) & 0x3FF) == 0)
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refCounted))->DeleteThis();
     }
     return result;
 }

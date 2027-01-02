@@ -2,6 +2,8 @@
 // sub_140b9d340: hkpCharacterProxy::checkSupport
 #include <stddef.h>
 #include "types/bhkCharacterPointCollector.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkMemoryRouter.h"
 #include "types/hkMemoryAllocator.h"
 #include "placeholder_slots.h"
 #include "types/hkpCharacterProxy.h"
@@ -45,19 +47,6 @@ static_assert(sizeof(Struct_140b9d340_a1_2) == 0xBC, "Struct_140b9d340_a1_2 layo
 }
 
 namespace {
-// Struct_140b9d340_tlsMem: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkLifoAllocator, field names from there)
-struct Struct_140b9d340_tlsMem {
-    unsigned char _pad_0[0x10];
-    int slabSize;  // 10
-    unsigned char _pad_14[0x4];
-    char* cur;                        // 18
-    unsigned char end[0x8];           // 20  src: SHAPE (embedded object: address only)
-    char* firstNonLifoEnd;                        // 28
-};
-static_assert(sizeof(Struct_140b9d340_tlsMem) == 0x30, "Struct_140b9d340_tlsMem layout");
-}
-
-namespace {
 // Struct_140b9d340_a1: the part of an object this function uses; src: SHAPE (a view, the class is hkpCharacterProxy, field names from there)
 struct Struct_140b9d340_a1 {
     unsigned char _pad_0[0x90];
@@ -73,17 +62,6 @@ struct Struct_140b9d340_pCur {
     unsigned int tsc;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b9d340_pCur) == 0xC, "Struct_140b9d340_pCur layout");
-}
-
-namespace {
-// Struct_140b9d340_tlsProf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b9d340_tlsProf {
-    unsigned char _pad_0[0x8];
-    unsigned long long current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b9d340_tlsProf) == 0x20, "Struct_140b9d340_tlsProf layout");
 }
 
 namespace {
@@ -151,13 +129,13 @@ extern "C" uint32_t DAT_14325a8e0;
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140b9d340(Struct_140b9d340_a1* characterBody /* src: GUESS (low) */, __m128* desiredMove /* src: GUESS (low) */, __m128* outResult /* src: GUESS (low) */, bhkCharacterPointCollector* pointHits /* src: GUESS (low) */) {
     hkpCharacterProxy* const self_ = (hkpCharacterProxy*)characterBody;
-    Struct_140b9d340_tlsProf* tlsProf = (Struct_140b9d340_tlsProf*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b9d340_pCur* pCur = (Struct_140b9d340_pCur*)tlsProf->current;
-    if ((uint64_t)pCur < tlsProf->end) {
+    hkMonitorStream* tlsProf = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140b9d340_pCur* pCur = (Struct_140b9d340_pCur*)tlsProf->end;
+    if ((uint64_t)pCur < ((unsigned long long)tlsProf->capacityMinusPadding)) {
         *(void**)pCur = str_TtcheckSupport;
         uint64_t tsc = __rdtsc();
         pCur->tsc = tsc;
-        tlsProf->current = (uint64_t)pCur + 0x10;
+        tlsProf->end = (char *)((uint64_t)pCur + 0x10);
     }
 
     if (*(uint8_t*)&self_->refreshManifoldInCheckSupport != 0) {
@@ -173,14 +151,14 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* characterBody /* src: GUESS (
 
     char* mem1;
     if (initCap1 != 0) {
-        Struct_140b9d340_tlsMem* tlsMem = (Struct_140b9d340_tlsMem*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryRouter* tlsMem = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int aSize = ((initCap1 << 6) + 0x7F) & ~0x7F;
-        char* cur = tlsMem->cur;
+        char* cur = (char *)tlsMem->stack.cur;
         char* next = cur + aSize;
-        if (aSize > tlsMem->slabSize || (uintptr_t)next > *(uintptr_t*)tlsMem->end) {
+        if (aSize > tlsMem->stack.slabSize || (uintptr_t)next > *(uintptr_t*)&tlsMem->stack.end) {
             mem1 = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)tlsMem, aSize);
         } else {
-            tlsMem->cur = next;
+            tlsMem->stack.cur = (void *)next;
             mem1 = cur;
         }
     } else {
@@ -224,14 +202,14 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* characterBody /* src: GUESS (
     arr3.m_initialCapacity = initCap3;
     char* mem3;
     if (initCap3 != 0) {
-        Struct_140b9d340_tlsMem* tlsMem = (Struct_140b9d340_tlsMem*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryRouter* tlsMem = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int aSize = ((initCap3 << 4) + 0x7F) & ~0x7F;
-        char* cur = tlsMem->cur;
+        char* cur = (char *)tlsMem->stack.cur;
         char* next = cur + aSize;
-        if (aSize > tlsMem->slabSize || (uintptr_t)next > *(uintptr_t*)tlsMem->end) {
+        if (aSize > tlsMem->stack.slabSize || (uintptr_t)next > *(uintptr_t*)&tlsMem->stack.end) {
             mem3 = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)tlsMem, aSize);
         } else {
-            tlsMem->cur = next;
+            tlsMem->stack.cur = (void *)next;
             mem3 = cur;
         }
         count = arr1.m_size;
@@ -250,14 +228,14 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* characterBody /* src: GUESS (
     arr2.m_initialCapacity = initCap2;
     char* mem2;
     if (initCap2 != 0) {
-        Struct_140b9d340_tlsMem* tlsMem = (Struct_140b9d340_tlsMem*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryRouter* tlsMem = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int aSize = ((initCap2 << 4) + 0x7F) & ~0x7F;
-        char* cur = tlsMem->cur;
+        char* cur = (char *)tlsMem->stack.cur;
         char* next = cur + aSize;
-        if (aSize > tlsMem->slabSize || (uintptr_t)next > *(uintptr_t*)tlsMem->end) {
+        if (aSize > tlsMem->stack.slabSize || (uintptr_t)next > *(uintptr_t*)&tlsMem->stack.end) {
             mem2 = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)tlsMem, aSize);
         } else {
-            tlsMem->cur = next;
+            tlsMem->stack.cur = (void *)next;
             mem2 = cur;
         }
         count = arr1.m_size;
@@ -420,13 +398,13 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* characterBody /* src: GUESS (
 
     ((Struct_140b9d340_a3*)outResult)->unk30 = 0;
 
-    tlsProf = (Struct_140b9d340_tlsProf*)TlsGetValue(hkMonitorStream_m_instance);
-    pCur = (Struct_140b9d340_pCur*)tlsProf->current;
-    if ((uint64_t)pCur < tlsProf->end) {
+    tlsProf = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    pCur = (Struct_140b9d340_pCur*)tlsProf->end;
+    if ((uint64_t)pCur < ((unsigned long long)tlsProf->capacityMinusPadding)) {
         *(void**)pCur = str_Et;
         uint64_t tsc = __rdtsc();
         pCur->tsc = tsc;
-        tlsProf->current = (uint64_t)pCur + 0x10;
+        tlsProf->end = (char *)((uint64_t)pCur + 0x10);
     }
 
     {
@@ -434,12 +412,12 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* characterBody /* src: GUESS (
         if (local2 == arr2.m_data)
             arr2.m_size = 0;
         int aSize2 = ((arr2.m_initialCapacity << 4) + 0x7F) & ~0x7F;
-        Struct_140b9d340_tlsMem* tlsMem = (Struct_140b9d340_tlsMem*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryRouter* tlsMem = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int rSize2 = (aSize2 + 0xF) & ~0xF;
-        if (aSize2 > tlsMem->slabSize || local2 + rSize2 != tlsMem->cur || tlsMem->firstNonLifoEnd == local2) {
+        if (aSize2 > tlsMem->stack.slabSize || local2 + rSize2 != (char *)tlsMem->stack.cur || (char *)tlsMem->stack.firstNonLifoEnd == local2) {
             hkLifoAllocator_slowBlockFree((Arena*)tlsMem, local2, rSize2);
         } else {
-            tlsMem->cur = local2;
+            tlsMem->stack.cur = (void *)local2;
         }
         arr2.m_size = 0;
         if (arr2.m_capacityAndFlags >= 0) {
@@ -455,12 +433,12 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* characterBody /* src: GUESS (
         if (local3 == arr3.m_data)
             arr3.m_size = 0;
         int aSize3 = ((arr3.m_initialCapacity << 4) + 0x7F) & ~0x7F;
-        Struct_140b9d340_tlsMem* tlsMem = (Struct_140b9d340_tlsMem*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryRouter* tlsMem = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int rSize3 = (aSize3 + 0xF) & ~0xF;
-        if (aSize3 > tlsMem->slabSize || local3 + rSize3 != tlsMem->cur || tlsMem->firstNonLifoEnd == local3) {
+        if (aSize3 > tlsMem->stack.slabSize || local3 + rSize3 != (char *)tlsMem->stack.cur || (char *)tlsMem->stack.firstNonLifoEnd == local3) {
             hkLifoAllocator_slowBlockFree((Arena*)tlsMem, local3, rSize3);
         } else {
-            tlsMem->cur = local3;
+            tlsMem->stack.cur = (void *)local3;
         }
         arr3.m_size = 0;
         if (arr3.m_capacityAndFlags >= 0) {
@@ -476,12 +454,12 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* characterBody /* src: GUESS (
         if (local1 == arr1.m_data)
             arr1.m_size = 0;
         int aSize1 = ((arr1.m_initialCapacity << 6) + 0x7F) & ~0x7F;
-        Struct_140b9d340_tlsMem* tlsMem = (Struct_140b9d340_tlsMem*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryRouter* tlsMem = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int rSize1 = (aSize1 + 0xF) & ~0xF;
-        if (aSize1 > tlsMem->slabSize || local1 + rSize1 != tlsMem->cur || tlsMem->firstNonLifoEnd == local1) {
+        if (aSize1 > tlsMem->stack.slabSize || local1 + rSize1 != (char *)tlsMem->stack.cur || (char *)tlsMem->stack.firstNonLifoEnd == local1) {
             hkLifoAllocator_slowBlockFree((Arena*)tlsMem, local1, rSize1);
         } else {
-            tlsMem->cur = local1;
+            tlsMem->stack.cur = (void *)local1;
         }
         arr1.m_size = 0;
         if (arr1.m_capacityAndFlags >= 0) {

@@ -2,6 +2,7 @@
 // sub_140c31ac0: saves what of a process collision output is needed to undo a child agent's work: the first free
 // contact point, the potential contacts (when the output has them) and the time-of-impact record.
 #include "types/hkpProcessCollisionOutput.h"
+#include "types/hkContactPointPropertiesWithExtendedUserData16.h"
 #include "types/hkpProcessCollisionOutput__PotentialInfo.h"
 
 namespace {
@@ -13,18 +14,13 @@ struct Struct_140c31ac0_backup {
 };
 static_assert(sizeof(Struct_140c31ac0_backup) == 0x20A0, "Struct_140c31ac0_backup layout");
 
-struct Struct_140c31ac0_solverResults {  // hkpSolverResults, the start of the contact point properties  // src: HAVOK_SDK (names only)
-    float impulseApplied;               // 00
-    float internalSolverData;           // 04
-};
-
 const float kNoImpactTime = 3.40282e+38f;  // HK_REAL_MAX (bits 7F7FFFEE)
 }
 
 extern "C" Struct_140c31ac0_backup* sub_140c31ac0(Struct_140c31ac0_backup* self /* src: GUESS (high) */, const hkpProcessCollisionOutput* output /* src: GUESS (high) */) {
     // the time-of-impact record's constructor, then the copy
     self->toi.time = kNoImpactTime;
-    Struct_140c31ac0_solverResults* results = (Struct_140c31ac0_solverResults*)&self->toi.properties;
+    hkContactPointPropertiesWithExtendedUserData16* results = &self->toi.properties;
     *(unsigned long long*)results = 0;
 
     self->firstFreeContactPoint = output->firstFreeContactPoint;

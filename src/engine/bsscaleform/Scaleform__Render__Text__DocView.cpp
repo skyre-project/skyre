@@ -84,18 +84,6 @@ struct Struct_140e48710_unk00 {
 };
 static_assert(sizeof(Struct_140e48710_unk00) == 0x10, "Struct_140e48710_unk00 layout");
 }
-namespace {
-// Struct_140e48710_selfBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e48710_selfBytes {
-    Struct_140e48710_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    void* styledText;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x1B0];
-    unsigned char flags;  // 1C8  src: GUESS (medium)
-    unsigned char _pad_1C9[0x7];
-};
-static_assert(sizeof(Struct_140e48710_selfBytes) == 0x1D0, "Struct_140e48710_selfBytes layout");
-}
 struct Doc;
 extern "C" long long StyledText_GetTextLength(void* p);  // 140e40800
 extern "C" char GFxStyledText_GetTextAndParagraphFormat(void* p, void* a, void* b, long long n);  // 140e41ca0
@@ -957,14 +945,6 @@ struct Struct_140e4f0b0_arr {
 static_assert(sizeof(Struct_140e4f0b0_arr) == 0xC, "Struct_140e4f0b0_arr layout");
 }
 namespace {
-// Struct_140e4f0b0_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e4f0b0_unk18 {
-    unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
-};
-static_assert(sizeof(Struct_140e4f0b0_unk18) == 0x20, "Struct_140e4f0b0_unk18 layout");
-}
-namespace {
 // Struct_140e4f0b0_e1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4f0b0_e1 {
     unsigned char _pad_0[0x8];
@@ -976,7 +956,7 @@ namespace {
 // Struct_140e4f0b0_e2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4f0b0_e2 {
     unsigned char _pad_0[0x18];
-    Struct_140e4f0b0_unk18* spanFmt;  // 18  src: GUESS (low)
+    GFxTextSpanRecord* spanFmt;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e4f0b0_e2) == 0x20, "Struct_140e4f0b0_e2 layout");
 }
@@ -1117,19 +1097,19 @@ extern "C" bool GFxTextDocView_SetHScrollOffset(void*, unsigned int);  // 140e4f
 void Scaleform__Render__Text__DocView::AppendText(const char* str /* src: GUESS (medium) (text to write) */, long long len /* src: GUESS (medium) (text length) */) {
     SKD_FN(140e48710);
     Doc* self = (Doc*)this;
-    Struct_140e48710_selfBytes* selfBytes = (Struct_140e48710_selfBytes*)self;  // src: GUESS (low) (byte view of self, used for raw offsets)
-    long long rangeLen = StyledText_GetTextLength(selfBytes->styledText);  // src: GUESS (medium) (length from range lookup)
+    Scaleform__Render__Text__DocView* selfBytes = (Scaleform__Render__Text__DocView*)self;  // src: GUESS (low) (byte view of self, used for raw offsets)
+    long long rangeLen = StyledText_GetTextLength(selfBytes->document);  // src: GUESS (medium) (length from range lookup)
     long long pfmt;  // src: GUESS (low) (out-param of sub_140e41ca0, passed to 3c400)
     long long fmt;  // src: GUESS (low) (out-param of sub_140e41ca0, passed to 3c400)
-    if (rangeLen && GFxStyledText_GetTextAndParagraphFormat(selfBytes->styledText, &fmt, &pfmt, rangeLen - 1)) {
-        GFxStyledText_AppendString(selfBytes->styledText, str, len,
-                                   (~((unsigned)selfBytes->flags >> 3)) & 1,
+    if (rangeLen && GFxStyledText_GetTextAndParagraphFormat(selfBytes->document, &fmt, &pfmt, rangeLen - 1)) {
+        GFxStyledText_AppendString(selfBytes->document, str, len,
+                                   (~((unsigned)selfBytes->rtFlags >> 3)) & 1,
                                    (char*)fmt, (void*)pfmt);
     } else {
-        sub_140e3c3e0(selfBytes->styledText, str, len,
-                      (~((unsigned)selfBytes->flags >> 3)) & 1);
+        sub_140e3c3e0(selfBytes->document, str, len,
+                      (~((unsigned)selfBytes->rtFlags >> 3)) & 1);
     }
-    (*(void (**)(void*, int))(selfBytes->vtbl)->unk08)(selfBytes, 6);
+    (*(void (**)(void*, int))(((Struct_140e48710_unk00 *)selfBytes->unk00))->unk08)(selfBytes, 6);
 }
 
 // sub_140e487d0  name: Scaleform::Render::Text::DocView::AppendText  // src: FO4_PDB (Scaleform::Render::Text::DocView::AppendText, grow rv6 G1)
@@ -1920,12 +1900,12 @@ unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src:
                         Struct_140e4f0b0_e1* startRun = (Struct_140e4f0b0_e1*)GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
                         uint64_t spanStart = (uint64_t)startRun->startIndex + styledText->startIndex;
                         Struct_140e4f0b0_e2* formatRun = (Struct_140e4f0b0_e2*)GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
-                        GFxTextSpanRecord* spanFmt = (GFxTextSpanRecord*)formatRun->spanFmt;
+                        GFxTextSpanRecord* spanFmt = formatRun->spanFmt;
                         if ((spanFmt->spanFlags & 0x100) != 0 &&
                             GString_GetLength(&spanFmt->stringHandle) != 0) {
                             Struct_140e4f0b0_e2* urlRun = (Struct_140e4f0b0_e2*)GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
                             char* formatText = (char*)((fmt.strB & ~3ULL) + 0xC);
-                            char* spanText = (char*)((urlRun->spanFmt->unk18 & ~3ULL) + 0xC);
+                            char* spanText = (char*)((urlRun->spanFmt->stringHandle & ~3ULL) + 0xC);
                             ptrdiff_t diff = formatText - spanText;
                             int cmp;
                             int formatChar;

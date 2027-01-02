@@ -31,24 +31,6 @@ struct Struct_RefHold_p {
 };
 }
 namespace {
-// Struct_1402e4d50_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402e4d50_ref {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x5C];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1402e4d50_ref2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402e4d50_ref2 {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x5C];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
-namespace {
 // Struct_1402e4d50_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e4d50_found {
     unsigned char _pad_0[0x4];
@@ -101,7 +83,7 @@ void TESObjectREFR::RemoveParentsFromPersistentChildren() {
         char* refObj = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)node->item, &refObj);
         RefHold hold = {0};  // src: GUESS (medium)
-        Struct_1402e4d50_ref* ref = (Struct_1402e4d50_ref*)refObj;  // src: GUESS (medium)
+        TESObjectREFR* ref = (TESObjectREFR*)refObj;  // src: GUESS (medium)
         hold.p = (char*)ref;
         if (ref && ((unsigned char)(ref->formFlags >> 10) & 1)) {
             Struct_1402e4d50_found* found = (Struct_1402e4d50_found*)ExtraDataList_GetActivateData(&ref->extraList, self);  // src: GUESS (medium)
@@ -109,7 +91,7 @@ void TESObjectREFR::RemoveParentsFromPersistentChildren() {
                 ExtraMissingRefIDs* extraList = (ExtraMissingRefIDs*)ExtraDataList_GetOrCreateMissingIDExtra((char*)&ref->extraList);  // src: GUESS (medium)
                 sub_140189530((char*)extraList, self->formID, found->delay);
             }
-            ((void (*)(void*, long long))ExtraDataList_RemoveActivateRecord)(&ref->extraList, (long long)self);
+            ((void (*)(void*, long long))ExtraDataList_RemoveActivateRecord)((unsigned char(*)[8])&ref->extraList, (long long)self);
         }
         node = node->next;
     }
@@ -121,7 +103,7 @@ void TESObjectREFR::RemoveParentsFromPersistentChildren() {
         char* refObj2 = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)node2, &refObj2);
         RefHold hold = {0};  // src: GUESS (medium)
-        Struct_1402e4d50_ref2* ref2 = (Struct_1402e4d50_ref2*)refObj2;  // src: GUESS (medium)
+        TESObjectREFR* ref2 = (TESObjectREFR*)refObj2;  // src: GUESS (medium)
         hold.p = (char*)ref2;
         if (ref2 && ((unsigned char)(ref2->formFlags >> 10) & 1))
             *(unsigned*)&((ExtraMissingRefIDs*)(ExtraDataList_GetOrCreateMissingIDExtra((char*)&ref2->extraList)))->enableParentFormID = self->formID;

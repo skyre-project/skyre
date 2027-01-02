@@ -58,14 +58,6 @@ struct WrGuard {
     }
 };
 }
-namespace {
-// Struct_1402c04e0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402c04e0_p {
-    unsigned char _pad_0[0x40];
-    char* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402c04e0_p) == 0x48, "Struct_1402c04e0_p layout");
-}
 extern "C" char* DAT_1421a05a8;
 extern "C" void NavMeshObstacleManager_RemoveObstacleForReference(void*, void*);  // 1404c9730
 extern "C" void NavMeshObstacleManager_OnDoorRemove(void*, void*);  // 1404c9c70
@@ -179,7 +171,7 @@ void TESObjectCELL::RemoveObstaclesAndDoors() {
             ObjRef objRef(*(char**)refSlot);  // src: GUESS (medium) -- ref held in the current slot
             if (objRef.p) {
                 if (((bool (*)(void*))(*(const TESForm_vtbl**)objRef.p)->GetObstacle)(objRef.p)) NavMeshObstacleManager_RemoveObstacleForReference(NavMeshObstacleManager_pInstance, objRef.p);
-                if (((TESForm*)(((Struct_1402c04e0_p*)objRef.p)->baseForm))->formType == 0x1d) NavMeshObstacleManager_OnDoorRemove(NavMeshObstacleManager_pInstance, objRef.p);
+                if (((TESForm*)(((TESObjectREFR*)objRef.p)->data.objectReference))->formType == 0x1d) NavMeshObstacleManager_OnDoorRemove(NavMeshObstacleManager_pInstance, objRef.p);
             }
         }
         do refSlot += 16;

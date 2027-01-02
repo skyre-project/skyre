@@ -384,14 +384,6 @@ struct Struct_14064c1d0_projPtr {
 };
 static_assert(sizeof(Struct_14064c1d0_projPtr) == 0x1F0, "Struct_14064c1d0_projPtr layout");
 }
-namespace {
-// Struct_14064c1d0_shooterPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14064c1d0_shooterPtr {
-    unsigned char _pad_0[0x60];
-    void* parentCell;  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14064c1d0_shooterPtr) == 0x68, "Struct_14064c1d0_shooterPtr layout");
-}
 typedef uint32_t u32;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" void BSTEventSource_BeamProjectileImpactEvent_RegisterSink(void* dst, BSTEventSink* src);  // 14064ccc0
@@ -869,7 +861,7 @@ void ChainExplosion::LaunchProjectile() {
     launchData.angleX = angles[0];
     launchData.angleZ = angles[2];
 
-    Struct_14064c1d0_shooterPtr* shooterPtr = (Struct_14064c1d0_shooterPtr*)shooter.p;
+    TESObjectREFR* shooterPtr = (TESObjectREFR*)shooter.p;
     launchData.shooter = (char*)shooterPtr;
     if (targetPtr) {
         launchData.parentCell = targetPtr->parentCell;

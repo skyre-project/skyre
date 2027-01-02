@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/_A0x3d37f7d5__BSResourceAssetLoader.h"
+#include "types/hkbSymbolLinker.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -109,9 +110,8 @@ struct ScrapArrayGuard {
 };
 }
 
-struct Opaque_140be0cf0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" bool sub_140be0cf0(long long path /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* loaderSource /* src: GUESS (medium) */, Opaque_140be0cf0_a4* linker /* src: GUESS (medium) */) {
+extern "C" bool sub_140be0cf0(long long path /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* loaderSource /* src: GUESS (medium) */, hkbSymbolLinker* linker /* src: GUESS (medium) */) {
     PathBuf projectBuf;
     PathBuf behaviorBuf;
     PathBuf dirBuf;

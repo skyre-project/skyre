@@ -1,6 +1,7 @@
 // name: GFxMovieRoot::GetModalClip  // src: SCALEFORM_SDK (called from a matched function 0.870; declared GFxSprite * GFxMovieRoot::GetModalClip(unsigned int))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GFxSprite.h"
+#include "engine_views.h"
 
 namespace {
 // Struct_140d486c0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -26,15 +27,6 @@ struct Struct_140d486c0_self_el {
 };
 }
 
-namespace {
-// Struct_140d486c0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d486c0_v3 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140d486c0_v3) == 0x10, "Struct_140d486c0_v3 layout");
-}
 extern "C" void* GFxCharacterHandle_ResolveCharacter(void* a, void* b);  // 140d37030
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
@@ -43,7 +35,7 @@ extern "C" GFxSprite* sub_140d486c0(char* self, unsigned int controllerIdx) {
     void* controllerHandle = ((Struct_140d486c0_self_el*)((Struct_140d486c0_self_h*)self)->focusGroups)[((Struct_140d486c0_self*)((char*)self + (unsigned long long)controllerIdx))->focusGroupIndex].focusedCharacter;
     if (!controllerHandle)
         return nullptr;
-    Struct_140d486c0_v3* character = (Struct_140d486c0_v3*)GFxCharacterHandle_ResolveCharacter(controllerHandle, self);
+    CountedObject* character = (CountedObject*)GFxCharacterHandle_ResolveCharacter(controllerHandle, self);
     void* result = character;
     if (!character)
         return nullptr;

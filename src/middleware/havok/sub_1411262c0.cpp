@@ -5,23 +5,10 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "havok_ray_cast_jobs.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkJobQueue.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1411262c0_unk08_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411262c0_unk08_2 {
-    unsigned char _pad_0[0x8];
-    unsigned int timeStamp;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1411262c0_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411262c0_unk08 {
-    unsigned char _pad_0[0x8];
-    unsigned int timeStamp;  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1411262c0_collidable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -31,28 +18,6 @@ struct Struct_1411262c0_collidable {
     unsigned long long transform;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411262c0_collidable) == 0x18, "Struct_1411262c0_collidable layout");
-}
-
-namespace {
-// Struct_1411262c0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411262c0_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411262c0_tls) == 0x20, "Struct_1411262c0_tls layout");
-}
-
-namespace {
-// Struct_1411262c0_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411262c0_tlsEnd {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411262c0_tlsEnd) == 0x20, "Struct_1411262c0_tlsEnd layout");
 }
 
 namespace {
@@ -122,14 +87,13 @@ struct alignas(16) ShapeRayCastCommand {
 
 }  // namespace
 
-struct Opaque_1411262c0_lpCriticalSection;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned int sub_1411262c0(Opaque_1411262c0_lpCriticalSection* lpCriticalSection, hkpShapeRayCastJob* rayJob /* src: GUESS (medium) */) {
-    Struct_1411262c0_tls* tls = (Struct_1411262c0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    uint64_t cur = tls->streamCursor;
-    if (cur < tls->streamEnd) {
+extern "C" unsigned int sub_1411262c0(hkJobQueue* lpCriticalSection, hkpShapeRayCastJob* rayJob /* src: GUESS (medium) */) {
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    uint64_t cur = (unsigned long long)tls->end;
+    if (cur < ((unsigned long long)tls->capacityMinusPadding)) {
         *reinterpret_cast<const char**>(cur) = "TtCollQueryShapeRayCast";
-        *(uint32_t*)&((Struct_1411262c0_unk08_2*)cur)->timeStamp = __rdtsc();
-        tls->streamCursor = cur + 0x10;
+        *(uint32_t*)&((hkMonitorStream__TimerCommand*)cur)->timeStamp = __rdtsc();
+        tls->end = (char *)(cur + 0x10);
     }
 
     int cmdIdx = 0;
@@ -283,12 +247,12 @@ extern "C" unsigned int sub_1411262c0(Opaque_1411262c0_lpCriticalSection* lpCrit
         } while (cmdIdx < rayJob->numCommands);
     }
 
-    Struct_1411262c0_tlsEnd* tlsEnd = (Struct_1411262c0_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    uint64_t curEnd = tlsEnd->streamCursor;
-    if (curEnd < tlsEnd->streamEnd) {
+    hkMonitorStream* tlsEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    uint64_t curEnd = (unsigned long long)tlsEnd->end;
+    if (curEnd < ((unsigned long long)tlsEnd->capacityMinusPadding)) {
         *reinterpret_cast<void**>(curEnd) = str_Et;
-        *(uint32_t*)&((Struct_1411262c0_unk08*)curEnd)->timeStamp = __rdtsc();
-        tlsEnd->streamCursor = curEnd + 0x10;
+        *(uint32_t*)&((hkMonitorStream__TimerCommand*)curEnd)->timeStamp = __rdtsc();
+        tlsEnd->end = (char *)(curEnd + 0x10);
     }
 
     return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, (unsigned char*)rayJob, rayJob, 0);

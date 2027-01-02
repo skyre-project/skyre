@@ -159,15 +159,6 @@ static_assert(sizeof(Struct_140975ff0_updateScene_e) == 0x10, "Struct_140975ff0_
 }
 
 namespace {
-// Struct_140975ff0_updateScene_g: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140975ff0_updateScene_g {
-    unsigned char _pad_0[0x30];
-    void* unk30;  // 30
-};
-static_assert(sizeof(Struct_140975ff0_updateScene_g) == 0x38, "Struct_140975ff0_updateScene_g layout");
-}
-
-namespace {
 // Struct_140975ff0_updateScene_n: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140975ff0_updateScene_n {
     unsigned char _pad_0[0x28];
@@ -236,15 +227,6 @@ struct Opaque_140978580_v47;
 
 // Opaque_14097fa20_item: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14097fa20_item;
-
-namespace {
-// Struct_140978580_v35: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140978580_v35 {
-    unsigned char _pad_0[0x50];
-    void* starNode;  // 50  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140978580_v35) == 0x58, "Struct_140978580_v35 layout");
-}
 
 namespace {
 // Struct_140978580_v85: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -565,8 +547,8 @@ __forceinline void updateScene(char* self) {
                 continue;
         }
         n = ((char**)((Struct__A0xd9af04ff__StatsStarSelector_unk08*)self)->unk2C0)[i];
-        Struct_140975ff0_updateScene_g* g = (Struct_140975ff0_updateScene_g*)((Struct_140975ff0_updateScene_n*)n)->unk50;
-        if (g && !g->unk30) {
+        NiNode* g = (NiNode*)((Struct_140975ff0_updateScene_n*)n)->unk50;
+        if (g && !g->parent) {
             IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0(n, g);
             IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(n, 0.0f);
             BSRandom* random = QInstance<BSRandom>();
@@ -2085,12 +2067,12 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
             long long nodeSlots[25];
             StatsMenu_GetNodeInfo((char*)self, (long long*)&nodeInfo, nodeSlots, (long long**)&self->statsNode);
             if (nodeInfo != 0) {
-                Struct_140978580_v35* selectedStar = (Struct_140978580_v35*)self->statsNode;
+                StatsNode* selectedStar = self->statsNode;
                 if (selectedStar != nullptr) {
                     vec.x = nodeInfo->x;
                     vec.y = nodeInfo->y;
                     vec.z = nodeInfo->z;
-                    float* unk50 = (float*)selectedStar->starNode;
+                    float* unk50 = (float*)selectedStar->node3D;
                     float offsetZ = vec.z - (self->starLookAt.z + unk50[0x2a]);
                     float offsetY = vec.y - (self->starLookAt.y + unk50[0x29]);
                     vector.x = vec.x - (self->starLookAt.x + unk50[0x28]);

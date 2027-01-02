@@ -5,16 +5,9 @@
 // (floats +0x38..+0x4c = {0, R, 0, G, 0, B}, alpha terms kept), then notifies it (vfunc +8, then +0x40(0)).
 // Otherwise falls through to the generic "Color" member handler sub_140d0dd80(a1, "Color", 0, 0).
 #include "types/GMemoryHeap.h"
+#include "types/GFxCharacter.h"
+#include "engine_views.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d9fa00_r: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d9fa00_r {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d9fa00_r) == 0xC, "Struct_140d9fa00_r layout");
-}
 
 namespace {
 // Struct_140d9fa00_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -32,17 +25,6 @@ struct Struct_140d9fa00_unk00 {
     unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d9fa00_unk00) == 0x48, "Struct_140d9fa00_unk00 layout");
-}
-
-namespace {
-// Struct_140d9fa00_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d9fa00_v3 {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x2C];
-    unsigned char colorTransform[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d9fa00_v3) == 0x40, "Struct_140d9fa00_v3 layout");
 }
 
 namespace {
@@ -72,7 +54,7 @@ namespace {
 struct Struct_140d9fa00_v5 {
     int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    Struct_140d9fa00_r* character;  // 08  src: GUESS (medium)
+    CountedObject* character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9fa00_v5) == 0x10, "Struct_140d9fa00_v5 layout");
 }
@@ -93,18 +75,18 @@ extern "C" void sub_140d9fa00(void** fnCall /* src: GUESS (medium) */) {
         return;
     }
     char* rax = (char*)self->thisObject;
-    Struct_140d9fa00_v3* colorTarget = 0;
+    GFxCharacter* colorTarget = 0;
     Struct_140d9fa00_v4* colorObject = (Struct_140d9fa00_v4*)(rax - 0x20);
     if (!rax)
         colorObject = 0;
     if (colorObject) {
         Struct_140d9fa00_v5* transformSlot = (Struct_140d9fa00_v5*)colorObject->targetRef;
         if (transformSlot) {
-            Struct_140d9fa00_r* r = transformSlot->character;
+            CountedObject* r = transformSlot->character;
             if (r) {
-                colorTarget = (Struct_140d9fa00_v3*)r;
-                colorTarget->refCount = r->refCount + 1;
-                colorTarget->refCount = colorTarget->refCount + 1;
+                colorTarget = (GFxCharacter*)r;
+                colorTarget->RefCount = r->refCount + 1;
+                colorTarget->RefCount = colorTarget->RefCount + 1;
                 GRefCountNTSImpl_Release((char*)colorTarget);
             } else {
                 if (--transformSlot->refCount == 0)
@@ -122,7 +104,7 @@ extern "C" void sub_140d9fa00(void** fnCall /* src: GUESS (medium) */) {
             float g = (float)(unsigned char)((unsigned)c >> 8);
             float b = (float)(unsigned char)c;
             Struct_140d9fa00_vt* vt = (Struct_140d9fa00_vt*)colorTarget->vtbl;
-            float* p = (float*)&colorTarget->colorTransform;
+            float* p = (float*)&colorTarget->ColorTransform;
             // retail rewrites both 16-byte lanes; the alpha terms (p[6], p[7]) keep their old values
             p[0] = 0;
             p[1] = r;

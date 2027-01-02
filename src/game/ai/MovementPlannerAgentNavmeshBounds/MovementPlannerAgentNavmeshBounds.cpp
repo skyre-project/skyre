@@ -2,6 +2,7 @@
 // Layout: types/MovementPlannerAgentNavmeshBounds.h
 #include "static_fixed_name.h"
 #include "types/IMovementQueryPathFollowing.h"
+#include "types/BSPathingRequest.h"
 #include "types/BSPathingLocation.h"
 #include "types/IMovementState.h"
 #include "types/Struct_14122d340.h"
@@ -27,14 +28,6 @@ namespace {
 // Struct_14122d770_begin_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14122d770_begin_el {
     unsigned char obstacle[0xA8];          // 00  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_14122d8d0_aspRequest: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14122d8d0_aspRequest {
-    unsigned char _pad_0[0xF8];
-    char* defaultParameters;                        // F8  src: GUESS (medium)
 };
 }
 
@@ -115,15 +108,6 @@ struct Struct_14122d980_movementData {
     int subState;                         // 2B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14122d980_movementData) == 0x2BC, "Struct_14122d980_movementData layout");
-}
-
-namespace {
-// Struct_14122d980_srcArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14122d980_srcArray {
-    unsigned char _pad_0[0x2A8];
-    int obstacleCount;                         // 2A8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14122d980_srcArray) == 0x2AC, "Struct_14122d980_srcArray layout");
 }
 
 // Opaque_14122d770_arg2: an object the code only passes on; src: SHAPE (class not known)
@@ -414,7 +398,7 @@ char MovementPlannerAgentNavmeshBounds::UpdateSmallDelta(Opaque_14122d770_arg2* 
 void MovementPlannerAgentNavmeshBounds::SetNewPath(void** aspRequest /* name src: FO4_PDB */ /* src: GUESS (low) */, volatile long** aspSolution /* name src: FO4_PDB */ /* src: GUESS (medium) */) {
     SKD_FN(14122d8d0);
     const WholeObject<MovementPlannerAgentNavmeshBounds, 0x20> self(this);  // called through the IMovementPathManagerAgent part at 20
-    MovementParameters* obj = (MovementParameters*)((Struct_14122d8d0_aspRequest*)(*aspRequest))->defaultParameters;  // src: GUESS (medium) [retyped obj -> MovementParameters: GUESS (confidence: medium), read off the code]
+    MovementParameters* obj = (MovementParameters*)((BSPathingRequest*)(*aspRequest))->defaultParameters;  // src: GUESS (medium) [retyped obj -> MovementParameters: GUESS (confidence: medium), read off the code]
     self->normalizedDeceleration = obj->GetDeceleration();
     *(int32_t*)&self->timeSinceLastRequest = 0x7F7FFFFF;  // max-float sentinel
     volatile long* newRef = *aspSolution;  // src: GUESS (medium)
@@ -428,7 +412,7 @@ void MovementPlannerAgentNavmeshBounds::SetNewPath(void** aspRequest /* name src
             operator_delete_sized((void*)oldRef, 0xB0);
         }
     }
-    obj = (MovementParameters*)((Struct_14122d8d0_aspRequest*)(*aspRequest))->defaultParameters;
+    obj = (MovementParameters*)((BSPathingRequest*)(*aspRequest))->defaultParameters;
     *(float*)&self->normalizedPathSpeed = obj->GetMaxSpeed();
 }
 
@@ -470,7 +454,7 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(float* dt /* src: GUES
         Struct_14122d980_movementData* movementData = (Struct_14122d980_movementData*)self->pendingObstacles;  // src: GUESS (low) movement data block
         int subState = movementData->subState;  // src: GUESS (low) sub-state
         if (subState == 0) {
-            Struct_14122d980_srcArray* srcArray = (Struct_14122d980_srcArray*)&movementData->obstacles;  // src: GUESS (low) source small array
+            MovementPlannerAgentNavmeshBounds* srcArray = (MovementPlannerAgentNavmeshBounds*)&movementData->obstacles;  // src: GUESS (low) source small array
             int bufFlag = self->boundPolygonCapacity;  // src: GUESS (low) heap-buffer flag
             char* elemPtr = (char*)&self->boundPolygons;  // src: GUESS (low) inline element storage
             char* heapPtr = elemPtr;  // src: GUESS (low) heap element pointer
@@ -490,9 +474,9 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(float* dt /* src: GUES
                 }
                 self->currentObstaclesSize = 0;
             }
-            BSTSmallArrayHeapAllocatorCore_Adopt((char*)&self->boundPolygonCapacity, (char*)srcArray, srcArray->obstacleCount, 0xa8, 0x2a0u);
-            self->currentObstaclesSize = srcArray->obstacleCount;
-            srcArray->obstacleCount = 0;
+            BSTSmallArrayHeapAllocatorCore_Adopt((char*)&self->boundPolygonCapacity, (char*)srcArray, srcArray->obstaclePolygonCount, 0xa8, 0x2a0u);
+            self->currentObstaclesSize = srcArray->obstaclePolygonCount;
+            srcArray->obstaclePolygonCount = 0;
             self->state = 1;
         } else if (subState == 1) {
             MovementPlannerAgentNavmeshBounds_RequestObstacleSet((char*)self, &pos, dispLen);

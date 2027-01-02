@@ -1,6 +1,7 @@
 // name: hkDataWorldDict::ObjectTracker::~ObjectTracker  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.516, 10 matched callees agree; declared hkDataWorldDict::ObjectTracker::~ObjectTracker(void))
 // sub_140c5cfd0: tears down hkDataWorldDict objects, warnings on external refs, and frees member containers.
 #include "types/hkError.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/Struct_140c5bc50.h"
 #include <windows.h>
 #include <stdint.h>
@@ -42,15 +43,6 @@ struct Struct_140c5cfd0_obj {
     int refCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5cfd0_obj) == 0x10, "Struct_140c5cfd0_obj layout");
-}
-
-namespace {
-// Struct_140c5cfd0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c5cfd0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140c5cfd0_DAT_1420bce08) == 0x28, "Struct_140c5cfd0_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -248,7 +240,7 @@ extern "C" void sub_140c5cfd0(Struct_140c5bc50* self /* src: GUESS (medium) */) 
             tls->cur = (char*)buf2;
         }
         if (cap2 >= 0) {
-            (*(void (**)(void**, void*, uint32_t))((Struct_140c5cfd0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            (*(void (**)(void**, void*, uint32_t))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 (void**)(&hkContainerHeapAllocator_s_alloc), buf2, (cap2 & 0x3FFFFFFF) << 3);
         }
     }
@@ -267,7 +259,7 @@ extern "C" void sub_140c5cfd0(Struct_140c5bc50* self /* src: GUESS (medium) */) 
         }
         arr1.size = 0;
         if (arr1.capAndFlags >= 0) {
-            (*(void (**)(void**, void*, uint32_t))((Struct_140c5cfd0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            (*(void (**)(void**, void*, uint32_t))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 (void**)(&hkContainerHeapAllocator_s_alloc), arr1.data, (arr1.capAndFlags & 0x3FFFFFFF) << 3);
         }
     }
@@ -277,7 +269,7 @@ extern "C" void sub_140c5cfd0(Struct_140c5bc50* self /* src: GUESS (medium) */) 
     int capB4 = v3->arraysByClassCapacity;
     v3->unkB0 = 0;
     if (capB4 >= 0) {
-        (*(void (**)(void**, void*, uint32_t))((Struct_140c5cfd0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void (**)(void**, void*, uint32_t))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             (void**)(&hkContainerHeapAllocator_s_alloc), v3->arraysByClass, (capB4 & 0x3FFFFFFF) << 4);
     }
     v3->arraysByClass = nullptr;
@@ -291,7 +283,7 @@ extern "C" void sub_140c5cfd0(Struct_140c5bc50* self /* src: GUESS (medium) */) 
     int cap5C = v3->objectsByClassCapacity;
     v3->objectsByClassCount = 0;
     if (cap5C >= 0) {
-        (*(void (**)(void**, void*, uint32_t))((Struct_140c5cfd0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void (**)(void**, void*, uint32_t))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             (void**)(&hkContainerHeapAllocator_s_alloc), v3->objectsByClass, (cap5C & 0x3FFFFFFF) << 4);
     }
     v3->objectsByClass = nullptr;
@@ -302,7 +294,7 @@ extern "C" void sub_140c5cfd0(Struct_140c5bc50* self /* src: GUESS (medium) */) 
     int cap2C = v3->subclassCapacity;
     v3->unk28 = 0;
     if (cap2C >= 0) {
-        (*(void (**)(void**, void*, uint32_t))((Struct_140c5cfd0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void (**)(void**, void*, uint32_t))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             (void**)(&hkContainerHeapAllocator_s_alloc), v3->subclasses, (cap2C & 0x3FFFFFFF) << 4);
     }
     v3->subclasses = nullptr;

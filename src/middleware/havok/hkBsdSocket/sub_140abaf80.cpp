@@ -9,15 +9,6 @@
 #include "types/hkOstream.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140abaf80_DAT_1420bce00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140abaf80_DAT_1420bce00 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140abaf80_DAT_1420bce00) == 0x28, "Struct_140abaf80_DAT_1420bce00 layout");
-}
-
 extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkStringBuf_printf(char* s, const char* fmt, ...);  // 140aadd40
@@ -104,7 +95,7 @@ extern "C" hkBsdSocket* sub_140abaf80(hkBsdSocket* self) {
     if (clientSock == 0xFFFFFFFFFFFFFFFFull) {
         strBuf.m_size = 0;
         if (strBuf.m_capFlags >= 0) {
-            (*(void (**)(void*, char*, uint32_t))((Struct_140abaf80_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->unk20)(
+            (*(void (**)(void*, char*, uint32_t))&((hkMemoryAllocator_vtbl*)hkContainerTempAllocator_s_alloc)->bufFree)(
                 &hkContainerTempAllocator_s_alloc, strBuf.m_data, strBuf.m_capFlags & 0x3FFFFFFF);
         }
         return nullptr;
@@ -121,7 +112,7 @@ extern "C" hkBsdSocket* sub_140abaf80(hkBsdSocket* self) {
 
     strBuf.m_size = 0;
     if (strBuf.m_capFlags >= 0) {
-        (*(void (**)(void*, char*, uint32_t))((Struct_140abaf80_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->unk20)(
+        (*(void (**)(void*, char*, uint32_t))&((hkMemoryAllocator_vtbl*)hkContainerTempAllocator_s_alloc)->bufFree)(
             &hkContainerTempAllocator_s_alloc, strBuf.m_data, strBuf.m_capFlags & 0x3FFFFFFF);
     }
     return result;

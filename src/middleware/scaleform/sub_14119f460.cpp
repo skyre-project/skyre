@@ -4,15 +4,6 @@
 #include <stdint.h>
 #include <math.h>
 
-namespace {
-// Struct_14119f460_b: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14119f460_b {
-    unsigned char _pad_0[0x272];
-    unsigned char savedBackground[0x6];  // 272  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14119f460_b) == 0x278, "Struct_14119f460_b layout");
-}
-
 extern "C" void png_build_gamma_table(png_struct* png_ptr);
 
 namespace {
@@ -130,7 +121,7 @@ extern "C" void sub_14119f460(png_struct* b) {
         }
     }
 
-    *(PngColor16*)((Struct_14119f460_b*)b)->savedBackground = *(PngColor16*)&b->background.index;
+    *(PngColor16*)&b->background_1 = *(PngColor16*)&b->background.index;
 
     if (color_type == 3 && b->num_trans != 0 &&
         fabs((double)(b->screen_gamma * b->gamma) - 1.0) < 0.05) {

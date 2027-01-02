@@ -2,6 +2,7 @@
 // Layout: types/BSGraphics__Renderer.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with BSGraphics__Renderer.cpp.
 #include "types/BSGraphics__Renderer.h"
+#include "types/BSGraphics__RendererData.h"
 #include "d3d11_slots.h"
 #include "global_names.h"  // global names
 namespace {
@@ -18,14 +19,6 @@ struct Struct_14100a050_dataBase_2 {
     unsigned char cubeMapViews[0x8];  // 2730  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100a050_dataBase_2) == 0x2738, "Struct_14100a050_dataBase_2 layout");
-}
-namespace {
-// Struct_14100a050_dataBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14100a050_dataBase {
-    unsigned char _pad_0[0x27C8];
-    unsigned char clearColor[0x8];  // 27C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14100a050_dataBase) == 0x27D0, "Struct_14100a050_dataBase layout");
 }
 // Opaque_14100a050_item: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14100a050_item;
@@ -77,12 +70,12 @@ void BSGraphics__Renderer::ApplyState(char deferred /* src: GUESS (low) */) {
         unsigned int count;  // src: GUESS (medium)
         if (g_BSGraphics_Renderer_SetRenderTarget_index != -1) {
             count = 1;
-            Struct_14100a050_dataBase* dataBase = (Struct_14100a050_dataBase*)BSGraphics_pData;  // src: GUESS (medium)
+            BSGraphics__RendererData* dataBase = (BSGraphics__RendererData*)BSGraphics_pData;  // src: GUESS (medium)
             Opaque_14100a050_obj0* obj0 = (Opaque_14100a050_obj0*)((void**)(((Struct_14100a050_dataBase_2*)dataBase)->cubeMapViews))[((long long)g_BSGraphics_RenderTargetManager_SetCurrentCubeMapRenderTarget_int + (long long)g_BSGraphics_Renderer_SetRenderTarget_index * 8)];  // src: GUESS (medium)
             boundObjects[0] = obj0;
             if (g_BSGraphics_Renderer_ApplyState_int_2 == 0) {
                 void* renderer = BSGraphics_pContext;  // src: GUESS (high)
-                ((void (*)(void*, void*, void*))(*(ID3D11DeviceContext_vtbl**)renderer)->ClearRenderTargetView)(renderer, obj0, &dataBase->clearColor);
+                ((void (*)(void*, void*, void*))(*(ID3D11DeviceContext_vtbl**)renderer)->ClearRenderTargetView)(renderer, obj0, (unsigned char(*)[8])&dataBase->clearColor);
                 g_BSGraphics_Renderer_ApplyState_int_2 = 4;
             }
         } else {

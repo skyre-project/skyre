@@ -51,16 +51,6 @@ struct Opaque_1401a7dc0_calleeResult;
 struct Opaque_1401ac180_ctxPtr;
 
 namespace {
-// Struct_1401aadc0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401aadc0_ref {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1401aadc0_ref) == 0x18, "Struct_1401aadc0_ref layout");
-}
-
-namespace {
 // Struct_1401a0450_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401a0450_entry {
     unsigned char _pad_0[0xA0];
@@ -203,17 +193,6 @@ extern "C" void operator_delete_array_sized(void* block, unsigned long long size
 // Opaque_1401aa050_subNode: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401aa050_subNode;
 namespace {
-// Struct_1401aa050_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401aa050_node {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1401aa050_node) == 0x128, "Struct_1401aa050_node layout");
-}
-namespace {
 // Struct_1401aa050_childRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401aa050_childRef {
     unsigned char _pad_0[0xF4];
@@ -224,7 +203,7 @@ struct Struct_1401aa050_childRef {
 };
 static_assert(sizeof(Struct_1401aa050_childRef) == 0x160, "Struct_1401aa050_childRef layout");
 }
-extern "C" unsigned int sub_1401aa050(Struct_1401aa050_node* node, unsigned char includeHidden);
+extern "C" unsigned int sub_1401aa050(NiNode* node, unsigned char includeHidden);
 // Opaque_1401aa650_form: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401aa650_form;
 namespace {
@@ -694,7 +673,7 @@ void TES::ReloadGridCells(Struct_1401a0450* unused, char full) {
             if (worldSpaceNow) BGSLargeRefData_DemoteAllLargeRefs((char*)&worldSpaceNow->largeRefData);
             int exteriorCount = g_TES_index;  // src: GUESS (medium) (loop bound for exteriorBuffer)
             for (u32 idx = 0; idx < (u32)exteriorCount; ++idx) {  // src: GUESS (medium)
-                Struct_1401aadc0_ref* ref = (Struct_1401aadc0_ref*)((long long*)this->exteriorBuffer)[idx];  // src: GUESS (medium)
+                TESObjectCELL* ref = (TESObjectCELL*)((long long*)this->exteriorBuffer)[idx];  // src: GUESS (medium)
                 if (ref && !((u32)ref->formFlags & 0x200000)) {
                     if (!TESObjectCELL_IsReferenceListLocked((long long)ref)) {
                         ((void (*)(void* mgr, long long o))TESDataHandler_UnloadCell_bbc80)(g_pTESDataHandler, ((long long*)this->exteriorBuffer)[idx]);
@@ -1131,12 +1110,12 @@ long long TES::CleanupTemporaryParticleCache() {
 // static
 unsigned int TES::RangedNodeVisibilityChangedCB(void* node__p, unsigned char includeHidden /* src: GUESS (medium) */) {
     SKD_FN(1401aa050);
-    Struct_1401aa050_node* node /* src: GUESS (medium) */ = (Struct_1401aa050_node*)node__p;
+    NiNode* node /* src: GUESS (medium) */ = (NiNode*)node__p;
     unsigned int sum = 0;  // src: GUESS (high)
     if (!node)
         return 0;
-    for (unsigned int index = 0; index < node->childCount; ++index) {  // src: GUESS (high)
-        char* child = *(char**)((char*)node->children + 8 * index);  // src: GUESS (medium)
+    for (unsigned int index = 0; index < node->children.freeIdx; ++index) {  // src: GUESS (high)
+        char* child = *(char**)((char*)node->children.data + 8 * index);  // src: GUESS (medium)
         if (child) {
             Struct_1401aa050_childRef* childRef = (Struct_1401aa050_childRef*)(*(char* (**)(char*))(*(char**)child + 0x48))(child);  // src: GUESS (low)
             unsigned int count;  // src: GUESS (medium)
@@ -1147,7 +1126,7 @@ unsigned int TES::RangedNodeVisibilityChangedCB(void* node__p, unsigned char inc
                 count = childRef->count;
             } else {
                 Opaque_1401aa050_subNode* subNode = (Opaque_1401aa050_subNode*)(*(char* (**)(char*))(*(char**)child + 0x18))(child);  // src: GUESS (medium)
-                count = sub_1401aa050((Struct_1401aa050_node*)subNode, includeHidden);
+                count = sub_1401aa050((NiNode*)subNode, includeHidden);
             }
             sum += count;
         }

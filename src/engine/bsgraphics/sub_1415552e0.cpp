@@ -1,16 +1,8 @@
 // name: ImageSpaceTextureRef::operator=  // src: GUESS (confidence: medium) (copies three numbers and a reference-counted texture pointer; ImageSpaceEffectHDR::Render uses it)
 #include "types/ImageSpaceTexture.h"
+#include "engine_views.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1415552e0_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415552e0_newPtr {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415552e0_newPtr) == 0xC, "Struct_1415552e0_newPtr layout");
-}
 
 namespace {
 // Struct_1415552e0_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -32,7 +24,7 @@ extern "C" ImageSpaceTexture* sub_1415552e0(ImageSpaceTexture* self /* src: GUES
     self->renderTarget = s->unk08;
     self->depthBuffer = s->unk0C;
     NiRefObject* oldPtr = (NiRefObject*)*(char**)self;  // src: GUESS (medium)
-    Struct_1415552e0_newPtr* newPtr = (Struct_1415552e0_newPtr*)s->target;  // src: GUESS (medium)
+    CountedObject* newPtr = (CountedObject*)s->target;  // src: GUESS (medium)
     if (((char*)oldPtr) != (char*)newPtr) {
         // Take a reference on the new object before releasing the old one.
         if (newPtr)

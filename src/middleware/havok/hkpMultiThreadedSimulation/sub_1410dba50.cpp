@@ -2,20 +2,13 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Scratch-block allocator: TLS-cached bump buffer, record fill, and optional out-record copy.
 #include "types/hkpProcessCollisionInput.h"
+#include "types/hkpSimulationIsland.h"
 #include "types/hkpWorld.h"
 #include "types/hkpMultiThreadedSimulation.h"
 #include "types/hkMemoryRouter.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1410dba50_info: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1410dba50_info {
-    unsigned char _pad_0[0x2C];
-    short storageIndex;  // 2C  src: GUESS (low)
-};
-}
 
 namespace {
 // Struct_1410dba50_rbx: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
@@ -181,7 +174,7 @@ extern "C" int* sub_1410dba50(hkpMultiThreadedSimulation* self, __int64 entries,
             bool zf = ((char*)rbx)[-0x18] == 0x13;
             rbx->sectorHeader = (__int64)sectorHeader;
             *(__int64*)rbx = *(__int64*)info;
-            *(short*)((char*)rbx - 8) = ((Struct_1410dba50_info*)(*(__int64*)info))->storageIndex;
+            *(short*)((char*)rbx - 8) = ((hkpSimulationIsland*)(*(__int64*)info))->storageIndex;
             rbx->jobData = *(__int64*)(long long*)&((hkpWorld*)((void*)self->world))->multithreadedSimulationJobData;
             if (zf)
                 rbx->unk48 = 0x10 * (__int64)*(int*)&rbx->unk48;

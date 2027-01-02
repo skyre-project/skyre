@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <new>
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
 namespace {
 // Struct_1412e7410_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -21,15 +22,6 @@ struct Struct_1412e7410_ptr {
     unsigned long long userId;  // 4B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412e7410_ptr) == 0x4C0, "Struct_1412e7410_ptr layout");
-}
-
-namespace {
-// Struct_1412e7410_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412e7410_ctx {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412e7410_ctx) == 0x1A78, "Struct_1412e7410_ctx layout");
 }
 
 namespace {
@@ -148,8 +140,8 @@ extern "C" char* sub_1412e7410(char* self /* src: GUESS (medium) */, unsigned lo
                 h22.ptr = built;
                 h22.deleter = &bnet_DeleteObject_d78c0;
 
-                Struct_1412e7410_ctx* ctx = (Struct_1412e7410_ctx*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(ctx->network, self, &h22);
+                bnet__GlobalContext* ctx = (bnet__GlobalContext*)bnet_GetGlobalContext();
+                bnet_Network_StartRequest((char *)ctx->network, self, &h22);
                 if (h22.deleter)
                     h22.deleter(h22.ptr);
                 h22.ptr = 0;

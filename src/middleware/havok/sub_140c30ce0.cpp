@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructed sub_140c30ce0: TLS tag-record allocator dispatch (TtList3 / StNarrow / 1419c09c0 tags), returns a2+0x20.
 #include "types/hkMemoryRouter.h"
+#include "types/hkpMoppCachedShapeMediator.h"
 #include "types/hkpAgent3ProcessInput.h"
 #include <windows.h>
 #include <intrin.h>
@@ -24,15 +25,6 @@ struct Struct_140c30ce0_a2 {
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140c30ce0_a2) == 0x28, "Struct_140c30ce0_a2 layout");
-}
-
-namespace {
-// Struct_140c30ce0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c30ce0_v12 {
-    unsigned char _pad_0[0x20];
-    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c30ce0_v12) == 0x28, "Struct_140c30ce0_v12 layout");
 }
 
 struct hkpShapeKeyTrackConsumer;  // src: HAVOK_SDK (no layout known, the code only passes it on)
@@ -77,7 +69,7 @@ struct Opaque_140c30ce0_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" unsigned int* sub_140c30ce0(hkpAgent3ProcessInput* self /* src: LE_MAP */, Struct_140c30ce0_a2* agentEntry /* src: GUESS (medium) */, Opaque_140c30ce0_a3* keyTrack /* src: GUESS (medium) */, hkpShapeKeyTrackConsumer* keyConsumer /* src: GUESS (medium) */) {
     tagRec(TlsGetValue(hkMonitorStream_m_instance), str_TtList3);
     unsigned int keyCount = *(unsigned int*)agentEntry;
-    Struct_140c30ce0_v12* shape = (Struct_140c30ce0_v12*)*(unsigned long long*)self->bodyB;
+    hkpMoppCachedShapeMediator* shape = (hkpMoppCachedShapeMediator*)*(unsigned long long*)self->bodyB;
     void* numShapeKeys = TlsGetValue(hkMonitorStream_m_instance);
     tagRec(numShapeKeys, str_StNarrow);
     long long keyBuf = hkpShapeKeyTrackConsumer_getShapeKeysInBuffer(keyTrack, keyCount, numShapeKeys);

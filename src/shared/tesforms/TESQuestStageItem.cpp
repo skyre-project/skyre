@@ -1,6 +1,7 @@
 // TESQuestStageItem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESQuestStageItem.h
 #include "types/PlayerCharacter.h"
+#include "engine_views.h"
 #include "types/TESFile.h"
 #include "types/TESQuestStageItem.h"
 #include <intrin.h>
@@ -49,14 +50,6 @@ struct ScrapBuf {
         MemoryManager_AutoScrapBuffer_dtor(&ptr);
     }
 };
-}
-namespace {
-// Struct_1403e1f60_evCb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403e1f60_evCb {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403e1f60_evCb) == 0xC, "Struct_1403e1f60_evCb layout");
 }
 namespace {
 // Struct_1403e1f60_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -256,7 +249,7 @@ long long TESQuestStageItem::Resolve(bool skipCheck /* src: GUESS (medium) (call
         ev.stage = stage;
         ev.item = item;
         eventResult = (long long)BSTEventSource_Notify_e24e0(&holder->unkA50, &ev);  // src: GUESS (low)
-        Struct_1403e1f60_evCb* evCb = (Struct_1403e1f60_evCb*)ev.cb;  // src: GUESS (medium) (callback copied back out of the event record)
+        CountedObject* evCb = (CountedObject*)ev.cb;  // src: GUESS (medium) (callback copied back out of the event record)
         char* evCbCopy = (char*)evCb;  // src: GUESS (low)
         if (evCb) {
             long refsAfter = _InterlockedExchangeAdd((volatile long*)&evCb->refCount, -1);  // src: GUESS (low)

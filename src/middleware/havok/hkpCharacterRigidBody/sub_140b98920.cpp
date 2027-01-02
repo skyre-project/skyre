@@ -4,54 +4,12 @@
 // hkfix: the stack array at rsp+0x20 is ONE object (hkLocalArray-style {data, size, capAndFlags, initData,
 // initCap}) whose address is passed to vfn +0x20/+0x28 -- it was split into five separate locals.
 #include "types/hkMemoryRouter.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b98920_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b98920_v15 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b98920_v15) == 0x18, "Struct_140b98920_v15 layout");
-}
-
-namespace {
-// Struct_140b98920_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b98920_v7 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b98920_v7) == 0x18, "Struct_140b98920_v7 layout");
-}
-
-namespace {
-// Struct_140b98920_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b98920_Value {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b98920_Value) == 0x20, "Struct_140b98920_Value layout");
-}
-
-namespace {
-// Struct_140b98920_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b98920_v14 {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCommand;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b98920_v14) == 0x20, "Struct_140b98920_v14 layout");
-}
 
 namespace {
 // Struct_140b98920_v20: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -89,13 +47,13 @@ static_assert(sizeof(LocalArray) == 0x20, "LocalArray");
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_140b98920(__int64* character /* src: GUESS (medium) */, __int64 stepInfo /* src: GUESS (medium) */, int* out /* src: GUESS (medium) */) {
-    Struct_140b98920_Value* Value = (Struct_140b98920_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b98920_v7* unk08 = (Struct_140b98920_v7*)Value->writeCursor;
-    if ((unsigned long long)unk08 < Value->bufferEnd) {
-        unk08->timerName = str_TtcheckSupport;
+    hkMonitorStream* Value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* unk08 = (hkMonitorStream__TimerCommand*)Value->end;
+    if ((unsigned long long)unk08 < ((unsigned long long)Value->capacityMinusPadding)) {
+        unk08->name = str_TtcheckSupport;
         unsigned long long timeStamp = __rdtsc();
         unk08->timeStamp = timeStamp;
-        Value->writeCursor = (unsigned long long)&unk08->nextRecord;
+        Value->end = (char *)(unsigned long long)&unk08->next;
     }
     LocalArray arr;
     arr.data = 0;
@@ -117,13 +75,13 @@ extern "C" __int64 sub_140b98920(__int64* character /* src: GUESS (medium) */, _
     *out = supportedState;
     if (supportedState)
         (*(void (**)(void*, void*, unsigned int, int*))(*character + 0x28))(character, &arr, 0u, out);
-    Struct_140b98920_v14* monitorStream = (Struct_140b98920_v14*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b98920_v15* timerCommand = (Struct_140b98920_v15*)monitorStream->timerCommand;
-    if ((unsigned long long)timerCommand < monitorStream->bufferEnd) {
-        timerCommand->timerName = str_Et;
+    hkMonitorStream* monitorStream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* timerCommand = (hkMonitorStream__TimerCommand*)monitorStream->end;
+    if ((unsigned long long)timerCommand < ((unsigned long long)monitorStream->capacityMinusPadding)) {
+        timerCommand->name = str_Et;
         unsigned long long timeStamp = __rdtsc();
         timerCommand->timeStamp = timeStamp;
-        monitorStream->timerCommand = (unsigned long long)&timerCommand->nextRecord;
+        monitorStream->end = (char *)(unsigned long long)&timerCommand->next;
     }
     int size = arr.size;
     __int64 initData = (__int64)arr.initData;

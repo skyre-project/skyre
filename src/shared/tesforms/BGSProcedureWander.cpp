@@ -2,6 +2,8 @@
 // Layout: types/BGSProcedureWander.h
 #include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
+#include "types/BGSProcessParams.h"
+#include "types/Actor.h"
 #include "types/BGSPackageDataList.h"
 #include "types/BGSProcedureFleeExecState.h"
 #include "types/BGSProcessContext.h"
@@ -44,24 +46,6 @@ struct Struct_140494c00_state_2 {
     unsigned char _pad_21[0x3];
 };
 static_assert(sizeof(Struct_140494c00_state_2) == 0x24, "Struct_140494c00_state_2 layout");
-}
-
-namespace {
-// Struct_140494aa0_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140494aa0_ret {
-    unsigned char _pad_0[0xF8];
-    long long currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140494aa0_ret) == 0x100, "Struct_140494aa0_ret layout");
-}
-
-namespace {
-// Struct_140494aa0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140494aa0_unk00 {
-    unsigned char _pad_0[0x34];
-    int processLevel;  // 34  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140494aa0_unk00) == 0x38, "Struct_140494aa0_unk00 layout");
 }
 
 namespace {
@@ -123,8 +107,8 @@ __int64 BGSProcedureWander::Process(Struct_140494aa0* arContext /* name src: FO4
                                                                                                                 (child = inner->location) != 0 &&
                                                                                                                     (ret = ((unsigned char (*)(__int64))(*(IAIWorldLocation_vtbl**)child)->IsValid)((__int64)child), (unsigned char)ret))) {
         ret = *(long long*)arContext->processParams;
-        if (((Struct_140494aa0_ret*)ret)->currentProcess) {
-            int mode = ((Struct_140494aa0_unk00*)arContext->processParams)->processLevel;  // src: GUESS (medium)
+        if (((Actor*)ret)->currentProcess) {
+            int mode = ((BGSProcessParams*)arContext->processParams)->processLevel;  // src: GUESS (medium)
             if (mode) {
                 ret = (unsigned int)(mode - 1);
                 if ((unsigned int)ret <= 2)

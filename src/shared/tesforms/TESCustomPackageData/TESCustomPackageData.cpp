@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/Character.h"
+#include "types/BSFixedString.h"
 #include "types/PackageTarget.h"
 #include "types/Struct_14049ed10.h"
 #include "types/BGSPackageDataList.h"
@@ -117,16 +118,6 @@ static_assert(sizeof(Struct_14049f9a0_flagsC) == 0x10, "Struct_14049f9a0_flagsC 
 }
 
 namespace {
-// Struct_14049ef00_oldNameMap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14049ef00_oldNameMap {
-    long refCount;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    unsigned char nameMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSPackageDataNameMap)
-};
-static_assert(sizeof(Struct_14049ef00_oldNameMap) == 0x10, "Struct_14049ef00_oldNameMap layout");
-}
-
-namespace {
 // Struct_14049f9a0_keyA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049f9a0_keyA {
     unsigned char _pad_0[0x10];
@@ -138,9 +129,6 @@ static_assert(sizeof(Struct_14049f9a0_keyA) == 0x18, "Struct_14049f9a0_keyA layo
 
 // Opaque_14049ef00_treeBase: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14049ef00_treeBase;
-
-// Opaque_14049f360_lookupResult: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14049f360_lookupResult;
 
 // Opaque_14049f440_vtblResultA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14049f440_vtblResultA;
@@ -353,10 +341,10 @@ long long TESCustomPackageData::Copy_14049ef00(TESPackageData* package, TESForm*
         if (this->templateParent) {
             BSTSmartPointer_TESCustomPackageData_SharedData_assign(&this->nameMap, &((Struct_14049ef00_package*)package)->nameMap);
         } else {
-            volatile Struct_14049ef00_oldNameMap* oldNameMap = (Struct_14049ef00_oldNameMap*)this->nameMap;  // src: GUESS (medium)
+            volatile BGSPackageDataNameMap* oldNameMap = this->nameMap;  // src: GUESS (medium)
             if (oldNameMap) {
                 this->nameMap = 0;
-                if (_InterlockedExchangeAdd(&oldNameMap->refCount, -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&oldNameMap->unk00, -1) == 1) {
                     BSTArray_dtor_9fd40((char*)&oldNameMap->nameMap);
                     operator_delete_sized((void*)oldNameMap, 0x20);
                 }
@@ -458,7 +446,7 @@ long long TESCustomPackageData::BuildKeepAnEyeOnProcedureTree() {
     {
         // scoped so the temporary string is released before the registrations
         Pursue pursueStr;  // src: GUESS (medium)
-        Opaque_14049f360_lookupResult* lookupResult = (Opaque_14049f360_lookupResult*)BSFixedString_ctor_b0f90((char**)&pursueStr, "Pursue");  // src: GUESS (medium)
+        BSFixedString* lookupResult = (BSFixedString*)BSFixedString_ctor_b0f90((char**)&pursueStr, "Pursue");  // src: GUESS (medium)
         pursueForm = BSTCreateFactoryManager_BSFixedString_IProcedure_256_Create((unsigned long long*)lookupResult);
     }
     handle = (BGSProcedureTreeProcedure*)BSTCreateFactoryManager_Create((unsigned long long*)BGSTypedItem_BGSProcedureTreeProcedure_BGSProcedureTreeConditionalItem_TypeName);

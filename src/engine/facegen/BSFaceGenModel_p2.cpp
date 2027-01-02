@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSFaceGenModel.cpp.
 #include "mem_context.h"
 #include "types/BSResourceEntry.h"
+#include "engine_views.h"
 #include "types/NiSkinInstance.h"
 #include "types/NiNode.h"
 #include "types/NiAVObject.h"
@@ -26,24 +27,6 @@ struct Struct_1404357a0_AnimHandleGuard_base {
     unsigned int unk30;  // 30
 };
 static_assert(sizeof(Struct_1404357a0_AnimHandleGuard_base) == 0x34, "Struct_1404357a0_AnimHandleGuard_base layout");
-}
-
-namespace {
-// Struct_1404357a0_newNif: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404357a0_newNif {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404357a0_newNif) == 0xC, "Struct_1404357a0_newNif layout");
-}
-
-namespace {
-// Struct_1404357a0_oldNif: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404357a0_oldNif {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404357a0_oldNif) == 0xC, "Struct_1404357a0_oldNif layout");
 }
 
 namespace {
@@ -241,14 +224,14 @@ bool BSFaceGenModel::LoadModelMesh(void* modelDB /* src: GUESS (medium) */, cons
                 LoadContext ctx;
 
                 DataObj* d = (DataObj*)this->modelMeshData;
-                Struct_1404357a0_oldNif* oldNif = (Struct_1404357a0_oldNif*)d->nifRoot;
-                Struct_1404357a0_newNif* newNif = (Struct_1404357a0_newNif*)nif.p;
+                NiRefObject* oldNif = (NiRefObject*)d->nifRoot;
+                CountedObject* newNif = (CountedObject*)nif.p;
                 if ((char*)oldNif != (char*)newNif) {
                     if (newNif)
                         _InterlockedIncrement((volatile long*)&newNif->refCount);
                     d->nifRoot = newNif;
-                    if (oldNif && _InterlockedExchangeAdd((volatile long*)&oldNif->refCount, -1) == 1) {
-                        ((NiRefObject*)oldNif)->DeleteThis();
+                    if (oldNif && _InterlockedExchangeAdd((volatile long*)&oldNif->_refCount, -1) == 1) {
+                        oldNif->DeleteThis();
                     }
                 }
 

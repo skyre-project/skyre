@@ -4,6 +4,7 @@
 #include "static_fixed_name.h"
 #include "mem_context.h"
 #include "types/PlayerCharacter.h"
+#include "types/BGSTopicSubtypeUnion.h"
 #include "types/MenuTopicManager.h"
 #include "types/EffectSetting.h"
 #include "types/BSHandleRefObject.h"
@@ -303,37 +304,12 @@ struct Struct_140562d30_attached {
 static_assert(sizeof(Struct_140562d30_attached) == 0x8, "Struct_140562d30_attached layout");
 }
 namespace {
-// Struct_140563770_heldD8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140563770_heldD8 {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140563770_heldD8) == 0x28, "Struct_140563770_heldD8 layout");
-}
-namespace {
-// Struct_140563770_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140563770_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140563770_unk20) == 0x10, "Struct_140563770_unk20 layout");
-}
-namespace {
 // Struct_140563770_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140563770_self {
     unsigned char _pad_0[0xD8];
-    Struct_140563770_heldD8* heldTarget;  // D8  src: GUESS (low)
+    TESObjectREFR* heldTarget;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140563770_self) == 0xE0, "Struct_140563770_self layout");
-}
-namespace {
-// Struct_140563770_heldD0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140563770_heldD0 {
-    unsigned char _pad_0[0x20];
-    Struct_140563770_unk20* unk20;      // 20
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140563770_heldD0) == 0x30, "Struct_140563770_heldD0 layout");
 }
 namespace {
 // Struct_140566970_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -498,8 +474,6 @@ extern "C" float DAT_1420a0010;
 extern "C" char DAT_1420b6868;
 typedef long long (*Call8Fn)(long long, long long, long long, long long, char, char, char, char);
 struct BGSStoryTeller;
-// Opaque_1406735d0_target: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406735d0_target;
 extern "C" CustomActorPackageData* ExtraDataList_GetActorPackageData(void* a);  // 14016db10
 extern "C" void* AIProcess_GetActorPackage(AIProcess* a);  // 1407220d0
 extern "C" long long BGSTopicSubtypeUnion_GetTopicInfo(void* p, Actor* a1, void* g, unsigned char* d);  // 1403ae570
@@ -922,17 +896,17 @@ unsigned int Actor::IsTargetWithinReach(Actor* target /* src: GUESS (low) */) {
 void Actor::ReleaseCombatRefs() {
     SKD_FN(140563770);
     if (--*(int*)&this->actorState1.lifeState == 0) {
-        Struct_140563770_heldD0* heldD0 = (Struct_140563770_heldD0*)*(char**)&static_cast<BSTEventSinkT<BSTransformDeltaEvent>&>(*this);  // src: GUESS (medium)
+        TESObjectREFR* heldD0 = (TESObjectREFR*)*(char**)&static_cast<BSTEventSinkT<BSTransformDeltaEvent>&>(*this);  // src: GUESS (medium)
         if (heldD0) {
             *(char**)&static_cast<BSTEventSinkT<BSTransformDeltaEvent>&>(*this) = 0;
             // Refcount at +0x28 of the held object; the last release goes through its vtable slot 1.
-            if (((_InterlockedExchangeAdd((volatile long*)&heldD0->refCount, -1) - 1) & 0x3FF) == 0)
-                ((NiRefObject*)&heldD0->unk20)->DeleteThis();
+            if (((_InterlockedExchangeAdd((volatile long*)&heldD0->_refCount, -1) - 1) & 0x3FF) == 0)
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*heldD0))->DeleteThis();
         }
-        Struct_140563770_heldD8* heldD8 = ((Struct_140563770_self*)this)->heldTarget;  // src: GUESS (medium)
+        TESObjectREFR* heldD8 = ((Struct_140563770_self*)this)->heldTarget;  // src: GUESS (medium)
         if (heldD8) {
             ((Struct_140563770_self*)this)->heldTarget = 0;
-            NiRefObject* heldD8Obj = (NiRefObject*)&heldD8->handleRefObject;  // src: GUESS (medium)
+            NiRefObject* heldD8Obj = (NiRefObject*)&static_cast<BSHandleRefObject&>(*heldD8);  // src: GUESS (medium)
             if (((_InterlockedExchangeAdd(&heldD8Obj->_refCount, -1) - 1) & 0x3FF) == 0)
                 heldD8Obj->DeleteThis();
         }
@@ -1466,7 +1440,7 @@ TESTopicInfo* Actor::GetForceGreetTopic() {
         void* owner = ((void* (*)(void*))(*(ActorPackageData_vtbl**)targetRef)->GetProcedureExecState)(targetRef);  // src: GUESS (low)
         if (!owner)
             goto L11;
-        Opaque_1406735d0_target* target = (Opaque_1406735d0_target*)(*(void* (**)(void*))(*(char**)owner + 0x18))(owner);  // src: GUESS (low)
+        BGSTopicSubtypeUnion* target = (BGSTopicSubtypeUnion*)(*(void* (**)(void*))(*(char**)owner + 0x18))(owner);  // src: GUESS (low)
         if (!target)
             goto L11;
         flag = 0;

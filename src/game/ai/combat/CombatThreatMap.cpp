@@ -1,6 +1,7 @@
 // CombatThreatMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatThreatMap.h
 #include "types/CombatThreatMap.h"
+#include "types/BSHandleRefObject.h"
 #include "types/CombatThreat.h"
 #include "skd_ints.h"
 #include "types/NiRefObject.h"
@@ -66,14 +67,6 @@ struct Struct_140864270_cur {
 static_assert(sizeof(Struct_140864270_cur) == 0x18, "Struct_140864270_cur layout");
 }
 namespace {
-// Struct_140864270_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140864270_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140864270_unk20) == 0x10, "Struct_140864270_unk20 layout");
-}
-namespace {
 // Struct_140864270_handleTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140864270_handleTarget {
     unsigned char _pad_0[0x20];
@@ -88,22 +81,6 @@ struct Struct_140864270_handleTarget {
     float locationZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140864270_handleTarget) == 0x60, "Struct_140864270_handleTarget layout");
-}
-namespace {
-// Struct_140864270_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140864270_target {
-    unsigned char _pad_0[0x20];
-    Struct_140864270_unk20* handleRefObject;      // 20  src: GUESS (low)
-    long refCount;                         // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x1C];
-    float angleX;                        // 48  src: GUESS (medium)
-    float angleY;                        // 4C  src: GUESS (medium)
-    float angleZ;                        // 50  src: GUESS (medium)
-    float locationX;                        // 54  src: GUESS (medium)
-    float locationY;                        // 58  src: GUESS (medium)
-    float locationZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140864270_target) == 0x60, "Struct_140864270_target layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void CombatThreat_UpdateThreatDirection(char* self, char* projectile);  // 140863f50
@@ -433,21 +410,21 @@ void CombatThreatMap::UpdateThreats() {
             if (!skip) {
                 Struct_140864270_handleTarget* handleTarget = 0;  // src: GUESS (low)
                 BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&actor->threatRefHandle, (char**)&handleTarget);
-                Struct_140864270_target* target = (Struct_140864270_target*)handleTarget;  // src: GUESS (medium)
+                Projectile* target = (Projectile*)handleTarget;  // src: GUESS (medium)
                 if (target) {
-                    actor->threatLocation.x = target->locationX;
-                    actor->threatLocation.y = target->locationY;
-                    actor->threatLocation.z = target->locationZ;
-                    actor->threatAngle.x = target->angleX;
-                    actor->threatAngle.y = target->angleY;
-                    actor->threatAngle.z = target->angleZ;
+                    actor->threatLocation.x = target->data.location.x;
+                    actor->threatLocation.y = target->data.location.y;
+                    actor->threatLocation.z = target->data.location.z;
+                    actor->threatAngle.x = target->data.angle.x;
+                    actor->threatAngle.y = target->data.angle.y;
+                    actor->threatAngle.z = target->data.angle.z;
                     CombatThreat_UpdateThreatDirection((char*)actor, (char*)target);
                 } else {
                     dropNode = true;
                 }
                 if (target) {
-                    if ((_InterlockedExchangeAdd(&target->refCount, -1) - 1 & 0x3FF) == 0)
-                        ((NiRefObject*)&target->handleRefObject)->DeleteThis();
+                    if ((_InterlockedExchangeAdd((long*)&target->_refCount, -1) - 1 & 0x3FF) == 0)
+                        ((NiRefObject*)&static_cast<BSHandleRefObject&>(*target))->DeleteThis();
                     actor = actorHeld;
                 }
             }

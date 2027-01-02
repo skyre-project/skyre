@@ -2,28 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14134dc00: builds a /ugcmods/v2/collection request object from a shared-ptr arg, then releases a2's ref.
 #include "bnet_request_object.h"
+#include "types/std__Ref_count_base.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"
-
-namespace {
-// Struct_14134dc00_c: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14134dc00_c {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14134dc00_c) == 0x10, "Struct_14134dc00_c layout");
-}
-
-namespace {
-// Struct_14134dc00_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14134dc00_v10 {
-    Struct_14134dc00_c* vtbl;          // 00  src: GUESS (medium)
-    int refCount;                          // 08  src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14134dc00_v10) == 0x10, "Struct_14134dc00_v10 layout");
-}
 
 struct Client;
 struct SP {
@@ -55,7 +38,7 @@ extern "C" void* sub_14134dc00(bnet::JsonRequest* self, void** sharedSession /* 
     void* acceptType;
     SP s1;
     SP s2;
-    Struct_14134dc00_v10* controlBlock;
+    std__Ref_count_base* controlBlock;
 
     bnet_Request_ctor_d39a0(self, 0xA, str_ugcmodsV2Collection_2, 1, 0, 0);
     bnet::SetVtbl(self, bnet_Mods_CollectionRequest_Base_vftable);
@@ -74,10 +57,10 @@ extern "C" void* sub_14134dc00(bnet::JsonRequest* self, void** sharedSession /* 
     s1.p = 0;
     s1.rc = 0;
     {
-        Struct_14134dc00_c* c = (Struct_14134dc00_c*)sharedSession[1];
+        CountedObject* c = (CountedObject*)sharedSession[1];
         if (c) {
-            _InterlockedIncrement((volatile long*)c->refCount);
-            c = (Struct_14134dc00_c*)sharedSession[1];
+            _InterlockedIncrement((volatile long*)&c->refCount);
+            c = (CountedObject*)sharedSession[1];
         }
         s1.p = sharedSession[0];
         s1.rc = c;
@@ -89,10 +72,10 @@ extern "C" void* sub_14134dc00(bnet::JsonRequest* self, void** sharedSession /* 
     s2.p = 0;
     s2.rc = 0;
     {
-        Struct_14134dc00_c* c = (Struct_14134dc00_c*)sharedSession[1];
+        CountedObject* c = (CountedObject*)sharedSession[1];
         if (c) {
-            _InterlockedIncrement((volatile long*)c->refCount);
-            c = (Struct_14134dc00_c*)sharedSession[1];
+            _InterlockedIncrement((volatile long*)&c->refCount);
+            c = (CountedObject*)sharedSession[1];
         }
         s2.p = sharedSession[0];
         s2.rc = c;
@@ -101,12 +84,12 @@ extern "C" void* sub_14134dc00(bnet::JsonRequest* self, void** sharedSession /* 
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     bnet_Mods_CreateCollectionParameters_WriteJson(self, manifest);
 
-    controlBlock = (Struct_14134dc00_v10*)sharedSession[1];
+    controlBlock = (std__Ref_count_base*)sharedSession[1];
     if (controlBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->useCount, -1) == 1) {
             (*(void (**)(void*))(controlBlock->vtbl))(controlBlock);
             if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
-                (*(void (**)(void*))(controlBlock->vtbl)->refCount)(controlBlock);
+                (*(void (**)(void*))&(((CountedObject *)controlBlock->vtbl))->refCount)(controlBlock);
         }
     }
     return self;

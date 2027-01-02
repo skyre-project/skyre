@@ -70,15 +70,6 @@ static_assert(sizeof(Struct_14021d170_p) == 0x80, "Struct_14021d170_p layout");
 }
 
 namespace {
-// Struct_14021d170_refSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14021d170_refSub {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14021d170_refSub) == 0x10, "Struct_14021d170_refSub layout");
-}
-
-namespace {
 // Struct_14021d170_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021d170_sub {
     unsigned char _pad_0[0x7C];
@@ -105,17 +96,6 @@ struct Struct_14021d170_vftbl {
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14021d170_vftbl) == 0x40, "Struct_14021d170_vftbl layout");
-}
-
-namespace {
-// Struct_14021d170_child: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14021d170_child {
-    unsigned char _pad_0[0x10];
-    char* name;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x118];
-    void* skinInstance;  // 130  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14021d170_child) == 0x138, "Struct_14021d170_child layout");
 }
 
 namespace {
@@ -433,7 +413,7 @@ void* sub_14021d170(
                         goto next_iter;
                     }
 
-                    Struct_14021d170_prop* prop = (Struct_14021d170_prop*)*(char**)&((Struct_14021d170_child*)child)->skinInstance;
+                    Struct_14021d170_prop* prop = (Struct_14021d170_prop*)*(char**)&((BSGeometry*)child)->skinInstance;
                     if (prop && spObj && hasData) {
                         NiObject* subProp = (NiObject*)(prop->subProp);
                         if (subProp) {
@@ -442,16 +422,16 @@ void* sub_14021d170(
                             if (localTex) {
                                 _InterlockedIncrement(&localTex->refCount);
                             }
-                            RefObject* clonedProp = (RefObject*)NiObject_Clone_dc850((void**)((Struct_14021d170_child*)child)->skinInstance);
-                            RefObject* oldProp = (RefObject*)((Struct_14021d170_child*)child)->skinInstance;
+                            RefObject* clonedProp = (RefObject*)NiObject_Clone_dc850((void**)((BSGeometry*)child)->skinInstance);
+                            RefObject* oldProp = (RefObject*)((BSGeometry*)child)->skinInstance;
                             if (oldProp != clonedProp) {
                                 if (clonedProp) {
                                     _InterlockedIncrement(&clonedProp->refCount);
                                 }
-                                ((Struct_14021d170_child*)child)->skinInstance = clonedProp;
+                                ((BSGeometry*)child)->skinInstance = (NiSkinInstance *)clonedProp;
                                 ReleaseRef(oldProp);
                             }
-                            Struct_14021d170_newProp* newProp = (Struct_14021d170_newProp*)*(char**)&((Struct_14021d170_child*)child)->skinInstance;
+                            Struct_14021d170_newProp* newProp = (Struct_14021d170_newProp*)*(char**)&((BSGeometry*)child)->skinInstance;
                             RefObject* oldSub = (RefObject*)newProp->tex;
                             if (oldSub != localTex) {
                                 if (localTex) {
@@ -498,7 +478,7 @@ void* sub_14021d170(
                         }
                     }
 
-                    void** prop = (void**)((Struct_14021d170_child*)child)->skinInstance;
+                    void** prop = (void**)((BSGeometry*)child)->skinInstance;
                     if (prop) {
                         if (!savedNode) {
                             savedNode = child;
@@ -529,7 +509,7 @@ void* sub_14021d170(
                                         *(char**)((char*)((Struct_14021d170_unk130*)prop)->boneWorldTransforms + byteOff) = resolved;
                                     }
                                 } else {
-                                    const char* childName = ((Struct_14021d170_child*)child)->name;
+                                    const char* childName = ((BSGeometry*)child)->name.data;
                                     if (childName) {
                                         const char* itemName = ((Struct_14021d170_byteOff*)(*(char**)((char*)itemArr + byteOff)))->name;
                                         size_t len = -1;
@@ -594,9 +574,9 @@ void* sub_14021d170(
 
 cleanup:
     if (refEntry) {
-        Struct_14021d170_refSub* refSub = (Struct_14021d170_refSub*)&refEntry->handleRefObject;
-        if (((_InterlockedExchangeAdd((volatile long*)&refSub->refCount, -1) - 1) & 0x3ff) == 0) {
-            ((NiRefObject*)refSub)->DeleteThis();
+        NiRefObject* refSub = (NiRefObject*)&refEntry->handleRefObject;
+        if (((_InterlockedExchangeAdd((volatile long*)&refSub->_refCount, -1) - 1) & 0x3ff) == 0) {
+            refSub->DeleteThis();
         }
     }
     ReleaseRef(spTex);

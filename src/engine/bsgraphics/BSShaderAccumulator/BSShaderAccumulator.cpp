@@ -4,6 +4,7 @@
 #include "polymorphic_object.h"
 #include "ref_release.h"
 #include "types/NiObject.h"
+#include "types/_nested.h"
 #include "types/BSDismemberSkinInstance.h"
 #include "types/NiRefObject.h"
 #include "types/BSShaderLightData.h"
@@ -53,24 +54,6 @@ struct Struct_141520f70_slot {
 }
 
 namespace {
-// Struct_14151e4e0_lightData_2: the part of an object this function uses; src: SHAPE (a view, used as BSShaderPropertyLightData by the code it comes from or goes to, field names from there)
-struct Struct_14151e4e0_lightData_2 {
-    unsigned char _pad_0[0x20];
-    unsigned char lightListChanged;  // 20
-};
-static_assert(sizeof(Struct_14151e4e0_lightData_2) == 0x21, "Struct_14151e4e0_lightData_2 layout");
-}
-
-namespace {
-// Struct_14151e9c0_extra: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14151e9c0_extra {
-    unsigned char _pad_0[0x20];
-    char lightListChanged;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14151e9c0_extra) == 0x21, "Struct_14151e9c0_extra layout");
-}
-
-namespace {
 // Struct_14151e4e0_lightData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151e4e0_lightData {
     unsigned char _pad_0[0x20];
@@ -97,7 +80,6 @@ static_assert(sizeof(Struct_14151e940_list) == 0x8, "Struct_14151e940_list layou
 }
 
 namespace {
-struct Struct_14151e4e0_pass;
 struct Struct_14151e9c0_cur;
 struct Struct_14151eba0_node;
 struct Struct_14151ec10_node;
@@ -112,20 +94,9 @@ struct Opaque_14151e180_o3;
 namespace {
 // Struct_14151e4e0_additionalPasses: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151e4e0_additionalPasses {
-    Struct_14151e4e0_pass* pass;  // 00  src: GUESS (low)
+    BSRenderPass* pass;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14151e4e0_additionalPasses) == 0x8, "Struct_14151e4e0_additionalPasses layout");
-}
-
-namespace {
-// Struct_14151e4e0_pass: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14151e4e0_pass {
-    unsigned char _pad_0[0x1C];
-    unsigned char accumulationHint;  // 1C  src: GUESS (medium)
-    unsigned char _pad_1D[0xB];
-    Struct_14151e4e0_pass* next;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14151e4e0_pass) == 0x30, "Struct_14151e4e0_pass layout");
 }
 
 namespace {
@@ -193,26 +164,6 @@ struct Struct_14151ec10_renderPasses {
     Struct_14151ec10_node* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151ec10_renderPasses) == 0x8, "Struct_14151ec10_renderPasses layout");
-}
-
-namespace {
-// Struct_14151e9c0_it: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14151e9c0_it {
-    unsigned char _pad_0[0x1C];
-    unsigned char accumulationHint;  // 1C  src: GUESS (low)
-    unsigned char _pad_1D[0xB];
-    void* next;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14151e9c0_it) == 0x30, "Struct_14151e9c0_it layout");
-}
-
-namespace {
-// Struct_14151e9c0_linked_unk70: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14151e9c0_linked::unk70; used as BSShaderPropertyLightData by the code it comes from or goes to, field names from there)
-struct Struct_14151e9c0_linked_unk70 {
-    unsigned char _pad_0[0x20];
-    char lightListChanged;  // 20
-};
-static_assert(sizeof(Struct_14151e9c0_linked_unk70) == 0x21, "Struct_14151e9c0_linked_unk70 layout");
 }
 
 namespace {
@@ -353,14 +304,6 @@ extern "C" void* BSShader_MakeRenderPass(BSShader*, BSShaderProperty*, BSTriShap
 extern "C" long long BSBatchRenderer_RenderPassImmediately(BSRenderPass*, unsigned int, unsigned char, unsigned int);  // 141560340
 extern "C" void BSRenderPass_ClearRenderPass(BSRenderPass*);  // 141555920
 struct NiObject;
-namespace {
-// Struct_14151e430_recursiveLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14151e430_recursiveLock {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14151e430_recursiveLock) == 0x8, "Struct_14151e430_recursiveLock layout");
-}
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" unsigned int VisitNodeTreeRecursive_21890(NiObject* a, void* b);  // 141521890
 namespace {
@@ -617,10 +560,10 @@ bool BSShaderAccumulator::RegisterObject(BSGeometry* geometry /* src: GUESS (hig
                 BSShaderProperty* additionalProperty = multiIndex->additionalShaderProperty;  // src: GUESS (low)
                 if (additionalProperty) {
                     // lightData byte is copied into the additional property's light data
-                    ((Struct_14151e4e0_lightData_2*)additionalProperty->lightData)->lightListChanged = lightDataByte;
+                    (*(unsigned char*)&((clib::BSShaderPropertyLightData*)additionalProperty->lightData)->lightListChanged) = lightDataByte;
                     Struct_14151e4e0_additionalPasses* additionalPasses = (Struct_14151e4e0_additionalPasses*)additionalProperty->GetRenderPasses(geometry, this->renderMode, this);  // src: GUESS (medium)
                     if (additionalPasses) {
-                        Struct_14151e4e0_pass* pass = additionalPasses->pass;  // src: GUESS (medium)
+                        BSRenderPass* pass = additionalPasses->pass;  // src: GUESS (medium)
                         if (pass) {
                             do {
                                 pass->accumulationHint = 12;
@@ -666,9 +609,9 @@ char BSShaderAccumulator::RegisterObject_LocalMap(void* ref /* src: GUESS (low) 
         char savedFlag = 0;  // src: GUESS (low)
         BSMultiIndexTriShape* childObj = ((BSGeometry*)ref)->AsMultiIndexTriShape();  // src: GUESS (low)
         if (childObj) {
-            Struct_14151e9c0_extra* extra = (Struct_14151e9c0_extra *)nodeBytes->lightData;  // src: GUESS (low)
+            clib::BSShaderPropertyLightData* extra = (clib::BSShaderPropertyLightData *)nodeBytes->lightData;  // src: GUESS (low)
             if (extra)
-                savedFlag = extra->lightListChanged;
+                savedFlag = (*(char*)&extra->lightListChanged);
         }
         s64* list = (s64*)((BSShaderProperty*)node)->GetRenderPasses_LocalMap((BSGeometry*)ref, this->renderMode, this);  // src: GUESS (low)
         nodeBytes->lastAccumulatedFrameCount = (g_BSGraphics_Renderer_End_count);
@@ -683,10 +626,10 @@ char BSShaderAccumulator::RegisterObject_LocalMap(void* ref /* src: GUESS (low) 
                 if (childObj) {
                     BSShaderProperty* linked = childObj->additionalShaderProperty;  // src: GUESS (low)
                     if (linked) {
-                        ((Struct_14151e9c0_linked_unk70 *)linked->lightData)->lightListChanged = savedFlag;
+                        (*(char*)&((clib::BSShaderPropertyLightData *)linked->lightData)->lightListChanged) = savedFlag;
                         s64* items = (s64*)linked->GetRenderPasses_LocalMap((BSGeometry*)ref, this->renderMode, this);  // src: GUESS (low)
                         if (items) {
-                            for (Struct_14151e9c0_it* it = (Struct_14151e9c0_it*)(*items); it; it = (Struct_14151e9c0_it*)it->next) {  // src: GUESS (medium)
+                            for (BSRenderPass* it = (BSRenderPass*)(*items); it; it = it->next) {  // src: GUESS (medium)
                                 it->accumulationHint = 0xC;
                                 BSBatchRenderer_RegisterPassGeometryGroup(this->batchRenderer, it, 2, true);
                             }
@@ -1009,14 +952,14 @@ unsigned int BSShaderAccumulator::AccumulateSceneGraph_1e430(BSFadeNode* target 
     lockArg.p = this;
     lockArg.b = flag;
     unsigned int status = VisitNodeTreeRecursive_21890(target, &lockArg);  // src: GUESS (medium)
-    Struct_14151e430_recursiveLock* recursiveLock = (Struct_14151e430_recursiveLock*)guard.p;  // src: GUESS (medium) owner thread id at +0, recursion count at +4
+    clib::BSSpinLock* recursiveLock = (clib::BSSpinLock*)guard.p;  // src: GUESS (medium) owner thread id at +0, recursion count at +4
     if (recursiveLock) {
         _mm_lfence();
         status = GetCurrentThreadId();
-        if (*(volatile unsigned long*)&recursiveLock->ownerThread == status) {
+        if (*(volatile unsigned long*)&recursiveLock->owningThread == status) {
             if (*(volatile long*)&recursiveLock->lockCount == 1) {
                 // last recursion level: clear owner and release
-                recursiveLock->ownerThread = 0;
+                recursiveLock->owningThread = 0;
                 _mm_mfence();
                 return _InterlockedCompareExchange((volatile long*)&recursiveLock->lockCount, 0, 1);
             } else {

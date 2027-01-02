@@ -48,20 +48,8 @@ static_assert(sizeof(Struct_1407ddec0_DAT_143254a78) == 0x30, "Struct_1407ddec0_
 }
 
 namespace {
-// Struct_1407de270_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407de270_found {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407de270_found) == 0xF8, "Struct_1407de270_found layout");
-}
-
-namespace {
 struct Struct_1407de340_v16;
 }
-
-// Opaque_1407ddd60_shooter: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407ddd60_shooter;
 
 // Opaque_1407de190_alchemy: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407de190_alchemy;
@@ -239,7 +227,7 @@ ArrowProjectile* ArrowProjectile::Construct_1407ddd60(char* src /* src: GUESS (m
     self->__vftable_IAnimationGraphManagerHolder_ = vtbl_14193c8a0;
     self->formType = 0x40;
     *(void**)&self->enchantItem = ((Projectile__LaunchData*)src)->enchantItem;
-    Opaque_1407ddd60_shooter* shooter = (Opaque_1407ddd60_shooter*)(((Projectile__LaunchData*)src)->poison);  // src: GUESS (medium) shooter handle copied from create-info
+    AlchemyItem* shooter = ((Projectile__LaunchData*)src)->poison;  // src: GUESS (medium) shooter handle copied from create-info
     *(void**)&self->poison = shooter;
     if (shooter != 0) {
         if (TESForm_IsCreated((char*)shooter) != 0) {
@@ -391,11 +379,11 @@ unsigned long long ArrowProjectile::Handle3DLoaded_1407de270() {
     ArrowProjectile* self = (ArrowProjectile*)obj;  // src: GUESS (high) [retyped self -> ArrowProjectile: GUESS (confidence: medium), read off the code]
     MissileProjectile_Handle3DLoaded(obj);  // MissileProjectile::Handle3DLoaded (base call)
     NiAVObject* loaded = this->Get3D2();  // src: GUESS (low) [retyped vcall ArrowProjectile: GUESS (confidence: medium), read off the code]
-    Struct_1407de270_found* found = 0;  // src: GUESS (medium)
+    NiNode* found = 0;  // src: GUESS (medium)
     if (loaded) {
         const FixedStrings* const strings = QInstance<FixedStrings>();
         // lookup on the loaded node; flag 1 set on a non-null result
-        found = (Struct_1407de270_found*)BSUtilities_GetObjectByName((Obj*)loaded, (void*)&strings->arrowQuiver, true);  // src: GUESS (low)
+        found = (NiNode*)BSUtilities_GetObjectByName((Obj*)loaded, (void*)&strings->arrowQuiver, true);  // src: GUESS (low)
         if (found)
             found->flags |= 1u;
     }

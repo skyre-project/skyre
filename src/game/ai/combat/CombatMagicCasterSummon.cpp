@@ -2,6 +2,8 @@
 // Layout: types/CombatMagicCasterSummon.h
 #include "static_name_hash.h"
 #include "types/CombatBlackboard.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/CombatController.h"
 #include "types/CombatInventoryItemMagic.h"
 #include "types/MagicItem.h"
@@ -61,25 +63,8 @@ extern "C" char DAT_141953718[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void NiRefObject_dtor_54f30(NiRefObject*);  // 140854f30
 // CombatState in sub_1408356e0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_1408356e0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408356e0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408356e0_unk20) == 0x10, "Struct_1408356e0_unk20 layout");
-}
 // Opaque_1408356e0_bucketHead: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408356e0_bucketHead;
-namespace {
-// Struct_1408356e0_handleRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408356e0_handleRef {
-    unsigned char _pad_0[0x20];
-    Struct_1408356e0_unk20* refObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408356e0_handleRef) == 0x30, "Struct_1408356e0_handleRef layout");
-}
 namespace {
 // Struct_1408356e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408356e0_node {
@@ -190,7 +175,7 @@ __int64 CombatMagicCasterSummon::CheckShouldEquip(CombatController* apCombatCont
     bool atEnd;  // src: GUESS (low) loop termination flag
     unsigned ownerId;  // src: GUESS (low) id of the owning handle
     Actor* owner;  // src: GUESS (low) owning pointer [retyped owner -> Actor: GUESS (confidence: medium), read off the code]
-    Struct_1408356e0_handleRef* handleRef = 0;  // src: GUESS (medium) refcounted handle taken from owner
+    TESObjectREFR* handleRef = 0;  // src: GUESS (medium) refcounted handle taken from owner
     MagicItem* vtblValue;  // src: GUESS (low) value from target vtable slot 0xB0
     // splitlocal_fix: retail stack record rsp+0x38..0x48 {ownerIdSlot +0x0, ownerSlot +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v17[0x8 + 0x10];
@@ -241,7 +226,7 @@ __int64 CombatMagicCasterSummon::CheckShouldEquip(CombatController* apCombatCont
             handleOut = 0;
             if (ownerId) {
                 ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&ownerIdSlot, &handleOut);  // src: GUESS (low)
-                handleRef = (Struct_1408356e0_handleRef*)handleOut;
+                handleRef = (TESObjectREFR*)handleOut;
                 owner = (Actor*)handleOut;
                 handleCopy = handleOut;
             } else {
@@ -255,8 +240,8 @@ __int64 CombatMagicCasterSummon::CheckShouldEquip(CombatController* apCombatCont
                     result = ((CombatState*)apCombatController->state)->isTargetDetected;
             }
             // Release the handle reference when this was the last user.
-            if (handleRef && ((_InterlockedExchangeAdd((volatile long*)&handleRef->refCount, -1) - 1) & 0x3ff) == 0)
-                ((NiRefObject*)&handleRef->refObject)->DeleteThis();
+            if (handleRef && ((_InterlockedExchangeAdd((volatile long*)&handleRef->_refCount, -1) - 1) & 0x3ff) == 0)
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*handleRef))->DeleteThis();
         }
     }
     return result;

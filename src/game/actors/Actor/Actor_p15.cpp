@@ -4,6 +4,7 @@
 #include "mem_context.h"
 struct BipedAnim;
 #include "types/TESSpellList.h"
+#include "types/BSHandleRefObject.h"
 #include "types/TESNPC.h"
 #include "types/MagicTarget.h"
 #include "types/CachedValues.h"
@@ -103,14 +104,6 @@ static_assert(sizeof(Struct_1406cbab0_weaponInfo) == 0x19E, "Struct_1406cbab0_we
 }
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" float Actor_GetVoiceRecoveryTime(Actor* a);  // 1406d92b0
-namespace {
-// Struct_1406cc490_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406cc490_p {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406cc490_p) == 0x1B, "Struct_1406cc490_p layout");
-}
 extern "C" long long ExtraDataList_GetForcedTarget(void*, void*);  // 140172410
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(long long, void*);  // 14017ed00
 extern "C" long long* AIProcess_GetAttackData(AIProcess*);  // 140700c60
@@ -523,26 +516,9 @@ struct LockGuard {
     }
 };
 }
-namespace {
-// Struct_1406d3ad0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406d3ad0_p {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406d3ad0_p) == 0x1B, "Struct_1406d3ad0_p layout");
-}
 extern "C" TESPackage* AIProcess_GetRunOncePackage(long long);  // 140721f50
 extern "C" unsigned* PackageTarget_GetRef(long long, void*, void*);  // 1404a5a30
 extern "C" void Actor_SetMountDismount(Actor*, int);  // 140686420
-namespace {
-// Struct_1406d4260_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406d4260_smartPtr {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406d4260_smartPtr) == 0x2C, "Struct_1406d4260_smartPtr layout");
-}
 extern "C" void TESSpellList_RemoveSpell_f1d10(char* self, void* x, int z);  // 1401f1d10
 extern "C" bool BGSKeywordForm_HasKeyword_f20e0(char* self, void* x);  // 1401f20e0
 extern "C" void MagicItem_Unload(char* self);  // 140150df0
@@ -690,14 +666,6 @@ extern "C" void Actor_ApplySpell(Actor* self, TESForm* obj);  // 1406d6c50
 extern "C" void AIProcess_InvalidateReanimateData(char* a);  // 1407015b0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void BipedAnim_dtor(char* self);  // 140217d30
-namespace {
-// Struct_1406d9c70_handler: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406d9c70_handler {
-    unsigned char _pad_0[0x30];
-    void* unk30;  // 30
-};
-static_assert(sizeof(Struct_1406d9c70_handler) == 0x38, "Struct_1406d9c70_handler layout");
-}
 extern "C" int MagicUtilities_GetAssociatedResource(MagicItem* p, int v);  // 1405d51c0
 namespace {
 // Struct_1406e1ca0_ammo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -901,7 +869,7 @@ Character* Actor::FindMeleeTarget() {
     char inCombat = this->IsInCombat();  // src: GUESS (high)
     if (inCombat == 0 && h.p != 0) {
         result = 0;
-        if (((Struct_1406cc490_p*)h.p)->formType == '>') result = (Character*)h.p;
+        if (((TESForm*)h.p)->formType == '>') result = (Character*)h.p;
         if (result != 0) return result;
     }
     long long* ctxPtr;  // src: GUESS (medium)
@@ -1268,7 +1236,7 @@ void Actor::HandleFailedInteractionPackage() {
         ((void (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(refKey, &refHandle.p);
         Actor* target = 0;  // src: GUESS (medium) (other actor-ref candidate)
         if (refHandle.p != 0) {
-            if (((Struct_1406d3ad0_p*)refHandle.p)->formType == '>') target = (Actor*)refHandle.p;
+            if (((TESForm*)refHandle.p)->formType == '>') target = (Actor*)refHandle.p;
             if (target != 0 && ((target->boolFlags >> 1) & 1) != 0) {
                 Actor_SetMountDismount(this, 0);
                 Actor_SetMountDismount(target, 0);
@@ -1295,15 +1263,15 @@ char Actor::RemoveShout(void* form /* src: GUESS (low) */) {
         if (equipped) {
             unsigned handle;  // src: GUESS (low)
             unsigned* handleOut = this->GetHandle(&handle);  // src: GUESS (low)
-            Struct_1406d4260_smartPtr* smartPtr = 0;  // src: GUESS (low)
+            TESObjectREFR* smartPtr = 0;  // src: GUESS (low)
             ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(handleOut, (char**)&smartPtr);
             int formId = this->selectedPower->formID;  // src: GUESS (medium)
             ScriptEventSourceHolder* scriptHolder = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
             ScriptEventSourceHolder_SendEquipEvent((char*)scriptHolder, (char**)&smartPtr, formId, 0, 0, 0);
             if (smartPtr) {
                 // release one reference; the vtable slot at +8 runs when the count hits zero
-                NiRefObject* iface = (NiRefObject*)&smartPtr->handleRefObject;  // src: GUESS (low)
-                long oldCount = _InterlockedExchangeAdd((volatile long*)&smartPtr->refCount, -1);  // src: GUESS (low)
+                NiRefObject* iface = (NiRefObject*)&static_cast<BSHandleRefObject&>(*smartPtr);  // src: GUESS (low)
+                long oldCount = _InterlockedExchangeAdd((volatile long*)&smartPtr->_refCount, -1);  // src: GUESS (low)
                 if (((oldCount - 1) & 0x3ff) == 0)
                     iface->DeleteThis();
             }
@@ -1823,12 +1791,12 @@ void Actor::HandleKillBlowRecharge(Actor* record /* src: GUESS (medium) */, TESB
     ((void (*)(unsigned int a, void* self, void* p2, void* sourceObject, float* out))BGSEntryPoint_HandleEntryPoint)(0x4e, this, record, sourceObject, &weight);  // src: GUESS (low)
     int resourceIndex = MagicUtilities_GetAssociatedResource(resourceRecord, resourceValue);  // src: GUESS (medium)
     if (weight > 0.0f && resourceIndex != -1) {
-        Struct_1406d9c70_handler* handler = (Struct_1406d9c70_handler*)*(char**)&static_cast<ActorValueOwner&>(*this);  // src: GUESS (medium)
+        ActorValueOwner_vtbl* handler = (ActorValueOwner_vtbl*)*(char**)&static_cast<ActorValueOwner&>(*this);  // src: GUESS (medium)
         unsigned char flagByte = Actor_IsNPC(record);  // src: GUESS (low)
         unsigned short level = ((unsigned short (*)(void* p))Actor_GetLevel)(record);  // Actor::GetLevel per known-name list (src: GUESS (low))
         unsigned int scaled = ((unsigned int (*)(unsigned int a, unsigned char b))MagicFormulas_GetActorSoulLevel)(level, flagByte);  // src: GUESS (low)
         unsigned int result = ((unsigned int (*)(unsigned int a))TESSoulGem_GetSoulLevelValue)(scaled);  // src: GUESS (low)
-        ((void (*)(void*, int, int, float))((const ActorValueOwner_vtbl*)handler)->ModActorValue)(&static_cast<ActorValueOwner&>(*this), 2, resourceIndex, (float)result * weight);
+        ((void (*)(void*, int, int, float))handler->ModActorValue)(&static_cast<ActorValueOwner&>(*this), 2, resourceIndex, (float)result * weight);
     }
 }
 

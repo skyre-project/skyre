@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 11: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "types/ActorValueOwner.h"
+#include "types/BGSExplosion.h"
 #include "types/ActorState.h"
 #include "types/BSGeometry.h"
 #include "types/BSHandleRefObject.h"
@@ -132,15 +133,6 @@ struct Struct_140691cc0_AD_m {
     int unk30;  // 30
 };
 static_assert(sizeof(Struct_140691cc0_AD_m) == 0x34, "Struct_140691cc0_AD_m layout");
-}
-
-namespace {
-// Struct_140692100_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140692100_entry {
-    unsigned char _pad_0[0x1A];
-    signed char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140692100_entry) == 0x1B, "Struct_140692100_entry layout");
 }
 
 namespace {
@@ -463,8 +455,6 @@ struct Struct_140697510_src {
 };
 static_assert(sizeof(Struct_140697510_src) == 0xA0, "Struct_140697510_src layout");
 }
-// Opaque_140697510_unk90: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140697510_unk90;
 namespace {
 
 struct LaunchData {
@@ -577,17 +567,6 @@ __forceinline SubArray2::~SubArray2() noexcept {
 // Opaque_140697b20_childArray: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140697b20_childArray;
 // NiAVObject in sub_140697b20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_140697b20_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140697b20_owner {
-    unsigned char _pad_0[0x118];
-    void* childArray;  // 118  src: GUESS (low)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140697b20_owner) == 0x128, "Struct_140697b20_owner layout");
-}
 extern "C" char NiAVObject_HasSkinInstanceRecursive(long long* o);  // 14021cd70
 extern "C" char Actor_IsSkinnedToLimb(Actor* a, char* o, NiNode* c);  // 140697330
 extern "C" void BGSBodyPart_UnhideLimb(unsigned int a, char* b);  // 14038a660
@@ -1171,14 +1150,6 @@ struct Holder {
 };
 }
 namespace {
-// Struct_1406a1020_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406a1020_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406a1020_unk20) == 0x10, "Struct_1406a1020_unk20 layout");
-}
-namespace {
 // Struct_1406a1020_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a1020_entry {
     unsigned char _pad_0[0x10];
@@ -1192,7 +1163,7 @@ namespace {
 struct Struct_1406a1020_target {
     void* unk00;  // 00
     unsigned char _pad_8[0x18];
-    Struct_1406a1020_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    NiRefObject* handleRefObject;      // 20  src: GUESS (medium)
     long refCount;                         // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x14];
     void* subData;  // 40  src: GUESS (low)
@@ -1280,7 +1251,7 @@ void Actor::HideShieldHelper(void* listRef__p, char enable /* src: GUESS (medium
         int raceIdx = this->race->data.shieldObject;  // src: GUESS (medium) (race entry index)
         if (raceIdx != -1) {
             long long entryOff = (long long)raceIdx * 0x78;  // src: GUESS (medium) (0x78-byte entry stride)
-            Struct_140692100_entry* entry = (Struct_140692100_entry*)((Struct_140692100_entryOff*)(list + entryOff))->item;  // src: GUESS (low)
+            TESForm* entry = (TESForm*)((Struct_140692100_entryOff*)(list + entryOff))->item;  // src: GUESS (low)
             if (entry && entry->formType == 0x1a) {
                 Struct_140692100_entryData* entryData = (Struct_140692100_entryData*)(((Struct_140692100_entryOff*)(list + entryOff))->partClone);  // src: GUESS (low)
                 if (entryData) {
@@ -1908,7 +1879,7 @@ NiAVObject* Actor::ExplodeLimb(unsigned int index /* src: GUESS (low) */, void* 
             BGSBodyPart* item = (BGSBodyPart*)manager->GetBodyPart(index);  // src: GUESS (low)
             if (item && ((uint8_t)(*(char*)&item->flags) & 8) != 0) {
                 if (launch) {
-                    Opaque_140697510_unk90* unk90 = (Opaque_140697510_unk90*)item->explosion;
+                    BGSExplosion* unk90 = item->explosion;
                     float* posPtr = &xform->position;
                     if (unk90) {
                         LaunchData ld;
@@ -2012,7 +1983,7 @@ NiAVObject* Actor::ExplodeLimb(unsigned int index /* src: GUESS (low) */, void* 
 long long Actor::IsSkinnedToLimb(unsigned int mode /* src: GUESS (low) */, NiNode* outList /* src: GUESS (low) */) {
     SKD_FN(140697b20);
     char* resolvedRef;  // src: GUESS (medium)
-    Struct_140697b20_owner* owner;  // src: GUESS (low)
+    NiNode* owner;  // src: GUESS (low)
     BGSBodyPartData* cachedRef;  // src: GUESS (low)
     TESRace* extraRef;  // src: GUESS (low)
     Opaque_140697b20_childArray* childArray;  // src: GUESS (medium)
@@ -2022,7 +1993,7 @@ long long Actor::IsSkinnedToLimb(unsigned int mode /* src: GUESS (low) */, NiNod
     // Resolve the base ref, then pick a cached handle (global, or ref+0x1F8 fallback).
     resolvedRef = ((char* (*)(TESObjectREFR* ref))TESObjectREFR_Get3D2)(this);
     cachedRef = (BGSBodyPartData*)BGSBodyPartData_pPlayerBodyPartData;
-    owner = (Struct_140697b20_owner*)resolvedRef;
+    owner = (NiNode*)resolvedRef;
     if (cachedRef && (this) == TESObjectREFR_pPlayerRefr)
         goto body;
     extraRef = this->race;
@@ -2043,9 +2014,9 @@ body:
         return (long long)resolvedRef;
     childIndex = 0;
     // Walk the child array; the count is a 16-bit field at owner+0x122.
-    if (owner->childCount) {
+    if (owner->children.freeIdx) {
         do {
-            childArray = (Opaque_140697b20_childArray*)owner->childArray;
+            childArray = (Opaque_140697b20_childArray*)owner->children.data;
             childRef = (NiAVObject*)((char**)childArray)[childIndex];
             if (childRef && NiAVObject_HasSkinInstanceRecursive((long long*)childRef) && Actor_IsSkinnedToLimb(this, (char*)childRef, outList)) {
                 if (!mode)
@@ -2054,7 +2025,7 @@ body:
                 cachedRef->UpdateDismemberPartitionValues_On(outList, (NiAVObject*)owner, mode, (NiAVObject*)childRef);
             }
             childIndex = childIndex + 1;
-        } while (childIndex < owner->childCount);
+        } while (childIndex < owner->children.freeIdx);
     }
     return (long long)resolvedRef;
 }

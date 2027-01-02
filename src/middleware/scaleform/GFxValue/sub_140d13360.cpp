@@ -1,6 +1,8 @@
 // name: GASPrototypeBase::InitFunctionMembers  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.429, 3 matched callees agree; declared void GASPrototypeBase::InitFunctionMembers(GASObject *,GASStringContext *,GASNameFunction const *,GASPropFlags const &))
 // sub_140d13360: register an array of (name, callback) function pairs on a Scaleform object.
 #include "types/GASPrototypeBase.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASStringNode.h"
 #include "types/GASPropFlags.h"
 #include "types/GASObject.h"
 #include <stddef.h>
@@ -12,34 +14,6 @@ struct Struct_release_ref_a0 {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
 };
-}
-
-namespace {
-// Struct_140d13360_a3: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140d13360_a3 {
-    unsigned char _pad_0[0x4F8];
-    char* stringManager;  // 4F8  src: GUESS (medium)
-    unsigned char _pad_500[0x20];
-    void* heap;  // 520  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140d13360_strNode: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d13360_strNode {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d13360_strNode) == 0x14, "Struct_140d13360_strNode layout");
-}
-
-namespace {
-// Struct_140d13360_s: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d13360_s {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d13360_s) == 0x14, "Struct_140d13360_s layout");
 }
 
 namespace {
@@ -99,7 +73,7 @@ extern "C" void sub_140d13360(GASPrototypeBase* a1, GASObject* owner /* src: GUE
         Struct_140d13360_cur* cur = (Struct_140d13360_cur*)tbl;
         size_t idx = 0;
         do {
-            void* heap = ((Struct_140d13360_a3*)(*stringContext))->heap;
+            void* heap = ((GASGlobalContext*)(*stringContext))->pHeap;
             typedef void** (*AllocFn)(void*, size_t, size_t);
             void** mem = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x70, 0);
             char* fnObj = mem ? (char*)GASCFunctionObject_ctor_16100(mem, stringContext, (char*)holder, cur->nativeFunction) : nullptr;
@@ -118,17 +92,17 @@ extern "C" void sub_140d13360(GASPrototypeBase* a1, GASObject* owner /* src: GUE
                 ++len;
             } while (name[len] != 0);
 
-            char* pool = ((Struct_140d13360_a3*)(*stringContext))->stringManager;
+            char* pool = (char *)((GASGlobalContext*)(*stringContext))->StringManager;
             Obj* strNode = (Obj*)GASStringManager_CreateConstStringNode(pool, name, len, 0);
             Obj* strSlot = strNode;
-            ++((Struct_140d13360_strNode*)strNode)->refCount;
+            ++((GASStringNode*)strNode)->RefCount;
 
             void* target = &owner->objectInterfaceVtable;
             typedef void (*SetMemberFn)(void*, void**, Obj**, unsigned char*, void*);
             (*(SetMemberFn*)(*(char**)target + 0x50))(target, stringContext, &strSlot, val, flag);
 
             Obj* s = strSlot;
-            if (((Struct_140d13360_s*)s)->refCount += -1, ((Struct_140d13360_s*)s)->refCount == 0)
+            if (((GASStringNode*)s)->RefCount += -1, ((GASStringNode*)s)->RefCount == 0)
                 GASStringNode_ReleaseNode(s);
 
             GASValue_dtor((char*)val);

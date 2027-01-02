@@ -1,6 +1,8 @@
 // name: hkbStateMachine::Update  // src: COMMONLIB (vtable slot 0x5: void Update(const hkbContext& a_context, float a_timestep) override)
 // sub_140af2690: hkbStateMachine::update
 #include "types/hkbBehaviorGraph.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkbContext.h"
 #include "types/hkbStateMachine.h"
 #include <windows.h>
@@ -22,39 +24,6 @@ static_assert(sizeof(Struct_140af2690_p1) == 0x20, "Struct_140af2690_p1 layout")
 }
 
 namespace {
-// Struct_140af2690_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140af2690_p2 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140af2690_p2) == 0x18, "Struct_140af2690_p2 layout");
-}
-
-namespace {
-// Struct_140af2690_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140af2690_p3 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140af2690_p3) == 0x18, "Struct_140af2690_p3 layout");
-}
-
-namespace {
-// Struct_140af2690_p4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140af2690_p4 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140af2690_p4) == 0x18, "Struct_140af2690_p4 layout");
-}
-
-namespace {
 // Struct_140af2690_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af2690_v20 {
     unsigned char _pad_0[0x10];
@@ -63,17 +32,6 @@ struct Struct_140af2690_v20 {
     unsigned char idHashMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af2690_v20) == 0x28, "Struct_140af2690_v20 layout");
-}
-
-namespace {
-// Struct_140af2690_tls1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140af2690_tls1 {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140af2690_tls1) == 0x20, "Struct_140af2690_tls1 layout");
 }
 
 namespace {
@@ -113,13 +71,13 @@ extern "C" void sub_140af2690(hkbStateMachine* machine /* src: GUESS (medium) */
     if (!machine->isActive)
         return;
 
-    Struct_140af2690_tls1* tls1 = (Struct_140af2690_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140af2690_p1* updateSlot = (Struct_140af2690_p1*)tls1->writeCursor;
-    if ((uint64_t)updateSlot < tls1->bufferEnd) {
+    hkMonitorStream* tls1 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140af2690_p1* updateSlot = (Struct_140af2690_p1*)tls1->end;
+    if ((uint64_t)updateSlot < ((unsigned long long)tls1->capacityMinusPadding)) {
         updateSlot->timerName = "LthkbStateMachine::update";
         updateSlot->sectionName = "StUpdateStateListeners";
         updateSlot->timestamp = __rdtsc();
-        tls1->writeCursor = (uint64_t)&updateSlot->nextRecord;
+        tls1->end = (char *)(uint64_t)&updateSlot->nextRecord;
     }
 
     hkbBehaviorGraph* graph = context->character->behaviorGraph;
@@ -129,22 +87,22 @@ extern "C" void sub_140af2690(hkbStateMachine* machine /* src: GUESS (medium) */
 
     self_->timeInState = timestep + self_->timeInState;
 
-    Struct_140af2690_tls1* tls2 = (Struct_140af2690_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140af2690_p2* transitionSlot = (Struct_140af2690_p2*)tls2->writeCursor;
-    if ((uint64_t)transitionSlot < tls2->bufferEnd) {
-        transitionSlot->timerName = "StUpdateActiveTransitions";
-        transitionSlot->timestamp = __rdtsc();
-        tls2->writeCursor = (uint64_t)&transitionSlot->nextRecord;
+    hkMonitorStream* tls2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* transitionSlot = (hkMonitorStream__TimerCommand*)tls2->end;
+    if ((uint64_t)transitionSlot < ((unsigned long long)tls2->capacityMinusPadding)) {
+        transitionSlot->name = "StUpdateActiveTransitions";
+        transitionSlot->timeStamp = __rdtsc();
+        tls2->end = (char *)(uint64_t)&transitionSlot->next;
     }
 
     hkbStateMachine_updateActiveTransitions(machine, context, tls2);
 
-    Struct_140af2690_tls1* tls3 = (Struct_140af2690_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140af2690_p3* listenerSlot = (Struct_140af2690_p3*)tls3->writeCursor;
-    if ((uint64_t)listenerSlot < tls3->bufferEnd) {
-        listenerSlot->timerName = "StUpdateTransitions";
-        listenerSlot->timestamp = __rdtsc();
-        tls3->writeCursor = (uint64_t)&listenerSlot->nextRecord;
+    hkMonitorStream* tls3 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* listenerSlot = (hkMonitorStream__TimerCommand*)tls3->end;
+    if ((uint64_t)listenerSlot < ((unsigned long long)tls3->capacityMinusPadding)) {
+        listenerSlot->name = "StUpdateTransitions";
+        listenerSlot->timeStamp = __rdtsc();
+        tls3->end = (char *)(uint64_t)&listenerSlot->next;
     }
 
     bool shouldSkip = ReturnFalse_f8cc0((char*)machine, (char*)graph, timestep);
@@ -192,11 +150,11 @@ extern "C" void sub_140af2690(hkbStateMachine* machine /* src: GUESS (medium) */
         machine->stateOrTransitionChanged = 0;
     }
 
-    Struct_140af2690_tls1* tls4 = (Struct_140af2690_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140af2690_p4* tailSlot = (Struct_140af2690_p4*)tls4->writeCursor;
-    if ((uint64_t)tailSlot < tls4->bufferEnd) {
-        tailSlot->timerName = "lt";
-        tailSlot->timestamp = __rdtsc();
-        tls4->writeCursor = (uint64_t)&tailSlot->nextRecord;
+    hkMonitorStream* tls4 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* tailSlot = (hkMonitorStream__TimerCommand*)tls4->end;
+    if ((uint64_t)tailSlot < ((unsigned long long)tls4->capacityMinusPadding)) {
+        tailSlot->name = "lt";
+        tailSlot->timeStamp = __rdtsc();
+        tls4->end = (char *)(uint64_t)&tailSlot->next;
     }
 }

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412c3f40: Mods::UpdateContentPreference request setup; dispatches callback and releases a3's held object.
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -32,14 +33,6 @@ struct Struct_1412c3f40_a1 {
 static_assert(sizeof(Struct_1412c3f40_a1) == 0x10, "Struct_1412c3f40_a1 layout");
 }
 
-namespace {
-// Struct_1412c3f40_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412c3f40_a3 {
-    unsigned char _pad_0[0x38];
-    char* impl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412c3f40_a3) == 0x40, "Struct_1412c3f40_a3 layout");
-}
 extern "C" char DAT_141adfc10[];
 extern "C" char DAT_141ae00c0[];
 extern "C" char DAT_141ad4928[];
@@ -57,7 +50,7 @@ extern "C" void sub_1412b71c0();
 extern "C" void DestroyObject_cbbb0(void*** a);  // 1412cbbb0
 extern "C" void bnet_Mods_StartUpdateContentPreference(void* out, unsigned long long a, void* b, void* c);  // 1412e8b90
 
-extern "C" long long sub_1412c3f40(Struct_1412c3f40_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c3f40_a3* src /* src: GUESS (medium) */) {
+extern "C" long long sub_1412c3f40(Struct_1412c3f40_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, std__function* src /* src: GUESS (medium) */) {
     long long result = -1;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform)) {
         unsigned long long preferenceInfo[5];
@@ -104,7 +97,7 @@ extern "C" long long sub_1412c3f40(Struct_1412c3f40_a1* self /* src: GUESS (medi
         std_shared_ptr_dtor_84e80((void**)callbackHolder);
     }
     BSPlatform_ContentId_dtor(object);
-    char* unk38 = src->impl;
+    char* unk38 = (char *)src->impl;
     if (unk38) {
         (*(void (**)(char*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)src);
         src->impl = 0;

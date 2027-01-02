@@ -3,6 +3,9 @@
 // both are put into world space; a sphere within the radii plus the tolerance writes its contact into the output and
 // gets a point from the contact manager if it has none yet; a sphere too far away gives its point back.
 #include "types/hkpMultiSphereTriangleAgent.h"
+#include "types/hkpProcessCollisionData.h"
+#include "types/hkpProcessCdPoint.h"
+#include "types/hkpMultiSphereShape.h"
 #include "havok_simd.h"
 #include "havok_timer.h"
 #include "types/hkpCdBody.h"
@@ -12,13 +15,6 @@ using namespace hksimd;
 namespace {
 const int kMaxSpheres = 8;  // src: HAVOK_SDK (hkpMultiSphereShape::MAX_SPHERES)
 
-struct Struct_140c88560_multiSphere {  // hkpMultiSphereShape
-    unsigned char _pad_0[0x20];
-    int numSpheres;  // 20
-    unsigned char _pad_24[0xC];
-    clib::hkVector4f spheres[kMaxSpheres];  // 30 centre, w: radius
-};
-static_assert(sizeof(Struct_140c88560_multiSphere) == 0xB0, "Struct_140c88560_multiSphere layout");
 
 struct Struct_140c88560_triangleShape {  // hkpTriangleShape
     unsigned char _pad_0[0x20];
@@ -35,18 +31,6 @@ struct Struct_140c88560_closest {  // hkpCollideTriangleUtil::ClosestPointTriang
 };
 static_assert(sizeof(Struct_140c88560_closest) == 0x20, "Struct_140c88560_closest layout");
 
-struct Struct_140c88560_cdPoint {  // hkpProcessCdPoint
-    __m128 position;                    // 00 hkContactPoint
-    __m128 separatingNormal;            // 10 w: the distance
-    unsigned int contactPointId;        // 20
-    unsigned char _pad_24[0xC];
-};
-static_assert(sizeof(Struct_140c88560_cdPoint) == 0x30, "Struct_140c88560_cdPoint layout");
-
-struct Struct_140c88560_output {  // hkpProcessCollisionOutput
-    Struct_140c88560_cdPoint* firstFreeContactPoint;  // 00  src: HAVOK_SDK (m_firstFreeContactPoint)
-    void* constraintOwner;                            // 08  src: HAVOK_SDK (m_constraintOwner)
-};
 
 struct Struct_140c88560_input {  // hkpProcessCollisionInput
     unsigned char _pad_0[0x10];
@@ -58,7 +42,7 @@ struct Struct_140c88560_contactMgr {  // hkpContactMgr
     virtual void vf1();
     virtual void vf2();
     virtual unsigned short addContactPoint(const hkpCdBody* bodyA, const hkpCdBody* bodyB, const Struct_140c88560_input* input,
-                                           Struct_140c88560_output* output, const void* contactCache, Struct_140c88560_cdPoint* contactPoint);  // 18
+                                           hkpProcessCollisionData* output, const void* contactCache, hkpProcessCdPoint* contactPoint);  // 18
     virtual void vf4();
     virtual void removeContactPoint(unsigned int id, void* constraintOwner);  // 28
 };
@@ -69,10 +53,10 @@ const unsigned short kInvalidContactPointId = 0xFFFF;  // src: HAVOK_SDK (HK_INV
 extern "C" int hkpCollideTriangleUtil_closestPointTriangle(const __m128* position, const __m128* triangle, const void* cache, Struct_140c88560_closest* result, void* featureOut);  // 140c93a60: hkpCollideTriangleUtil::closestPointTriangle
 
 extern "C" void sub_140c88560(hkpMultiSphereTriangleAgent* self /* src: GUESS (high) */, const hkpCdBody* bodyA /* src: GUESS (high) */, const hkpCdBody* bodyB /* src: GUESS (high) */,
-                              const Struct_140c88560_input* input /* src: GUESS (high) */, Struct_140c88560_output* output /* src: GUESS (high) */) {
+                              const Struct_140c88560_input* input /* src: GUESS (high) */, hkpProcessCollisionData* output /* src: GUESS (high) */) {
     havok::TimerScope timer("TtMultiSphereTri");
     const Struct_140c88560_triangleShape* triangle = (const Struct_140c88560_triangleShape*)bodyB->shape;
-    const Struct_140c88560_multiSphere* multiSphere = (const Struct_140c88560_multiSphere*)bodyA->shape;
+    const hkpMultiSphereShape* multiSphere = (const hkpMultiSphereShape*)bodyA->shape;
 
     const clib::hkTransformf& transformB = *(const clib::hkTransformf*)bodyB->motion;
     __m128 vertices[3];
@@ -93,15 +77,15 @@ extern "C" void sub_140c88560(hkpMultiSphereTriangleAgent* self /* src: GUESS (h
         hkpCollideTriangleUtil_closestPointTriangle(&centres[k], vertices, &self->closestPointTriangleCache.QQ, &closest, nullptr);
         if (closest.distance >= radii + input->tolerance) {
             if (id != kInvalidContactPointId) {
-                ((Struct_140c88560_contactMgr*)self->contactMgr)->removeContactPoint(id, output->constraintOwner);
+                ((Struct_140c88560_contactMgr*)self->contactMgr)->removeContactPoint(id, (void *)output->constraintOwner);
                 id = kInvalidContactPointId;
             }
             continue;
         }
-        Struct_140c88560_cdPoint* point = output->firstFreeContactPoint;
-        point->position = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(triangle->radius - closest.distance), closest.hitDirection), centres[k]);
-        point->separatingNormal = closest.hitDirection;
-        point->separatingNormal.m128_f32[3] = closest.distance - radii;
+        hkpProcessCdPoint* point = output->firstFreeContactPoint;
+        (*(__m128*)&point->contact.position) = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(triangle->radius - closest.distance), closest.hitDirection), centres[k]);
+        (*(__m128*)&point->contact.separatingNormal) = closest.hitDirection;
+        (*(__m128*)&point->contact.separatingNormal).m128_f32[3] = closest.distance - radii;
         if (id == kInvalidContactPointId) {
             id = ((Struct_140c88560_contactMgr*)self->contactMgr)->addContactPoint(bodyA, bodyB, input, output, nullptr, point);
             if (id == kInvalidContactPointId)

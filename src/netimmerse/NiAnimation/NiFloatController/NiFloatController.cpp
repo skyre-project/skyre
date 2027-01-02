@@ -1,6 +1,7 @@
 // NiFloatController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiFloatController.h
 #include "types/NiFloatData.h"
+#include "engine_views.h"
 #include "types/NiFloatController.h"
 #include "types/NiStream.h"
 #include "types/NiTimeController.h"
@@ -9,15 +10,6 @@
 #include "types/NiObject.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140f98230_newRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f98230_newRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f98230_newRef) == 0x10, "Struct_140f98230_newRef layout");
-}
 
 // Opaque_140f98230_newRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f98230_newRef;
@@ -68,7 +60,7 @@ void NiFloatController::SetUnk50Ref(NiStream* source /* src: GUESS (low) */) {
     NiFloatData* oldRef = this->floatData;  // src: GUESS (medium)
     if (((volatile long*)oldRef) != (volatile long*)newRef) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)((Struct_140f98230_newRef*)newRef)->refCount);
+            _InterlockedIncrement((volatile long*)&((CountedObject*)newRef)->refCount);
         *(void**)&this->floatData = newRef;
         if (oldRef) {
             // Last reference: release through the object's vtable slot 1.

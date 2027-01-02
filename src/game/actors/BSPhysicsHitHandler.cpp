@@ -70,14 +70,6 @@ struct Struct_1407dc2e0_actor_2 {
 static_assert(sizeof(Struct_1407dc2e0_actor_2) == 0x40, "Struct_1407dc2e0_actor_2 layout");
 }
 namespace {
-// Struct_1407dc2e0_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407dc2e0_actor {
-    unsigned char _pad_0[0xC8];
-    unsigned int stateFlags;  // C8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407dc2e0_actor) == 0xCC, "Struct_1407dc2e0_actor layout");
-}
-namespace {
 // Struct_1407dc2e0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407dc2e0_obj {
     unsigned char _pad_0[0x8];
@@ -158,11 +150,11 @@ bool BSPhysicsHitHandler::Hit(unsigned* handle /* src: GUESS (medium) */, unsign
             }
             if (found == 0xFFFFFFFF) {
                 if (empty == found) return false;
-                Struct_1407dc2e0_actor* actor = 0;
+                Actor* actor = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, (char**)&actor);
                 Struct_1407dc2e0_obj* obj = 0;
                 if (actor) {
-                    if (!Actor_ShouldBeRagdolled(actor) && (actor->stateFlags & 0x3C000) == 0) {
+                    if (!Actor_ShouldBeRagdolled(actor) && (actor->actorState1.lifeState & 0x3C000) == 0) {
                         char flag = 0;
                         IAnimationGraphManagerHolder* comp = (IAnimationGraphManagerHolder*)((Struct_1407dc2e0_actor_2*)actor)->graphHolder;
                         IAnimationGraphManagerHolder_HasRagdoll(comp, &flag);
@@ -228,7 +220,7 @@ unsigned char BSPhysicsHitHandler::Remove(Actor* target /* src: GUESS (medium) *
     unsigned char found;  // src: GUESS (high)
     unsigned int index;  // src: GUESS (high)
     // Resolve the target's key handle; the scan below matches entries against it.
-    ((Actor*)target)->GetActorHandle(&key);
+    target->GetActorHandle(&key);
     found = 0;
     for (index = 0; index < self->unkB0; ++index) {
         if (found)

@@ -1,6 +1,7 @@
 // BGSSceneActionPackage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSceneActionPackage.h
 #include "types/NiRefObject.h"
+#include "types/BSHandleRefObject.h"
 #include "types/TESObjectREFR.h"
 #include "skd_ints.h"
 #include "types/BGSSceneActionPackage.h"
@@ -36,23 +37,6 @@ struct Struct_RefGuard_1403ac630_p {
 };
 }
 
-namespace {
-// Struct_1403ac2e0_resolved_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403ac2e0_resolved_2 {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403ac2e0_resolved_2) == 0x30, "Struct_1403ac2e0_resolved_2 layout");
-}
-
-namespace {
-// Struct_1403ac2e0_resolved: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403ac2e0_resolved {
-    unsigned char _pad_0[0x20];
-    char* handleRef;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403ac2e0_resolved) == 0x28, "Struct_1403ac2e0_resolved layout");
-}
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
@@ -353,12 +337,12 @@ void BGSSceneActionPackage::UpdateAction_1403ac2e0(BGSScene* scene /* src: GUESS
     unsigned* refHandle = scene->parentQuest->GetAliasedRef(&aliasHandle, this->actorID);  // src: GUESS (low)
     char* refObject = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(refHandle, &refObject);  // src: GUESS (low)
-    Struct_1403ac2e0_resolved* resolved = (Struct_1403ac2e0_resolved*)refObject;  // src: GUESS (medium)
+    Actor* resolved = (Actor*)refObject;  // src: GUESS (medium)
     Actor* actorRef = 0;  // src: GUESS (low)
     if (resolved) {
         // only form type 0x3E is handled below
         if (((TESForm*)resolved)->formType == 0x3E)
-            actorRef = (Actor*)resolved;
+            actorRef = resolved;
         if (actorRef) {
             char* packageForm = ((char**)this->packages.data)[(size_t)this->currentPackIndex];  // src: GUESS (medium)
             AIProcess* process = actorRef->currentProcess;  // src: GUESS (medium)
@@ -378,8 +362,8 @@ void BGSSceneActionPackage::UpdateAction_1403ac2e0(BGSScene* scene /* src: GUESS
     }
     // release the reference taken by GetSmartPointer
     if (resolved) {
-        if (((_InterlockedExchangeAdd((volatile long*)((Struct_1403ac2e0_resolved_2*)resolved)->refCount, -1) - 1) & 0x3FF) == 0)
-            ((NiRefObject*)&resolved->handleRef)->DeleteThis();
+        if (((_InterlockedExchangeAdd((volatile long*)&resolved->_refCount, -1) - 1) & 0x3FF) == 0)
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*resolved))->DeleteThis();
     }
 }
 

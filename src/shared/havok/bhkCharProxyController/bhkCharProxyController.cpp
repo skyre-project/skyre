@@ -1,6 +1,8 @@
 // bhkCharProxyController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkCharProxyController.h
 #include "types/bhkCharacterProxy.h"
+#include "types/hkpCollidable.h"
+#include "types/hkpWorld.h"
 #include "ref_release.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/ahkpWorld.h"
@@ -35,26 +37,10 @@
 
 
 namespace {
-// Struct_1410980a0_unk30: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1410980a0_unk30 {
-    unsigned char _pad_0[0x2C];
-    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_141098800_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141098800_ret {
     unsigned char _pad_0[0x8];
     int unk08;  // 08
-};
-}
-
-namespace {
-// Struct_141098b80_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141098b80_unk10 {
-    unsigned char _pad_0[0x4C];
-    unsigned int collisionFilterInfo;  // 4C  src: GUESS (medium)
 };
 }
 
@@ -75,15 +61,6 @@ struct Struct_141097260_self {
     unsigned char pointCollector[0x8];          // 360  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141097260_self) == 0x368, "Struct_141097260_self layout");
-}
-
-namespace {
-// Struct_141098c90_subC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141098c90_subC {
-    unsigned char _pad_0[0x20];
-    unsigned char collisionInput[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_141098c90_subC) == 0x28, "Struct_141098c90_subC layout");
 }
 
 namespace {
@@ -367,25 +344,13 @@ struct TempColl {
 }
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 namespace {
-struct Struct_141098140_p;
-}
-namespace {
 // Struct_141098140_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141098140_a3 {
     unsigned char _pad_0[0x30];
-    Struct_141098140_p* hitBody;  // 30  src: GUESS (low)
+    hkpCollidable* hitBody;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141098140_a3) == 0x38, "Struct_141098140_a3 layout");
 }
-namespace {
-// Struct_141098140_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141098140_p {
-    unsigned char _pad_0[0x2C];
-    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141098140_p) == 0x30, "Struct_141098140_p layout");
-}
-
 // sub_141097260  name: bhkCharProxyController::bhkCharProxyController  // src: FO4_PDB (??0bhkCharProxyController@@QEAA@AEAVbhkCharProxyControllerCinfo@@@Z, matched within its source file (tools: small pool), confidence: medium: score 20.0, gap 16.3)
 // sub_141097260: bhkCharProxyController ctor; registers self in a global list under a spin/sleep lock.
 bhkCharProxyController* bhkCharProxyController::Construct_141097260(bhkCharProxyControllerCinfo* ctorArg /* src: GUESS (low) */) {
@@ -465,7 +430,7 @@ struct Velocity_1410980a0 {
 void bhkCharProxyController::contactPointAddedCallback(hkpCharacterProxy* proxy /* src: GUESS (high) */, char* eventData /* src: GUESS (low) */) {
     SKD_FN(1410980a0);
     (void)(proxy);
-    FilterInfo_1410980a0 filter = { ((Struct_1410980a0_unk30*)(((Struct_1410980a0_eventData*)eventData)->hitBody))->collisionFilterInfo };  // src: GUESS (low): collision filter word of the other body
+    FilterInfo_1410980a0 filter = { ((hkpCollidable*)(((Struct_1410980a0_eventData*)eventData)->hitBody))->broadPhaseHandle.collisionFilterInfo };  // src: GUESS (low): collision filter word of the other body
     if (filter.GetLayer() == 0x1e && (!this->contactFilterGroup || filter.GetGroup() == this->contactFilterGroup)) {  // 0 = any group
         ++this->charContactCount;  // matched-event counter
         if (this->stopsOnContact) {
@@ -763,7 +728,7 @@ unsigned int* bhkCharProxyController::GetCollisionFilterInfo(unsigned int* outFi
         filterData = filterInfo->filterData;
         if (filterData != 0 && filterData + 0x20 != 0) {
             // collision filter word sits at +0x2C inside the filter data block
-            unsigned int collisionFilter = ((Struct_141098b80_unk10*)filterData)->collisionFilterInfo;  // src: GUESS (medium)
+            unsigned int collisionFilter = ((hkpWorldObject*)filterData)->collidable.broadPhaseHandle.collisionFilterInfo;  // src: GUESS (medium)
             *outFilter = collisionFilter;
             return outFilter;  // src: GUESS (low)
         }
@@ -833,8 +798,8 @@ char bhkCharProxyController::IntegrateStepImpl() {
         }
         {
             Hold holdTmp((char*)&self->proxy._pad_18[8]);  // src: GUESS (low)
-            Struct_141098c90_subC* subC = (Struct_141098c90_subC*)ctrlSub->GetWorld1();  // src: GUESS (low)
-            hkpCharacterProxy_integrateWithCollectors(ctrlSubPtr, &self->stepInfo, &subC->collisionInput, holdTmp.buf, &self->proxy._pad_18[8]);
+            hkpWorld* subC = ctrlSub->GetWorld1();  // src: GUESS (low)
+            hkpCharacterProxy_integrateWithCollectors(ctrlSubPtr, &self->stepInfo, &subC->gravity, holdTmp.buf, &self->proxy._pad_18[8]);
             bhkCharacterController_ProcessContactEvents(&self->proxy._pad_18[8]);
         }
         if (nodeB) {
@@ -991,8 +956,8 @@ void bhkCharProxyController::contactPointRemovedCallback_141098140(hkpCharacterP
     (void)(proxy);
     uint32_t count = (this->charContactCount);
     if (count) {
-        Struct_141098140_p* p = eventNode->hitBody;
-        uint32_t val = p->collisionFilterInfo;
+        hkpCollidable* p = eventNode->hitBody;
+        uint32_t val = p->broadPhaseHandle.collisionFilterInfo;
         if ((uint8_t)(val & 0x7F) == 0x1E) {
             uint32_t filter = this->contactFilterGroup;
             if (!filter || (val >> 16) == filter) {

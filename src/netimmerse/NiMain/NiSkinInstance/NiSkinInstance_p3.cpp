@@ -2,6 +2,7 @@
 // Layout: types/NiSkinInstance.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NiSkinInstance.cpp.
 #include "types/NiCloningProcess.h"
+#include "types/CombatBlackboard.h"
 #include "types/NiSkinPartition.h"
 #include "types/NiSkinData.h"
 #include "types/NiSkinInstance.h"

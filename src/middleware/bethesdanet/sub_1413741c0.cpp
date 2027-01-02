@@ -1,14 +1,6 @@
 // name: bnet::Mods::UpdateFirstPartyEntitlementsRequest::OnResponse  // src: GUESS (confidence: medium) (slot 3 of its vtable, the answer handler: keeps the answer, checks the status and reads the JSON or fails; class from url /ugcmods/v2/update_first_party_entitlements)
 // locals: src: GUESS (confidence: medium) (named from their use)
-
-namespace {
-// Struct_1413741c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413741c0_a1 {
-    unsigned char _pad_0[0x23028];
-    void* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413741c0_a1) == 0x23030, "Struct_1413741c0_a1 layout");
-}
+#include "types/bnet__Request.h"
 
 namespace {
 // Struct_1413741c0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -36,7 +28,7 @@ extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 
 // Dispatches a virtual vfunc+0x20 on a1 or moves the slot at a1+0x23028 into a2.
-extern "C" void* sub_1413741c0(Struct_1413741c0_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, Struct_1413741c0_a3* object /* src: GUESS (low) */) throw(...) {
+extern "C" void* sub_1413741c0(bnet__Request* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, Struct_1413741c0_a3* object /* src: GUESS (low) */) throw(...) {
     bnet_Request_KeepResponse_4ae70(self, object);
     void* errorCode = bnet_CommerceResultFromHttpStatus(object->httpStatus, object->errorCode, object->errorBody);
     if (bnet_HttpResponse_HasError((char*)object)) {

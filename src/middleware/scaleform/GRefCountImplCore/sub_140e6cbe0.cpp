@@ -6,15 +6,6 @@
 #include "types/GImage.h"
 
 namespace {
-// Struct_140e6cbe0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e6cbe0_self_2 {
-    unsigned char _pad_0[0x10];
-    void* changeHandler;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e6cbe0_self_2) == 0x18, "Struct_140e6cbe0_self_2 layout");
-}
-
-namespace {
 // Struct_140e6cbe0_v7: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e6cbe0_v7 {
     unsigned char _pad_0[0x10];
@@ -46,8 +37,8 @@ extern "C" void sub_140e6cbe0(GImageInfo* imageInfo, GImage* pimage) {
     self->pImage = pimage;
     GTexture* texture = (GTexture*)self->pTexture;
     if (texture) {
-        void** changeHandler = &(((Struct_140e6cbe0_self_2*)self)->changeHandler);
-        Struct_140e6cbe0_v7* unk10 = (Struct_140e6cbe0_v7*)(((Struct_140e6cbe0_self_2*)self)->changeHandler);
+        void** changeHandler = &(self->__vftable_GTexture_ChangeHandler);
+        Struct_140e6cbe0_v7* unk10 = (Struct_140e6cbe0_v7*)(self->__vftable_GTexture_ChangeHandler);
         void* textureImage = texture->vtbl->GetRenderer(texture);
         (*(void (**)(void*, void*))unk10->unk10)(changeHandler, textureImage);
     }

@@ -41,29 +41,9 @@ struct TagScope {
 }
 extern "C" void NiParticleMeshesData_UpdateParticles(void* p);  // 140f15820
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_140f15c20_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f15c20_p {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x160];
-    int unk168;  // 168
-    unsigned char _pad_16C[0x4];
-};
-static_assert(sizeof(Struct_140f15c20_p) == 0x170, "Struct_140f15c20_p layout");
-}
 struct MemoryManager;
 struct NiParticles;
 extern "C" NiParticles* NiParticles_ctor_05720(NiParticles* self);
-namespace {
-// Struct_140f15ef0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f15ef0_obj {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x160];
-    int unk168;  // 168
-    unsigned char _pad_16C[0x4];
-};
-static_assert(sizeof(Struct_140f15ef0_obj) == 0x170, "Struct_140f15ef0_obj layout");
-}
 // sub_140f15ae0  name: NiParticleMeshes::CreateClone  // src: FO4_PDB (NiParticleMeshes::CreateClone, vttail_end sim 0.69)
 // sub_140f15ae0: TLS-tagged alloc of 0x170-byte NiParticleMeshes, init fields, then sub_140f04e40((NiParticles*)a1, obj, a2); returns obj. (src: GUESS (low))
 __int64 NiParticleMeshes::CreateClone(NiCloningProcess* data /* src: GUESS (low) (second arg forwarded to sub_140f04e40) */) {
@@ -158,13 +138,13 @@ NiParticleMeshes* NiParticleMeshes::DeletingDtor(unsigned int deleteFlags /* src
 NiParticleMeshes* NiParticleMeshes::CreateObject_140f15c20() {
     SKD_FN(140f15c20);
     AutoMemContext tag(MC_GB_SYSTEM);
-    Struct_140f15c20_p* p = (Struct_140f15c20_p*)MemoryManager::Instance().Allocate(0x170, 0, 0);
+    NiParticleMeshes* p = (NiParticleMeshes*)MemoryManager::Instance().Allocate(0x170, 0, 0);
     if (p) {
         NiParticles_ctor_05720((NiParticles*)p);
-        p->vtbl = NiParticleMeshes_vftable;
+        (*(void **)p) = NiParticleMeshes_vftable;
         ((char*)p)[0x16C] = 1;
-        p->unk168 = 0;
-        return (NiParticleMeshes*)p;
+        p->time = 0;
+        return p;
     }
     return nullptr;
 }
@@ -177,13 +157,13 @@ NiParticleMeshes* NiParticleMeshes::CreateClone_140f15ef0() {
     SKD_FN(140f15ef0);
     AutoMemContext tag(MC_GB_SYSTEM);
     // allocation past the NiParticleMeshes header; trailing fields (0x168, 0x16C) are not in the layout yet
-    Struct_140f15ef0_obj* obj = (Struct_140f15ef0_obj*)MemoryManager::Instance().Allocate(0x170, 0, 0);  // src: GUESS (medium)
+    NiParticleMeshes* obj = (NiParticleMeshes*)MemoryManager::Instance().Allocate(0x170, 0, 0);  // src: GUESS (medium)
     if (obj) {
         NiParticles_ctor_05720((NiParticles*)obj);  // src: GUESS (low)
-        obj->vtbl = NiParticleMeshes_vftable;  // installs the NiParticleMeshes vtable
+        (*(void **)obj) = NiParticleMeshes_vftable;  // installs the NiParticleMeshes vtable
         ((char*)obj)[0x16C] = 1;
-        obj->unk168 = 0;
-        return (NiParticleMeshes*)obj;  // src: GUESS (low)
+        obj->time = 0;
+        return obj;  // src: GUESS (low)
     }
     return nullptr;
 }

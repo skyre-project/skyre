@@ -1,6 +1,9 @@
 // CombatAnimation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatAnimation.h
 #include "types/BGSActionData.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorController.h"
+#include "types/CombatBehaviorContextMelee.h"
 #include "types/CombatState.h"
 #include "types/CombatController.h"
 #include <stddef.h>
@@ -15,21 +18,6 @@
 #include "types/NiRefObject.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1408b9880_ctxSlot: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1408b9880_ctxSlot {
-    unsigned char _pad_0[0x158];
-    char* behaviorController;  // 158  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1408b9880_x158: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1408b9880_x158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-}
 struct Actor;
 
 namespace {
@@ -181,31 +169,6 @@ struct Struct_14080e450_self {
 static_assert(sizeof(Struct_14080e450_self) == 0x88, "Struct_14080e450_self layout");
 }
 extern "C" float AnimationSystemUtils_GetAnimationEndTime(void* p);  // 140548290
-namespace {
-// Struct_1408b9880_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b9880_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408b9880_unk158) == 0x28, "Struct_1408b9880_unk158 layout");
-}
-namespace {
-// Struct_1408b9880_scriptCtx_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b9880_scriptCtx_2 {
-    unsigned char _pad_0[0x128];
-    unsigned char currentContext[0x30];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    char* behaviorController;                       // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408b9880_scriptCtx_2) == 0x160, "Struct_1408b9880_scriptCtx_2 layout");
-}
-namespace {
-// Struct_1408b9880_argPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408b9880_argPtr {
-    unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
-};
-static_assert(sizeof(Struct_1408b9880_argPtr) == 0x8, "Struct_1408b9880_argPtr layout");
-}
 namespace {
 // Struct_1408b9880_scriptCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b9880_scriptCtx {
@@ -392,13 +355,13 @@ void CombatAnimation::ExecuteFromScript() {
     bool succeeded = false;  // src: GUESS (high) set only when the flag update runs
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) per-thread TLS block
     void** ctxSlot = &tlsBlock->currentThread;  // src: GUESS (medium) slot holding the script context
-    Struct_1408b9880_scriptCtx_2* scriptCtx = (Struct_1408b9880_scriptCtx_2*)*ctxSlot;  // src: GUESS (medium) script context pointer
+    CombatBehaviorThread* scriptCtx = (CombatBehaviorThread*)*ctxSlot;  // src: GUESS (medium) script context pointer
 
-    ParamIter paramIter = *(ParamIter*)scriptCtx->currentContext;  // src: GUESS (medium) argument iterator
-    Struct_1408b9880_argPtr* argPtr = (Struct_1408b9880_argPtr*)(paramIter.base ? (*paramIter.base + paramIter.offset) : nullptr);  // src: GUESS (medium) current argument
+    ParamIter paramIter = *(ParamIter*)&scriptCtx->currentContextPtr;  // src: GUESS (medium) argument iterator
+    CombatBehaviorContextMelee* argPtr = (CombatBehaviorContextMelee*)(paramIter.base ? (*paramIter.base + paramIter.offset) : nullptr);  // src: GUESS (medium) current argument
 
-    if (argPtr->unk04 == 0) {
-        CombatController* refData1 = (CombatController*)((Struct_1408b9880_unk158*)scriptCtx->behaviorController)->combatController;  // src: GUESS (low) owner ref data
+    if (argPtr->attackType == 0) {
+        CombatController* refData1 = (CombatController*)scriptCtx->controller->combatController;  // src: GUESS (low) owner ref data
         HandleOrPtr ref1Src;  // src: GUESS (low) handle-or-pointer for first ref
         if (refData1->cacheCount) {
             ref1Src.ptr = (char*)refData1->cachedAttacker;
@@ -411,10 +374,10 @@ void CombatAnimation::ExecuteFromScript() {
         Actor* actor = (Actor*)ref1Wrap.ptr;  // src: GUESS (medium) first ref object
 
         if (Actor_IsAttackReady(actor)) {
-            CombatController* refData2 = (CombatController*)((Struct_1408b9880_x158*)(((Struct_1408b9880_ctxSlot*)(*ctxSlot))->behaviorController))->combatController;  // src: GUESS (low) owner ref data
+            CombatController* refData2 = (CombatController*)((CombatBehaviorThread*)(*ctxSlot))->controller->combatController;  // src: GUESS (low) owner ref data
             if (refData2->state->isTargetVisible) {
                 if (CombatBehaviorContextMelee_CheckAttackRange(argPtr)) {
-                    CombatController* refData3 = (CombatController*)((Struct_1408b9880_x158*)(((Struct_1408b9880_ctxSlot*)(*ctxSlot))->behaviorController))->combatController;  // src: GUESS (low) owner ref data
+                    CombatController* refData3 = (CombatController*)((CombatBehaviorThread*)(*ctxSlot))->controller->combatController;  // src: GUESS (low) owner ref data
                     HandleOrPtr ref2Src;  // src: GUESS (low) handle-or-pointer for second ref
                     if (refData3->cacheCount) {
                         ref2Src.ptr = (char*)refData3->cachedTarget;

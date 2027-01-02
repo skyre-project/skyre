@@ -2,6 +2,7 @@
 // Layout: types/BGSConstructFormsInFileMap.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSConstructFormsInFileMap.cpp.
 #include "types/BGSConstructFormsInFileMap.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_1401fa3f0.h"
 #include "types/TESForm.h"
@@ -34,18 +35,6 @@ static_assert(sizeof(Struct_1401fa670_newEntry) == 0x40, "Struct_1401fa670_newEn
 }
 struct MemoryManager;
 struct TESWorldSpace;
-namespace {
-// Struct_1401fa670_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401fa670_newNode {
-    unsigned char _pad_0[0xC];
-    unsigned char capacity[0x8];           // 0C  src: GUESS (low)
-    int lastFreeIndex;                          // 14  src: GUESS (medium)
-    void* sentinel;                        // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    long long entries;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401fa670_newNode) == 0x30, "Struct_1401fa670_newNode layout");
-}
 extern "C" long long sub_1401f9880(void* self, TESWorldSpace* a2, unsigned int keyLo, unsigned int keyHi, void* form, int a6, int a7);
 extern "C" char BSTHashMap_InsertOrUpdate_fcad0(void* self, void* key, void* slot, void* out);
 extern "C" char DAT_1420791f0[];
@@ -64,12 +53,12 @@ long long BGSConstructFormsInFileMap::AddCellForm_fa670(TESForm* form /* src: GU
     long long target;  // src: GUESS (low) resolved entry payload
 
     if (!node) {
-        Struct_1401fa670_newNode* newNode = (Struct_1401fa670_newNode*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
+        clib::BSTScatterTable* newNode = (clib::BSTScatterTable*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
         slot = (long long)newNode;
         node = (Struct_1401fa670_node*)newNode;
         if (newNode) {
             (*(long long*)&newNode->capacity) = 0;
-            newNode->lastFreeIndex = 0;
+            newNode->good = 0;
             newNode->sentinel = g_BGSConstructFormsInFileMap_AddCellForm_data;
             newNode->entries = 0;
         } else {

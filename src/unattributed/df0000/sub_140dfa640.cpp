@@ -5,6 +5,7 @@
 // without a4 = imported from a5+0x10; 5 = delegated to the font library; else listing the available fonts of the map;
 // status 6 = exported). Does nothing when a1 is NULL.
 #include "types/GMemoryHeap.h"
+#include "engine_views.h"
 #include "types/Struct_140d70d40.h"
 #include "types/GStringDH.h"
 #include <intrin.h>
@@ -30,14 +31,6 @@ namespace {
 // Struct_140dfa640_holder_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dfa640_holder_el {
     unsigned char unk00[0x18];  // 00
-};
-}
-
-namespace {
-// Struct_140dfa640_node: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140dfa640_node {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -275,7 +268,7 @@ extern "C" void sub_140dfa640(Opaque_140dfa640_log* log /* src: GUESS (high) */,
                     GMsgFormat_dtor(fo);
                     AddSearchInfo_fa560((char*)log, buf);
                     unsigned long long node = list[0] & ~3ull;
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dfa640_node*)node)->refCount[0], -1) - 1 == 0) {
+                    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)node)->refCount)[0], -1) - 1 == 0) {
                         char** heap = (char**)GMemory_pGlobalHeap;
                         ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, (void*)node);
                     }

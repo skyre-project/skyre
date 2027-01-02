@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSWin32TaskletManager.h"
+#include "types/GarbageCollection.h"
+#include "types/BSSoundHandle.h"
 #include "types/InstalledContent.h"
 #include "types/MemoryManager.h"
 #include "types/ScriptEventSourceHolder.h"
@@ -229,14 +231,8 @@ struct Struct_1409a4a70_this {
 static_assert(sizeof(Struct_1409a4a70_this) == 0x20, "Struct_1409a4a70_this layout");
 }
 
-// Opaque_1401f4500_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401f4500_obj;
-
 // Opaque_140607df0_child: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140607df0_child;
-
-// Opaque_14064da50_held: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14064da50_held;
 
 namespace {
 // Struct_1401f4500_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -245,15 +241,6 @@ struct Struct_1401f4500_entries {
     void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f4500_entries) == 0x18, "Struct_1401f4500_entries layout");
-}
-
-namespace {
-// Struct_1401f4500_guardRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401f4500_guardRecord {
-    unsigned int ownerThreadId;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401f4500_guardRecord) == 0x8, "Struct_1401f4500_guardRecord layout");
 }
 
 namespace {
@@ -704,7 +691,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_ArchiveRegisteredEvent(unsigned flags /
 // sub_1401f4500  name: BGSAnimSoundStateManager::~BGSAnimSoundStateManager  // src: EXE (stores the vtables BGSAnimSoundStateManager -> BSTEventSink<BGSAnimSoundEvent> into its object in this order (RTTI))
 void** BSTEventSink::Destruct_1401f4500() {
     SKD_FN(1401f4500);
-    Struct_1401f4500_guardRecord* lockGuard;  // src: GUESS (medium) lock-guard record filled by sub_140199fa0
+    clib::BSSpinLock* lockGuard;  // src: GUESS (medium) lock-guard record filled by sub_140199fa0
     *(char**)this = BGSAnimSoundStateManager_vftable;
     BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)((Struct_1401f4500_this*)this)->lock);
     Struct_1401f4500_entries* entries = (Struct_1401f4500_entries*)((Struct_1401f4500_this*)this)->entries;  // src: GUESS (medium) entry array at this+0x38
@@ -726,7 +713,7 @@ void** BSTEventSink::Destruct_1401f4500() {
                             do {
                                 --slotCount;
                                 if (slot->next) {
-                                    Opaque_1401f4500_obj* obj = (Opaque_1401f4500_obj*)slot->soundHandle;  // src: GUESS (medium) owned object
+                                    BSSoundHandle* obj = (BSSoundHandle*)slot->soundHandle;  // src: GUESS (medium) owned object
                                     BSSoundHandle_NonForwardingRelease((int*)obj);
                                     if (obj)
                                         operator_delete_sized(obj, 0xc);
@@ -759,12 +746,12 @@ void** BSTEventSink::Destruct_1401f4500() {
     ((Struct_1401f4500_this*)this)->freeCount = entryCount;
     ((Struct_1401f4500_this*)this)->freeIndex = entryCount;
 
-    Struct_1401f4500_guardRecord* guardRecord = lockGuard;  // src: GUESS (medium) lock record from sub_140199fa0
+    clib::BSSpinLock* guardRecord = lockGuard;  // src: GUESS (medium) lock record from sub_140199fa0
     if (guardRecord) {
         _mm_lfence();
-        if (guardRecord->ownerThreadId == GetCurrentThreadId()) {
+        if (guardRecord->owningThread == GetCurrentThreadId()) {
             if (guardRecord->lockCount == 1) {
-                guardRecord->ownerThreadId = 0;
+                guardRecord->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&guardRecord->lockCount, 0, 1);
             } else {
@@ -1124,7 +1111,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_BeamProjectileImpactEvent(unsigned int 
 // sub_14064da50: BSTEventSink<PositionPlayerEvent> teardown; releases held object and resets global.
 void* BSTEventSink::Destruct_14064da50() {
     SKD_FN(14064da50);
-    Opaque_14064da50_held* held = (Opaque_14064da50_held*)((void**)this)[2];  // src: GUESS (medium)
+    GarbageCollection* held = (GarbageCollection*)((void**)this)[2];  // src: GUESS (medium)
     (*(void**)this) = GarbageCollector_vftable;
     if (held) {
         // release the held object, then free it with size 0xE8

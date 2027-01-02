@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "record_of.h"
 #include "types/MenuOpenCloseEvent.h"
+#include "types/hkpCollidable.h"
 #include "types/VATS.h"
 #include "types/UI.h"
 #include "ref_release.h"
@@ -132,39 +133,12 @@ static_assert(sizeof(Struct_14074cec0_it_2) == 0x20, "Struct_14074cec0_it_2 layo
 }
 
 namespace {
-// Struct_1407427f0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407427f0_form {
-    unsigned char _pad_0[0x2C];
-    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407427f0_form) == 0x30, "Struct_1407427f0_form layout");
-}
-
-namespace {
-// Struct_1407427f0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407427f0_p {
-    unsigned char _pad_0[0x5C];
-    float positionZ;  // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407427f0_p) == 0x60, "Struct_1407427f0_p layout");
-}
-
-namespace {
 // Struct_14074cec0_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14074cec0_elem {
     unsigned char _pad_0[0x8];
     unsigned long long startTime;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14074cec0_elem) == 0x10, "Struct_14074cec0_elem layout");
-}
-
-namespace {
-// Struct_14074cec0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14074cec0_p {
-    unsigned char _pad_0[0x60];
-    void* parentCell;  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14074cec0_p) == 0x68, "Struct_14074cec0_p layout");
 }
 
 namespace {
@@ -210,17 +184,6 @@ struct Struct_14075eb40_obj {
     unsigned char unk934;  // 934
 };
 static_assert(sizeof(Struct_14075eb40_obj) == 0x935, "Struct_14075eb40_obj layout");
-}
-
-namespace {
-// Struct_140777c00_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140777c00_p {
-    unsigned char _pad_0[0x54];
-    float positionX;                        // 54  src: GUESS (medium)
-    float positionY;                        // 58  src: GUESS (medium)
-    float positionZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140777c00_p) == 0x60, "Struct_140777c00_p layout");
 }
 
 namespace {
@@ -863,7 +826,7 @@ struct Mat3 {
 // The record is a refcounted object at rec+0x20 (count +0x28, low 10 bits) released at the end.
 bool PlayerCharacter::ProcessInWater(char* form /* src: GUESS (medium) */, float waterHeight /* src: GUESS (medium) */, float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(1407427f0);
-    if ((((Struct_1407427f0_form*)form)->collisionFilterInfo & 0x7f) != 0x24)
+    if ((((hkpCollidable*)form)->broadPhaseHandle.collisionFilterInfo & 0x7f) != 0x24)
         return this->Actor::ProcessInWater(form, waterHeight, deltaTime);
 
     bhkRigidBody* obj = (bhkRigidBody*)*(char**)&((PlayerCamera*)(*(char**)PlayerCamera_pInstance))->rigidBody;  // src: GUESS (low)
@@ -876,7 +839,7 @@ bool PlayerCharacter::ProcessInWater(char* form /* src: GUESS (medium) */, float
 
     RecPtr rec;  // src: GUESS (medium)
     if (PlayerCamera_GetCameraTarget(*(char**)PlayerCamera_pInstance, &rec.p)) {
-        float z = ((Struct_1407427f0_p*)rec.p)->positionZ * 0.0142875f;  // src: GUESS (medium)
+        float z = ((TESObjectREFR*)rec.p)->data.location.z * 0.0142875f;  // src: GUESS (medium)
         surfaceZ = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(surfaceZ), _mm_set_ss(z)));
     }
 
@@ -2203,7 +2166,7 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     if (unk934Ref.p) {
         cellOrWorld = ((TESObjectREFR*)unk934Ref.p)->GetWorldSpace();
         if (!cellOrWorld) {
-            cellOrWorld = (TESWorldSpace*)((Struct_14074cec0_p*)unk934Ref.p)->parentCell;
+            cellOrWorld = (TESWorldSpace*)((TESObjectREFR*)unk934Ref.p)->parentCell;
         }
     }
 
@@ -2996,9 +2959,9 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* projectile /* src: GUESS (lo
         RefGuard altRef;  // src: GUESS (low)
         PlayerCharacter_GetAutoAimActor(((char*)this), &altRef.p);
         if (altRef.p && (this->playerFlags.escaping & 4) == 0) {
-            float zDiff = ((Struct_140777c00_p*)altRef.p)->positionZ - this->data.location.z;
-            dy = ((Struct_140777c00_p*)altRef.p)->positionY - this->data.location.y;
-            dx = ((Struct_140777c00_p*)altRef.p)->positionX - this->data.location.x;
+            float zDiff = ((TESObjectREFR*)altRef.p)->data.location.z - this->data.location.z;
+            dy = ((TESObjectREFR*)altRef.p)->data.location.y - this->data.location.y;
+            dx = ((TESObjectREFR*)altRef.p)->data.location.x - this->data.location.x;
             float targetHeight = Actor_GetHeight((void**)altRef.p);
             float ownHeight = Actor_GetHeight((void**)this);
             dz = (targetHeight - ownHeight) + zDiff;

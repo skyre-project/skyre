@@ -2,6 +2,7 @@
 // Layout: types/BSTerrainEffect.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with BSTerrainEffect.cpp.
 #include "types/TES.h"
+#include "types/_nested.h"
 #include "types/NiAVObject.h"
 #include "types/BSTerrainEffect.h"
 #include "global_names.h"  // global names
@@ -26,16 +27,6 @@ struct Struct_1404b7c60_inst {
 static_assert(sizeof(Struct_1404b7c60_inst) == 0x38, "Struct_1404b7c60_inst layout");
 }
 struct TES;
-namespace {
-// Struct_1404b7c60_instances: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404b7c60_instances {
-    Struct_1404b7c60_unk00_el* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1404b7c60_instances) == 0x18, "Struct_1404b7c60_instances layout");
-}
 extern "C" TES* DAT_1432303b8;
 extern "C" void BSTerrainEffect_BoneAdjustment_SampleOrientation(void* inst, const void* rot);  // 1404b6b90
 
@@ -43,7 +34,7 @@ extern "C" void BSTerrainEffect_BoneAdjustment_SampleOrientation(void* inst, con
 // Retail 0x1404b7c60 (363 B).
 void BSTerrainEffect::SampleAdjustments(void* instances__p) {
     SKD_FN(1404b7c60);
-    Struct_1404b7c60_instances* instances /* src: GUESS (medium) */ = (Struct_1404b7c60_instances*)instances__p;
+    clib::BSTArray<void>* instances /* src: GUESS (medium) */ = (clib::BSTArray<void>*)instances__p;
     NiAVObject* model = this->model;
     if (!model) return;
     float effectRot[9];  // src: GUESS (medium)
@@ -57,10 +48,10 @@ void BSTerrainEffect::SampleAdjustments(void* instances__p) {
     effectRot[7] = model->world.rotate.entry[1][2];
     effectRot[8] = model->world.rotate.entry[2][2];
     float baseHeight = model->world.translate.z;  // src: GUESS (low)
-    Struct_1404b7c60_inst* inst = (Struct_1404b7c60_inst*)(instances->count ? (char*)instances->entries : nullptr);  // src: GUESS (low)
+    Struct_1404b7c60_inst* inst = (Struct_1404b7c60_inst*)(instances->size ? (char*)instances->data : nullptr);  // src: GUESS (low)
     for (;;) {
-        unsigned count = instances->count;  // src: GUESS (low)
-        char* instEnd = count ? (char*)(instances->entries)[(unsigned long long)count].unk00 : nullptr;  // src: GUESS (low)
+        unsigned count = instances->size;  // src: GUESS (low)
+        char* instEnd = count ? (char*)(((Struct_1404b7c60_unk00_el *)instances->data))[(unsigned long long)count].unk00 : nullptr;  // src: GUESS (low)
         if ((char*)inst == instEnd) break;
         float height;  // src: GUESS (medium)
         // TES::GetLandHeight at the instance node's world translate

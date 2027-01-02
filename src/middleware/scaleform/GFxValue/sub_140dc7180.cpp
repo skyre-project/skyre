@@ -1,4 +1,5 @@
 #include "global_names.h"
+#include "types/GASStringNode.h"
 // name: GASAmpMarkerCtorFunction::SetMember  // src: SCALEFORM_SDK (slot 3 of GASAmpMarkerCtorFunction's vtable 141a370c0 in the GFx 3.3.94 library)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dc7180: dispatch "addMarker" handler; otherwise forwards to sub_140d13d30.
@@ -12,16 +13,6 @@ struct Struct_140dc7180_r14 {
 static_assert(sizeof(Struct_140dc7180_r14) == 0x2BE8, "Struct_140dc7180_r14 layout");
 }
 
-namespace {
-// Struct_140dc7180_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140dc7180_obj {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140dc7180_obj) == 0x18, "Struct_140dc7180_obj layout");
-}
 struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
@@ -38,8 +29,8 @@ extern "C" char sub_140dc7180(char* self, char* environment, long long* name, ch
     long long markerName;
     GASValue_ToStringImpl(value, &markerName, (long long)environment, -1, 0);
     GFxAmpViewStats_AddMarker(r14->viewStats, *(void**)markerName);
-    Struct_140dc7180_obj* obj = (Struct_140dc7180_obj*)markerName;
-    if (--obj->refCount == 0)
+    GASStringNode* obj = (GASStringNode*)markerName;
+    if (--obj->RefCount == 0)
         GASStringNode_ReleaseNode((Obj*)obj);
     return 1;
 }

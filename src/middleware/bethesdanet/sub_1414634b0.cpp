@@ -4,16 +4,7 @@
 // sub_1414634b0: teardown of a callback/refcounted-holder object; optional delete (a2 & 1), returns this.
 #include <windows.h>
 #include "global_names.h"
-
-namespace {
-// Struct_1414634b0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414634b0_v6 {
-    unsigned char _pad_0[0x8];
-    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414634b0_v6) == 0x10, "Struct_1414634b0_v6 layout");
-}
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_1414634b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -45,7 +36,7 @@ extern "C" void* sub_1414634b0(Struct_1414634b0_a1* result, unsigned flags) noex
     if (release)
         release(result->unk40);
     result->unk40 = nullptr;
-    Struct_1414634b0_v6* controlBlock = (Struct_1414634b0_v6*)result->controlBlock;
+    std__Ref_count_base* controlBlock = (std__Ref_count_base*)result->controlBlock;
     if (controlBlock) {
         if (_InterlockedExchangeAdd((volatile long*)&controlBlock->useCount, -1) == 1) {
             (**(void (***)(void*))controlBlock)(controlBlock);

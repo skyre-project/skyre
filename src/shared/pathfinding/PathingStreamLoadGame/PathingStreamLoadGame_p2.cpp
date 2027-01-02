@@ -3,6 +3,7 @@
 #include "polymorphic_object.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/IBSTCreator.h"
+#include "engine_views.h"
 #include "types/PathingStreamLoadGame.h"
 #include <windows.h>
 #include <stddef.h>
@@ -33,7 +34,6 @@ struct Struct_14121fcb0_elem {
 };
 static_assert(sizeof(Struct_14121fcb0_elem) == 0x40, "Struct_14121fcb0_elem layout");
 }
-
 
 extern "C" unsigned DAT_14369a278;
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0

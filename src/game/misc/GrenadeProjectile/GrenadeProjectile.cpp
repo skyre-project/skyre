@@ -34,15 +34,6 @@ static_assert(sizeof(Struct_1407eb550_first) == 0x18, "Struct_1407eb550_first la
 }
 
 namespace {
-// Struct_1407ebb80_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407ebb80_refObj {
-    unsigned char _pad_0[0x54];
-    float position;  // 54  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407ebb80_refObj) == 0x58, "Struct_1407ebb80_refObj layout");
-}
-
-namespace {
 // Struct_1407eb640_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407eb640_base {
     unsigned char _pad_0[0x80];
@@ -364,9 +355,9 @@ void GrenadeProjectile::UpdateImpl(float dt /* src: GUESS (high) */) {
         unsigned refHandle = this->desiredTarget;  // src: GUESS (high)
         RefGuard ref;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&refHandle, &ref.p);
-        Struct_1407ebb80_refObj* refObj = (Struct_1407ebb80_refObj*)ref.p;  // src: GUESS (medium)
+        TESObjectREFR* refObj = (TESObjectREFR*)ref.p;  // src: GUESS (medium)
         if (refObj) {
-            TESObjectREFR_SetLocationOnReference(this, &refObj->position);  // TESObjectREFR::SetPosition
+            TESObjectREFR_SetLocationOnReference(this, &refObj->data.location.x);  // TESObjectREFR::SetPosition
         }
     }
 

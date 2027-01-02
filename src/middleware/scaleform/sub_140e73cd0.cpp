@@ -2,17 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e73cd0: allocate 0x30-byte refcounted record, init fields, register via sub_140d06930, release local; returns a1.
 #include "types/GMemoryHeap.h"
+#include "engine_views.h"
 #include "types/GFxResourceKey.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140e73cd0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e73cd0_a2 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e73cd0_a2) == 0xC, "Struct_140e73cd0_a2 layout");
-}
 
 namespace {
 // Struct_140e73cd0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -37,7 +29,7 @@ extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 extern "C" GFxResourceKey* GFxResourceKey_ctor_06930(unsigned long long* out, long long* obj, unsigned long long v);  // 140d06930
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_140e73cd0(void* object /* src: GUESS (low) */, Struct_140e73cd0_a2* fileOpener /* src: GUESS (medium) */, void* resource /* src: GUESS (medium) */, void* imageCreator /* src: GUESS (medium) */, void* heapOverride /* src: GUESS (medium) */) {
+extern "C" void* sub_140e73cd0(void* object /* src: GUESS (low) */, CountedObject* fileOpener /* src: GUESS (medium) */, void* resource /* src: GUESS (medium) */, void* imageCreator /* src: GUESS (medium) */, void* heapOverride /* src: GUESS (medium) */) {
     void* heap = GMemory_pGlobalHeap;
     if (heapOverride)
         heap = heapOverride;

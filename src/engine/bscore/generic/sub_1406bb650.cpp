@@ -1,6 +1,7 @@
 // name: `anonymous namespace'::AliasAddPackagesToListFunc::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of TESObjectREFRDef::IAliasFunctor; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 // sub_1406bb650: for each non-null entry of a2's array, append it to a1's sub-array (+8) if not already present.
 #include "types/_A0xafcbe69d__AliasAddPackagesToListFunc.h"
+#include "types/_nested.h"
 #include "skd_ints.h"
 #include "types/BGSRefAlias.h"
 #include "global_names.h"  // global names
@@ -20,16 +21,6 @@ struct Struct_1406bb650_dstList {
 static_assert(sizeof(Struct_1406bb650_dstList) == 0x20, "Struct_1406bb650_dstList layout");
 }
 
-namespace {
-// Struct_1406bb650_srcList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406bb650_srcList {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1406bb650_srcList) == 0x18, "Struct_1406bb650_srcList layout");
-}
 struct IAllocatorFunctor;
 extern "C" unsigned long long sub_1406c0a60(BGSRefAlias* self);
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
@@ -53,15 +44,15 @@ __forceinline unsigned AppendScrap(char* list /* src: GUESS (medium) */, void* v
 }
 
 extern "C" int sub_1406bb650(_A0xafcbe69d__AliasAddPackagesToListFunc* self /* src: GUESS (medium) */, BGSRefAlias* source /* src: GUESS (medium) */) {
-    Struct_1406bb650_srcList* srcList = (Struct_1406bb650_srcList*)sub_1406c0a60(source);  // src: GUESS (medium)
+    clib::BSTArray<void>* srcList = (clib::BSTArray<void>*)sub_1406c0a60(source);  // src: GUESS (medium)
     if (!srcList) return 1;
     unsigned foundIndex = 0xFFFFFFFF;  // src: GUESS (medium)
-    unsigned srcCount = srcList->count;  // src: GUESS (medium)
+    unsigned srcCount = srcList->size;  // src: GUESS (medium)
     u64 i = 0;  // src: GUESS (medium)
     if (!srcCount) return 1;
     while (foundIndex == 0xFFFFFFFF) {
         foundIndex = i;
-        if (((void**)srcList->entries)[i] != self->unk10)
+        if (((void**)srcList->data)[i] != self->unk10)
             foundIndex = 0xFFFFFFFF;
         i = (unsigned)(i + 1);
         if ((unsigned)i >= srcCount) {
@@ -71,10 +62,10 @@ extern "C" int sub_1406bb650(_A0xafcbe69d__AliasAddPackagesToListFunc* self /* s
     }
     self->unk18 = 1;
     Struct_1406bb650_dstList* dstList = (Struct_1406bb650_dstList*)*(char**)&self->unk08;  // src: GUESS (medium)
-    Struct_1406bb650_srcList* srcView = (Struct_1406bb650_srcList*)sub_1406c0a60(source);  // src: GUESS (medium)
-    unsigned srcCount2 = srcView->count;  // src: GUESS (medium)
+    clib::BSTArray<void>* srcView = (clib::BSTArray<void>*)sub_1406c0a60(source);  // src: GUESS (medium)
+    unsigned srcCount2 = srcView->size;  // src: GUESS (medium)
     if (srcCount2) {
-        void** it = (void**)srcView->entries;  // src: GUESS (medium)
+        void** it = (void**)srcView->data;  // src: GUESS (medium)
         void** end = it + srcCount2;  // src: GUESS (medium)
         if (it != end) {
             do {

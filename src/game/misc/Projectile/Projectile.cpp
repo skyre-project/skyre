@@ -4,6 +4,7 @@
 #include "mem_context.h"
 struct TESObjectREFR;
 #include "types/CombatManager.h"
+#include "types/NiUpdateData.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/NiPointLight.h"
 #include "types/BSResourceEntry.h"
@@ -488,9 +489,6 @@ struct Opaque_1407f8850_argUnused4;
 
 // Opaque_140802580_v23: an object the code only passes on; src: SHAPE (class not known)
 
-// Opaque_1408030b0_dummy: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408030b0_dummy;
-
 namespace {
 // Struct_1407fa910_ownerBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407fa910_ownerBase {
@@ -554,9 +552,6 @@ struct Struct_1408009c0_v15 {
 };
 static_assert(sizeof(Struct_1408009c0_v15) == 0x2F0, "Struct_1408009c0_v15 layout");
 }
-
-// Opaque_1407f6f80_child: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407f6f80_child;
 
 namespace {
 // Struct_1408030b0_v18: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -2248,7 +2243,7 @@ void Projectile::FinishLoadGame(BGSLoadFormBuffer* buf__p /* src: GUESS (medium)
                         if (entryIndex != -1) {
                             int index = entryIndex;  // src: GUESS (low)
                             NiNode* container = (NiNode*)refObj->Get3D2();  // src: GUESS (low)
-                            Opaque_1407f6f80_child* foundObj = (Opaque_1407f6f80_child*)GetHavokWorldObjectByIndexInSceneGraph(container, index);  // src: GUESS (low)
+                            hkpWorldObject* foundObj = (hkpWorldObject*)GetHavokWorldObjectByIndexInSceneGraph(container, index);  // src: GUESS (low)
                             entry->foundObj = foundObj;
                             if (foundObj)
                                 ((hkReferencedObject*)foundObj)->AddReference();
@@ -3648,7 +3643,7 @@ bool Projectile::Check3DLoaded() {
             NiAVObject* physNode = this->Get3D2();  // src: GUESS (low)
             if (physNode) {
                 bhkWorld_Enable(physNode, 0, 1, 1);
-                Opaque_1408030b0_dummy* dummy = nullptr;
+                NiUpdateData* dummy = nullptr;
                 physNode->UpdateWorldData((NiUpdateData*)&dummy);
                 bhkWorld_Enable(physNode, 1, 1, 1);
                 Vec3 vel;

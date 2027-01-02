@@ -1,16 +1,7 @@
 // name: Construct_140e3d690  // src: GUESS (confidence: low) (copy-constructor shape: field-by-field copy, refcount bumps on 0x48/0x50, sub-object init at 0x68)
 // Copy-constructs a record at a1 from a2 (two sub-copies, refcount bumps, tail call to sub_140dfe500).
 #include <windows.h>
-
-namespace {
-// Struct_140e3d690_refObj48: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e3d690_refObj48 {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140e3d690_refObj48) == 0x10, "Struct_140e3d690_refObj48 layout");
-}
+#include "engine_views.h"
 
 namespace {
 // Struct_140e3d690_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -93,10 +84,10 @@ extern "C" void sub_140e3d690(Struct_140e3d690_dst* dst /* src: GUESS (medium) *
     dst->refCount = 1;
     GStringDH_CopyConstructHelper(&dst->fontList, &src->fontList, src->fontListHeap);
     GStringDH_CopyConstructHelper(&dst->url, &src->url, src->fontListHeap);
-    Struct_140e3d690_refObj48* refObj48 = (Struct_140e3d690_refObj48*)src->imageDesc;  // src: GUESS (medium) refcounted object at 0x48
+    CountedObject* refObj48 = (CountedObject*)src->imageDesc;  // src: GUESS (medium) refcounted object at 0x48
     if (refObj48) {
         ++refObj48->refCount;  // bump refcount (copy takes a reference)
-        refObj48 = (Struct_140e3d690_refObj48*)src->imageDesc;
+        refObj48 = (CountedObject*)src->imageDesc;
     }
     dst->imageDesc = refObj48;
     unsigned int* refObj50 = (unsigned int*)src->fontHandle;  // src: GUESS (medium) refcounted object at 0x50

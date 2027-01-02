@@ -6,14 +6,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140d4a270_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d4a270_self {
-    unsigned char _pad_0[0x2B4C];
-    unsigned char focusGroupIndexes;  // 2B4C  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140d4a270_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d4a270_base_el {
     unsigned char unk00[0x50];  // 00
@@ -72,7 +64,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140d4a270(GFxMovieRoot* self, unsigned int controllerIdx) {
     char* base = (char*)self;
-    unsigned char idx = ((Struct_140d4a270_self*)((char*)self + controllerIdx))->focusGroupIndexes;
+    unsigned char idx = ((GFxMovieRoot*)((char*)self + controllerIdx))->FocusGroupIndexes[0];
     Struct_140d4a270_v3* focusGroup = (Struct_140d4a270_v3*)&((Struct_140d4a270_base_el*)base)[idx];
     if (focusGroup->isFocusRectShown) {
         Struct_140d4a270_v4* unk2670 = focusGroup->focusedRef;

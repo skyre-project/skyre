@@ -1,6 +1,7 @@
 // name: BSFaceGenModelMap::UnloadAllMeshData  // src: FO4_PDB (?UnloadAllMeshData@BSFaceGenModelMap@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 12.9, gap 6.2)
 // Iterates scatter table entries under lock, notifying active entries and erasing stale ones.
 #include "types/NiRefObject.h"
+#include "types/BSFaceGenModel.h"
 #include <intrin.h>
 #include <stdint.h>
 
@@ -21,15 +22,6 @@ struct Struct_140436400_vtbl {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140436400_vtbl) == 0x10, "Struct_140436400_vtbl layout");
-}
-
-namespace {
-// Struct_140436400_inner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140436400_inner {
-    unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
-};
-static_assert(sizeof(Struct_140436400_inner) == 0xC, "Struct_140436400_inner layout");
 }
 
 namespace {
@@ -55,7 +47,7 @@ struct RefObj {
     Struct_140436400_vtbl* vtbl;
     volatile long refCount;
     unsigned int pad;
-    Struct_140436400_inner* inner;
+    BSFaceGenModel* inner;
 };
 
 struct PtrGuard {
@@ -144,7 +136,7 @@ extern "C" void sub_140436400(Struct_140436400_self* self /* src: GUESS (medium)
             }
         }
 
-        if (p && p->inner && p->inner->unk08 > 1u) {
+        if (p && p->inner && p->inner->_refCount > 1u) {
             BSFaceGenModel_UnloadMeshData(p->inner);
             do {
                 ++cur;

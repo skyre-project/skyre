@@ -2,6 +2,8 @@
 // sub_140b77df0: builds the solver jacobians of a stiff spring chain: for every link between two neighbouring entities
 // it builds one 1d bilateral row along the spring, then the chain schema over all of them.
 #include "types/hkpStiffSpringChainData.h"
+#include "types/hkpStiffSpringChainData__ConstraintInfo.h"
+#include "types/hkpConstraintQueryIn.h"
 #include <cstddef>
 #include <cstdint>
 #include <xmmintrin.h>
@@ -31,25 +33,6 @@ struct Struct_140b77df0_instance {
 static_assert(sizeof(Struct_140b77df0_instance) == 0x80, "Struct_140b77df0_instance layout");
 
 // the query input; this function copies its first 0xA0 bytes; src: SHAPE (unk<offset>)
-struct Struct_140b77df0_queryIn {
-    unsigned char _pad_0[0x8];
-    float unk08;  // 08  // src: GUESS (confidence: medium) (substep inverse delta time)
-    unsigned char _pad_C[0x14];
-    float unk20;                        // 20  // src: GUESS (confidence: medium) (rhs factor)
-    float unk24;                        // 24  // src: GUESS (confidence: medium) (virtual mass factor)
-    unsigned char _pad_28[0x8];
-    char* accumulatorA;                        // 30  // src: GUESS (confidence: medium) (accumulator of body A); name src: GUESS (medium)
-    char* accumulatorB;                        // 38  // src: GUESS (confidence: medium) (accumulator of body B); name src: GUESS (medium)
-    unsigned char* transformA;               // 40  // src: GUESS (confidence: medium) (transform A); name src: GUESS (medium)
-    unsigned char* transformB;               // 48  // src: GUESS (confidence: medium) (transform B); name src: GUESS (medium)
-    unsigned char _pad_50[0x20];
-    Struct_140b77df0_instance* constraintInstance;   // 70  // src: GUESS (confidence: medium) (constraint instance); name src: GUESS (medium)
-    unsigned long long runtime;           // 78  // src: GUESS (confidence: medium) (constraint runtime); name src: GUESS (medium)
-    unsigned char _pad_80[0x20];
-};
-static_assert(sizeof(Struct_140b77df0_queryIn) == 0xA0, "Struct_140b77df0_queryIn layout");
-static_assert(offsetof(Struct_140b77df0_queryIn, accumulatorA) == 0x30, "queryIn bodyA");
-static_assert(offsetof(Struct_140b77df0_queryIn, constraintInstance) == 0x70, "queryIn instance");
 
 // the query output; src: SHAPE (unk<offset>)
 struct Struct_140b77df0_queryOut {
@@ -58,13 +41,6 @@ struct Struct_140b77df0_queryOut {
 static_assert(sizeof(Struct_140b77df0_queryOut) == 0x8, "Struct_140b77df0_queryOut layout");
 
 // one link of the chain data; src: SHAPE (unk<offset>)
-struct Struct_140b77df0_link {
-    __m128 pivotInA;                       // 00  // src: GUESS (confidence: medium) (pivot in A); name src: GUESS (medium)
-    __m128 pivotInB;                       // 10  // src: GUESS (confidence: medium) (pivot in B); name src: GUESS (medium)
-    float springLength;                        // 20  // src: GUESS (confidence: medium) (spring length); name src: GUESS (medium)
-    unsigned char _pad_24[0xC];
-};
-static_assert(sizeof(Struct_140b77df0_link) == 0x30, "Struct_140b77df0_link layout");
 
 // an hkInplaceArray<int, 32> on the stack; src: SHAPE
 struct Struct_140b77df0_offsets {
@@ -89,14 +65,14 @@ struct Struct_140b77df0_allocator {
 };
 }
 
-extern "C" void hkBeginConstraints(Struct_140b77df0_queryIn* in, Struct_140b77df0_queryOut* out, unsigned long long runtime, int flags);  // 140c228b0
+extern "C" void hkBeginConstraints(hkpConstraintQueryIn* in, Struct_140b77df0_queryOut* out, unsigned long long runtime, int flags);  // 140c228b0
 extern "C" char* sub_140c25a60(void* schema);
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, void* array, int elemSize);  // 140aa3780: hkArrayUtil::_reserveMore
 extern "C" void hkVector4_setTransformedPos_a71c0(void* out, void* transform, void* point);  // 140aa71c0: hkVector4_setTransformedPos
 extern "C" void EmptyFunction_23420(void);  // 140c23420
-extern "C" void sub_140c23750(Struct_140b77df0_linkInfo* info, Struct_140b77df0_queryIn* in, char* schema, float error);
+extern "C" void sub_140c23750(Struct_140b77df0_linkInfo* info, hkpConstraintQueryIn* in, char* schema, float error);
 extern "C" void sub_140c25840(int numLinks, float tau, float damping, float cfm, int* offsets, char* accumulatorBase,
-                              char* schema, Struct_140b77df0_queryIn* in, Struct_140b77df0_queryOut* out);
+                              char* schema, hkpConstraintQueryIn* in, Struct_140b77df0_queryOut* out);
 
 extern "C" Struct_140b77df0_allocator DAT_1420bce08;  // heap allocator
 extern "C" float DAT_141b5be28;  // 1.0
@@ -132,44 +108,44 @@ __forceinline __m128 InvSqrt(__m128 x) {
 }
 }
 
-extern "C" void sub_140b77df0(hkpStiffSpringChainData* self /* src: GUESS (high) */, Struct_140b77df0_queryIn* in /* src: GUESS (high) */,
+extern "C" void sub_140b77df0(hkpStiffSpringChainData* self /* src: GUESS (high) */, hkpConstraintQueryIn* in /* src: GUESS (high) */,
                               Struct_140b77df0_queryOut* out /* src: GUESS (high) */) {
-    hkBeginConstraints(in, out, in->runtime, 8);
-    Struct_140b77df0_instance* instance = in->constraintInstance;
+    hkBeginConstraints(in, out, (*(unsigned long long*)&in->constraintRuntime), 8);
+    Struct_140b77df0_instance* instance = (*(Struct_140b77df0_instance **)&in->constraintInstance);
 
     Struct_140b77df0_offsets offsets;  // accumulator offset of every chained entity
     offsets.size = 0;
     offsets.data = offsets.storage;
     offsets.capacityAndFlags = (int)0x80000020;
 
-    Struct_140b77df0_queryIn linkIn = *in;
-    linkIn.constraintInstance = nullptr;
-    linkIn.runtime = 0;
+    hkpConstraintQueryIn linkIn = *in;
+    (*(Struct_140b77df0_instance **)&linkIn.constraintInstance) = nullptr;
+    (*(unsigned long long*)&linkIn.constraintRuntime) = 0;
 
     const int numLinks = instance->entityCount - 1;
-    char* accumulatorBase = in->accumulatorA + -(int)instance->referenceEntity->accumulatorOffset;
+    char* accumulatorBase = (*(char **)&in->bodyA) + -(int)instance->referenceEntity->accumulatorOffset;
     Struct_140b77df0_entity* first = instance->chainedEntities[0];
-    linkIn.unk24 = kFloat_1_copy10;
-    linkIn.accumulatorB = accumulatorBase + first->accumulatorOffset;
+    linkIn.virtMassFactor = kFloat_1_copy10;
+    (*(char **)&linkIn.bodyB) = accumulatorBase + first->accumulatorOffset;
     offsets.storage[0] = (int)first->accumulatorOffset;
-    linkIn.transformB = first->motionState;
+    (*(unsigned char **)&linkIn.transformB) = first->motionState;
     offsets.size = 1;
-    linkIn.unk20 = linkIn.unk08;
+    linkIn.rhsFactor = linkIn.substepInvDeltaTime;
 
     char* schema = sub_140c25a60(out->schemas);
 
     for (int i = 0; i < numLinks; ++i) {
         // the previous body B becomes body A of this link
-        linkIn.accumulatorA = linkIn.accumulatorB;
-        linkIn.transformA = linkIn.transformB;
+        (*(char **)&linkIn.bodyA) = (*(char **)&linkIn.bodyB);
+        (*(unsigned char **)&linkIn.transformA) = (*(unsigned char **)&linkIn.transformB);
         Struct_140b77df0_entity* next = instance->chainedEntities[i + 1];
-        linkIn.accumulatorB = accumulatorBase + next->accumulatorOffset;
+        (*(char **)&linkIn.bodyB) = accumulatorBase + next->accumulatorOffset;
         PushOffset(offsets, (int)next->accumulatorOffset);
-        linkIn.transformB = next->motionState;
+        (*(unsigned char **)&linkIn.transformB) = next->motionState;
 
         Struct_140b77df0_linkInfo info;
-        hkVector4_setTransformedPos_a71c0(&info.pivotA, linkIn.transformA, &(*(Struct_140b77df0_link**)&self->infos.data)[i].pivotInA);
-        hkVector4_setTransformedPos_a71c0(&info.pivotB, linkIn.transformB, &(*(Struct_140b77df0_link**)&self->infos.data)[i].pivotInB);
+        hkVector4_setTransformedPos_a71c0(&info.pivotA, (*(unsigned char **)&linkIn.transformA), &(*(hkpStiffSpringChainData__ConstraintInfo**)&self->infos.data)[i].pivotInA);
+        hkVector4_setTransformedPos_a71c0(&info.pivotB, (*(unsigned char **)&linkIn.transformB), &(*(hkpStiffSpringChainData__ConstraintInfo**)&self->infos.data)[i].pivotInB);
 
         __m128 diff = _mm_sub_ps(info.pivotA, info.pivotB);
         __m128 lengthSq = LengthSquared3(diff);
@@ -183,7 +159,7 @@ extern "C" void sub_140b77df0(hkpStiffSpringChainData* self /* src: GUESS (high)
         }
 
         EmptyFunction_23420();
-        sub_140c23750(&info, &linkIn, schema, (*(Struct_140b77df0_link**)&self->infos.data)[i].springLength - length);
+        sub_140c23750(&info, &linkIn, schema, (*(hkpStiffSpringChainData__ConstraintInfo**)&self->infos.data)[i].springLength - length);
         schema += 0x30;
     }
 

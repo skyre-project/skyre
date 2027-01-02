@@ -2,6 +2,7 @@
 // Layout: types/AIProcess.h
 #include "mem_context.h"
 #include "types/CombatGroup.h"
+#include "engine_views.h"
 #include "types/VATS.h"
 #include "types/ActorPackage.h"
 struct TESObjectREFR;
@@ -82,14 +83,6 @@ struct TESObjectREFR;
 #include "types/BSTObjectArena.h"
 
 namespace {
-// Struct_1406f6720_param_2_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1406f6720_param_2_b {
-    unsigned char _pad_0[0x40];
-    long long baseNpc;                    // 40  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_TESNPC_faceNPC: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_TESNPC_faceNPC {
     unsigned char _pad_0[0x90];
@@ -144,15 +137,6 @@ static_assert(sizeof(Struct_1406f6720_lVar9) == 0x168, "Struct_1406f6720_lVar9 l
 }
 
 namespace {
-// Struct_1407197d0_slotRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407197d0_slotRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407197d0_slotRef) == 0x10, "Struct_1407197d0_slotRef layout");
-}
-
-namespace {
 // Struct_1407237c0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407237c0_ref {
     unsigned char _pad_0[0xC8];
@@ -173,13 +157,6 @@ struct Struct_1406f6720_res {
 static_assert(sizeof(Struct_1406f6720_res) == 0x160, "Struct_1406f6720_res layout");
 }
 
-namespace {
-// Struct_1407237c0_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407237c0_body {
-    void* unk00;                        // 00
-};
-static_assert(sizeof(Struct_1407237c0_body) == 0x8, "Struct_1407237c0_body layout");
-}
 struct Pathing;
 // Opaque_1406a57e0_e: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a57e0_e;
@@ -818,7 +795,7 @@ struct ObjectToAcquire {
 };
 
 __forceinline void Find(uint32_t* handle, refhandle::ReferencePointer* reference) {
-    BSPointerHandleManagerInterface_GetSmartPointer(handle, (TESObjectREFR**)&reference->object);
+    BSPointerHandleManagerInterface_GetSmartPointer(handle, &reference->object);
 }
 
 __forceinline Actor* AsActor(TESObjectREFR* reference) {
@@ -1396,7 +1373,7 @@ void AIProcess::Update3DModel_Impl(long long* actor /* src: GUESS (medium) */) {
             long long* o = (long long*)faceNode->parentNode;
             ((NiNode*)o)->DetachChild2((NiAVObject*)faceNode);
           }
-          TESNPC* t = (TESNPC*)(((Struct_1406f6720_param_2_b*)actor)->baseNpc);  // src: GUESS (low) -- sub-object used by the shadow fix-up
+          TESNPC* t = (TESNPC*)(((TESObjectREFR*)actor)->data.objectReference);  // src: GUESS (low) -- sub-object used by the shadow fix-up
           if ((modeBits & 4) != 0) TESNPC_ClearHead(t);
           sub_14071fe60((long long)this);
           Struct_1406f6720_res* res = 0;  // src: GUESS (low) -- out-param filled by sub_1403c3b70
@@ -1515,7 +1492,7 @@ char AIProcess::ProcessWanderOneHour_High(Actor* actor /* src: GUESS (medium) */
             _InterlockedIncrement(&tmp.rc);
             Pathing_pInstance->FindClosePoint((PathingQueryObject**)&slotF8, pt);
             void*** slotRef = slotF8;  // src: GUESS (medium)
-            if (slotRef && _InterlockedExchangeAdd((volatile long*)((Struct_1407197d0_slotRef*)slotRef)->refCount, -1) == 1)
+            if (slotRef && _InterlockedExchangeAdd((volatile long*)&((CountedObject*)slotRef)->refCount, -1) == 1)
                 ((PolymorphicObject*)slotRef)->DeletingDtor(1);
             if ((*(unsigned*)((long long)actor + 0xc8) & 0x3c000) != 0)
                 this->ProcessGetUpOneHour(actor);
@@ -1558,7 +1535,7 @@ int AIProcess::ProcessKill_High(Actor* actor /* src: GUESS (low) */) {
   TESObjectREFR* held;     // src: GUESS (medium) (ref looked up from this+0x114, released at end)
   TESObjectREFR* obj = 0;  // src: GUESS (medium) (looked-up object)
   char result;    // src: GUESS (medium) (return value)
-  BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)(&obj));
+  BSPointerHandleManagerInterface_GetSmartPointer(&this->target, &obj);
   held = obj;
   if (obj) {
     if (obj->IsDead(0)) {
@@ -1820,7 +1797,7 @@ bool AIProcess::SitOrSleep(char* actor_) {
     if (!this->middleHigh || sub_1406f63a0((char*)this)) return true;
     TESPackage* const package = this->GetPackageThatIsRunning();
     ReferencePointer furniture;
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->middleHigh->occupiedFurniture, (TESObjectREFR**)&furniture.p);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->middleHigh->occupiedFurniture, &furniture.p);
     const bool isThere = furniture.p && (furniture.p->Get3D2() || TESObjectREFR_IsFurniture_ffa60((char*)furniture.p));
     if (!isThere && !IsVampireFeeding(package)) return false;
     if (!this->middleHigh) return true;
@@ -1934,7 +1911,7 @@ void AIProcess::KnockExplosion(long long* ref /* src: GUESS (medium) */, float* 
   char local_res8[8];
   char filterOut[4];
   if (((char(*)(long long*))(*(void**)(*(char**)ref + 0x628)))(ref) == 0) {
-    Struct_1407237c0_body* body = (Struct_1407237c0_body*)Actor_GetCharController(ref);  // src: GUESS (medium)
+    bhkCharacterController* body = (bhkCharacterController*)Actor_GetCharController(ref);  // src: GUESS (medium)
     float bodyX, fStack_34;
     // retail rsp0-0x20: a 16-byte vector (the callee stores all four lanes)
     { alignas(16) float tmp[4]; ((void(*)(long long*, void*, int))(*(void**)(*(char**)body + 0x10)))((long long*)body, tmp, 1); bodyX = tmp[0]; fStack_34 = tmp[1]; }

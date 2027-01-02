@@ -2,6 +2,8 @@
 // Layout: types/CombatPathingSearchPolicyFlank.h
 #include "static_name_hash.h"
 #include "types/CombatPathingSearchPolicyFlank.h"
+#include "engine_views.h"
+#include "types/CombatTargetLocationSearch.h"
 #include "types/CombatPathingRequest.h"
 #include "types/CombatNavmeshSearch.h"
 #include "types/Struct_14085efd0.h"
@@ -122,17 +124,6 @@ struct Struct_140899e80_v36 {
 static_assert(sizeof(Struct_140899e80_v36) == 0x10, "Struct_140899e80_v36 layout");
 }
 namespace {
-// Struct_140899e80_a1_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140899e80_a1::unk10; class not known)
-struct Struct_140899e80_a1_unk10 {
-    unsigned char _pad_0[0x30];
-    char* unk30;  // 30
-    unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_140899e80_a1_unk10) == 0x48, "Struct_140899e80_a1_unk10 layout");
-}
-namespace {
 // Struct_140899e80_a1_unk50: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140899e80_a1::unk50; class not known)
 struct Struct_140899e80_a1_unk50 {
     unsigned char _pad_0[0x78];
@@ -146,7 +137,7 @@ namespace {
 // Struct_140899e80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140899e80_a1 {
     unsigned char _pad_0[0x10];
-    Struct_140899e80_a1_unk10* list;   // 10  src: GUESS (low)
+    CombatTargetLocationSearch* list;   // 10  src: GUESS (low)
     void* flankParams;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     unsigned char visitedCells[0x4];           // 28  src: GUESS (medium)
@@ -404,15 +395,6 @@ static_assert(sizeof(Struct_14089b4b0_src) == 0x58, "Struct_14089b4b0_src layout
 extern "C" void EmptyFunction_9e360(void*, void*);  // 14089e360
 extern "C" long long BSTHashMapBase_ForEach(void* a, void* b);  // 14089c090
 struct PathingStreamSaveGame;
-namespace {
-// Struct_1408e44b0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408e44b0_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408e44b0_refObj) == 0x10, "Struct_1408e44b0_refObj layout");
-}
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
 extern "C" PathingStreamSaveGame* PathingStreamSaveGame_ctor(void* a, void* b);  // 1407ac290
 extern "C" void PathingStreamSaveGame_dtor(void* a);  // 1407ac2b0
@@ -426,15 +408,6 @@ struct Guard {
 typedef void (*F5)(char*, const void*, unsigned, unsigned, unsigned);
 }
 struct PathingStreamLoadGame;
-namespace {
-// Struct_1408e45b0_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408e45b0_refPtr {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408e45b0_refPtr) == 0x10, "Struct_1408e45b0_refPtr layout");
-}
 extern "C" PathingStreamLoadGame* PathingStreamLoadGame_ctor(PathingStreamLoadGame* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void* a /* src: GUESS (low) */);  // 1407abb00
 // 1407abb00
@@ -611,7 +584,7 @@ not_found_1:
                 BSPathingLocation_ctor((char*)fromLocation, (char*)&fromNode->location);
                 GuardAb0 fromLocationGuard{fromLocation};
 
-                uint32_t candidateCount = policy->list->unk40;
+                uint32_t candidateCount = policy->list->goalLocationArray.size;
                 // ONE stack object in retail (rbp-0x60): {allocator +0, data +8, capacity +0x10, size +0x18}
                 struct ScrapArrayFull {
                     ScrapArray a;
@@ -694,7 +667,7 @@ not_found_1:
                     float thresh_angle = kFloat_0p7853982;
                     while (true) {
                         uint32_t candidateSlot = *&ARRAY_ELEMENT(Struct_140899e80_data_el, sortedCandidates.data, (size_t)sortedIndex)->locationIndex;
-                        char* arr_base = policy->list->unk30;
+                        char* arr_base = (char *)policy->list->goalLocationArray.data;
                         float* candidatePos = (float*)ARRAY_ELEMENT(Struct_140899e80_arr_base_el, arr_base, (size_t)candidateSlot);
 
                         Vec3 goalToCandidate;
@@ -741,7 +714,7 @@ not_found_1:
                                 diff_v.y = fromLocation[1] - goalYCopy;
                                 diff_v.x = fromLocation[0] - goalX;
 
-                                char* candidateBase = policy->list->unk30;
+                                char* candidateBase = (char *)policy->list->goalLocationArray.data;
                                 float diffAngle = NiPoint3_GetUnclampedZAngleFromVector(&diff_v.x);
                                 Struct_140899e80_elem_ptr* elem_ptr = (Struct_140899e80_elem_ptr*)ARRAY_ELEMENT(Struct_140899e80_arr_base_el, candidateBase, (size_t)candidateSlot);
                                 float headingError = diffAngle - elem_ptr->centerAngle;
@@ -1342,7 +1315,7 @@ void CombatPathingSearchPolicyFlank::SaveGame_1408e44b0(BGSSaveGameBuffer* buf /
     SKD_FN(1408e44b0);
     Struct_14089b3c0* src /* src: GUESS (medium) */ = (Struct_14089b3c0*)this;
     Guard guard((char*)buf);  // src: GUESS (low)
-    Struct_1408e44b0_refObj* refObj = (Struct_1408e44b0_refObj*)src->unk00;  // src: GUESS (medium)
+    CountedObject* refObj = (CountedObject*)src->unk00;  // src: GUESS (medium)
     if (refObj)
         _InterlockedIncrement((volatile long*)&refObj->refCount);
     // Guard vtable slot 0x60 (slot 12) takes the object pointer by address.
@@ -1362,7 +1335,7 @@ void CombatPathingSearchPolicyFlank::SaveGame_1408e44b0(BGSSaveGameBuffer* buf /
 void CombatPathingSearchPolicyFlank::LoadGame_1408e45b0(BGSLoadGameBuffer* buffer /* src: GUESS (medium) */) {
     SKD_FN(1408e45b0);
     char* out /* src: GUESS (medium) */ = (char*)this;
-    Struct_1408e45b0_refPtr* refPtr = 0;  // src: GUESS (medium)
+    CountedObject* refPtr = 0;  // src: GUESS (medium)
     {
         Guard_1408e45b0 g((char*)buffer);  // src: GUESS (medium)
         (*(void (**)(void*, long long*))(*(char**)g.buf + 0x68))(g.buf, (long long*)&refPtr);

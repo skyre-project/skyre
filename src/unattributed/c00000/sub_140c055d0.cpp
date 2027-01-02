@@ -1,3 +1,4 @@
+#include "types/hkpLinkedCollidable.h"
 namespace {
 // Struct_140c055d0_agents: the fields this code uses; src: SHAPE (class not known)
 struct Struct_140c055d0_agents {
@@ -44,14 +45,6 @@ static_assert(sizeof(Struct_140c055d0_objA_unk00) == 0x1C, "Struct_140c055d0_obj
 }
 
 namespace {
-// Struct_140c055d0_objA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c055d0_objA {
-    Struct_140c055d0_objA_unk00* shape;  // 00  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140c055d0_objA) == 0x8, "Struct_140c055d0_objA layout");
-}
-
-namespace {
 // Struct_140c055d0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c055d0_table {
     void* tableBase;  // 00  src: GUESS (low)
@@ -61,12 +54,12 @@ struct Struct_140c055d0_table {
 };
 static_assert(sizeof(Struct_140c055d0_table) == 0x30, "Struct_140c055d0_table layout");
 }
-extern "C" int* sub_140c055d0(Struct_140c055d0_objA* objA /* src: GUESS (medium) */, Struct_140c055d0_objA* objB /* src: GUESS (medium) */,
+extern "C" int* sub_140c055d0(hkpLinkedCollidable* objA /* src: GUESS (medium) */, hkpLinkedCollidable* objB /* src: GUESS (medium) */,
                               Struct_140c055d0_table* table /* src: GUESS (medium) */, int* outByte /* src: GUESS (medium) */,
                               int* outFlag /* src: GUESS (medium) */) {
     char* tableBase = (char*)table->tableBase;  // src: GUESS (medium)
-    long long idxA = objA->shape->unk18;  // src: GUESS (medium)
-    long long idxB = objB->shape->unk18;  // src: GUESS (medium)
+    long long idxA = ((Struct_140c055d0_objA_unk00 *)objA->shape)->unk18;  // src: GUESS (medium)
+    long long idxB = ((Struct_140c055d0_objA_unk00 *)objB->shape)->unk18;  // src: GUESS (medium)
     long long rowBase = idxA + 0xc6;  // src: GUESS (medium)
     // Row base depends on the flag stored in the table header
     if (table->isSecondTable == 0)

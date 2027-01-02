@@ -2,6 +2,7 @@
 // Layout: types/MovementMessageJump.h
 #include "static_name_hash.h"
 #include "types/IMovementParameters.h"
+#include "types/BSPathingRequest.h"
 #include "types/Struct_14121b450.h"
 #include "types/MovementMessageJump.h"
 #include "types/IPathFollowerAction.h"
@@ -10,14 +11,6 @@
 #include "types/PathingStreamLoadGame.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14121b450_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14121b450_unk18 {
-    unsigned char _pad_0[0xF8];
-    void* defaultParameters;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14121b450_unk18) == 0x100, "Struct_14121b450_unk18 layout");
-}
 extern "C" char DAT_141ac4f70[];
 extern "C" char DAT_141ac4fa8[];
 extern "C" void IPathFollowerAction_dtor(void** a);  // 1411d2460
@@ -50,7 +43,7 @@ void MovementMessageJump::Destruct() {
 // sub_14121b450: virtual float query via a2->0x18->0xF8, forwards to sub_1411d6ac0, stores float result to *a3, returns true
 bool MovementMessageJump::Prepare(Struct_14121b450* arUpdateData /* name src: FO4_PDB */, float* arOutPrepareData /* name src: FO4_PDB */) {
     SKD_FN(14121b450);
-    void* obj = ((Struct_14121b450_unk18*)arUpdateData->unk18)->defaultParameters;  // src: GUESS (medium) obj: sub-object at +0xF8 of query->0x18
+    void* obj = ((BSPathingRequest*)arUpdateData->unk18)->defaultParameters;  // src: GUESS (medium) obj: sub-object at +0xF8 of query->0x18
     float v = ((IMovementParameters*)obj)->GetMaxSpeed();  // src: GUESS (medium) v: virtual slot 1 result
     float r = IMovementState_DenormalizeSpeed(arUpdateData->movementState, v);  // src: GUESS (medium) r: value returned by sub_1411d6ac0
     *arOutPrepareData = r;  // output written through the caller's pointer

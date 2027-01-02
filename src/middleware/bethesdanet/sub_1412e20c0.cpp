@@ -4,6 +4,7 @@
 // Dispatches on sub_1412fce70: copies a vtable-produced record into a slot and runs sub_1412dd9e0, else allocates and forwards to sub_1413485b0.
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
 namespace {
 // Struct_1412e20c0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of AsyncOperationProxy, field names from there)
@@ -12,15 +13,6 @@ struct Struct_1412e20c0_a1 {
     long long operation;  // 08
 };
 static_assert(sizeof(Struct_1412e20c0_a1) == 0x10, "Struct_1412e20c0_a1 layout");
-}
-
-namespace {
-// Struct_1412e20c0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412e20c0_v12 {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412e20c0_v12) == 0x1A78, "Struct_1412e20c0_v12 layout");
 }
 
 struct Proxy;
@@ -84,8 +76,8 @@ extern "C" long long sub_1412e20c0(Struct_1412e20c0_a1* self /* src: GUESS (medi
         s14.fn = (Fn16)bnet_DeleteObject_d71c0;
         s18.obj = 0;
         s18.fn = 0;
-        Struct_1412e20c0_v12* globalContext = (Struct_1412e20c0_v12*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(globalContext->network, self, &s14);
+        bnet__GlobalContext* globalContext = (bnet__GlobalContext*)bnet_GetGlobalContext();
+        bnet_Network_StartRequest((char *)globalContext->network, self, &s14);
         if (s14.fn)
             s14.fn(s14.obj);
         s14.obj = 0;

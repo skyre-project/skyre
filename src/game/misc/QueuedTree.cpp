@@ -1,6 +1,8 @@
 // QueuedTree: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/QueuedTree.h
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/TESModel.h"
 #include "types/QueuedReference.h"
 #include "types/QueuedTree.h"
@@ -18,17 +20,6 @@ struct Struct_RelRef_refObj {
     unsigned char unk20[0x8];  // +20
     unsigned char unk28[0x8];  // 28
 };
-}
-
-namespace {
-// Struct_1401982d0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401982d0_ref {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    long long baseObject;                    // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401982d0_ref) == 0x48, "Struct_1401982d0_ref layout");
 }
 
 // Opaque_1401982d0_param_2: an object the code only passes on; src: SHAPE (class not known)
@@ -93,11 +84,11 @@ void QueuedTree::QueueModels(Opaque_1401982d0_param_2* param_2, Opaque_1401982d0
 
     unsigned handle[2];  // src: GUESS (medium) (smart-pointer handle words)
     handle[0] = self_->refHandle;
-    Struct_1401982d0_ref* ref = 0;  // src: GUESS (medium) (resolved ref out-param)
+    TESObjectREFR* ref = 0;  // src: GUESS (medium) (resolved ref out-param)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &ref, tagv, param_4);
 
     if (ref != 0) {
-        long long m = ref->baseObject;  // src: GUESS (medium) (model node)
+        long long m = (long long)ref->data.objectReference;  // src: GUESS (medium) (model node)
         TESModel_QueueChildData(m + 0x30, this, tls_textureReadLevel);
         unsigned pri = TES_GetLODMult(m);  // src: GUESS (medium) (load priority)
         if (TESObjectREFR_GetVisibleDistant((long long)ref) != 0)
@@ -115,9 +106,9 @@ void QueuedTree::QueueModels(Opaque_1401982d0_param_2* param_2, Opaque_1401982d0
 
     if (ref != 0) {
         // drop the reference taken by GetSmartPointer; destroy when the count reaches zero
-        long prev = _InterlockedExchangeAdd((long*)&ref->refCount, -1);  // src: GUESS (medium)
+        long prev = _InterlockedExchangeAdd((long*)&ref->_refCount, -1);  // src: GUESS (medium)
         if (((prev - 1) & 0x3ff) == 0) {
-            NiRefObject* base = (NiRefObject*)&ref->handleRefObject;  // src: GUESS (medium)
+            NiRefObject* base = (NiRefObject*)&static_cast<BSHandleRefObject&>(*ref);  // src: GUESS (medium)
             base->DeleteThis();
         }
     }

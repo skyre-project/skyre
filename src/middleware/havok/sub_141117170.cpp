@@ -3,6 +3,7 @@
 // thread's stack memory, and for each of the splitting directions the extent of the shape along it (the smallest and
 // largest of dot(plane normal, direction) -/+ the plane distance) goes into a new cache entry with the shape's key.
 #include "havok_object.h"
+#include "types/_nested.h"
 #include "havok_simd.h"
 #include "havok_stack_memory.h"
 
@@ -20,15 +21,9 @@ struct Struct_141117170_entry {  // one cached shape: its key, then its extent a
 };
 static_assert(sizeof(Struct_141117170_entry) == 0x6C, "Struct_141117170_entry layout");
 
-struct Struct_141117170_entries {  // hkArray<entry>
-    Struct_141117170_entry* data;       // 00
-    int size;                           // 08
-    int capacityAndFlags;               // 0C
-};
-
 struct Struct_141117170_mediator {  // hkpMoppCachedShapeMediator
     unsigned char _pad_0[0x10];
-    Struct_141117170_entries cache;  // 10
+    clib::hkArray cache;  // 10
 };
 static_assert(sizeof(Struct_141117170_mediator) == 0x20, "Struct_141117170_mediator layout");
 
@@ -63,7 +58,7 @@ extern "C" void sub_141117170(Struct_141117170_mediator* self /* src: GUESS (hig
     shape->copyPlaneEquations(planes.items);
 
     havok::ReserveOneMore<(int)sizeof(Struct_141117170_entry)>(self->cache);
-    Struct_141117170_entry* entry = &self->cache.data[self->cache.size++];
+    Struct_141117170_entry* entry = &((Struct_141117170_entry *)self->cache.data)[self->cache.size++];
     entry->key = key;
     for (long long d = 0; d < numDirections; ++d) {
         float min;

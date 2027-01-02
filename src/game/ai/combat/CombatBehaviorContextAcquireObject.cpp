@@ -1,6 +1,7 @@
 // CombatBehaviorContextAcquireObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorContextAcquireObject.h
 #include "types/CombatBehaviorContextAcquireObject.h"
+#include "engine_views.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_140875cb0.h"
 #include "types/BGSLoadGameBuffer.h"
@@ -13,15 +14,6 @@
 #include "types/CombatTargetSaveRecord.h"
 #include "types/BGSSaveGameBuffer.h"
 struct BGSLoadGameBuffer;
-namespace {
-// Struct_140876280_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140876280_oldRef {
-    long unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140876280_oldRef) == 0xC, "Struct_140876280_oldRef layout");
-}
 extern "C" void CombatAcquireItem_LoadGame(void* a, BGSLoadGameBuffer* b);  // 140875cb0
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 struct TESForm;
@@ -45,7 +37,7 @@ void* CombatBehaviorContextAcquireObject::LoadGame(BGSLoadGameBuffer* stream /* 
     CombatAcquireItem_LoadGame(self, stream);
     CombatAcquireItem_LoadGame(&self->secondaryItem[0], stream);
     CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
-    volatile Struct_140876280_oldRef* oldRef = (Struct_140876280_oldRef*)self->unk30;  // src: GUESS (medium)
+    volatile CountedObject* oldRef = (CountedObject*)self->unk30;  // src: GUESS (medium)
     if ((void*)oldRef != newRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->_refCount);

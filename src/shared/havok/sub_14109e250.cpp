@@ -2,6 +2,8 @@
 // sub_14109e250: populates and appends a 0x60-byte node from a scene graph node and its children
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/hkpConvexShape.h"
+#include "types/_nested.h"
 #include "types/hkpWorldObject.h"
 #include "types/bhkCollisionObject.h"
 #include "types/bhkRigidBody.h"
@@ -87,35 +89,10 @@ static_assert(sizeof(Struct_14109e250_shape) == 0x10, "Struct_14109e250_shape la
 }
 
 namespace {
-struct Struct_14109e250_matchData;
-}
-
-namespace {
-// Struct_14109e250_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14109e250_manager {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14109e250_manager) == 0x18, "Struct_14109e250_manager layout");
-}
-
-namespace {
-// Struct_14109e250_matchData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14109e250_matchData {
-    unsigned char _pad_0[0x20];
-    float radius;  // 20  src: GUESS (low)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_14109e250_matchData) == 0x28, "Struct_14109e250_matchData layout");
-}
-
-namespace {
 // Struct_14109e250_refChild: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109e250_refChild {
     unsigned char _pad_0[0x10];
-    Struct_14109e250_matchData* matchData;  // 10  src: GUESS (low)
+    hkpConvexShape* matchData;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     unsigned int unk20;  // 20
     unsigned char _pad_24[0x4];
@@ -224,7 +201,7 @@ extern "C" intptr_t sub_14109e250(Struct_14109e250_a1* collector /* src: GUESS (
         }
     }
 
-    Struct_14109e250_matchData* matchData = refMatch->matchData;  // src: GUESS (low) (data of matched child)
+    hkpConvexShape* matchData = refMatch->matchData;  // src: GUESS (low) (data of matched child)
     entry = (Struct_14109e250_entry*)new Obj60();
 
     BSFixedString_assign_b11e0(&((Struct_14109e250_entry_2*)entry)->name, (char**)&nodeInfo->name);
@@ -279,13 +256,13 @@ extern "C" intptr_t sub_14109e250(Struct_14109e250_a1* collector /* src: GUESS (
         } while (i < rigidBody->constraints.size);
     }
 
-    Struct_14109e250_manager* manager = (Struct_14109e250_manager*)collector->manager;  // src: GUESS (medium) (node manager from collector)
+    clib::BSTArray<void>* manager = (clib::BSTArray<void>*)collector->manager;  // src: GUESS (medium) (node manager from collector)
     AllocFunctorNoDtor listAlloc;
     listAlloc.vt = &vtbl_1417e16e8;
     listAlloc.alloc = manager;
-    unsigned idx3 = BSTArrayBase_AddUninitialized((unsigned*)&manager->count, (IAllocatorFunctor*)&listAlloc, manager->capacity, 8u);
+    unsigned idx3 = BSTArrayBase_AddUninitialized((unsigned*)&manager->size, (IAllocatorFunctor*)&listAlloc, manager->capacity, 8u);
     if (idx3 != 0xFFFFFFFF) {
-        ((char**)manager->entries)[idx3] = (char*)entry;
+        ((char**)manager->data)[idx3] = (char*)entry;
         _InterlockedIncrement((volatile long*)((Struct_14109e250_entry_2*)entry)->refCount);
     }
     collector->hasEntries = 1;

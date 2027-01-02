@@ -4,6 +4,9 @@
 #include "default_objects.h"
 #include "mem_context.h"
 #include "types/NiNode.h"
+#include "types/PickRayRequest.h"
+#include "types/BSFixedString.h"
+#include "types/TESForm.h"
 #include "types/hkpEntity.h"
 #include "types/Struct_1407f3080.h"
 #include "types/MissileProjectile.h"
@@ -90,15 +93,6 @@ static_assert(sizeof(Struct_1407f43a0_unk20) == 0x28, "Struct_1407f43a0_unk20 la
 }
 
 namespace {
-// Struct_1407f43a0_hitRefPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f43a0_hitRefPtr {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407f43a0_hitRefPtr) == 0x1B, "Struct_1407f43a0_hitRefPtr layout");
-}
-
-namespace {
 // Struct_1407f43a0_unk38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f43a0_unk38 {
     unsigned char _pad_0[0x7C];
@@ -150,15 +144,6 @@ struct Struct_1407f43a0_body {
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_1407f43a0_body) == 0x30, "Struct_1407f43a0_body layout");
-}
-
-namespace {
-// Struct_1407f43a0_collision: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f43a0_collision {
-    unsigned char _pad_0[0x10];
-    Struct_1407f43a0_c10* collisionOwner;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407f43a0_collision) == 0x18, "Struct_1407f43a0_collision layout");
 }
 
 namespace {
@@ -268,18 +253,6 @@ struct RefGuard {
 };
 }
 namespace {
-// Struct_1407f3080_pk_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f3080_pk_2 {
-    unsigned char _pad_0[0x24];
-    unsigned int collisionFilterInfo;  // 24  src: GUESS (medium)
-    unsigned char _pad_28[0x80];
-    unsigned long long unkA8;           // A8
-    unsigned long long unkB0;           // B0
-    void* collector;                        // B8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407f3080_pk_2) == 0xC0, "Struct_1407f3080_pk_2 layout");
-}
-namespace {
 // Struct_1407f3080_rb_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f3080_rb_3 {
     unsigned char _pad_0[0x20];
@@ -302,14 +275,6 @@ struct Struct_1407f3080_DAT_1420a4ad0 {
     float impaleDepth;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f3080_DAT_1420a4ad0) == 0xC, "Struct_1407f3080_DAT_1420a4ad0 layout");
-}
-namespace {
-// Struct_1407f3080_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f3080_ref {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407f3080_ref) == 0x1B, "Struct_1407f3080_ref layout");
 }
 namespace {
 // Struct_1407f3080_cp: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -400,8 +365,6 @@ namespace {
 struct Struct_1407f3080_owner;
 struct Struct_1407f3080_rb;
 }
-// Opaque_1407f3080_np: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407f3080_np;
 namespace {
 // Struct_1407f3080_col: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f3080_col {
@@ -537,7 +500,7 @@ static __forceinline void PickInit(char* pk) {
     *(unsigned*)(pk + 0x50) = 0xffffffffu;
     *(unsigned long long*)(pk + 0x80) = 0;
     *(__m128*)(pk + 0xa0) = _mm_setzero_ps();
-    *(__m128*)&((Struct_1407f3080_pk_2*)pk)->unkB0 = _mm_setzero_ps();
+    *(__m128*)&((PickRayRequest*)pk)->unkB0 = _mm_setzero_ps();
     *(char*)(pk + 0xc0) = 0;
 }
 static __forceinline __m128 Vec3(float x, float y, float z) { return _mm_set_ps(0.0f, z, y, x); }
@@ -568,7 +531,7 @@ extern "C" void bhkWorldObject_UpdateCFilter(bhkWorldObject* self);  // 141047ba
 void MissileProjectile::ProcessStick() {
     SKD_FN(1407f43a0);
     const bool noMove = ((((Struct_1407f43a0_pSaveLoadGame*)(*(char**)pSaveLoadGame))->stateFlags >> 1) & 1) != 0;  // src: GUESS (medium)
-    Struct_1407f43a0_collision* collision = nullptr;  // src: GUESS (medium)
+    bhkRigidBodyT* collision = nullptr;  // src: GUESS (medium)
 
     NiPtr nodeP;  // src: GUESS (medium)
     nodeP.p = nullptr;
@@ -597,13 +560,13 @@ void MissileProjectile::ProcessStick() {
     if (lockOwner && lockOwner->physicsWorld) bhkWorld_UnlockForRead((char*)lockOwner->physicsWorld);
 
     bhkCollisionObject* co = (bhkCollisionObject*)NiAVObject_GetCollisionObject(node);  // src: GUESS (medium)
-    if (co) collision = (Struct_1407f43a0_collision*)bhkCollisionObject_func(co);
+    if (co) collision = (bhkRigidBodyT*)bhkCollisionObject_func(co);
 
     Actor* hitRef = nullptr;  // src: GUESS (medium)
     RefPtr hitRefP;  // src: GUESS (medium)
     char*& hitRefPtr = hitRefP.p;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&impact->hitRefHandle, &hitRefPtr);
-    if (hitRefPtr && ((Struct_1407f43a0_hitRefPtr*)hitRefPtr)->formType == 0x3E) hitRef = (Actor*)hitRefPtr;
+    if (hitRefPtr && ((TESForm*)hitRefPtr)->formType == 0x3E) hitRef = (Actor*)hitRefPtr;
 
     float dist;  // src: GUESS (medium)
     TESAmmo* src = this->ammoSource;  // src: GUESS (medium)
@@ -638,7 +601,7 @@ void MissileProjectile::ProcessStick() {
             if (!impact->hitBone) Projectile_ImpactData_FindClosestBone((char*)impact);
             if (impact->hitBone) {
                 if (collision) {
-                    Struct_1407f43a0_c10* collisionOwner = collision->collisionOwner;  // src: GUESS (low)
+                    Struct_1407f43a0_c10* collisionOwner = (Struct_1407f43a0_c10 *)collision->referencedObject;  // src: GUESS (low)
                     Struct_1407f43a0_c20* filterInfo = (Struct_1407f43a0_c20*)(collisionOwner ? (char*)&collisionOwner->filterInfo : nullptr);  // src: GUESS (low)
                     unsigned int filter = 0;  // src: GUESS (medium)
                     if (collisionOwner && filterInfo) filter = filterInfo->filter;
@@ -730,7 +693,7 @@ void MissileProjectile::ProcessStick() {
         }
         Projectile_Kill((char*)this);
     } else if (hitObj) {
-        if (collision) MissileProjectile_AddCollisionObjectToWorld((TESObjectREFR*)this, (bhkRigidBodyT*)collision);
+        if (collision) MissileProjectile_AddCollisionObjectToWorld((TESObjectREFR*)this, collision);
         if (!noMove) {
             float pos[3];  // src: GUESS (medium)
             float tz = dist * this->velocity.z + impact->impact.z;  // src: GUESS (medium)
@@ -794,7 +757,7 @@ unsigned long long MissileProjectile::Initialize3D() {
                 ref = 0;
         }
         if (ref) {
-            Struct_1407f43a0_hitRefPtr* found = 0;  // src: GUESS (medium)
+            TESForm* found = 0;  // src: GUESS (medium)
             char* guarded = 0;  // src: GUESS (medium)
             {
                 RefGuard guard;  // src: GUESS (high)
@@ -865,7 +828,7 @@ void MissileProjectile::ProcessImpale() {
         ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(recHandle, &ref);
         if (!ref)
             goto stop;
-        Actor* chr = (Actor*)((((Struct_1407f3080_ref*)ref)->formType == 0x3e) ? ref : 0);
+        Actor* chr = (Actor*)((((TESForm*)ref)->formType == 0x3e) ? ref : 0);
         if (!chr) {
             Release(ref);
             goto stop;
@@ -894,7 +857,7 @@ void MissileProjectile::ProcessImpale() {
                 return;
             }
             char* name = 0;
-            Opaque_1407f3080_np* np = (Opaque_1407f3080_np*)BSFixedString_ctor_b0f90(&name, pLimbEnumNames[rec->limbIndex]);
+            BSFixedString* np = (BSFixedString*)BSFixedString_ctor_b0f90(&name, pLimbEnumNames[rec->limbIndex]);
             NiAVObject* src = c3d->GetObjectByName(np);
             BSFixedString_Release(&name);
             float srcScale = src->world.scale;
@@ -1005,7 +968,7 @@ void MissileProjectile::ProcessImpale() {
                 Pick pick;
                 Struct_1407f3080_pk* pk = (Struct_1407f3080_pk*)pick.b;
                 PickInit((char*)pk);
-                (((Struct_1407f3080_pk_2*)pk)->collisionFilterInfo) = 0;
+                (((PickRayRequest*)pk)->collisionFilterInfo) = 0;
                 *(__m128*)pk->rayDirection = *(__m128*)kVec4_Zero_copy2;
                 float mA[9], mB[9], mOut[9];  // retail multiplies two never-written stack matrices here
                 float* m = NiMatrix3_times(mA, mOut, mB);
@@ -1023,9 +986,9 @@ void MissileProjectile::ProcessImpale() {
                 *(__m128*)pk->rayDirection = Vec3(dir[0] * 1024.0f * k, dir[1] * 1024.0f * k, dir[2] * 1024.0f * k);
                 Collector coll;
                 hkpAllRayHitTempCollector_ctor(&coll);
-                (((Struct_1407f3080_pk_2*)pk)->collector) = &coll;
-                (((Struct_1407f3080_pk_2*)pk)->unkB0) = 0;
-                (((Struct_1407f3080_pk_2*)pk)->unkA8) = 0;
+                (((PickRayRequest*)pk)->allHitsCollector) = &coll;
+                (((PickRayRequest*)pk)->unkB0) = 0;
+                (((PickRayRequest*)pk)->closestHitCollector) = 0;
                 char* target = 0;
                 if (Projectile_PickSceneGraph_fc670(pk, clone, false, true) && coll.size > 0)
                     target = ((char* (*)(void* collidable))TESHavokUtilities_FindCollidableObject)(((Struct_1407f3080_data*)coll.data)->collidable);
@@ -1129,7 +1092,7 @@ void MissileProjectile::ProcessImpale() {
                         unsigned h = this->shooter;
                         char* shooter = 0;
                         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, &shooter);
-                        char* sc = shooter ? ((((Struct_1407f3080_ref*)shooter)->formType == 0x3e) ? shooter : 0) : 0;
+                        char* sc = shooter ? ((((TESForm*)shooter)->formType == 0x3e) ? shooter : 0) : 0;
                         if (sc) {
                             unsigned tmp;
                             Struct_1407f3080_fi* fi = (Struct_1407f3080_fi*)((Actor*)sc)->GetCollisionFilter(&tmp);

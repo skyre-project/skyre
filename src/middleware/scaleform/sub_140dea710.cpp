@@ -1,6 +1,7 @@
 // name: GFxAmpViewStats::LockBuffer_140dea710  // src: GUESS (confidence: low) (finds or makes the counted array of a key in the table at +0x58, with the given size, and returns its data)
 // sub_140dea710: looks up or creates and zero-initializes a ref-counted array entry in a hash table at a1+0x58.
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
 #include <windows.h>
 #include <string.h>
 #include <stdint.h>
@@ -11,14 +12,6 @@ namespace {
 struct Struct_140dea710_tbl_h {
     unsigned char _pad_0[0x28];
     unsigned char values[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140dea710_tbl: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140dea710_tbl {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -36,15 +29,6 @@ struct Struct_140dea710_tbl_el {
     unsigned long long lineTimings;           // 00  src: GUESS (low)
     unsigned char _pad_8[0x18];         // 08
 };
-}
-
-namespace {
-// Struct_140dea710_tableData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dea710_tableData {
-    unsigned char _pad_0[0x8];
-    unsigned long long mask;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140dea710_tableData) == 0x10, "Struct_140dea710_tableData layout");
 }
 
 namespace {
@@ -105,7 +89,7 @@ extern "C" void* sub_140dea710(int64_t self /* src: GUESS (medium) */, uint32_t 
 
     uint64_t* tbl = it.tablePtr;
     int64_t idx;
-    if (!tbl || !*tbl || (idx = it.index, idx > *(int64_t*)&((Struct_140dea710_tbl*)(*tbl))->sizeMask)) {
+    if (!tbl || !*tbl || (idx = it.index, idx > *(int64_t*)&((GHashSetBase__TableType*)(*tbl))->SizeMask)) {
         int statId = 2;
         GMemoryHeap* heap = GMemory_pGlobalHeap;
         RefObj* obj = (RefObj*)heap->vtbl->AllocAutoHeap_E(heap, (const void*)self, 0x28, &statId);
@@ -127,7 +111,7 @@ extern "C" void* sub_140dea710(int64_t self /* src: GUESS (medium) */, uint32_t 
             obj = nullptr;
         }
 
-        Struct_140dea710_tableData* tableData = (Struct_140dea710_tableData*)*map;
+        GHashSetBase__TableType* tableData = (GHashSetBase__TableType*)*map;
         RefObj* val = obj;
         long long* pairPtrs[2];
         pairPtrs[0] = (long long*)&key;
@@ -142,7 +126,7 @@ extern "C" void* sub_140dea710(int64_t self /* src: GUESS (medium) */, uint32_t 
             goto insert_new;
 
         {
-            uint64_t mask = tableData->mask;
+            uint64_t mask = tableData->SizeMask;
             uint64_t bucket = hash & mask;
             int64_t cur = bucket;
             Struct_140dea710_entry* entry = (Struct_140dea710_entry*)&((Struct_140dea710_tableData_el*)tableData)[bucket].nextInChain[0];

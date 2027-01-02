@@ -2,6 +2,7 @@
 // Layout: types/bhkCharRigidBodyController.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkCharRigidBodyController.cpp.
 #include "types/bhkCharacterRigidBody.h"
+#include "types/hkpRigidBody.h"
 #include "types/hkReferencedObject.h"
 #include "types/bhkWorldObject.h"
 #include "types/ahkpWorld.h"
@@ -38,15 +39,6 @@ static_assert(sizeof(Struct_14109ab10_v19) == 0x1A8, "Struct_14109ab10_v19 layou
 }
 
 namespace {
-// Struct_14109ab10_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14109ab10_v9 {
-    unsigned char _pad_0[0x1C0];
-    unsigned char centerOfMass[0x8];  // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14109ab10_v9) == 0x1C8, "Struct_14109ab10_v9 layout");
-}
-
-namespace {
 // Struct_14109c100_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14109c100_unk00 {
     unsigned char _pad_0[0x138];
@@ -63,9 +55,6 @@ struct Struct_14109b030_ret {
 };
 static_assert(sizeof(Struct_14109b030_ret) == 0x1A8, "Struct_14109b030_ret layout");
 }
-
-// Opaque_14109ab10_v38: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14109ab10_v38;
 
 namespace {
 // Struct_14109ab10_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -283,11 +272,11 @@ void bhkCharRigidBodyController::SetPositionImpl(void* pos__p, bool applyCenterO
             __m128 sumTerms = _mm_add_ps(_mm_add_ps(_mm_mul_ps(comVec, wTerm), axisTerm), crossTerm);
             __m128 predictedPos = _mm_add_ps(_mm_add_ps(sumTerms, sumTerms), position);
 
-            Struct_14109ab10_v9* warpBody = (Struct_14109ab10_v9*)(reloadedCharacterRigidBody ? (char*)hkpCharacterRigidBody_getRigidBody(reloadedCharacterRigidBody) : nullptr);
+            hkpEntity* warpBody = (hkpEntity*)(reloadedCharacterRigidBody ? (char*)hkpCharacterRigidBody_getRigidBody(reloadedCharacterRigidBody) : nullptr);
 
             __m128 inv_dt = _mm_set_ss(kFloat_1_copy10 / warpDistance);
             inv_dt = _mm_shuffle_ps(inv_dt, inv_dt, 0x00);
-            newVel = _mm_mul_ps(_mm_sub_ps(predictedPos, *(__m128*)warpBody->centerOfMass), inv_dt);
+            newVel = _mm_mul_ps(_mm_sub_ps(predictedPos, *(__m128*)&warpBody->motion.motionState.sweptTransform.centerOfMass1), inv_dt);
         } else {
             bhkCharacterRigidBody* rcx_340 = (bhkCharacterRigidBody*)&this->charRigidBody;
             hkReferencedObject* unk10 = rcx_340->referencedObject;
@@ -295,8 +284,8 @@ void bhkCharRigidBodyController::SetPositionImpl(void* pos__p, bool applyCenterO
                 Struct_14109ab10_v34* warpWorld = (Struct_14109ab10_v34*)(char*)rcx_340->GetWorld1();  // class: RECORDED (receiver seen in the original game)
                 char* warpWorldPtr = warpWorld ? (char*)warpWorld->hkRbNode : nullptr;
                 VirtualLockGuard lock2(warpWorldPtr);
-                Opaque_14109ab10_v38* pendingBody = (Opaque_14109ab10_v38*)hkpCharacterRigidBody_getRigidBody((char*)unk10);
-                hkpRigidBody_setPosition_4ce90((hkpRigidBody*)pendingBody, &position);
+                hkpRigidBody* pendingBody = (hkpRigidBody*)hkpCharacterRigidBody_getRigidBody((char*)unk10);
+                hkpRigidBody_setPosition_4ce90(pendingBody, &position);
             }
         }
     }

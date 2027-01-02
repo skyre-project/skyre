@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "array_element.h"
 #include "types/ITrianglePathSplitter.h"
+#include "engine_views.h"
 #include "ref_release.h"
 #include "types/Pathing.h"
 #include "types/IPathBuilder.h"
@@ -146,14 +147,6 @@ namespace {
 // Struct_1411bf0c0_pieceArr_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1411bf0c0_pieceArr_el {
     unsigned char node[0x48];  // 00  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_1411c0530_refs: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411c0530_refs {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -947,15 +940,6 @@ struct Record {  // read by CombatNavmeshSearchT::RaycastAcrossNavmeshes
     float v[3];  // 18
 };
 static_assert(offsetof(Record, all_ones) == 0x10 && offsetof(Record, v) == 0x18, "retail layout");
-}
-namespace {
-// Struct_1411bb0d0_heldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411bb0d0_heldObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411bb0d0_heldObj) == 0x10, "Struct_1411bb0d0_heldObj layout");
 }
 // Opaque_1411bb0d0_extraArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411bb0d0_extraArg;
@@ -1973,7 +1957,7 @@ bool BSPathing::BuildNavmeshInfoPathUsingPrecomputedPaths(PathingLockData* start
             s64 cnt = n;  // src: GUESS (medium)
             do {
                 long long obj = *refs;  // src: GUESS (low)
-                if (obj && _InterlockedExchangeAdd((volatile long*)&((Struct_1411c0530_refs*)obj)->refCount[0], -1) == 1)
+                if (obj && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)obj)->refCount)[0], -1) == 1)
                     ((PolymorphicObject*)obj)->DeletingDtor(1);
                 ++refs;
                 --cnt;
@@ -2377,7 +2361,7 @@ unsigned char BSPathing::CheckLineOfSight_1411bb0d0(void* queryData__p, void* qu
             handleSlots[0] = 0;
             *(unsigned short*)&outBuf = 0xFFFF;
             char ok = ((char (*)(void* self /* src: GUESS (medium) */, void* unused, void* out))BSPathingLocation_GetNavMeshAndTriangle_b6f20)(buf, handleSlots, &outBuf);  // src: GUESS (medium) (validation result)
-            Struct_1411bb0d0_heldObj* heldObj = (Struct_1411bb0d0_heldObj*)handleSlots[0];  // src: GUESS (medium) (ref-counted object returned by the call)
+            CountedObject* heldObj = (CountedObject*)handleSlots[0];  // src: GUESS (medium) (ref-counted object returned by the call)
             result = ok && handleSlots[0] == expectedObj && *(unsigned short*)&outBuf == expectedWord;
             if (heldObj && _InterlockedExchangeAdd((volatile long*)&heldObj->refCount, -1) == 1)
                 ((PolymorphicObject*)heldObj)->DeletingDtor(1);

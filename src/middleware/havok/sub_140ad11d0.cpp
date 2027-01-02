@@ -3,19 +3,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/hkReferencedObject.h"
-
-namespace {
-// Struct_140ad11d0_tls: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkLifoAllocator, field names from there)
-struct Struct_140ad11d0_tls {
-    unsigned char _pad_0[0x10];
-    int slabSize;  // 10
-    unsigned char _pad_14[0x4];
-    void* cur;                        // 18
-    unsigned char end[0x8];           // 20  src: SHAPE (embedded object: address only)
-    void* firstNonLifoEnd;                        // 28
-};
-static_assert(sizeof(Struct_140ad11d0_tls) == 0x30, "Struct_140ad11d0_tls layout");
-}
+#include "types/hkMemoryRouter.h"
 
 // hkReferencedObject in sub_140ad11d0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
@@ -75,15 +63,15 @@ extern "C" void sub_140ad11d0(Struct_140ad11d0_self* self) {
     arr.initialCapacity = count;
 
     if (count != 0) {
-        Struct_140ad11d0_tls* tls = (Struct_140ad11d0_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int allocSize = (count * 8 + 0x7F) & ~0x7F;
-        uint64_t* cur = (uint64_t*)tls->cur;
+        uint64_t* cur = (uint64_t*)tls->stack.cur;
         uint64_t* next = (uint64_t*)((char*)cur + (intptr_t)allocSize);
-        if (allocSize > tls->slabSize || (uintptr_t)next > *(uintptr_t*)tls->end) {
+        if (allocSize > tls->stack.slabSize || (uintptr_t)next > *(uintptr_t*)&tls->stack.end) {
             arr.data = (uint64_t*)hkLifoAllocator_allocateFromNewSlab(tls, allocSize);
             sz = arr.size;
         } else {
-            tls->cur = next;
+            tls->stack.cur = next;
             sz = arr.size;
             arr.data = cur;
         }
@@ -165,14 +153,14 @@ extern "C" void sub_140ad11d0(Struct_140ad11d0_self* self) {
     arr.size = sz;
 
     int releaseBytes = (arr.initialCapacity * 8 + 0x7F) & ~0x7F;
-    Struct_140ad11d0_tls* tls = (Struct_140ad11d0_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int alignedBytes = (releaseBytes + 0xF) & ~0xF;
-    if (releaseBytes > tls->slabSize ||
-        (char*)localMem + (intptr_t)alignedBytes != (char*)tls->cur ||
-        (uint64_t*)tls->firstNonLifoEnd == localMem) {
+    if (releaseBytes > tls->stack.slabSize ||
+        (char*)localMem + (intptr_t)alignedBytes != (char*)tls->stack.cur ||
+        (uint64_t*)tls->stack.firstNonLifoEnd == localMem) {
         hkLifoAllocator_slowBlockFree(tls, localMem, alignedBytes);
     } else {
-        tls->cur = localMem;
+        tls->stack.cur = localMem;
     }
 
     int capFlags = arr.capacityAndFlags;

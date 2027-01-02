@@ -4,16 +4,6 @@
 #include <intrin.h>
 
 namespace {
-// Struct_140fe1e70_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fe1e70_oldRef {
-    int unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fe1e70_oldRef) == 0xC, "Struct_140fe1e70_oldRef layout");
-}
-
-namespace {
 // Struct_140fe1e70_taken: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe1e70_taken {
     int unk00;  // 00
@@ -48,10 +38,10 @@ extern "C" volatile signed __int32** sub_140fe1e70(clib::NiTArray<void>* table /
         _InterlockedIncrement((volatile long*)&taken->refCount);
     }
     volatile signed __int32** slotPtr = (volatile signed __int32**)((char*)table->data + 8 * (__int64)index);  // src: GUESS (medium)
-    volatile Struct_140fe1e70_oldRef* oldRef = (Struct_140fe1e70_oldRef*)*slotPtr;  // src: GUESS (medium)
+    volatile NiRefObject* oldRef = (NiRefObject*)*slotPtr;  // src: GUESS (medium)
     if (oldRef) {
         *slotPtr = nullptr;
-        if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             ((NiRefObject*)oldRef)->DeleteThis();
     }
     if (taken)

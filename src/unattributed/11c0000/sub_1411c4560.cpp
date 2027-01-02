@@ -1,6 +1,7 @@
 // name: `anonymous namespace'::ForEachEdgeWithinRadius<bool __cdecl(BSNavmesh *,unsigned short,int,BSNavmeshTriangle const &,unsigned char)>  // src: FO4_PDB (??$ForEachEdgeWithinRadius@$$A6A_NPEAVBSNavmesh@@GHAEBUBSNavmeshTriangle@@E@Z@?A0xb07dcb94@@YA_NA6A_NPEAVBSNavmesh@@GHAEBUBSNavmeshTriangle@@E@ZAEBV?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@AEBVNiPoint3@@MEAEAUEdgeFoundVisitor@BSPathing@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 14.9, 9.3 above the next one)
 // sub_1411c4560: TLS-tagged scrap-array walk calling a1 filter and vtable[1] callback per (index, j) pair; returns final bool.
 #include "types/BSPathing__EdgeFoundVisitor.h"
+#include "tls_block.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -25,16 +26,6 @@ struct Struct_1411c4560_self {
 static_assert(sizeof(Struct_1411c4560_self) == 0x30, "Struct_1411c4560_self layout");
 }
 
-namespace {
-// Struct_1411c4560_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411c4560_tls {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-    unsigned char _pad_76C[0x4];
-};
-static_assert(sizeof(Struct_1411c4560_tls) == 0x770, "Struct_1411c4560_tls layout");
-}
-
 struct ScrapArray {
     unsigned long long pad;
     unsigned short* data;
@@ -56,7 +47,7 @@ extern "C" bool sub_1411c4560(unsigned char (*filter /* src: GUESS (medium) */)(
                               float radius /* src: GUESS (medium) */,
                               BSPathing__EdgeFoundVisitor* visitor /* src: GUESS (medium) */) {
     // per-thread state block; field 0x768 is a flag saved and restored around the walk
-    Struct_1411c4560_tls* tls = (Struct_1411c4560_tls*)*(char**)((char*)__readgsqword(0x58) + (unsigned)g_tls_index * 8);  // src: GUESS (medium)
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned)g_tls_index * 8);  // src: GUESS (medium)
     unsigned saved = tls->memContext;  // src: GUESS (medium)
     tls->memContext = 0x4B;
     float halfExtent = radius * 1.4142135f;  // src: GUESS (medium)

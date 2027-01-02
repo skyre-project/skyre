@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "msvc_std.h"
 
 namespace {
 // Struct_140a88860_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -12,16 +13,6 @@ struct Struct_140a88860_a4 {
     unsigned char valueType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a88860_a4) == 0x9, "Struct_140a88860_a4 layout");
-}
-
-namespace {
-// Struct_140a88860_comments: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a88860_comments {
-    char* strPtr;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x10];
-    unsigned long long capacity;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a88860_comments) == 0x20, "Struct_140a88860_comments layout");
 }
 
 namespace {
@@ -112,7 +103,7 @@ extern "C" bool sub_140a88860(Struct_140a88860_a1* self /* src: GUESS (medium) *
     self->lastValueEnd = 0;
     self->lastValue = 0;
 
-    Struct_140a88860_comments* comments = (Struct_140a88860_comments*)&self->commentsBefore;
+    msvc::String* comments = (msvc::String*)&self->commentsBefore;
     std_string_assign_0d1b0((long long*)comments, str_Empty_19, 0);
     std_deque_Json_OurReader_ErrorInfo_Tidy(&self->errors);
 
@@ -154,7 +145,7 @@ extern "C" bool sub_140a88860(Struct_140a88860_a1* self /* src: GUESS (medium) *
         if (len) {
             char* strPtr = (char*)comments;
             if (comments->capacity >= 0x10) {
-                strPtr = comments->strPtr;
+                strPtr = comments->heapChars;
             }
             Json_Value_setComment((char*)root, strPtr, len, 2);
         }

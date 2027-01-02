@@ -2,6 +2,7 @@
 // Layout: types/NiFloatData.h
 #include "mem_context.h"
 #include "types/Struct_140f61890.h"
+#include "types/NiFloatKey.h"
 #include "types/NiObject.h"
 #include "types/NiFloatData.h"
 #include "ni_stream_binary.h"
@@ -33,7 +34,6 @@ extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_14331e700[];
 extern "C" long DAT_14331c620;
 struct MemoryManager;
-struct Opaque_140f60d90_a2;
 // sub_140f60df0: forwards this+0x10/0x20 and two floats to sub_140f606c0, then stores the 64-bit result back to this+0x18
 namespace {
 // NiFloatData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -188,12 +188,12 @@ NiFloatData* NiFloatData::CreateObject() {
 void NiFloatData::SetAnim(void* a2__p, unsigned int elementCount /* src: GUESS (medium) */, int keySizeIndex /* src: GUESS (medium) */) {
     SKD_FN(140f60d90);
     NiFloatData* floatData /* src: GUESS (medium) */ = this;
-    Opaque_140f60d90_a2* dataBuffer = (Opaque_140f60d90_a2*)a2__p;
+    NiFloatKey* dataBuffer = (NiFloatKey*)a2__p;
     NiFloatData* self = floatData;
     if (dataBuffer && elementCount && keySizeIndex) {
         self->keySize = NiAnimationKey_ms_keysizes[keySizeIndex];
         self->numKeys = elementCount;
-        self->keys = (NiFloatKey*)dataBuffer;
+        self->keys = dataBuffer;
         self->type = keySizeIndex;
     } else {
         self->keySize = 0;

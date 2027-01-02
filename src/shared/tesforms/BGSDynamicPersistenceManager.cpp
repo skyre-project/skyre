@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "array_element.h"
 #include "types/InventoryChanges.h"
+#include "engine_views.h"
 #include "types/TESObjectCELL.h"
 #include "types/BSScript__ObjectBindPolicy.h"
 #include "types/BSHandleRefObject.h"
@@ -126,8 +127,6 @@ struct Struct_14062eb90_cur {
 };
 static_assert(sizeof(Struct_14062eb90_cur) == 0x18, "Struct_14062eb90_cur layout");
 }
-// Opaque_14062eb90_linked: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14062eb90_linked;
 struct IAllocatorFunctor {
     void* vtbl;
     void* alloc;
@@ -300,14 +299,6 @@ struct BGSDynamicPersistenceManager_1402043b0;
 struct BGSDynamicPersistenceManager_140204490;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void* DAT_1421a3e48;
-namespace {
-// Struct_140204f00_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140204f00_item {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140204f00_item) == 0xC, "Struct_140204f00_item layout");
-}
 struct IAllocatorFunctor_140204f00;
 namespace {
 struct AllocFunctor {
@@ -694,7 +685,7 @@ void BGSDynamicPersistenceManager::CleanupUnusedReferences() {
 
             unsigned htmp;
             unsigned* ph = ExtraDataList_GetContainerReferenceHandle(&ref->extraList, &htmp);
-            Opaque_14062eb90_linked* linked = nullptr;
+            Actor* linked = nullptr;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(ph, (char**)&linked);
             if (!linked) {
                 goto check_scripts;
@@ -765,7 +756,7 @@ void BGSDynamicPersistenceManager::Destroy() {
 __int64 BGSDynamicPersistenceManager::QueueTask(void* item__p) {
     SKD_FN(140204f00);
     BGSDynamicPersistenceManager* self /* src: GUESS (medium) */ = this;
-    Struct_140204f00_item* item /* src: GUESS (medium) */ = (Struct_140204f00_item*)item__p;
+    CountedObject* item /* src: GUESS (medium) */ = (CountedObject*)item__p;
     // BSRecursiveLock::Lock on the lock word at +0x18
     ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(&self->taskArrayLock.owningThread, 0);
     AllocFunctor allocator;  // src: GUESS (medium) functor passed to ReserveSlot

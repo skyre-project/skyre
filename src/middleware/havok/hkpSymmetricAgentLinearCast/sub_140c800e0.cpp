@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructed sub_140c800e0: calls sub_140c7eed0, runs vec4 fixup loop over a5 array, conditionally rotates nibble/word fields.
 #include "types/hkpProcessCollisionInput.h"
+#include "types/hkpBvTreeStreamAgent.h"
 #include "types/hkpCdBody.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -25,8 +26,7 @@ static_assert(sizeof(Struct_140c800e0_base) == 0x3048, "Struct_140c800e0_base la
 extern "C" unsigned char hkpBvTreeStreamAgent_processCollision(void*, void*, void*, void*, void*);  // 140c7eed0
 extern "C" char DAT_1418ea790[];
 
-struct Opaque_140c800e0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char sub_140c800e0(Opaque_140c800e0_a1* self, hkpCdBody* bodyA, hkpCdBody* bodyB, hkpProcessCollisionInput* input, __m128* result) {
+extern "C" char sub_140c800e0(hkpBvTreeStreamAgent* self, hkpCdBody* bodyA, hkpCdBody* bodyB, hkpProcessCollisionInput* input, __m128* result) {
     Struct_140c800e0_base* base = (Struct_140c800e0_base*)result;
     __m128* firstPoint = *(__m128**)result;
     float unk3030 = base->toiTime;

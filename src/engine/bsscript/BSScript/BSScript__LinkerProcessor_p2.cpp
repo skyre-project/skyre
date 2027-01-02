@@ -3,6 +3,8 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSScript__LinkerProcessor.cpp.
 #include "mem_context.h"
 #include "types/BSScript__UnlinkedTypes__Object.h"
+#include "types/BSScript__ObjectTypeInfo.h"
+#include "engine_views.h"
 #include "types/BSScript__LinkerProcessor.h"
 #include <stddef.h>
 #include <string.h>
@@ -60,25 +62,9 @@ struct Struct_1414e07c0_it {
 }
 
 namespace {
-// Struct_1414e07c0_linkedFunc: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1414e07c0_linkedFunc {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1414dff80_unk188_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414dff80_unk188_el {
     unsigned char unk00[0x18];  // 00
-};
-}
-
-namespace {
-// Struct_1414e0a70_linkedFn: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1414e0a70_linkedFn {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -129,9 +115,6 @@ struct Struct_1414df610_v22 {
 static_assert(sizeof(Struct_1414df610_v22) == 0x20, "Struct_1414df610_v22 layout");
 }
 
-
-// Opaque_1414df610_v39: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414df610_v39;
 
 namespace {
 // Struct_1414df610_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -419,20 +402,6 @@ struct Struct_1414e1310_entry {
     unsigned char matchedData[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414e1310_entry) == 0x28, "Struct_1414e1310_entry layout");
-}
-namespace {
-// Struct_1414e1310_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414e1310_table {
-    unsigned char _pad_0[0x20];
-    char hasEntries;  // 20  src: GUESS (low)
-    unsigned char _pad_21[0x17];
-    void* entries;  // 38  src: GUESS (medium)
-    unsigned char _pad_40[0x8];
-    unsigned int count;  // 48  src: GUESS (low)
-    unsigned char _pad_4C[0x34];
-    void* name;  // 80  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414e1310_table) == 0x88, "Struct_1414e1310_table layout");
 }
 // 1414d9810
 namespace {
@@ -748,7 +717,7 @@ unsigned long long BSScript__LinkerProcessor::ConvertInitialValues(BSScript__Unl
         while ((char*)cursor < variablesEnd && !cursor->next);
     }
 
-    Opaque_1414df610_v39* unk10 = (Opaque_1414df610_v39*)savedA3__p->parentType;
+    BSScript__ObjectTypeInfo* unk10 = (BSScript__ObjectTypeInfo*)savedA3__p->parentType;
     unsigned baseIndex = 0;
     if (unk10)
         baseIndex = BSScript_ObjectTypeInfo_GetVariableCount((char*)unk10);
@@ -1008,7 +977,7 @@ unsigned char BSScript__LinkerProcessor::ConvertStaticFunctions(Struct_1414dff80
             allLinked = 0;
         }
         long long** refHolder = (long long**)linkedFunc;  // src: GUESS (low)
-        if (linkedFunc && _InterlockedExchangeAdd((volatile long*)&((Struct_1414e07c0_linkedFunc*)linkedFunc)->refCount[0], -1) == 1)
+        if (linkedFunc && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)linkedFunc)->refCount)[0], -1) == 1)
             ((PolymorphicObject*)refHolder)->DeletingDtor(1);
         do
             it += 3;
@@ -1241,7 +1210,7 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
                 }
 
                 if (linkedFn) {
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_1414e0a70_linkedFn*)linkedFn)->refCount[0], -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)linkedFn)->refCount)[0], -1) == 1)
                         ((PolymorphicObject*)linkedFn)->DeletingDtor(1);
                     savedEntries = localTable.entries;
                     savedCap = localTable.cap;
@@ -1315,29 +1284,29 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
 unsigned char BSScript__LinkerProcessor::ConvertFunction(void* aUnlinkedClass__p, Struct_1414a1170* aFunction /* name src: FO4_PDB */, clib::BSFixedString* asName /* name src: FO4_PDB */, clib::BSFixedString* asStateName /* name src: FO4_PDB */, void* apMemberVariableLookup__p, void* apFuncOut__p) {
     SKD_FN(1414e1310);
     BSScript__LinkerProcessor* owner /* src: GUESS (low) */ = this;
-    Struct_1414e1310_table* aUnlinkedClass /* name src: FO4_PDB */ = (Struct_1414e1310_table*)aUnlinkedClass__p;
+    BSScript__UnlinkedTypes__Object* aUnlinkedClass /* name src: FO4_PDB */ = (BSScript__UnlinkedTypes__Object*)aUnlinkedClass__p;
     Opaque_1414e1310_arg6* apMemberVariableLookup /* name src: FO4_PDB */ = (Opaque_1414e1310_arg6*)apMemberVariableLookup__p;
     Opaque_1414e1310_arg7* apFuncOut /* name src: FO4_PDB */ = (Opaque_1414e1310_arg7*)apFuncOut__p;
     Functor_1414e1310 functor;  // src: GUESS (medium) RAII wrapper released by sub_1414d9810
     functor.vt = BSScript_LinkerConvertTypeFunctor_vftable;
     functor.p = owner;
     char* matchedData = 0;  // src: GUESS (medium) set to entry+0x20 on match
-    if (aUnlinkedClass->hasEntries) {
+    if (aUnlinkedClass->loadDebugInformation) {
         char found = 0;  // src: GUESS (medium) loop exit flag
         unsigned int index = 0;  // src: GUESS (medium) loop index
-        unsigned int count = aUnlinkedClass->count;  // src: GUESS (medium) entry count
+        unsigned int count = aUnlinkedClass->functionDebugInfoCount;  // src: GUESS (medium) entry count
         do {
             if (index >= count)
                 break;
-            Struct_1414e1310_entry* entry = (Struct_1414e1310_entry*)((char**)aUnlinkedClass->entries)[(size_t)index];  // src: GUESS (medium) current table entry
-            if (entry->objectName == aUnlinkedClass->name && entry->stateName == (void*)asStateName->data && entry->functionName == (void*)asName->data && entry->functionType == aFunction->functionType) {
+            Struct_1414e1310_entry* entry = (Struct_1414e1310_entry*)((char**)aUnlinkedClass->functionDebugInfo)[(size_t)index];  // src: GUESS (medium) current table entry
+            if (entry->objectName == (void *)aUnlinkedClass->className.data && entry->stateName == (void*)asStateName->data && entry->functionName == (void*)asName->data && entry->functionType == aFunction->functionType) {
                 found = 1;
                 matchedData = (char*)&entry->matchedData;
             }
             ++index;
         } while (!found);
     }
-    unsigned char result = BSScript_UnlinkedTypes_Function_ConvertFunction(aFunction, (BSScript__UnlinkedTypes__Object*)aUnlinkedClass, &aUnlinkedClass->name, asStateName, asName, apMemberVariableLookup, &functor, matchedData, (BSScript__ErrorLogger*)owner->errorHandler, apFuncOut);  // src: GUESS (medium) dispatch result
+    unsigned char result = BSScript_UnlinkedTypes_Function_ConvertFunction(aFunction, aUnlinkedClass, &aUnlinkedClass->className.data, asStateName, asName, apMemberVariableLookup, &functor, matchedData, (BSScript__ErrorLogger*)owner->errorHandler, apFuncOut);  // src: GUESS (medium) dispatch result
     return result;
 }
 

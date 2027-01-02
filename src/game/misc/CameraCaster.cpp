@@ -1,6 +1,8 @@
 // CameraCaster: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CameraCaster.h
 #include "types/CameraCaster.h"
+#include "types/hkpCollidable.h"
+#include "types/NiPoint3.h"
 #include "types/hkpCollisionDispatcher.h"
 #include "types/BSFadeNode.h"
 #include "types/hkMemoryAllocator.h"
@@ -54,23 +56,6 @@ struct Struct_1405574f0_r {
 static_assert(sizeof(Struct_1405574f0_r) == 0x24, "Struct_1405574f0_r layout");
 }
 namespace {
-// Struct_1405574f0_rdx: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405574f0_rdx {
-    unsigned char _pad_0[0x28];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405574f0_rdx) == 0x2C, "Struct_1405574f0_rdx layout");
-}
-namespace {
-// Struct_1405574f0_hitOut_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405574f0_hitOut_2 {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405574f0_hitOut_2) == 0xC, "Struct_1405574f0_hitOut_2 layout");
-}
-namespace {
 // Struct_1405574f0_hitOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405574f0_hitOut {
     unsigned long long positionXY;           // 00  src: GUESS (medium)
@@ -96,14 +81,6 @@ static_assert(sizeof(Struct_1405574f0_nearestOut) == 0x8, "Struct_1405574f0_near
 struct PlayerCharacter;
 namespace {
 struct Struct_1405574f0_q;
-}
-namespace {
-// Struct_1405574f0_cd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405574f0_cd {
-    unsigned char _pad_0[0x2C];
-    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405574f0_cd) == 0x30, "Struct_1405574f0_cd layout");
 }
 namespace {
 // Struct_1405574f0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -352,7 +329,7 @@ bool CameraCaster::Pick(bhkSerializable* owner /* src: GUESS (medium) */, float*
             if (filterId == 0) {
                 char* rdx = (char*)g_pPlayer;
                 unsigned tmp;
-                if (rdx && (((Struct_1405574f0_rdx*)rdx)->refCount & 0x3ff) == 0) {
+                if (rdx && (((TESObjectREFR*)rdx)->_refCount & 0x3ff) == 0) {
                     filterId = *(int*)BSUntypedPointerHandle_16_10_hNull;
                 } else {
                     CreateRefHandle(&tmp, (long long)rdx);
@@ -374,8 +351,8 @@ bool CameraCaster::Pick(bhkSerializable* owner /* src: GUESS (medium) */, float*
                 result = false;
                 break;
             }
-            Struct_1405574f0_cd* cd = (Struct_1405574f0_cd*)((Struct_1405574f0_off*)((char*)(col.data) + off))->collidable;
-            int type = cd->collisionFilterInfo & 0x7f;
+            hkpCollidable* cd = (hkpCollidable*)((Struct_1405574f0_off*)((char*)(col.data) + off))->collidable;
+            int type = cd->broadPhaseHandle.collisionFilterInfo & 0x7f;
             BSFadeNode* obj = (BSFadeNode*)bhkUtilFunctions_GetNiAVObject((char*)cd);
             bool process = type == 0x11 || (obj && (*(unsigned char*)&obj->flags & 1) == 0);
             if (!process) {
@@ -422,9 +399,9 @@ bool CameraCaster::Pick(bhkSerializable* owner /* src: GUESS (medium) */, float*
             hitOut->casterShapeKey = src->casterShapeKey;
             hitOut->hitCollidable = src->hitCollidable;
             hitOut->hitShapeKey = src->hitShapeKey;
-            toPt[0] = ((Struct_1405574f0_hitOut_2*)hitOut)->x * inv;
-            toPt[1] = ((Struct_1405574f0_hitOut_2*)hitOut)->y * inv;
-            toPt[2] = ((Struct_1405574f0_hitOut_2*)hitOut)->z * inv;
+            toPt[0] = ((NiPoint3*)hitOut)->x * inv;
+            toPt[1] = ((NiPoint3*)hitOut)->y * inv;
+            toPt[2] = ((NiPoint3*)hitOut)->z * inv;
             break;
         }
         if (!bestRef) {

@@ -48,14 +48,6 @@ struct ActiveEffect;
 struct Actor;
 struct EffectSetting;
 struct MagicTarget;
-namespace {
-// Struct_14064d720_enchantCandidate: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14064d720_enchantCandidate {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14064d720_enchantCandidate) == 0x1B, "Struct_14064d720_enchantCandidate layout");
-}
 struct Obj_14064d720;
 extern "C" void sub_140728520(void*, void*);
 extern "C" BGSSaveLoadGame* DAT_143223e18;
@@ -237,7 +229,7 @@ char EnhanceWeaponEffect::SetWeaponEnchantment() {
     EnhanceWeaponEffect* const self = this;
     SpellItem* candidate = 0;  // src: GUESS (low)
     if (*(char**)(((char*)((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)((ActiveEffect*)this)) + 0x70) != 0) {
-        Struct_14064d720_enchantCandidate* enchantCandidate = (Struct_14064d720_enchantCandidate*)*(char**)(((char*)((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)((ActiveEffect*)this)) + 0x70);  // src: GUESS (low)
+        TESForm* enchantCandidate = (TESForm*)*(char**)(((char*)((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)((ActiveEffect*)this)) + 0x70);  // src: GUESS (low)
         if (enchantCandidate->formType == 0x15)
             candidate = (SpellItem*)*(char**)(((char*)((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)((ActiveEffect*)this)) + 0x70);
     }

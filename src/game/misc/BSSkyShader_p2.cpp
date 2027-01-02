@@ -32,42 +32,7 @@ struct Struct_1415525b0_vsSlot53 {
 };
 }
 
-namespace {
-// Struct_1415525b0_tex: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415525b0_tex {
-    unsigned char _pad_0[0x48];
-    void* rendererTexture;  // 48  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415525b0_tex) == 0x50, "Struct_1415525b0_tex layout");
-}
-
-namespace {
-// Struct_1415525b0_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415525b0_sub {
-    unsigned char _pad_0[0x10];
-    unsigned long long nullRes;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415525b0_sub) == 0x18, "Struct_1415525b0_sub layout");
-}
-
-namespace {
-// Struct_1415525b0_tex2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415525b0_tex2 {
-    unsigned char _pad_0[0x48];
-    void* rendererTexture;  // 48  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415525b0_tex2) == 0x50, "Struct_1415525b0_tex2 layout");
-}
 struct ImageSpaceManager;
-
-namespace {
-// Struct_1415525b0_sub2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415525b0_sub2 {
-    unsigned char _pad_0[0x10];
-    unsigned long long nullRes;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415525b0_sub2) == 0x18, "Struct_1415525b0_sub2 layout");
-}
 
 namespace {
 // Struct_1415525b0_camNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -342,16 +307,16 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
     switch (passMode) {
     case 0:
     case 3: {
-        Struct_1415525b0_tex* tex = (Struct_1415525b0_tex*)prop->baseTexture;
+        NiSourceTexture* tex = (NiSourceTexture*)prop->baseTexture;
         if (!tex) {
-            tex = (Struct_1415525b0_tex*)g_pNiSourceTexture_8;
-            Struct_1415525b0_sub* sub = (Struct_1415525b0_sub*)*(uint8_t**)&tex->rendererTexture;
+            tex = (NiSourceTexture*)g_pNiSourceTexture_8;
+            BSGraphics__Texture* sub = tex->rendererTexture;
             if (sub)
-                nullRes = sub->nullRes;
+                nullRes = (unsigned long long)sub->resourceView;
         } else {
-            Struct_1415525b0_sub* sub = (Struct_1415525b0_sub*)*(uint8_t**)&tex->rendererTexture;
+            BSGraphics__Texture* sub = tex->rendererTexture;
             if (sub)
-                nullRes = sub->nullRes;
+                nullRes = (unsigned long long)sub->resourceView;
         }
         if (g_BSGraphics_Renderer_Init_07b70_ptr != nullRes) {
             g_BSGraphics_Renderer_Init_07b70_index |= 1;
@@ -378,8 +343,8 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
         uint8_t* tex = (uint8_t*)prop->baseTexture;
         if (!tex)
             tex = g_pNiSourceTexture_12;
-        Struct_1415525b0_sub* sub = (Struct_1415525b0_sub*)*(uint8_t**)&((NiSourceTexture*)tex)->rendererTexture;
-        uint64_t srv = sub ? sub->nullRes : nullRes;
+        BSGraphics__Texture* sub = ((NiSourceTexture*)tex)->rendererTexture;
+        uint64_t srv = sub ? ((unsigned long long)sub->resourceView) : nullRes;
         if (g_BSGraphics_Renderer_Init_07b70_ptr != srv) {
             g_BSGraphics_Renderer_Init_07b70_index |= 1;
             g_BSGraphics_Renderer_Init_07b70_ptr = srv;
@@ -396,15 +361,15 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
             g_BSGraphics_Renderer_Init_07b70_int = flags;
         }
         if (passMode == 5) {
-            Struct_1415525b0_tex2* tex2 = (Struct_1415525b0_tex2*)prop->blendTexture;
+            NiSourceTexture* tex2 = (NiSourceTexture*)prop->blendTexture;
             if (!tex2) {
-                tex2 = (Struct_1415525b0_tex2*)prop->baseTexture;
+                tex2 = (NiSourceTexture*)prop->baseTexture;
                 if (!tex2)
                     break;
             }
-            Struct_1415525b0_sub2* sub2 = (Struct_1415525b0_sub2*)tex2->rendererTexture;
+            BSGraphics__Texture* sub2 = tex2->rendererTexture;
             if (sub2)
-                nullRes = sub2->nullRes;
+                nullRes = (unsigned long long)sub2->resourceView;
             if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != nullRes) {
                 g_BSGraphics_Renderer_Init_07b70_index |= 2;
                 g_BSGraphics_Renderer_Init_07b70_ptr_2 = nullRes;
@@ -423,14 +388,14 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
         break;
     }
     case 6: {
-        Struct_1415525b0_tex* tex = (Struct_1415525b0_tex*)prop->baseTexture;
+        NiSourceTexture* tex = (NiSourceTexture*)prop->baseTexture;
         if (prop->useBlendTexture != 0)
-            tex = (Struct_1415525b0_tex*)prop->blendTexture;
+            tex = (NiSourceTexture*)prop->blendTexture;
         if (!tex)
-            tex = (Struct_1415525b0_tex*)g_pNiSourceTexture_12;
-        Struct_1415525b0_sub* sub = (Struct_1415525b0_sub*)*(uint8_t**)&tex->rendererTexture;
+            tex = (NiSourceTexture*)g_pNiSourceTexture_12;
+        BSGraphics__Texture* sub = tex->rendererTexture;
         if (sub)
-            nullRes = sub->nullRes;
+            nullRes = (unsigned long long)sub->resourceView;
         if (g_BSGraphics_Renderer_Init_07b70_ptr != nullRes) {
             g_BSGraphics_Renderer_Init_07b70_index |= 1;
             g_BSGraphics_Renderer_Init_07b70_ptr = nullRes;

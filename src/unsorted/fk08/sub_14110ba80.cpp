@@ -2,29 +2,13 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14110ba80: Havok narrow-phase / TOI collision job handler
 #include "types/HavokNarrowPhaseJob.h"
+#include "types/hkJobQueue.h"
+#include "types/hkpMultiThreadedSimulation.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
 #include "types/hkpProcessCollisionInput.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14110ba80_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14110ba80_mgr {
-    unsigned char _pad_0[0x140];
-    unsigned char criticalSection[0x8];  // 140  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14110ba80_mgr) == 0x148, "Struct_14110ba80_mgr layout");
-}
-
-namespace {
-// Struct_14110ba80_v26: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14110ba80_v26 {
-    unsigned char _pad_0[0x140];
-    unsigned char criticalSection[0x8];  // 140  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14110ba80_v26) == 0x148, "Struct_14110ba80_v26 layout");
-}
 
 namespace {
 // Struct_14110ba80_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -64,9 +48,6 @@ struct Struct_14110ba80_v91_ptr {
 };
 static_assert(sizeof(Struct_14110ba80_v91_ptr) == 0x14, "Struct_14110ba80_v91_ptr layout");
 }
-
-// Opaque_14110ba80_a2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14110ba80_a2;
 
 namespace {
 // Struct_14110ba80_v39: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -245,7 +226,7 @@ __forceinline void RecordTimer(const char* name) {
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUESS (medium) */, Opaque_14110ba80_a2* pipeline /* src: GUESS (low) */, Struct_14110ba80_a3* oldJob) {
+extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUESS (medium) */, hkJobQueue* pipeline /* src: GUESS (low) */, Struct_14110ba80_a3* oldJob) {
     FrameData f;
     TlsCacheInfo cache;
 
@@ -325,7 +306,7 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
         Struct_14110ba80_a1* threadContext = sectorHeader;
         do {
             int64_t unk10 = (int8_t)havokNarrowPhaseJob->agentType;
-            Struct_14110ba80_v26* unk150 = (Struct_14110ba80_v26*)threadContext->mgr;
+            hkpMultiThreadedSimulation* unk150 = (hkpMultiThreadedSimulation*)threadContext->mgr;
             uint64_t unk18 = (unsigned long long)havokNarrowPhaseJob->bodyA;
             uint64_t unk20 = (unsigned long long)havokNarrowPhaseJob->bodyB;
             bool is_f = (oldJob->jobType == 0xF);
@@ -347,7 +328,7 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
                     obj, unk18, unk20, &f.v83, &f.v107_0);
             }
             if (*(float*)&f.v109_u != max_val) {
-                hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock((char*)unk150, (char*)&f.v107_0, havokNarrowPhaseJob, (LPCRITICAL_SECTION)&unk150->criticalSection);
+                hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock((char*)unk150, (char*)&f.v107_0, havokNarrowPhaseJob, (LPCRITICAL_SECTION)&unk150->unk140);
             }
             if (f.v102 != 0) {
                 uint32_t off = f.v105;
@@ -489,8 +470,8 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
                         obj, (uint64_t)havokNarrowPhaseJob->bodyA, (uint64_t)havokNarrowPhaseJob->bodyB, &f.v83, &f.v107_0);
                 }
                 if (*(float*)&f.v109_u != max_val) {
-                    Struct_14110ba80_mgr* mgr = (Struct_14110ba80_mgr*)sectorHeader->mgr;
-                    hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock((char*)mgr, (char*)&f.v107_0, havokNarrowPhaseJob, (LPCRITICAL_SECTION)&mgr->criticalSection);
+                    hkpMultiThreadedSimulation* mgr = (hkpMultiThreadedSimulation*)sectorHeader->mgr;
+                    hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock((char*)mgr, (char*)&f.v107_0, havokNarrowPhaseJob, (LPCRITICAL_SECTION)&mgr->unk140);
                 }
                 if (f.v102 != 0) {
                     uint32_t off = f.v105;

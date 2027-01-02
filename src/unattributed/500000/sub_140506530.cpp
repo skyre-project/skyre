@@ -68,18 +68,6 @@ static_assert(sizeof(Struct_140506530_node) == 0x130, "Struct_140506530_node lay
 }
 
 namespace {
-// Struct_140506530_cellInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140506530_cellInfo {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x4];
-    unsigned short childCount;  // 124  src: GUESS (medium)
-    unsigned char _pad_126[0x2];
-};
-static_assert(sizeof(Struct_140506530_cellInfo) == 0x128, "Struct_140506530_cellInfo layout");
-}
-
-namespace {
 // Struct_140506530_entryRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140506530_entryRef {
     unsigned char _pad_0[0xC];
@@ -172,12 +160,12 @@ extern "C" void sub_140506530(Struct_140506530_self* self /* src: GUESS (medium)
                 Struct_140506530_owner* owner = (Struct_140506530_owner*)entryRef->owner;  // src: GUESS (medium)
                 if (owner->cellInfo->unk124 != 0) {
                     do {
-                        Struct_140506530_cellInfo* cellInfo = (Struct_140506530_cellInfo*)owner->cellInfo;  // src: GUESS (medium)
+                        NiNode* cellInfo = (NiNode*)owner->cellInfo;  // src: GUESS (medium)
                         NiObject* target;  // src: GUESS (low)
-                        if (idx >= cellInfo->childCount) {
+                        if (idx >= cellInfo->children.size) {
                             target = nullptr;
                         } else {
-                            NiObject* obj = ((NiObject**)cellInfo->children)[idx];  // src: GUESS (low)
+                            NiObject* obj = ((NiObject**)cellInfo->children.data)[idx];  // src: GUESS (low)
                             NiNode* child = obj->AsNode();  // src: GUESS (low)
                             NiObject* inner = (NiObject*)*(char**)child->children.data;  // src: GUESS (low)
                             target = (NiObject*)inner->AsSubIndexTriShape();

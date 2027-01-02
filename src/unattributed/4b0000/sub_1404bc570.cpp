@@ -15,6 +15,8 @@
 // Then sub_1404bddc0(self); bad -> sub_1411e1040(self+0x28) (rebuild). The 0x200-byte name buffer filled by vfunc +0xb0
 // of the parent cell is not used further (as in retail).
 #include "types/BSNavmeshInfoMap.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/BSPathingDoor.h"
 #include "types/_nested.h"
 #include "polymorphic_object.h"
@@ -37,15 +39,6 @@ struct Struct_1404bc570_tr_2 {
     unsigned short edgeLinks;  // 06  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404bc570_tr_2) == 0x8, "Struct_1404bc570_tr_2 layout");
-}
-
-namespace {
-// Struct_1404bc570_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404bc570_ref {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRef[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404bc570_ref) == 0x28, "Struct_1404bc570_ref layout");
 }
 
 namespace {
@@ -418,7 +411,7 @@ extern "C" bool sub_1404bc570(NavMesh* self, void* unused, Opaque_1404bc570_erro
             _InterlockedIncrement((volatile long*)&door->_refCount);
         unsigned htmp;
         unsigned* h = door->QDoor(&htmp);
-        Struct_1404bc570_ref* ref = 0;
+        TESObjectREFR* ref = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, (char**)&ref);
         unsigned* xd;
         if (!ref || !(xd = TESObjectREFR_GetTeleport((char*)ref)) || !*xd) {
@@ -434,7 +427,7 @@ extern "C" bool sub_1404bc570(NavMesh* self, void* unused, Opaque_1404bc570_erro
             bad = true;
         }
         if (ref) {
-            NiRefObject* s = (NiRefObject*)&ref->handleRef;
+            NiRefObject* s = (NiRefObject*)&static_cast<BSHandleRefObject&>(*ref);
             if (((_InterlockedExchangeAdd((volatile long*)&s->_refCount, -1) - 1) & 0x3FF) == 0)
                 s->DeleteThis();
         }

@@ -1,20 +1,13 @@
 // InventoryUtils___A0x3f954fdf__WornHasKeywordVisitor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/InventoryUtils___A0x3f954fdf__WornHasKeywordVisitor.h
 #include "types/Struct_140242480.h"
+#include "types/_nested.h"
 #include "types/BGSKeywordForm.h"
 #include "types/InventoryUtils___A0x3f954fdf__WornHasKeywordVisitor.h"
 #include "types/InventoryUtils___A0x3f954fdf__ornHasKeywordVisitor.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140242480_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140242480_node {
-    void* extraList;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140242480_node) == 0x10, "Struct_140242480_node layout");
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_141805898[];
 extern "C" bool ExtraDataList_IsWorn(char* self /* src: GUESS (low) */, char a /* src: GUESS (low) */, char b /* src: GUESS (low) */);  // 140164630
@@ -35,16 +28,16 @@ void* InventoryUtils___A0x3f954fdf__WornHasKeywordVisitor::Destruct_140240800(ch
 unsigned int InventoryUtils___A0x3f954fdf__WornHasKeywordVisitor::ApplyToMatchingItems(Struct_140242480* args /* src: GUESS (low) */) {
     SKD_FN(140242480);
     InventoryUtils___A0x3f954fdf__ornHasKeywordVisitor* self /* src: GUESS (high) */ = (InventoryUtils___A0x3f954fdf__ornHasKeywordVisitor*)this;
-    Struct_140242480_node* node = (Struct_140242480_node*)args->unk08;  // src: GUESS (medium) list head taken from args[1]
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)args->unk08;  // src: GUESS (medium) list head taken from args[1]
     if (node) {
-        while (node->extraList) {
-            if (ExtraDataList_IsWorn((char*)node->extraList, 1, 0)) {
+        while (node->item) {
+            if (ExtraDataList_IsWorn((char*)node->item, 1, 0)) {
                 BGSKeywordForm* target = (BGSKeywordForm*)TESForm_GetDescription(args->unk00);  // src: GUESS (low) resolved from args[0]
                 if (target)
                     self->hasKeyword = (char)target->HasKeyword((BGSKeyword*)self->unk08);
                 return (unsigned int)(bool)(self->hasKeyword == 0);
             }
-            node = (Struct_140242480_node*)node->next;
+            node = node->next;
             if (!node)
                 return (unsigned int)(bool)(self->hasKeyword == 0);
         }

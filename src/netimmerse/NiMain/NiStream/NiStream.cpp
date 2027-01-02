@@ -1,6 +1,7 @@
 // NiStream: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiStream.h
 #include "types/NiRefObject.h"
+#include "types/Script.h"
 #include "ref_release.h"
 #include "engine_slots.h"
 #include "polymorphic_object.h"
@@ -95,9 +96,6 @@ struct Struct_140ee3de0_slot {
 };
 static_assert(sizeof(Struct_140ee3de0_slot) == 0x8, "Struct_140ee3de0_slot layout");
 }
-
-// Opaque_140ee3980_table: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ee3980_table;
 
 // Opaque_140ee3be0_arrB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ee3be0_arrB;
@@ -348,7 +346,7 @@ NiStream* NiStream::Construct() {
     ((NiStream*)self)->registerMap.unk00 = NiTMapBase_NiTPointerAllocator_int64_NiObject_Ptr_int_vftable;
     self->registerHashSize = 0x25;
     self->registerCount = 0;
-    Opaque_140ee3980_table* table = (Opaque_140ee3980_table*)crt_NiMalloc(0x128);  // src: GUESS (medium) -- hash bucket array, sized by count at 0x2b8
+    Script* table = (Script*)crt_NiMalloc(0x128);  // src: GUESS (medium) -- hash bucket array, sized by count at 0x2b8
     ((NiStream*)self)->registerMap.unk10 = table;
     memset(table, 0, (unsigned long long)self->registerHashSize << 3);
     ((NiStream*)self)->registerMap.unk00 = NiTPointerMap_NiObject_Ptr_int_vftable;

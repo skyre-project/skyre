@@ -1,6 +1,7 @@
 // name: GASStyleSheetCtorFunction::GlobalCtor  // src: GUESS (confidence: medium) (constructor called from ActionScript: makes or takes the StyleSheet object)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e55e40: conditional ref-acquire/alloc of a1[2] or a1[6]-derived object, store to a1[1] owner, then release.
+#include "types/GASEnvironment.h"
 
 namespace {
 // Struct_140e55e40_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -22,22 +23,13 @@ static_assert(sizeof(Struct_140e55e40_v4) == 0x18, "Struct_140e55e40_v4 layout")
 }
 
 namespace {
-// Struct_140e55e40_a1_unk30: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140e55e40_a1::unk30; class not known)
-struct Struct_140e55e40_a1_unk30 {
-    unsigned char _pad_0[0xF0];
-    Struct_140e55e40_unkF0* unkF0;  // F0
-};
-static_assert(sizeof(Struct_140e55e40_a1_unk30) == 0xF8, "Struct_140e55e40_a1_unk30 layout");
-}
-
-namespace {
 // Struct_140e55e40_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e55e40_a1 {
     unsigned char _pad_0[0x8];
     void* result;                        // 08  src: GUESS (medium)
     void* thisObject;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
-    Struct_140e55e40_a1_unk30* environment;  // 30  src: GUESS (medium)
+    GASEnvironment* environment;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e55e40_a1) == 0x38, "Struct_140e55e40_a1 layout");
 }
@@ -57,7 +49,7 @@ extern "C" void sub_140e55e40(Struct_140e55e40_a1* object /* src: GUESS (low) */
         if (styleSheetObject)
             styleSheetObject->refCountBits = (styleSheetObject->refCountBits + 1) & 0x8fffffffu;
     } else {
-        char* unk520 = object->environment->unkF0->unk520;
+        char* unk520 = ((Struct_140e55e40_unkF0 *)object->environment->StringContext_pContext)->unk520;
         char* allocMem = (*(char* (**)(char*, int, int))(*(char**)unk520 + 0x50))(unk520, 0x88, 0);
         if (allocMem)
             styleSheetObject = (Struct_140e55e40_v4*)GASStyleSheetObject_ctor(allocMem, (char*)object->environment);

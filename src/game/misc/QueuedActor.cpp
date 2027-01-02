@@ -2,6 +2,7 @@
 // Layout: types/QueuedActor.h
 #include "mem_context.h"
 #include "types/GarbageCollector.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectREFR.h"
@@ -26,15 +27,6 @@ struct Struct_release_ref_a0_9 {
 };
 }
 
-namespace {
-// Struct_14019b5e0_primaryRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14019b5e0_primaryRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14019b5e0_primaryRef) == 0x10, "Struct_14019b5e0_primaryRef layout");
-}
 extern "C" char DAT_1417ef750[];
 extern "C" char DAT_1417ef828[];
 struct GarbageCollector;
@@ -232,7 +224,7 @@ void QueuedActor::QueueAdditionalAnimations(void* eventContext /* src: GUESS (lo
 void QueuedActor::Destruct() {
     SKD_FN(14019b5e0);
     // Release the primary refcounted member; last reference calls its virtual dtor (slot 0).
-    Struct_14019b5e0_primaryRef* primaryRef = (Struct_14019b5e0_primaryRef*)this->queuedHelmet;  // src: GUESS (low)
+    CountedObject* primaryRef = (CountedObject*)this->queuedHelmet;  // src: GUESS (low)
     if (primaryRef && _InterlockedExchangeAdd((volatile long*)&primaryRef->refCount, -1) == 1)
         ((PolymorphicObject*)primaryRef)->DeletingDtor(1);
     // Same release pattern for the secondary refcounted member.

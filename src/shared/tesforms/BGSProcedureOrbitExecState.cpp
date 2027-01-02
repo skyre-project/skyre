@@ -1,6 +1,7 @@
 // BGSProcedureOrbitExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureOrbitExecState.h
 #include "types/IBSTCreator.h"
+#include "engine_views.h"
 #include "types/PathingRequest.h"
 #include "polymorphic_object.h"
 #include "types/TESObjectREFR.h"
@@ -11,16 +12,6 @@
 #include "types/Actor.h"
 #include "creator_create.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140478ac0_refcounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140478ac0_refcounted {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140478ac0_refcounted) == 0x10, "Struct_140478ac0_refcounted layout");
-}
 
 namespace {
 // Struct_140478e00_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -118,7 +109,7 @@ void** BGSProcedureOrbitExecState::Destruct() {
             (*(void (**)(void*, void*))(*(char**)handle + 0x10))((void*)handle, child);
     }
     ((void**)this)[1] = 0;
-    Struct_140478ac0_refcounted* refcounted = (Struct_140478ac0_refcounted*)((void**)this)[2];  // src: GUESS (medium) (refcount at +8, released on last ref)
+    CountedObject* refcounted = (CountedObject*)((void**)this)[2];  // src: GUESS (medium) (refcount at +8, released on last ref)
     if (refcounted && _InterlockedExchangeAdd((volatile long*)&refcounted->refCount, -1) == 1)
         ((PolymorphicObject*)refcounted)->DeletingDtor(1);
     *(char**)this = IProcedureTreeExecState_vftable;

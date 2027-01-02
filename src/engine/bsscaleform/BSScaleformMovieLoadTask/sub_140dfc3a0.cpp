@@ -1,6 +1,7 @@
 // name: GFxFontManager::RemoveFontHandle  // src: GUESS (confidence: medium) (takes a font handle out of the font manager's table when its last reference goes)
 // sub_140dfc3a0 -- remove `task` from a name-hashed table (24-byte slots: next@0, hash@8, payload@0x10; count in base[0], mask in base[1])
 #include "types/GFxFontManager.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GFxFontResource.h"
 #include "placeholder_slots.h"
 #include "types/GFxFontHandle.h"
@@ -11,14 +12,6 @@ namespace {
 struct Struct_140dfc3a0_unk18 {
     unsigned char _pad_0[0x1C];
     unsigned int fontFlags;  // 1C  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140dfc3a0_tbl: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
-struct Struct_140dfc3a0_tbl {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -95,7 +88,7 @@ extern "C" void sub_140dfc3a0(GFxFontManager* self, GFxFontHandle* task /* src: 
         do { len = len + 1; } while (name[len] != 0);
         unsigned long long h = GString_BernsteinHashFunctionCIS(name, len, 0x1505);  // src: GUESS (medium)
         long long* tbl = (long long*)self->CreatedFonts;  // src: GUESS (medium)
-        unsigned long long idx = ((unsigned long long)((taskFlags | ownerFlags) & 3) ^ h) & (unsigned long long)((Struct_140dfc3a0_tbl*)tbl)->sizeMask;  // src: GUESS (medium)
+        unsigned long long idx = ((unsigned long long)((taskFlags | ownerFlags) & 3) ^ h) & (unsigned long long)((GHashSetBase__TableType*)tbl)->SizeMask;  // src: GUESS (medium)
         long long k = (long long)idx * 3 + 2;  // src: GUESS (medium)
         unsigned long long* ent = (unsigned long long*)(tbl + k);  // src: GUESS (medium)
         if (ent[0] != 0xfffffffffffffffeULL) {

@@ -48,17 +48,6 @@ static_assert(sizeof(Struct_1402d8900_map) == 0x20, "Struct_1402d8900_map layout
 }
 
 namespace {
-// Struct_1402c36c0_cand: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1402c36c0_cand {
-    unsigned char _pad_0[0x54];
-    float posX;                        // 54  src: GUESS (medium)
-    float posY;                        // 58  src: GUESS (medium)
-    float posZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402c36c0_cand) == 0x60, "Struct_1402c36c0_cand layout");
-}
-
-namespace {
 // Struct_1402c72b0_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c72b0_handle {
     void* unk00;                        // 00
@@ -535,11 +524,11 @@ void TESObjectCELL::DetermineCOCPlacement(float* pos, float* rot) {
         rot[1] = secondaryRef->angleY;
         rot[2] = secondaryRef->angleZ;
     } else {
-        Struct_1402c36c0_cand* cand = (Struct_1402c36c0_cand*)fallback98;  // src: GUESS (low)
-        if ((char*)cand || (!blocked && ((cand = (Struct_1402c36c0_cand*)fallback90) != 0 || (cand = (Struct_1402c36c0_cand*)fallback88) != 0))) {
-            pos[0] = cand->posX;
-            pos[1] = cand->posY;
-            pos[2] = cand->posZ;
+        TESObjectREFR* cand = (TESObjectREFR*)fallback98;  // src: GUESS (low)
+        if ((char*)cand || (!blocked && ((cand = (TESObjectREFR*)fallback90) != 0 || (cand = (TESObjectREFR*)fallback88) != 0))) {
+            pos[0] = cand->data.location.x;
+            pos[1] = cand->data.location.y;
+            pos[2] = cand->data.location.z;
         }
     }
     if (!(*(u8*)&this->cellFlags & 1)) {

@@ -1,6 +1,7 @@
 // BSTempEffectSPG: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTempEffectSPG.h
 #include "types/BSTempEffectBucketNode.h"
+#include "types/NiUpdateData.h"
 #include "types/BGSShaderParticleGeometryData.h"
 #include "types/NiAVObject.h"
 #include "types/Sky.h"
@@ -41,8 +42,6 @@ struct Struct_1404b4d70_data {
 static_assert(sizeof(Struct_1404b4d70_data) == 0x30, "Struct_1404b4d70_data layout");
 }
 
-// Opaque_1404b4d70_out: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404b4d70_out;
 extern "C" char DAT_1418d7db0[];
 extern "C" void* DAT_1420b2f48;
 extern "C" unsigned DAT_1420b2f2c;
@@ -186,7 +185,7 @@ bool BSTempEffectSPG::Update(float deltaTime /* src: GUESS (medium) */) {
     *(int*)&target->local.translate.x = *(int*)((char*)Main_spWorldRoot->camera + 0x6C);
     *(int*)&target->local.translate.y = *(int*)((char*)Main_spWorldRoot->camera + 0x70);
     *(int*)&target->local.translate.z = *(int*)((char*)Main_spWorldRoot->camera + 0x74);
-    Opaque_1404b4d70_out* out = 0;  // src: GUESS (low)
+    NiUpdateData* out = 0;  // src: GUESS (low)
     NiAVObject_Update(this->spg3D, &out);
     float scaleA = kFloat_Neg1;  // src: GUESS (low)
     float scaleB = scaleA;  // src: GUESS (low)

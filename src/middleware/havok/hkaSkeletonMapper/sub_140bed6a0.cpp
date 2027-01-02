@@ -6,6 +6,7 @@
 //   a1 = hkaSkeletonMapperData: +0x10 skeletonA, +0x18 skeletonB (+0x18 parent indices, +0x30/+0x38 ref pose),
 //        +0x20/+0x28 simple mappings (stride 0x40), +0x30/+0x38 chain mappings (stride 0x70), +0x84 mapping type.
 #include "types/hkaSkeletonMapper.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkaSkeleton.h"
 #include "types/hkLifoAllocator.h"
 #include <windows.h>
@@ -84,17 +85,6 @@ struct Struct_140bed6a0_cur {
     unsigned char nextRecord[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bed6a0_cur) == 0x20, "Struct_140bed6a0_cur layout");
-}
-
-namespace {
-// Struct_140bed6a0_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bed6a0_s {
-    unsigned char _pad_0[0x8];
-    void* writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bed6a0_s) == 0x20, "Struct_140bed6a0_s layout");
 }
 
 extern "C" char DAT_14325a8e0[];
@@ -178,13 +168,13 @@ __forceinline __m128 QMulInvLike(__m128 c, __m128 r) {
 
 extern "C" void* sub_140bed6a0(hkaSkeletonMapper* mapper /* src: GUESS (high) */, QsT* poseA, QsT* poseB, short* remapA, short* remapB, char convert) {
     {
-        Struct_140bed6a0_s* s = (Struct_140bed6a0_s*)Tls(hkMonitorStream_m_instance);
-        Struct_140bed6a0_cur* cur = (Struct_140bed6a0_cur*)s->writeCursor;
-        if ((char*)cur < (char*)s->bufferEnd) {
+        hkMonitorStream* s = (hkMonitorStream*)Tls(hkMonitorStream_m_instance);
+        Struct_140bed6a0_cur* cur = (Struct_140bed6a0_cur*)s->end;
+        if ((char*)cur < (char*)s->capacityMinusPadding) {
             cur->timerName = "LtMapPoseLocalSpace";
             cur->sectionName = "Stinit";
             cur->timestamp = __rdtsc();
-            s->writeCursor = &cur->nextRecord;
+            s->end = (char *)&cur->nextRecord;
         }
     }
     Profile("StsimpleMappings");

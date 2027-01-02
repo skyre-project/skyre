@@ -2,6 +2,7 @@
 // Layout: types/TrainingMenu.h
 #include "mem_context.h"
 #include "types/TESClass.h"
+#include "engine_views.h"
 #include "types/BSUIMessageData.h"
 #include "types/ActorValueOwner.h"
 #include "types/MenuOpenCloseEvent.h"
@@ -35,26 +36,6 @@ struct Struct_140985740_payload {
 static_assert(sizeof(Struct_140985740_payload) == 0x18, "Struct_140985740_payload layout");
 }
 
-namespace {
-// Struct_140985670_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140985670_v {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140985670_v) == 0xC, "Struct_140985670_v layout");
-}
-
-// Opaque_140985a90_npc: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140985a90_npc;
-
-namespace {
-// Struct_140985670_ovt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140985670_ovt {
-    unsigned char _pad_0[0x60];
-    void* unk60;  // 60
-};
-static_assert(sizeof(Struct_140985670_ovt) == 0x68, "Struct_140985670_ovt layout");
-}
 extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" void SendHUDMessage_PushHUDMode(char* a);  // 140935090
 extern "C" void BSTEventSource_MenuOpenCloseEvent_RegisterSink(char* self, void* arg);  // 1403ccde0
@@ -237,10 +218,10 @@ long long TrainingMenu::Accept_140985670(FxDelegateHandler__CallbackProcessor* c
     GString_ctor_fc860(&handle, str_Exit);
     void** vt = *(void***)cbReg;
     long long ret = ((long long (*)(void*, void*, void*))vt[1])(cbReg, &handle, (void*)UIMessageQueue_AddMessage_On_858b0);  // src: GUESS (medium)
-    Struct_140985670_v* v = (Struct_140985670_v*)((unsigned long long)handle & ~3ULL);  // src: GUESS (medium)
+    CountedObject* v = (CountedObject*)((unsigned long long)handle & ~3ULL);  // src: GUESS (medium)
     if (_InterlockedExchangeAdd((volatile long*)&v->refCount, -1) == 1) {
         GMemoryHeap* singleton = GMemory_pGlobalHeap;  // src: GUESS (low)
-        Struct_140985670_ovt* ovt = (Struct_140985670_ovt*)*(void***)singleton;
+        GMemoryHeap_vtbl* ovt = (GMemoryHeap_vtbl*)*(void***)singleton;
         return ((long long (*)(void*, void*))(*(const GMemoryHeap_vtbl**)singleton)->Free)(singleton, v);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     return ret;  // src: GUESS (low)
@@ -299,7 +280,7 @@ void TrainingMenu::TrainSkill() {
         return;
     }
 
-    Opaque_140985a90_npc* npc = (Opaque_140985a90_npc*)Actor_GetClass((char*)trainer);  // src: GUESS (medium)
+    TESClass* npc = (TESClass*)Actor_GetClass((char*)trainer);  // src: GUESS (medium)
     float cost = 0.0f;  // src: GUESS (high)
     PlayerCharacter* player = g_pPlayer;  // src: GUESS (high)
 
@@ -458,7 +439,7 @@ __int64 TrainingMenu::UpdateTrainer(s64* newRef /* src: GUESS (medium) */) {
     }
     Actor* currentTrainer = this->trainer;  // src: GUESS (medium)
     if (currentTrainer) {
-        TESClass* skillInfo = (TESClass*)((TESClass * (*)(void* a)) Actor_GetClass)(currentTrainer);  // src: GUESS (medium)
+        TESClass* skillInfo = ((TESClass * (*)(void* a)) Actor_GetClass)(currentTrainer);  // src: GUESS (medium)
         if (skillInfo)
             this->skill = sub_1403b2ae0((char*)skillInfo);
         ret = ((long long (*)(void*, char*, const char*))(*(const GFxMovieView_vtbl**)this->uiMovie)->GetVariable)(this->uiMovie, (char*)&this->trainingMenuObj, "TrainingMenuObj");

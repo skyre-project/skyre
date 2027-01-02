@@ -6,15 +6,6 @@
 #include "types/GASStringContext.h"
 
 namespace {
-// Struct_140da8bf0_unk290: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140da8bf0_unk290 {
-    unsigned char _pad_0[0x8];
-    unsigned long long lowercaseNode;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140da8bf0_unk290) == 0x10, "Struct_140da8bf0_unk290 layout");
-}
-
-namespace {
 // Struct_140da8bf0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da8bf0_v7 {
     unsigned char _pad_0[0x8];
@@ -56,7 +47,7 @@ extern "C" unsigned long long sub_140da8bf0(long long objectInterface /* src: GU
             GASString_ResolveLowercase_Impl((unsigned long long*)name->pNode);
             node = name->pNode;
         }
-        zf = ((Struct_140da8bf0_unk290*)context->constructorName)->lowercaseNode == (unsigned long long)node->pLower;
+        zf = (unsigned long long)((GASStringNode*)context->constructorName)->pLower == (unsigned long long)node->pLower;
     } else {
         zf = context->constructorName == (unsigned long long)node;
     }
@@ -69,7 +60,7 @@ extern "C" unsigned long long sub_140da8bf0(long long objectInterface /* src: GU
             GASString_ResolveLowercase_Impl((unsigned long long*)node);
             node = name->pNode;
         }
-        zf = ((Struct_140da8bf0_unk290*)context->protoName)->lowercaseNode == (unsigned long long)node->pLower;
+        zf = (unsigned long long)((GASStringNode*)context->protoName)->pLower == (unsigned long long)node->pLower;
     } else {
         zf = context->protoName == (unsigned long long)node;
     }

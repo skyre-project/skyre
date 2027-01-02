@@ -4,6 +4,7 @@
 // retail +0x28: mov rax,[rbx]; call [rax]   +0x3a: mov rax,[rbx]; call [rax+8].
 #include "msvc_shared_ptr.h"
 #include "public_slots.h"
+#include "types/std__Ref_count_base.h"
 #include <intrin.h>
 
 extern "C" void* DAT_143358fb0;

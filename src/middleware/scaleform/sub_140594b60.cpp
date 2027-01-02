@@ -2,6 +2,7 @@
 // sub_140594b60: fills a platform request record (studio name "BethesdaGameStudios", a count taken from the item or a default),
 // hands it with a callback to the requester's start function, then destroys the record and the string the item owns.
 #include "types/MemoryManager.h"
+#include "types/MarketplaceDataProducer.h"
 #include <cstdint>
 #include <cstddef>
 #include "free_global_block.h"
@@ -55,9 +56,6 @@ struct alignas(16) Struct_140594b60_callback {
 static_assert(sizeof(Struct_140594b60_callback) == 0x10, "Struct_140594b60_callback layout");
 }
 
-// Opaque_140594b60_producer: the object the caller passes; never accessed here; src: SHAPE (opaque placeholder)
-struct Opaque_140594b60_producer;
-
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" int crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long n);  // 14010c240
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
@@ -109,7 +107,7 @@ __forceinline void SetString(Struct_140594b60_string* s, const char* text, unsig
 }
 }
 
-extern "C" void sub_140594b60(Opaque_140594b60_producer* self /* src: GUESS (high) */, Struct_140594b60_item* item /* src: GUESS (high) */) {
+extern "C" void sub_140594b60(MarketplaceDataProducer* self /* src: GUESS (high) */, Struct_140594b60_item* item /* src: GUESS (high) */) {
     (void)self;
     const int itemCount = item->itemCount;
 

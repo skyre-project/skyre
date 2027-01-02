@@ -1,6 +1,7 @@
 // name: BShkbUtils::LoadProjectForCharacter  // src: GUESS (confidence: low) (loads a project file, resolves its parts and fills the character; BShkbAnimationGraph::InitImpl calls it)
 // sub_140bde550: loads a Havok/animation resource via a serializer, sets up scrap buffers, and splits the path
 #include "types/hkReferencedObject.h"
+#include "types/_nested.h"
 #include "types/hkbProjectData.h"
 #include "types/hkbSymbolLinker.h"
 #include "types/hkbCharacterStringData.h"
@@ -97,9 +98,8 @@ struct TempStr {
 };
 }  // namespace
 
-struct Opaque_140bde550_a5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140bde550(void* resourceSource /* src: GUESS (medium) */, const char* path /* src: GUESS (medium) */, hkbCharacter* dst /* src: GUESS (medium) */, Dst* outHandle /* src: GUESS (medium) */, Opaque_140bde550_a5* outName /* src: GUESS (medium) */, Struct_140bde550_a6* referencedBehaviors /* src: GUESS (medium) */) {
+extern "C" long long sub_140bde550(void* resourceSource /* src: GUESS (medium) */, const char* path /* src: GUESS (medium) */, hkbCharacter* dst /* src: GUESS (medium) */, Dst* outHandle /* src: GUESS (medium) */, clib::BSFixedString* outName /* src: GUESS (medium) */, Struct_140bde550_a6* referencedBehaviors /* src: GUESS (medium) */) {
     LoaderGuard loader;
 
     typedef char* (*VCall3)(Loader*, void*, const char*, void*);

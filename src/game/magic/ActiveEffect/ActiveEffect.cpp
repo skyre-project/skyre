@@ -233,22 +233,6 @@ struct Struct_1405bc2d0_item_unk48 {
 };
 static_assert(sizeof(Struct_1405bc2d0_item_unk48) == 0x18, "Struct_1405bc2d0_item_unk48 layout");
 }
-namespace {
-// Struct_1405bc2d0_itemList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405bc2d0_itemList {
-    void* item;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405bc2d0_itemList) == 0x10, "Struct_1405bc2d0_itemList layout");
-}
-namespace {
-// Struct_1405bc750_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405bc750_node {
-    ScriptEffect* activeEffect;                // 00; src: GUESS (confidence: medium) (read off the code: vcall ScriptEffect); name src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405bc750_node) == 0x10, "Struct_1405bc750_node layout");
-}
 struct ActiveEffect;
 extern "C" void TaskQueueInterface_QueueDeleteActiveEffect(void* disp, ActiveEffect* obj);  // 140668f70
 namespace {
@@ -1002,11 +986,11 @@ void ActiveEffect::SaveActiveEffect(BGSSaveGameBuffer* saveBuffer /* src: GUESS 
 // static
 void ActiveEffect::SaveActiveEffectList(BGSSaveGameBuffer* self /* src: GUESS (medium) */, void* itemList__p) {
     SKD_FN(1405bc2d0);
-    Struct_1405bc2d0_itemList* itemList /* src: GUESS (medium) */ = (Struct_1405bc2d0_itemList*)itemList__p;
+    clib::BSSimpleList<void *>* itemList /* src: GUESS (medium) */ = (clib::BSSimpleList<void *>*)itemList__p;
     BGSSaveGameBuffer* const saveBuf = self;  // src: GUESS (medium)
     unsigned recordCount = 0;  // src: GUESS (high)
     unsigned startPos = saveBuf->StartVariableSizedValue();  // src: GUESS (low) bracket open marker
-    for (; itemList; itemList = (Struct_1405bc2d0_itemList*)itemList->next) {
+    for (; itemList; itemList = itemList->next) {
         ActiveEffect* item = (ActiveEffect*)itemList->item;  // src: GUESS (medium)
         if (item) {
             ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)(
@@ -1032,14 +1016,14 @@ void ActiveEffect::SaveActiveEffectList(BGSSaveGameBuffer* self /* src: GUESS (m
 // static
 long long ActiveEffect::FinishLoadActiveEffectList(BGSLoadGameBuffer* self /* src: GUESS (low) */, void* list__p) {
     SKD_FN(1405bc750);
-    Struct_1405bc750_node* list /* src: GUESS (medium) */ = (Struct_1405bc750_node*)list__p;
+    clib::BSSimpleList<void *>* list /* src: GUESS (medium) */ = (clib::BSSimpleList<void *>*)list__p;
     long long ret;  // src: GUESS (medium)
     if (list) {
-        Struct_1405bc750_node* node = list;  // src: GUESS (high)
+        clib::BSSimpleList<void *>* node = list;  // src: GUESS (high)
         do {
-            if (node->activeEffect)
-                ret = node->activeEffect->FinishLoadGame(self);
-            node = (Struct_1405bc750_node*)node->next;
+            if (node->item)
+                ret = ((ScriptEffect *)node->item)->FinishLoadGame(self);
+            node = node->next;
         } while (node);
     }
     return ret;  // src: GUESS (low)

@@ -2,6 +2,7 @@
 // Layout: types/BGSPackageDataRefOLD.h
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/BSHandleRefObject.h"
 #include "types/BGSAIWorldLocationRefRadius.h"
 #include "types/TESForm.h"
 #include "types/TESObjectREFR.h"
@@ -14,41 +15,12 @@
 #include "second_base.h"
 
 namespace {
-// Struct_14044dcf0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14044dcf0_obj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14044dcf0_obj) == 0x10, "Struct_14044dcf0_obj layout");
-}
-
-namespace {
-// Struct_14044dcf0_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14044dcf0_smartPtr {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14044dcf0_smartPtr) == 0x28, "Struct_14044dcf0_smartPtr layout");
-}
-
-namespace {
 // Struct_14044dd90_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14044dd90_unk00 {
     unsigned char _pad_0[0x190];
     unsigned char unk190[0x8];  // 190  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14044dd90_unk00) == 0x198, "Struct_14044dd90_unk00 layout");
-}
-
-namespace {
-// Struct_14044dc70_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14044dc70_record {
-    unsigned char _pad_0[0x20];
-    unsigned char refBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    long long baseObject;                    // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14044dc70_record) == 0x48, "Struct_14044dc70_record layout");
 }
 
 // Opaque_14044dcf0_unused: an object the code only passes on; src: SHAPE (class not known)
@@ -67,17 +39,6 @@ struct Struct_14044dd90_parent {
 static_assert(sizeof(Struct_14044dd90_parent) == 0x18, "Struct_14044dd90_parent layout");
 }
 
-namespace {
-// Struct_14044dd90_form: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14044dd90_form {
-    Struct_14044dd90_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0xC];
-    unsigned int formID;  // 14  src: GUESS (medium)
-    unsigned char _pad_18[0x48];
-    Struct_14044dd90_parent* parentCell;  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14044dd90_form) == 0x68, "Struct_14044dd90_form layout");
-}
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" unsigned int DAT_14219e55c;
@@ -171,13 +132,13 @@ __int64 BGSPackageDataRefOLD::GetAcquireType() {
     SKD_FN(14044dc70);
     __int64 payload = 0;  // src: GUESS (medium)
     unsigned handle = this->refHandle;  // src: GUESS (high)
-    Struct_14044dc70_record* record = 0;  // src: GUESS (medium)
+    TESObjectREFR* record = 0;  // src: GUESS (medium)
     // Resolve the handle to its record via the handle manager (GetSmartPointer).
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&record);
     if (record) {
-        payload = record->baseObject;
-        char* refSubobj = (char*)&record->refBase;  // src: GUESS (low)
-        long old = _InterlockedExchangeAdd((volatile long*)&record->refCount, -1);
+        payload = (long long)record->data.objectReference;
+        char* refSubobj = (char*)&static_cast<BSHandleRefObject&>(*record);  // src: GUESS (low)
+        long old = _InterlockedExchangeAdd((volatile long*)&record->_refCount, -1);
         unsigned prevCount = old - 1;  // src: GUESS (medium)
         // Low 10 bits zero: the refcount is released on this pass.
         if ((prevCount & 0x3ff) == 0)
@@ -190,17 +151,17 @@ __int64 BGSPackageDataRefOLD::GetAcquireType() {
 unsigned int BGSPackageDataRefOLD::IsValidTarget(Opaque_14044dcf0_unused* unused /* src: GUESS (low) */, char* expected /* src: GUESS (medium) */) {
     SKD_FN(14044dcf0);
     unsigned handle = this->refHandle;  // src: GUESS (medium)
-    Struct_14044dcf0_smartPtr* smartPtr = 0;  // src: GUESS (medium)
+    TESObjectREFR* smartPtr = 0;  // src: GUESS (medium)
     // BSPointerHandleManagerInterface::GetSmartPointer: resolves the handle and takes a reference
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&smartPtr);
     bool matches = ((char*)smartPtr == expected);  // src: GUESS (medium)
     if (smartPtr) {
         // release the reference taken by GetSmartPointer; free the object on the last release
-        Struct_14044dcf0_obj* obj = (Struct_14044dcf0_obj*)&smartPtr->handleRefObject;  // src: GUESS (medium)
-        volatile long* refCount = (volatile long*)&obj->refCount;  // src: GUESS (medium)
+        NiRefObject* obj = (NiRefObject*)&static_cast<BSHandleRefObject&>(*smartPtr);  // src: GUESS (medium)
+        volatile long* refCount = (volatile long*)&obj->_refCount;  // src: GUESS (medium)
         long prev = _InterlockedExchangeAdd(refCount, -1);  // src: GUESS (medium)
         if ((((unsigned)prev - 1) & 0x3ff) == 0)
-            ((NiRefObject*)obj)->DeleteThis();
+            obj->DeleteThis();
     }
     return (unsigned int)(bool)(matches);
 }
@@ -213,18 +174,18 @@ void BGSPackageDataRefOLD::GetDescription(Opaque_14044dd90_out__p* out__p) {
     unsigned handle = self->refHandle;  // src: GUESS (high)
     HandleGuard_14044dd90 ref;
     BSPointerHandleManagerInterface_GetSmartPointer(&handle, &ref.p);
-    Struct_14044dd90_form* form = (Struct_14044dd90_form*)ref.p;  // src: GUESS (medium)
+    TESObjectREFR* form = (TESObjectREFR*)ref.p;  // src: GUESS (medium)
     if (form) {
-        Struct_14044dd90_parent* parent = form->parentCell;  // src: GUESS (medium)
+        Struct_14044dd90_parent* parent = (Struct_14044dd90_parent *)form->parentCell;  // src: GUESS (medium)
         if (parent) {
             unsigned parentId = parent->parentId;  // src: GUESS (medium)
             unsigned selfId = form->formID;  // src: GUESS (medium)
             const char* parentName = (*(const char* (**)(char*))(parent->vtbl)->unk190)((char*)parent);  // src: GUESS (low)
-            const char* selfName = (*(const char* (**)(char*))(form->vtbl)->unk190)((char*)form);  // src: GUESS (low)
+            const char* selfName = (*(const char* (**)(char*))((*(Struct_14044dd90_unk00 **)form))->unk190)((char*)form);  // src: GUESS (low)
             FormatString_27190(out, "%s (%08X) in %s (%08X)", selfName, selfId, parentName, parentId);
         } else {
             unsigned selfId = form->formID;  // src: GUESS (medium)
-            const char* selfName = (*(const char* (**)(char*))(form->vtbl)->unk190)((char*)form);  // src: GUESS (low)
+            const char* selfName = (*(const char* (**)(char*))((*(Struct_14044dd90_unk00 **)form))->unk190)((char*)form);  // src: GUESS (low)
             FormatString_27190(out, "%s (%08X)", selfName, selfId);
         }
     } else {

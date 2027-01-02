@@ -1,6 +1,7 @@
 // name: GASColorMatrixFilterObject::GetMember  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.778, 5 matched callees agree; declared bool GASColorMatrixFilterObject::GetMember(GASEnvironment *,GASString const &,GASValue *))
 // sub_140de5630: Scaleform GFx filter ActionScript object GetMember implementation
 #include "types/GASEnvironment.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASArrayObject.h"
 #include "types/GVClass_141a3af48.h"
 #include <stdint.h>
@@ -22,15 +23,6 @@ struct Struct_140de5630_val {
     unsigned int bval;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140de5630_val) == 0xC, "Struct_140de5630_val layout");
-}
-
-namespace {
-// Struct_140de5630_sc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140de5630_sc {
-    unsigned char _pad_0[0x520];
-    void* heap;  // 520  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140de5630_sc) == 0x528, "Struct_140de5630_sc layout");
 }
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
@@ -81,8 +73,8 @@ extern "C" bool sub_140de5630(GVClass_141a3af48* self, GASEnvironment* env, cons
         indices[18] = 15;
         indices[19] = 19;
 
-        Struct_140de5630_sc* sc = (Struct_140de5630_sc*)(*(int64_t*)&env->StringContext_pContext);
-        void* heap = sc->heap;
+        GASGlobalContext* sc = env->StringContext_pContext;
+        void* heap = sc->pHeap;
         char* mem = (*(char* (**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x98, 0);
         GASArrayObject* arr = (GASArrayObject*)(mem ? (char*)GASArrayObject_ctor_6aaf0(mem, env) : nullptr);
 

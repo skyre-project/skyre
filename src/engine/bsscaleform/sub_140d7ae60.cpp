@@ -1,14 +1,7 @@
 // name: BSTHashMap_BSFixedString_FindIndex  // src: GUESS (confidence: medium) (case-insensitive string hash, bucket mask, chain walk with -1 end and -2 empty sentinels)
 #include "skd_ints.h"
+#include "types/GHashSetBase__TableType.h"
 #include "array_element.h"
-
-namespace {
-// Struct_140d7ae60_table: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d7ae60_table {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d7ae60_table_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -46,7 +39,7 @@ extern "C" unsigned long long sub_140d7ae60(u64* table /* src: GUESS (medium) ha
                                                                                           (const void*)((*(unsigned long long*)key->keyString & 0xFFFFFFFFFFFFFFFCULL) + 0xC),
                                                                                           *(unsigned long long*)(*(unsigned long long*)key->keyString & 0xFFFFFFFFFFFFFFFCULL) & 0x7FFFFFFFFFFFFFFFULL,
                                                                                           0x1505) &
-                                                                                      *(unsigned long long*)&((Struct_140d7ae60_table*)(*table))->sizeMask;
+                                                                                      *(unsigned long long*)&((GHashSetBase__TableType*)(*table))->SizeMask;
     unsigned long long index /* src: GUESS (medium) current chain entry index */ = bucket;
     unsigned long long probe /* src: GUESS (low) bucket * 5 + 2 slot offset */ = bucket + 4 * bucket + 2;
     bool isEmpty /* src: GUESS (medium) slot holds the empty marker */ = ARRAY_ELEMENT(Struct_140d7ae60_table_el, (*table), probe)->nextSlot == 0xFFFFFFFFFFFFFFFEULL;

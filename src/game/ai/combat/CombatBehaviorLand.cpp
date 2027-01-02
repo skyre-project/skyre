@@ -1,6 +1,11 @@
 // CombatBehaviorLand: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorLand.h
 #include "types/CombatBehaviorLand.h"
+#include "tls_block.h"
+#include "engine_views.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorController.h"
+#include "types/BSHandleRefObject.h"
 #include "types/CombatController.h"
 #include "types/PlayerCharacter.h"
 #include "types/Actor.h"
@@ -17,38 +22,6 @@
 #include "global_names.h"  // global names
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
-namespace {
-// Struct_1408ab2d0_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ab2d0_unk6A0 {
-    unsigned char _pad_0[0x158];
-    char* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ab2d0_unk6A0) == 0x160, "Struct_1408ab2d0_unk6A0 layout");
-}
-namespace {
-// Struct_1408ab2d0_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ab2d0_newObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ab2d0_newObj) == 0xC, "Struct_1408ab2d0_newObj layout");
-}
-namespace {
-// Struct_1408ab2d0_newSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ab2d0_newSub {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ab2d0_newSub) == 0xC, "Struct_1408ab2d0_newSub layout");
-}
-namespace {
-// Struct_1408ab2d0_tlsBase: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ab2d0_tlsBase {
-    unsigned char _pad_0[0x6A0];
-    char* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408ab2d0_tlsBase) == 0x6A8, "Struct_1408ab2d0_tlsBase layout");
-}
 // Opaque_1408ab2d0_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408ab2d0_p;
 namespace {
@@ -119,14 +92,6 @@ struct LookupPair {
 
 }
 namespace {
-// Struct_1408ab630_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ab630_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ab630_unk158) == 0x28, "Struct_1408ab630_unk158 layout");
-}
-namespace {
 // Struct_1408ab630_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ab630_unk00 {
     unsigned char _pad_0[0x158];
@@ -151,15 +116,6 @@ static_assert(sizeof(Struct_1408ab630_tlsSlot) == 0x8, "Struct_1408ab630_tlsSlot
 }
 // Opaque_1408ab630_tlsState: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408ab630_tlsState;
-namespace {
-// Struct_1408ab630_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ab630_resolved {
-    unsigned char _pad_0[0x20];
-    Struct_1408ab630_unk20* handleRefObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ab630_resolved) == 0x30, "Struct_1408ab630_resolved layout");
-}
 extern "C" void CombatPath_Update(char* s);  // 1408d8da0
 extern "C" unsigned int DAT_14369a278;
 namespace {
@@ -180,8 +136,8 @@ void CombatBehaviorLand::Enter() {
     SKD_FN(1408ab2d0);
     CombatBehaviorLand* landState = this;
     if (unsigned_int_CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount <= 1 && unsigned_CombatBehaviorGroundAttack_uiActiveCount <= 1) {
-        Struct_1408ab2d0_tlsBase* tlsBase = (Struct_1408ab2d0_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];
-        Struct_1408ab2d0_mgr* mgr = (Struct_1408ab2d0_mgr*)*(char**)(((Struct_1408ab2d0_unk6A0*)tlsBase->currentThread)->behaviorController + 0x20);
+        ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
+        Struct_1408ab2d0_mgr* mgr = (Struct_1408ab2d0_mgr*)*(char**)((char *)((CombatBehaviorThread*)tlsBase->currentThread)->controller + 0x20);
 
         Actor* actor = nullptr;
         unsigned int hVal = 0;
@@ -255,7 +211,7 @@ void CombatBehaviorLand::Enter() {
 
         if (target) {
             unsigned char c = TESObjectREFR_IsDragonCrashMarker((char*)target);
-            Struct_1408ab2d0_newObj* newObj = (Struct_1408ab2d0_newObj*)CombatPathUtilities_CreateLandingPath_ed8d0((char*)actor, (char*)target, c ? 2u : 0u, 3);
+            CountedObject* newObj = (CountedObject*)CombatPathUtilities_CreateLandingPath_ed8d0((char*)actor, (char*)target, c ? 2u : 0u, 3);
             NiRefObject* oldObj = (NiRefObject*)landState->path;
             if (((char*)oldObj) != (char*)newObj) {
                 if (newObj) {
@@ -274,14 +230,14 @@ void CombatBehaviorLand::Enter() {
             CombatPath_Start((long long*)landState->path);
 
             CombatDisableActionController* mem = (CombatDisableActionController*)(HeapObj::operator new(0x18));
-            Struct_1408ab2d0_newSub* newSub = nullptr;
+            CombatDisableActionController* newSub = nullptr;
             if (mem) {
-                newSub = (Struct_1408ab2d0_newSub*)mem->Construct(actor);
+                newSub = (CombatDisableActionController*)mem->Construct(actor);
             }
             NiRefObject* oldSub = (NiRefObject*)landState->disableActionController;
             if (((char*)oldSub) != (char*)newSub) {
                 if (newSub) {
-                    _InterlockedIncrement((volatile long*)&newSub->refCount);
+                    _InterlockedIncrement((volatile long*)&newSub->_refCount);
                 }
                 landState->disableActionController = newSub;
                 if (oldSub) {
@@ -295,7 +251,7 @@ void CombatBehaviorLand::Enter() {
     }
 
     if (!landState->path) {
-        Struct_1408ab2d0_tlsBase* tlsBase = (Struct_1408ab2d0_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];
+        ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
         Opaque_1408ab2d0_p* p = (Opaque_1408ab2d0_p*)tlsBase->currentThread;
         CombatBehaviorThread_SetStatus((char*)p, (char*)1);
         CombatBehaviorThread_Ascend((char*)p);
@@ -328,8 +284,8 @@ long long CombatBehaviorLand::Update() {
     }
 
     Struct_1408ab630_tlsSlot* tlsSlot = (Struct_1408ab630_tlsSlot*)(TlsBase() + 0x6a0);  // src: GUESS (low)
-    CombatController* info = (CombatController*)((Struct_1408ab630_unk158*)tlsSlot->currentThread->unk158)->combatController;  // src: GUESS (low)
-    Struct_1408ab630_resolved* resolved = 0;  // src: GUESS (low)
+    CombatController* info = (CombatController*)((CombatBehaviorController*)tlsSlot->currentThread->unk158)->combatController;  // src: GUESS (low)
+    TESObjectREFR* resolved = 0;  // src: GUESS (low)
     Actor* result;  // src: GUESS (low)
     int flag;  // src: GUESS (low)
     if (info->cacheCount) {
@@ -360,7 +316,7 @@ long long CombatBehaviorLand::Update() {
     outPtr = 0;
     if (flag) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleVal, &outPtr);  // BSPointerHandle::get (src: GUESS (low))
-        resolved = (Struct_1408ab630_resolved*)outPtr;
+        resolved = (TESObjectREFR*)outPtr;
         result = (Actor*)outPtr;
         outCopy = outPtr;
     } else {
@@ -372,11 +328,11 @@ long long CombatBehaviorLand::Update() {
         ((result->actorState1.lifeState) & 0x1c0000) == 0x140000)
         CombatBehaviorThread_Ascend((char*)tlsSlot->currentThread);  // CombatBehaviorThread::Ascend
     if (resolved) {
-        long prev = _InterlockedExchangeAdd((volatile long*)&resolved->refCount, -1);  // src: GUESS (low)
+        long prev = _InterlockedExchangeAdd((volatile long*)&resolved->_refCount, -1);  // src: GUESS (low)
         unsigned int newCount = prev - 1;  // src: GUESS (low)
         result = (Actor*)newCount;
         if ((newCount & 0x3ff) == 0)
-            return ((long long (*)(char*))(*(const NiRefObject_vtbl**)((char*)&resolved->handleRefObject))->DeleteThis)((char*)&resolved->handleRefObject);
+            return ((long long (*)(char*))(*(const NiRefObject_vtbl**)((char*)&static_cast<BSHandleRefObject&>(*resolved)))->DeleteThis)((char*)&static_cast<BSHandleRefObject&>(*resolved));
     }
     return (long long)result;
 }

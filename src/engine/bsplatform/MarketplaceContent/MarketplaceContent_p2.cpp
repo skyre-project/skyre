@@ -11,16 +11,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14058a580_arrBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14058a580_arrBase {
-    unsigned char _pad_0[0x8];
-    unsigned char capacity[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14058a580_arrBase) == 0x18, "Struct_14058a580_arrBase layout");
-}
-
-namespace {
 struct Struct_1405897a0_entry;
 }
 namespace {
@@ -63,16 +53,6 @@ struct Struct_1415bcc00_this {
 static_assert(sizeof(Struct_1415bcc00_this) == 0x158, "Struct_1415bcc00_this layout");
 }
 
-namespace {
-// Struct_140589ed0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140589ed0_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140589ed0_arr) == 0x18, "Struct_140589ed0_arr layout");
-}
 // Opaque_1415bde20_arg4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415bde20_arg4;
 // Opaque_1415bde20_arg3: an object the code only passes on; src: SHAPE (class not known)
@@ -400,7 +380,7 @@ void MarketplaceContent::CopyFrom(void* src__p) {
     }
 
     self_->isOwned = src->unkDB;
-    Struct_140589ed0_arr* arr = (Struct_140589ed0_arr*)&this->detailedImages;
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->detailedImages;
     BSTArray_ReleaseRefEntries(arr, true);
 
     unsigned int count = src->count;
@@ -410,7 +390,7 @@ void MarketplaceContent::CopyFrom(void* src__p) {
         unsigned int idx;
         {
             HeapAllocFunctor fn(((char*)arr));
-            idx = BSTArrayBase_AddUninitialized((unsigned int*)&arr->count, &fn, arr->capacity, 0x10);
+            idx = BSTArrayBase_AddUninitialized((unsigned int*)&arr->size, &fn, arr->capacity, 0x10);
         }
         unsigned long long* dstElem = (unsigned long long*)(*(char**)arr + ((uint64_t)idx << 4));
         dstElem[0] = 0;
@@ -493,7 +473,7 @@ void MarketplaceContent::CopyFrom_14058a580(char* source /* src: GUESS (medium) 
     if (this->detailedImageCount == 0) {
         unsigned int count = *reinterpret_cast<unsigned int*>(source + 0x130);
         if (count) {
-            Struct_14058a580_arrBase* arrBase = (Struct_14058a580_arrBase*)&this->detailedImages;
+            clib::BSTArray<void>* arrBase = (clib::BSTArray<void>*)&this->detailedImages;
             for (unsigned int i = 0; i < count; ++i) {
                 SharedPtr sp;
                 uint64_t* src = static_cast<uint64_t*>(
@@ -502,7 +482,7 @@ void MarketplaceContent::CopyFrom_14058a580(char* source /* src: GUESS (medium) 
                 {
                     IAllocatorFunctor_14058a580 alloc(((char*)arrBase));
                     idx = BSTArrayBase_AddUninitialized(
-                        reinterpret_cast<unsigned int*>((char*)&arrBase->count),
+                        reinterpret_cast<unsigned int*>((char*)&arrBase->size),
                         (IAllocatorFunctor*)&alloc,
                         *(unsigned int*)&arrBase->capacity,
                         0x10);

@@ -2,20 +2,12 @@
 // Layout: types/bhkWorld.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkWorld.cpp.
 #include "types/bhkWorld.h"
+#include "types/hkpWorldObject.h"
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14104e210_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14104e210_entry_2 {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14104e210_entry_2) == 0x28, "Struct_14104e210_entry_2 layout");
-}
 
 namespace {
 // Struct_14104e210_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -137,7 +129,7 @@ void bhkWorld::RemoveBatchedEntities() {
                 do {
                     Struct_14104e210_entry* entry = (Struct_14104e210_entry*)*(char**)((char*)this->pendingRemoveEntities + 8 * (unsigned long long)idx);  // src: GUESS (medium)
                     if (entry->broadPhaseType == 1) {
-                        char* fieldBase = (char*)((Struct_14104e210_entry_2*)entry)->collidable;  // src: GUESS (low)
+                        char* fieldBase = (char*)&((hkpWorldObject*)entry)->collidable;  // src: GUESS (low)
                         long long offset = entry->offset;  // src: GUESS (low)
                         Struct_14104e210_target* target = (Struct_14104e210_target*)(fieldBase + offset);  // src: GUESS (low)
                         if (target) {

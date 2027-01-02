@@ -5,15 +5,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1413c8380_r10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413c8380_r10 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413c8380_r10) == 0xC, "Struct_1413c8380_r10 layout");
-}
+#include "engine_views.h"
 
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_Session_GameAccountAuthRequest_ctor(void* mgr, void* pair, void* p2, void* p3, void* callback);  // 1414378b0
@@ -29,11 +21,11 @@ extern "C" void* sub_1413c8380(void** account /* src: GUESS (medium) */, void** 
     void* mgr = g_bnet_ModDetails_dtor_pItem(0x23048);
     Pair pair;
     _mm_storeu_si128((__m128i*)&pair, _mm_setzero_si128());
-    Struct_1413c8380_r10* r10 = (Struct_1413c8380_r10*)account[1];
+    CountedObject* r10 = (CountedObject*)account[1];
     if (r10) {
         _InterlockedIncrement((volatile long*)&r10->refCount);
     }
-    r10 = (Struct_1413c8380_r10*)account[1];
+    r10 = (CountedObject*)account[1];
     void* p3 = *a3;
     void* p2 = *a2;
     pair.a = account[0];

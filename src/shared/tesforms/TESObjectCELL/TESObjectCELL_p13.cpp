@@ -2,19 +2,13 @@
 // Layout: types/TESObjectCELL.h
 // Part 13: methods whose helper headers / declarations cannot share a translation unit with TESObjectCELL.cpp.
 #include "types/TESObjectCELL.h"
+#include "types/DoorTeleportData.h"
+#include "types/BSHandleRefObject.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include "mem_tag_list_push_front.h"
 #include "types/NiRefObject.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_1402c28f0_c: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402c28f0_c {
-    unsigned char _pad_0[0x20];
-    void* handleRef;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402c28f0_c) == 0x28, "Struct_1402c28f0_c layout");
-}
 // Opaque_1401ba750_arg4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401ba750_arg4;
 // Opaque_1402c28f0_cb: an object the code only passes on; src: SHAPE (class not known)
@@ -23,8 +17,6 @@ struct Opaque_1402c28f0_cb;
 struct Opaque_1402c28f0_from;
 // Opaque_1402c28f0_s: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402c28f0_s;
-// Opaque_1402c28f0_x: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402c28f0_x;
 extern "C" void BSRecursiveLock_Lock(void*, int);  // 1401b4d80: BSSpinLock::Lock
 extern "C" int BuildTeleportDoorsA_call(void*, void*);  // 1402d3190: visit table entry
 extern "C" float TESObjectREFR_GetDistanceFromPoint(void*, void*);  // 1402f40a0: distance to point
@@ -278,12 +270,12 @@ bool TESObjectCELL::EnumReferencesCloseToPointFromInterior(void* node__p, void* 
                         float t = maxDist2 - TESObjectREFR_GetDistanceFromPoint(c, to);
                         d = t < d ? t : d;
                     }
-                    Opaque_1402c28f0_x* x = (Opaque_1402c28f0_x*)TESObjectREFR_GetTeleport(c);
+                    DoorTeleportData* x = (DoorTeleportData*)TESObjectREFR_GetTeleport(c);
                     Opaque_1402c28f0_s* s = (Opaque_1402c28f0_s*)DoorTeleportData_GetTeleportPosition(x);
                     if (!TESObjectCELL_EnumReferencesCloseToPointFromInterior((QNode*)DoorTeleportData_GetTeleportCell(x), (Opaque_1402c28f0_from*)s, d, to, fmax, cb, ctx)) stop = true;
                 }
                 if (c) {
-                    void** sub = &((Struct_1402c28f0_c*)c)->handleRef;
+                    void** sub = (void **)&static_cast<BSHandleRefObject&>(*((TESObjectREFR*)c));
                     if (((_InterlockedExchangeAdd(&c->rc, -1) - 1) & 0x3ff) == 0)
                         ((void (*)(void*))(*(const NiRefObject_vtbl**)sub)->DeleteThis)(sub);
                 }

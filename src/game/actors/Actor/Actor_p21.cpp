@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include "types/BSAnimationGraphManager.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "types/TESObjectREFR.h"
@@ -52,15 +53,6 @@ struct Struct_1406d34a0_node {
     int unk08;  // 08
 };
 static_assert(sizeof(Struct_1406d34a0_node) == 0xC, "Struct_1406d34a0_node layout");
-}
-namespace {
-// Struct_1406d34a0_prevNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406d34a0_prevNode {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1406d34a0_prevNode) == 0x10, "Struct_1406d34a0_prevNode layout");
 }
 struct MemoryManager;
 extern "C" void* MountInteraction_ctor_3ca00(MountInteraction*, TESObjectREFR*, TESObjectREFR*);  // 14073ca00
@@ -158,7 +150,7 @@ unsigned char Actor::Mount(Actor* second /* src: GUESS (medium) */, unsigned cha
                 MountInteraction* nodeMem = (MountInteraction*)(Node::operator new(0x38));  // src: GUESS (medium) raw node storage
                 MountInteraction* node = 0;  // src: GUESS (medium) new request node
                 if (nodeMem) node = nodeMem->Construct_14073ca00(this, second);
-                Struct_1406d34a0_prevNode* prevNode = (Struct_1406d34a0_prevNode*)ref.p;  // src: GUESS (medium) node currently held by ref
+                CountedObject* prevNode = (CountedObject*)ref.p;  // src: GUESS (medium) node currently held by ref
                 if ((char*)node != (char*)prevNode) {
                     if (node) _InterlockedIncrement((long*)(int*)&node->_refCount);
                     ref.p = (char*)node;

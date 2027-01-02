@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d18b00: if a1->count>=1, parse the string from a call result into a double, store it into a1->obj (tag 3), and release the temp ref.
 #include "types/GASFnCall.h"
+#include "types/GASValue.h"
 
 namespace {
 // Struct_140d18b00_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -17,12 +18,6 @@ static_assert(sizeof(Struct_140d18b00_v10) == 0x18, "Struct_140d18b00_v10 layout
 namespace {
 // Struct_140d18b00_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GASValue at the same offsets
-struct Struct_140d18b00_v6 {
-    char T;  // 00
-    unsigned char _pad_1[0x7];
-    double quietNaN;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d18b00_v6) == 0x10, "Struct_140d18b00_v6 layout");
 }
 struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
@@ -44,10 +39,10 @@ extern "C" void sub_140d18b00(GASFnCall* object /* src: GUESS (low) */) {
         double quietNaN = G_strtod(unk00, &EndPtr);
         if (unk00 == EndPtr)
             quietNaN = GASNumberUtil_NaN();
-        Struct_140d18b00_v6* unk08 = (Struct_140d18b00_v6*)(char*)object->Result;
+        GASValue* unk08 = object->Result;
         if ((unsigned char)unk08->T >= 5)
             GASValue_DropRefs((unsigned char*)unk08);
-        unk08->quietNaN = quietNaN;
+        (*(double*)&unk08->payload) = quietNaN;
         unk08->T = 3;
         Struct_140d18b00_v10* textRef = textValue;
         if (--textRef->refCount == 0)

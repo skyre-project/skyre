@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14118daa0: pops a 0xF0-byte render state entry from the stack at +0x748 and restores device context state
 #include "types/Struct_14118daa0.h"
+#include "engine_views.h"
 #include "types/GRendererD3D1xImpl.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -16,15 +17,6 @@ struct Struct_14118daa0_self_h {
     unsigned char _pad_0[0x3D8];
     unsigned char blendStates[0x8];  // 3D8  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_14118daa0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14118daa0_v5 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14118daa0_v5) == 0xC, "Struct_14118daa0_v5 layout");
 }
 
 namespace {
@@ -132,7 +124,7 @@ extern "C" void sub_14118daa0(GRendererD3D1xImpl* self /* src: GUESS (medium) */
     int stencilValue = 0;
     uint64_t remaining = 0xFFFFFFFFFFFFFFFFULL;
     if (unk740->unk68) {
-        Struct_14118daa0_v5* unk40 = (Struct_14118daa0_v5*)unk740->unk40;
+        CountedObject* unk40 = (CountedObject*)unk740->unk40;
         if (unk40 && _InterlockedExchangeAdd((volatile long*)&unk40->refCount, -1) == 1) {
             if (unk40) {
                 (**(void (***)(void*, uint32_t))unk40)(unk40, 1);

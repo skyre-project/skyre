@@ -6,11 +6,13 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct BSScript__LinkerProcessor;
+
 struct BSScript__ParentTypeCheck {
     SKD_METHOD long long sub_1414e3750(char* func /* src: GUESS (medium) */); // sub_1414e3750
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* linker;                             // 00  src: GUESS (medium)
+    BSScript__LinkerProcessor* linker;        // 00  src: GUESS (medium)  // type src: GUESS (confidence: medium) (the code passes it to functions of that class)
     void* entryB;                             // 08  src: GUESS (low)
     char hasError;                            // 10  src: GUESS (medium)
 };

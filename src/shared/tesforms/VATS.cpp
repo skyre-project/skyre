@@ -112,32 +112,6 @@ struct Struct_140806db0_entry {
 };
 static_assert(sizeof(Struct_140806db0_entry) == 0x20, "Struct_140806db0_entry layout");
 }
-namespace {
-// Struct_140806db0_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140806db0_newRef {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140806db0_newRef) == 0x2C, "Struct_140806db0_newRef layout");
-}
-namespace {
-// Struct_140806db0_curRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140806db0_curRef {
-    unsigned char _pad_0[0x20];
-    char* handleRefBase;                        // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140806db0_curRef) == 0x30, "Struct_140806db0_curRef layout");
-}
-namespace {
-// Struct_140806db0_entryRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140806db0_entryRef {
-    unsigned char _pad_0[0x20];
-    char* handleRefBase;                        // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140806db0_entryRef) == 0x30, "Struct_140806db0_entryRef layout");
-}
 extern "C" unsigned int DAT_14219e55c;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
@@ -923,25 +897,25 @@ long long VATS::RemoveAttachedEntriesForRef(TESObjectREFR* ref /* src: GUESS (me
     SKD_FN(140806db0);
     if (((char*)ref) == (char*)this->target) {
         unsigned int handle = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium) handle to refresh the cached ref
-        Struct_140806db0_newRef* newRef = 0;  // src: GUESS (medium) result of the smart-pointer lookup
+        TESObjectREFR* newRef = 0;  // src: GUESS (medium) result of the smart-pointer lookup
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&newRef);
         Actor* oldRef = this->target;  // src: GUESS (medium) previous cached ref
-        Struct_140806db0_curRef* curRef = (Struct_140806db0_curRef*)newRef;  // src: GUESS (medium) ref to store back into +0x98
+        TESObjectREFR* curRef = newRef;  // src: GUESS (medium) ref to store back into +0x98
         if ((char*)oldRef != (char*)curRef) {
             if (newRef) {
-                _InterlockedIncrement((volatile long*)&newRef->refCount);
-                curRef = (Struct_140806db0_curRef*)newRef;
+                _InterlockedIncrement((volatile long*)&newRef->_refCount);
+                curRef = newRef;
             }
             *(char**)&this->target = (char*)curRef;
             if (oldRef) {
                 NiRefObject* oldRefCtl = (NiRefObject*)&static_cast<BSHandleRefObject&>(*oldRef);  // src: GUESS (medium) control block of old ref
                 if ((_InterlockedDecrement((volatile long*)&oldRefCtl->_refCount) & 0x3ff) == 0)
                     oldRefCtl->DeleteThis();
-                curRef = (Struct_140806db0_curRef*)newRef;
+                curRef = newRef;
             }
         }
-        if (curRef && (_InterlockedDecrement((volatile long*)&curRef->refCount) & 0x3ff) == 0)
-            ((NiRefObject*)&curRef->handleRefBase)->DeleteThis();
+        if (curRef && (_InterlockedDecrement((volatile long*)&curRef->_refCount) & 0x3ff) == 0)
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*curRef))->DeleteThis();
     }
     char** it = 0;  // src: GUESS (medium) cursor over the array at +0x8
     if (this->commandList.size)
@@ -953,7 +927,7 @@ long long VATS::RemoveAttachedEntriesForRef(TESObjectREFR* ref /* src: GUESS (me
         if (endPtr == (long long)it)
             break;
         Struct_140806db0_entry* entry = (Struct_140806db0_entry*)*it;  // src: GUESS (medium) current array element
-        Struct_140806db0_entryRef* entryRef = 0;  // src: GUESS (medium) shared ref held by the entry
+        TESObjectREFR* entryRef = 0;  // src: GUESS (medium) shared ref held by the entry
         BSPointerHandleManagerInterface_GetSmartPointer(&entry->targetHandle, (char**)&entryRef);
         if ((char*)entryRef == (char*)ref) {
             if (entry) {
@@ -980,8 +954,8 @@ long long VATS::RemoveAttachedEntriesForRef(TESObjectREFR* ref /* src: GUESS (me
             ++it;
         }
         if (entryRef) {
-            if ((_InterlockedDecrement((volatile long*)&entryRef->refCount) & 0x3ff) == 0)
-                ((NiRefObject*)&entryRef->handleRefBase)->DeleteThis();
+            if ((_InterlockedDecrement((volatile long*)&entryRef->_refCount) & 0x3ff) == 0)
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*entryRef))->DeleteThis();
         }
     }
     return endPtr;  // src: GUESS (low)

@@ -1,22 +1,12 @@
 // name: hkpSimulation::reintegrateAndRecollideEntities  // src: HAVOK_SDK (vtable slot 0x10 of hkpSimulation, declared by hkpSimulation: void reintegrateAndRecollideEntities(void* entityBatch, std::int32_t numEntities, hkpWorld* world, std::int32_t reintegrateRecollideMode))
 // sub_140b6dac0: step timing setup and simulation island dispatch
 #include "types/hkpSimulation.h"
+#include "types/hkpEntity.h"
 #include "types/hkpProcessCollisionInput.h"
 #include "types/hkpWorld.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b6dac0_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b6dac0_ent {
-    unsigned char _pad_0[0x160];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-    unsigned char _pad_161[0xF];
-    unsigned char motionState[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b6dac0_ent) == 0x178, "Struct_140b6dac0_ent layout");
-}
 
 extern "C" float hkpWorld_getCurrentPsiTime(char* a);  // 140b5b3b0
 extern "C" float sub_140b5b3c0(char* a);
@@ -59,10 +49,10 @@ extern "C" void sub_140b6dac0(hkpSimulation* simulation /* src: GUESS (high) */,
 
     if (flags & 1) {
         for (int64_t i = 0; i < count; ++i) {
-            Struct_140b6dac0_ent* ent = (Struct_140b6dac0_ent*)entities[i];
-            if (ent->motionType != 5) {
+            hkpEntity* ent = (hkpEntity*)entities[i];
+            if (ent->motion.type != 5) {
                 float curT = hkpWorld_getCurrentPsiTime((char*)world);
-                hkSweptTransformUtil_freezeMotionState_02bd0(curT, (__m128*)&ent->motionState);
+                hkSweptTransformUtil_freezeMotionState_02bd0(curT, (__m128*)&ent->motion.motionState);
             }
         }
         hkRigidMotionUtilStep_833f0(&timing, entities, count, 0x150);

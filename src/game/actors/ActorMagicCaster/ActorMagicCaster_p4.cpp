@@ -2,6 +2,7 @@
 // Layout: types/ActorMagicCaster.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with ActorMagicCaster.cpp.
 #include "types/PlayerCharacter.h"
+#include "types/BGSReferenceEffect.h"
 #include "types/ShadowSceneNode.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
@@ -66,15 +67,6 @@ struct Struct_1405c0ea0_node;
 
 // Opaque_1405c0cd0_biped: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405c0cd0_biped;
-
-namespace {
-// Struct_1405c0cd0_avEffectParent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405c0cd0_avEffectParent {
-    unsigned char _pad_0[0x28];
-    Struct_1405c0cd0_effectSource* effectShader;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405c0cd0_avEffectParent) == 0x30, "Struct_1405c0cd0_avEffectParent layout");
-}
 
 namespace {
 // Struct_1405c0cd0_effectSource: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -259,10 +251,10 @@ void ActorMagicCaster::AttachEnchantmentVisuals() {
                         Helper* helper = new Helper((char*)this, (void*)this->actor, (char*)slotObj);  // src: GUESS (medium)
                         *(Helper**)&this->weaponEnchantmentController = helper;
                         EffectSetting* avEffect = (EffectSetting*)slotObj->GetAVEffect();  // src: GUESS (medium)
-                        Struct_1405c0cd0_avEffectParent* avEffectParent = (Struct_1405c0cd0_avEffectParent*)*(char**)&(avEffect->data).enchantVisuals;  // src: GUESS (low)
-                        Struct_1405c0cd0_effectSource* effectSource = (Struct_1405c0cd0_effectSource*)(avEffectParent ? *(char**)&avEffectParent->effectShader : *(char**)&(avEffect->data).enchantShader);  // src: GUESS (low)
+                        BGSReferenceEffect* avEffectParent = (BGSReferenceEffect*)*(char**)&(avEffect->data).enchantVisuals;  // src: GUESS (low)
+                        Struct_1405c0cd0_effectSource* effectSource = (Struct_1405c0cd0_effectSource*)(avEffectParent ? *(char**)&avEffectParent->data.effectShader : *(char**)&(avEffect->data).enchantShader);  // src: GUESS (low)
                         if (effectSource) {
-                            Struct_1405c0cd0_effectSource* effectSource2 = (Struct_1405c0cd0_effectSource*)(avEffectParent ? *(char**)&avEffectParent->effectShader : *(char**)&(avEffect->data).enchantShader);  // src: GUESS (low)
+                            Struct_1405c0cd0_effectSource* effectSource2 = (Struct_1405c0cd0_effectSource*)(avEffectParent ? *(char**)&avEffectParent->data.effectShader : *(char**)&(avEffect->data).enchantShader);  // src: GUESS (low)
                             if (effectSource2->shaderFlags & 1) {
                                 Actor* actorRef = this->actor;  // src: GUESS (low)
                                 bool firstPerson;  // src: GUESS (medium)

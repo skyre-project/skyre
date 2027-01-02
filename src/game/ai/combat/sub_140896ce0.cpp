@@ -1,18 +1,12 @@
 // name: CombatBehaviorContextFlankingMovement::CheckShouldStalk  // src: FO4_PDB (?CheckShouldStalk@CombatBehaviorContextFlankingMovement@@QEBA_NXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.5, 5.1 above the next one)
 // sub_140896ce0: checks if squared threshold exceeds distance metric between two TLS-context handles/objects
 #include "types/CombatController.h"
+#include "types/CombatBehaviorController.h"
 #include "types/Struct_14088d9d0.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140896ce0_unk158: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_140896ce0_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (low)
-};
-}
 struct TESObjectREFR;
 
 namespace {
@@ -73,7 +67,7 @@ struct RefPair {
 };
 
 __forceinline HandleEntry GetEntryA() {
-    CombatController* ctx = (CombatController*)((Struct_140896ce0_unk158*)(((Struct_140896ce0_currentThread*)tls_currentThread)->threadContext))->combatController;  // src: GUESS (medium) per-thread context
+    CombatController* ctx = (CombatController*)((CombatBehaviorController*)(((Struct_140896ce0_currentThread*)tls_currentThread)->threadContext))->combatController;  // src: GUESS (medium) per-thread context
     HandleEntry e;
     if (ctx->cacheCount) {
         e.ptr = (char*)ctx->cachedAttacker;
@@ -86,7 +80,7 @@ __forceinline HandleEntry GetEntryA() {
 }
 
 __forceinline HandleEntry GetEntryB() {
-    CombatController* ctx = (CombatController*)((Struct_140896ce0_unk158*)(((Struct_140896ce0_currentThread*)tls_currentThread)->threadContext))->combatController;  // src: GUESS (medium) per-thread context
+    CombatController* ctx = (CombatController*)((CombatBehaviorController*)(((Struct_140896ce0_currentThread*)tls_currentThread)->threadContext))->combatController;  // src: GUESS (medium) per-thread context
     HandleEntry e;
     if (ctx->cacheCount) {
         e.ptr = (char*)ctx->cachedTarget;
@@ -102,7 +96,7 @@ __forceinline HandleEntry GetEntryB() {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140896ce0() {
-    Struct_14088d9d0* ctx = (Struct_14088d9d0*)((Struct_140896ce0_unk158*)(((Struct_140896ce0_currentThread*)tls_currentThread)->threadContext))->combatController;  // src: GUESS (medium) per-thread context
+    Struct_14088d9d0* ctx = (Struct_14088d9d0*)((CombatBehaviorController*)(((Struct_140896ce0_currentThread*)tls_currentThread)->threadContext))->combatController;  // src: GUESS (medium) per-thread context
     float thresh = fCombatFlankingStalkRange + ((Struct_140896ce0_unk10*)ctx->unk10)->attackRange;  // src: GUESS (medium) base threshold plus offset
 
     HandleEntry handleEntryA = GetEntryA();  // src: GUESS (medium) first handle entry

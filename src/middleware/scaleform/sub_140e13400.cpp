@@ -1,13 +1,6 @@
 // name: GHashSetBase<GThread*>::Set  // src: GUESS (confidence: medium) (makes the table larger when needed and puts a thread in or over the equal one)
 // locals: src: GUESS (confidence: medium) (named from their use)
-
-namespace {
-// Struct_140e13400_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e13400_self {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140e13400_v10_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -16,24 +9,6 @@ struct Struct_140e13400_v10_el {
     unsigned long long nextInChain;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e13400_v10_el) == 0x18, "Struct_140e13400_v10_el layout");
-}
-
-namespace {
-// Struct_140e13400_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e13400_v10 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e13400_v10) == 0x10, "Struct_140e13400_v10 layout");
-}
-
-namespace {
-// Struct_140e13400_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e13400_t {
-    unsigned long long count;           // 00  src: GUESS (low)
-    unsigned long long mask;           // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e13400_t) == 0x10, "Struct_140e13400_t layout");
 }
 
 namespace {
@@ -66,10 +41,10 @@ extern "C" unsigned long long sub_140e13400(void** self, void* pmemAddr /* src: 
     unsigned long long h = key ^ (key >> 6);
     unsigned long long nsz = 8;
     bool need = true;
-    Struct_140e13400_t* t = (Struct_140e13400_t*)(*self);
+    GHashSetBase__TableType* t = (GHashSetBase__TableType*)(*self);
     if (t) {
-        unsigned long long cnt = t->count;
-        unsigned long long mask = t->mask;
+        unsigned long long cnt = t->EntryCount;
+        unsigned long long mask = t->SizeMask;
         if (5 * cnt <= 4 * mask + 4) {
             need = false;
         } else {
@@ -79,9 +54,9 @@ extern "C" unsigned long long sub_140e13400(void** self, void* pmemAddr /* src: 
     if (need)
         GHashSetBase_void_SetRawCapacity(self, pmemAddr, nsz, pmemAddr);
 
-    unsigned long long b = ((Struct_140e13400_self*)(*self))->sizeMask & h;
+    unsigned long long b = ((GHashSetBase__TableType*)(*self))->SizeMask & h;
     ++*(unsigned long long*)*self;
-    Struct_140e13400_v10* hashTable = (Struct_140e13400_v10*)*self;
+    GHashSetBase__TableType* hashTable = (GHashSetBase__TableType*)*self;
     unsigned long long unk10 = ((Struct_140e13400_v10_el*)hashTable)[b].nextInChain;
     Struct_140e13400_v12* unk00 = (Struct_140e13400_v12*)((Struct_140e13400_v10_el*)hashTable)[b].slot;
     unsigned long long result;
@@ -91,7 +66,7 @@ extern "C" unsigned long long sub_140e13400(void** self, void* pmemAddr /* src: 
     } else {
         unsigned long long freeSlot = b;
         do {
-            freeSlot = hashTable->sizeMask & (freeSlot + 1);
+            freeSlot = hashTable->SizeMask & (freeSlot + 1);
         } while (((Struct_140e13400_v10_el*)hashTable)[freeSlot].nextInChain != 0xFFFFFFFFFFFFFFFEull);
         Struct_140e13400_v15* freeEntry = (Struct_140e13400_v15*)((Struct_140e13400_v10_el*)hashTable)[freeSlot].slot;
         unsigned long long unk18 = unk00->hashValue;

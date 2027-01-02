@@ -1,16 +1,8 @@
 // name: GASStringProto::StringSubstring  // src: GUESS (confidence: high) (the first function of its vtable; String.prototype.substring exchanges its arguments when the second one is smaller)
 // ActionScript's String.substring(start, end): the characters from start on, up to but not including end.
 #include "gfx_character.h"
+#include "types/GASEnvironment.h"
 #include "gfx_value_set.h"
-
-namespace {
-// Struct_140db2640_environment: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140db2640_environment {
-    unsigned char _pad_0[0xF0];
-    char* globalContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140db2640_environment) == 0xF8, "Struct_140db2640_environment layout");
-}
 
 struct StringObject {  // GASStringObject
     char unk00[0x68];                   // 00
@@ -42,7 +34,7 @@ extern "C" void sub_140db2640(const gfx::FunctionCall* call) {
         int end = IntegerArg(call, 1);
         if (end < start) {
             if (start >= GASString_GetLength(text)) {
-                const char* context = ((Struct_140db2640_environment*)call->environment)->globalContext;
+                const char* context = (const char *)((GASEnvironment*)call->environment)->StringContext_pContext;
                 GASValue_SetString(call->result, (gfx::ActionStringNode* const*)(context + kEmptyText));
                 return;
             }

@@ -4,6 +4,8 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/ExtraGhost.h"
+#include "types/_nested.h"
+#include "types/ExtraDistantData.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include "types/ExtraDataList.h"
@@ -64,8 +66,6 @@ struct AutoLock {
 }
 // Opaque_140162550_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140162550_arg2;
-// Opaque_140162550_created: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140162550_created;
 extern "C" void ExtraDataList_RemoveExtra(char* self, void* a, bool b);  // 14017fa30
 extern "C" void* ExtraDistantData_ctor(char* self);  // 140182920
 extern "C" void* ExtraDistantData_UpdateFromLand(char* a, TESObjectLAND* b, Opaque_140162550_arg2* c);  // 140182950
@@ -90,14 +90,6 @@ struct LockGuard_140163b50 {
         if (l) BSReadWriteLock_UnlockForWrite(l);
     }
 };
-}
-namespace {
-// Struct_140163c40_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140163c40_node {
-    long long response;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140163c40_node) == 0x10, "Struct_140163c40_node layout");
 }
 // sub_140163c40 (SkyrimSE.exe 1.7.104.0): fetch record id 0x4c via sub_14017e840; return its list payload at +0x10 if the linked list at +0x18 has a non-null entry, else run sub_1405edcd0 init and return the payload (src: GUESS (low))
 extern "C" void MenuTopic_FillResponseList(void* obj, void* a, void* b, void* c, void* d);  // 1405edcd0
@@ -229,7 +221,7 @@ void* ExtraDataList::UpdateDistantData(TESObjectLAND* arg /* src: GUESS (medium)
     BSExtraData* target = entry;  // src: GUESS (medium)
     if (arg) {
         if (!entry) {
-            Opaque_140162550_created* created = (Opaque_140162550_created*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
+            ExtraDistantData* created = (ExtraDistantData*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
             if (created)
                 target = (BSExtraData*)ExtraDistantData_ctor((char*)created);
             else
@@ -316,12 +308,12 @@ long long ExtraDataList::GetInitializedExtraPayload(void* initArg /* src: GUESS 
     if (payload == 0) return 0;
     payload = *(long long*)((char*)((void*)payload) + 0x10);
     if (payload != 0) {
-        Struct_140163c40_node* node = (Struct_140163c40_node*)(payload + 0x18);  // src: GUESS (medium)
+        clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)(payload + 0x18);  // src: GUESS (medium)
         int hasNonNull = 0;  // src: GUESS (medium)
         if (node != 0) {
             do {
-                long long entry = node->response;  // src: GUESS (medium)
-                node = (Struct_140163c40_node*)node->next;
+                long long entry = (long long)node->item;  // src: GUESS (medium)
+                node = node->next;
                 hasNonNull = nonNullCount + 1;
                 if (entry == 0) hasNonNull = nonNullCount;
                 nonNullCount = hasNonNull;

@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
 namespace {
 // Struct_1413290e0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -14,15 +15,6 @@ struct Struct_1413290e0_ptr {
     unsigned long long userID;  // 4B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413290e0_ptr) == 0x4C0, "Struct_1413290e0_ptr layout");
-}
-
-namespace {
-// Struct_1413290e0_v27: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413290e0_v27 {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413290e0_v27) == 0x1A78, "Struct_1413290e0_v27 layout");
 }
 
 namespace {
@@ -273,8 +265,8 @@ extern "C" void* sub_1413290e0(char* object /* src: GUESS (low) */, unsigned lon
         taskHolder.ptr = bnet_UgcModsStatsRequest_ctor(memory, &copy, &stringPair, &holder);
         taskHolder.deleter = &bnet_DeleteObject_27d30;
 
-        Struct_1413290e0_v27* globalContext = (Struct_1413290e0_v27*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(globalContext->network, object, &taskHolder);
+        bnet__GlobalContext* globalContext = (bnet__GlobalContext*)bnet_GetGlobalContext();
+        bnet_Network_StartRequest((char *)globalContext->network, object, &taskHolder);
         if (taskHolder.deleter)
             taskHolder.deleter(taskHolder.ptr);
         taskHolder.ptr = nullptr;

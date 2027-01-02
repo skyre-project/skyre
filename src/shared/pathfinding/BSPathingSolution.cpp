@@ -2,6 +2,7 @@
 // Layout: types/BSPathingSolution.h
 #include "mem_context.h"
 #include "types/BSPathingSolution.h"
+#include "types/BSPathingNode.h"
 #include "polymorphic_object.h"
 #include "types/MovementAgentPathFollowerStandard.h"
 #include <windows.h>
@@ -55,29 +56,11 @@ struct Struct_1411d9970_dispatcher {
 }
 
 namespace {
-// Struct_1411d8d80_segments_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_1411d8d80_segments_el {
-    unsigned char position[0x38];          // 00  src: GUESS (medium)
-    unsigned char tangent[0x10];          // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411d8d80_segments_el) == 0x48, "Struct_1411d8d80_segments_el layout");
-}
-
-namespace {
 // Struct_1411dcbd0_unk90_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411dcbd0_unk90_el {
     unsigned char unk00[0x48];          // 00
 };
 static_assert(sizeof(Struct_1411dcbd0_unk90_el) == 0x48, "Struct_1411dcbd0_unk90_el layout");
-}
-
-namespace {
-// Struct_1411d8460_unk90: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1411d8460_unk90 {
-    unsigned char _pad_0[0x38];
-    unsigned char tangent[0x8];           // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411d8460_unk90) == 0x40, "Struct_1411d8460_unk90 layout");
 }
 
 extern "C" float PathCurve_GetSegmentLength(void* self, float t0, float t1, int n);
@@ -157,14 +140,6 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);
 extern "C" int DAT_1433509d0;
 // 141203e30
-namespace {
-// Struct_1411d7c10_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d7c10_cur {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411d7c10_cur) == 0x8, "Struct_1411d7c10_cur layout");
-}
 extern "C" unsigned char BSVirtualPathingNode_IsVirtualTeleportDoorNode(void* self);
 // 141203bc0
 namespace {
@@ -290,9 +265,9 @@ float BSPathingSolution::ComputeDistanceBetweenParameters(float lo /* src: GUESS
             do {
                 BSPathingSpline_SetKeys(segment,
                     (float*)(nextOff + (char*)self->pathNodes),
-                    (float*)(nextOff + ((Struct_1411d8460_unk90*)self->pathNodes)->tangent),
+                    (float*)(nextOff + (unsigned char*)&((BSPathingNode*)self->pathNodes)->tangent),
                     (float*)(afterOff + (char*)self->pathNodes),
-                    (float*)(afterOff + ((Struct_1411d8460_unk90*)self->pathNodes)->tangent));
+                    (float*)(afterOff + (unsigned char*)&((BSPathingNode*)self->pathNodes)->tangent));
                 nextOff += 0x48;
                 total = total + PathCurve_GetSegmentLength(segment, 0.0f, 1.0f, 2);  // src: GUESS (low)
                 afterOff += 0x48;
@@ -396,10 +371,10 @@ bool BSPathingSolution::FindTangentOnPath(float param /* src: GUESS (medium) */,
         buf[15] = (*(float*)&kFloat_Max);
         // BuildHermiteSegment over the two bounding segments
         BSPathingSpline_SetKeys(buf,
-                      (float*)&((Struct_1411d8d80_segments_el*)segments)[(uintptr_t)(unsigned)segIndex],
-                      (float*)((Struct_1411d8d80_segments_el*)segments)[(uintptr_t)(unsigned)segIndex].tangent,
-                      (float*)&((Struct_1411d8d80_segments_el*)segments)[(uintptr_t)(unsigned)(segIndex + 1)],
-                      (float*)((Struct_1411d8d80_segments_el*)segments)[(uintptr_t)(unsigned)(segIndex + 1)].tangent);
+                      (float*)&((BSPathingNode*)segments)[(uintptr_t)(unsigned)segIndex],
+                      (float*)&((BSPathingNode*)segments)[(uintptr_t)(unsigned)segIndex].tangent,
+                      (float*)&((BSPathingNode*)segments)[(uintptr_t)(unsigned)(segIndex + 1)],
+                      (float*)&((BSPathingNode*)segments)[(uintptr_t)(unsigned)(segIndex + 1)].tangent);
         CubicSegment_EvaluateDerivative(buf, param - (float)segIndex, outTriple);  // src: GUESS (low)
         return true;
     }
@@ -750,12 +725,12 @@ float BSPathingSolution::ComputeVirtualPathLength(int startIndex /* src: GUESS (
         do {
             // Records live inline at self+0x10 or behind a heap pointer, depending on the flag at self+8.
             char* base = (self->pointCapacity >= 0) ? (char*)self->pointData : (char*)&self->pointData;  // src: GUESS (medium)
-            Struct_1411d7c10_cur* prev = (Struct_1411d7c10_cur*)&((Struct_1408e0290_a1_el*)base)[(size_t)(index - 1)];  // src: GUESS (medium)
+            BSVirtualPathingNode* prev = (BSVirtualPathingNode*)&((Struct_1408e0290_a1_el*)base)[(size_t)(index - 1)];  // src: GUESS (medium)
             if (!BSVirtualPathingNode_IsVirtualTeleportDoorNode(prev)) {
                 char* base2 = (self->pointCapacity >= 0) ? (char*)self->pointData : (char*)&self->pointData;  // src: GUESS (low)
-                Struct_1411d7c10_cur* cur = (Struct_1411d7c10_cur*)&((Struct_1411d7c10_base2_el*)base2)[(size_t)index];  // src: GUESS (medium)
-                float dy = cur->y - prev->y;  // src: GUESS (medium)
-                float dx = cur->x - prev->x;  // src: GUESS (medium)
+                BSVirtualPathingNode* cur = (BSVirtualPathingNode*)&((Struct_1411d7c10_base2_el*)base2)[(size_t)index];  // src: GUESS (medium)
+                float dy = cur->location.y - prev->location.y;  // src: GUESS (medium)
+                float dx = cur->location.x - prev->location.x;  // src: GUESS (medium)
                 float distSq = dy * dy + dx * dx;  // src: GUESS (medium)
                 sum = sum + sqrtf(distSq);
             }

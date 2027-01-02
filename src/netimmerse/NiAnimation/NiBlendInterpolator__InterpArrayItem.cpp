@@ -1,6 +1,7 @@
 // NiBlendInterpolator__InterpArrayItem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBlendInterpolator__InterpArrayItem.h
 #include "types/NiBlendInterpolator__InterpArrayItem.h"
+#include "polymorphic_object.h"
 #include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiObject.h"
@@ -16,15 +17,6 @@ struct Struct_140f5d220_unk00 {
     unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f5d220_unk00) == 0x68, "Struct_140f5d220_unk00 layout");
-}
-namespace {
-// Struct_140f5d220_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f5d220_ctx {
-    Struct_140f5d220_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x298];
-    void* stream;  // 2A0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140f5d220_ctx) == 0x2A8, "Struct_140f5d220_ctx layout");
 }
 // Compare two objects: virtual +0xE0 equality on the held pointers, then fields at +8/+0xC/+0x10/+0x14.
 // Opaque_140f5d340_rhsHeld: an object the code only passes on; src: SHAPE (class not known)
@@ -55,8 +47,8 @@ void NiBlendInterpolator__InterpArrayItem::LoadBinary(NiStream* stream /* src: G
 void NiBlendInterpolator__InterpArrayItem::SaveBinary(void* ctx__p) {
     SKD_FN(140f5d220);
     NiBlendInterpolator__InterpArrayItem* record /* src: GUESS (low) */ = this;
-    Struct_140f5d220_ctx* ctx /* src: GUESS (low) */ = (Struct_140f5d220_ctx*)ctx__p;
-    (*(void (**)(void*, void*))(ctx->vtbl)->unk60)(ctx, record->interpolator);
+    PolymorphicObject* ctx /* src: GUESS (low) */ = (PolymorphicObject*)ctx__p;
+    (*(void (**)(void*, void*))((*(Struct_140f5d220_unk00 **)ctx))->unk60)(ctx, record->interpolator);
     NiStream& stream = *(NiStream*)ctx__p;  // src: GUESS (medium)
     NiStreamSaveBinary(stream, record->weight);
     NiStreamSaveBinary(stream, record->normalizedWeight);

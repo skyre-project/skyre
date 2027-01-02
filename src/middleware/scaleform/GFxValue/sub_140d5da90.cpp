@@ -3,6 +3,7 @@
 // sub_140d5da90: Scaleform display-object draw step (a1 = display node, a2 = render context S).
 // Saves S->+0xb8, runs the cached-child / cxform / matrix pushes, optional mask (+0xf8) handling, then restores.
 #include "types/GFxRenderConfig.h"
+#include "engine_views.h"
 #include "types/GFxDisplayContext.h"
 #include "types/GFxASCharacter__CharFilterDesc.h"
 #include "types/Struct_140d66970.h"
@@ -37,16 +38,6 @@ struct Struct_140d5da90_v19 {
     unsigned long long bottomRight;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5da90_v19) == 0x10, "Struct_140d5da90_v19 layout");
-}
-
-namespace {
-// Struct_140d5da90_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d5da90_rc {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140d5da90_rc) == 0x10, "Struct_140d5da90_rc layout");
 }
 
 namespace {
@@ -193,12 +184,12 @@ extern "C" char sub_140d5da90(GFxSprite* self, GFxDisplayContext* context) {
     GFxDisplayContext_PostDisplay(context, &oldXform);
     char r = ((PFN_b)vf(self, 0x228))(self);
     if (viewportCulled) r = GFxDisplayContext_PopMask(context);
-    Struct_140d5da90_rc* rc = (Struct_140d5da90_rc*)oldFilters.ref;
+    CountedObject* rc = (CountedObject*)oldFilters.ref;
     if (rc) {
         int old = _InterlockedExchangeAdd((volatile long*)&rc->refCount, -1);
         r = old;
         if (old == 1) {
-            if (rc) r = ((long long (*)(void*, int))((void**)rc->unk00)[0])(rc, 1);
+            if (rc) r = ((long long (*)(void*, int))((void**)rc->vtable)[0])(rc, 1);
         }
     }
     return r;

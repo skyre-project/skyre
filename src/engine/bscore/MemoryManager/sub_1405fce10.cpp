@@ -1,28 +1,9 @@
 // name: AppendSharedPtrNode  // src: GUESS (confidence: low) (allocates 0x18 node, addrefs shared-ptr control block, appends to list tail, releases temp ref)
 // sub_1405fce10: alloc 0x18 node, copy shared-ptr (addref ctrl), append to list at *a2, release temp ref
 #include "types/MemoryManager.h"
+#include "types/std__Ref_count_base.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_1405fce10_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405fce10_ctrl {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405fce10_ctrl) == 0x10, "Struct_1405fce10_ctrl layout");
-}
-
-namespace {
-// Struct_1405fce10_ctrl2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405fce10_ctrl2 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405fce10_ctrl2) == 0x10, "Struct_1405fce10_ctrl2 layout");
-}
 
 namespace {
 // Struct_1405fce10_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -59,10 +40,10 @@ static_assert(sizeof(Struct_1405fce10_srcShared) == 0x10, "Struct_1405fce10_srcS
 extern "C" __int64 sub_1405fce10(Struct_1405fce10_srcShared* srcShared /* src: GUESS (medium) */, __int64* listHead /* src: GUESS (medium) */) {
     __int64 ret;  // src: GUESS (medium)
     Struct_1405fce10_cur* node;  // src: GUESS (high)
-    Struct_1405fce10_ctrl* ctrl;  // src: GUESS (high)
+    std__Ref_count_base* ctrl;  // src: GUESS (high)
     __int64 obj;  // src: GUESS (medium)
     Struct_1405fce10_cur* cur;  // src: GUESS (high)
-    Struct_1405fce10_ctrl2* ctrl2;  // src: GUESS (high)
+    std__Ref_count_base* ctrl2;  // src: GUESS (high)
     __int64 objSaved;  // src: GUESS (medium)
 
     // one-time init of the global MemoryManager instance
@@ -71,17 +52,17 @@ extern "C" __int64 sub_1405fce10(Struct_1405fce10_srcShared* srcShared /* src: G
     node = (Struct_1405fce10_cur*)ret;
     if (ret) {
         // copy shared pointer into the new node, addref control block
-        ctrl = (Struct_1405fce10_ctrl*)srcShared->ctrl;
+        ctrl = (std__Ref_count_base*)srcShared->ctrl;
         if (ctrl)
-            _InterlockedIncrement((volatile long*)&ctrl->refCount);
-        ctrl = (Struct_1405fce10_ctrl*)srcShared->ctrl;
+            _InterlockedIncrement((volatile long*)&ctrl->useCount);
+        ctrl = (std__Ref_count_base*)srcShared->ctrl;
         obj = srcShared->payload;
         objSaved = srcShared->payload;
         ret = 0;
         node->payload = 0;
         node->ctrl = 0;
         if (ctrl) {
-            _InterlockedIncrement((volatile long*)&ctrl->refCount);
+            _InterlockedIncrement((volatile long*)&ctrl->useCount);
             obj = objSaved;
         }
         node->payload = obj;
@@ -89,7 +70,7 @@ extern "C" __int64 sub_1405fce10(Struct_1405fce10_srcShared* srcShared /* src: G
         node->next = 0;
         // drop the temporary reference on the control block; destroy it when both counts reach zero
         if (ctrl) {
-            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&ctrl->refCount, 0xFFFFFFFF);
+            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&ctrl->useCount, 0xFFFFFFFF);
             if ((int)ret == 1) {
                 (*(__int64 (**)(void*))(*(char**)ctrl + 0))(ctrl);
                 ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&ctrl->weakCount, 0xFFFFFFFF);
@@ -110,9 +91,9 @@ extern "C" __int64 sub_1405fce10(Struct_1405fce10_srcShared* srcShared /* src: G
         listHead[0] = (__int64)node;
     }
     // release the temporary reference on the source control block
-    ctrl2 = (Struct_1405fce10_ctrl2*)srcShared->ctrl;
+    ctrl2 = (std__Ref_count_base*)srcShared->ctrl;
     if (ctrl2) {
-        ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&ctrl2->refCount, 0xFFFFFFFF);
+        ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&ctrl2->useCount, 0xFFFFFFFF);
         if ((int)ret == 1) {
             ret = (*(__int64 (**)(void*))(*(char**)ctrl2 + 0))(ctrl2);
             if (_InterlockedExchangeAdd((volatile long*)&ctrl2->weakCount, 0xFFFFFFFF) == 1)

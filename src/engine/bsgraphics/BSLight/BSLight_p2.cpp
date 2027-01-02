@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSLight.cpp.
 #include <math.h>
 #include "types/NiCamera.h"
+#include "types/NiNode.h"
 #include "types/NiRefObject.h"
 #include "types/BSShaderProperty.h"
 #include "mem_tag_handle_ref_spin_guard.h"
@@ -177,18 +178,6 @@ struct Out {
     }
 };
 }
-namespace {
-// Struct_141577940_root: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141577940_root {
-    Struct_141577940_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x110];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_141577940_root) == 0x128, "Struct_141577940_root layout");
-}
 struct List;
 struct Ref_141577940;
 struct Node;
@@ -345,9 +334,9 @@ void BSLight::RemoveStaleGeometry_77170() {
 // sub_141577940  name: BSLight::CollectLitGeometry  // src: GUESS (confidence: medium) (recurses over child array at root+0x118, adds found geometry to self->geomList)
 void BSLight::CollectLitGeometry(void* root__p) {
     SKD_FN(141577940);
-    Struct_141577940_root* root /* src: GUESS (low) */ = (Struct_141577940_root*)root__p;
+    NiNode* root /* src: GUESS (low) */ = (NiNode*)root__p;
     if (root) {
-        BSGeometry* ref = (BSGeometry*)(*(void* (**)(void*))(root->vtbl)->unk38)(root);  // src: GUESS (medium)
+        BSGeometry* ref = (BSGeometry*)(*(void* (**)(void*))((*(Struct_141577940_unk00 **)root))->unk38)(root);  // src: GUESS (medium)
         if (ref) {
             char* inner = ((char*)ref->shaderProperty->lightData);  // src: GUESS (low)
             if (inner)
@@ -357,8 +346,8 @@ void BSLight::CollectLitGeometry(void* root__p) {
         }
     }
     unsigned int i = 0;  // src: GUESS (medium)
-    while (i < root->childCount) {
-        char* child = ((char**)root->children)[(size_t)i];  // src: GUESS (medium)
+    while (i < root->children.freeIdx) {
+        char* child = ((char**)root->children.data)[(size_t)i];  // src: GUESS (medium)
         i = i + 1;
         if (child) {
             Opaque_141577940_childObj* childObj = (Opaque_141577940_childObj*)(*(void* (**)(void*))(*(char**)child + 0x18))(child);  // src: GUESS (medium)

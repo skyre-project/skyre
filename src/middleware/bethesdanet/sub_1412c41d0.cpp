@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412c41d0: bnet::Mods::UpdateContentPreference request dispatch (callback build + enqueue)
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -11,15 +12,6 @@ struct Struct_1412c41d0_a1 {
     char* platform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c41d0_a1) == 0x10, "Struct_1412c41d0_a1 layout");
-}
-
-namespace {
-// Struct_1412c41d0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412c41d0_a3 {
-    unsigned char _pad_0[0x38];
-    char* impl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412c41d0_a3) == 0x40, "Struct_1412c41d0_a3 layout");
 }
 
 namespace {
@@ -58,7 +50,7 @@ extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char*
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 
-extern "C" long long sub_1412c41d0(Struct_1412c41d0_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c41d0_a3* src /* src: GUESS (medium) */) {
+extern "C" long long sub_1412c41d0(Struct_1412c41d0_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, std__function* src /* src: GUESS (medium) */) {
     unsigned long long result = 0xFFFFFFFFFFFFFFFFull;
     void* preferenceInfo[4];
     void* res[2];
@@ -104,7 +96,7 @@ extern "C" long long sub_1412c41d0(Struct_1412c41d0_a1* self /* src: GUESS (medi
         std_shared_ptr_dtor_84e80(callbackHolder);
     }
     BSPlatform_ContentId_dtor(object);
-    char* unk38 = src->impl;
+    char* unk38 = (char *)src->impl;
     if (unk38) {
         bool isHeapFunction = unk38 != (char*)src;
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, isHeapFunction);

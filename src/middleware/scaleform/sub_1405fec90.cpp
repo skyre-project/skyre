@@ -1,6 +1,8 @@
 // name: FileStreamRequests_AddEntry  // src: GUESS (confidence: medium) (makes the entry with its callback and shared state for sub_1405fe750)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -13,15 +15,6 @@ static_assert(sizeof(Struct_1405fec90_a3_2) == 0x8, "Struct_1405fec90_a3_2 layou
 }
 
 namespace {
-// Struct_1405fec90_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405fec90_t {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405fec90_t) == 0xC, "Struct_1405fec90_t layout");
-}
-
-namespace {
 // Struct_1405fec90_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405fec90_a2 {
     void* receiver;                        // 00  src: GUESS (low)
@@ -30,14 +23,6 @@ struct Struct_1405fec90_a2 {
 static_assert(sizeof(Struct_1405fec90_a2) == 0x10, "Struct_1405fec90_a2 layout");
 }
 
-namespace {
-// Struct_1405fec90_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405fec90_a3 {
-    unsigned char _pad_0[0x38];
-    void* callbackImpl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405fec90_a3) == 0x40, "Struct_1405fec90_a3 layout");
-}
 // sub_1405fec90: lazy-init singleton, alloc 0xB8 record, fill via sub_1405ff1b0, append to global array, release refs.
 struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
@@ -49,7 +34,7 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 extern "C" void* TargetObj_ctor_ff1b0(void* obj, long long a1, void* ref, void* out, void* a4);  // 1405ff1b0
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" long long sub_1405fec90(long long requestId /* src: GUESS (low) */, Struct_1405fec90_a2* object /* src: GUESS (low) */, Struct_1405fec90_a3* functorSource /* src: GUESS (low) */, void* targetArg /* src: GUESS (low) */) {
+extern "C" long long sub_1405fec90(long long requestId /* src: GUESS (low) */, Struct_1405fec90_a2* object /* src: GUESS (low) */, std__function* functorSource /* src: GUESS (low) */, void* targetArg /* src: GUESS (low) */) {
     void* functorRecord[5];
     long long refPair[2];
     alignas(8) unsigned char v19_ff[0x40];  // frame_fix: retail frame object v19 (v19,v20), class 25
@@ -71,15 +56,15 @@ extern "C" long long sub_1405fec90(long long requestId /* src: GUESS (low) */, S
     if (memory) {
         functorRecord[4] = functionCopy;
         copy = 0;
-        unk38 = (void**)functorSource->callbackImpl;
+        unk38 = (void**)functorSource->impl;
         if (unk38)
             copy = (long long)(*(void* (**)(void*, void*))(*unk38))(unk38, functionCopy);
         refPair[0] = 0;
         refPair[1] = 0;
-        Struct_1405fec90_t* t = (Struct_1405fec90_t*)object->controlBlock;
+        CountedObject* t = (CountedObject*)object->controlBlock;
         if (t) {
             _InterlockedIncrement((volatile long*)&t->refCount);
-            t = (Struct_1405fec90_t*)object->controlBlock;
+            t = (CountedObject*)object->controlBlock;
         }
         refPair[0] = (long long)object->receiver;
         refPair[1] = (long long)t;
@@ -102,10 +87,10 @@ extern "C" long long sub_1405fec90(long long requestId /* src: GUESS (low) */, S
         }
     }
     unk00 = ((Struct_1405fec90_a3_2*)functorSource)->unk00;
-    unk00 = functorSource->callbackImpl;
+    unk00 = functorSource->impl;
     if (unk00) {
         result = (*(long long (**)(void*, bool))(*(char**)unk00 + 0x20))(unk00, unk00 != (void*)functorSource);
-        functorSource->callbackImpl = 0;
+        functorSource->impl = 0;
     }
     return result;
 }

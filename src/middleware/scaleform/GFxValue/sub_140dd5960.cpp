@@ -2,6 +2,7 @@
 // sub_140dd5960: if a1->+0x30 is set, resolve a sub-object, fill an out-ref, then drop one ref and release at zero.
 #include "gfx_fn_call.h"
 #include "types/GASFnCall.h"
+#include "types/GASStringNode.h"
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
 

@@ -37,21 +37,9 @@ static_assert(sizeof(Struct_140205ff0_unk00) == 0xA0, "Struct_140205ff0_unk00 la
 }
 
 namespace {
-struct Struct_140205ff0_cur;
-}
-
-namespace {
-// Struct_140205ff0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140205ff0_cur {
-    Struct_140205ff0_unk00* unk00;  // 00
-};
-static_assert(sizeof(Struct_140205ff0_cur) == 0x8, "Struct_140205ff0_cur layout");
-}
-
-namespace {
 // Struct_140205ff0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140205ff0_holder {
-    Struct_140205ff0_cur* reference;  // 00  src: GUESS (medium)
+    TESObjectREFR* reference;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140205ff0_holder) == 0x8, "Struct_140205ff0_holder layout");
 }
@@ -88,10 +76,10 @@ inline void releaseSub(TESObjectREFR* obj) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140205ff0(u32* key /* src: GUESS (medium) */, Struct_140205ff0_holder* holder /* src: GUESS (medium) */) {
-    Struct_140205ff0_cur* old = holder->reference;
+    TESObjectREFR* old = holder->reference;
     if (old) {
         holder->reference = 0;
-        releaseSub((TESObjectREFR*)old);
+        releaseSub(old);
     }
     pLastLoadedCell = 0;
     TESFile* file = 0;
@@ -136,7 +124,7 @@ extern "C" char sub_140205ff0(u32* key /* src: GUESS (medium) */, Struct_140205f
             }
         }
     }
-    Struct_140205ff0_cur* held = holder->reference;
+    TESObjectREFR* held = holder->reference;
     if (held) {
         ((TESForm*)held)->InitItemImpl();
         TESForm* rf = (TESForm*)holder->reference;

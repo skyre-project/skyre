@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
+#include "engine_views.h"
 #include "types/NiRefObject.h"
 #include "types/NiObject.h"
 #include "types/ImageSpaceModifierInstanceForm.h"
@@ -36,14 +38,6 @@ struct Struct_1402a3940_node {
 static_assert(sizeof(Struct_1402a3940_node) == 0x10, "Struct_1402a3940_node layout");
 }
 
-namespace {
-// Struct_1402a3940_listSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402a3940_listSlot {
-    long long item;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402a3940_listSlot) == 0x10, "Struct_1402a3940_listSlot layout");
-}
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" char DAT_14181e860[];
 typedef long long (*VF)(...);
@@ -131,14 +125,6 @@ struct Array880 {
 };
 }
 namespace {
-// Struct_1402a4100_curNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a4100_curNode {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402a4100_curNode) == 0xC, "Struct_1402a4100_curNode layout");
-}
-namespace {
 // Struct_1402a4100_DAT_1431a57c8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a4100_DAT_1431a57c8 {
     unsigned char _pad_0[0x24];
@@ -216,13 +202,13 @@ long long* ImageSpaceModifierInstanceForm::Trigger(float strength /* src: GUESS 
         if (result != 0)
             _InterlockedExchangeAdd((long*)&result->_refCount, 1);
         if (result != 0) {
-            Struct_1402a3940_listSlot* listSlot = (Struct_1402a3940_listSlot*)&g_tes->activeImageSpaceModifiers.item;  // src: GUESS (medium)
+            clib::BSSimpleList<void *>* listSlot = (clib::BSSimpleList<void *>*)&g_tes->activeImageSpaceModifiers.item;  // src: GUESS (medium)
             for (Struct_1402a3940_node* node = (Struct_1402a3940_node*)*(long long**)&g_tes->activeImageSpaceModifiers.next; node != 0;  // src: GUESS (medium)
                  node = (Struct_1402a3940_node*)node->next)
-                listSlot = (Struct_1402a3940_listSlot*)node;
+                listSlot = (clib::BSSimpleList<void *>*)node;
             if (listSlot->item == 0) {
                 _InterlockedExchangeAdd((long*)&result->_refCount, 1);
-                listSlot->item = (long long)result;
+                listSlot->item = (void *)(long long)result;
             } else {
                 long long* newNode = (long long*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                 if (newNode == 0) {
@@ -232,7 +218,7 @@ long long* ImageSpaceModifierInstanceForm::Trigger(float strength /* src: GUESS 
                     _InterlockedExchangeAdd((long*)&result->_refCount, 1);
                     *newNode = (long long)result;
                     ((Struct_1402a3940_result*)newNode)->next = 0;
-                    listSlot->next = (long long)newNode;
+                    listSlot->next = (clib::BSSimpleList<void *> *)(long long)newNode;
                 }
             }
         }
@@ -467,12 +453,12 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::TriggerCrossFade
     char** prevEntry;  // src: GUESS (medium) element before cursor
     NiRefObject* staleNode;  // src: GUESS (medium) node to release
     ImageSpaceModifierInstanceForm* newNode;  // src: GUESS (medium) freshly built node
-    Struct_1402a4100_curNode* curNode;  // src: GUESS (medium) current node from the global slot
+    CountedObject* curNode;  // src: GUESS (medium) current node from the global slot
 
     {
         NodeRef g;
         g.p = nullptr;
-        curNode = (Struct_1402a4100_curNode*)ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance;
+        curNode = (CountedObject*)ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance;
         if (!curNode)
             goto L19;
         _InterlockedIncrement((volatile long*)&curNode->refCount);

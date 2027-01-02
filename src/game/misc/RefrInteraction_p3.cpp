@@ -2299,29 +2299,12 @@ struct Struct_14078c720_data {
 static_assert(sizeof(Struct_14078c720_data) == 0x58, "Struct_14078c720_data layout");
 }
 namespace {
-// Struct_14078c720_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14078c720_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14078c720_unk20) == 0x10, "Struct_14078c720_unk20 layout");
-}
-namespace {
 // Struct_14078c720_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14078c720_self {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14078c720_self) == 0x20, "Struct_14078c720_self layout");
-}
-namespace {
-// Struct_14078c720_refB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14078c720_refB {
-    unsigned char _pad_0[0x20];
-    Struct_14078c720_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14078c720_refB) == 0x30, "Struct_14078c720_refB layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
@@ -2466,12 +2449,12 @@ long long RefrInteraction::SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS 
     if (refA && ((_InterlockedExchangeAdd((volatile long*)&refA->_refCount, -1) - 1) & 0x3ff) == 0)
         static_cast<BSHandleRefObject&>(*refA).DeleteThis();
     int handleB = self->size;  // src: GUESS (low)
-    Struct_14078c720_refB* resolvedB = 0;  // src: GUESS (low)
+    TESObjectREFR* resolvedB = 0;  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer(&handleB, &resolvedB);
-    Struct_14078c720_refB* refB = resolvedB;  // src: GUESS (low)
+    TESObjectREFR* refB = resolvedB;  // src: GUESS (low)
     saveBuffer->WriteTag3((unsigned long long)refB);
-    if (refB && ((_InterlockedExchangeAdd((volatile long*)&refB->refCount, -1) - 1) & 0x3ff) == 0)
-        ((NiRefObject*)&refB->handleRefObject)->DeleteThis();
+    if (refB && ((_InterlockedExchangeAdd((volatile long*)&refB->_refCount, -1) - 1) & 0x3ff) == 0)
+        ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refB))->DeleteThis();
     saveBuffer->SaveDataEndian(((Struct_14078c720_self*)self)->unk18, 1);
     return (*(long long (**)(void*, void*))((Struct_14078c720_data*)self->data)->unk50)(self, saveBuffer);
 }

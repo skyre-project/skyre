@@ -2,19 +2,14 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dcd7e0: if a3 != null, look up "data" node on a2's pool, call node/vfunc chain on a3, then release a dispatch table and call the global's vfunc 0x60.
 #include "types/GASEnvironment.h"
+#include "types/GASObject.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASStringNode.h"
 #include "types/GFxSharedObjectVisitor.h"
 #include "types/GASSharedObject.h"
 #include "types/GMemoryHeap.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140dcd7e0_unkF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140dcd7e0_unkF0 {
-    unsigned char _pad_0[0x4F8];
-    char* stringManager;  // 4F8  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140dcd7e0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -24,24 +19,6 @@ struct Struct_140dcd7e0_v10 {
     unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcd7e0_v10) == 0x18, "Struct_140dcd7e0_v10 layout");
-}
-
-namespace {
-// Struct_140dcd7e0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dcd7e0_v18 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dcd7e0_v18) == 0x14, "Struct_140dcd7e0_v18 layout");
-}
-
-namespace {
-// Struct_140dcd7e0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dcd7e0_v9 {
-    unsigned char _pad_0[0x20];
-    char* objectInterface;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dcd7e0_v9) == 0x28, "Struct_140dcd7e0_v9 layout");
 }
 
 struct Obj;
@@ -69,12 +46,12 @@ extern "C" void sub_140dcd7e0(GASSharedObject* self, GASEnvironment* environment
     if (writer) {
         char buffer[32];
         buffer[0] = 0;
-        Struct_140dcd7e0_v18* constStringNode = (Struct_140dcd7e0_v18*)GASStringManager_CreateConstStringNode(((Struct_140dcd7e0_unkF0*)(*(void**)&environment->StringContext_pContext))->stringManager, "data", 4, 0);
-        ++constStringNode->refCount;
+        GASStringNode* constStringNode = (GASStringNode*)GASStringManager_CreateConstStringNode((char *)environment->StringContext_pContext->StringManager, "data", 4, 0);
+        ++constStringNode->RefCount;
         GASObjectInterface_GetMember((char*)&self->objectInterface, (char*)environment);
-        if (--constStringNode->refCount == 0)
+        if (--constStringNode->RefCount == 0)
             GASStringNode_ReleaseNode((Obj*)constStringNode);
-        Struct_140dcd7e0_v9* dataObject = (Struct_140dcd7e0_v9*)GASValue_ToObject(buffer, (long long*)environment);
+        GASObject* dataObject = (GASObject*)GASValue_ToObject(buffer, (long long*)environment);
         char* writerVtable = *(char**)writer;
         Functor f;
         f.blk = 0;
@@ -82,8 +59,8 @@ extern "C" void sub_140dcd7e0(GASSharedObject* self, GASEnvironment* environment
         f.a2 = (void**)environment;
         f.a3 = (long long*)writer;
         (*(void (**)(void*))(writerVtable + 8))(writer);
-        (*(void (**)(void*, void*, void*, unsigned long long, unsigned long long))(dataObject->objectInterface + 0x40))(
-            &dataObject->objectInterface, &environment->StringContext_pContext, &f, 0, 0);
+        (*(void (**)(void*, void*, void*, unsigned long long, unsigned long long))((char *)dataObject->objectInterfaceVtable + 0x40))(
+            (char **)&dataObject->objectInterfaceVtable, &environment->StringContext_pContext, &f, 0, 0);
         (*(void (**)(void*))(*(char**)writer + 0x38))(writer);
         Struct_140dcd7e0_v10* blk = (Struct_140dcd7e0_v10*)f.blk;
         if (blk) {

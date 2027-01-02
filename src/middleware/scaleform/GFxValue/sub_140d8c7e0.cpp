@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d8c7e0: ctor-like init; sets vtables, child refs, calls vfunc+0x50 when a1[6] is null, swaps a1[6] refcounted ref.
 #include "types/Struct_140d8c7e0.h"
+#include "types/GASEnvironment.h"
 #include "types/GFxValueStorage.h"
 #include "types/GASTextFieldObject.h"
 #include "global_names.h"
@@ -15,14 +16,6 @@ struct Struct_140d8c7e0_a3 {
 static_assert(sizeof(Struct_140d8c7e0_a3) == 0xB0, "Struct_140d8c7e0_a3 layout");
 }
 
-namespace {
-// Struct_140d8c7e0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d8c7e0_v7 {
-    unsigned char _pad_0[0xF0];
-    unsigned char stringContext[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d8c7e0_v7) == 0xF8, "Struct_140d8c7e0_v7 layout");
-}
 extern "C" char DAT_141a2f730[];
 extern "C" char DAT_141a2f778[];
 extern "C" long long GASGlobalContext_GetGC(long long a);  // 140d27aa0
@@ -42,9 +35,9 @@ extern "C" GASTextFieldObject* sub_140d8c7e0(GASTextFieldObject* self, long long
     else
         weakProxy = 0;
     *(long long*)&self->pTextField = weakProxy;
-    Struct_140d8c7e0_v7* environmentOwner = (Struct_140d8c7e0_v7*)(*(long long (**)(char*))(*(char**)object + 0xe0))((char*)object);
+    GASEnvironment* environmentOwner = (GASEnvironment*)(*(long long (**)(char*))(*(char**)object + 0xe0))((char*)object);
     GFxValueStorage* unkA8 = (GFxValueStorage*)object->prototype;
-    char* unkF0 = (char*)&environmentOwner->stringContext;
+    char* unkF0 = (char*)&environmentOwner->StringContext_pContext;
     if (!(*(GFxValueStorage**)&self->pProto)) {
         Struct_140d8c7e0* unk20 = (Struct_140d8c7e0*)self->unk20;
         long long memberNames = *(long long*)unkF0 + 0x280;

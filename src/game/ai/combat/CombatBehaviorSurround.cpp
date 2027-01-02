@@ -1,6 +1,7 @@
 // CombatBehaviorSurround: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorSurround.h
 #include "types/CombatBehaviorSurround.h"
+#include "types/CombatPathT.h"
 #include "types/CombatSearchLocation.h"
 #include "polymorphic_object.h"
 #include "types/CombatPath.h"
@@ -19,14 +20,6 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
 #include "types/CombatInventory.h"
-
-namespace {
-// Struct_1408835e0_newProc: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408835e0_newProc {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1408835e0_rawTail: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -240,7 +233,7 @@ void CombatBehaviorSurround::Enter() {
             long long oldProc = *procSlot;  // src: GUESS (medium)
             if (oldProc != newProc) {
                 if (newProc) {
-                    _InterlockedIncrement((volatile long*)&((Struct_1408835e0_newProc*)newProc)->refCount[0]);
+                    _InterlockedIncrement((volatile long*)&((unsigned char*)&((CombatPathT*)newProc)->_refCount)[0]);
                 }
                 *procSlot = newProc;
                 if (oldProc && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)oldProc)->_refCount, -1) == 1) {

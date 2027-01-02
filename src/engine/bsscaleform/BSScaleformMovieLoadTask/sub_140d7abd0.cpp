@@ -1,17 +1,9 @@
 // name: BSTScatterTable::Insert  // src: GUESS (confidence: medium) (open-addressed hash insert with grow-on-load, chained 0x18-byte nodes, displacement relinking, retur)
 // sub_140d7abd0: hash-table insert (open addressing, 0x18-byte nodes, grow-on-load) returning the new/moved value slot
 #include "types/Struct_140d7abd0.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GStringDH.h"
 #include "skd_ints.h"
-
-namespace {
-// Struct_140d7abd0_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d7abd0_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d7abd0_unk00) == 0x10, "Struct_140d7abd0_unk00 layout");
-}
 
 struct GString;
 
@@ -55,7 +47,7 @@ extern "C" unsigned long long* sub_140d7abd0(GStringDH* table /* src: GUESS (med
     }
     BSTScatterTable_Resize_84290((unsigned long long**)table, (unsigned long long*)ctx, newSize, (unsigned long long*)ctx);
 L6:
-    bucket = ((Struct_140d7abd0_unk00*)table->HeapTypeBits)->sizeMask & hash;
+    bucket = ((GHashSetBase__TableType*)table->HeapTypeBits)->SizeMask & hash;
     ++((unsigned long long*)table->HeapTypeBits)[0];
     tbl = (Struct_140d7abd0*)table->HeapTypeBits;
     {

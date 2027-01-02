@@ -2,26 +2,12 @@
 // sub_140e3be50: release refcounted fields at +0x50/+0x48, destroy +0x18/+0x10 members, then conditionally free/destroy self by flag bits.
 #include "gfx_delete.h"
 #include "types/GVClass_141a3ed10.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140e3be50_uintptr_t: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e3be50_uintptr_t {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140e3be50_uintptr_t_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e3be50_uintptr_t_b {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 // Opaque_140e3be50_ptr10: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e3be50_ptr10;
 // Opaque_140e3be50_ptr18: an object the code only passes on; src: SHAPE (class not known)
@@ -34,9 +20,9 @@ extern "C" void GFxResource_Release_2b2b0(void* a);  // 140e2b2b0
 
 extern "C" GVClass_141a3ed10* sub_140e3be50(GVClass_141a3ed10* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (medium) */) {
     // +0x50 and +0x48 are tagged refcounted pointers (low 2 bits are flags), not in the header
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e3be50_uintptr_t*)(self->unk50 & ~(uintptr_t)3))->refCount[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(self->unk50 & ~(uintptr_t)3))->refCount)[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)self->unk50 & ~(uintptr_t)3));
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e3be50_uintptr_t_b*)(self->unk48 & ~(uintptr_t)3))->refCount[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(self->unk48 & ~(uintptr_t)3))->refCount)[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)self->unk48 & ~(uintptr_t)3));
     Opaque_140e3be50_ptr18* ptr18 = (Opaque_140e3be50_ptr18*)((self->unk18));  // src: GUESS (low)
     if (ptr18)

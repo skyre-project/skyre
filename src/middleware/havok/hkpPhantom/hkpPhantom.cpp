@@ -1,18 +1,10 @@
 // hkpPhantom: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpPhantom.h
 #include "types/hkpPhantom.h"
+#include "types/_nested.h"
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140b6f5c0_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b6f5c0_v2 {
-    long long listeners;                    // 00  src: GUESS (medium)
-    int listenerCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140b6f5c0_v2) == 0x10, "Struct_140b6f5c0_v2 layout");
-}
 struct ArrData;
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
@@ -21,12 +13,12 @@ extern "C" void hkpPhantom_CleanupPhantomListeners(void*);  // 140b6ff00
 // sub_140b6f5c0  name: hkpPhantom::addPhantomListener  // src: HAVOK_SDK (matching code (stage callgraph, score 0.929))
 long long hkpPhantom::addPhantomListener(long long listener /* src: GUESS (high) */) {
     SKD_FN(140b6f5c0);
-    Struct_140b6f5c0_v2* phantomListeners = (Struct_140b6f5c0_v2*)&this->phantomListeners;
+    clib::hkArray* phantomListeners = (clib::hkArray*)&this->phantomListeners;
     if ((unsigned)this->phantomListeners.size == ((unsigned)this->phantomListeners.capacityAndFlags & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)phantomListeners, 8);
-    long long result = phantomListeners->listeners;
-    ((long long*)phantomListeners->listeners)[(long long)phantomListeners->listenerCount] = listener;
-    (phantomListeners->listenerCount)++;
+    long long result = (long long)phantomListeners->data;
+    ((long long*)phantomListeners->data)[(long long)phantomListeners->size] = listener;
+    (phantomListeners->size)++;
     return result;
 }
 

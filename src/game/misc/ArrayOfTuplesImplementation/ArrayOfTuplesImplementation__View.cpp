@@ -21,15 +21,6 @@ struct Struct_140c5e480_tlsData {
 static_assert(sizeof(Struct_140c5e480_tlsData) == 0x60, "Struct_140c5e480_tlsData layout");
 }
 
-namespace {
-// Struct_140c63bc0_count: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c63bc0_count {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-};
-static_assert(sizeof(Struct_140c63bc0_count) == 0x18, "Struct_140c63bc0_count layout");
-}
-
 extern "C" char DAT_141a173a0[];
 extern "C" char DAT_141a17b68[];
 // sub_140c5e480  name: ArrayOfTuplesImplementation::View::`scalar deleting destructor'  // src: FO4_PDB (ArrayOfTuplesImplementation::View::`scalar deleting destructor', vtinherit sim 0.88)
@@ -91,7 +82,7 @@ void* ArrayOfTuplesImplementation__View::CreateView() {
     SKD_FN(140c63bc0);
     ArrayOfTuplesImplementation* self /* src: GUESS (medium) */ = (ArrayOfTuplesImplementation*)this;
     hkDataArrayImpl* source = self->impl;  // src: GUESS (low) (object whose vfunc 8 is queried)
-    Struct_140c63bc0_count* count = (Struct_140c63bc0_count*)(*(void* (**)(void*))(*(char**)source + 0x40))(source);  // src: GUESS (low) (result of vfunc 8)
+    ArrayOfTuplesImplementation* count = (ArrayOfTuplesImplementation*)(*(void* (**)(void*))(*(char**)source + 0x40))(source);  // src: GUESS (low) (result of vfunc 8)
     // per-thread data block, looked up via the TLS slot index in (*(unsigned int*)&DAT_14325a844)
     hkMemoryRouter* tlsData = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));  // src: GUESS (medium) (per-thread data block)
     hkMemoryAllocator* allocator = tlsData->heap;  // src: GUESS (medium) (allocator at TLS +0x58)
@@ -100,7 +91,7 @@ void* ArrayOfTuplesImplementation__View::CreateView() {
     int kind = self->tupleCount;  // src: GUESS (low) (copied into View +0x18)
     *(unsigned long long*)&view->memSize = 0xFFFF;
     *(void**)view = ArrayOfTuplesImplementation_View_vftable;
-    view->owner = (ArrayOfTuplesImplementation*)count;
+    view->owner = count;
     view->baseIndex = kind;
     return view;  // src: GUESS (low)
 }

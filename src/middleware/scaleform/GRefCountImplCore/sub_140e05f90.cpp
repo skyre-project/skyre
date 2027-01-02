@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e05f90: parses a GFx record from a2 into a1 (fields +0x8, +0x18, +0x1c, +0x10, +0xc).
 #include "types/GFxLineStyle.h"
+#include "types/GFxGradientData.h"
+#include "types/GFxMovieDataDef__LoadTaskData.h"
 #include "types/GFxLoadProcess.h"
 
 namespace {
@@ -13,25 +15,6 @@ struct Struct_140e05f90_arr {
 static_assert(sizeof(Struct_140e05f90_arr) == 0x8, "Struct_140e05f90_arr layout");
 }
 
-namespace {
-// Struct_140e05f90_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e05f90_v8 {
-    unsigned char _pad_0[0x38];
-    void* heap;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e05f90_v8) == 0x40, "Struct_140e05f90_v8 layout");
-}
-
-namespace {
-// Struct_140e05f90_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e05f90_p {
-    unsigned char _pad_0[0x12];
-    unsigned short recordCount;  // 12  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    void* records;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e05f90_p) == 0x20, "Struct_140e05f90_p layout");
-}
 struct RefObj;
 
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
@@ -69,10 +52,10 @@ extern "C" void sub_140e05f90(GFxLineStyle* self, GFxLoadProcess* object /* src:
         stackObj.v15 = 0;
         stackObj.v16 = nullptr;
         GFxMatrix2D_SetIdentity(stackObj.sub);
-        Struct_140e05f90_v8* unk38 = (Struct_140e05f90_v8*)object->pLoadData;
+        GFxMovieDataDef__LoadTaskData* unk38 = object->pLoadData;
         stackObj.flags = 0x200;
         stackObj.ref = nullptr;
-        void* heap = unk38->heap;
+        void* heap = unk38->pHeap;
         TempObj* unk10 = (*(TempObj * (**)(void*, unsigned long long, unsigned long long))(*(char**)heap + 0x50))(heap, 0x38, 0);
         if (unk10) {
             unk10->v15 = 0;
@@ -93,9 +76,9 @@ extern "C" void sub_140e05f90(GFxLineStyle* self, GFxLoadProcess* object /* src:
         if (kind == 0) {
             *(unsigned int*)&self->Color = (unsigned int)(unsigned long long)fillStyle->ref;
         } else if ((kind & 0x10) != 0) {
-            Struct_140e05f90_p* p = (Struct_140e05f90_p*)fillStyle->ref;
-            if (p && p->recordCount > 0) {
-                Struct_140e05f90_arr* arr = (Struct_140e05f90_arr*)p->records;
+            GFxGradientData* p = (GFxGradientData*)fillStyle->ref;
+            if (p && p->RecordCount > 0) {
+                Struct_140e05f90_arr* arr = (Struct_140e05f90_arr*)p->pRecords;
                 *(unsigned int*)&self->Color = arr->color;
             }
         }

@@ -1,6 +1,8 @@
 // name: hkbClipGenerator::sampleAnimationTracks  // src: GUESS (confidence: medium) (samples the binding's animation at the control's local time and writes the tracks to the output; hkbClipGenerator::Generate calls it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/hkaSkeleton.h"
+#include "types/_hk.h"
+#include "types/hkaSkeletonMapper.h"
 #include "types/hkaDefaultAnimationControlMapperData.h"
 #include "types/hkaDefaultAnimationControl.h"
 #include "types/hkaAnimationBinding.h"
@@ -51,15 +53,6 @@ struct Struct_140aeab00_v77 {
 static_assert(sizeof(Struct_140aeab00_v77) == 0x40, "Struct_140aeab00_v77 layout");
 }
 
-namespace {
-// Struct_140aeab00_v94: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140aeab00_v94 {
-    unsigned char _pad_0[0x18];
-    char* skeleton;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140aeab00_v94) == 0x20, "Struct_140aeab00_v94 layout");
-}
-
 extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_1419ba4b0[];
 extern "C" char DAT_1419ba510[];
@@ -108,11 +101,10 @@ inline void lifoFree(char* p, int rounded) {
 }
 
 // Sample the character's animation (blend of up to N sampled poses), normalise rotations, then post-process.
-struct Opaque_140aeab00_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140aeab00_a5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140aeab00_a8;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140aeab00(hkbClipGenerator* self, char** ctxRef /* src: GUESS (medium) */, Opaque_140aeab00_a3* pose /* src: GUESS (medium) */, unsigned numBones /* src: GUESS (medium) */, Opaque_140aeab00_a5* slots /* src: GUESS (medium) */, int numSlots /* src: GUESS (medium) */, void* a7, Opaque_140aeab00_a8* filled /* src: GUESS (medium) */) {
+extern "C" void sub_140aeab00(hkbClipGenerator* self, char** ctxRef /* src: GUESS (medium) */, clib::hkQsTransformf* pose /* src: GUESS (medium) */, unsigned numBones /* src: GUESS (medium) */, Opaque_140aeab00_a5* slots /* src: GUESS (medium) */, int numSlots /* src: GUESS (medium) */, void* a7, Opaque_140aeab00_a8* filled /* src: GUESS (medium) */) {
     hkaAnimationBinding* animationBinding = (hkaAnimationBinding*)*(char**)&self->animationControl->binding;
     hkaAnimationBinding* object = animationBinding;
     hkaAnimation* animation;
@@ -256,9 +248,9 @@ extern "C" void sub_140aeab00(hkbClipGenerator* self, char** ctxRef /* src: GUES
     int poseAllocated = 0;
     if (mapperData) {
         numberOfTransformTracks = mapperData->dstTrackToBoneIndices.size;
-        Struct_140aeab00_v94* v94 = (Struct_140aeab00_v94*)*(char**)&mapperData->mapper;
+        hkaSkeletonMapper* v94 = mapperData->mapper;
         mappedPose = lifoAlloc(0x30 * numberOfTransformTracks, poseAllocated);
-        hkaSkeleton* unk18 = (hkaSkeleton*)v94->skeleton;
+        hkaSkeleton* unk18 = (hkaSkeleton*)v94->mapping.skeletonB;
         for (int j = 0; j < numberOfTransformTracks; ++j) {
             const __m128* s = (const __m128*)&((Struct_140aeab00_data_el*)(*(char**)((char*)unk18 + offsetof(hkaSkeleton, referencePose.data))))[((short*)(*(char**)((char*)mapperData + offsetof(hkaDefaultAnimationControlMapperData, dstTrackToBoneIndices.data))))[j]];
             __m128* d = (__m128*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)mappedPose)[j];

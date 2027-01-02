@@ -2,6 +2,8 @@
 // Layout: types/BipedAnim.h
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/BSFadeNode.h"
+#include "types/TESForm.h"
 #include "types/BipedAnim.h"
 #include "types/TESObjectREFR.h"
 #include <windows.h>
@@ -40,15 +42,6 @@ struct Struct_14021c5f0_biped_el {
     unsigned char _pad_0[0x38];
     unsigned char modelHandle[0x40];          // 38  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_14021b950_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14021b950_owner {
-    unsigned char _pad_0[0x1A];
-    char formType;                         // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14021b950_owner) == 0x1B, "Struct_14021b950_owner layout");
 }
 
 // Opaque_140217c10_owner__p: an object the code only passes on; src: SHAPE (class not known)
@@ -91,8 +84,6 @@ struct Struct_14021c5f0_h {
     Struct_14021c5f0_o* unk28;                        // 28
 };
 }
-// Opaque_14021c5f0_geom: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14021c5f0_geom;
 namespace {
 // Struct_14021c5f0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021c5f0_o {
@@ -211,14 +202,6 @@ struct Mat3 {
 struct BipedAnim;
 extern "C" void BipedAnim_RemovePart_18000(BipedAnim* self, void* partData, char clear, int param_4);  // 140218000
 struct QueuedCharacter;
-namespace {
-// Struct_14021bd50_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14021bd50_obj {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;                // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14021bd50_obj) == 0x1B, "Struct_14021bd50_obj layout");
-}
 extern "C" long long DAT_14219e5e8;
 extern "C" void ModelLoader_GetOrCreateCollection(void*, void*, void*, unsigned int, QueuedCharacter*, int);  // 140195980
 
@@ -299,7 +282,7 @@ long long* BipedAnim::GetShieldObject() {
     int slotIndex = TESObjectREFR_GetRaceShieldBipedObject(handle.p);  // src: GUESS (medium) index into the slot array, -1 if none
     if (slotIndex != -1) {
       slot = (long long*)&((Struct_14021b950_objects_el*)(&this->objects[0]))[(long long)slotIndex];
-      Struct_14021b950_owner* owner = (Struct_14021b950_owner*)*slot;  // src: GUESS (medium) owner of the slot
+      TESForm* owner = (TESForm*)*slot;  // src: GUESS (medium) owner of the slot
       if (owner == 0 || owner->formType != 0x1a) goto skip;
     }
   }
@@ -366,7 +349,7 @@ NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* self, int slot /* src: GUESS
     if (ptrB.p) NiObjectNET_AddExtraData_eac90(clone, BSBehaviorGraphExtraData_TagS, ptrB.p);
     if (ptrC.p) NiObjectNET_AddExtraData_eac90(clone, BSXFlags_TagS, ptrC.p);
     if (clone) {
-      Opaque_14021c5f0_geom* geom = (Opaque_14021c5f0_geom*)CallSlot<void*>(&NiObject_vtbl::AsFadeNode, clone);  // src: GUESS (medium)
+      BSFadeNode* geom = (BSFadeNode*)CallSlot<void*>(&NiObject_vtbl::AsFadeNode, clone);  // src: GUESS (medium)
       if (geom) BSFadeNode_SetLODMultType(geom, 7);
       clone->local.translate.x = NiPoint3_ZERO[0];
       clone->local.translate.y = NiPoint3_ZERO[1];
@@ -402,7 +385,7 @@ void BipedAnim::QueueHelmetLoad(unsigned priority /* src: GUESS (low) */, Queued
   long long handle = *(long long*)(self + 0x78 * (long long)index + 0x20);  // src: GUESS (medium)
   if (!handle)
     return;
-  Struct_14021bd50_obj* obj = (Struct_14021bd50_obj*)*(long long*)(self + 0x78 * (long long)index + 0x10);  // src: GUESS (medium)
+  TESForm* obj = (TESForm*)*(long long*)(self + 0x78 * (long long)index + 0x10);  // src: GUESS (medium)
   if (!obj)
     return;
   // object type byte at +0x1a must be 0x1a and the handle must be valid

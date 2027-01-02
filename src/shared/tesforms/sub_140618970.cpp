@@ -6,6 +6,7 @@
 // Alloc tag 0x5B for the whole function. Returns 1 when the game was loaded.
 #include "mem_context.h"
 #include "types/BGSSaveLoadChangesMap.h"
+#include "types/BGSUnloadedFormBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/TESFaction.h"
 #include "types/TESForm.h"
@@ -43,8 +44,6 @@ static_assert(sizeof(Struct_140618970_rec) == 0x28, "Struct_140618970_rec layout
 // Opaque_140618970_a5: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140618970_a5;
 
-// Opaque_140618970_data: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140618970_data;
 extern "C" char vtbl_1417f63c0[];
 extern "C" void* vtbl_1417e16e8[];
 extern "C" void* vtbl_1417e1408[];
@@ -384,7 +383,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
                     }
                 }
             } else {
-                Opaque_140618970_data* data = nullptr;
+                BGSUnloadedFormBuffer* data = nullptr;
                 BGSUnloadedFormBuffer_Load((void**)&data, saveFile);
                 struct {
                     unsigned flags;

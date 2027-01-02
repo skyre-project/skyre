@@ -1,6 +1,7 @@
 // BGSStoryManagerQuestNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSStoryManagerQuestNode.h
 #include "types/BGSStoryManagerTreeVisitor.h"
+#include "types/BSTScatterTableEntry_64.h"
 #include "types/_nested.h"
 #include "types/BGSSaveFormBuffer.h"
 #include "types/TESQuest.h"

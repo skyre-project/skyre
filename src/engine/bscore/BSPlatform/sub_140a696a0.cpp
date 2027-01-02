@@ -47,17 +47,6 @@ static_assert(sizeof(Struct_140a696a0_found) == 0xB0, "Struct_140a696a0_found la
 }
 
 namespace {
-// Struct_140a696a0_listPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140a696a0_listPtr {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int entryCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140a696a0_listPtr) == 0x18, "Struct_140a696a0_listPtr layout");
-}
-
-namespace {
 // Struct_140a696a0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a696a0_cur {
     unsigned char _pad_0[0x48];
@@ -191,7 +180,7 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
     }
 
     uint32_t secondIndex = 0;
-    Struct_140a696a0_listPtr* listPtr = (Struct_140a696a0_listPtr*)&self->entries;
+    clib::BSTArray<void>* listPtr = (clib::BSTArray<void>*)&self->entries;
     if (inRecs->size) {
         do {
             Struct_140a696a0_inElem* inElem = (Struct_140a696a0_inElem*)((Struct_140a696a0_data_el*)inRecs->data)[secondIndex].record;
@@ -316,9 +305,9 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
         }
     }
 
-    if (listPtr->entries) {
+    if (listPtr->data) {
         BSTArrayHeapAllocator_Deallocate((void**)listPtr);
-        listPtr->entryCount = 0;
+        listPtr->size = 0;
     }
     BSTArrayBase_CopyAssign(&arrNew, listPtr);
     RefreshActivePlugins((char*)self);

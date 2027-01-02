@@ -1,6 +1,7 @@
 // MovementPlannerAgentWarp: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementPlannerAgentWarp.h
 #include "types/IMovementMessageInterface.h"
+#include "types/CombatNavmeshSearchState.h"
 #include "pathing_avoid_node.h"
 #include "types/IMovementState.h"
 #include "types/_nested.h"
@@ -281,21 +282,6 @@ struct Struct_1407a9150_ref_b {
 static_assert(sizeof(Struct_1407a9150_ref_b) == 0xC, "Struct_1407a9150_ref_b layout");
 }
 extern "C" void* MovementPlannerAgent_dtor(MovementPlannerAgent* p);  // 141226660
-namespace {
-// Struct_1407a9a10_unk70: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407a9a10_unk70 {
-    unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407a9a10_unk70) == 0xC8, "Struct_1407a9a10_unk70 layout");
-}
-namespace {
-// Struct_1407a9a10_targetRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407a9a10_targetRef {
-    void* pathingRequest;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407a9a10_targetRef) == 0x8, "Struct_1407a9a10_targetRef layout");
-}
 namespace {
 struct Rec {
     char data[0x38];
@@ -809,7 +795,7 @@ __forceinline void SetFlag(BSPathingRequest* request, unsigned int flag, bool is
 }
 
 __forceinline float MovementSize(Character* actor, void* ActorState_vtbl::* slot) {
-    char* const state = (char*)&static_cast<ActorState&>(*(Character*)actor);  // the ActorState in the actor
+    char* const state = (char*)&static_cast<ActorState&>(*actor);  // the ActorState in the actor
     return ((float (*)(void*))((*(ActorState_vtbl**)state)->*slot))(state);
 }
 
@@ -968,7 +954,7 @@ void* MovementPlannerAgentWarp::Destruct_1407a9150() {
 void MovementPlannerAgentWarp::OnPathFailed_1407a9a10(void* targetRef__p, volatile long** navHandle /* src: GUESS (medium) */) {
     SKD_FN(1407a9a10);
     const WholeObject<MovementPlannerAgentWarp, 0x20> self(this);  // called through the IMovementSetWarp part at 20
-    Struct_1407a9a10_targetRef* targetRef /* src: GUESS (medium) */ = (Struct_1407a9a10_targetRef*)targetRef__p;
+    CombatNavmeshSearchState* targetRef /* src: GUESS (medium) */ = (CombatNavmeshSearchState*)targetRef__p;
     SpinLockGuard guard((volatile unsigned long*)&self->lock);  // spinlock lives at +0x98
 
     if (self->actor && bWarpOnConsecutiveFailures_Pathfinding) {
@@ -997,7 +983,7 @@ void MovementPlannerAgentWarp::OnPathFailed_1407a9a10(void* targetRef__p, volati
         }
 
         Rec rec;  // src: GUESS (medium) (scratch record filled by owner vfunc)
-        ActorState* ownerIface = (ActorState*)((Struct_1407a9a10_unk70*)self->actor)->unkC0;  // src: GUESS (medium) [retyped ownerIface -> ActorState: GUESS (confidence: medium), read off the code]
+        ActorState* ownerIface = &static_cast<ActorState&>(*(self->actor));  // src: GUESS (medium) [retyped ownerIface -> ActorState: GUESS (confidence: medium), read off the code]
         ((void (*)(char*, Rec*))(*(const IMovementState_vtbl**)ownerIface)->DoGetPathingLocation)((char*)ownerIface, &rec);
 
         if (self->pathFailureCount > 0) {

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BSTMessageQueue.h"
+#include "tls_block.h"
 #include "polymorphic_object.h"
 #include "types/UIMessageQueue.h"
 #include "types/IUIMessageData.h"
@@ -88,14 +89,6 @@ extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
 // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
-namespace {
-// Struct_140935cc0_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140935cc0_blk {
-    unsigned char _pad_0[0x768];
-    int memContext;  // 768  // src: LE_MAP (etMemContextS)
-};
-static_assert(sizeof(Struct_140935cc0_blk) == 0x76C, "Struct_140935cc0_blk layout");
-}
 // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 namespace {
 struct TagScope_140935cc0 {
@@ -350,7 +343,7 @@ HUDData* UIMessageQueue::CreateAndAddMessage() {
 HUDData* UIMessageQueue::CreateAndQueueMessage_140935cc0() {
     SKD_FN(140935cc0);
     char** tlsArr = (char**)__readgsqword(0x58);  // src: GUESS (medium) TLS block table
-    Struct_140935cc0_blk* blk = (Struct_140935cc0_blk*)tlsArr[g_tls_index];  // src: GUESS (medium) per-thread block
+    ModuleTlsBlock* blk = (ModuleTlsBlock*)tlsArr[g_tls_index];  // src: GUESS (medium) per-thread block
     TagScope_140935cc0 g((int*)&blk->memContext, 0x46);
     HUDData* hud = g_pUIMessageQueue->CreateUIMessageData((void**)(&g_pInterfaceStrings->hudData));  // src: GUESS (medium) lookup result
     if (hud) {

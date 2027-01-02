@@ -2,6 +2,7 @@
 // sub_14038a770: updates controller entry flags across child nodes matching a target index
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/NiNode.h"
 
 namespace {
 // Struct_14038a770_resNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -10,18 +11,6 @@ struct Struct_14038a770_resNode {
     void* controller;  // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14038a770_resNode) == 0x138, "Struct_14038a770_resNode layout");
-}
-
-namespace {
-// Struct_14038a770_rootNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14038a770_rootNode {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14038a770_rootNode) == 0x128, "Struct_14038a770_rootNode layout");
 }
 
 extern "C" char DAT_14331d760[];
@@ -81,11 +70,11 @@ __forceinline Controller* CastController(void* obj) {
 }  // namespace
 
 extern "C" void sub_14038a770(int slot /* src: GUESS (medium) */, void* owner /* src: GUESS (low) */) {
-    Struct_14038a770_rootNode* rootNode = (Struct_14038a770_rootNode*)(*(char* (**)(void*))(*(char**)owner + 0x18))(owner);  // src: GUESS (medium)
+    NiNode* rootNode = (NiNode*)(*(char* (**)(void*))(*(char**)owner + 0x18))(owner);  // src: GUESS (medium)
     uint32_t childIdx = 0;  // src: GUESS (high)
     if (rootNode) {
-        while (childIdx < rootNode->childCount) {
-            void* child = ((void**)rootNode->children)[childIdx];  // src: GUESS (medium)
+        while (childIdx < rootNode->children.freeIdx) {
+            void* child = ((void**)rootNode->children.data)[childIdx];  // src: GUESS (medium)
             void* target = child ? child : owner;  // src: GUESS (medium)
             Struct_14038a770_resNode* resNode = (Struct_14038a770_resNode*)(*(char* (**)(void*))(*(char**)target + 0x38))(target);  // src: GUESS (medium)
             ++childIdx;

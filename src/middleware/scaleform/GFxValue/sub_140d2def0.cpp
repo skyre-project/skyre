@@ -31,15 +31,6 @@ static_assert(sizeof(Struct_140d2def0_v18) == 0x14, "Struct_140d2def0_v18 layout
 }
 
 namespace {
-// Struct_140d2def0_v33: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d2def0_v33 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d2def0_v33) == 0x14, "Struct_140d2def0_v33 layout");
-}
-
-namespace {
 // Struct_140d2def0_v19: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2def0_v19 {
     void* factory;                        // 00  src: GUESS (medium)
@@ -96,7 +87,7 @@ inline void release(long long p) {
 
 extern "C" GASFunctionObject* sub_140d2def0(GASGlobalContext* self, GASString* functionName) {
     GASStringNode* node = functionName->pNode;
-    Struct_140d2def0_v33* className = (Struct_140d2def0_v33*)node;
+    GASStringNode* className = node;
     int refCount = node->RefCount;
     node->RefCount = refCount + 1;
     Struct_140d2def0_v19* hashSetBase = (Struct_140d2def0_v19*)GHashSetBase_GHashNode_GASString_GASClassRegistration_Get((char*)&self->BuiltinClassesRegistry, (long long*)&className);
@@ -132,8 +123,8 @@ extern "C" GASFunctionObject* sub_140d2def0(GASGlobalContext* self, GASString* f
     if ((tmp.flags & 1) == 0)
         release(tmp.sec);
 
-    className = (Struct_140d2def0_v33*)functionName->pNode;
-    ++className->refCount;
+    className = functionName->pNode;
+    ++className->RefCount;
     Struct_140d2def0_v19* builtinClassRegistrar = (Struct_140d2def0_v19*)GASGlobalContext_GetBuiltinClassRegistrar((char*)self, (long long*)&className);
     Struct_140d2def0_v18* reference = (Struct_140d2def0_v18*)val.ref;
     if (reference) {

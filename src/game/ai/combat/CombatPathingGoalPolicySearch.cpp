@@ -2,6 +2,8 @@
 // Layout: types/CombatPathingGoalPolicySearch.h
 #include "static_name_hash.h"
 #include "types/CombatPathingGoalPolicySearch.h"
+#include "types/BSHandleRefObject.h"
+#include "types/Actor.h"
 #include "types/BSPathingLOSMap.h"
 #include "types/NiRefObject.h"
 #include "types/NavMeshSearchLOSContext.h"
@@ -21,22 +23,6 @@
 
 namespace {
 struct Struct_1408c98c0_owned;
-}
-namespace {
-// Struct_1408c98c0_resolved: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c98c0_resolved {
-    unsigned char _pad_0[0x160];
-    Struct_1408c98c0_owned* combatController;  // 160  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c98c0_resolved) == 0x168, "Struct_1408c98c0_resolved layout");
-}
-namespace {
-// Struct_1408c98c0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c98c0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408c98c0_unk20) == 0x10, "Struct_1408c98c0_unk20 layout");
 }
 namespace {
 // Struct_1408c98c0_created: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -60,17 +46,6 @@ struct Struct_1408c98c0_owned {
     Struct_1408c98c0_owned_unk00* combatGroup;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c98c0_owned) == 0x8, "Struct_1408c98c0_owned layout");
-}
-namespace {
-// Struct_1408c98c0_cached: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408c98c0_cached {
-    unsigned char _pad_0[0x20];
-    Struct_1408c98c0_unk20* handleRefObject;      // 20  src: GUESS (low)
-    long refCount;                         // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x134];
-    void* combatController;  // 160  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c98c0_cached) == 0x168, "Struct_1408c98c0_cached layout");
 }
 namespace {
 // Struct_1408c98c0_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -116,25 +91,25 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 long long CombatPathingGoalPolicySearch::Setup(CombatNavmeshSearchT* ctx /* src: GUESS (low) */) {
     SKD_FN(1408c98c0);
     void* created = 0;  // src: GUESS (medium) result of sub_141202bd0
-    Struct_1408c98c0_cached* cached = 0;  // src: GUESS (medium) resolved object at self+0x8 owner
+    Actor* cached = 0;  // src: GUESS (medium) resolved object at self+0x8 owner
     Struct_1408c98c0_owned* owned = 0;  // src: GUESS (low) cached sub-object from handle lookup
     BSPathingLOSMap* allocated = 0;  // src: GUESS (medium) raw allocation from MemoryManager
     NavMeshSearchLOSContext* prevCached = 0;  // src: GUESS (medium) previous value of self+0x38
     long long ret = 0;  // src: GUESS (medium) return value
     if (this->losGridMap) goto L10;
     {
-        Struct_1408c98c0_resolved* resolved = 0;  // src: GUESS (medium) out-param of sub_14018ff80
+        Actor* resolved = 0;  // src: GUESS (medium) out-param of sub_14018ff80
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned int*)this, (char**)&resolved);
-        cached = (Struct_1408c98c0_cached*)resolved;
+        cached = resolved;
         if (resolved) {
-            owned = resolved->combatController;
+            owned = (Struct_1408c98c0_owned *)resolved->combatController;
             if (owned) {
                 if (owned->combatGroup) BSTSmartPointer_CombatSearchVolume_assign((char*)&this->losGridMap, (char*)&owned->combatGroup->unkE0);
             }
         }
         // release the temporary reference taken by the handle lookup
-        if (cached && ((_InterlockedExchangeAdd(&cached->refCount, -1) - 1) & 0x3FF) == 0)
-            ((NiRefObject*)&cached->handleRefObject)->DeleteThis();
+        if (cached && ((_InterlockedExchangeAdd((long*)&cached->_refCount, -1) - 1) & 0x3FF) == 0)
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*cached))->DeleteThis();
         ret = (long long)this->losGridMap;
         if (!ret) {
             ctx->state = 2;

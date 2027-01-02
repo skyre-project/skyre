@@ -3,6 +3,10 @@
 // with a closest-point collector, reports the hit to a5 / a4, and re-casts along the sweep when the first
 // hit is already penetrating.
 #include "types/hkpCdPointCollector.h"
+#include "types/hkpShape.h"
+#include "types/hkpLinearCastCollisionInput.h"
+#include "types/hkpCollisionAgentConfig.h"
+#include "types/hkpCdBody.h"
 #include <intrin.h>
 #include <stdint.h>
 
@@ -32,25 +36,9 @@ struct Struct_140cc2120_q {
 }
 
 namespace {
-// Struct_140cc2120_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140cc2120_a2 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140cc2120_tbl_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cc2120_tbl_el {
     unsigned char linearCastFunc[0x28];  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140cc2120_unk78: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140cc2120_unk78 {
-    unsigned char _pad_0[0x4];
-    int maxIterations;  // 04  src: GUESS (medium)
 };
 }
 
@@ -62,24 +50,6 @@ struct Struct_140cc2120_c2 {
     unsigned char _pad_C[0x20];
     int distance;  // 2C  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_140cc2120_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cc2120_a3 {
-    unsigned char _pad_0[0x10];
-    float tolerance;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0xC];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char castPath[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    float minApproach;                        // 70  src: GUESS (low)
-    float extraTolerance;                        // 74  src: GUESS (low)
-    void* limit;                        // 78  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140cc2120_a3) == 0x80, "Struct_140cc2120_a3 layout");
 }
 
 namespace {
@@ -107,16 +77,6 @@ struct Struct_140cc2120_a1_unk10 {
     unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140cc2120_a1_unk10) == 0x38, "Struct_140cc2120_a1_unk10 layout");
-}
-
-namespace {
-// Struct_140cc2120_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cc2120_a1 {
-    Struct_140cc2120_a1_unk00* shape;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    Struct_140cc2120_a1_unk10* motion;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cc2120_a1) == 0x18, "Struct_140cc2120_a1 layout");
 }
 
 extern "C" char vtbl_1419568f0[];
@@ -166,7 +126,7 @@ inline void fire(void* sink, Event* e) { (*(Sink*)(*(char**)sink + 8))(sink, e);
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void sub_140cc2120(Struct_140cc2120_a1* cdBodyA /* src: GUESS (low) */, char* shapeKey /* src: GUESS (low) */, Struct_140cc2120_a3* castQuery /* src: GUESS (low) */, hkpCdPointCollector* pointSink /* src: GUESS (low) */, char* eventSink /* src: GUESS (low) */) {
+extern "C" void sub_140cc2120(hkpCdBody* cdBodyA /* src: GUESS (low) */, char* shapeKey /* src: GUESS (low) */, hkpLinearCastCollisionInput* castQuery /* src: GUESS (low) */, hkpCdPointCollector* pointSink /* src: GUESS (low) */, char* eventSink /* src: GUESS (low) */) {
     alignas(16) __m128 q[6];  // query block (rbp+0)
     alignas(16) Collector c1;  // rbp+0xa0
     alignas(16) char movedMotion[0xb0];  // rbp+0x100
@@ -175,16 +135,16 @@ extern "C" void sub_140cc2120(Struct_140cc2120_a1* cdBodyA /* src: GUESS (low) *
     Event ev;
     q[0] = *(__m128*)castQuery;
     q[1] = *(__m128*)&castQuery->tolerance;
-    q[2] = *(__m128*)castQuery->unk20;
-    q[3] = *(__m128*)castQuery->unk30;
-    q[4] = *(__m128*)castQuery->unk40;
-    q[5] = *(__m128*)castQuery->unk50;
-    *(float*)&q[1] = *(float*)&q[1] + castQuery->extraTolerance;
+    q[2] = *(__m128*)&castQuery->convexListFilter;
+    q[3] = *(__m128*)&castQuery->aabb32Info;
+    q[4] = *(__m128*)&castQuery->aabb32Info.bitOffsetHigh;
+    q[5] = *(__m128*)&castQuery->aabb32Info.bitScale;
+    *(float*)&q[1] = *(float*)&q[1] + castQuery->cachedPathLength;
     initColl(&c1);
     ((Struct_140cc2120_q*)(&q[0]))->unk0C = 1;
     char* tbl = *(char**)castQuery;
-    int ia = cdBodyA->shape->unk18;
-    int ib = ((Struct_140cc2120_a2*)(*(char**)shapeKey))->shapeType;
+    int ia = ((Struct_140cc2120_a1_unk00 *)cdBodyA->shape)->unk18;
+    int ib = ((hkpShape*)(*(char**)shapeKey))->type;
     unsigned char kind = *(unsigned char*)(tbl + (int64_t)ia * 32 + ib + 0x2b0);
     CastFn fn = *(CastFn*)&((Struct_140cc2120_tbl_el*)((Struct_140cc2120_tbl_h*)tbl)->castFunctions)[(uint64_t)kind].linearCastFunc[0];
     fn(cdBodyA, shapeKey, q, &c1);
@@ -200,11 +160,11 @@ extern "C" void sub_140cc2120(Struct_140cc2120_a1* cdBodyA /* src: GUESS (low) *
         ev.c = contactNormal;
         fire(eventSink, &ev);
     }
-    float dot = sum3(_mm_mul_ps(c1.normal, *(__m128*)castQuery->castPath));
+    float dot = sum3(_mm_mul_ps(c1.normal, *(__m128*)&castQuery->path));
     float sepDepth = w + dot;
     if (!(sepDepth <= 0.0f)) return;
-    if (!(dot + castQuery->minApproach < 0.0f)) return;
-    float* limit = (float*)castQuery->limit;
+    if (!(dot + castQuery->maxExtraPenetration < 0.0f)) return;
+    float* limit = (float*)castQuery->config;
     if (!(w > *limit)) {
         if (w <= 0.0f || !(w > (w - sepDepth) * pointSink->earlyOutDistance)) {
             contactNormal = _mm_castsi128_ps(_mm_insert_epi32(_mm_castps_si128(contactNormal), 0, 3));
@@ -224,13 +184,13 @@ extern "C" void sub_140cc2120(Struct_140cc2120_a1* cdBodyA /* src: GUESS (low) *
     wrap.owner = cdBodyA;
     wrap.base = (char*)cdBodyA->shape;
     wrap.idx = 0xffffffff;
-    int edi = ((Struct_140cc2120_unk78*)castQuery->limit)->maxIterations - 1;
+    int edi = castQuery->config->iterativeLinearCastMaxIterations - 1;
     float tcur = t;
     if (edi >= 0) {
         for (;;) {
             c2.hit = 0;
             __m128 base = *(__m128*)((Struct_140cc2120_unk10*)cdBodyA->motion)->translation;
-            *(__m128*)((Struct_140cc2120_unk10*)movedMotion)->translation = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(tcur), *(__m128*)castQuery->castPath), base);
+            *(__m128*)((Struct_140cc2120_unk10*)movedMotion)->translation = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(tcur), *(__m128*)&castQuery->path), base);
             ((Struct_140cc2120_c2*)(&c2))->distance = 0x7f7fffee;
             ((Struct_140cc2120_c2*)(&c2))->earlyOutDistance = 0x7f7fffee;
             fn(&wrap, shapeKey, q, &c2);
@@ -239,12 +199,12 @@ extern "C" void sub_140cc2120(Struct_140cc2120_a1* cdBodyA /* src: GUESS (low) *
             __m128 nrm = c2.normal;
             contactNormal = nrm;
             contactNormal.m128_f32[3] = tcur;
-            float d = sum3(_mm_mul_ps(nrm, *(__m128*)castQuery->castPath));
+            float d = sum3(_mm_mul_ps(nrm, *(__m128*)&castQuery->path));
             if (!(d < 0.0f)) return;
             float ndv = -d;
             float w2 = *(float*)&((Struct_140cc2120_c2*)(&c2))->distance;
             if ((ndv * tcur) + w2 > ndv) return;
-            if (w2 > *(float*)castQuery->limit) {
+            if (w2 > *(float*)castQuery->config) {
                 tcur = tcur + w2 / ndv;
                 if (tcur > pointSink->earlyOutDistance) return;
                 if (--edi >= 0) continue;

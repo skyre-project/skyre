@@ -2,19 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // hkpContinuousSimulation-style ctor: base init, field defaults, TLS-allocated 0x18 object, conditional array reserve.
 #include "types/hkMemoryAllocator.h"
+#include "types/hkReferencedObject.h"
 #include "types/hkpWorld.h"
 #include <windows.h>
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1410d4140_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d4140_v5 {
-    unsigned char _pad_0[0x8];
-    unsigned short memSize;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d4140_v5) == 0xA, "Struct_1410d4140_v5 layout");
-}
 
 namespace {
 // Struct_1410d4140_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -58,8 +50,8 @@ extern "C" char* sub_1410d4140(Struct_1410d4140_a1* self, hkpWorld* world) {
     self->unk20 = 1;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* o = tls->heap;
-    Struct_1410d4140_v5* memory = (Struct_1410d4140_v5*)o->blockAlloc(0x18u);
-    memory->memSize = 0x18;
+    hkReferencedObject* memory = (hkReferencedObject*)o->blockAlloc(0x18u);
+    memory->memSizeAndFlags = 0x18;
     self->toiResourceManager = hkpDefaultToiResourceMgr_ctor((char*)memory);
     self->unk68 = 0;
     int sizeOfToiEventQueue = world->sizeOfToiEventQueue;

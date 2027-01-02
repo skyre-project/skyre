@@ -2,18 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dd8b90: vtable-gated check of the "tabEnabled" setting via the object at +0xa8; returns bool-like char.
 #include "types/GASEnvironment.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASStringNode.h"
 #include "types/GFxValueStorage.h"
 #include "types/GFxButtonCharacter.h"
 #include <stddef.h>
-
-namespace {
-// Struct_140dd8b90_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dd8b90_unkF0 {
-    unsigned char _pad_0[0x4F8];
-    char* stringManager;  // 4F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dd8b90_unkF0) == 0x500, "Struct_140dd8b90_unkF0 layout");
-}
 
 namespace {
 // Struct_140dd8b90_objectPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -22,25 +15,6 @@ struct Struct_140dd8b90_objectPtr {
     unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140dd8b90_objectPtr) == 0x60, "Struct_140dd8b90_objectPtr layout");
-}
-
-namespace {
-// Struct_140dd8b90_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd8b90_v12 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dd8b90_v12) == 0x14, "Struct_140dd8b90_v12 layout");
-}
-
-namespace {
-// Struct_140dd8b90_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd8b90_v7 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140dd8b90_v7) == 0x18, "Struct_140dd8b90_v7 layout");
 }
 
 struct Obj;
@@ -64,12 +38,12 @@ extern "C" char sub_140dd8b90(GFxButtonCharacter* self) {
     char buffer[40];
     buffer[0] = tabFlags;
     GASEnvironment* environment = (GASEnvironment*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment)((char*)self);
-    Struct_140dd8b90_v12* constStringNode = (Struct_140dd8b90_v12*)GASStringManager_CreateConstStringNode(((Struct_140dd8b90_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->stringManager, "tabEnabled", 0xA, 0);
-    ++constStringNode->refCount;
+    GASStringNode* constStringNode = (GASStringNode*)GASStringManager_CreateConstStringNode((char *)environment->StringContext_pContext->StringManager, "tabEnabled", 0xA, 0);
+    ++constStringNode->RefCount;
     char memberFound = (*(char (**)(char*, char*, unsigned long long**, char*))((Struct_140dd8b90_objectPtr*)unkA8->objectPtr)->unk58)(
         (char*)&unkA8->objectPtr, (char*)&environment->StringContext_pContext, (unsigned long long**)&constStringNode, buffer);
-    Struct_140dd8b90_v7* nodeRef = (Struct_140dd8b90_v7*)constStringNode;
-    if (--nodeRef->refCount == 0)
+    GASStringNode* nodeRef = constStringNode;
+    if (--nodeRef->RefCount == 0)
         GASStringNode_ReleaseNode((Obj*)nodeRef);
     if (memberFound && buffer[0] && buffer[0] != 0xA) {
         char isEnabled = GASValue_ToBool(buffer, environment);

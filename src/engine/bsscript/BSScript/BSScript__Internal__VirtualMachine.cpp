@@ -2,6 +2,7 @@
 // Layout: types/BSScript__Internal__VirtualMachine.h
 #include "mem_context.h"
 #include "types/BSScript__Array.h"
+#include "engine_views.h"
 #include "mem_context.h"
 #include "types/BSScript__Internal__IFuncCallQuery.h"
 #include "ref_release.h"
@@ -117,44 +118,6 @@ static_assert(sizeof(Struct_1414bae50_resumeFrame) == 0x30, "Struct_1414bae50_re
 }
 
 namespace {
-// Struct_1414bb8b0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414bb8b0_o {
-    char* unk00;                        // 00
-    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414bb8b0_o) == 0x10, "Struct_1414bb8b0_o layout");
-}
-
-namespace {
-// Struct_1414bc7c0_query: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414bc7c0_query {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1414bc7c0_query) == 0x10, "Struct_1414bc7c0_query layout");
-}
-
-namespace {
-// Struct_1414bc7c0_queryCopy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414bc7c0_queryCopy {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1414bc7c0_queryCopy) == 0x10, "Struct_1414bc7c0_queryCopy layout");
-}
-
-namespace {
-// Struct_1414bcf80_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414bcf80_blk {
-    unsigned char _pad_0[0x768];
-    int memContext;  // 768  // src: LE_MAP (etMemContextS)
-};
-static_assert(sizeof(Struct_1414bcf80_blk) == 0x76C, "Struct_1414bcf80_blk layout");
-}
-
-namespace {
 // Struct_1414be790_tableMem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414be790_tableMem {
     unsigned char _pad_0[0x10];
@@ -173,30 +136,12 @@ static_assert(sizeof(Struct_1414bc9d0_unk00_el) == 0x10, "Struct_1414bc9d0_unk00
 }
 
 namespace {
-// Struct_1414b9b10_stateVtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414b9b10_stateVtbl {
-    unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1414b9b10_stateVtbl) == 0x20, "Struct_1414b9b10_stateVtbl layout");
-}
-
-namespace {
 // Struct_1414ba260_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ba260_holder {
     unsigned char _pad_0[0x88];
     BSScript__Internal__CodeTasklet* tasklet;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ba260_holder) == 0x90, "Struct_1414ba260_holder layout");
-}
-
-namespace {
-// Struct_1414bcf80_cleanupReq: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414bcf80_cleanupReq {
-    unsigned char _pad_0[0x80];
-    unsigned int stackId;  // 80  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414bcf80_cleanupReq) == 0x84, "Struct_1414bcf80_cleanupReq layout");
 }
 
 namespace {
@@ -269,16 +214,6 @@ static_assert(sizeof(Struct_1414be790_sentry) == 0x18, "Struct_1414be790_sentry 
 }
 
 namespace {
-// Struct_1414c0150_unkObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414c0150_unkObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1414c0150_unkObj) == 0x10, "Struct_1414c0150_unkObj layout");
-}
-
-namespace {
 // Struct_1414b9750_cur: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSScript::ObjectTypeInfo, field names from there)
 struct Struct_1414b9750_cur {
     long _refCount;  // 00
@@ -286,18 +221,6 @@ struct Struct_1414b9750_cur {
     void* parentTypeInfo;  // 10
 };
 static_assert(sizeof(Struct_1414b9750_cur) == 0x18, "Struct_1414b9750_cur layout");
-}
-
-namespace {
-// Struct_1414b9ee0_runningStack: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414b9ee0_runningStack {
-    long refCount;  // 00  src: GUESS (low)
-    unsigned char _pad_4[0x5C];
-    char* topFrame;                        // 60  src: GUESS (medium)
-    int state;                          // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_1414b9ee0_runningStack) == 0x70, "Struct_1414b9ee0_runningStack layout");
 }
 
 namespace {
@@ -1383,14 +1306,14 @@ bool BSScript__Internal__VirtualMachine::DispatchOrQueueCommand(BSScript__Stack*
             stateObj = this->profilePolicy;
             int argCount = req->frames;  // src: GUESS (low)
             unsigned flags = req->stackID;  // src: GUESS (low)
-            Struct_1414b9b10_stateVtbl* stateVtbl = (Struct_1414b9b10_stateVtbl*)*(void**)stateObj;  // src: GUESS (low)
+            BSScript__IProfilePolicy_vtbl* stateVtbl = (BSScript__IProfilePolicy_vtbl*)*(void**)stateObj;  // src: GUESS (low)
 
             // Gather three results from refObj before the dispatch call
             Opaque_1414b9b10_resC* resC = (Opaque_1414b9b10_resC*)refObj->GetName();  // src: GUESS (low)
             Opaque_1414b9b10_resB* resB = (Opaque_1414b9b10_resB*)refObj->GetStateName();  // src: GUESS (low)
             Opaque_1414b9b10_resA* resA = (Opaque_1414b9b10_resA*)refObj->GetObjectTypeName();  // src: GUESS (low)
 
-            ((void (*)(void*, unsigned, unsigned, char*, void*, void*, void*))((const BSScript__IProfilePolicy_vtbl*)stateVtbl)->StackFramePopQueued)(  // class: GUESS (confidence: medium) (read, not recorded)
+            ((void (*)(void*, unsigned, unsigned, char*, void*, void*, void*))stateVtbl->StackFramePopQueued)(  // class: GUESS (confidence: medium) (read, not recorded)
                 this->profilePolicy,
                 flags,
                 argCount - 1,
@@ -1431,7 +1354,7 @@ void BSScript__Internal__VirtualMachine::SetStackWaitingOnLatent(int stackId /* 
     SpinLockGuard_1414b9ee0 lockGuard((unsigned*)&this->runningStacksLock);
     StackPtr stack;
     if ((unsigned char)BSTHashMap_GetAt_c9f60((char*)&this->allRunningStacks, &stackId, &stack.p)) {
-        volatile Struct_1414b9ee0_runningStack* runningStack = (Struct_1414b9ee0_runningStack*)stack.p;  // src: GUESS (medium)
+        volatile BSScript__Stack* runningStack = (BSScript__Stack*)stack.p;  // src: GUESS (medium)
         if (*(int*)&runningStack->state == 0) {
             StackPtr existing;
             if ((unsigned char)BSTHashMap_GetAt_c9f60((char*)&this->waitingLatentReturns, &stackId, &existing.p)) {
@@ -1448,10 +1371,10 @@ void BSScript__Internal__VirtualMachine::SetStackWaitingOnLatent(int stackId /* 
                 runningStack->state = 3;
                 char dummy;
                 BSTHashMap_Insert_c5120((char*)SCATTER_BODY(&this->waitingLatentReturns), &stackId, &stack.p, &dummy);
-                char* frame = *(char**)BSScript_Variable_AsObjectReference((unsigned*)(*(char**)&runningStack->topFrame + 0x28));
+                char* frame = *(char**)BSScript_Variable_AsObjectReference((unsigned*)(*(char**)&runningStack->top + 0x28));
                 FramePtr fp(frame);
                 if (frame) {
-                    BSScript_Object_UnlockForRunning((long long)frame, &runningStack->refCount);
+                    BSScript_Object_UnlockForRunning((long long)frame, (long*)&runningStack->_refCount);
                 }
             }
         } else {
@@ -2032,7 +1955,7 @@ void BSScript__Internal__VirtualMachine::UpdateStacks(float budgetScale /* src: 
         }
     }
     if (popped[1]) {
-        Struct_1414bb8b0_o* o = (Struct_1414bb8b0_o*)popped[1];
+        CountedObject* o = (CountedObject*)popped[1];
         if (_InterlockedExchangeAdd((volatile long*)&o->refCount, -1) == 1)
             ((PolymorphicObject*)o)->DeletingDtor(1);
     }
@@ -2196,7 +2119,7 @@ unsigned char BSScript__Internal__VirtualMachine::SuspendStack(volatile long* st
     suspended.stack = stackRef;
     if (stackRef)
         _InterlockedIncrement(stackRef);
-    Struct_1414bc7c0_query* query = (Struct_1414bc7c0_query*)*queryHolder;  // src: GUESS (medium)
+    CountedObject* query = (CountedObject*)*queryHolder;  // src: GUESS (medium)
     suspended.query = (char*)query;
     if (query)
         _InterlockedIncrement((volatile long*)&query->refCount);
@@ -2212,7 +2135,7 @@ unsigned char BSScript__Internal__VirtualMachine::SuspendStack(volatile long* st
         args[2] = (void*)stackRef;
         if (stackRef)
             _InterlockedIncrement(stackRef);
-        Struct_1414bc7c0_queryCopy* queryCopy = (Struct_1414bc7c0_queryCopy*)*queryHolder;  // src: GUESS (medium)
+        CountedObject* queryCopy = (CountedObject*)*queryHolder;  // src: GUESS (medium)
         args[3] = queryCopy;
         if (queryCopy)
             _InterlockedIncrement((volatile long*)&queryCopy->refCount);
@@ -2375,7 +2298,7 @@ void BSScript__Internal__VirtualMachine::CleanupStackRequest(char* cleanupReq /*
     resultSlots[1] = (void*)(intptr_t)-2;
     volatile long* outRef = nullptr;  // src: GUESS (medium) receives the looked-up entry
     volatile long* ref;  // src: GUESS (medium) entry to release
-    unsigned stackId = ((Struct_1414bcf80_cleanupReq*)cleanupReq)->stackId;  // src: GUESS (high) stack id at +0x80
+    unsigned stackId = ((BSScript__Stack*)cleanupReq)->stackID;  // src: GUESS (high) stack id at +0x80
     unsigned keyCopy = stackId;  // src: GUESS (medium)
     unsigned key;  // src: GUESS (medium) id converted by sub_140ce2570
     char Buffer[1064];  // src: GUESS (medium) warning text buffer
@@ -2387,8 +2310,8 @@ void BSScript__Internal__VirtualMachine::CleanupStackRequest(char* cleanupReq /*
     if (!ok || outRef == nullptr) {
         // Per-thread block lookup; the log level is raised so the warning is not itself logged.
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) thread-local storage array
-        Struct_1414bcf80_blk* blk = (Struct_1414bcf80_blk*)tls[(g_tls_index)];  // src: GUESS (medium) this thread's block
-        int* savedState = &blk->memContext;  // src: GUESS (medium) thread-local log level
+        ModuleTlsBlock* blk = tls[(g_tls_index)];  // src: GUESS (medium) this thread's block
+        int* savedState = (int*)&blk->memContext;  // src: GUESS (medium) thread-local log level
         int savedValue = *savedState;  // src: GUESS (medium)
         *savedState = 0x14;  // suppress logging while warning
         crt_sprintf_s_18990(Buffer, 0x400, "warning: stack id %d has already been cleaned up - ignoring cleanup request", stackId);
@@ -3381,7 +3304,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadAllStacks(BSMemStorage* sa
 
     int stackId = 0;
     volatile long* loadedStack = nullptr;
-    Struct_1414c0150_unkObj* unkObj = nullptr;
+    CountedObject* unkObj = nullptr;
     char activeFlag = 0;
     char msgBuf1[1024];
     char msgBuf2[1024];

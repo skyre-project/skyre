@@ -1,6 +1,7 @@
 // name: TrapTargetEntry::CalculateTrapPositionAndVelocity  // src: LE_MAP (?CalculateTrapPositionAndVelocity@TrapTargetEntry@@ABEXPAVZoneEntry@@AAVhkVector4@@1@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (name key); FO4 side agrees: FO4 candidate rank 1)
 // sub_1404062b0: target velocity / position pair for a handle (+0x20): from the rigid body (+0x230 / +0x1a0, minus the component along the actor velocity) or from the reference position scaled to Havok units (asm-checked; retail uses unaligned loads / stores throughout).
 #include "types/bhkCharacterController.h"
+#include "types/TESObjectREFR.h"
 #include "types/TargetEntry.h"
 #include "types/TrapEntry.h"
 #include "types/Struct_1404060e0.h"
@@ -29,17 +30,6 @@ struct Struct_1404062b0_unk10 {
     float position;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404062b0_unk10) == 0x34, "Struct_1404062b0_unk10 layout");
-}
-
-namespace {
-// Struct_1404062b0_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404062b0_v9 {
-    unsigned char _pad_0[0x54];
-    float positionX;                        // 54  src: GUESS (medium)
-    float positionY;                        // 58  src: GUESS (medium)
-    float positionZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404062b0_v9) == 0x60, "Struct_1404062b0_v9 layout");
 }
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
@@ -75,7 +65,7 @@ extern "C" void sub_1404062b0(TargetEntry* targetEntry /* src: GUESS (low) */, T
 
     unsigned h = targetEntry->targetHandle;
     RefGuard guard(&h);
-    Struct_1404062b0_v9* targetObj = (Struct_1404062b0_v9*)guard.p;
+    TESObjectREFR* targetObj = (TESObjectREFR*)guard.p;
     if (!targetObj)
         return;
 
@@ -147,9 +137,9 @@ extern "C" void sub_1404062b0(TargetEntry* targetEntry /* src: GUESS (low) */, T
 
         float scale = kFloat_0p0142875;
         float* a3_f = (float*)arkVelocity;
-        a3_f[0] = targetObj->positionX * scale;
-        a3_f[1] = targetObj->positionY * scale;
-        float z_val = targetObj->positionZ * scale;
+        a3_f[0] = targetObj->data.location.x * scale;
+        a3_f[1] = targetObj->data.location.y * scale;
+        float z_val = targetObj->data.location.z * scale;
         ((int*)arkVelocity)[3] = 0;
 
         __m128 tmp = _mm_shuffle_ps(_mm_loadu_ps((float*)arkVelocity), _mm_loadu_ps((float*)arkVelocity), 0xd2);

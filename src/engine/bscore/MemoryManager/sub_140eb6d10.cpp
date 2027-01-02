@@ -1,6 +1,7 @@
 // name: ArchiveManager::LoadInvalidationFile  // src: LE_MAP (?LoadInvalidationFile@ArchiveManager@@SAXPBD@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
 // sub_140eb6d10 - read an archive's name table into the global directory / file lists.
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "fixed_string_form_externs.h"
 
 namespace {
@@ -19,17 +20,6 @@ struct Struct_140eb6d10_archive {
     int streamOffset;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb6d10_archive) == 0xC, "Struct_140eb6d10_archive layout");
-}
-
-namespace {
-// Struct_140eb6d10_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140eb6d10_list {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140eb6d10_list) == 0x18, "Struct_140eb6d10_list layout");
 }
 
 extern "C" {
@@ -84,7 +74,7 @@ extern "C" void sub_140eb6d10(const char* archiveName /* src: GUESS (medium) */)
         while ((*(unsigned int (**)(void*, char*, long long, long long))(*(char**)archive + 0x68))(archive, entryPath, 0x104, 0xD)) {
             count = 1;
             archive->streamOffset += (*(int (**)(void*, char*, long long, int*, int))((Struct_140eb6d10_archive_2*)archive)->readFunc)(archive, &flagByte, 1, &count, 1);
-            Struct_140eb6d10_list* list;  // src: GUESS (medium)
+            clib::BSTArray<void>* list;  // src: GUESS (medium)
             unsigned int index;  // src: GUESS (medium)
             NameEntry* entry;  // src: GUESS (medium)
             if (strstr(entryPath, "\\")) {
@@ -95,10 +85,10 @@ extern "C" void sub_140eb6d10(const char* archiveName /* src: GUESS (medium) */)
                 const char* name = &entryPath[1];  // src: GUESS (medium)
                 if (entryPath[0] != 0x5C) name = entryPath;
                 entry = new NameEntry(name, 1);
-                list = (Struct_140eb6d10_list*)ArchiveManager_pInvalidateDirectoryHashes;
+                list = (clib::BSTArray<void>*)ArchiveManager_pInvalidateDirectoryHashes;
                 functor[0] = vtbl_1417e16e8;
                 functor[1] = list;
-                index = BSTArrayBase_AddUninitialized(&list->count, functor, list->capacity, 8);
+                index = BSTArrayBase_AddUninitialized(&list->size, functor, list->capacity, 8);
                 functor[0] = vtbl_1417e1408;
             } else {
                 if (!ArchiveManager_pInvalidateFileNameHashes) {
@@ -106,10 +96,10 @@ extern "C" void sub_140eb6d10(const char* archiveName /* src: GUESS (medium) */)
                     ArchiveManager_pInvalidateFileNameHashes = files;
                 }
                 entry = new NameEntry(entryPath, 0);
-                list = (Struct_140eb6d10_list*)ArchiveManager_pInvalidateFileNameHashes;
+                list = (clib::BSTArray<void>*)ArchiveManager_pInvalidateFileNameHashes;
                 functor[0] = vtbl_1417e16e8;
                 functor[1] = list;
-                index = BSTArrayBase_AddUninitialized(&list->count, functor, list->capacity, 8);
+                index = BSTArrayBase_AddUninitialized(&list->size, functor, list->capacity, 8);
                 functor[0] = vtbl_1417e1408;
             }
             *(void**)(*(char**)list + 8ull * index) = entry;

@@ -1,6 +1,7 @@
 // TESFaction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESFaction.h
 #include "types/TESTexture.h"
+#include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSSaveFormBuffer.h"  // sigunify retype: slot parameter type
@@ -147,14 +148,6 @@ static_assert(sizeof(Struct_1403b4d50_newNode) == 0x18, "Struct_1403b4d50_newNod
 }
 // Opaque_1403b4d50_newNode: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403b4d50_newNode;
-namespace {
-// Struct_1403b4d50_appendLink: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403b4d50_appendLink {
-    long long linkNode;                    // 00  src: GUESS (low)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403b4d50_appendLink) == 0x10, "Struct_1403b4d50_appendLink layout");
-}
 struct MemoryManager;
 extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" TESTexture* TESTexture_ctor(TESTexture* self);  // 1401f2950
@@ -620,53 +613,53 @@ unsigned int TESFaction::AddRankData() {
     } else {
         newNode = 0;
     }
-    Struct_1403b4d50_appendLink* prevLink = 0;  // src: GUESS (medium) (last node before the end of the chain)
-    Struct_1403b4d50_appendLink* listHead = (Struct_1403b4d50_appendLink*)(owner + 0xE0);  // src: GUESS (medium) (static list head at owner+0xe0)
-    Struct_1403b4d50_appendLink* cur = listHead;  // src: GUESS (medium) (walker over the chain)
+    clib::BSSimpleList<void *>* prevLink = 0;  // src: GUESS (medium) (last node before the end of the chain)
+    clib::BSSimpleList<void *>* listHead = (clib::BSSimpleList<void *>*)(owner + 0xE0);  // src: GUESS (medium) (static list head at owner+0xe0)
+    clib::BSSimpleList<void *>* cur = listHead;  // src: GUESS (medium) (walker over the chain)
     long long next = 0;  // src: GUESS (medium) (next link pointer)
     // owner == -0xE0 makes owner+0xE0 zero: skip the chain walk entirely
     if (owner == (long long)0xFFFFFFFFFFFFFF20ULL)
         goto LABEL_21;
     do {
-        next = cur->next;
-        if (!next && !cur->linkNode)
+        next = (long long)cur->next;
+        if (!next && !cur->item)
             break;
         ++linkCount;
         prevLink = cur;
-        cur = (Struct_1403b4d50_appendLink*)cur->next;
+        cur = cur->next;
     } while (next);
     if (!prevLink) {
     LABEL_21:
         if (newNode) {
-            if (listHead->linkNode) {
+            if (listHead->item) {
                 long long* linkNode = (long long*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium) (0x10 link node)
                 long long* linkResult = linkNode;  // src: GUESS (low) (link node or null)
                 if (linkNode) {
-                    *linkNode = listHead->linkNode;
+                    *linkNode = (long long)listHead->item;
                     linkNode[1] = 0;
                 } else {
                     linkResult = 0;
                 }
-                linkResult[1] = listHead->next;
-                listHead->next = (long long)linkResult;
+                linkResult[1] = (long long)listHead->next;
+                listHead->next = (clib::BSSimpleList<void *> *)(long long)linkResult;
             }
-            listHead->linkNode = (long long)newNode;
+            listHead->item = (void *)(long long)newNode;
         }
     } else if (newNode) {
-        Struct_1403b4d50_appendLink* walker;  // src: GUESS (medium) (walks to chain tail)
-        for (walker = (Struct_1403b4d50_appendLink*)prevLink->next; walker; walker = (Struct_1403b4d50_appendLink*)walker->next)
+        clib::BSSimpleList<void *>* walker;  // src: GUESS (medium) (walks to chain tail)
+        for (walker = prevLink->next; walker; walker = walker->next)
             prevLink = walker;
-        if (prevLink->linkNode) {
+        if (prevLink->item) {
             long long* appendLink = (long long*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium) (0x10 link node)
             if (appendLink) {
                 *appendLink = (long long)newNode;
                 appendLink[1] = 0;
-                prevLink->next = (long long)appendLink;
+                prevLink->next = (clib::BSSimpleList<void *> *)(long long)appendLink;
             } else {
                 prevLink->next = 0;
             }
         } else {
-            prevLink->linkNode = (long long)newNode;
+            prevLink->item = (void *)(long long)newNode;
         }
     }
     return linkCount;  // src: GUESS (low)

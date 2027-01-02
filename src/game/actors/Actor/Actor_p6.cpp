@@ -89,15 +89,6 @@ struct Struct_1406cd850_data_el {
 }
 
 namespace {
-// Struct_1406cd850_aggrPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406cd850_aggrPtr {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406cd850_aggrPtr) == 0x2C, "Struct_1406cd850_aggrPtr layout");
-}
-
-namespace {
 // Struct_1406cd850_evtMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406cd850_evtMgr {
     unsigned char _pad_0[0x5D8];
@@ -690,7 +681,7 @@ char* Actor::ObjectHit() {
 
                 unsigned int selfHandle;
                 unsigned* pH2 = this->GetHandle(&selfHandle);
-                Struct_1406cd850_aggrPtr* aggrPtr = nullptr;
+                TESObjectREFR* aggrPtr = nullptr;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(pH2, (char**)&aggrPtr);
 
                 Struct_1406cd850_evtMgr* evtMgr = (Struct_1406cd850_evtMgr*)ScriptEventSourceHolder::GetSingleton();
@@ -698,7 +689,7 @@ char* Actor::ObjectHit() {
                 evt.target = targetPtr;
                 if (targetPtr) _InterlockedIncrement((volatile long*)&((Struct_1406cd850_targetPtr*)targetPtr)->refCount[0]);
                 evt.aggressor = (char*)aggrPtr;
-                if (aggrPtr) _InterlockedIncrement((volatile long*)&aggrPtr->refCount);
+                if (aggrPtr) _InterlockedIncrement((volatile long*)&aggrPtr->_refCount);
                 evt.sourceFormID = weapFormID;
                 evt.projFormID = 0;
                 evt.flags &= 0xF0;

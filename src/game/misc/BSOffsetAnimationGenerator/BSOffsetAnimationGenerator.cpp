@@ -1,6 +1,7 @@
 // BSOffsetAnimationGenerator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSOffsetAnimationGenerator.h
 #include "types/IAnimationClipLoaderSingleton.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkbCharacter.h"
 #include "types/hkbBehaviorGraph.h"
@@ -110,17 +111,6 @@ struct Struct_140bb4a30_m2 {
     void* defaultGenerator;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb4a30_m2) == 0x8, "Struct_140bb4a30_m2 layout");
-}
-
-namespace {
-// Struct_140bb4b70_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb4b70_result {
-    unsigned char _pad_0[0x8];
-    unsigned long long endCursor;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bb4b70_result) == 0x20, "Struct_140bb4b70_result layout");
 }
 
 namespace {
@@ -425,15 +415,15 @@ fail:
 // locals: src: GUESS (confidence: medium) (named from their use)
 void* BSOffsetAnimationGenerator::Update(Struct_140bb4e00* updateContext /* src: GUESS (medium) */) {
     SKD_FN(140bb4b70);
-    Struct_140bb4b70_result* v = (Struct_140bb4b70_result*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bb4b70_cur* cur = (Struct_140bb4b70_cur*)v->endCursor;
+    hkMonitorStream* v = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140bb4b70_cur* cur = (Struct_140bb4b70_cur*)v->end;
     unsigned long long key = 0;
-    if ((unsigned long long)cur < v->bufferEnd) {
+    if ((unsigned long long)cur < ((unsigned long long)v->capacityMinusPadding)) {
         cur->timerName = str_TtBSOffsetAnimationGeneratorUpdate;
         unsigned long long t = __rdtsc();
         key = t & 0xFFFFFFFF00000000ULL;
         cur->startTicks = t;
-        v->endCursor = (unsigned long long)&cur->unk10;
+        v->end = (char *)(unsigned long long)&cur->unk10;
     }
     unsigned short animationBindingIndex;
     if (this->userData != 8)
@@ -456,14 +446,14 @@ void* BSOffsetAnimationGenerator::Update(Struct_140bb4e00* updateContext /* src:
     L12:
         this->SetupOffset(updateContext);
     }
-    Struct_140bb4b70_result* result = (Struct_140bb4b70_result*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bb4b70_result* savedResult = result;
-    Struct_140bb4b70_v14* unk08 = (Struct_140bb4b70_v14*)savedResult->endCursor;
-    if ((unsigned long long)unk08 < savedResult->bufferEnd) {
+    hkMonitorStream* result = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream* savedResult = result;
+    Struct_140bb4b70_v14* unk08 = (Struct_140bb4b70_v14*)savedResult->end;
+    if ((unsigned long long)unk08 < ((unsigned long long)savedResult->capacityMinusPadding)) {
         unk08->timerName = str_Et;
         unsigned long long endTicks = __rdtsc();
         unk08->endTicks = endTicks;
-        savedResult->endCursor = (unsigned long long)&unk08->unk10;
+        savedResult->end = (char *)(unsigned long long)&unk08->unk10;
     }
     return result;
 }
@@ -472,13 +462,13 @@ void* BSOffsetAnimationGenerator::Update(Struct_140bb4e00* updateContext /* src:
 // sub_140bb4c80: TtBSOffsetAnimationGenerator::generate timing wrapper (TLS tag push/pop around sub_140bbd9d0).
 void* BSOffsetAnimationGenerator::generate(__int64 a2 /* src: GUESS (low) */, void** scopeHandle /* src: GUESS (low) */, __int64* tagObject /* src: GUESS (low) */) {
     SKD_FN(140bb4c80);
-    Struct_140bb4b70_result* tlsBuf = (Struct_140bb4b70_result*)TlsGetValue((hkMonitorStream_m_instance));  // src: GUESS (medium)
-    Struct_140bb4c80_cursor* cursor = (Struct_140bb4c80_cursor*)tlsBuf->endCursor;  // src: GUESS (medium)
-    if ((unsigned long long)cursor < tlsBuf->bufferEnd) {
+    hkMonitorStream* tlsBuf = (hkMonitorStream*)TlsGetValue((hkMonitorStream_m_instance));  // src: GUESS (medium)
+    Struct_140bb4c80_cursor* cursor = (Struct_140bb4c80_cursor*)tlsBuf->end;  // src: GUESS (medium)
+    if ((unsigned long long)cursor < ((unsigned long long)tlsBuf->capacityMinusPadding)) {
         cursor->label = str_TtBSOffsetAnimationGeneratorGenerate;
         unsigned long long stamp = __rdtsc();  // src: GUESS (medium)
         cursor->stamp = stamp;
-        tlsBuf->endCursor = (unsigned long long)&cursor->nextRecord;
+        tlsBuf->end = (char *)(unsigned long long)&cursor->nextRecord;
     }
     __int64* prevObject = (long long*)(*scopeHandle);  // src: GUESS (medium)
     if (tagObject != prevObject && prevObject) {
@@ -486,16 +476,16 @@ void* BSOffsetAnimationGenerator::generate(__int64 a2 /* src: GUESS (low) */, vo
     }
     BSOffsetAnimationGenerator_ApplyOffsets(
         this, (long long*)&this->boneOffsetAData, (char*)&this->boneIndexAData, (__int64)scopeHandle, tagObject);
-    Struct_140bb4b70_result* tlsBufEnd = (Struct_140bb4b70_result*)TlsGetValue((hkMonitorStream_m_instance));  // src: GUESS (medium)
-    Struct_140bb4b70_result* endBuf = tlsBufEnd;  // src: GUESS (medium)
-    Struct_140bb4c80_endCursor* endCursor = (Struct_140bb4c80_endCursor*)tlsBufEnd->endCursor;  // src: GUESS (medium)
+    hkMonitorStream* tlsBufEnd = (hkMonitorStream*)TlsGetValue((hkMonitorStream_m_instance));  // src: GUESS (medium)
+    hkMonitorStream* endBuf = tlsBufEnd;  // src: GUESS (medium)
+    Struct_140bb4c80_endCursor* endCursor = (Struct_140bb4c80_endCursor*)tlsBufEnd->end;  // src: GUESS (medium)
     void* result = tlsBufEnd;
-    if ((unsigned long long)endCursor < tlsBufEnd->bufferEnd) {
+    if ((unsigned long long)endCursor < ((unsigned long long)tlsBufEnd->capacityMinusPadding)) {
         endCursor->label = str_Et;
         unsigned long long endStamp = __rdtsc();  // src: GUESS (medium)
         result = (void*)endStamp;
         endCursor->endStamp = endStamp;
-        endBuf->endCursor = (unsigned long long)&endCursor->nextRecord;
+        endBuf->end = (char *)(unsigned long long)&endCursor->nextRecord;
     }
     return result;
 }

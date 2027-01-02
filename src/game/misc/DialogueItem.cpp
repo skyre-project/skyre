@@ -1,6 +1,7 @@
 // DialogueItem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DialogueItem.h
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "types/DialogueResponse.h"
 #include "types/TESTopicInfo.h"
 #include "types/TESTopic.h"
@@ -126,14 +127,6 @@ struct TargetObj {
 
 }
 #pragma optimize("t", on)
-namespace {
-// Struct_1405ec8e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405ec8e0_node {
-    long long response;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405ec8e0_node) == 0x10, "Struct_1405ec8e0_node layout");
-}
 namespace {
 // Struct_1405ec8e0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ec8e0_rec {
@@ -332,15 +325,15 @@ void DialogueItem::DumpResponses(__int64 ctx /* src: GUESS (low) */, __int64 unu
     SKD_FN(1405ec8e0);
     __int64* list /* src: GUESS (medium) */ = (__int64*)this;
     __int64* cursor = list + 1;  // src: GUESS (medium)
-    Struct_1405ec8e0_node* node = (Struct_1405ec8e0_node*)(list + 1);  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)(list + 1);  // src: GUESS (medium)
     __int64** nextLink;  // src: GUESS (medium)
     int index = 1;  // src: GUESS (medium)
     if (list != (__int64*)0xFFFFFFFFFFFFFFF8ULL) {
         do {
             nextLink = (__int64**)&node->next;
-            if (!node->next && !node->response)
+            if (!node->next && !node->item)
                 break;
-            Struct_1405ec8e0_rec* rec = (Struct_1405ec8e0_rec*)node->response;  // src: GUESS (medium)
+            Struct_1405ec8e0_rec* rec = (Struct_1405ec8e0_rec*)node->item;  // src: GUESS (medium)
             void* object = (void*)rec->unk18;  // src: GUESS (medium)
             if (!object) {
                 // Fall back to the vtable call when the record has no inline object.
@@ -355,7 +348,7 @@ void DialogueItem::DumpResponses(__int64 ctx /* src: GUESS (low) */, __int64 unu
             char* name = rec->text ? (char*)rec->text : str_Empty_19;  // src: GUESS (medium)
             const char* ownerName = (const char*)TESObjectREFR_GetBaseFullName((char*)list[7]);  // src: GUESS (medium)
             DebugLogPrintf(str_ISSIIS, index, ownerName, name, value10, flags, object);
-            node = (Struct_1405ec8e0_node*)*nextLink;
+            node = (clib::BSSimpleList<void *>*)*nextLink;
             ++index;
         } while (*nextLink);
         cursor = list + 1;

@@ -1,6 +1,7 @@
 // name: GFxObjectMap::Insert  // src: GUESS (confidence: medium) (hash-map insert with grow, linear probe, and a kind/ptr value slot; no names pin the owner class)
 // Hash-map insert/replace of a (key, {kind, ptr}) slot with grow + linear probe.
 #include "types/GFxObjectMapEntry.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/Struct_140d7a450.h"
 #include <windows.h>
 #include <stdint.h>
@@ -13,15 +14,6 @@ struct Struct_140d7a450_buckets_el {
     long long chainNext;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];         // 18
 };
-}
-
-namespace {
-// Struct_140d7a450_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d7a450_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d7a450_unk00) == 0x10, "Struct_140d7a450_unk00 layout");
 }
 
 namespace {
@@ -78,7 +70,7 @@ extern "C" __int64 sub_140d7a450(Struct_140d7a450_map* map /* src: GUESS (medium
     } else {
         GHashSetBase_setRawCapacity_83670(map, (void*)key, 8, key);
     }
-    unsigned long long bucketIdx = ((Struct_140d7a450_unk00*)map->entries)->sizeMask & (unsigned long long)hash;  // src: GUESS (medium)
+    unsigned long long bucketIdx = ((GHashSetBase__TableType*)map->entries)->SizeMask & (unsigned long long)hash;  // src: GUESS (medium)
     ++*(long long*)map->entries;
     char* buckets = (char*)map->entries;  // src: GUESS (medium)
     Struct_140d7a450_probeSlot* slot = (Struct_140d7a450_probeSlot*)&((Struct_140d7a450_buckets_el*)buckets)[bucketIdx];  // src: GUESS (medium)
@@ -98,7 +90,7 @@ extern "C" __int64 sub_140d7a450(Struct_140d7a450_map* map /* src: GUESS (medium
                 return GFxResource_AddRef_077d0(ptr);
         }
     } else {
-        unsigned long long curMask = ((Struct_140d7a450_unk00*)buckets)->sizeMask;  // src: GUESS (medium)
+        unsigned long long curMask = ((GHashSetBase__TableType*)buckets)->SizeMask;  // src: GUESS (medium)
         unsigned long long probe = bucketIdx;  // src: GUESS (medium)
         do
             probe = curMask & (probe + 1);

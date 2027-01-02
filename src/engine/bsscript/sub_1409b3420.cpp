@@ -4,16 +4,6 @@
 // sub_1409b3420: lock-guarded lookup into a1+0x38, copies result to a3, releases a1+0x68 recursive lock
 #include <windows.h>
 
-namespace {
-// Struct_1409b3420_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b3420_self {
-    unsigned char _pad_0[0x38];
-    unsigned char table[0x30];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char lock[0x8];           // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b3420_self) == 0x70, "Struct_1409b3420_self layout");
-}
-
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
@@ -36,9 +26,9 @@ struct StrRef {
 };
 }
 
-extern "C" __int64 sub_1409b3420(Struct_1409b3420_self* self /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, __int64 out /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1409b3420(clib::SkyrimScript__FragmentSystem* self /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, __int64 out /* src: GUESS (medium) */) {
     int keyCopy = key;  // src: GUESS (medium)
-    clib::BSSpinLock* lock = (clib::BSSpinLock*)&self->lock;  // src: GUESS (high)
+    clib::BSSpinLock* lock = (clib::BSSpinLock*)&self->unk068;  // src: GUESS (high)
     BSRecursiveLock_Lock(lock, 0);
     unsigned char found = 0;  // src: GUESS (medium)
     // ONE 0x18 out record {ref; BSFixedString; BSFixedString} (retail rsp0-0x40/-0x38/-0x30): sub_1409b7520 fills
@@ -56,7 +46,7 @@ extern "C" __int64 sub_1409b3420(Struct_1409b3420_self* self /* src: GUESS (medi
         BSFixedString_ctor_b1040(&rec.v11, InputEvent_QUserEvent_7eed0());
         BSFixedString_ctor_b1040(&rec.v12, InputEvent_QUserEvent_7eed0());
         // sub_1409b7520 = BSTHashMap_FindEntryByIntKey on self+0x38; a hit with a non-empty name is copied out
-        if (BSTHashMapBase_GetAt_b7520(&self->table, &keyCopy, &rec) && rec.v11 != *(long long*)GetEmptyUserEvent()) {
+        if (BSTHashMapBase_GetAt_b7520(&self->unk038, &keyCopy, &rec) && rec.v11 != *(long long*)GetEmptyUserEvent()) {
             BSFixedString_assign_b11e0((char**)out, &rec.v11);
             found = 1;
         }

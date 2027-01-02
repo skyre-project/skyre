@@ -3,6 +3,7 @@
 #include <math.h>
 #include "default_objects.h"
 #include "types/NiLight.h"
+#include "types/_nested.h"
 #include "types/BGSSaveFormBuffer.h"
 #include "types/NiTimeController.h"
 #include "types/BSGeometry.h"
@@ -43,36 +44,12 @@ struct Struct_140274390_puVar9 {
 }
 
 namespace {
-// Struct_140274390_ref_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140274390_ref_v {
-    unsigned char _pad_0[0x60];
-    long long parentCell;  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140274390_ref_v) == 0x68, "Struct_140274390_ref_v layout");
-}
-
-namespace {
 // Struct_140274090_cloneMap_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140274090_cloneMap_2 {
     unsigned char _pad_0[0x4];
     unsigned char capacityAndFree[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140274090_cloneMap_2) == 0x8, "Struct_140274090_cloneMap_2 layout");
-}
-
-namespace {
-// Struct_140274390_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140274390_ref {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x6];
-    char formType;  // 1A  src: GUESS (medium)
-    unsigned char _pad_1B[0x25];
-    long long baseObject;  // +40  src: GUESS (medium)
-    unsigned char _pad_48[0x14];
-    float positionZ;  // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140274390_ref) == 0x60, "Struct_140274390_ref layout");
 }
 
 namespace {
@@ -83,15 +60,6 @@ struct Struct_140274390_unk00 {
     unsigned char unk1A8[0x8];          // 1A8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140274390_unk00) == 0x1B0, "Struct_140274390_unk00 layout");
-}
-
-namespace {
-// Struct_140274390_lVar5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140274390_lVar5 {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140274390_lVar5) == 0x1B, "Struct_140274390_lVar5 layout");
 }
 
 namespace {
@@ -123,18 +91,6 @@ static_assert(sizeof(Struct_140274390_t) == 0x220, "Struct_140274390_t layout");
 
 // Opaque_140274090_v9: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140274090_v9;
-
-namespace {
-// Struct_140274090_cloneMap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140274090_cloneMap {
-    unsigned char _pad_0[0xC];
-    int lastFreeIndex;                          // 0C  src: GUESS (low)
-    void* sentinel;                        // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    long long entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140274090_cloneMap) == 0x28, "Struct_140274090_cloneMap layout");
-}
 
 namespace {
 // Struct_140274090_processMap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -539,10 +495,10 @@ NiAVObject* TESObjectLIGH::Clone3D(TESObjectREFR* ref /* src: GUESS (medium) */)
         // One NiCloningProcess (0x78) that retail initialises inline; its two hash maps are
         // destroyed with sub_14020ade0 / sub_14020aea0 (they read count@+4 and data@+0x20).
         alignas(8) char cloningProcess[0x78];  // src: GUESS (high) NiCloningProcess: cloneMap +0, processMap +0x30, copyType +0x60, appendChar +0x64, scale +0x68
-        Struct_140274090_cloneMap* cloneMap = (Struct_140274090_cloneMap*)(cloningProcess + 8);  // src: GUESS (medium) map seen by its destructor / sub_140edc750 (+8)
+        clib::BSTScatterTableBody* cloneMap = (clib::BSTScatterTableBody*)(cloningProcess + 8);  // src: GUESS (medium) map seen by its destructor / sub_140edc750 (+8)
         Struct_140274090_processMap* processMap = (Struct_140274090_processMap*)(cloningProcess + 0x38);  // src: GUESS (medium) second map (+0x30 + 8)
         *(long long*)((Struct_140274090_cloneMap_2*)cloneMap)->capacityAndFree = 0;
-        cloneMap->lastFreeIndex = 0;
+        cloneMap->good = 0;
         cloneMap->entries = 0;
         (*(long long*)&processMap->capacityAndFree) = 0;
         processMap->lastFreeIndex = 0;
@@ -600,7 +556,7 @@ long long* TESObjectLIGH::GenDynamic(long long* ref /* src: GUESS (medium) */, l
     tlsBlock->memContext = 0x67;
 
     Struct_140274390_light* light;  // src: GUESS (medium)
-    Struct_140274390_lVar5* extraDataPayload;
+    TESForm* extraDataPayload;
     char hasAddonNodes;
     float radius;
 
@@ -610,14 +566,14 @@ long long* TESObjectLIGH::GenDynamic(long long* ref /* src: GUESS (medium) */, l
     }
 
     if (ref != 0 &&
-        ((extraDataPayload = (Struct_140274390_lVar5*)((Struct_140274390_ref*)ref)->baseObject, (((Struct_140274390_ref*)ref)->formFlags >> 7 & 1) != 0 ||
+        ((extraDataPayload = (TESForm*)((TESObjectREFR*)ref)->data.objectReference, (((TESObjectREFR*)ref)->formFlags >> 7 & 1) != 0 ||
                                                                                                (*(unsigned char*)&this->data_E0.flags & 0x20) != 0) ||
-         (*(long long*)&((Struct_140274390_ref_v*)ref)->parentCell != 0 &&
+         (*(long long*)&((TESObjectREFR*)ref)->parentCell != 0 &&
           (radius = TESObjectREFR_GetRelevantWaterHeight(ref),
-           ((Struct_140274390_ref*)ref)->positionZ <= radius && radius != ((Struct_140274390_ref*)ref)->positionZ)))) {
+           ((TESObjectREFR*)ref)->data.location.z <= radius && radius != ((TESObjectREFR*)ref)->data.location.z)))) {
         if (extraDataPayload->formType == '\x1f' && (hasAddonNodes = TESObjectREFR::HasAddonNodes((BSFadeNode*)parentNode), hasAddonNodes != '\0'))
             TESForm_SetFireOff(ref, 1);
-        if ((((Struct_140274390_ref*)ref)->formFlags >> 7 & 1) != 0) {
+        if ((((TESObjectREFR*)ref)->formFlags >> 7 & 1) != 0) {
             Struct_140274390_t* t = (Struct_140274390_t*)FixedStrings_GetSingleton();
             t = (Struct_140274390_t*)BSUtilities_GetObjectByName(parentNode, (long long)&t->nodeName, 1);
             if (t != 0)
@@ -625,9 +581,9 @@ long long* TESObjectLIGH::GenDynamic(long long* ref /* src: GUESS (medium) */, l
             TESObjectLIGH_StopParticlesRecursive(parentNode);
             TESObjectREFR_RemoveMasterParticleAddonNodes(parentNode);
         }
-        light = (Struct_140274390_light*)((((Struct_140274390_ref*)ref)->formType == '>') ? ref : 0);
+        light = (Struct_140274390_light*)((((TESObjectREFR*)ref)->formType == '>') ? ref : 0);
         if (light == 0 && ((*(unsigned char*)&this->data_E0.flags & 0x20) != 0 ||
-                           (((Struct_140274390_ref*)ref)->formFlags >> 7 & 1) != 0)) {
+                           (((TESObjectREFR*)ref)->formFlags >> 7 & 1) != 0)) {
             light = 0;
             goto LAB_a90;
         }
@@ -691,8 +647,8 @@ long long* TESObjectLIGH::GenDynamic(long long* ref /* src: GUESS (medium) */, l
         }
     }
 
-    if (ref == 0 || (extraDataPayload = (Struct_140274390_lVar5*)ExtraDataList_GetWaterLightRefs_6cfd0(ref + 0xe), extraDataPayload == 0) ||
-        (extraDataPayload = (Struct_140274390_lVar5*)ExtraDataList_GetWaterLightRefs_6cfd0(ref + 0xe), extraDataPayload != 0 &&
+    if (ref == 0 || (extraDataPayload = (TESForm*)ExtraDataList_GetWaterLightRefs_6cfd0(ref + 0xe), extraDataPayload == 0) ||
+        (extraDataPayload = (TESForm*)ExtraDataList_GetWaterLightRefs_6cfd0(ref + 0xe), extraDataPayload != 0 &&
                                                                                                            (node = (Struct_140274390_plVar7*)ExtraDataList_GetWaterLightRefs_6cfd0(ref + 0xe), node->next == 0 && node->item == 0))) {
         LP lp;
         lp.a7 = 0;
@@ -702,8 +658,8 @@ long long* TESObjectLIGH::GenDynamic(long long* ref /* src: GUESS (medium) */, l
         lp._90 = 0;
         lp._88 = 0;
         lp.a6 = (unsigned char)(this->data_E0.flags >> 0xd) & 1;
-        lp.a5 = ~(unsigned char)(((Struct_140274390_ref*)ref)->formFlags >> 0x11) & 1;
-        lp.a4 = ~(unsigned char)(((Struct_140274390_ref*)ref)->formFlags >> 8) & 1;
+        lp.a5 = ~(unsigned char)(((TESObjectREFR*)ref)->formFlags >> 0x11) & 1;
+        lp.a4 = ~(unsigned char)(((TESObjectREFR*)ref)->formFlags >> 8) & 1;
         lp.a8 = castShadows;
         hasAddonNodes = ((VF)(*(const TESObjectREFR_vtbl**)ref)->IsHeadingMarker)(ref);  // class: RECORDED (receiver seen in the original game)
         lp.a3 = (hasAddonNodes == '\0');

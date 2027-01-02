@@ -2,6 +2,7 @@
 // Layout: types/ExtraAliasInstanceArray.h
 #include "mem_context.h"
 #include "types/TESObjectREFRDef__IAliasFunctor.h"
+#include "types/BSHandleRefObject.h"
 #include "types/BGSRefAliasInstanceData.h"
 #include "types/NiRefObject.h"
 #include "types/TESPackage.h"
@@ -94,15 +95,6 @@ struct Struct_140188940_it {
 };
 }
 
-namespace {
-// Struct_1401884a0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401884a0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1401884a0_unk20) == 0x10, "Struct_1401884a0_unk20 layout");
-}
-
 // Opaque_140187ab0_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140187ab0_entry;
 
@@ -140,16 +132,6 @@ struct Struct_1401879d0_alias {
     Struct_1401879d0_list* list;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401879d0_alias) == 0x18, "Struct_1401879d0_alias layout");
-}
-
-namespace {
-// Struct_1401884a0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401884a0_ref {
-    unsigned char _pad_0[0x20];
-    Struct_1401884a0_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char handleRefCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401884a0_ref) == 0x30, "Struct_1401884a0_ref layout");
 }
 
 namespace {
@@ -700,7 +682,7 @@ int ExtraAliasInstanceArray::FinishLoadGame(TESObjectREFR* replacement /* src: G
             unsigned* handle = TESQuest_GetAliasedRef((char*)entry->quest, (unsigned*)handleBuf, entry->alias->aliasID);  // src: GUESS (low)
             char* refOut = 0;  // src: GUESS (low)
             result = BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &refOut);
-            Struct_1401884a0_ref* ref = (Struct_1401884a0_ref*)refOut;  // src: GUESS (medium)
+            TESObjectREFR* ref = (TESObjectREFR*)refOut;  // src: GUESS (medium)
             if (replacement && refOut != (char*)replacement) {
                 char replBuf[8];  // src: GUESS (low)
                 unsigned* newHandle = replacement->GetHandle((unsigned*)replBuf);  // src: GUESS (low)
@@ -708,9 +690,9 @@ int ExtraAliasInstanceArray::FinishLoadGame(TESObjectREFR* replacement /* src: G
                 --index;
             }
             if (ref) {
-                long rc = _InterlockedExchangeAdd((volatile long*)&ref->handleRefCount, -1) - 1;
+                long rc = _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) - 1;
                 if ((rc & 0x3FF) == 0)
-                    ((NiRefObject*)&ref->handleRefObject)->DeleteThis();
+                    ((NiRefObject*)&static_cast<BSHandleRefObject&>(*ref))->DeleteThis();
             }
             ++index;
         } while (index < this->aliases.size);

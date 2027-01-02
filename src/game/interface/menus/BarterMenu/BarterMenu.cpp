@@ -465,14 +465,6 @@ struct Struct_140901840_args {
 static_assert(sizeof(Struct_140901840_args) == 0x10, "Struct_140901840_args layout");
 }
 namespace {
-// Struct_140901840_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140901840_v3 {
-    unsigned char _pad_0[0x9C];
-    unsigned int vendorGold;  // 9C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140901840_v3) == 0xA0, "Struct_140901840_v3 layout");
-}
-namespace {
 // Struct_140901840_a1_unk28: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140901840_a1::unk28; class not known)
 struct Struct_140901840_a1_unk28 {
     unsigned char _pad_0[0x10];
@@ -1143,7 +1135,7 @@ BarterMenu* BarterMenu::Create() {
 // Shows or hides the 3D model of the selected item.
 void BarterMenu::UpdateItem3D() {
     SKD_FN(140901360);
-    BarterMenu* obj /* src: GUESS (medium) */ = (BarterMenu*)this;
+    BarterMenu* obj /* src: GUESS (medium) */ = this;
     BarterMenu* self = obj;  // src: GUESS (medium)
     Struct_140901360_owner* owner = (Struct_140901360_owner*)(*(void**)&self->depthPriority);  // src: GUESS (low)
     if (owner) {
@@ -1166,7 +1158,7 @@ void BarterMenu::UpdateItem3D() {
 void BarterMenu::GetRawDealWarningString() {
     SKD_FN(140901840);
     Struct_140901840_a1* delegateArgs = (Struct_140901840_a1*)this;
-    Struct_140901840_v3* vendor = (Struct_140901840_v3*)delegateArgs->_handler;
+    BarterMenu* vendor = (BarterMenu*)delegateArgs->_handler;
     if (!vendor)
         return;
     if (delegateArgs->_numArgs != 1)

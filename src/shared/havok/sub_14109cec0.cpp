@@ -2,6 +2,7 @@
 // Reconstructs sub_14109cec0: scales and rebuilds a ragdoll's capsule shape and Havok constraints.
 #include "mem_context.h"
 #include "types/hkpWorld.h"
+#include "types/ahkpWorld.h"
 #include "types/bhkRigidBody.h"
 #include "types/NiCollisionObject.h"
 #include "types/HavokConstraintCinfoRecord.h"
@@ -47,15 +48,6 @@ struct Struct_14109cec0_constraintData {
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14109cec0_constraintData) == 0x28, "Struct_14109cec0_constraintData layout");
-}
-
-namespace {
-// Struct_14109cec0_v66: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14109cec0_v66 {
-    unsigned char _pad_0[0x430];
-    char* ownerWorld;  // 430  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14109cec0_v66) == 0x438, "Struct_14109cec0_v66 layout");
 }
 
 namespace {
@@ -551,7 +543,7 @@ done_rtti:
     }
 
     hkpWorld* world = ((bhkRigidBody*)shape)->GetWorld1();
-    Opaque_14109cec0_v67* worldLink = (Opaque_14109cec0_v67*)(world ? ((Struct_14109cec0_v66*)world)->ownerWorld : nullptr);
+    Opaque_14109cec0_v67* worldLink = (Opaque_14109cec0_v67*)(world ? ((char *)((ahkpWorld*)world)->userData) : nullptr);
 
     uint32_t constraintCount = arr76.size;
     if (constraintCount) {

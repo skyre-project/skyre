@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "polymorphic_object.h"
 
 namespace {
 // a tree node; src: SHAPE (unk<offset>; read with movaps, so 16-aligned)
@@ -39,12 +40,8 @@ struct Struct_14113b210_rays {
 static_assert(sizeof(Struct_14113b210_rays) == 0x70, "Struct_14113b210_rays layout");
 static_assert(offsetof(Struct_14113b210_rays, activeMask) == 0x60, "activeMask");
 
-struct Struct_14113b210_collector;
-typedef float (*CollectorHitFn)(Struct_14113b210_collector* self, Struct_14113b210_node* leaf);
+typedef float (*CollectorHitFn)(PolymorphicObject* self, Struct_14113b210_node* leaf);
 // a per-ray hit collector; src: SHAPE (vtable slot 1 returns the new hit distance)
-struct Struct_14113b210_collector {
-    void** vtbl;
-};
 }
 
 extern "C" unsigned long long hkAabbTreeNodeManager_getNode_Size48(char* a, char* b);  // 141135e70
@@ -61,7 +58,7 @@ __forceinline Struct_14113b210_node* NodeAt(Struct_14113b210_tree* tree, uint16_
 
 extern "C" void sub_14113b210(Struct_14113b210_tree* tree /* src: GUESS (medium) */, Struct_14113b210_node* node /* src: GUESS (medium) */,
                               Struct_14113b210_node* endNode /* src: GUESS (medium) */, Struct_14113b210_rays* rays /* src: GUESS (medium) */,
-                              Struct_14113b210_collector** collectors /* src: GUESS (medium) */, const float* maxDistances /* src: GUESS (medium) */) {
+                              PolymorphicObject** collectors /* src: GUESS (medium) */, const float* maxDistances /* src: GUESS (medium) */) {
     alignas(16) float maxT[4];
     maxT[0] = maxDistances[0];
     maxT[1] = maxDistances[1];
@@ -103,8 +100,8 @@ extern "C" void sub_14113b210(Struct_14113b210_tree* tree /* src: GUESS (medium)
             }
             for (int ray = 0; ray < 4; ++ray) {
                 if (hkVector4Comparison_s_components[ray] & hits) {
-                    Struct_14113b210_collector* collector = collectors[ray];
-                    maxT[ray] = ((CollectorHitFn)collector->vtbl[1])(collector, node);
+                    PolymorphicObject* collector = collectors[ray];
+                    maxT[ray] = ((CollectorHitFn)(*(void ***)collector)[1])(collector, node);
                 }
             }
             farLimit = _mm_load_ps(maxT);

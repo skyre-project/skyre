@@ -67,24 +67,6 @@ struct Struct_actor_a0 {
 }
 
 namespace {
-// Struct_1409dc4a0_targetObj: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1409dc4a0_targetObj {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1409dc4a0_targetObj) == 0x1B, "Struct_1409dc4a0_targetObj layout");
-}
-
-namespace {
-// Struct_1409ddd80_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409ddd80_actor {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409ddd80_actor) == 0x1B, "Struct_1409ddd80_actor layout");
-}
-
-namespace {
 // Struct_1409d7080_cbData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409d7080_cbData {
     void* unk00;  // 00
@@ -829,7 +811,7 @@ __int64 SkyrimVM::ProcessEvent(TESEquipEvent* evt__p) {
 
         if (targetObj) {
             char* policy2 = (char*)&self->handlePolicy;  // src: GUESS (medium)
-            void* handle2 = (void*)((BSScript__IObjectHandlePolicy*)policy2)->GetHandleForObject(((Struct_1409dc4a0_targetObj*)targetObj)->formType, (void*)targetObj);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
+            void* handle2 = (void*)((BSScript__IObjectHandlePolicy*)policy2)->GetHandleForObject(((TESObjectREFR*)targetObj)->formType, (void*)targetObj);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
             if (uid) {
                 void* relayVm = self->impl;  // src: GUESS (medium)
                 SingleActorArgument args(((char*)evt->actor), relayVm);
@@ -919,7 +901,7 @@ __int64 SkyrimVM::ReceiveEvent(void* a2__p) {
 
         BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)self->impl;
         void* policy = vm->GetObjectHandlePolicy1();
-        unsigned long long actorHandle = ((BSScript__IObjectHandlePolicy*)policy)->GetHandleForObject(((Struct_1409ddd80_actor*)event->actor)->formType, event->actor);
+        unsigned long long actorHandle = ((BSScript__IObjectHandlePolicy*)policy)->GetHandleForObject(((TESForm*)event->actor)->formType, event->actor);
         BSScript__IVirtualMachine* relayVm = (BSScript__IVirtualMachine*)self->impl;
         {
             SinglePackageArg pkgArg(((char*)pkg), relayVm);

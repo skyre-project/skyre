@@ -1,6 +1,7 @@
 // name: hkbPoseMatchingGenerator::Activate  // src: COMMONLIB (vtable slot 0x4 of hkbPoseMatchingGenerator, declared by hkbPoseMatchingGenerator (CommonLib))
 // sub_140b04330: initializes ragdoll/pose mapping data and evaluates pose buffers across entries
 #include "types/hkMemoryAllocator.h"
+#include "types/hkbGeneratorOutput__Tracks.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkbBlenderGenerator.h"
 #include "types/hkaSkeletonMapper.h"
@@ -43,30 +44,12 @@ static_assert(sizeof(Struct_140b04330_entry) == 0x38, "Struct_140b04330_entry la
 }
 
 namespace {
-// Struct_140b04330_data: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b04330_data {
-    unsigned char _pad_0[0x34];
-    short poseOffset;  // 34  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b04330_data) == 0x36, "Struct_140b04330_data layout");
-}
-
-namespace {
 // Struct_140b04330_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b04330_item {
     unsigned char _pad_0[0x40];
     unsigned int unk40;  // 40
 };
 static_assert(sizeof(Struct_140b04330_item) == 0x44, "Struct_140b04330_item layout");
-}
-
-namespace {
-// Struct_140b04330_raw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b04330_raw {
-    unsigned char _pad_0[0x8];
-    unsigned short memSize;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b04330_raw) == 0xA, "Struct_140b04330_raw layout");
 }
 
 namespace {
@@ -198,8 +181,8 @@ extern "C" unsigned int sub_140b04330(hkbPoseMatchingGenerator* generator /* src
                             } else {
                                 hkMemoryRouter* tls1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                                 hkMemoryAllocator* heap1 = tls1->heap;
-                                Struct_140b04330_raw* raw = (Struct_140b04330_raw*)((void* (*)(hkMemoryAllocator*, uint64_t))(*(const hkMemoryAllocator_vtbl**)heap1)->blockAlloc)(heap1, 0x130);
-                                raw->memSize = 0x130;
+                                hkReferencedObject* raw = (hkReferencedObject*)((void* (*)(hkMemoryAllocator*, uint64_t))(*(const hkMemoryAllocator_vtbl**)heap1)->blockAlloc)(heap1, 0x130);
+                                raw->memSizeAndFlags = 0x130;
                                 Struct_140b04330_entry* entry = (Struct_140b04330_entry*)((char**)generator->children.data)[i];
                                 clonedGraph = (hkbBehaviorGraph*)hkbBehaviorGraph_hkbBehaviorGraph_FromGenerator((char*)raw, entry->generator, nullptr);
                             }
@@ -248,7 +231,7 @@ extern "C" unsigned int sub_140b04330(hkbPoseMatchingGenerator* generator /* src
                             hkaSkeletonUtils_transformLocalPoseToModelPose(
                                 animSkeleton->bones.size,
                                 (long long)animSkeleton->parentIndices.data,
-                                (__int64)(buf.data + ((Struct_140b04330_data*)buf.data)->poseOffset),
+                                (__int64)(buf.data + (*(short*)&((hkbGeneratorOutput__Tracks*)buf.data)->poseOffset)),
                                 (__int64)localPose);
 
                             Struct_140b04330_v29* ragdollData = (Struct_140b04330_v29*)ragdollSetup->data;

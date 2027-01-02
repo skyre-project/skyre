@@ -3,17 +3,10 @@
 // 16-byte entries {key, next}: base +0x20, capacity +4, free count +8, free cursor +0xc, sentinel +0x10.
 // Always returns 1 (an existing key is left alone).
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/_nested.h"
 #include <intrin.h>
 
-namespace {
-// Struct_14066c970_key: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14066c970_key {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14066c970_key) == 0x10, "Struct_14066c970_key layout");
-}
 namespace {
 struct Ent {
     void* key;
@@ -75,8 +68,8 @@ extern "C" char sub_14066c970(clib::BSTScatterTableBody* tbl /* src: GUESS (medi
                             prev->next = freeSlot;
                             Ent* sentinel = (Ent*)tbl->sentinel;  // src: GUESS (medium)
                             bucket->key = *pkey;
-                            Struct_14066c970_key* key = (Struct_14066c970_key*)*pkey;  // src: GUESS (medium)
-                            if (key) _InterlockedIncrement((volatile long*)key->refCount);
+                            CountedObject* key = (CountedObject*)*pkey;  // src: GUESS (medium)
+                            if (key) _InterlockedIncrement((volatile long*)&key->refCount);
                             bucket->key = key;
                             bucket->next = sentinel;
                         }

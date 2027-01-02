@@ -43,14 +43,6 @@ struct Struct_1414db7c0_initEntry_2 {
 static_assert(sizeof(Struct_1414db7c0_initEntry_2) == 0x10, "Struct_1414db7c0_initEntry_2 layout");
 }
 namespace {
-// Struct_1414db7c0_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414db7c0_state {
-    unsigned char _pad_0[0x8];
-    unsigned char functionTable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414db7c0_state) == 0x10, "Struct_1414db7c0_state layout");
-}
-namespace {
 // Struct_1414db7c0_varSlot: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1414db7c0_varSlot {
     unsigned char _pad_0[0x10];
@@ -255,10 +247,10 @@ void* BSScript__UnlinkedTypes__Object::ClearClassInfo() {
             do {
                 --stateRemaining;
                 if (stateEntry->next) {
-                    Struct_1414db7c0_state* state = (Struct_1414db7c0_state*)stateEntry->state;  // src: GUESS (medium) (state object)
+                    BSScript__UnlinkedTypes__Object* state = (BSScript__UnlinkedTypes__Object*)stateEntry->state;  // src: GUESS (medium) (state object)
                     if (state) {
                         UnlinkedTypes_Object_ClearFunctionTable(state, 1);
-                        BSTScatterTable_Clear_a8220(&state->functionTable);
+                        BSTScatterTable_Clear_a8220(&state->compilationTime);
                         ScrapHeap_Deallocate(((Struct_1414db7c0_state_b*)state)[-1].allocator, (char*)state - 8);
                     }
                     stateEntry->next = 0;

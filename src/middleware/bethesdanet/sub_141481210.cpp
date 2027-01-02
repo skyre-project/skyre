@@ -2,6 +2,7 @@
 // sub_141481210: allocates a one-pointer holder and a 0x1270-byte object, constructs the object from (z, request), passes
 // a {object, callback} record to the source's first virtual function, then fills the out handle with {holder, deleter}.
 #include "global_names.h"  // global names
+#include "polymorphic_object.h"
 
 namespace {
 // Struct_141481210_handle: the out handle this function fills; src: SHAPE (holder pointer + function pointer)
@@ -20,14 +21,8 @@ struct Struct_141481210_callback {
 };
 static_assert(sizeof(Struct_141481210_callback) == 0x20, "Struct_141481210_callback layout");
 
-struct Struct_141481210_source;
-typedef void (*Fn_141481210_sourceSlot0)(Struct_141481210_source* self, Struct_141481210_callback* callback);
+typedef void (*Fn_141481210_sourceSlot0)(PolymorphicObject* self, Struct_141481210_callback* callback);
 
-// Struct_141481210_source: an object called through slot 0 of its vtable; src: SHAPE
-struct Struct_141481210_source {
-    Fn_141481210_sourceSlot0* vtbl;  // 00
-};
-static_assert(sizeof(Struct_141481210_source) == 0x8, "Struct_141481210_source layout");
 }
 
 extern "C" void* (*DAT_143356368)(unsigned long long size);  // allocator function pointer
@@ -36,7 +31,7 @@ extern "C" void* bnet_DeleteObject_7e300(void* p);  // 14147e300
 extern "C" void sub_14147e400(void* p);
 
 extern "C" Struct_141481210_handle* sub_141481210(Struct_141481210_handle* object /* src: GUESS (medium) */,
-                                                  Struct_141481210_source* source /* src: GUESS (medium) */,
+                                                  PolymorphicObject* source /* src: GUESS (medium) */,
                                                   void* z /* src: GUESS (low) */,
                                                   void* request /* src: GUESS (low) */) {
     void** holder = (void**)g_bnet_ModDetails_dtor_pItem(8);
@@ -49,7 +44,7 @@ extern "C" Struct_141481210_handle* sub_141481210(Struct_141481210_handle* objec
     callback.function = (void*)&bnet_DeleteObject_7e300;
     callback.unk10 = nullptr;
     callback.unk18 = nullptr;
-    source->vtbl[0](source, &callback);
+    (*(Fn_141481210_sourceSlot0 **)source)[0](source, &callback);
 
     object->holder = holder;
     object->deleter = (void*)&sub_14147e400;

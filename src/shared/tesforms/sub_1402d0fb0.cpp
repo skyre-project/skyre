@@ -3,17 +3,11 @@
 // low 10 bits = strong count; last release calls its vtable slot 1), then free storage, zero the size, destroy
 // members/base.
 #include "types/_nested.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 
-namespace {
-// Struct_1402d0fb0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402d0fb0_elem {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRef[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402d0fb0_elem) == 0x28, "Struct_1402d0fb0_elem layout");
-}
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
@@ -36,9 +30,9 @@ extern "C" void sub_1402d0fb0(clib::BSTArray<void>* self) {
         if (*pSize != 0) {
             unsigned long long remaining = *pSize;  // src: GUESS (medium)
             do {
-                Struct_1402d0fb0_elem* elem = (Struct_1402d0fb0_elem*)*elems;  // src: GUESS (medium)
+                TESObjectREFR* elem = (TESObjectREFR*)*elems;  // src: GUESS (medium)
                 if (elem) {
-                    NiRefObject* countedSub = (NiRefObject*)&elem->handleRef;  // src: GUESS (medium)
+                    NiRefObject* countedSub = (NiRefObject*)&static_cast<BSHandleRefObject&>(*elem);  // src: GUESS (medium)
                     if ((((unsigned)_InterlockedExchangeAdd((long*)&countedSub->_refCount, -1) - 1) & 0x3ff) == 0)
                         countedSub->DeleteThis();
                 }

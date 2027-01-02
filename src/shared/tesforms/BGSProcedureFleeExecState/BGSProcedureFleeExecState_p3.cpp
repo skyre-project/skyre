@@ -2,6 +2,7 @@
 // Layout: types/BGSProcedureFleeExecState.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureFleeExecState.cpp.
 #include "types/BGSProcedureFleeExecState.h"
+#include "types/DoorTeleportData.h"
 #include "polymorphic_object.h"
 #include <windows.h>
 #include <intrin.h>
@@ -28,8 +29,6 @@ extern "C" char DAT_14331c458[];
 struct Pathing;
 // Opaque_14068be80_extra: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14068be80_extra;
-// Opaque_14046c110_refNode: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14046c110_refNode;
 namespace {
 // Struct_14046c110_lockData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14046c110_lockData {
@@ -60,14 +59,6 @@ struct Vec3Pad {
 };
 }
 #pragma comment(linker, "/alternatename:alt_140301090=sub_140301090")
-namespace {
-// Struct_14046b300_handleObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14046b300_handleObj {
-    unsigned char _pad_0[0x8];
-    unsigned char handleRefCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14046b300_handleObj) == 0x10, "Struct_14046b300_handleObj layout");
-}
 namespace {
 // Struct_14046b300_outPos: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14046b300_outPos {
@@ -145,7 +136,7 @@ char BGSProcedureFleeExecState::EvaluateReferenceforTeleportDoor(TESObjectREFR* 
     char pathA[80];  // src: GUESS (low)
     char pathB[48];  // src: GUESS (low)
     Pathing_MakePathingLocation_d71a0(Pathing_pInstance, pathA, targetRef);
-    Opaque_14046c110_refNode* refNode = (Opaque_14046c110_refNode*)((char* (*)(char*))TESObjectREFR_GetTeleport)((char*)self);  // src: GUESS (low)
+    DoorTeleportData* refNode = (DoorTeleportData*)((char* (*)(char*))TESObjectREFR_GetTeleport)((char*)self);  // src: GUESS (low)
     Vec3Pad defaultPos;  // src: GUESS (medium)
     defaultPos.x = (*(float*)&NiPoint3_ZERO);
     defaultPos.y = g_HighProcessData_ctor_float;
@@ -219,9 +210,9 @@ float* BGSProcedureFleeExecState::CalculateFleePointExterior(float* outPos /* sr
             TESObjectREFR* heldRef = (TESObjectREFR*)spstaticTeleportDoor;  // src: GUESS (medium)
             if (heldRef) {
                 spstaticTeleportDoor = nullptr;
-                Struct_14046b300_handleObj* handleObj = (Struct_14046b300_handleObj*)&static_cast<BSHandleRefObject&>(*heldRef);  // src: GUESS (medium)
-                if ((_InterlockedDecrement((volatile long*)&handleObj->handleRefCount) & 0x3FF) == 0) {
-                    ((NiRefObject*)handleObj)->DeleteThis();
+                NiRefObject* handleObj = (NiRefObject*)&static_cast<BSHandleRefObject&>(*heldRef);  // src: GUESS (medium)
+                if ((_InterlockedDecrement((volatile long*)&handleObj->_refCount) & 0x3FF) == 0) {
+                    handleObj->DeleteThis();
                 }
             }
         } else if (otherRef) {

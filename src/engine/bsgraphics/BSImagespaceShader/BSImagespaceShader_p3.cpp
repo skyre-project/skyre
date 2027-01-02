@@ -2,6 +2,7 @@
 // Layout: types/BSImagespaceShader.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSImagespaceShader.cpp.
 #include "types/BSTriShape.h"
+#include "types/_nested.h"
 #include "types/BSSpinLockState.h"
 #include "types/BSRenderPass.h"
 #include "types/BSShader.h"
@@ -9,14 +10,6 @@
 #include <intrin.h>
 #include "types/ImageSpaceManager.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_141565090_lockHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141565090_lockHolder {
-    int ownerThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141565090_lockHolder) == 0x8, "Struct_141565090_lockHolder layout");
-}
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" BSSpinLockState* BSGraphics_GetThreadRenderContext();  // 141555990
 extern "C" void BSBatchRenderer_RenderPassImmediately(BSRenderPass* p, unsigned a, unsigned b, unsigned c);  // 141560340
@@ -28,7 +21,7 @@ extern "C" ImageSpaceManager* DAT_1433d40a0;
 // sub_141565090: vtable-driven call sequence with a thread-owned lock release, then tail-call sub_1415608d0(true).
 long long BSImagespaceShader::Render(BSTriShape* fallbackTarget /* src: GUESS (low) (fallback target, replaced from global when null) */) {
     SKD_FN(141565090);
-    Struct_141565090_lockHolder* lockGuard;  // src: GUESS (medium) (out-param filled by sub_140199fa0)
+    clib::BSSpinLock* lockGuard;  // src: GUESS (medium) (out-param filled by sub_140199fa0)
     this->PreRender();
     BSSpinLockState* renderLock = BSGraphics_GetThreadRenderContext();  // src: GUESS (medium) (lock object passed to sub_140199fa0)
     BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)renderLock);
@@ -37,12 +30,12 @@ long long BSImagespaceShader::Render(BSTriShape* fallbackTarget /* src: GUESS (l
     BSRenderPass* renderPass = (BSRenderPass*)this->MakeRenderPass(0, fallbackTarget, 0x5C006076, false, nullptr);  // src: GUESS (medium) (BSShader::MakeRenderPass)
     BSBatchRenderer_RenderPassImmediately(renderPass, 0x5C006076u, 0u, 0u);  // BSRenderPass::Draw
     renderPass->ClearRenderPass();  // BSRenderPass::ClearRenderPass
-    Struct_141565090_lockHolder* lockHolder = lockGuard;  // src: GUESS (medium) (owner/count pair, lock released below)
+    clib::BSSpinLock* lockHolder = lockGuard;  // src: GUESS (medium) (owner/count pair, lock released below)
     if (lockHolder) {
         _mm_lfence();
-        if (*(volatile long*)&lockHolder->ownerThread == (long)GetCurrentThreadId()) {
+        if (*(volatile long*)&lockHolder->owningThread == (long)GetCurrentThreadId()) {
             if (*(volatile long*)&lockHolder->lockCount == 1) {
-                lockHolder->ownerThread = 0;
+                lockHolder->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&lockHolder->lockCount, 0, 1);
             } else {

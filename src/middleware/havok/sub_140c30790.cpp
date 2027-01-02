@@ -5,6 +5,7 @@
 // the GSK (sub_140c2f850) and returns the separating distance (w of the normal). Temp capsules are released after.
 // Written from the retail asm (633 bytes).
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpAgent3ProcessInput.h"
 #include "types/hkMemoryRouter.h"
 #include "types/Struct_140c2fc10.h"
 #include "types/hkpCapsuleShape.h"
@@ -13,19 +14,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140c30790_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c30790_a1 {
-    unsigned char _pad_0[0x30];
-    unsigned char rotationRowX[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char rotationRowY[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char rotationRowZ[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char translation[0x20];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140c30790_a1) == 0x88, "Struct_140c30790_a1 layout");
-}
 
 // hkpCapsuleShape in sub_140c30790: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
@@ -80,17 +68,17 @@ static_assert(offsetof(GskTemp, out) == 0x20, "gsk temp");
 
 extern "C" float sub_140c30790(Struct_140c2fc10* fatPair /* src: GUESS (medium) */, char* a2, unsigned char* agentState /* src: GUESS (medium) */) {
     InputCopy c;
-    c.m60 = *(__m128*)((Struct_140c30790_a1*)fatPair)->translation;
-    c.m30 = *(__m128*)((Struct_140c30790_a1*)fatPair)->rotationRowX;
-    c.m40 = *(__m128*)((Struct_140c30790_a1*)fatPair)->rotationRowY;
-    c.m50 = *(__m128*)((Struct_140c30790_a1*)fatPair)->rotationRowZ;
+    c.m60 = *(__m128*)&((hkpAgent3ProcessInput*)fatPair)->aTb.translation;
+    c.m30 = *(__m128*)&((hkpAgent3ProcessInput*)fatPair)->aTb;
+    c.m40 = *(__m128*)&((hkpAgent3ProcessInput*)fatPair)->aTb.rotation.col1;
+    c.m50 = *(__m128*)&((hkpAgent3ProcessInput*)fatPair)->aTb.rotation.col2;
     c.q[0] = (char*)fatPair->bodyA;
     c.q[1] = (char*)fatPair->bodyB;
     c.q[2] = (char*)fatPair->unk10;
     c.q[3] = (char*)fatPair->collisionInput;
     c.q[4] = (char*)fatPair->contactManager;
     c.f70 = fatPair->unk70;
-    c.m80 = *(__m128*)((Struct_140c30790_a1*)fatPair)->unk80;
+    c.m80 = *(__m128*)&((hkpAgent3ProcessInput*)fatPair)->linearTimInfo;
     unsigned char fl = agentState[0xb];
     int capsule[2] = {fl & 1, fl & 2};
     CdBody** slots[2] = {(CdBody**)&c.q[0], (CdBody**)&c.q[1]};
@@ -122,7 +110,7 @@ extern "C" float sub_140c30790(Struct_140c2fc10* fatPair /* src: GUESS (medium) 
         }
     }
     GskTemp t;
-    hkpGskCache_init(t.entry, *(long long*)c.q[0], *(void**)c.q[1], ((Struct_140c30790_a1*)fatPair)->rotationRowX);
+    hkpGskCache_init(t.entry, *(long long*)c.q[0], *(void**)c.q[1], &((hkpAgent3ProcessInput*)fatPair)->aTb);
     hkPredGskAgent3_sepNormal((float***)&c, (int64_t)a2, t.entry, &t.out);
     for (int i = 0; i < 2; ++i) {
         CdBody* s = saved[i];

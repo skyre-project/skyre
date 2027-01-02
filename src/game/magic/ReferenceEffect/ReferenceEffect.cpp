@@ -1,6 +1,7 @@
 // ReferenceEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ReferenceEffect.h
 #include "types/NiRefObject.h"
+#include "types/Actor.h"
 #include "types/BSHandleRefObject.h"
 #include "types/OwnedCameraEffectController.h"
 #include "types/MemoryManager.h"
@@ -31,15 +32,6 @@ struct Struct_RelGuard_1405dbb40_p {
 }
 
 namespace {
-// Struct_1405db4e0_vt0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405db4e0_vt0 {
-    unsigned char _pad_0[0x380];
-    void* unk380;  // 380
-};
-static_assert(sizeof(Struct_1405db4e0_vt0) == 0x388, "Struct_1405db4e0_vt0 layout");
-}
-
-namespace {
 // Struct_1405db910_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405db910_p {
     unsigned char _pad_0[0x8];
@@ -55,15 +47,6 @@ static_assert(sizeof(Struct_1405db910_p) == 0x30, "Struct_1405db910_p layout");
 }
 
 namespace {
-// Struct_1405db710_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405db710_resolved {
-    unsigned char _pad_0[0x60];
-    char* cell;  // 60  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405db710_resolved) == 0x68, "Struct_1405db710_resolved layout");
-}
-
-namespace {
 // Struct_1405db4e0_targetRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405db4e0_targetRef {
     unsigned int unk00;  // 00
@@ -76,16 +59,6 @@ static_assert(sizeof(Struct_1405db4e0_targetRef) == 0x14, "Struct_1405db4e0_targ
 // Opaque_1405db4e0_resolved: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405db4e0_resolved;
 
-namespace {
-// Struct_1405db4e0_vt1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405db4e0_vt1 {
-    unsigned char _pad_0[0x78];
-    void* unk78;  // 78
-    unsigned char _pad_80[0x80];
-    void* unk100;  // 100
-};
-static_assert(sizeof(Struct_1405db4e0_vt1) == 0x108, "Struct_1405db4e0_vt1 layout");
-}
 extern "C" char DAT_1418fa660[];
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" char vtbl_1418fa660[];
@@ -249,19 +222,19 @@ unsigned int ReferenceEffect::Update_1405db4e0(float deltaTime /* src: GUESS (me
     unsigned char result = 0;  // src: GUESS (low)
     bool shouldLatch = false;  // src: GUESS (medium)
     if (targetRef && !(targetRef->formFlags & 0x820)) {
-        Struct_1405db4e0_vt0* targetVtable = (Struct_1405db4e0_vt0*)*(char**)targetRef;
-        FnI getNodeFunction = ((FnI)((const TESObjectREFR_vtbl*)targetVtable)->Get3D2);  // class: GUESS (confidence: medium) (read, not recorded)
+        TESObjectREFR_vtbl* targetVtable = (TESObjectREFR_vtbl*)*(char**)targetRef;
+        FnI getNodeFunction = ((FnI)targetVtable->Get3D2);  // class: GUESS (confidence: medium) (read, not recorded)
         if (getNodeFunction(targetRef)) {
             shouldLatch = true;
         } else {
             ReferenceEffectController* controller = this->controller;  // src: GUESS (medium)
             if (controller) {
-                Struct_1405db4e0_vt1* controllerVtable = (Struct_1405db4e0_vt1*)*(char**)controller;
-                FnI attachRootFunction = ((FnI)((const ReferenceEffectController_vtbl*)controllerVtable)->GetAttachRoot);  // class: GUESS (confidence: medium) (read, not recorded)
+                ReferenceEffectController_vtbl* controllerVtable = (ReferenceEffectController_vtbl*)*(char**)controller;
+                FnI attachRootFunction = ((FnI)controllerVtable->GetAttachRoot);  // class: GUESS (confidence: medium) (read, not recorded)
                 if (attachRootFunction(controller)) {
                     shouldLatch = true;
                 } else {
-                    FnB allowNoNodeFunction = ((FnB)((const ReferenceEffectController_vtbl*)controllerVtable)->GetAllowNo3D);  // class: GUESS (confidence: medium) (read, not recorded)
+                    FnB allowNoNodeFunction = ((FnB)controllerVtable->GetAllowNo3D);  // class: GUESS (confidence: medium) (read, not recorded)
                     if (allowNoNodeFunction(controller)) shouldLatch = true;
                 }
             }
@@ -304,12 +277,12 @@ char ReferenceEffect::UpdateParentCell(NiAVObject* a_object /* src: GUESS (high)
     SKD_FN(1405db710);
     unsigned handle = this->target;  // src: GUESS (medium) (handle copied from this->target)
     NiNode* childObj = 0;  // src: GUESS (low) (object picked from cell node children)
-    Struct_1405db710_resolved* resolved = 0;  // src: GUESS (medium) (out-param of handle lookup)
+    Actor* resolved = 0;  // src: GUESS (medium) (out-param of handle lookup)
     RelGuard relGuard = {0};  // src: GUESS (low)
     char result = BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&resolved);
     relGuard.p = (char*)resolved;
     if (resolved) {
-        TESObjectCELL* cachedCell = (TESObjectCELL*)resolved->cell;  // src: GUESS (medium) (cell cached from resolved object) [retyped cachedCell -> TESObjectCELL: GUESS (confidence: medium), read off the code]
+        TESObjectCELL* cachedCell = (TESObjectCELL*)resolved->parentCell;  // src: GUESS (medium) (cell cached from resolved object) [retyped cachedCell -> TESObjectCELL: GUESS (confidence: medium), read off the code]
         this->cell = cachedCell;
         if (a_object && cachedCell) {
             NiNode* cellRoot = TESObjectCELL_Get3D(cachedCell);  // src: GUESS (low) (node returned for cached cell)

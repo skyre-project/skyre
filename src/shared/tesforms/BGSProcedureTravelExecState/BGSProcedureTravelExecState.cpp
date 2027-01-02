@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/TESObjectREFR.h"
 #include "types/_nested.h"
 #include "types/NiPoint3.h"
@@ -36,15 +37,6 @@
 #include "types/BGSProcedureTravelExecState.h"
 #include "types/_nested.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140488760_newHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140488760_newHandle {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140488760_newHandle) == 0xC, "Struct_140488760_newHandle layout");
-}
 
 struct Pathing;
 
@@ -391,7 +383,7 @@ void BGSProcedureTravelExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS 
     PathingStreamLoadGame_ctor((char*)tmpPtr, (char*)buf);
     handle[0] = 0;
     (*(void (**)(void*, void*))(*(char**)tmpPtr + 0x68))(tmpPtr, handle);
-    Struct_140488760_newHandle* newHandle = (Struct_140488760_newHandle*)handle[0];  // src: GUESS (medium) new handle
+    CountedObject* newHandle = (CountedObject*)handle[0];  // src: GUESS (medium) new handle
     PathingRequest* oldHandle = this->request;  // src: GUESS (medium) previous handle
     if ((unsigned long long)newHandle != (unsigned long long)oldHandle) {
         if (newHandle)

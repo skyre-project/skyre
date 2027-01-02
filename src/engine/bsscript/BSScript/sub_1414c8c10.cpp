@@ -1,19 +1,10 @@
 // name: BSScript_AppendRefcountedEntry  // src: GUESS (confidence: low) (reserves a 0x18-byte BSTArray slot, copies a dword and two pointers, AddRefs both)
 // sub_1414c8c10: append 0x18-byte element (dword + two refcounted ptrs) into BSTArray via allocator functor
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1414c8c10_secondRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414c8c10_secondRef {
-    long unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414c8c10_secondRef) == 0xC, "Struct_1414c8c10_secondRef layout");
-}
 
 namespace {
 // Struct_1414c8c10_newElem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -52,7 +43,7 @@ extern "C" unsigned sub_1414c8c10(clib::BSTArray<void>* array /* src: GUESS (med
         _InterlockedIncrement(firstRef);
     newElem->secondRef = srcElem->secondRef;
     // copy the second refcounted pointer and take a reference on its counter at +8
-    volatile Struct_1414c8c10_secondRef* secondRef = (Struct_1414c8c10_secondRef*)srcElem->secondRef;  // src: GUESS (medium)
+    volatile CountedObject* secondRef = (CountedObject*)srcElem->secondRef;  // src: GUESS (medium)
     if (secondRef)
         _InterlockedIncrement((volatile long*)&secondRef->refCount);
     return newIndex;  // src: GUESS (low)

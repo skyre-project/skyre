@@ -9,13 +9,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140650a10_sub_1404d45c0: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140650a10_sub_1404d45c0 {
-    unsigned char _pad_0[0x9];
-    signed char unk09;  // 09
-};
-}
 extern "C" unsigned DAT_14369a278;
 extern "C" void* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" void sub_1411f3cc0(BSPathManager*);
@@ -68,12 +61,12 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent(PositionPlay
     TagScope scope(tagSlot);  // src: GUESS (low)
     if (*((int*)cmd) == 1) {
         // command 1: mark the singleton's flag byte on
-        ((Struct_140650a10_sub_1404d45c0*)(BSPathManager_GetSingleton()))->unk09 = 1;
+        ((BSPathManager*)(BSPathManager_GetSingleton()))->forceImmediate = 1;
     } else if (*((int*)cmd) == 2) {
         // command 2: run the helper on the singleton, then clear the flag byte
         BSPathManager* obj = (BSPathManager*)BSPathManager_GetSingleton();  // object passed to the helper (src: GUESS (low))
         sub_1411f3cc0(obj);  // src: GUESS (low)
-        ((Struct_140650a10_sub_1404d45c0*)(BSPathManager_GetSingleton()))->unk09 = 0;
+        ((BSPathManager*)(BSPathManager_GetSingleton()))->forceImmediate = 0;
     }
     return BSEventNotifyControl::kContinue;
 }

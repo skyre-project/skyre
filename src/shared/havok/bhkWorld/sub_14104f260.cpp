@@ -5,6 +5,7 @@
 // The owner object's lock at (*(owner+0x430))+0xc598 (owner = vfunc +0x140) is held across the body.
 #include "mem_context.h"
 #include "types/ahkpWorld.h"
+#include "types/hkpSimulationIsland.h"
 #include "types/hkpWorld.h"
 #include "types/bhkMemorySystem.h"
 #include "types/bhkWorld.h"
@@ -44,15 +45,6 @@ struct Struct_14104f260_penetrationUtils {
 static_assert(sizeof(Struct_14104f260_penetrationUtils) == 0x20, "Struct_14104f260_penetrationUtils layout");
 }
 
-namespace {
-// Struct_14104f260_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14104f260_record {
-    unsigned char _pad_0[0x2C];
-    unsigned short islandIndex;  // 2C  src: GUESS (medium)
-    unsigned char _pad_2E[0x2];
-};
-static_assert(sizeof(Struct_14104f260_record) == 0x30, "Struct_14104f260_record layout");
-}
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 extern "C" void bhkCharacterController_SetWorld(long long* self, bhkWorld* x);  // 141064570
@@ -118,8 +110,8 @@ extern "C" void sub_14104f260(bhkWorld* world /* src: GUESS (medium) */, Struct_
         }
         hkpWorldOperationUtil_cleanupDirtyIslands((char*)havokWorld);
         for (int recIdx = 0; recIdx < havokWorld->activeSimulationIslands.size; ++recIdx) {
-            Struct_14104f260_record* record = (Struct_14104f260_record*)*(char**)((char*)havokWorld->activeSimulationIslands.data + 8 * (long long)recIdx);  // src: GUESS (medium) entity record
-            if (record->islandIndex != 0xffff)
+            hkpSimulationIsland* record = (hkpSimulationIsland*)*(char**)((char*)havokWorld->activeSimulationIslands.data + 8 * (long long)recIdx);  // src: GUESS (medium) entity record
+            if (record->storageIndex != 0xffff)
                 hkpWorldOperationUtil_markIslandInactive((char*)havokWorld, (char*)record);
         }
         hkpWorldOperationUtil_cleanupDirtyIslands((char*)havokWorld);

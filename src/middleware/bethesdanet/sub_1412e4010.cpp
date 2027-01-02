@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
 namespace {
 // Struct_1412e4010_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -11,15 +12,6 @@ struct Struct_1412e4010_ptr {
     unsigned long long userID;  // 4B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412e4010_ptr) == 0x4C0, "Struct_1412e4010_ptr layout");
-}
-
-namespace {
-// Struct_1412e4010_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412e4010_ctx {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412e4010_ctx) == 0x1A78, "Struct_1412e4010_ctx layout");
 }
 
 namespace {
@@ -105,8 +97,8 @@ extern "C" char* sub_1412e4010(char* self /* src: GUESS (medium) */, unsigned lo
                 void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
                 char* obj = bnet_Mods_UpdateMediaRequest_ctor(mem, &SP(sp), media, &h);
                 Holder h2(obj, &bnet_DeleteObject_d7500);
-                Struct_1412e4010_ctx* ctx = (Struct_1412e4010_ctx*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(ctx->network, self, &h2);
+                bnet__GlobalContext* ctx = (bnet__GlobalContext*)bnet_GetGlobalContext();
+                bnet_Network_StartRequest((char *)ctx->network, self, &h2);
                 if (h2.deleter)
                     h2.deleter(h2.ptr);
                 h2.ptr = nullptr;

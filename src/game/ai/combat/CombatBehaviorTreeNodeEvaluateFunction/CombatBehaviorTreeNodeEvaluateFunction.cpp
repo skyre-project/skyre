@@ -31,15 +31,6 @@ static_assert(sizeof(Struct_1408a8f50_this) == 0x30, "Struct_1408a8f50_this layo
 // Opaque_1408a8fe0_combatState: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408a8fe0_combatState;
 
-namespace {
-// Struct_14087d8f0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14087d8f0_tlsBlock {
-    unsigned char _pad_0[0x6A0];
-    CombatBehaviorThread* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_14087d8f0_tlsBlock) == 0x6A8, "Struct_14087d8f0_tlsBlock layout");
-}
-
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_143254d90;
@@ -93,8 +84,8 @@ void CombatBehaviorTreeNodeEvaluateFunction::Update_CombatBehaviorEquipContext(C
     SKD_FN(14087d8f0);
     long long stateBefore = (long long)thread->currentNode;  // snapshot to detect re-entry  // src: GUESS (high)
     unsigned int tlsIndex = g_tls_index;  // TLS slot index  // src: GUESS (low)
-    Struct_14087d8f0_tlsBlock* tlsBlock = (Struct_14087d8f0_tlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (low)
-    CombatBehaviorThread* tlsState = tlsBlock->currentThread;  // src: GUESS (low)
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (low)
+    CombatBehaviorThread* tlsState = (CombatBehaviorThread *)tlsBlock->currentThread;  // src: GUESS (low)
     Pair16 range = *(Pair16*)&tlsState->currentContextPtr;  // src: GUESS (low)
     long long arg = 0;  // src: GUESS (low)
     if (range.p)
@@ -151,8 +142,8 @@ void CombatBehaviorTreeNodeEvaluateFunction::Update_CombatBehaviorContextFlee(Co
     SKD_FN(1408a8f50);
     // this+0x28 holds the callback; context carries the snapshot key at +0x138
     unsigned long long before = (unsigned long long)context->currentNode;  // src: GUESS (medium) snapshot of context+0x138
-    Struct_14087d8f0_tlsBlock* thread = (Struct_14087d8f0_tlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) TLS block
-    TlsSlot slot = *(TlsSlot*)&(thread->currentThread)->currentContextPtr;  // src: GUESS (medium) TLS slot record
+    ModuleTlsBlock* thread = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) TLS block
+    TlsSlot slot = *(TlsSlot*)&(((CombatBehaviorThread *)thread->currentThread))->currentContextPtr;  // src: GUESS (medium) TLS slot record
     unsigned long long arg;  // src: GUESS (low) callback argument
     if (slot.p)
         arg = *(unsigned long long*)slot.p + slot.d;
@@ -221,8 +212,8 @@ __int64 CombatBehaviorTreeNodeEvaluateFunction::Evaluate_1408d7a90(CombatBehavio
             unsigned int d;
         } s;
     } record;  // src: GUESS (low)
-    Struct_14087d8f0_tlsBlock* tlsBlock = (Struct_14087d8f0_tlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned __int64)g_tls_index * 8);  // src: GUESS (medium)
-    record.v = _mm_loadu_si128((__m128i*)&(tlsBlock->currentThread)->currentContextPtr);  // TLS +0x6a0 holds a pointer
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned __int64)g_tls_index * 8);  // src: GUESS (medium)
+    record.v = _mm_loadu_si128((__m128i*)&(((CombatBehaviorThread *)tlsBlock->currentThread))->currentContextPtr);  // TLS +0x6a0 holds a pointer
     __int64 arg;  // src: GUESS (medium)
     if (record.s.p)
         arg = *(__int64*)record.s.p + record.s.d;

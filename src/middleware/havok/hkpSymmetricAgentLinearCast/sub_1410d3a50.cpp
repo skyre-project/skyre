@@ -17,15 +17,6 @@ struct Struct_1410d3a50_v5 {
 static_assert(sizeof(Struct_1410d3a50_v5) == 0x18, "Struct_1410d3a50_v5 layout");
 }
 
-namespace {
-// Struct_1410d3a50_base: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410d3a50_base {
-    unsigned char _pad_0[0x3020];
-    unsigned char toiNormal[0x8];  // 3020  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d3a50_base) == 0x3028, "Struct_1410d3a50_base layout");
-}
-
 extern "C" char hkpHeightFieldAgent_processCollision(long long, uintptr_t*, long long, long long, void*);  // 1410d3b80
 extern "C" char DAT_1418ea790[];
 
@@ -44,7 +35,7 @@ extern "C" char sub_1410d3a50(long long agent /* src: GUESS (medium) */, long lo
         } while ((uintptr_t)((char*)cursor - 0x10) < *(uintptr_t*)base);
     }
     if (v6 != base->unk3030) {
-        *(__m128*)((Struct_1410d3a50_base*)base)->toiNormal = _mm_xor_ps(*(__m128*)((Struct_1410d3a50_base*)base)->toiNormal, *(__m128*)kMask_SSS0);
+        *(__m128*)&((hkpProcessCollisionOutput*)base)->toi.contactPoint.separatingNormal = _mm_xor_ps(*(__m128*)&((hkpProcessCollisionOutput*)base)->toi.contactPoint.separatingNormal, *(__m128*)kMask_SSS0);
         unsigned char dimSwap = ((char*)base)[0x3048];
         status = ((char*)base)[0x3049];
         ((char*)base)[0x304a] = (0x10 * (((char*)base)[0x304a] & 0xF)) | ((unsigned char)((char*)base)[0x304a] >> 4);

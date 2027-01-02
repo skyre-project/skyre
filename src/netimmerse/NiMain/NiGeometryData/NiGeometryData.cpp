@@ -1,6 +1,7 @@
 // NiGeometryData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiGeometryData.h
 #include "types/NiBinaryStream.h"
+#include "types/Script.h"
 #include "types/NiColorA.h"
 #include "types/NiPoint2.h"
 #include "types/NiPoint3.h"
@@ -22,8 +23,6 @@
 // Opaque_140ef9cc0_norms: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ef9cc0_norms;
 
-// Opaque_140ef9cc0_verts: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ef9cc0_verts;
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 extern "C" void NiStream_GetGroupFromID(char* self, unsigned int index);  // 140ee54b0
@@ -92,7 +91,7 @@ void NiGeometryData::LoadBinary(NiStream* stream) {
 
     if (hasVertices) {
         unsigned short count = this->vertices;
-        Opaque_140ef9cc0_verts* verts = (Opaque_140ef9cc0_verts*)MMAlloc(12ULL * count, 0x10);
+        Script* verts = (Script*)MMAlloc(12ULL * count, 0x10);
         *(void**)&this->vertex = verts;
         if (this->saveVertexData != 0) {
             NiStreamLoadBinary(*stream, (float*)verts, 3 * this->vertices);

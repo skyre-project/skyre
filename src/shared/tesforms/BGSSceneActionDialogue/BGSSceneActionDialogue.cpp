@@ -1,6 +1,7 @@
 // BGSSceneActionDialogue: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSceneActionDialogue.h
 #include "types/NiRefObject.h"
+#include "types/BSHandleRefObject.h"
 #include "types/ExtraSayToTopicInfo.h"
 #include "types/BGSSceneActionDialogue.h"
 #include "types/BGSSceneAction.h"
@@ -20,33 +21,6 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "global_names.h"  // global names
 #include "singletons.h"
-
-namespace {
-// Struct_1403ab990_sceneActorRef_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403ab990_sceneActorRef_2 {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403ab990_sceneActorRef_2) == 0x30, "Struct_1403ab990_sceneActorRef_2 layout");
-}
-
-namespace {
-// Struct_1403ab8b0_resolved: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403ab8b0_resolved {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403ab8b0_resolved) == 0x28, "Struct_1403ab8b0_resolved layout");
-}
-
-namespace {
-// Struct_1403ab990_sceneActorRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403ab990_sceneActorRef {
-    unsigned char _pad_0[0x20];
-    void* handleRefObject;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403ab990_sceneActorRef) == 0x28, "Struct_1403ab990_sceneActorRef layout");
-}
 
 extern "C" char DAT_141859580[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -301,15 +275,15 @@ char BGSSceneActionDialogue::EndAction(BGSScene* scene /* src: GUESS (medium) */
     char* target = 0;  // src: GUESS (low)
     unsigned* handleRef = scene->parentQuest->GetAliasedRef(&handle, this->actorID);  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handleRef, &child);  // src: GUESS (low)
-    Struct_1403ab8b0_resolved* resolved = (Struct_1403ab8b0_resolved*)child;  // src: GUESS (low)
+    TESObjectREFR* resolved = (TESObjectREFR*)child;  // src: GUESS (low)
     if (resolved) {
         if (((TESForm*)resolved)->formType == 0x3E)
             target = (char*)resolved;
         if (!target && (this->runStateFlags & 2) != 0) {
-            ExtraSayToTopicInfo* notify = (ExtraSayToTopicInfo*)ExtraDataList_GetExtraDataByType((char*)&((TESObjectREFR*)resolved)->extraList);  // src: GUESS (low)
+            ExtraSayToTopicInfo* notify = (ExtraSayToTopicInfo*)ExtraDataList_GetExtraDataByType((char*)&resolved->extraList);  // src: GUESS (low)
             if (notify) {
                 (*(char*)&notify->voicePaused) = 1;
-                ((TESObjectREFR*)resolved)->UpdateSoundCallBack();  // class: GUESS (confidence: medium) (read, not recorded)
+                resolved->UpdateSoundCallBack();  // class: GUESS (confidence: medium) (read, not recorded)
             }
         }
     }
@@ -319,9 +293,9 @@ char BGSSceneActionDialogue::EndAction(BGSScene* scene /* src: GUESS (medium) */
     this->runStateFlags = state;
     this->flags &= ~0x4000u;
     if (resolved) {
-        long refs = _InterlockedDecrement((volatile long*)&((TESObjectREFR*)resolved)->_refCount);  // src: GUESS (low)
+        long refs = _InterlockedDecrement((volatile long*)&resolved->_refCount);  // src: GUESS (low)
         if ((refs & 0x3FF) == 0)
-            return ((char (*)(void*))(*(const NiRefObject_vtbl**)&resolved->handleRefObject)->DeleteThis)(&resolved->handleRefObject);
+            return ((char (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*resolved))->DeleteThis)((char **)&static_cast<BSHandleRefObject&>(*resolved));
         return refs;
     }
     return state;  // src: GUESS (low)
@@ -339,12 +313,12 @@ char BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene /* name src: F
     SKD_FN(1403ab990);
     unsigned handleBuf[2];  // src: GUESS (low)
     unsigned* sceneHandle = ((TESQuest*)*(char**)&apParentScene->parentQuest)->GetAliasedRef(handleBuf, this->actorID);  // src: GUESS (low)
-    Struct_1403ab990_sceneActorRef* sceneActorRef = 0;  // src: GUESS (medium)
+    TESObjectREFR* sceneActorRef = 0;  // src: GUESS (medium)
     char result = BSPointerHandleManagerInterface_GetSmartPointer_7ed00(sceneHandle, (char**)&sceneActorRef);  // src: GUESS (low)
     if (!sceneActorRef)
         return result;
 
-    Actor* actor = (Actor*)((unsigned char)((TESObjectREFR*)sceneActorRef)->formType == 0x3E ? (char*)sceneActorRef : 0);  // src: GUESS (high)
+    Actor* actor = (Actor*)((unsigned char)sceneActorRef->formType == 0x3E ? (char*)sceneActorRef : 0);  // src: GUESS (high)
     Actor* targetRef = 0;  // src: GUESS (medium)
     if (!actor) {
         ((void (*)(void*))(*(const TESObjectREFR_vtbl**)sceneActorRef)->UpdateSoundCallBack)(sceneActorRef);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -397,8 +371,8 @@ char BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene /* name src: F
         if (!actor || !(result = Actor_IsTalking(actor)))
             result = ((char (*)(void*, void*))(*(const BGSSceneActionDialogue_vtbl**)this)->StartAction)(this, apParentScene);  // class: GUESS (confidence: medium) (read, not recorded)
     }
-    if ((_InterlockedDecrement((volatile long*)((Struct_1403ab990_sceneActorRef_2*)sceneActorRef)->refCount) & 0x3FF) == 0)
-        return ((char (*)(void*))(*(const NiRefObject_vtbl**)&sceneActorRef->handleRefObject)->DeleteThis)(&sceneActorRef->handleRefObject);
+    if ((_InterlockedDecrement((volatile long*)&sceneActorRef->_refCount) & 0x3FF) == 0)
+        return ((char (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*sceneActorRef))->DeleteThis)((void **)&static_cast<BSHandleRefObject&>(*sceneActorRef));
     return result;
 }
 

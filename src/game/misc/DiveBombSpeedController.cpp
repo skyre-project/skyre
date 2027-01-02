@@ -1,6 +1,7 @@
 // DiveBombSpeedController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DiveBombSpeedController.h
 #include "types/CombatPath.h"
+#include "types/BSHandleRefObject.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/DiveBombSpeedController.h"
 #include <intrin.h>
@@ -22,15 +23,6 @@ struct Struct_1408ae830_unk20 {
 static_assert(sizeof(Struct_1408ae830_unk20) == 0x10, "Struct_1408ae830_unk20 layout");
 }
 
-namespace {
-// Struct_1408ae830_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ae830_refObj {
-    unsigned char _pad_0[0x20];
-    Struct_1408ae830_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ae830_refObj) == 0x30, "Struct_1408ae830_refObj layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void CombatObject_SaveGame();  // 140854f80
 namespace {
@@ -71,13 +63,13 @@ __int64 DiveBombSpeedController::GetTargetRefName(BGSSaveGameBuffer* dest /* src
     CombatObject_SaveGame();
     slots.handle = this->refHandle;
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&slots.handle, &slots.referent);
-    Struct_1408ae830_refObj* refObj = (Struct_1408ae830_refObj*)slots.referent;  // src: GUESS (medium)
+    TESObjectREFR* refObj = (TESObjectREFR*)slots.referent;  // src: GUESS (medium)
     dest->WriteTag3((unsigned long long)refObj);
     if (refObj) {
         // refcount is decremented atomically; release only when the low bits reach zero
-        unsigned remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) - 1;  // src: GUESS (medium)
+        unsigned remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) - 1;  // src: GUESS (medium)
         if ((remaining & 0x3FF) == 0)
-            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&refObj->handleRefObject)->DeleteThis)(&refObj->handleRefObject);
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*refObj))->DeleteThis)((Struct_1408ae830_unk20 **)&static_cast<BSHandleRefObject&>(*refObj));
         return remaining;  // src: GUESS (low)
     }
     return 0;

@@ -2,6 +2,7 @@
 // Layout: types/BSUtilities.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSUtilities.cpp.
 #include "types/BSUtilities.h"
+#include "types/BSFixedString.h"
 #include "types/NiControllerSequence.h"
 #include "mem_tag_handle_ref_spin_guard.h"
 #include <math.h>
@@ -30,8 +31,6 @@ namespace {
 __forceinline float sq(float x) { return sqrtf(x); }
 __forceinline float ab(float x) { return _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(x), _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff)))); }
 }
-// Opaque_140fde260_registered: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140fde260_registered;
 extern "C" char* NiFilename_ctor(void* rec, const char* fullPath);  // 140eb0090
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -296,7 +295,7 @@ void BSUtilities::SetSequenceFileName(void* self__p, const char* fullPath /* src
     strcat_s(path, 0x100, "_:");
     strcat_s(path, 0x100, record + 0x203);
     Tmp tmp;  // src: GUESS (medium)
-    Opaque_140fde260_registered* registered = (Opaque_140fde260_registered*)BSFixedString_ctor_b0f90(&tmp, path);  // src: GUESS (medium)
+    BSFixedString* registered = (BSFixedString*)BSFixedString_ctor_b0f90(&tmp, path);  // src: GUESS (medium)
     BSFixedString_assign_b11e0(pathField, registered);
 }
 

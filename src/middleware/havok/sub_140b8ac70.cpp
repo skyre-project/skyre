@@ -1,53 +1,12 @@
 // name: hkpSimpleContactConstraintUtil_CalcSeparatingVelocities  // src: GUESS (confidence: low) (steps two bodies' velocities for a contact and stores the approach speed before the solver; fireCallbacks uses it)
 // sub_140b8ac70: Havok constraint solver body transform and step evaluation
 #include "types/Struct_140b8ac70.h"
+#include "types/hkpVelocityAccumulator.h"
+#include "types/hkpEntity.h"
 #include "types/Struct_140b53110.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b8ac70_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b8ac70_obj {
-    unsigned char _pad_0[0x170];
-    unsigned char transform[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b8ac70_obj) == 0x178, "Struct_140b8ac70_obj layout");
-}
-
-namespace {
-// Struct_140b8ac70_body: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b8ac70_body {
-    unsigned char _pad_0[0x10];
-    unsigned char linearVelocity[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char angularVelocity[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char inertiaInverse[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char rotationColumnX[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char rotationColumnY[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char rotationColumnZ[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char centerOfMass[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b8ac70_body) == 0x78, "Struct_140b8ac70_body layout");
-}
-
-namespace {
-// Struct_140b8ac70_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b8ac70_a4 {
-    unsigned char _pad_0[0x230];
-    unsigned char linearVelocity[0x10];         // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char angularVelocity[0x8];          // 240  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b8ac70_a4) == 0x248, "Struct_140b8ac70_a4 layout");
-}
-
-namespace {
-// Struct_140b8ac70_a7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b8ac70_a7 {
-    unsigned char _pad_0[0x10];
-    unsigned char linearVelocity[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b8ac70_a7) == 0x18, "Struct_140b8ac70_a7 layout");
-}
 
 extern "C" void hkMatrix3_Transpose(void* a1);  // 140aaadd0
 extern "C" void hkMatrix3_setMul(void* dst, void* a2, void* a3);  // 140aaae50
@@ -86,7 +45,7 @@ extern "C" void sub_140b8ac70(
     Struct_140b53110* motionA /* src: GUESS (low) */,
     Struct_140b8ac70* motionB /* src: GUESS (low) */,
     char* bodyRef /* src: GUESS (low) */,
-    Struct_140b8ac70_a7* impulseOut /* src: GUESS (low) */,
+    hkpVelocityAccumulator* impulseOut /* src: GUESS (low) */,
     float* resOut /* src: GUESS (low) */) {
     PairVec pairVecs[2];
     Mat3 matA;
@@ -95,21 +54,21 @@ extern "C" void sub_140b8ac70(
     BodyEntry entries[2];
     alignas(16) char info[456];
 
-    Struct_140b8ac70_body* body = (Struct_140b8ac70_body*)bodyRef;
+    hkpVelocityAccumulator* body = (hkpVelocityAccumulator*)bodyRef;
     PairVec* outPair = &pairVecs[0];
     BodyEntry* entry = &entries[0];
     intptr_t count = 2;
     __m128* pPivot = frame;
-    Struct_140b8ac70_obj* obj = (Struct_140b8ac70_obj*)motionA;
+    hkpEntity* obj = (hkpEntity*)motionA;
 
     do {
-        __m128 angVel = *(__m128*)body->angularVelocity;
-        __m128 r2 = *(__m128*)body->rotationColumnZ;
-        __m128 r0 = *(__m128*)body->rotationColumnX;
-        __m128 diff = _mm_sub_ps(*pPivot, *(__m128*)body->centerOfMass);
-        entry->inertia = *(__m128*)body->inertiaInverse;
-        outPair->v[0] = *(__m128*)body->linearVelocity;
-        __m128 r1 = *(__m128*)body->rotationColumnY;
+        __m128 angVel = *(__m128*)&body->angularVel;
+        __m128 r2 = *(__m128*)&body->scratch2;
+        __m128 r0 = *(__m128*)&body->scratch0;
+        __m128 diff = _mm_sub_ps(*pPivot, *(__m128*)&body->scratch3);
+        entry->inertia = *(__m128*)&body->invMasses;
+        outPair->v[0] = *(__m128*)&body->linearVel;
+        __m128 r1 = *(__m128*)&body->scratch1;
         entry->relPos = diff;
 
         __m128 u0 = _mm_unpacklo_ps(r0, r1);
@@ -129,18 +88,18 @@ extern "C" void sub_140b8ac70(
 
         hkMatrix3_Transpose(&matA);
 
-        __m128 invI = *(__m128*)body->inertiaInverse;
+        __m128 invI = *(__m128*)&body->invMasses;
         matB.r[0] = _mm_mul_ps(_mm_shuffle_ps(invI, invI, 0x00), matA.r[0]);
         matB.r[1] = _mm_mul_ps(_mm_shuffle_ps(invI, invI, 0x55), matA.r[1]);
         matB.r[2] = _mm_mul_ps(_mm_shuffle_ps(invI, invI, 0xAA), matA.r[2]);
 
-        hkMatrix3_setMul(&entry->pad[0], &matB, &body->rotationColumnX);
+        hkMatrix3_setMul(&entry->pad[0], &matB, &body->scratch0);
 
         ++outPair;
-        char* mPtr = (char*)&obj->transform;
-        obj = (Struct_140b8ac70_obj*)motionB;
+        char* mPtr = (char*)&obj->motion.motionState;
+        obj = (hkpEntity*)motionB;
         entry->motion = mPtr;
-        body = (Struct_140b8ac70_body*)impulseOut;
+        body = impulseOut;
         pPivot = frame;
         ++entry;
         --count;
@@ -208,15 +167,15 @@ extern "C" void sub_140b8ac70(
     __m128 contactA = pairVecs[0].v[0];
     dstBody[1] = contactA;
     if (motionA->unk160 != 5) {
-        *(__m128*)((Struct_140b8ac70_a4*)motionA)->linearVelocity = contactA;
-        *(__m128*)((Struct_140b8ac70_a4*)motionA)->angularVelocity = pairVecs[0].v[1];
+        *(__m128*)&((hkpEntity*)motionA)->motion.linearVelocity = contactA;
+        *(__m128*)&((hkpEntity*)motionA)->motion.angularVelocity = pairVecs[0].v[1];
     }
 
     __m128 contactB = pairVecs[1].v[0];
-    *(__m128*)&impulseOut->linearVelocity = contactB;
+    *(__m128*)&impulseOut->linearVel = contactB;
     if (motionB->unk160 != 5) {
-        *(__m128*)((Struct_140b8ac70_a4*)motionB)->linearVelocity = contactB;
-        *(__m128*)((Struct_140b8ac70_a4*)motionB)->angularVelocity = pairVecs[1].v[1];
+        *(__m128*)&((hkpEntity*)motionB)->motion.linearVelocity = contactB;
+        *(__m128*)&((hkpEntity*)motionB)->motion.angularVelocity = pairVecs[1].v[1];
     }
 
     __m128* pVel = &pairVecs[0].v[1];

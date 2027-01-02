@@ -8,8 +8,7 @@ extern "C" void* hkpMultiSphereTriangleAgent_getClosestPoints(long long, void*, 
 extern "C" char DAT_141a19ad8[];
 extern "C" float DAT_141867468;
 
-struct Opaque_140c883a0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c883a0(long long a1, hkpCdBody* bodyB /* src: GUESS (medium) */, Opaque_140c883a0_a3* bodyA /* src: GUESS (medium) */, long long input /* src: GUESS (medium) */, long long collector /* src: GUESS (medium) */) {
+extern "C" void* sub_140c883a0(long long a1, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, long long input /* src: GUESS (medium) */, long long collector /* src: GUESS (medium) */) {
     struct {
         void* vt;
         float f;

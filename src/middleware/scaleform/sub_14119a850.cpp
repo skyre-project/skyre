@@ -1,29 +1,9 @@
 // name: png_write_info_before_PLTE  // src: FO4_PDB (png_write_info_before_PLTE, obj ?, callerprop sim 0.78)
 // sub_14119a850: libpng png_write_info_before_PLTE
 #include "types/png_info.h"
+#include "types/png_struct.h"
 #include <stdint.h>
 #include <stddef.h>
-
-namespace {
-// Struct_14119a850_info_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14119a850_info_ptr {
-    unsigned char _pad_0[0x50];
-    unsigned char significantBits[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14119a850_info_ptr) == 0x58, "Struct_14119a850_info_ptr layout");
-}
-
-namespace {
-// Struct_14119a850_png_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14119a850_png_ptr {
-    unsigned char _pad_0[0x14C];
-    unsigned int mode;                // 14C  src: GUESS (medium)
-    unsigned int flags;                // 150  src: GUESS (medium)
-    unsigned char _pad_154[0x2BC];
-    unsigned int mngFeatures;  // 410  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14119a850_png_ptr) == 0x414, "Struct_14119a850_png_ptr layout");
-}
 
 extern "C" long long png_write_sig(char* self);  // 1411af710
 extern "C" void png_warning_a16f0(char* readContext, const char* message);  // 1411a16f0
@@ -47,7 +27,7 @@ struct PngUnknownChunk {
 };
 }  // namespace
 
-extern "C" void sub_14119a850(Struct_14119a850_png_ptr* png_ptr, png_info* info_ptr) {
+extern "C" void sub_14119a850(png_struct* png_ptr, png_info* info_ptr) {
     if (!png_ptr || !info_ptr)
         return;
 
@@ -56,9 +36,9 @@ extern "C" void sub_14119a850(Struct_14119a850_png_ptr* png_ptr, png_info* info_
 
     png_write_sig((char*)png_ptr);
 
-    if ((png_ptr->mode & 0x1000) != 0 && png_ptr->mngFeatures != 0) {
+    if ((png_ptr->mode & 0x1000) != 0 && png_ptr->mng_features_permitted != 0) {
         png_warning_a16f0((char*)png_ptr, "MNG features are not allowed in a PNG datastream");
-        png_ptr->mngFeatures = 0;
+        png_ptr->mng_features_permitted = 0;
     }
 
     png_write_IHDR(
@@ -89,7 +69,7 @@ extern "C" void sub_14119a850(Struct_14119a850_png_ptr* png_ptr, png_info* info_
     }
 
     if ((*(uint8_t*)&info_ptr->valid & 2) != 0) {
-        png_write_sBIT((char*)png_ptr, ((Struct_14119a850_info_ptr*)info_ptr)->significantBits, info_ptr->color_type);
+        png_write_sBIT((char*)png_ptr, &info_ptr->sig_bit, info_ptr->color_type);
     }
 
     if ((*(uint8_t*)&info_ptr->valid & 4) != 0) {

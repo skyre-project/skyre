@@ -1,5 +1,6 @@
 // name: BSScript::Internal::ForEachEntryAndRelease  // src: GUESS (confidence: low) (loops 0x18-byte entries, invokes callback, interlocked-decrements refcounts, optionally frees the ar)
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <intrin.h>
 #include "free_global_block.h"
 #include "global_names.h"  // global names
@@ -24,23 +25,11 @@ struct Struct_1409b0600_base {
 static_assert(sizeof(Struct_1409b0600_base) == 0x18, "Struct_1409b0600_base layout");
 }
 
-namespace {
-// Struct_1409b0600_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409b0600_self {
-    unsigned char _pad_0[0x4];
-    int capacity;                          // 04  src: GUESS (medium)
-    int freeCount;                          // 08  src: GUESS (medium)
-    int goodIndex;                          // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x10];
-    void* entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b0600_self) == 0x28, "Struct_1409b0600_self layout");
-}
 // sub_1409b0600: walk 0x18-byte element array, run callback, release refcounted entries, optionally clear table under global lock.
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
-extern "C" long long sub_1409b0600(Struct_1409b0600_self* self /* src: GUESS (medium) */, long long (*callback)(void*, void*) /* src: GUESS (medium) */, bool clearTable /* src: GUESS (medium) */) {
+extern "C" long long sub_1409b0600(clib::BSTScatterTableBody* self /* src: GUESS (medium) */, long long (*callback)(void*, void*) /* src: GUESS (medium) */, bool clearTable /* src: GUESS (medium) */) {
     long long result = 0;
     Struct_1409b0600_elem* elem = (Struct_1409b0600_elem*)self->entries;  // src: GUESS (medium) element array base
     if (elem) {
@@ -72,11 +61,11 @@ extern "C" long long sub_1409b0600(Struct_1409b0600_self* self /* src: GUESS (me
             remaining = 0;
             self->entries = 0;
         }
-        self->freeCount = remaining;
-        self->goodIndex = remaining;
+        self->free = remaining;
+        self->good = remaining;
     } else {
         *(long long*)&self->capacity = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_1409b0600_self)
-        self->goodIndex = 0;
+        self->good = 0;
     }
     return result;
 }

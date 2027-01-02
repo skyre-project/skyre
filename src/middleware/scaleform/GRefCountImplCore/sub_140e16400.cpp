@@ -1,19 +1,9 @@
 // name: GMsgFormat::FormatD1<unsigned short>  // src: SCALEFORM_SDK (identical code 1.000; declared void GMsgFormat::FormatD1<unsigned short>(unsigned short const &))
 // sub_140e16400: allocate and register 0x60-byte nodes while sub_140d72dd0 holds
 #include "types/GMemoryHeap.h"
+#include "types/GMsgFormat.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140e16400_self: a record only this function uses, as far as it is known; src: SHAPE (the class is GMsgFormat, field names from there)
-struct Struct_140e16400_self {
-    unsigned char _pad_0[0x9];
-    unsigned char FirstArgNum;  // 09
-    unsigned char _pad_A[0x1D6];
-    unsigned char MemPool[0x8];  // 1E0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140e16400_self) == 0x1E8, "Struct_140e16400_self layout");
-}
 
 namespace {
 // Struct_140e16400_arena: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -31,7 +21,7 @@ extern "C" char* GLongFormatter_GLongFormatter_Int(void* mem, char* self, unsign
 extern "C" void GMsgFormat_AddFormatter(char* self, char* obj, unsigned char flag);  // 140d70d40
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" unsigned int sub_140e16400(Struct_140e16400_self* self, uint16_t* v /* name src: FO4_PDB */) {
+extern "C" unsigned int sub_140e16400(GMsgFormat* self, uint16_t* v /* name src: FO4_PDB */) {
     unsigned char res = GMsgFormat_NextFormatter((char*)self);
     if (res) {
         Struct_140e16400_arena* arena = (Struct_140e16400_arena*)&self->MemPool;

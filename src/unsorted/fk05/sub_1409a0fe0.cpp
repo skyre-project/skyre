@@ -1,6 +1,7 @@
 // name: ProcessScatterTableDetach  // src: GUESS (confidence: low) (holds spinlock at +0x120, walks scatter table at +0xB0 skipping empty slots, detaches flagged object)
 // sub_1409a0fe0: iterates scatter table at +0x90 under BSSpinLock at +0x120, detaching entries with flag bit 28
 #include "types/TESObjectCELL.h"
+#include "types/TESObjectREFR.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -39,16 +40,6 @@ struct Struct_1409a0fe0_sub {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1409a0fe0_sub) == 0x18, "Struct_1409a0fe0_sub layout");
-}
-
-namespace {
-// Struct_1409a0fe0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409a0fe0_obj {
-    Struct_1409a0fe0_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x38];
-    Struct_1409a0fe0_sub* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409a0fe0_obj) == 0x48, "Struct_1409a0fe0_obj layout");
 }
 
 namespace {
@@ -110,7 +101,7 @@ struct SpinLockGuard {
 };
 
 struct Entry {
-    Struct_1409a0fe0_obj* val;
+    TESObjectREFR* val;
     void* next;
 };
 
@@ -156,11 +147,11 @@ extern "C" unsigned char sub_1409a0fe0(TESObjectCELL* self, Struct_1409a0fe0_a2*
     }
 
     while (it.cur != end2) {
-        Struct_1409a0fe0_obj* obj = it.cur->val;
+        TESObjectREFR* obj = it.cur->val;
         if (obj) {
-            Struct_1409a0fe0_sub* sub = obj->baseForm;
+            Struct_1409a0fe0_sub* sub = (Struct_1409a0fe0_sub *)obj->data.objectReference;
             if (hasBit28(sub->flags)) {
-                Struct_1409a0fe0_res* res = (Struct_1409a0fe0_res*)(*(char* (**)(void*))(obj->vtbl)->unk380)(obj);
+                Struct_1409a0fe0_res* res = (Struct_1409a0fe0_res*)(*(char* (**)(void*))((*(Struct_1409a0fe0_unk00 **)obj))->unk380)(obj);
                 void* mgr = res->mgr;
                 (*(void (**)(void*, char*))(*(char**)mgr + 0x1C0))(mgr, (char*)res);
                 void* ctx = context->context;

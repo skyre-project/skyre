@@ -2,6 +2,7 @@
 // sub_14092bd10: looks up entry in singleton table DAT_14219d180 and invokes sub_140cd48e0 / sub_140cd4a70
 #include "singletons.h"
 #include "types/TESForm.h"
+#include "types/BSSoundCategoryHandle.h"
 #include "types/BGSDefaultObjectManager.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -23,9 +24,6 @@ struct Struct_14092bd10_entry {
 };
 static_assert(sizeof(Struct_14092bd10_entry) == 0x38, "Struct_14092bd10_entry layout");
 }
-
-// Opaque_14092bd10_buf: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14092bd10_buf;
 
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" char* InitPointerHolder(void* a, void* b);  // 140cd48e0
@@ -56,7 +54,7 @@ extern "C" void sub_14092bd10(int index /* src: GUESS (medium) */, unsigned shor
     if (((Struct_14092bd10_table*)((char*)table + slot))->isInitialized != 0) {
         Struct_14092bd10_entry* entry = (Struct_14092bd10_entry*)((char**)((BGSDefaultObjectManager*)table)->objects)[slot];  // src: GUESS (medium)
         if (entry) {
-            Opaque_14092bd10_buf* buf;  // src: GUESS (low) output buffer
+            BSSoundCategoryHandle* buf;  // src: GUESS (low) output buffer
             InitPointerHolder(&buf, &entry->soundCategory);
             BSSoundCategoryHandle_FadeTo(&buf, (void*)(uintptr_t)*keyPtr, *flagsPtr);
         }

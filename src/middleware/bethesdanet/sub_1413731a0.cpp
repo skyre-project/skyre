@@ -2,19 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds the /ugcmods/v2/purchase request object at a1 from a2 (shared ptr) and a5 (payload), then releases a2.
 #include "bnet_request_object.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"
-
-namespace {
-// Struct_1413731a0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413731a0_c {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413731a0_c) == 0xC, "Struct_1413731a0_c layout");
-}
 
 struct SP {
     void* p;
@@ -62,7 +54,7 @@ extern "C" void* sub_1413731a0(bnet::JsonRequest* self, void** sharedSession /* 
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &callbackRef);
     bnet::SetVtbl(self, DAT_141afa7b8);
     bnet_Request_AddStandardHeaders(self);
-    Struct_1413731a0_c* c = (Struct_1413731a0_c*)sharedSession[1];
+    CountedObject* c = (CountedObject*)sharedSession[1];
     if (c)
         _InterlockedIncrement((volatile long*)&c->refCount);
     SP s48 = {sharedSession[0], sharedSession[1]};
@@ -70,7 +62,7 @@ extern "C" void* sub_1413731a0(bnet::JsonRequest* self, void** sharedSession /* 
     ((void (*)(void*))sub_1413d4070)(self);
     bnet_Request_AddNumberHeader(self);
     bnet_Request_AddGameSessionHeader(self);
-    c = (Struct_1413731a0_c*)sharedSession[1];
+    c = (CountedObject*)sharedSession[1];
     if (c)
         _InterlockedIncrement((volatile long*)&c->refCount);
     SP s38 = {sharedSession[0], sharedSession[1]};

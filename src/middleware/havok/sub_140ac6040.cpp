@@ -1,6 +1,7 @@
 // name: hkTrackerRefPtrLayoutHandler::calcTypeLayout  // src: HAVOK_SDK (vtable slot 0x3 of hkTrackerRefPtrLayoutHandler, declared by hkTrackerLayoutHandler: hkTrackerTypeLayout* calcTypeLayout(hkTrackerTypeTreeNode* type, hkTrackerLayoutCalculator* calc))
 // Allocates and populates an hkTrackerTypeLayout for a pointer type.
 #include "types/hkMemoryAllocator.h"
+#include "types/hkTrackerTypeTreeNode.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkTrackerRefPtrLayoutHandler.h"
 #include "types/hkTrackerLayoutCalculator.h"
@@ -16,15 +17,6 @@ struct Struct_140ac6040_a2 {
     unsigned long long unk20;  // 20
 };
 static_assert(sizeof(Struct_140ac6040_a2) == 0x28, "Struct_140ac6040_a2 layout");
-}
-
-namespace {
-// Struct_140ac6040_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ac6040_v7 {
-    unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
-};
-static_assert(sizeof(Struct_140ac6040_v7) == 0x28, "Struct_140ac6040_v7 layout");
 }
 
 struct ArrData {
@@ -70,8 +62,8 @@ extern "C" hkTrackerTypeLayout* sub_140ac6040(hkTrackerRefPtrLayoutHandler* a1, 
     *(uint32_t*)&layout->size = 8;
     layout->hasReferenceInfo = 0;
 
-    Struct_140ac6040_v7* node = (Struct_140ac6040_v7*)hkTrackerTypeTreeCache_newNode((char*)calc->typeCache, 1);
-    node->unk20 = info->unk20;
+    hkTrackerTypeTreeNode* node = (hkTrackerTypeTreeNode*)hkTrackerTypeTreeCache_newNode((char*)calc->typeCache, 1);
+    node->contains = (hkTrackerTypeTreeNode *)info->unk20;
 
     ArrData* arr = (ArrData*)&layout->members;
     if (arr->size == (arr->capacityAndFlags & 0x3FFFFFFF)) {

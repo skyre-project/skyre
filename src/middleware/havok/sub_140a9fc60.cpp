@@ -4,16 +4,9 @@
 // a1: [0]=skeleton (+0x18 int16 parent indices, +0x30 bone count), [1]=output transforms (0x30 stride),
 //     [3]=local transforms, [5]=per-bone flag words (1=dirty, 2=needs resolve, 4=synced).
 #include "types/hkaPose.h"
+#include "types/hkaSkeleton.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140a9fc60_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140a9fc60_unk00 {
-    unsigned char _pad_0[0x18];
-    long long parentIndices;  // 18  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140aa0a10_unk28_el: the fields this code uses; src: SHAPE (11 accesses, class not known)
@@ -119,7 +112,7 @@ extern "C" __m128* sub_140a9fc60(hkaPose* self, int boneIdx, int propagateOrNot)
         long long unk30 = skel->boneCount;
         int innerIndex = boneIdx + 1;
         for (long long i = boneIdx + 1; i < unk30; ++i) {
-            if (((short*)(((Struct_140a9fc60_unk00*)self->skeleton)->parentIndices))[i] == boneIdx) {
+            if (((short*)(self->skeleton->parentIndices.data))[i] == boneIdx) {
                 if (*(unsigned char*)&((Struct_140aa0a10_unk28_el*)self->boneFlags)[i].unk00 & 2)
                     hkaPose_calculateBoneModelSpace(self, innerIndex);
                 *(unsigned*)&((Struct_140aa0a10_unk28_el*)self->boneFlags)[i].unk00 = 1;
@@ -135,7 +128,7 @@ extern "C" __m128* sub_140a9fc60(hkaPose* self, int boneIdx, int propagateOrNot)
         if (position < unk30) {
             long long boneOffset = 0x30 * (boneIdx + 1);
             do {
-                short par = ((short*)(((Struct_140a9fc60_unk00*)self->skeleton)->parentIndices))[chainIndex];
+                short par = ((short*)(self->skeleton->parentIndices.data))[chainIndex];
                 if (par != -1) {
                     char* flags = (char*)self->boneFlags;
                     if (*(unsigned char*)&((Struct_140aa0a10_unk28_el*)flags)[par].unk00 & 4) {

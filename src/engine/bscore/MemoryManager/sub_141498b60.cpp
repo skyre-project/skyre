@@ -1,6 +1,7 @@
 // name: MemoryManager::GetSingleton  // src: GUESS (confidence: low) (lazy static init with TLS-gated guard, atexit teardown registration, returns instance+8)
 // sub_141498b60: lazy static accessor (TLS-gated _Init_thread guard + atexit), returns &obj+8
 #include "types/Struct_1409bd620.h"
+#include "tls_block.h"
 #include <windows.h>
 #include <intrin.h>
 #include "empty_fixed_string.h"

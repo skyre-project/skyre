@@ -11,7 +11,6 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-struct Opaque_141088a70_router;
 
 // hkpCapsuleShape in sub_141088a70: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
@@ -85,8 +84,8 @@ bhkCapsuleShape* bhkCapsuleShape::Construct_141088a70(const float* startPoint /*
     endScaled[3] = 0.0f;
 
     AutoMemContext tag(MC_HAVOK_SHAPE);
-    Opaque_141088a70_router* router = (Opaque_141088a70_router*)(*(void***)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58));  // src: GUESS (medium)
-    hkpCapsuleShape* memory = (hkpCapsuleShape*)(char*)((hkMemoryAllocator*)router)->blockAlloc(0x50);  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
+    hkMemoryAllocator* router = (hkMemoryAllocator*)(*(void***)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58));  // src: GUESS (medium)
+    hkpCapsuleShape* memory = (hkpCapsuleShape*)(char*)router->blockAlloc(0x50);  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
     memory->memSizeAndFlags = 0x50;
     hkpCapsuleShape* shape = hkpCapsuleShape_ctor_3b6e0(memory, startScaled, endScaled, radius * scale);  // src: GUESS (medium)
     this->SetReferencedObject(shape);

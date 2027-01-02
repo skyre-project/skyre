@@ -1,6 +1,7 @@
 // CombatBehaviorSearchWander: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorSearchWander.h
 #include "types/CombatBehaviorSearchWander.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/CombatThreadContext.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
@@ -25,14 +26,6 @@ struct Struct_1408c7430_unk158 {
     char* context;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c7430_unk158) == 0x28, "Struct_1408c7430_unk158 layout");
-}
-namespace {
-// Struct_1408c7430_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c7430_tls {
-    unsigned char _pad_0[0x158];
-    char* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c7430_tls) == 0x160, "Struct_1408c7430_tls layout");
 }
 namespace {
 // Struct_1408c7430_combatCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -189,7 +182,7 @@ extern "C" unsigned int DAT_14369a278;
 void CombatBehaviorSearchWander::Enter() {
     SKD_FN(1408c7430);
     s64* lock /* src: GUESS (medium) */ = (s64*)this;
-    Struct_1408c7430_tls* tls = (Struct_1408c7430_tls*)get_tls_6a0();  // src: GUESS (medium)
+    CombatBehaviorThread* tls = (CombatBehaviorThread*)get_tls_6a0();  // src: GUESS (medium)
     CombatThreadContext* ctrl = (CombatThreadContext*)((Struct_1408c7430_unk158*)tls->controller)->context;  // src: GUESS (medium)
     HandleLookup hl;
     if (ctrl->useActorPointers != 0) {
@@ -204,7 +197,7 @@ void CombatBehaviorSearchWander::Enter() {
     if (hl.h != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hl.h, &ref.p);
         hl.p = ref.p;
-        tls = (Struct_1408c7430_tls*)get_tls_6a0();
+        tls = (CombatBehaviorThread*)get_tls_6a0();
     }
     Actor* actor = (Actor*)(hl.p);  // src: GUESS (medium)
 

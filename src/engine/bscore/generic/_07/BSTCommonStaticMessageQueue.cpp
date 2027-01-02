@@ -2,6 +2,7 @@
 // Layout: types/BSTCommonStaticMessageQueue.h
 #include "polymorphic_object.h"
 #include "types/bgs__saveload__Request.h"
+#include "engine_views.h"
 #include "types/BSTCommonStaticMessageQueue.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -22,14 +23,6 @@ struct Struct_14062e850_this_el {
 }
 
 namespace {
-// Struct_14062e920_newRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14062e920_newRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_14062e850_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14062e850_this {
     unsigned char _pad_0[0x50];
@@ -38,15 +31,6 @@ struct Struct_14062e850_this {
     unsigned int headIndex;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062e850_this) == 0x5C, "Struct_14062e850_this layout");
-}
-
-namespace {
-// Struct_14062e850_newRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14062e850_newRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14062e850_newRef) == 0x10, "Struct_14062e850_newRef layout");
 }
 
 namespace {
@@ -94,7 +78,7 @@ unsigned int BSTCommonStaticMessageQueue::PopInternal_Request(void** outRef /* s
     void* newRef = ringSlot->request;  // src: GUESS (medium)
     if (newRef != oldRef) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)((Struct_14062e850_newRef*)newRef)->refCount);
+            _InterlockedIncrement((volatile long*)&((CountedObject*)newRef)->refCount);
         *outRef = newRef;
         // release the previously held reference; destroy it when the last one goes
         if (oldRef && _InterlockedDecrement((volatile long*)&oldRef->_refCount) == 0)
@@ -119,7 +103,7 @@ unsigned int BSTCommonStaticMessageQueue::PushInternal(char** newRef /* src: GUE
         return (unsigned int)(bool)(false);
     ((char**)((Struct_14062e920_this_h*)this)->entries)[((Struct_14062e920_this*)this)->tailIndex] = *newRef;
     if (*newRef)
-        _InterlockedIncrement((volatile long*)&((Struct_14062e920_newRef*)(*newRef))->refCount[0]);
+        _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)(*newRef))->refCount)[0]);
     unsigned h = (((Struct_14062e920_this*)this)->tailIndex + 1) & 7;  // src: GUESS (medium)
     ++((Struct_14062e920_this*)this)->count;
     ((Struct_14062e920_this*)this)->tailIndex = h;

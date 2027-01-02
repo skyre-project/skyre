@@ -1,6 +1,7 @@
 // name: GFxLoadQueueEntryMT_LoadVars::GFxLoadQueueEntryMT_LoadVars  // src: SCALEFORM_SDK (called from a matched function 0.705, 2 matched callees agree; declared GFxLoadQueueEntryMT_LoadVars::GFxLoadQueueEntryMT_LoadVars(GFxLoadQueueEntry *,GFxMovieRoot *))
 // sub_140d3e040: constructs object at a1 (vtable, source/owner pointers, lazy 0x98 and 0x48 sub-blocks), returns a1.
 #include "types/GFxMovieRoot.h"
+#include "engine_views.h"
 #include "types/GFxLoadVarsTask.h"
 #include "types/GFxMovieDefImpl.h"
 #include "types/GFxLoadQueueEntryMT_LoadVars.h"
@@ -15,14 +16,6 @@ namespace {
 struct Struct_140d3e040_GMemory_pGlobalHeap {
     unsigned char _pad_0[0x50];
     unsigned char unk50[0x8];  // 50
-};
-}
-
-namespace {
-// Struct_140d3e040_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d3e040_xFFFFFFFFFFFFFFFCull {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -149,7 +142,7 @@ extern "C" unsigned long long* sub_140d3e040(GFxLoadQueueEntryMT_LoadVars* self 
     void (*setFn)(void*, unsigned long long) = *(void (**)(void*, unsigned long long))(*(char**)created + 8);  // src: GUESS (low)
     setFn(created, ((unsigned long long*)self)[5]);
     RefCountImpl_Release(created);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d3e040_xFFFFFFFFFFFFFFFCull*)(keyStr & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(keyStr & 0xFFFFFFFFFFFFFFFCull))->refCount)[0], -1) == 1) {
         // retail 0x140d3e1d4: rdx = ptr & ~3 (and rdx,-4) is the block passed to Free
         void (*freeFn)(void*, void*) = *(void (**)(void*, void*))(*(char**)GMemory_pGlobalHeap + 0x60);  // src: GUESS (medium)
         freeFn(GMemory_pGlobalHeap, (void*)(keyStr & 0xFFFFFFFFFFFFFFFCull));

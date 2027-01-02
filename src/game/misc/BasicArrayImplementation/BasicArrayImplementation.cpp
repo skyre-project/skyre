@@ -1,6 +1,7 @@
 // BasicArrayImplementation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BasicArrayImplementation.h
 #include "types/hkMemoryAllocator.h"
+#include "types/Script.h"
 #include "types/hkMemoryRouter.h"
 #include <stddef.h>
 #include "types/BasicArrayImplementation.h"
@@ -18,9 +19,6 @@ struct Struct_140c636e0_unk00_el {
     unsigned char unk00[0x8];  // 00
 };
 }
-
-// Opaque_140c63600_elems: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140c63600_elems;
 
 namespace {
 // Struct_140c5dbb0_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -155,7 +153,7 @@ int64_t BasicArrayImplementation::setSize_UChar(int newCount /* src: GUESS (medi
     }
     int64_t ret = arr->count;  // src: GUESS (low) (returns old count unless fill path runs)
     int fillCount = newCount - (int)ret;  // src: GUESS (medium) (number of new elements to zero)
-    Opaque_140c63600_elems* elems = (Opaque_140c63600_elems*)((char*)arr->elements + ret);  // src: GUESS (medium) (first new element, data ptr + old count)
+    Script* elems = (Script*)((char*)arr->elements + ret);  // src: GUESS (medium) (first new element, data ptr + old count)
     if (newCount - (int)ret > 0) {
         ret = 0;
         memset(elems, 0, fillCount);

@@ -1,14 +1,9 @@
 // name: BSScript::Internal::VirtualMachine::FindTypeNames  // src: GUESS (confidence: low) (spinlocked hash lookup by key; copies two BSFixedString outputs, returns found flag)
 // sub_1409b4dd0: looks up a key in a locked scatter table and copies the two associated strings out
 #include "types/Struct_1409b4dd0.h"
+#include "types/BSFixedString.h"
 #include <windows.h>
 #include <intrin.h>
-
-// Opaque_1409b4dd0_outA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409b4dd0_outA;
-
-// Opaque_1409b4dd0_outB: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409b4dd0_outB;
 
 namespace {
 // Struct_1409b4dd0_foundEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -72,7 +67,7 @@ struct EntryPtr {
 }  // namespace
 
 // Lookup key -> (nameA, nameB). Both outputs are filled even on a miss (fallback empty string).
-extern "C" bool sub_1409b4dd0(Struct_1409b4dd0* self /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */, Opaque_1409b4dd0_outA* outA /* src: GUESS (medium) */, Opaque_1409b4dd0_outB* outB /* src: GUESS (medium) */) {
+extern "C" bool sub_1409b4dd0(Struct_1409b4dd0* self /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */, BSFixedString* outA /* src: GUESS (medium) */, BSFixedString* outB /* src: GUESS (medium) */) {
     SpinLockGuard guard((unsigned*)&self->lock);
     EntryPtr entry;
     volatile Struct_1409b4dd0_foundEntry* foundEntry = nullptr;  // src: GUESS (medium)

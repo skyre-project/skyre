@@ -4,106 +4,9 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b445a0_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b445a0_a4 {
-    unsigned char _pad_0[0x10];
-    float hitFraction;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0xC];
-    unsigned char shapeKeys[0x20];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int shapeKeyIndex;                          // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b445a0_a4) == 0x44, "Struct_140b445a0_a4 layout");
-}
-
-namespace {
-// Struct_140b445a0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b445a0_cur {
-    char* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b445a0_cur) == 0x18, "Struct_140b445a0_cur layout");
-}
-
-namespace {
-// Struct_140b445a0_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b445a0_curEnd {
-    void* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b445a0_curEnd) == 0x18, "Struct_140b445a0_curEnd layout");
-}
-
-namespace {
-// Struct_140b445a0_curMiss: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b445a0_curMiss {
-    void* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b445a0_curMiss) == 0x18, "Struct_140b445a0_curMiss layout");
-}
-
-namespace {
-// Struct_140b445a0_curOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b445a0_curOut {
-    void* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b445a0_curOut) == 0x18, "Struct_140b445a0_curOut layout");
-}
-
-namespace {
-// Struct_140b445a0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b445a0_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b445a0_tls) == 0x20, "Struct_140b445a0_tls layout");
-}
-
-namespace {
-// Struct_140b445a0_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b445a0_tlsEnd {
-    unsigned char _pad_0[0x8];
-    unsigned long long current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b445a0_tlsEnd) == 0x20, "Struct_140b445a0_tlsEnd layout");
-}
-
-namespace {
-// Struct_140b445a0_tlsMiss: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b445a0_tlsMiss {
-    unsigned char _pad_0[0x8];
-    unsigned long long miss;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b445a0_tlsMiss) == 0x20, "Struct_140b445a0_tlsMiss layout");
-}
-
-namespace {
-// Struct_140b445a0_tlsOut: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b445a0_tlsOut {
-    unsigned char _pad_0[0x8];
-    unsigned long long current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b445a0_tlsOut) == 0x20, "Struct_140b445a0_tlsOut layout");
-}
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkpShapeRayCastOutput.h"
+#include "types/hkMonitorStream.h"
 
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" __m128 DAT_14183dd50;
@@ -115,12 +18,12 @@ extern "C" char DAT_1419c09c0[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char* sub_140b445a0(const __m128* verts /* src: GUESS (medium) */, unsigned char* hitFlag /* src: GUESS (medium) */, const __m128* rayEnds /* src: GUESS (medium) */, __m128* hitRec /* src: GUESS (medium) */) {
-    Struct_140b445a0_tls* tls = (Struct_140b445a0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b445a0_cur* cur = (Struct_140b445a0_cur*)tls->current;
-    if ((uint64_t)cur < tls->end) {
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((uint64_t)cur < ((unsigned long long)tls->capacityMinusPadding)) {
         cur->name = "TtrcTriangle";
-        cur->timestamp = __rdtsc();
-        tls->current = (uint64_t)&cur->next;
+        cur->timeStamp = __rdtsc();
+        tls->end = (char *)(uint64_t)&cur->next;
     }
 
     __m128 vertA = verts[3];
@@ -154,7 +57,7 @@ extern "C" unsigned char* sub_140b445a0(const __m128* verts /* src: GUESS (mediu
 
     if ((dr1 * dr0) < 0.0f || (dr0 == 0.0f && dr1 != 0.0f)) {
         float t = dr0 / (dr0 - dr1);
-        if (t < ((Struct_140b445a0_a4*)hitRec)->hitFraction) {
+        if (t < ((hkpShapeRayCastOutput*)hitRec)->hitFraction) {
             __m128 n2 = _mm_mul_ps(n, n);
             float nLenSq = _mm_cvtss_f32(_mm_add_ss(
                 _mm_shuffle_ps(n2, n2, 0xAA),
@@ -189,11 +92,11 @@ extern "C" unsigned char* sub_140b445a0(const __m128* verts /* src: GUESS (mediu
                         _mm_shuffle_ps(c2, c2, 0xAA),
                         _mm_add_ss(_mm_shuffle_ps(c2, c2, 0x55), c2)));
                     if (dot2 >= eps) {
-                        ((Struct_140b445a0_a4*)hitRec)->hitFraction = t;
+                        ((hkpShapeRayCastOutput*)hitRec)->hitFraction = t;
                         if (dr0 <= 0.0f) {
                             n = _mm_xor_ps(n, kMask_AllS);
                         }
-                        intptr_t idx = ((Struct_140b445a0_a4*)hitRec)->shapeKeyIndex;
+                        intptr_t idx = ((hkpShapeRayCastOutput*)hitRec)->shapeKeyIndex;
                         __m128 nCopy = n;
                         hitRec[0] = n;
                         __m128 nSq = _mm_mul_ps(n, n);
@@ -209,14 +112,14 @@ extern "C" unsigned char* sub_140b445a0(const __m128* verts /* src: GUESS (mediu
                         __m128 nr = _mm_mul_ss(_mm_mul_ss(half, rsq), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(lenSq, rsq), rsq)));
                         __m128 invLen = _mm_andnot_ps(mask, nr);
                         hitRec[0] = _mm_mul_ps(_mm_shuffle_ps(invLen, invLen, 0), nCopy);
-                        ((uint32_t*)(((Struct_140b445a0_a4*)hitRec)->shapeKeys))[idx] = 0xFFFFFFFF;
+                        ((uint32_t*)(((hkpShapeRayCastOutput*)hitRec)->shapeKeys))[idx] = 0xFFFFFFFF;
 
-                        Struct_140b445a0_tlsEnd* tlsEnd = (Struct_140b445a0_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-                        Struct_140b445a0_curEnd* curEnd = (Struct_140b445a0_curEnd*)tlsEnd->current;
-                        if ((uint64_t)curEnd < tlsEnd->end) {
-                            curEnd->name = str_Et;
-                            curEnd->timestamp = __rdtsc();
-                            tlsEnd->current = (uint64_t)&curEnd->next;
+                        hkMonitorStream* tlsEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+                        hkMonitorStream__TimerCommand* curEnd = (hkMonitorStream__TimerCommand*)tlsEnd->end;
+                        if ((uint64_t)curEnd < ((unsigned long long)tlsEnd->capacityMinusPadding)) {
+                            curEnd->name = (const char *)str_Et;
+                            curEnd->timeStamp = __rdtsc();
+                            tlsEnd->end = (char *)(uint64_t)&curEnd->next;
                         }
                         *hitFlag = 1;
                         return hitFlag;
@@ -224,22 +127,22 @@ extern "C" unsigned char* sub_140b445a0(const __m128* verts /* src: GUESS (mediu
                 }
             }
         }
-        Struct_140b445a0_tlsMiss* tlsMiss = (Struct_140b445a0_tlsMiss*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140b445a0_curMiss* curMiss = (Struct_140b445a0_curMiss*)tlsMiss->miss;
-        if ((uint64_t)curMiss < tlsMiss->end) {
-            curMiss->name = str_Et;
-            curMiss->timestamp = __rdtsc();
-            tlsMiss->miss = (uint64_t)&curMiss->next;
+        hkMonitorStream* tlsMiss = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+        hkMonitorStream__TimerCommand* curMiss = (hkMonitorStream__TimerCommand*)tlsMiss->end;
+        if ((uint64_t)curMiss < ((unsigned long long)tlsMiss->capacityMinusPadding)) {
+            curMiss->name = (const char *)str_Et;
+            curMiss->timeStamp = __rdtsc();
+            tlsMiss->end = (char *)(uint64_t)&curMiss->next;
         }
         *hitFlag = 0;
         return hitFlag;
     } else {
-        Struct_140b445a0_tlsOut* tlsOut = (Struct_140b445a0_tlsOut*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140b445a0_curOut* curOut = (Struct_140b445a0_curOut*)tlsOut->current;
-        if ((uint64_t)curOut < tlsOut->end) {
-            curOut->name = str_Et;
-            curOut->timestamp = __rdtsc();
-            tlsOut->current = (uint64_t)&curOut->next;
+        hkMonitorStream* tlsOut = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+        hkMonitorStream__TimerCommand* curOut = (hkMonitorStream__TimerCommand*)tlsOut->end;
+        if ((uint64_t)curOut < ((unsigned long long)tlsOut->capacityMinusPadding)) {
+            curOut->name = (const char *)str_Et;
+            curOut->timeStamp = __rdtsc();
+            tlsOut->end = (char *)(uint64_t)&curOut->next;
         }
         *hitFlag = 0;
         return hitFlag;

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d96270: flag-gated clamp of a value via sub_140e4dee0/db20/50060, then vcall slot 0xa8 and set bit 0x400
 #include "types/GFxTextDocView.h"
+#include "types/GFxMovieRoot.h"
 #include "types/GFxEditTextCharacter.h"
 
 namespace {
@@ -22,15 +23,6 @@ struct Struct_140d96270_v4 {
 static_assert(sizeof(Struct_140d96270_v4) == 0x8A, "Struct_140d96270_v4 layout");
 }
 
-namespace {
-// Struct_140d96270_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d96270_v7 {
-    unsigned char _pad_0[0x25E0];
-    unsigned int flags;  // 25E0  src: GUESS (medium)
-    unsigned char _pad_25E4[0x4];
-};
-static_assert(sizeof(Struct_140d96270_v7) == 0x25E8, "Struct_140d96270_v7 layout");
-}
 extern "C" int GFxTextDocView_GetMaxVScroll(char* s);  // 140e4db20
 extern "C" int GFxTextDocView_GetVScrollOffset(char* s);  // 140e4dee0
 extern "C" void GFxTextDocView_SetVScrollOffset(char* s, unsigned int v);  // 140e50060
@@ -54,8 +46,8 @@ extern "C" char sub_140d96270(GFxEditTextCharacter* self, int scrollDelta /* src
     if (maxVScroll > GFxTextDocView_GetMaxVScroll((char*)self->textDocView))
         maxVScroll = GFxTextDocView_GetMaxVScroll((char*)self->textDocView);
     GFxTextDocView_SetVScrollOffset((char*)self->textDocView, maxVScroll);
-    Struct_140d96270_v7* movieRoot = (Struct_140d96270_v7*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
+    GFxMovieRoot* movieRoot = (GFxMovieRoot*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
     if (movieRoot)
-        movieRoot->flags |= 0x400u;
+        movieRoot->Flags |= 0x400u;
     return 1;
 }

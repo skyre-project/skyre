@@ -33,15 +33,6 @@ static_assert(sizeof(Struct_14150c280_item) == 0x130, "Struct_14150c280_item lay
 }
 
 namespace {
-// Struct_14150c280_node: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14150c280_node {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14150c280_node) == 0xF8, "Struct_14150c280_node layout");
-}
-
-namespace {
 // Struct_14150c280_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14150c280_elem {
     unsigned char _pad_0[0x138];
@@ -51,24 +42,6 @@ struct Struct_14150c280_elem {
     unsigned char _pad_14C[0x4];
 };
 static_assert(sizeof(Struct_14150c280_elem) == 0x150, "Struct_14150c280_elem layout");
-}
-
-namespace {
-// Struct_14150c280_root70: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14150c280_root70 {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14150c280_root70) == 0xF8, "Struct_14150c280_root70 layout");
-}
-
-namespace {
-// Struct_14150c280_root70_end: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14150c280_root70_end {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14150c280_root70_end) == 0xF8, "Struct_14150c280_root70_end layout");
 }
 
 namespace {
@@ -148,7 +121,7 @@ extern "C" void sub_14150c280(ShadowSceneNode* shadowNode /* src: GUESS (low) */
             }
         }
 
-        Struct_14150c280_root70* root70 = (Struct_14150c280_root70*)*(char**)((char*)shadowNode->portalGraph + 0x70);
+        NiAVObject* root70 = (NiAVObject*)*(char**)((char*)shadowNode->portalGraph + 0x70);
         if (root70)
             root70->flags |= 1u;
 
@@ -219,16 +192,16 @@ extern "C" void sub_14150c280(ShadowSceneNode* shadowNode /* src: GUESS (low) */
 
         if (BSPortalGraph_GetAlwaysRenderArrayCount((char*)shadowNode->portalGraph)) {
             do {
-                Struct_14150c280_node* node = (Struct_14150c280_node*)BSPortalGraph_GetAlwaysRenderAt((char*)shadowNode->portalGraph, (char*)(uintptr_t)idx);
+                NiAVObject* node = (NiAVObject*)BSPortalGraph_GetAlwaysRenderAt((char*)shadowNode->portalGraph, (char*)(uintptr_t)idx);
                 if (node && !savedFlags[idx]) {
                     node->flags &= ~1u;
-                    NiAVObject_Cull((NiAVObject*)node, cullProcess, 0xFFFFFFFFu);
+                    NiAVObject_Cull(node, cullProcess, 0xFFFFFFFFu);
                 }
                 ++idx;
             } while (idx < BSPortalGraph_GetAlwaysRenderArrayCount((char*)shadowNode->portalGraph));
         }
 
-        Struct_14150c280_root70_end* root70_end = (Struct_14150c280_root70_end*)*(char**)((char*)shadowNode->portalGraph + 0x70);
+        NiAVObject* root70_end = (NiAVObject*)*(char**)((char*)shadowNode->portalGraph + 0x70);
         if (root70_end)
             root70_end->flags &= ~1u;
         heap->Deallocate((u64)savedFlags);

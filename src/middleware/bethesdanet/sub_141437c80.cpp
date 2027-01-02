@@ -4,26 +4,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "global_names.h"
-
-namespace {
-// Struct_141437c80_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141437c80_o {
-    char* vtbl;                        // 00  src: GUESS (medium)
-    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141437c80_o) == 0x10, "Struct_141437c80_o layout");
-}
-
-namespace {
-// Struct_141437c80_o2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141437c80_o2 {
-    char* vtbl;                        // 00  src: GUESS (medium)
-    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141437c80_o2) == 0x10, "Struct_141437c80_o2 layout");
-}
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_141437c80_a5: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -125,20 +106,20 @@ extern "C" void* sub_141437c80(void* object /* src: GUESS (low) */, long long* s
         JsonWriter_WriteTextMember(&self->jsonWriter, str_language, (void*)languageName);
     }
     JsonWriter_EndObject((Q*)&self->jsonWriter);
-    Struct_141437c80_o* o = (Struct_141437c80_o*)session[1];
+    std__Ref_count_base* o = (std__Ref_count_base*)session[1];
     if (o) {
         if (_InterlockedExchangeAdd((volatile long*)&o->useCount, -1) == 1) {
             (*(void (**)(void*))(o->vtbl))(o);
             if (_InterlockedExchangeAdd((volatile long*)&o->weakCount, -1) == 1)
-                (*(void (**)(void*))(o->vtbl + 8))(o);
+                (*(void (**)(void*))((char *)o->vtbl + 8))(o);
         }
     }
-    Struct_141437c80_o2* o2 = (Struct_141437c80_o2*)gameSession[1];
+    std__Ref_count_base* o2 = (std__Ref_count_base*)gameSession[1];
     if (o2) {
         if (_InterlockedExchangeAdd((volatile long*)&o2->useCount, -1) == 1) {
             (*(void (**)(void*))(o2->vtbl))(o2);
             if (_InterlockedExchangeAdd((volatile long*)&o2->weakCount, -1) == 1)
-                (*(void (**)(void*))(o2->vtbl + 8))(o2);
+                (*(void (**)(void*))((char *)o2->vtbl + 8))(o2);
         }
     }
     if (*((char*)provider->hasLanguage))

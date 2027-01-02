@@ -2,6 +2,7 @@
 // Layout: types/AnimationSystemUtils.h
 #include "mem_context.h"
 #include "types/AnimationSystemUtils.h"
+#include "types/BoundAnimationData.h"
 #include "types/Struct_1405466d0.h"
 #include <stdint.h>
 #include "types/BSAutoQueuedResourceCollection.h"
@@ -345,8 +346,6 @@ struct Struct_MovementWeightedPoseTrack_poseData_el {
     unsigned char _pad_14[0xC];         // 14
 };
 }
-// Opaque_1405481b0_entry: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405481b0_entry;
 extern "C" unsigned char BoundAnimationData_GetBoundAnimationEvent(void*, void*, void*);  // 14053ff20
 // 14053ff20
 static const unsigned kMaxBits = 0x7f7fffffu;
@@ -841,7 +840,7 @@ bool AnimationSystemUtils::GetEventTimeFromClipData_481b0(MovementWeightedPoseTr
     unsigned index = 0;  // src: GUESS (high) loop index over entries
     if (self->clipCount > 0) {
         do {
-            Opaque_1405481b0_entry* entry = (Opaque_1405481b0_entry*)((Struct_MovementWeightedPoseTrack_poseData_el*)self->poseData)[(unsigned long long)index].unk00;  // src: GUESS (medium) 32-byte entry
+            BoundAnimationData* entry = (BoundAnimationData*)((Struct_MovementWeightedPoseTrack_poseData_el*)self->poseData)[(unsigned long long)index].unk00;  // src: GUESS (medium) 32-byte entry
             if (entry != 0 && BoundAnimationData_GetBoundAnimationEvent(entry, query, &entryValue) != 0) {
                 float weight = ((Struct_MovementWeightedPoseTrack_poseData_el*)self->poseData)[(unsigned long long)index].unk10;  // src: GUESS (medium) entry scale
                 if (1.1920929e-07f < weight) entryValue = entryValue / weight;

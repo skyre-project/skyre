@@ -2,6 +2,7 @@
 // Layout: types/BGSPackageDataTopic.h
 #include "creator_managers.h"
 #include "types/BGSPackageDataTopic.h"
+#include "types/BSFixedString.h"
 #include "types/TESFile.h"
 #include <intrin.h>
 #include <string.h>
@@ -38,8 +39,6 @@ extern "C" char DAT_1418c5518[];
 struct Opaque_1404546e0_allocBase;
 // Opaque_1404546e0_creatorPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404546e0_creatorPtr;
-// Opaque_1404546e0_ctorResult: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404546e0_ctorResult;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" Struct_1404524f0* BSTSingletonImplicit_QInstance_50ac0(void);  // 140450ac0
@@ -162,7 +161,7 @@ struct TopicCreator : auto_register::Creator {
 void BGSPackageDataTopic::InitSDM() {
     SKD_FN(1404546e0);
     char* topicName;  // src: GUESS (medium) (BSFixedString storage for "Topic")
-    Opaque_1404546e0_ctorResult* ctorResult = (Opaque_1404546e0_ctorResult*)BSFixedString_ctor_b0f90(&topicName, "Topic");  // src: GUESS (medium) (return of ctor8)
+    BSFixedString* ctorResult = (BSFixedString*)BSFixedString_ctor_b0f90(&topicName, "Topic");  // src: GUESS (medium) (return of ctor8)
     BSFixedString_MoveAssign(BGSPackageDataTopic_Type, (char*)ctorResult);
     BSFixedString_Release((clib::BSFixedString*)&topicName);
     static TopicCreator creator;

@@ -7,15 +7,6 @@
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140ad7910_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ad7910_result {
-    unsigned char _pad_0[0x88];
-    char* worldFromModel;  // 88  src: GUESS (low) (field of hkbCharacter)
-};
-static_assert(sizeof(Struct_140ad7910_result) == 0x90, "Struct_140ad7910_result layout");
-}
-
 struct ArrData {
     void** data;
     int size;
@@ -30,10 +21,10 @@ extern "C" __int64 sub_140ad7910(hkbCharacter* self, float maxDistance, ArrData*
     long long n = self->nearbyCharacters.size;
     long long i = 0;
     __m128* q = (__m128*)self->worldFromModel;
-    Struct_140ad7910_result* result;
+    hkbCharacter* result;
     for (; i < n; ++i) {
         __int64* arr = (long long*)self->nearbyCharacters.data;
-        result = (Struct_140ad7910_result*)arr[i];
+        result = (hkbCharacter*)arr[i];
         __m128 delta = _mm_sub_ps(*(__m128*)result->worldFromModel, *q);
         __m128 squared = _mm_mul_ps(delta, delta);
         float sumXY = _mm_cvtss_f32(_mm_shuffle_ps(squared, squared, 0x55)) + _mm_cvtss_f32(squared);
@@ -43,7 +34,7 @@ extern "C" __int64 sub_140ad7910(hkbCharacter* self, float maxDistance, ArrData*
         if (d <= maxDistance) {
             if (characters->size == (int)(characters->cap & 0x3FFFFFFF))
                 hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, characters, 8);
-            result = (Struct_140ad7910_result*)arr[i];
+            result = (hkbCharacter*)arr[i];
             ((__int64*)characters->data)[characters->size] = (__int64)result;
             characters->size++;
         }

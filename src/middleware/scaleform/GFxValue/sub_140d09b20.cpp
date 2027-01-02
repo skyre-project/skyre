@@ -8,6 +8,7 @@
 // fill it (flags|hash|0x40000000), insert via sub_140d088d0 and return it (fallback node if none available).
 // True extent 345 bytes.
 #include "types/Struct_140d08c20.h"
+#include "types/GASStringNode.h"
 #include "types/GASStringManager.h"
 #include <string.h>
 
@@ -25,25 +26,6 @@ struct Struct_140d09b20_StringSet_el {
     void* stringNode;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
-}
-
-namespace {
-// Struct_140d09b20_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d09b20_unk08 {
-    unsigned char _pad_0[0x14];
-    unsigned int hashFlags;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d09b20_unk08) == 0x18, "Struct_140d09b20_unk08 layout");
-}
-
-namespace {
-// Struct_140d09b20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d09b20_node {
-    unsigned char _pad_0[0x14];
-    unsigned int hashFlags;  // +14  src: GUESS (medium)
-    unsigned int length;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d09b20_node) == 0x1C, "Struct_140d09b20_node layout");
 }
 
 namespace {
@@ -80,11 +62,11 @@ extern "C" unsigned long long* sub_140d09b20(GASStringManager* pool, const char*
         Struct_140d09b20_e* e = &((Struct_140d09b20_e*)tbl)[(bucket + 1)];
         unsigned long long idx;
         if (e->index != 0xfffffffffffffffeULL &&
-            (idx = bucket, ((unsigned long long)((Struct_140d09b20_unk08*)e->stringNode)->hashFlags & tbl->sizeMask) == bucket)) {
-            Struct_140d09b20_node* node;
-            while ((node = (Struct_140d09b20_node*)e->stringNode,
-                    ((unsigned long long)*(unsigned*)&node->hashFlags & tbl->sizeMask) != bucket) ||
-                   (node->length != len ||
+            (idx = bucket, ((unsigned long long)((GASStringNode*)e->stringNode)->HashFlags & tbl->sizeMask) == bucket)) {
+            GASStringNode* node;
+            while ((node = (GASStringNode*)e->stringNode,
+                    ((unsigned long long)*(unsigned*)&node->HashFlags & tbl->sizeMask) != bucket) ||
+                   (node->Size != len ||
                     strncmp((const char*)*(unsigned long long*)node, str, len) != 0)) {
                 idx = e->index;
                 if (idx == 0xffffffffffffffffULL)
@@ -93,8 +75,8 @@ extern "C" unsigned long long* sub_140d09b20(GASStringManager* pool, const char*
                 e = &((Struct_140d09b20_e*)tbl)[(idx + 1)];
             }
             if ((long long)idx >= 0) {
-                node = (Struct_140d09b20_node*)*(unsigned long long**)&((Struct_140d09b20_StringSet_el*)((Struct_140d09b20_StringSet_h*)pool->StringSet)->entries)[idx].stringNode;
-                *(unsigned*)&node->hashFlags |= flags;
+                node = (GASStringNode*)*(unsigned long long**)&((Struct_140d09b20_StringSet_el*)((Struct_140d09b20_StringSet_h*)pool->StringSet)->entries)[idx].stringNode;
+                *(unsigned*)&node->HashFlags |= flags;
                 return (unsigned long long*)node;
             }
         }

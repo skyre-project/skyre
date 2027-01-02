@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiParticlesData.h"
+#include "types/_nested.h"
 #include "types/BSMasterParticleSystem.h"
 #include "types/NiNode.h"
 #include "ni_stream_binary.h"
@@ -138,16 +139,6 @@ struct Struct_140ffc290_ctx {
     void* particleNodes;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ffc290_ctx) == 0x8, "Struct_140ffc290_ctx layout");
-}
-namespace {
-// Struct_140ffc290_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ffc290_holder {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned count;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ffc290_holder) == 0x18, "Struct_140ffc290_holder layout");
 }
 struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
@@ -528,13 +519,13 @@ unsigned BSMasterParticleSystem::RegisterParticleNodesRecursive(void* ctx__p) {
     if (this) {
         // virtual 0x80 predicate: decides whether this node is registered
         if (this->AsParticlesGeom()) {
-            Struct_140ffc290_holder* holder = (Struct_140ffc290_holder*)ctx->particleNodes;  // src: GUESS (medium) -- owner of the registration array
+            clib::BSTArray<void>* holder = (clib::BSTArray<void>*)ctx->particleNodes;  // src: GUESS (medium) -- owner of the registration array
             Functor allocFunctor;  // src: GUESS (medium) -- allocator functor passed to ReserveSlot
             allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             allocFunctor.owner = holder;
             // BSTArrayBase::ReserveSlot (sub_140ce0a20) returns the index of the new slot
-            unsigned slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&holder->count, &allocFunctor, holder->capacity, result + 8u);  // src: GUESS (medium)
-            (((void**)holder->entries))[slot] = this;
+            unsigned slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&holder->size, &allocFunctor, holder->capacity, result + 8u);  // src: GUESS (medium)
+            (((void**)holder->data))[slot] = this;
         }
         NiNode* asNode = this->AsNode();  // src: GUESS (medium) -- vtbl slot 3 (AsNode)
         if (asNode) {

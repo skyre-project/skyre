@@ -2,30 +2,21 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include <windows.h>
 #include "types/hkMemoryAllocator.h"
+#include "types/_nested.h"
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140c46c50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c46c50_self {
-    void* elements;                        // 00  src: GUESS (medium)
-    int size;                          // 08  src: GUESS (low)
-    int capacityAndFlags;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c46c50_self) == 0x10, "Struct_140c46c50_self layout");
-}
-
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void sub_140c46c50(Struct_140c46c50_self* vec /* src: GUESS (medium) */, int size /* src: GUESS (medium) */) {
-    Struct_140c46c50_self* self = vec;
+extern "C" void sub_140c46c50(clib::hkArray* vec /* src: GUESS (medium) */, int size /* src: GUESS (medium) */) {
+    clib::hkArray* self = vec;
     int newQuads = (size + 3) >> 2;
     int oldQuads = (self->size + 3) >> 2;
     if (oldQuads == newQuads)
         goto L4;
     if (self->capacityAndFlags < 0) {
         if (oldQuads) {
-            void* unk00 = self->elements;
+            void* unk00 = self->data;
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* mgr = tls->heap;
             mgr->blockFree(unk00, (unsigned int)(0x10 * oldQuads));
@@ -41,7 +32,7 @@ extern "C" void sub_140c46c50(Struct_140c46c50_self* vec /* src: GUESS (medium) 
     {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mgr = tls->heap;
-        self->elements = mgr->blockAlloc((unsigned int)(0x10 * newQuads));
+        self->data = mgr->blockAlloc((unsigned int)(0x10 * newQuads));
         self->capacityAndFlags = 0x80000000;
     }
 L9:

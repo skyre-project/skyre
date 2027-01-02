@@ -2,6 +2,7 @@
 // Layout: types/PackageLocation.h
 #include "mem_context.h"
 #include "types/BGSPackageDataList.h"
+#include "types/BSHandleRefObject.h"
 #include "types/NiRefObject.h"
 #include "ref_release.h"
 #include "types/Struct_1404a3f00.h"
@@ -43,29 +44,11 @@ struct Struct_p_a0_11 {
 };
 }
 
-namespace {
-// Struct_1404a5300_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404a5300_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1404a5300_unk20) == 0x10, "Struct_1404a5300_unk20 layout");
-}
-
 // TESWorldSpace in sub_1404a44f0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 // Opaque_1404a3f00_a: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404a3f00_a;
 
-namespace {
-// Struct_1404a5300_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404a5300_obj {
-    unsigned char _pad_0[0x20];
-    Struct_1404a5300_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404a5300_obj) == 0x30, "Struct_1404a5300_obj layout");
-}
 namespace {
 struct SmartPtr {
     char* p;
@@ -831,16 +814,16 @@ void PackageLocation::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: 
     switch ((signed char)this->locType) {
     case 0: {
         unsigned formId = *(unsigned*)this->data;  // src: GUESS (medium)
-        Struct_1404a5300_obj* resolved = 0;  // src: GUESS (low)
+        TESObjectREFR* resolved = 0;  // src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer(&formId, (char**)&resolved);
-        Struct_1404a5300_obj* obj = resolved;  // src: GUESS (medium)
+        TESObjectREFR* obj = resolved;  // src: GUESS (medium)
         apSaveGameBuffer->WriteTag3((unsigned long long)resolved);
         if (obj) {
             // refcount decrement; release when it reaches zero
-            long old = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);
+            long old = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);
             unsigned r = old - 1;  // src: GUESS (medium)
             if ((r & 0x3ff) == 0)
-                ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*obj))->DeleteThis();
         }
         break;
     }

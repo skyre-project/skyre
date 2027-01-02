@@ -73,19 +73,6 @@ static_assert(sizeof(Struct_14040b950_sky) == 0x180, "Struct_14040b950_sky layou
 }
 
 namespace {
-// Struct_14040b740_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14040b740_node {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
-    void* unk118;                       // 118
-    unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14040b740_node) == 0x128, "Struct_14040b740_node layout");
-}
-
-namespace {
 struct Struct_14040b740_rtti;
 }
 
@@ -93,7 +80,7 @@ namespace {
 // Struct_14040b740_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040b740_res {
     unsigned char _pad_0[0x28];
-    Struct_14040b740_node* rootNode;  // 28  src: GUESS (medium)
+    NiObject* rootNode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040b740_res) == 0x30, "Struct_14040b740_res layout");
 }
@@ -268,7 +255,7 @@ void Atmosphere::Initialize(BSMultiBoundNode* skyParam /* src: GUESS (low) */, N
     params.c = 0x1010001;
     if (BSModelDB_Demand_c8fe0("Meshes\\Sky\\Atmosphere.nif", (long long)&h.ptr, (long long)&params) == 0) {
         Struct_14040b740_res* res = h.ptr;  // src: GUESS (medium) — loaded model root
-        NiObject* node = (NiObject*)res->rootNode;  // src: GUESS (medium) — first scene child
+        NiObject* node = res->rootNode;  // src: GUESS (medium) — first scene child
         if (node) {
             NiNode* asNode = ((NiNode*)node)->AsNode();  // src: GUESS (confidence: medium) (read off the code: vcall NiNode)
             if (asNode) {

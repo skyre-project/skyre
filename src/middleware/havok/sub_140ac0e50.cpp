@@ -2,17 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ac0e50: filter a1's entry array into a temp ArrData, run helpers, release temp buffer via vtable slot 4.
 #include "types/Struct_140ac0c90.h"
+#include "types/_hk.h"
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140ac0e50_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ac0e50_a2 {
-    unsigned char _pad_0[0xC];
-    int hashMod;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ac0e50_a2) == 0x10, "Struct_140ac0e50_a2 layout");
-}
 
 namespace {
 // Struct_140ac0e50_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -51,7 +43,7 @@ extern "C" long long hkArrayBase_hkTrackerScanSnapshot_Block_const_insertAt(char
 extern "C" char DAT_1420bce08[];
 
 struct Opaque_140ac0e50_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140ac0e50(Struct_140ac0c90* scanSnapshot, Struct_140ac0e50_a2* dontFollowMap, hkScanReportUtil__FollowFilter* filter, Opaque_140ac0e50_a4* parentMap, Struct_140ac0e50_a5* rootBlocks) {
+extern "C" long long sub_140ac0e50(Struct_140ac0c90* scanSnapshot, clib::hkMapOf* dontFollowMap, hkScanReportUtil__FollowFilter* filter, Opaque_140ac0e50_a4* parentMap, Struct_140ac0e50_a5* rootBlocks) {
     ArrData arr;
     int index;
     long long offset;

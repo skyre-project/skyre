@@ -59,6 +59,6 @@ extern "C" void sub_140521920(Opaque_140521920_owner* owner /* src: GUESS (low) 
             }
         }
         BSFixedString_Release(nameBuf);
-        g_pRefObj_9->rendererTexture = (void *)handle;
+        g_pRefObj_9->rendererTexture = (BSGraphics__Texture*)(void *)handle;
     }
 }

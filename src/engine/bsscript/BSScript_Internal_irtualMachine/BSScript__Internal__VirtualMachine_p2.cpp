@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSScript__Internal__VirtualMachine.cpp.
 #include "mem_context.h"
 #include "types/BSScript__IStackCallbackFunctor.h"
+#include "engine_views.h"
 #include "ref_release.h"
 #include "types/BSScript__IFunctionArguments.h"
 #include "types/BSScript__IFunction.h"
@@ -81,16 +82,6 @@ static_assert(sizeof(Struct_1414b1a80_vm) == 0x168, "Struct_1414b1a80_vm layout"
 }
 
 namespace {
-// Struct_1414b5fc0_tmpObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414b5fc0_tmpObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1414b5fc0_tmpObj) == 0x10, "Struct_1414b5fc0_tmpObj layout");
-}
-
-namespace {
 // Struct_1414b1a80_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414b1a80_it {
     unsigned char _pad_0[0x8];
@@ -117,15 +108,6 @@ struct Struct_1414b5fc0_fn2 {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1414b5fc0_fn2) == 0x10, "Struct_1414b5fc0_fn2 layout");
-}
-
-namespace {
-// Struct_1414b3800_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414b3800_outRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414b3800_outRef) == 0xC, "Struct_1414b3800_outRef layout");
 }
 
 namespace {
@@ -816,7 +798,7 @@ void BSScript__Internal__VirtualMachine::SendEventToRegisteredObjects(unsigned l
         }
     }
 
-    Struct_1414b3800_outRef* outRef = 0;  // src: GUESS (medium)
+    CountedObject* outRef = 0;  // src: GUESS (medium)
     if (collected.size) {
         unsigned idx = 0;  // src: GUESS (medium)
         do {
@@ -1263,7 +1245,7 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
                     _InterlockedIncrement(&newObj->_refCount);
 
                 volatile long* stackRef = nullptr;  // src: GUESS (low) (stack created for the setter call)
-                Struct_1414b5fc0_tmpObj* tmpObj = nullptr;  // src: GUESS (low) (temporary ref-counted object)
+                CountedObject* tmpObj = nullptr;  // src: GUESS (low) (temporary ref-counted object)
                 BSScript_Internal_VirtualMachine_CreateStack_bcb20((char*)self, 1, &tmpObj, &stackRef);
                 if (tmpObj && _InterlockedExchangeAdd((volatile long*)&tmpObj->refCount, -1) == 1) {
                     ((PolymorphicObject*)tmpObj)->DeletingDtor(1);

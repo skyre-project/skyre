@@ -38,12 +38,6 @@ struct Struct_140e38050_self {
 static_assert(sizeof(Struct_140e38050_self) == 0x20, "Struct_140e38050_self layout");
 }
 
-// Opaque_140e38050_a8: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e38050_a8;
-
-// Opaque_140e38050_a9: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e38050_a9;
-
 // Opaque_140e38050_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e38050_entry;
 
@@ -358,18 +352,18 @@ extern "C" char sub_140e38050(char* self, unsigned short* textChars /* src: GUES
     alignas(16) char baseFormat[0x48];  // rbp+0x40
     alignas(16) char baseParagraph[0x20];  // rbp+0x20
     alignas(16) char tfr[0x48];  // rbp+0xd0
-    Opaque_140e38050_a8* dtf = (Opaque_140e38050_a8*)(defaultFormat ? defaultFormat : *(char**)&((GFxStyledText*)self)->pDefaultTextFormat);
-    copyTextFormat(baseFormat, (char*)dtf, ((GFxTextFormat*)dtf)->FontList_pHeap);
-    Opaque_140e38050_a9* dpf = (Opaque_140e38050_a9*)(defaultParagraph ? defaultParagraph : *(char**)&((GFxStyledText*)self)->pDefaultParagraphFormat);
+    GFxTextFormat* dtf = (GFxTextFormat*)(defaultFormat ? defaultFormat : *(char**)&((GFxStyledText*)self)->pDefaultTextFormat);
+    copyTextFormat(baseFormat, (char*)dtf, dtf->FontList_pHeap);
+    GFxTextParagraphFormat* dpf = (GFxTextParagraphFormat*)(defaultParagraph ? defaultParagraph : *(char**)&((GFxStyledText*)self)->pDefaultParagraphFormat);
     ((GFxTextParagraphFormat*)baseParagraph)->RefCount = 1;
     *(u64*)&((GFxTextParagraphFormat*)baseParagraph)->pTabStops = 0;
-    ((GFxTextParagraphFormat*)baseParagraph)->BlockIndent = ((GFxTextParagraphFormat*)dpf)->BlockIndent;
-    ((GFxTextParagraphFormat*)baseParagraph)->Indent = ((GFxTextParagraphFormat*)dpf)->Indent;
-    ((GFxTextParagraphFormat*)baseParagraph)->Leading = ((GFxTextParagraphFormat*)dpf)->Leading;
-    ((GFxTextParagraphFormat*)baseParagraph)->LeftMargin = ((GFxTextParagraphFormat*)dpf)->LeftMargin;
-    ((GFxTextParagraphFormat*)baseParagraph)->RightMargin = ((GFxTextParagraphFormat*)dpf)->RightMargin;
-    ((GFxTextParagraphFormat*)baseParagraph)->PresentMask = ((GFxTextParagraphFormat*)dpf)->PresentMask;
-    GFxTextParagraphFormat_CopyTabStops(baseParagraph, *(u64*)&((GFxTextParagraphFormat*)dpf)->pTabStops);
+    ((GFxTextParagraphFormat*)baseParagraph)->BlockIndent = dpf->BlockIndent;
+    ((GFxTextParagraphFormat*)baseParagraph)->Indent = dpf->Indent;
+    ((GFxTextParagraphFormat*)baseParagraph)->Leading = dpf->Leading;
+    ((GFxTextParagraphFormat*)baseParagraph)->LeftMargin = dpf->LeftMargin;
+    ((GFxTextParagraphFormat*)baseParagraph)->RightMargin = dpf->RightMargin;
+    ((GFxTextParagraphFormat*)baseParagraph)->PresentMask = dpf->PresentMask;
+    GFxTextParagraphFormat_CopyTabStops(baseParagraph, *(u64*)&dpf->pTabStops);
     copyTextFormat(tfr, baseFormat, ((GFxTextFormat*)baseFormat)->FontList_pHeap);
     GFxTextFormat_SetUrl_009d0(baseFormat, "", -1);
 
@@ -1013,7 +1007,7 @@ extern "C" char sub_140e38050(char* self, unsigned short* textChars /* src: GUES
                                 if (ch == 0x2C) ++cnt;
                             }
                             GFxTextParagraphFormat_AllocTabStops((char*)pf, cnt);
-                            ((GFxTextParagraphFormat*)pf)->PresentMask |= 0x40;
+                            pf->PresentMask |= 0x40;
                             if (j >= n) break;
                             do {
                                 if (s[j] == 0x5D) break;

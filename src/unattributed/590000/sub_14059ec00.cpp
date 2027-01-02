@@ -2,6 +2,7 @@
 // Teardown and rebuild of the a1+0x28 table and a1+8 list (TLS-guarded), sub_14059ec00.
 #include "mem_context.h"
 #include "types/SynchronizedQueueNode.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_14059e680.h"
 #include <windows.h>
@@ -14,15 +15,6 @@ struct Struct_14059ec00_unk08_el {
     char* unk08;  // 08
 };
 static_assert(sizeof(Struct_14059ec00_unk08_el) == 0x10, "Struct_14059ec00_unk08_el layout");
-}
-
-namespace {
-// Struct_14059ec00_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14059ec00_block {
-    unsigned long long item;           // 00  src: GUESS (medium)
-    unsigned long long next;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14059ec00_block) == 0x10, "Struct_14059ec00_block layout");
 }
 
 namespace {
@@ -107,7 +99,7 @@ extern "C" long long sub_14059ec00(Struct_14059ec00_self* self /* src: GUESS (me
         } while (next);
     }
     if (!rebuild) {
-        Struct_14059ec00_block* block = (Struct_14059ec00_block*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
+        clib::BSSimpleList<void *>* block = (clib::BSSimpleList<void *>*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
         if (block) {
             block->item = 0;
             block->next = 0;

@@ -59,19 +59,6 @@ static_assert(sizeof(Struct_140c62960_item) == 0x18, "Struct_140c62960_item layo
 namespace {
 // Struct_140c62960_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of hkDataClassDict at the same offsets
-struct Struct_140c62960_self {
-    unsigned char _pad_0[0x10];
-    Struct_140c62960_owner* world;      // 10
-    void* ref;                        // 18  src: GUESS (low)
-    unsigned char _pad_20[0x10];
-    void* enums;                        // 30
-    int enumsSize;                          // 38
-    int enumsCapacityAndFlags;                          // 3C
-    void* memberInfo;                        // 40
-    int memberInfoSize;                          // 48
-    int memberInfoCapacityAndFlags;                          // 4C
-};
-static_assert(sizeof(Struct_140c62960_self) == 0x50, "Struct_140c62960_self layout");
 }
 struct RefObj;
 extern "C" void hkReferencedObject_AddReference(char* obj);
@@ -97,9 +84,9 @@ uint32_t hkDataClassDict::getNumMembers_140c60ed0() {
 // Teardown of a1's three owned arrays (vtable free + TLS allocator), then resets a1+0x18 to the static singleton.
 void hkDataClassDict::selfDestruct() {
     SKD_FN(140c62960);
-    Struct_140c62960_self* self /* src: GUESS (high) */ = (Struct_140c62960_self*)this;
+    hkDataClassDict* self /* src: GUESS (high) */ = this;
     typedef void (*FreeFn)(void*, void*, unsigned int);
-    Struct_140c62960_owner* owner = self->world;  // src: GUESS (medium)
+    Struct_140c62960_owner* owner = (Struct_140c62960_owner *)self->world;  // src: GUESS (medium)
     char* entries = (char*)self->memberInfo;  // src: GUESS (medium)
     Struct_140c62960_allocator* allocator = owner->allocator;  // src: GUESS (medium)
     int lastIndex = self->memberInfoSize - 1;  // src: GUESS (medium)
@@ -118,7 +105,7 @@ void hkDataClassDict::selfDestruct() {
     self->memberInfoSize = 0;
     // free the 0x28-byte entry array via the allocator's vtable slot 4
     if (allocFlags >= 0)
-        ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)allocator)->bufFree)(allocator, self->memberInfo, 0x28u * ((unsigned int)allocFlags & 0x3fffffffu));
+        ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)allocator)->bufFree)(allocator, (void *)self->memberInfo, 0x28u * ((unsigned int)allocFlags & 0x3fffffffu));
     self->memberInfo = 0;
     self->memberInfoCapacityAndFlags = 0x80000000;
     int i = 0;  // src: GUESS (medium)
@@ -143,12 +130,12 @@ void hkDataClassDict::selfDestruct() {
     int handleCapacity = self->enumsCapacityAndFlags;  // src: GUESS (medium)
     self->enumsSize = 0;
     if (handleCapacity >= 0)
-        ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)allocator)->bufFree)(allocator, self->enums, 8u * ((unsigned int)handleCapacity & 0x3fffffffu));
+        ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)allocator)->bufFree)(allocator, (void *)self->enums, 8u * ((unsigned int)handleCapacity & 0x3fffffffu));
     self->enums = 0;
     self->enumsCapacityAndFlags = 0x80000000;
     hkReferencedObject_AddReference(g_InternedStringRefCounted);
-    Opaque_140c62960_prevRef* prevRef = (Opaque_140c62960_prevRef*)self->ref;  // src: GUESS (medium)
+    Opaque_140c62960_prevRef* prevRef = (Opaque_140c62960_prevRef*)self->className;  // src: GUESS (medium)
     if (prevRef)
         hkReferencedObject_RemoveReference((RefObj*)prevRef);
-    self->ref = g_InternedStringRefCounted;
+    self->className = g_InternedStringRefCounted;
 }

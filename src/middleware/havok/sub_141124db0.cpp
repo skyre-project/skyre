@@ -4,6 +4,7 @@
 // command's results, at a place taken from a shared counter when the command has one (and dropped when they don't fit).
 #include <intrin.h>
 #include "types/hkpCollisionInput.h"
+#include "types/hkpShape.h"
 
 extern "C" char vtbl_14193f248[];  // hkpFixedBufferCdPointCollector
 
@@ -24,14 +25,9 @@ struct Struct_141124db0_collector {  // hkpFixedBufferCdPointCollector
 static_assert(sizeof(Struct_141124db0_collector) == 0x20, "Struct_141124db0_collector layout");
 
 struct Struct_141124db0_collidable {  // hkpCollidable: the shape comes first
-    const struct Struct_141124db0_shape* shape;  // 00
+    const struct hkpShape* shape;  // 00
 };
 
-struct Struct_141124db0_shape {  // hkpShape
-    unsigned char _pad_0[0x18];
-    int type;  // 18
-};
-static_assert(sizeof(Struct_141124db0_shape) == 0x1C, "Struct_141124db0_shape layout");
 
 using GetClosestPointsFunc = void (*)(const Struct_141124db0_collidable* a, const Struct_141124db0_collidable* b, const hkpCollisionInput* input,
                                       Struct_141124db0_collector* collector);
@@ -65,12 +61,6 @@ struct Struct_141124db0_job {
     float tolerance;  // 30
 };
 
-struct Struct_141124db0_jobInput {  // what the job points to as its collision input
-    const Struct_141124db0_dispatcher* dispatcher;  // 00
-    unsigned char _pad_8[0x10];
-    hkpCollisionFilter* filter;  // 18
-};
-static_assert(sizeof(Struct_141124db0_jobInput) == 0x20, "Struct_141124db0_jobInput layout");
 
 const float kNoEarlyOut = 3.40282e+38f;  // HK_REAL_MAX (bits 7F7FFFEE)
 const int kBufferPoints = 16;
@@ -84,7 +74,7 @@ __forceinline void ResetCollector(Struct_141124db0_collector* collector, Struct_
 }
 }
 
-extern "C" void sub_141124db0(const Struct_141124db0_job* job /* src: GUESS (high) */, const Struct_141124db0_jobInput* jobInput /* src: GUESS (high) */,
+extern "C" void sub_141124db0(const Struct_141124db0_job* job /* src: GUESS (high) */, const hkpCollisionInput* jobInput /* src: GUESS (high) */,
                               Struct_141124db0_command* commands /* src: GUESS (high) */, int numCommands /* src: GUESS (high) */) {
     Struct_141124db0_point buffer[kBufferPoints];
     Struct_141124db0_collector collector;
@@ -101,9 +91,9 @@ extern "C" void sub_141124db0(const Struct_141124db0_job* job /* src: GUESS (hig
 
     for (int i = 0; i < numCommands; ++i) {
         Struct_141124db0_command& command = commands[i];
-        const Struct_141124db0_dispatcher* dispatcher = jobInput->dispatcher;
+        const Struct_141124db0_dispatcher* dispatcher = (const Struct_141124db0_dispatcher *)jobInput->dispatcher;
         ResetCollector(&collector, buffer, command.resultsCapacity);
-        const unsigned char agent = dispatcher->agent2Types[command.collidableA->shape->type][command.collidableB->shape->type];
+        const unsigned char agent = dispatcher->agent2Types[((int)command.collidableA->shape->type)][((int)command.collidableB->shape->type)];
         dispatcher->agent2Funcs[agent].getClosestPointsFunc(command.collidableA, command.collidableB, &input, &collector);
 
         Struct_141124db0_point* out;

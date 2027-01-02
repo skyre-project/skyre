@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // bnet::Legal::ListUnacceptedLegalDocuments: dispatch request via callback, then release captured callable state.
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include <windows.h>
 #include <string.h>
 #include <stdint.h>
@@ -39,15 +40,6 @@ struct Struct_1412a5760_rbp {
 static_assert(sizeof(Struct_1412a5760_rbp) == 0x470, "Struct_1412a5760_rbp layout");
 }
 
-namespace {
-// Struct_1412a5760_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412a5760_v2 {
-    unsigned char _pad_0[0x38];
-    char* impl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412a5760_v2) == 0x40, "Struct_1412a5760_v2 layout");
-}
-
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void DestroyObject_b11d0(void*** a);  // 1412b11d0
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
@@ -64,7 +56,7 @@ extern "C" void* DAT_1433516e0;
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" unsigned long long sub_1412a5760(char* owner /* src: GUESS (medium) */, Struct_1412a5760_v2* object) {
+extern "C" unsigned long long sub_1412a5760(char* owner /* src: GUESS (medium) */, std__function* object) {
     unsigned char F[0x4d0];
     Struct_1412a5760_rbp* rbp = (Struct_1412a5760_rbp*)((Struct_1412a5760_F*)F)->unk60;
     unsigned long long result = ~0ULL;
@@ -118,7 +110,7 @@ extern "C" unsigned long long sub_1412a5760(char* owner /* src: GUESS (medium) *
         std_shared_ptr_dtor_84e80((void**)&o[2]);
     }
 
-    char* unk38 = object->impl;
+    char* unk38 = (char *)object->impl;
     if (unk38) {
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)object);
         object->impl = 0;

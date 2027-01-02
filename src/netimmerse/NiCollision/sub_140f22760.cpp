@@ -1,17 +1,9 @@
 // name: NiCollision::ProcessCollisionPair  // src: GUESS (confidence: low) (lazily inits two sub-objects at +0x40, reads setup fields, then forwards with a float to sub_140f240)
 // sub_140f22760: pairs two objects' sub-objects, runs the per-field setup calls, then forwards to sub_140f24010.
 #include "types/Struct_140f22760.h"
+#include "types/NiCollisionRecord.h"
 #include "types/CollisionBvhNode.h"
 struct NiCollisionData;
-
-namespace {
-// Struct_140f22760_objA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f22760_objA {
-    unsigned char _pad_0[0x40];
-    void* bvhRoot;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140f22760_objA) == 0x48, "Struct_140f22760_objA layout");
-}
 
 namespace {
 // Struct_140f22760_setupA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -28,7 +20,7 @@ extern "C" void NiCollisionData_UpdateWorldVertices(void* self);  // 140f23910
 extern "C" void NiCollisionData_CreateOBB(NiCollisionData*, unsigned int);  // 140f23fd0
 extern "C" long long NiCollisionData_TestOBBCollisions(void* p, float f, void* q, void* r, void* s, int a, int b);  // 140f24010
 
-extern "C" __int64 sub_140f22760(float f /* src: GUESS (low) */, Struct_140f22760_objA* objA /* src: GUESS (medium) */, Struct_140f22760_objA* objB /* src: GUESS (medium) */, Struct_140f22760_setupA* setupA /* src: GUESS (medium) */, Struct_140f22760_setupA* setupB /* src: GUESS (medium) */) {
+extern "C" __int64 sub_140f22760(float f /* src: GUESS (low) */, NiCollisionRecord* objA /* src: GUESS (medium) */, NiCollisionRecord* objB /* src: GUESS (medium) */, Struct_140f22760_setupA* setupA /* src: GUESS (medium) */, Struct_140f22760_setupA* setupB /* src: GUESS (medium) */) {
     CollisionBvhNode* subA = (CollisionBvhNode*)objA->bvhRoot;  // src: GUESS (medium)
     Struct_140f22760* subB = (Struct_140f22760*)objB->bvhRoot;  // src: GUESS (medium)
     // Lazily initialise each sub-object when its slot at +0x60 is still empty.

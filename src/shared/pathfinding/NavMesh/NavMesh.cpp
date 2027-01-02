@@ -1,6 +1,9 @@
 // NavMesh: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMesh.h
 #include "types/TES.h"
+#include "types/TESObjectREFR.h"
+#include "engine_views.h"
+#include "types/BSHandleRefObject.h"
 #include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
@@ -39,22 +42,6 @@ struct Struct_1404bc2b0_entries_el {
 }
 
 namespace {
-// Struct_1404bc2b0_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404bc2b0_unk08 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];           // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1404bc2b0_srcPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404bc2b0_srcPtr {
-    unsigned char _pad_0[0x110];
-    char* triangleToObstacleMap;                       // 110  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1404c18a0_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1404c18a0_data_el {
     unsigned char _pad_0[0x4];
@@ -70,27 +57,6 @@ struct Struct_1404bc2b0_it_2 {
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1404bc2b0_it_2) == 0x20, "Struct_1404bc2b0_it_2 layout");
-}
-
-namespace {
-// Struct_1404bc2b0_oldCell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404bc2b0_oldCell {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404bc2b0_oldCell) == 0x10, "Struct_1404bc2b0_oldCell layout");
-}
-
-namespace {
-// Struct_1404be350_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404be350_obj {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x48];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char extraList[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404be350_obj) == 0x78, "Struct_1404be350_obj layout");
 }
 
 namespace {
@@ -168,16 +134,6 @@ struct Struct_1404be350_subObj {
 static_assert(sizeof(Struct_1404be350_subObj) == 0x20, "Struct_1404be350_subObj layout");
 }
 
-namespace {
-// Struct_1404bc2b0_obstacleMap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404bc2b0_obstacleMap {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;                 // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x18];
-    void* entries;                        // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404bc2b0_obstacleMap) == 0x30, "Struct_1404bc2b0_obstacleMap layout");
-}
 extern "C" char vtbl_141820bc8[];
 extern "C" char vtbl_1418d9388[];
 extern "C" char vtbl_1418d9588[];
@@ -453,17 +409,6 @@ extern "C" void NavMesh_DeleteDoorPortalFromArray_b9640(NavMesh* self, unsigned 
 extern "C" long long NavMesh_FixPortalsFromTriangleRemoval(long long* ref, unsigned short t);  // 1404bb6a0
 #define STEP(x) try { x; } catch (...) { throw; }
 struct BaseExtraList;
-namespace {
-// Struct_1404b9810_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404b9810_target {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;                        // 20  src: GUESS (medium)
-    unsigned char handleRefCount[0x48];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char extraList[0x18];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char extraListLock[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404b9810_target) == 0x90, "Struct_1404b9810_target layout");
-}
 namespace {
 // Struct_1404b9810_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b9810_entry {
@@ -892,7 +837,7 @@ __int64 NavMesh::CopyFrom(char** srcPtr /* src: GUESS (high) */) {
     SKD_FN(1404bc2b0);
     Struct_1404bc2b0_src* src = (Struct_1404bc2b0_src*)*srcPtr;  // src: GUESS (high)
     BSPathingCell* newCell = this->parentCell;  // src: GUESS (medium)
-    Struct_1404bc2b0_oldCell* oldCell = (Struct_1404bc2b0_oldCell*)src->cell;  // src: GUESS (medium)
+    CountedObject* oldCell = (CountedObject*)src->cell;  // src: GUESS (medium)
     __int64 ret = 0;  // src: GUESS (low)
     if ((char*)newCell != (char*)oldCell) {
         if (newCell)
@@ -910,7 +855,7 @@ __int64 NavMesh::CopyFrom(char** srcPtr /* src: GUESS (high) */) {
     ret = BSTArray_NavMeshPortalDoor_Assign(&this->closedDoors, *srcPtr + 0x98);  // src: GUESS (low)
 
     // Rebuild the obstacle entry list: walk 0x18-byte entries, skipping empty slots.
-    Struct_1404bc2b0_obstacleMap* obstacleMap = (Struct_1404bc2b0_obstacleMap*)this->triangleToObstacleMap;  // src: GUESS (medium)
+    clib::BSTScatterTable* obstacleMap = (clib::BSTScatterTable*)this->triangleToObstacleMap;  // src: GUESS (medium)
     char* entries = (char*)obstacleMap->entries;  // src: GUESS (medium)
     char* entriesEnd;  // src: GUESS (medium)
     Struct_1404bc2b0_it* it;  // src: GUESS (medium)
@@ -949,11 +894,11 @@ __int64 NavMesh::CopyFrom(char** srcPtr /* src: GUESS (high) */) {
             __int64 refVal = it->refVal;  // src: GUESS (low)
             if (refVal) {
                 heldRef = (Struct_1404bc2b0_heldRef*)(*(char**)&it->refVal);
-                _InterlockedIncrement((volatile long*)&((Struct_1404bc2b0_unk08*)refVal)->refCount[0]);
+                _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)refVal)->refCount)[0]);
                 keyVal = refVal;
             }
         }
-        ret = BSTScatterTable_Insert_bfd30(((Struct_1404bc2b0_srcPtr*)(*srcPtr))->triangleToObstacleMap + 8, &keyId, &keyVal, &outVal);  // src: GUESS (low)
+        ret = BSTScatterTable_Insert_bfd30((char *)((NavMesh*)(*srcPtr))->triangleToObstacleMap + 8, &keyId, &keyVal, &outVal);  // src: GUESS (low)
         if (heldRef) {
             ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1);
             if ((int)ret == 1)
@@ -1070,7 +1015,7 @@ bool NavMesh::CollapseEdge(unsigned short vA /* src: GUESS (low) */, unsigned sh
                     unsigned int h_buf;  // src: GUESS (low)
                     unsigned* h = PathingDoor_QDoor(*(char**)(((char*)this->doorPortals.data) + 0x10ULL * k), &h_buf);  // src: GUESS (low)
                     RefGuard g(h);
-                    Struct_1404be350_obj* obj = (Struct_1404be350_obj*)g.p;  // src: GUESS (medium)
+                    TESObjectREFR* obj = (TESObjectREFR*)g.p;  // src: GUESS (medium)
                     if (obj) {
                         typedef char* (*Fn16fc10)(char*);
                         Struct_1404be350_subObj* subObj = (Struct_1404be350_subObj*)((Fn16fc10)BaseExtraList_GetExtraByType_0x57)((char*)&obj->extraList);  // src: GUESS (low)
@@ -1549,9 +1494,9 @@ void NavMesh::DeleteDoorPortalFromArray(unsigned slotIndex /* src: GUESS (medium
             char* outBuf[2];  // src: GUESS (low) scratch passed to sub_1404e1d00
             unsigned* resolved = ((unsigned int* (*)(void* self, void* out))PathingDoor_QDoor)(entry->door, outBuf);  // src: GUESS (low)
             ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(resolved, &smartTarget);
-            Struct_1404b9810_target* target = (Struct_1404b9810_target*)smartTarget;  // src: GUESS (medium)
+            TESObjectREFR* target = (TESObjectREFR*)smartTarget;  // src: GUESS (medium)
             if (target) {
-                char* lockPtr = (char*)&target->extraListLock;  // src: GUESS (medium) lock inside target
+                char* lockPtr = (char*)&target->extraList._lock;  // src: GUESS (medium) lock inside target
                 ((void (*)(void* lock))BSReadWriteLock_LockForRead)(lockPtr);
                 void** found = (void**)((BSExtraData* (*)(BaseExtraList* self, int id))BaseExtraList_GetComponentByTypeId)((BaseExtraList*)&target->extraList, 0x57);  // src: GUESS (low)
                 ExtraDataListEntry* match = (ExtraDataListEntry*)found;  // src: GUESS (medium)
@@ -1568,9 +1513,9 @@ void NavMesh::DeleteDoorPortalFromArray(unsigned slotIndex /* src: GUESS (medium
                 }
             }
             if (target) {
-                unsigned prevRefCount = _InterlockedExchangeAdd((volatile long*)&target->handleRefCount, -1);  // src: GUESS (medium) refcount decrement
+                unsigned prevRefCount = _InterlockedExchangeAdd((volatile long*)&target->_refCount, -1);  // src: GUESS (medium) refcount decrement
                 if (((prevRefCount - 1) & 0x3FF) == 0)
-                    ((NiRefObject*)&target->handleRefObject)->DeleteThis();
+                    ((NiRefObject*)&static_cast<BSHandleRefObject&>(*target))->DeleteThis();
             }
         }
         ((void (*)(void* self, unsigned int idx, unsigned int flag))BSTArray_RemoveRange_c0b40)(&this->doorPortals, slotIndex, 1);

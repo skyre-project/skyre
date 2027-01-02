@@ -1,6 +1,7 @@
 // GFxMovieRoot: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GFxMovieRoot.h
 #include "types/GASObject.h"
+#include "types/GRefCountImplCore.h"
 #include "types/GFxStateBagImpl.h"
 #include "types/GFxASCharacter.h"
 #include "types/GFxAmpViewStats.h"
@@ -181,8 +182,6 @@ struct Struct_140d52580_unk10 {
 };
 static_assert(sizeof(Struct_140d52580_unk10) == 0x20, "Struct_140d52580_unk10 layout");
 }
-// Opaque_140d52580_child: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d52580_child;
 namespace {
 // Struct_140d52580_acquired: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d52580_acquired {
@@ -221,8 +220,6 @@ struct Struct_140d52400_unk00 {
 static_assert(sizeof(Struct_140d52400_unk00) == 0x200, "Struct_140d52400_unk00 layout");
 }
 // sub_140d52400: set/clear flag bit 20 at +0x25e0, update tick accumulators at +0x2618/+0x2620, then notify the +0x2b60 list.
-// Opaque_140d52400_next: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d52400_next;
 namespace {
 // Struct_140d52400_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxASCharacter at the same offsets
@@ -504,7 +501,7 @@ void GFxMovieRoot::SetPerspectiveFOV(float value /* src: GUESS (medium) */) {
         Struct_140d52580_acquired* acquired = (Struct_140d52580_acquired*)(*(void* (**)(void*, int))((Struct_140d52580_unk10*)this->unk10)->unk18)(&this->unk10, 1);  // src: GUESS (medium)
         Struct_140d52580_acquired* acquiredSaved = acquired;  // src: GUESS (medium)
         if (acquired) {
-            Opaque_140d52580_child* child = (Opaque_140d52580_child*)acquired->child;  // src: GUESS (medium)
+            GRefCountImplCore* child = (GRefCountImplCore*)acquired->child;  // src: GUESS (medium)
             if (child)
                 RefCountImpl_AddRef(child);
             RefCountImpl_Release(acquiredSaved);
@@ -632,9 +629,9 @@ long long GFxMovieRoot::SetPause(unsigned char enable /* src: GUESS (medium) */)
     GFxASCharacter* node = base->pPlayListHead;  // src: GUESS (low) (head of notify list)
     if (node) {
         do {
-            Opaque_140d52400_next* next = (Opaque_140d52400_next*)node->pPlayNext;  // src: GUESS (low) (list link)
+            GFxASCharacter* next = (GFxASCharacter*)node->pPlayNext;  // src: GUESS (low) (list link)
             result = (*(long long (**)(void*, unsigned int))(((Struct_140d52400_unk00 *)node->vtbl))->unk1F8)(node, enable);
-            node = (GFxASCharacter*)next;
+            node = next;
         } while (node);
     }
     return result;

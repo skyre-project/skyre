@@ -21,15 +21,6 @@ static_assert(sizeof(Struct_1414a0170_unk00) == 0x10, "Struct_1414a0170_unk00 la
 }
 
 namespace {
-// Struct_1414a0170_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414a0170_vtbl {
-    unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1414a0170_vtbl) == 0x60, "Struct_1414a0170_vtbl layout");
-}
-
-namespace {
 // Struct_1414a0170_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414a0170_p {
     unsigned char _pad_0[0x8];
@@ -197,9 +188,9 @@ extern "C" void sub_1414a0170(BSScript__Stack* stack /* src: GUESS (low) */, Str
                 ObjectPtr objGuard(obj);
                 FixedStr handleStr(0);
                 SkyrimScript__HandlePolicy* policy = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;
-                Struct_1414a0170_vtbl* vtbl = (Struct_1414a0170_vtbl*)*(void**)policy;
+                SkyrimScript__HandlePolicy_vtbl* vtbl = (SkyrimScript__HandlePolicy_vtbl*)*(void**)policy;
                 void* handle = BSScript_Object_GetHandle(obj);
-                ((void (*)(void*, void*, FixedStr*))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->ConvertHandleToString)(policy, handle, &handleStr);
+                ((void (*)(void*, void*, FixedStr*))vtbl->ConvertHandleToString)(policy, handle, &handleStr);
                 crt_sprintf_s_18990(msg, 0x400, "\t\t[%s].", handleStr.s);
             } else {
                 strcpy_s(msg, 0x400, "\t\t<unknown self>.");

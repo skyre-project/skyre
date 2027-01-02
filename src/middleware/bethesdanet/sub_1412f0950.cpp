@@ -4,15 +4,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412f0950_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412f0950_ctx {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412f0950_ctx) == 0x1A78, "Struct_1412f0950_ctx layout");
-}
+#include "types/bnet__GlobalContext.h"
 
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void (*DAT_143356370)(void*);
@@ -108,8 +100,8 @@ extern "C" void** sub_1412f0950(int64_t* self /* src: GUESS (medium) */, void** 
         transportHolder.ptr = bnet_WinHttpTransport_Create(mem, (long long)(&chunkHolder), self[0x104], self[0x105], &contextRef);
         transportHolder.deleter = bnet_DeleteObject_d7080;
 
-        Struct_1412f0950_ctx* ctx = (Struct_1412f0950_ctx*)bnet_GetGlobalContext();
-        bnet_Client_QueueTask_ee740(ctx->network, out, (void**)&transportHolder);
+        bnet__GlobalContext* ctx = (bnet__GlobalContext*)bnet_GetGlobalContext();
+        bnet_Client_QueueTask_ee740((char *)ctx->network, out, (void**)&transportHolder);
 
         if (transportHolder.deleter) {
             transportHolder.deleter(transportHolder.ptr);

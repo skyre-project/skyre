@@ -1,6 +1,7 @@
 // MagicFavorites: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MagicFavorites.h
 #include "types/SpellItem.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/MagicFavorites.h"
 #include "types/TESForm.h"
 #include <stdint.h>
@@ -105,24 +106,6 @@ struct Struct_1408b5770_GetTargetHandle_tlsObj {
 static_assert(sizeof(Struct_1408b5770_GetTargetHandle_tlsObj) == 0x160, "Struct_1408b5770_GetTargetHandle_tlsObj layout");
 }
 struct CombatBehaviorTreeNode;
-namespace {
-// Struct_1408b5770_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408b5770_actor {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408b5770_actor) == 0xC0, "Struct_1408b5770_actor layout");
-}
-namespace {
-// Struct_1408b5770_tlsObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b5770_tlsObj {
-    unsigned char _pad_0[0x128];
-    unsigned char contextStack[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408b5770_tlsObj) == 0x130, "Struct_1408b5770_tlsObj layout");
-}
-// Opaque_1408b5770_caster: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408b5770_caster;
 namespace {
 // Struct_1408b5770_item0: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b5770_item0 {
@@ -318,8 +301,8 @@ void MagicFavorites::ValidateFavorites() {
 // static
 void MagicFavorites::ValidateFavoriteEntry() {
     SKD_FN(1408b5770);
-    Struct_1408b5770_tlsObj* tlsObj = (Struct_1408b5770_tlsObj*)tls_currentThread;
-    IterPair it = *(IterPair*)tlsObj->contextStack;
+    CombatBehaviorThread* tlsObj = (CombatBehaviorThread*)tls_currentThread;
+    IterPair it = *(IterPair*)&tlsObj->currentContextPtr;
     CombatBehaviorTreeNodeObjectBase* entry = (CombatBehaviorTreeNodeObjectBase*)(it.base ? (char**)(*it.base + it.offset) : nullptr);
 
     if (CombatBehaviorContextMagic_CheckDualCastSpells(entry)) {
@@ -327,7 +310,7 @@ void MagicFavorites::ValidateFavoriteEntry() {
         {
             HandlePair costTargetHandle = GetTargetHandle((Struct_1408b5770_GetTargetHandle_tlsObj*)tls_currentThread);
             ActorRefGuard guard1(costTargetHandle);
-            Struct_1408b5770_actor* actor = (Struct_1408b5770_actor*)guard1.ptr;
+            Actor* actor = (Actor*)guard1.ptr;
 
             Struct_1408b5770_item0* item0 = (Struct_1408b5770_item0*)(*(void**)entry);
             MagicItem* spell = (MagicItem*)item0->spell;
@@ -335,19 +318,19 @@ void MagicFavorites::ValidateFavoriteEntry() {
             if (spell) {
                 baseCost = item0->baseCost;
                 if (baseCost == 1.0f) {
-                    Opaque_1408b5770_caster* caster = (Opaque_1408b5770_caster*)((void* (*)(char*))(*(const MagicCaster_vtbl**)item0)->GetCasterAsActor)((char*)item0);  // class: GUESS (confidence: medium) (read, not recorded)
-                    baseCost = MagicItem_CalculateTotalGoldValue(spell, (Actor*)caster);
+                    Actor* caster = (Actor*)((void* (*)(char*))(*(const MagicCaster_vtbl**)item0)->GetCasterAsActor)((char*)item0);  // class: GUESS (confidence: medium) (read, not recorded)
+                    baseCost = MagicItem_CalculateTotalGoldValue(spell, caster);
                 }
             } else {
-                baseCost = MagicItem_CalculateTotalGoldValue((MagicItem*)entry->name.data, (Actor*)actor);
+                baseCost = MagicItem_CalculateTotalGoldValue((MagicItem*)entry->name.data, actor);
             }
 
-            float finalCost = MagicFormulas_CalcDualCastCost(actor ? (char*)&actor->actorValueOwner : nullptr, baseCost);
+            float finalCost = MagicFormulas_CalcDualCastCost(actor ? (char*)&static_cast<ActorValueOwner&>(*actor) : nullptr, baseCost);
             int avIndex = MagicUtilities_GetAssociatedResource((const MagicItem*)entry->name.data, 0);
             if (avIndex == -1) {
                 costOk = true;
             } else {
-                ActorValueOwner* avOwner = (ActorValueOwner*)&actor->actorValueOwner;
+                ActorValueOwner* avOwner = &static_cast<ActorValueOwner&>(*actor);
                 float curAv = avOwner->GetActorValue(avIndex);
                 costOk = (curAv >= finalCost);
             }

@@ -3,6 +3,7 @@
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with Projectile.cpp.
 #include "mem_context.h"
 #include "types/hkpWorld.h"
+#include "engine_views.h"
 #include "types/CombatManager.h"
 #include "types/BGSProjectile.h"
 #include "types/hkMemoryAllocator.h"
@@ -386,15 +387,6 @@ struct Hold {
     Hold(void* l /* src: GUESS (low) */) { ((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)(&p, (volatile unsigned long*)l); }
     ~Hold() {}
 };
-}
-namespace {
-// Struct_1407f9e80_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f9e80_v11 {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1407f9e80_v11) == 0x10, "Struct_1407f9e80_v11 layout");
 }
 namespace {
 // Struct_1407f9e80_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1250,7 +1242,7 @@ long long Projectile::Init3D() {
     NiAVObject* modelObject;
     BSFadeNode* fadeHost;
     NiNode* branchNode;
-    Struct_1407f9e80_v11* graphManager = 0;
+    CountedObject* graphManager = 0;
     M3 out;
 
     result = (long long)self->Get3D2();

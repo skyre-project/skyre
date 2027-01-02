@@ -2,6 +2,7 @@
 // Layout: types/QueuedPromoteLargeReferencesTask.h
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
 #include "types/SynchronizedQueue.h"
 #include "types/SynchronizedPriorityQueue.h"
 #include "types/QueuedPromoteLargeReferencesTask.h"
@@ -27,15 +28,6 @@ struct Struct_140293f50_unk08_el {
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140293f50_unk08_el) == 0x8, "Struct_140293f50_unk08_el layout");
-}
-
-namespace {
-// Struct_140293f50_guardObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140293f50_guardObj {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140293f50_guardObj) == 0x8, "Struct_140293f50_guardObj layout");
 }
 
 namespace {
@@ -179,7 +171,7 @@ long long QueuedPromoteLargeReferencesTask::Finish_140293f50() {
     SynchronizedPriorityQueue* entryTable = ioManager->postProcessQueue;  // src: GUESS (medium)
     unsigned int tableIdx = (this->priority) >> 16;  // src: GUESS (medium)
     SynchronizedQueue* slotEntry = (SynchronizedQueue*)((char**)entryTable->queues)[(unsigned char)tableIdx];  // src: GUESS (medium)
-    Struct_140293f50_guardObj* guardHolder;  // src: GUESS (medium)
+    clib::BSSpinLock* guardHolder;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor((void**)&guardHolder, (volatile unsigned long*)&slotEntry->queueLock);
     Struct_140293f50_tlsSlot* tlsSlot = (Struct_140293f50_tlsSlot*)slotEntry->threadLocalSlots;  // src: GUESS (medium)
     void* tlsValue = TlsGetValue(tlsSlot->tlsIndex);  // src: GUESS (medium)
@@ -195,12 +187,12 @@ long long QueuedPromoteLargeReferencesTask::Finish_140293f50() {
         }
     }
     sub_14019d530(tlsValue, (void**)&selfRef);
-    Struct_140293f50_guardObj* guardObj = guardHolder;  // src: GUESS (medium)
+    clib::BSSpinLock* guardObj = guardHolder;  // src: GUESS (medium)
     if (guardObj) {
         _mm_lfence();
-        if ((unsigned long)guardObj->ownerThread == GetCurrentThreadId()) {
+        if ((unsigned long)guardObj->owningThread == GetCurrentThreadId()) {
             if (guardObj->lockCount == 1) {
-                guardObj->ownerThread = 0;
+                guardObj->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&guardObj->lockCount, 0, 1);
             } else {

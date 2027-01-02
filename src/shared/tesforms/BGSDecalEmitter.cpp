@@ -2,6 +2,7 @@
 // Layout: types/BGSDecalEmitter.h
 #include <math.h>
 #include "types/DECAL_CREATION_DATA.h"
+#include "engine_views.h"
 #include "types/hkpShape.h"
 #include "types/hkpCollidable.h"
 #include "types/BSTempEffectParticle.h"
@@ -121,16 +122,6 @@ static __forceinline void NiRelease(char* o) {
         ((NiRefObject*)o)->DeleteThis();
 }
 }
-namespace {
-// Struct_140200b00_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140200b00_refObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140200b00_refObj) == 0x10, "Struct_140200b00_refObj layout");
-}
-// Opaque_140200b00_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140200b00_owner;
 // Opaque_140200b00_refObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140200b00_refObj;
 // sub_140200bb0  name: BGSDecalEmitter::Update  // src: FO4_PDB (?Update@BGSDecalEmitter@@QEAAXXZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
@@ -319,14 +310,14 @@ void* BGSDecalEmitter::Construct_140200b00(void* refObj__p, void* owner__p, int 
     SKD_FN(140200b00);
     BGSDecalEmitter* self /* src: GUESS (high) */ = this;
     Opaque_140200b00_refObj* refObj /* src: GUESS (medium) */ = (Opaque_140200b00_refObj*)refObj__p;
-    Opaque_140200b00_owner* owner /* src: GUESS (low) */ = (Opaque_140200b00_owner*)owner__p;
+    BGSImpactData* owner /* src: GUESS (low) */ = (BGSImpactData*)owner__p;
     // Clear the refcounted slot first, then take a reference if one was passed.
     self->sourceEffect = 0;
     if (refObj) {
-        _InterlockedIncrement((volatile long*)((Struct_140200b00_refObj*)refObj)->refCount);
+        _InterlockedIncrement((volatile long*)&((CountedObject*)refObj)->refCount);
         self->sourceEffect = (BSTempEffectParticle*)refObj;
     }
-    self->decalImpactData = (BGSImpactData*)owner;
+    self->decalImpactData = owner;
     self->decalsToEmit = flags;
     self->finished = 0;
     return self;  // src: GUESS (low)

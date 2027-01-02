@@ -4,6 +4,7 @@
 #include "mem_context.h"
 struct TESObjectREFR;
 #include "types/_nested.h"
+#include "types/TES.h"
 #include "types/NiAVObject.h"
 #include "types/BSFadeNode.h"
 #include "array_element.h"
@@ -193,15 +194,6 @@ struct Struct_1402d77d0_DAT_143223e18 {
     unsigned int flags;  // 340  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d77d0_DAT_143223e18) == 0x344, "Struct_1402d77d0_DAT_143223e18 layout");
-}
-
-namespace {
-// Struct_1402d77d0_DAT_1432303b8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402d77d0_DAT_1432303b8 {
-    unsigned char _pad_0[0x148];
-    long long worldSpace;  // 148  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402d77d0_DAT_1432303b8) == 0x150, "Struct_1402d77d0_DAT_1432303b8 layout");
 }
 
 namespace {
@@ -1008,7 +1000,7 @@ afterDispatch:
                         ((Struct_1402d77d0_lVar11*)lVar11)->fadeAmount = 0x3f800000;
                     }
                     if (TES_bLoadingMenuOpen != 0 || (((Struct_1402d77d0_DAT_143223e18*)pSaveLoadGame)->flags >> 1 & 1) != 0) {
-                        long long lVar12b = (((Struct_1402d77d0_DAT_1432303b8*)g_tes)->worldSpace == 0) ? 0 : TESWorldSpace_GetSkyCell((void*)((Struct_1402d77d0_DAT_1432303b8*)g_tes)->worldSpace);  // retail 0x1402d85ea: rcx = [DAT_1432303b8]+0x148
+                        long long lVar12b = (((TES*)g_tes)->worldSpace == 0) ? 0 : TESWorldSpace_GetSkyCell((void*)((TES*)g_tes)->worldSpace);  // retail 0x1402d85ea: rcx = [DAT_1432303b8]+0x148
                         if (((long long)this) != lVar12b || (*(unsigned char*)&((Struct_1402d77d0_lVar11*)lVar11)->flags & 1) == 0) {
                             ((Struct_1402d77d0_lVar11*)lVar11)->fadeAmount = 0x3f800000;
                             ((Struct_1402d77d0_lVar11*)lVar11)->flags = ((Struct_1402d77d0_lVar11*)lVar11)->flags | 0x4000;

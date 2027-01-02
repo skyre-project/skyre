@@ -100,15 +100,6 @@ static_assert(sizeof(Struct_1407c1aa0_data_el) == 0x24, "Struct_1407c1aa0_data_e
 }
 
 namespace {
-// Struct_1407c0c70_watched: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407c0c70_watched {
-    unsigned char _pad_0[0x104];
-    unsigned int refHandle;  // 104  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407c0c70_watched) == 0x108, "Struct_1407c0c70_watched layout");
-}
-
-namespace {
 // Struct_1407c23f0_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407c23f0_rec {
     unsigned char _pad_0[0x1C];
@@ -326,13 +317,13 @@ void SpectatorPackage::Update(Actor* runner /* src: GUESS (medium) */) {
             Struct_1407c0320* entry = (Struct_1407c0320*)((char*)(*(void**)&this->threatInfoList) + off);  // src: GUESS (high) [retyped entry -> Struct_1407c0320: GUESS (confidence: low), read off the code]
             if (entry->actorHandle && entry->targetHandle) {
                 unsigned watchedHandle = entry->actorHandle;  // src: GUESS (medium)
-                Struct_1407c0c70_watched* watched = 0;  // src: GUESS (medium)
+                Actor* watched = 0;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&watchedHandle, &watched);
                 unsigned spectatorHandle = entry->targetHandle;  // src: GUESS (medium)
                 char* spectator = 0;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&spectatorHandle, &spectator);
                 if (watched) {
-                    unsigned refHandle = watched->refHandle;  // src: GUESS (medium)
+                    unsigned refHandle = watched->currentCombatTarget;  // src: GUESS (medium)
                     char* refActor = 0;  // src: GUESS (medium)
                     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&refHandle, &refActor);
                     if (refActor && refActor != spectator) {
@@ -398,7 +389,7 @@ void SpectatorPackage::Update(Actor* runner /* src: GUESS (medium) */) {
                     ReleaseRef(watched);
                     continue;
                 }
-                unsigned refHandle = ((Struct_1407c0c70_watched*)watched)->refHandle;  // src: GUESS (medium)
+                unsigned refHandle = ((Actor*)watched)->currentCombatTarget;  // src: GUESS (medium)
                 char* refActor = 0;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&refHandle, &refActor);
                 if (spectator && refActor != spectator) {

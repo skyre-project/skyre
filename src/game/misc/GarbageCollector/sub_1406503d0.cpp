@@ -2,31 +2,10 @@
 // sub_1406503d0: tears down the object at a1 (two pointer arrays at +0x20 (8-byte, count +0x30) and +0x38 (4-byte, count +0x48)),
 // releases its member sub-objects, then tail-calls sub_140650110(a1+8).
 #include "polymorphic_object.h"
+#include "types/GarbageCollection.h"
 #include "global_names.h"  // global names
 struct TESForm;
 
-namespace {
-// Struct_1406503d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406503d0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08
-    void* forms;                        // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x8];
-    unsigned int formCount;  // 30  src: GUESS (medium)
-    unsigned char _pad_34[0x4];
-    void* handles;  // 38  src: GUESS (low)
-    unsigned char _pad_40[0x8];
-    unsigned int count;  // 48  src: GUESS (low)
-    unsigned char _pad_4C[0x4];
-    unsigned char unk50[0x18];          // 50
-    unsigned char unk68[0x18];          // 68
-    unsigned char unk80[0x18];          // 80
-    unsigned char unk98[0x18];          // 98
-    unsigned char unkB0[0x18];          // B0
-    unsigned char navMeshes[0x1];           // C8 only its address is used: extent unknown  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406503d0_self) == 0xD0, "Struct_1406503d0_self layout");
-}
 struct NavArr;
 extern "C" char* DAT_14219ded8;
 extern "C" void TESDataHandler_ReleaseForm(void* self, TESForm* pKill);  // 1401b6ea0
@@ -42,10 +21,10 @@ extern "C" long long BSTArray_dtor_038f0(void* p);  // 1402038f0
 extern "C" void GarbageCollector_ReleaseRefCountedEntries(void* p);  // 1406501b0
 extern "C" void BSTArray_Clear_50110(void* p);  // 140650110
 
-extern "C" void sub_1406503d0(Struct_1406503d0_self* self /* src: GUESS (medium) */) {
-    unsigned count = self->count;  // src: GUESS (medium)
+extern "C" void sub_1406503d0(GarbageCollection* self /* src: GUESS (medium) */) {
+    unsigned count = self->queuedRefHandles.size;  // src: GUESS (medium)
     if (count) {
-        int* entry = (int*)self->handles;  // src: GUESS (medium)
+        int* entry = (int*)self->queuedRefHandles.data;  // src: GUESS (medium)
         int* entryEnd = entry + count;  // src: GUESS (medium)
         if (entry != entryEnd) {
             do {
@@ -55,9 +34,9 @@ extern "C" void sub_1406503d0(Struct_1406503d0_self* self /* src: GUESS (medium)
             } while (entry != entryEnd);
         }
     }
-    unsigned count2 = self->formCount;  // src: GUESS (medium)
+    unsigned count2 = self->queuedForms.size;  // src: GUESS (medium)
     if (count2) {
-        char** item = (char**)self->forms;  // src: GUESS (medium)
+        char** item = (char**)self->queuedForms.data;  // src: GUESS (medium)
         char** itemEnd = item + count2;  // src: GUESS (medium)
         if (item != itemEnd) {
             do {
@@ -65,12 +44,12 @@ extern "C" void sub_1406503d0(Struct_1406503d0_self* self /* src: GUESS (medium)
                 ++item;
             } while (item != itemEnd);
         }
-        count2 = self->formCount;
+        count2 = self->queuedForms.size;
     }
     char** begin = 0;  // src: GUESS (medium)
     char** end = 0;  // src: GUESS (medium)
     if (count2) {
-        begin = (char**)self->forms;
+        begin = (char**)self->queuedForms.data;
         end = begin + count2;
     }
     // release each non-null element of the +0x20 array
@@ -78,27 +57,27 @@ extern "C" void sub_1406503d0(Struct_1406503d0_self* self /* src: GUESS (medium)
         char* obj = *begin;  // src: GUESS (medium)
         if (obj) ((PolymorphicObject*)obj)->DeletingDtor(1);
     }
-    if (self->forms) {
-        BSTArrayHeapAllocator_Deallocate(&self->forms);
-        self->formCount = 0;
+    if (self->queuedForms.data) {
+        BSTArrayHeapAllocator_Deallocate(&self->queuedForms.data);
+        self->queuedForms.size = 0;
     }
-    BSTArray_NiPointer_NavMesh_dtor(&self->navMeshes);
+    BSTArray_NiPointer_NavMesh_dtor(&self->queuedNavMeshes);
     GarbageCollector_ClearRefCountedArray(&self->unkB0);
-    BSTSmartPointerArray_dtor_50300(&self->unk98);
-    BSTArray_dtor_038f0(&self->unk80);
-    GarbageCollector_ReleaseRefCountedEntries(&self->unk68);
-    BSTSmartPointerArray_dtor_22980(&self->unk50);
-    if (self->handles) {
-        BSTArrayHeapAllocator_Deallocate(&self->handles);
-        self->count = 0;
+    BSTSmartPointerArray_dtor_50300(&self->queuedFiles);
+    BSTArray_dtor_038f0(&self->queuedUniqueObjects);
+    GarbageCollector_ReleaseRefCountedEntries(&self->queuedBipedAnims);
+    BSTSmartPointerArray_dtor_22980(&self->queuedNodes);
+    if (self->queuedRefHandles.data) {
+        BSTArrayHeapAllocator_Deallocate(&self->queuedRefHandles.data);
+        self->queuedRefHandles.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->count);
-    BSTArrayHeapAllocator_dtor(&self->handles);
-    if (self->forms) {
-        BSTArrayHeapAllocator_Deallocate(&self->forms);
-        self->formCount = 0;
+    BSTArrayBase_dtor_e0ca0(&self->queuedRefHandles.size);
+    BSTArrayHeapAllocator_dtor(&self->queuedRefHandles.data);
+    if (self->queuedForms.data) {
+        BSTArrayHeapAllocator_Deallocate(&self->queuedForms.data);
+        self->queuedForms.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->formCount);
-    BSTArrayHeapAllocator_dtor(&self->forms);
-    BSTArray_Clear_50110(&self->unk08);
+    BSTArrayBase_dtor_e0ca0(&self->queuedForms.size);
+    BSTArrayHeapAllocator_dtor(&self->queuedForms.data);
+    BSTArray_Clear_50110(&self->queuedObjects);
 }

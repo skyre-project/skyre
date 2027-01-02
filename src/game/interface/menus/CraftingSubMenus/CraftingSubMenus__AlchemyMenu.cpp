@@ -318,14 +318,6 @@ struct QuitCb {
 
 }
 namespace {
-// Struct_140920fd0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140920fd0_vtbl {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140920fd0_vtbl) == 0x1B, "Struct_140920fd0_vtbl layout");
-}
-namespace {
 struct Owner;
 using ll = long long;
 }
@@ -599,7 +591,7 @@ void CraftingSubMenus__AlchemyMenu::CreateItemList() {
             Owner* raw = (Owner*)TESObjectREFR_GetInventoryItemAt((*(char**)&g_pPlayer), idx, 0);  // src: GUESS (medium)
             itemGuard.p = raw;
             if (raw) {
-                Struct_140920fd0_vtbl* vtbl = (Struct_140920fd0_vtbl*)*(char**)raw;  // src: GUESS (medium)
+                TESForm* vtbl = (TESForm*)*(char**)raw;  // src: GUESS (medium)
                 if (vtbl->formType == 0x1E && !ItemChange_IsQuestObject((char*)raw)) {
                     Entry entry;  // src: GUESS (medium)
                     entry.p = raw;

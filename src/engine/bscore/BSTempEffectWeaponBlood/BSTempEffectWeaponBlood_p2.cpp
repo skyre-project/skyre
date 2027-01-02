@@ -2,6 +2,7 @@
 // Layout: types/BSTempEffectWeaponBlood.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSTempEffectWeaponBlood.cpp.
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "types/BSTempEffectWeaponBlood.h"
 #include "types/BSFadeNode.h"
 #include "types/BSTempEffect.h"
@@ -58,18 +59,6 @@ struct Struct_1404b5b30_node {
 };
 static_assert(sizeof(Struct_1404b5b30_node) == 0x18, "Struct_1404b5b30_node layout");
 }
-namespace {
-// Struct_1404b5b30_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404b5b30_tbl {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    void* sentinel;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    void* entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404b5b30_tbl) == 0x28, "Struct_1404b5b30_tbl layout");
-}
 extern "C" char DAT_1420b2f68[];
 extern "C" char vtbl_1418d82b0[];
 extern "C" ProcessLists* DAT_14219e570;
@@ -113,7 +102,7 @@ BSTempEffectWeaponBlood* BSTempEffectWeaponBlood::GetEffectForWeapon(BSFadeNode*
     RefHold h;  // src: GUESS (medium) holds the returned effect reference
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, self);
-    Struct_1404b5b30_tbl* tbl = (Struct_1404b5b30_tbl*)g_BSTempEffectWeaponBlood_GetEffectForWeapon_data;  // src: GUESS (medium)
+    clib::BSTScatterTableBody* tbl = (clib::BSTScatterTableBody*)g_BSTempEffectWeaponBlood_GetEffectForWeapon_data;  // src: GUESS (medium)
     if (tbl->entries &&
         ((Struct_1404b5b30_unk00*)(((Struct_1404b5b30_unk20_el*)tbl->entries)[(hash & (tbl->capacity - 1))].key))->next) {
         Struct_1404b5b30_node* node = &((Struct_1404b5b30_node*)tbl->entries)[(hash & (tbl->capacity - 1))];  // src: GUESS (medium)

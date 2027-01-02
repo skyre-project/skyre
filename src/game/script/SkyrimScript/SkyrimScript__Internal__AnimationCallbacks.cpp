@@ -5,6 +5,7 @@
 #include "polymorphic_object.h"
 #include "ref_release.h"
 #include "types/BSTEventSource.h"
+#include "engine_views.h"
 #include "types/MemoryManager.h"
 #include "types/SkyrimScript__Internal__AnimationCallbacks.h"
 #include <windows.h>
@@ -16,14 +17,6 @@
 #include <stddef.h>
 #include "types/NiObjectNET.h"
 #include "types/FixedStrings.h"
-
-namespace {
-// Struct_1409ae710_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1409ae710_ret {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_SkyrimScript__Internal__AnimationCallbacks_unk20_entries_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -72,14 +65,6 @@ extern "C" void sub_1409b0ea0(void* p) throw(...);
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 struct SkyrimScript__Internal__CallbackList;
-namespace {
-// Struct_1409ae8b0_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409ae8b0_newObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409ae8b0_newObj) == 0x10, "Struct_1409ae8b0_newObj layout");
-}
 namespace {
 // Struct_1409ae8b0_prevRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ae8b0_prevRef {
@@ -192,7 +177,7 @@ __int64 SkyrimScript__Internal__AnimationCallbacks::RegisterScriptCallback(__int
         if (created != (__int64)cached) {
             __int64 prev = (__int64)cached;  // src: GUESS (medium)
             if (created)
-                _InterlockedIncrement((volatile long*)&((Struct_1409ae710_ret*)created)->refCount[0]);
+                _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)created)->refCount)[0]);
             cached = (Struct_1409ae710_cached*)created;
             refSlot[0] = created;
             if (prev) {
@@ -399,7 +384,7 @@ long long SkyrimScript__Internal__AnimationCallbacks::AddEvent(void* key__p, voi
         if (newObj != found) {
             SkyrimScript__Internal__CallbackList* prevRef = found;  // src: GUESS (medium) previously cached object
             if (newObj)
-                _InterlockedIncrement((volatile long*)((Struct_1409ae8b0_newObj*)newObj)->refCount);
+                _InterlockedIncrement((volatile long*)&((CountedObject*)newObj)->refCount);
             found = (SkyrimScript__Internal__CallbackList*)newObj;
             refSlot[0] = newObj;
             if (prevRef) {

@@ -4,16 +4,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141460900_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141460900_ref {
-    unsigned char _pad_0[0x8];
-    int useCount;                          // 08  src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141460900_ref) == 0x10, "Struct_141460900_ref layout");
-}
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_141460900_unk168: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -226,7 +217,7 @@ extern "C" void* sub_141460900(
         } while (cur != end);
     }
 
-    Struct_141460900_ref* ref = (Struct_141460900_ref*)shared[1];
+    std__Ref_count_base* ref = (std__Ref_count_base*)shared[1];
     if (ref) {
         if (_InterlockedExchangeAdd((volatile long*)&ref->useCount, -1) == 1) {
             (*(void (**)(void*))(*(char**)ref + 0x00))(ref);

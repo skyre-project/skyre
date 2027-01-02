@@ -1,21 +1,12 @@
 // DisableCharacterPitchHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DisableCharacterPitchHandler.h
 #include "types/DisableCharacterPitchHandler.h"
+#include "types/bhkCharacterController.h"
 #include "global_names.h"  // global names
 
 // Opaque_1407cf1a0_obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407cf1a0_obj;
 
-namespace {
-// Struct_1407cf1a0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407cf1a0_target {
-    unsigned char _pad_0[0x218];
-    unsigned int flags;  // 218  src: GUESS (medium)
-    unsigned char _pad_21C[0x30];
-    unsigned int unk24C;  // 24C
-};
-static_assert(sizeof(Struct_1407cf1a0_target) == 0x250, "Struct_1407cf1a0_target layout");
-}
 extern "C" unsigned long long Actor_GetCharController(char* a);  // 140675310
 extern "C" char DAT_141937e30[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -24,10 +15,10 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // sub_1407cf1a0: call sub_140675310(a2); if non-null clear bit 0x2000000 at +0x218 and zero +0x24C; return 1
 char DisableCharacterPitchHandler::executeHandler(Opaque_1407cf1a0_obj* obj /* src: GUESS (low) */) {
     SKD_FN(1407cf1a0);
-    Struct_1407cf1a0_target* target = (Struct_1407cf1a0_target*)Actor_GetCharController((char*)obj);  // src: GUESS (medium)
+    bhkCharacterController* target = (bhkCharacterController*)Actor_GetCharController((char*)obj);  // src: GUESS (medium)
     if (target) {
         target->flags &= ~0x2000000u;
-        target->unk24C = 0;
+        target->pitchAngle = 0.0f;
     }
     return 1;
 }

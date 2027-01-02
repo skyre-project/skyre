@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c8a820: allocate TLS-pooled hkpTransformAgent wrapper, snapshot transform, dispatch via agent table
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpShape.h"
 #include <intrin.h>
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
@@ -39,24 +40,6 @@ struct Struct_140c8a820_p10 {
     unsigned char _pad_AD[0x3];
 };
 static_assert(sizeof(Struct_140c8a820_p10) == 0xB0, "Struct_140c8a820_p10 layout");
-}
-
-namespace {
-// Struct_140c8a820_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c8a820_v13 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c8a820_v13) == 0x1C, "Struct_140c8a820_v13 layout");
-}
-
-namespace {
-// Struct_140c8a820_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c8a820_v18 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c8a820_v18) == 0x1C, "Struct_140c8a820_v18 layout");
 }
 
 namespace {
@@ -115,7 +98,7 @@ extern "C" void* sub_140c8a820(void** bodyA, __m128** bodyB, Struct_140c8a820_a3
     __m128* transform = bodyB[2];
     Struct_140c8a820_p10* transformRec = (Struct_140c8a820_p10*)transform;
     Struct_140c8a820_h* h = (Struct_140c8a820_h*)*bodyB;
-    Struct_140c8a820_v13* unk28 = (Struct_140c8a820_v13*)h->childShape;
+    hkpShape* unk28 = (hkpShape*)h->childShape;
     __m128* childTransform = *bodyB + 5;
 
     V25 childXf;
@@ -140,7 +123,7 @@ extern "C" void* sub_140c8a820(void** bodyA, __m128** bodyB, Struct_140c8a820_a3
     hkTransform_setMul(&childXf, transform, childTransform);
 
     Struct_140c8a820_v17* unk00 = (Struct_140c8a820_v17*)input->dispatcher;
-    Struct_140c8a820_v18* shapeA = (Struct_140c8a820_v18*)bodyA[0];
+    hkpShape* shapeA = (hkpShape*)bodyA[0];
     Ctx ctx;
     ctx.v21 = (unsigned long long)unk28;
     ctx.v22 = 0;
@@ -151,7 +134,7 @@ extern "C" void* sub_140c8a820(void** bodyA, __m128** bodyB, Struct_140c8a820_a3
     if (input->useAlternateTypes == 0)
         unk6B0 = (char*)&unk00->agentTypes;
 
-    unsigned char idx = *(unsigned char*)(unk6B0 + shapeA->shapeType + 0x20LL * unk28->shapeType);
+    unsigned char idx = *(unsigned char*)(unk6B0 + (int)shapeA->type + 0x20LL * ((int)unk28->type));
     void* result = (*(void* (**)(void*, void*, void*, void*))((char*)unk00 + 0x28 * idx + 0xAB0))(&ctx, bodyA, input, mgr);
     memory->childAgent = result;
     memory->vtbl = hkpSymmetricAgent_hkpTransformAgent_vftable;

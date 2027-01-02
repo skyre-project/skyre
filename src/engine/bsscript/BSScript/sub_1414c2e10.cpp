@@ -1,5 +1,6 @@
 // name: BSScript::Internal::ArrayBase::CopyAssign  // src: GUESS (confidence: low) (self-assign guard, copies a 24-byte ref-counted entry array with registration and a per-entry copy c)
 // sub_1414c2e10: if a1 != a2, register a2+8 via sub_1414c4d30, then walk a1's 24-byte entry array calling sub_1414c5310 on each live entry.
+#include "types/_nested.h"
 
 namespace {
 // Struct_1414c2e10_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -28,21 +29,11 @@ struct Struct_1414c2e10_entry {
 static_assert(sizeof(Struct_1414c2e10_entry) == 0x18, "Struct_1414c2e10_entry layout");
 }
 
-namespace {
-// Struct_1414c2e10_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414c2e10_container {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x18];
-    void* entries;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414c2e10_container) == 0x30, "Struct_1414c2e10_container layout");
-}
 extern "C" long long BSTScatterTableBase_KillTable_void_cdecl(char* self, void (*callback)(char*, char*), bool freeStorage);  // 1414c4d30
 extern "C" char BSTScatterTable_Insert_c5310(char* a1, unsigned* a2, volatile long** a3, char* a4);  // 1414c5310
 extern "C" void EmptyFunction_ca8f0(char* a1, char* a2);  // 1414ca8f0
 
-extern "C" long long sub_1414c2e10(Struct_1414c2e10_container* container /* src: GUESS (medium) */, Struct_1414c2e10_other* other /* src: GUESS (medium) */) {
+extern "C" long long sub_1414c2e10(clib::BSTScatterTable* container /* src: GUESS (medium) */, Struct_1414c2e10_other* other /* src: GUESS (medium) */) {
     long long result;  // src: GUESS (low) (count returned on the non-equal path)
     char ignoredOut;  // src: GUESS (low) (out-parameter for sub_1414c5310, never read)
     if ((char*)container != (char*)other) {

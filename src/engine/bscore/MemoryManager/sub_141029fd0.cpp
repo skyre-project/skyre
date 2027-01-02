@@ -2,6 +2,7 @@
 // sub_141029fd0: captures a D3D11 texture resource (1D/2D/3D) into a staging texture and ScratchImage
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/DirectX__ScratchImage.h"
 
 namespace {
 // Struct_141029fd0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -11,9 +12,6 @@ struct Struct_141029fd0_vtbl {
 };
 static_assert(sizeof(Struct_141029fd0_vtbl) == 0x58, "Struct_141029fd0_vtbl layout");
 }
-
-// Opaque_141029fd0_outImage: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141029fd0_outImage;
 
 extern "C" int DirectX_ScratchImage_Initialize(void* self, void* req);  // 141020b60
 extern "C" void DirectX_ScratchImage_Release(long long* p);  // 141021860
@@ -93,7 +91,7 @@ struct TexMetadata {
 extern "C" int sub_141029fd0(void* device /* src: GUESS (high) */,
                              void* context /* src: GUESS (high) */,
                              void** srcResource /* src: GUESS (high) */,
-                             Opaque_141029fd0_outImage* outImage /* src: GUESS (high) */) {
+                             DirectX__ScratchImage* outImage /* src: GUESS (high) */) {
     if (!device || !context || !srcResource)
         return 0x80070057;
 

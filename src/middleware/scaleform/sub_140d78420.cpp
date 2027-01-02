@@ -6,15 +6,6 @@
 #include <stdint.h>
 #include "global_names.h"
 
-namespace {
-// Struct_140d78420_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d78420_a1 {
-    unsigned char _pad_0[0x40];
-    unsigned char tagEndPositions[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d78420_a1) == 0x48, "Struct_140d78420_a1 layout");
-}
-
 extern "C" bool GFxStream_PopulateBuffer(GFxStream* self, int need);  // 140d78540
 extern "C" void GFxLogBase_LogParse_634c0(char* self, void* p, unsigned hi, unsigned lo);  // 140d634c0
 extern "C" char DAT_141a2db10[];
@@ -57,7 +48,7 @@ extern "C" unsigned int sub_140d78420(GFxStream* self) {
         position = self->Pos;
     }
     unsigned idx = self->TagStackEntryCount;
-    ((int*)(((Struct_140d78420_a1*)self)->tagEndPositions))[(size_t)idx] = tagLength + (int)position + self->FilePos - self->DataSize;
+    ((int*)(&self->TagStack))[(size_t)idx] = tagLength + (int)position + self->FilePos - self->DataSize;
     self->TagStackEntryCount = idx + 1;
     return pfmt;
 }

@@ -1,6 +1,8 @@
 // PlayerCameraTransitionState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCameraTransitionState.h
 #include "types/NiRefObject.h"
+#include "types/NiPoint3.h"
+#include "engine_views.h"
 #include "types/TESCameraState.h"
 #include "types/PlayerCameraTransitionState.h"
 #include <intrin.h>
@@ -9,16 +11,6 @@
 #include "types/TESCamera.h"
 #include "types/NiAVObject.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1408fccb0_outTranslation: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408fccb0_outTranslation {
-    unsigned char _pad_0[0x4];
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408fccb0_outTranslation) == 0xC, "Struct_1408fccb0_outTranslation layout");
-}
 
 namespace {
 // Struct_1408fccb0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -61,22 +53,6 @@ struct RefGuard {
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-namespace {
-// Struct_1408fcb50_newA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408fcb50_newA {
-    unsigned char _pad_0[0x8];
-    int refCount;                          // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408fcb50_newA) == 0xC, "Struct_1408fcb50_newA layout");
-}
-namespace {
-// Struct_1408fcb50_newB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408fcb50_newB {
-    unsigned char _pad_0[0x8];
-    int refCount;                          // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408fcb50_newB) == 0xC, "Struct_1408fcb50_newB layout");
-}
 namespace {
 // Struct_1408fcb50_srcA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fcb50_srcA {
@@ -145,8 +121,8 @@ int PlayerCameraTransitionState::GetTranslation(int* outTranslation /* src: GUES
     } else {
         // No record: fall back to the default translation constants.
         outTranslation[0] = *(int*)&NiPoint3_ZERO;
-        ((Struct_1408fccb0_outTranslation*)outTranslation)->y = g_HighProcessData_ctor_float;
-        ((Struct_1408fccb0_outTranslation*)outTranslation)->z = g_HighProcessData_ctor_float_2;
+        ((NiPoint3*)outTranslation)->y = g_HighProcessData_ctor_float;
+        ((NiPoint3*)outTranslation)->z = g_HighProcessData_ctor_float_2;
     }
     if (record) {
         // Release our reference; destroy the record when the count drops to zero.
@@ -165,7 +141,7 @@ void PlayerCameraTransitionState::SetTargets(void* srcA__p, void* srcB__p, unsig
     Struct_1408fcb50_self* self = (Struct_1408fcb50_self*)this;
     Struct_1408fcb50_srcA* srcA /* src: GUESS (medium) */ = (Struct_1408fcb50_srcA*)srcA__p;
     Struct_1408fcb50_srcA* srcB /* src: GUESS (medium) */ = (Struct_1408fcb50_srcA*)srcB__p;
-  Struct_1408fcb50_newA* newA = (Struct_1408fcb50_newA*)srcA->state;  // src: GUESS (medium)
+  CountedObject* newA = (CountedObject*)srcA->state;  // src: GUESS (medium)
   if (newA != 0 && srcB->state != nullptr) {
     char* oldA = (char*)self->transitionFrom;  // src: GUESS (medium)
     // Only retain/release when the pointer actually changes.
@@ -174,7 +150,7 @@ void PlayerCameraTransitionState::SetTargets(void* srcA__p, void* srcB__p, unsig
       self->transitionFrom = newA;
       if (oldA != 0) REL2(oldA);
     }
-    Struct_1408fcb50_newB* newB = (Struct_1408fcb50_newB*)srcB->state;  // src: GUESS (medium)
+    CountedObject* newB = (CountedObject*)srcB->state;  // src: GUESS (medium)
     char* oldB = (char*)self->transitionTo;  // src: GUESS (medium)
     if ((char*)newB != oldB) {
       if (newB != 0) _InterlockedIncrement((long*)&newB->refCount);

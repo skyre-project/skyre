@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/_nested.h"
+#include "engine_views.h"
 #include "types/NiRefObject.h"
 #include "types/IAnimationStreamWrite.h"
 #include "types/IAnimationStreamRead.h"
@@ -32,26 +33,6 @@ struct Struct_140547c60_Rel0_p {
 static_assert(sizeof(Struct_140547c60_Rel0_p) == 0x10, "Struct_140547c60_Rel0_p layout");
 }
 
-namespace {
-// Struct_140553430_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140553430_refHolder {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140553430_refHolder) == 0x10, "Struct_140553430_refHolder layout");
-}
-
-namespace {
-// Struct_1405554f0_tableRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405554f0_tableRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1405554f0_tableRef) == 0x10, "Struct_1405554f0_tableRef layout");
-}
-
 // Opaque_140553430_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140553430_arg3;
 
@@ -69,15 +50,6 @@ struct Opaque_140554520_items;
 
 // Opaque_140554650_items: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140554650_items;
-
-namespace {
-// Struct_140554520_lockGuard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140554520_lockGuard {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140554520_lockGuard) == 0x8, "Struct_140554520_lockGuard layout");
-}
 
 namespace {
 // Struct_140553430_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -448,14 +420,6 @@ extern "C" char BShkbAnimationGraph_InitImpl(BShkbAnimationGraph*, const char*, 
 // Opaque_140555030_entries: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140555030_entries;
 namespace {
-// Struct_140555030_spinLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140555030_spinLock {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140555030_spinLock) == 0x8, "Struct_140555030_spinLock layout");
-}
-namespace {
 // Struct_140555030_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140555030_obj {
     unsigned char _pad_0[0x40];
@@ -638,7 +602,7 @@ unsigned char IAnimationGraphManagerHolder::GetGraphVariableNiPoint3(void* varia
             }
         }
     }
-    Struct_140553430_refHolder* refHolder = (Struct_140553430_refHolder*)resolved;  // src: GUESS (medium)
+    CountedObject* refHolder = (CountedObject*)resolved;  // src: GUESS (medium)
     if (resolved && _InterlockedExchangeAdd((volatile long*)&refHolder->refCount, -1) == 1)
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);
     return result;
@@ -771,7 +735,7 @@ unsigned int IAnimationGraphManagerHolder::GetGraphVariableImpl2(long long* key 
     bool found = false;  // src: GUESS (high)
     RefHold_140554520 holder;  // src: GUESS (low)
     holder.ref = nullptr;
-    Struct_140554520_lockGuard* lockGuard;  // src: GUESS (medium)
+    clib::BSSpinLock* lockGuard;  // src: GUESS (medium)
     if (this->GetAnimationGraphManagerImpl(&holder.ref)) {
         Struct_140554520_container* container = (Struct_140554520_container*)holder.ref;  // src: GUESS (medium)
         AutoMemContext tag(MC_HAVOK_BEHAVIOR);
@@ -784,12 +748,12 @@ unsigned int IAnimationGraphManagerHolder::GetGraphVariableImpl2(long long* key 
             if (item)
                 found = item->GetGraphVariableInt(key, out);
         }
-        Struct_140554520_lockGuard* guardNode = lockGuard;  // src: GUESS (medium)
+        clib::BSSpinLock* guardNode = lockGuard;  // src: GUESS (medium)
         if (guardNode) {
             _mm_lfence();
-            if (guardNode->ownerThread == GetCurrentThreadId()) {
+            if (guardNode->owningThread == GetCurrentThreadId()) {
                 if (guardNode->lockCount == 1) {
-                    guardNode->ownerThread = 0;
+                    guardNode->owningThread = 0;
                     _mm_mfence();
                     _InterlockedCompareExchange((volatile long*)&guardNode->lockCount, 0, 1);
                 } else {
@@ -808,7 +772,7 @@ unsigned int IAnimationGraphManagerHolder::GetGraphVariableImpl1(long long* key 
     bool found = false;  // src: GUESS (high) set only when the item visitor succeeds
     RefHold_140554650 holder;  // src: GUESS (medium) keeps the locked container alive
     holder.p = nullptr;
-    Struct_140554520_lockGuard* guard;  // src: GUESS (medium) lock record filled by sub_140199fa0
+    clib::BSSpinLock* guard;  // src: GUESS (medium) lock record filled by sub_140199fa0
     if (this->GetAnimationGraphManagerImpl(&holder.p)) {
         Struct_140554520_container* container = (Struct_140554520_container*)holder.p;  // src: GUESS (medium)
         AutoMemContext tag(MC_HAVOK_BEHAVIOR);
@@ -821,13 +785,13 @@ unsigned int IAnimationGraphManagerHolder::GetGraphVariableImpl1(long long* key 
             if (item)
                 found = BShkbAnimationGraph_GetGraphVariableFloat(item, key, out);
         }
-        Struct_140554520_lockGuard* guardPtr = guard;  // src: GUESS (medium)
+        clib::BSSpinLock* guardPtr = guard;  // src: GUESS (medium)
         // release the lock record taken by sub_140199fa0 if this thread owns it
         if (guardPtr) {
             _mm_lfence();
-            if (guardPtr->ownerThread == GetCurrentThreadId()) {
+            if (guardPtr->owningThread == GetCurrentThreadId()) {
                 if (guardPtr->lockCount == 1) {
-                    guardPtr->ownerThread = 0;
+                    guardPtr->owningThread = 0;
                     _mm_mfence();
                     _InterlockedCompareExchange((volatile long*)&guardPtr->lockCount, 0, 1);
                 } else {
@@ -868,12 +832,12 @@ unsigned char IAnimationGraphManagerHolder::SetGraphVariableIntLocked(void* cons
                     aggregate = 1;
             }
         }
-        Struct_140554520_lockGuard* lockOwner = (Struct_140554520_lockGuard*)autoLock[0];  // src: GUESS (medium)
+        clib::BSSpinLock* lockOwner = (clib::BSSpinLock*)autoLock[0];  // src: GUESS (medium)
         if (lockOwner) {
             _mm_lfence();
-            if (lockOwner->ownerThread == GetCurrentThreadId()) {
+            if (lockOwner->owningThread == GetCurrentThreadId()) {
                 if (lockOwner->lockCount == 1) {
-                    lockOwner->ownerThread = 0;
+                    lockOwner->owningThread = 0;
                     _mm_mfence();
                     _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
                 } else {
@@ -883,7 +847,7 @@ unsigned char IAnimationGraphManagerHolder::SetGraphVariableIntLocked(void* cons
         }
         returnFlag = aggregate;
     }
-    Struct_1405554f0_tableRef* tableRef = (Struct_1405554f0_tableRef*)tableHandle;  // src: GUESS (medium)
+    CountedObject* tableRef = (CountedObject*)tableHandle;  // src: GUESS (medium)
     if (tableRef && _InterlockedExchangeAdd((volatile long*)&tableRef->refCount, -1) == 1)
         ((PolymorphicObject*)tableRef)->DeletingDtor(1);
     return returnFlag;  // src: GUESS (low)
@@ -1117,12 +1081,12 @@ bool IAnimationGraphManagerHolder::GetGraphVariableInt(Struct_140bca010* key /* 
                 result = entry->GetGraphVariableInt((long long*)key, out);
         }
         // release the lock guard acquired above, only if the current thread owns it
-        Struct_140555030_spinLock* spinLock = (Struct_140555030_spinLock*)lockGuard[0];  // src: GUESS (medium)
+        clib::BSSpinLock* spinLock = (clib::BSSpinLock*)lockGuard[0];  // src: GUESS (medium)
         if (spinLock) {
             _mm_lfence();
-            if (spinLock->ownerThread == GetCurrentThreadId()) {
+            if (spinLock->owningThread == GetCurrentThreadId()) {
                 if (spinLock->lockCount == 1) {
-                    spinLock->ownerThread = 0;
+                    spinLock->owningThread = 0;
                     _mm_mfence();
                     _InterlockedCompareExchange((volatile long*)&spinLock->lockCount, 0, 1);
                 } else {

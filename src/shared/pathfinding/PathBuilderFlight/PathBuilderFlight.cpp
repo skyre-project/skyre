@@ -1,6 +1,7 @@
 // PathBuilderFlight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathBuilderFlight.h
 #include "types/PathBuilderFlight.h"
+#include "types/_nested.h"
 #include "types/TESIdleForm.h"
 #include "types/TESForm.h"
 #include <intrin.h>
@@ -238,34 +239,6 @@ struct Struct_1404fb4c0_p1 {
 static_assert(sizeof(Struct_1404fb4c0_p1) == 0x104, "Struct_1404fb4c0_p1 layout");
 }
 namespace {
-// Struct_1404fb4c0_resolvedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fb4c0_resolvedObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fb4c0_resolvedObj) == 0xC, "Struct_1404fb4c0_resolvedObj layout");
-}
-namespace {
-// Struct_1404fb4c0_guardObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404fb4c0_guardObj {
-    unsigned char _pad_0[0x48];
-    float angleX;                        // 48  src: GUESS (medium)
-    float angleY;                        // 4C  src: GUESS (medium)
-    float angleZ;                        // 50  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fb4c0_guardObj) == 0x54, "Struct_1404fb4c0_guardObj layout");
-}
-namespace {
-// Struct_1404fb4c0_ctxB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fb4c0_ctxB {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fb4c0_ctxB) == 0x18, "Struct_1404fb4c0_ctxB layout");
-}
-namespace {
 // Struct_1404fb4c0_listHdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404fb4c0_listHdr {
     unsigned int capacity;  // 00  src: GUESS (medium)
@@ -325,33 +298,6 @@ extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6a
 extern "C" void IMovementState_GetDirectionAngles(void** self, float* outAngles);  // 1411d6040
 extern "C" BSPathingLocation* BSPathingNode_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
 struct NiPoint3;
-namespace {
-// Struct_140502030_heightObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140502030_heightObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140502030_heightObj) == 0xC, "Struct_140502030_heightObj layout");
-}
-namespace {
-// Struct_140502030_navObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140502030_navObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140502030_navObj) == 0x10, "Struct_140502030_navObj layout");
-}
-namespace {
-// Struct_140502030_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140502030_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140502030_arr) == 0x18, "Struct_140502030_arr layout");
-}
 struct IAllocatorFunctor_140502030;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
@@ -592,12 +538,12 @@ bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */,
         ownerRef = (Struct_1404fb4c0_ownerRef*)ownerRefSaved;
     }
 
-    Struct_1404fb4c0_resolvedObj* resolvedObj = nullptr;  // src: GUESS (low)
+    BSPathingSpace* resolvedObj = nullptr;  // src: GUESS (low)
     ((BSPathingCell*)ownerRef)->GetSpace(&resolvedObj);
-    ((BSPathingSpace*)resolvedObj)->GetMaximumHeightAtPosition((NiPoint3*)point, stepHeight, &zLimit);
+    resolvedObj->GetMaximumHeightAtPosition((NiPoint3*)point, stepHeight, &zLimit);
 
     if (resolvedObj) {
-        if (_InterlockedExchangeAdd((volatile long*)&resolvedObj->refCount, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&resolvedObj->_refCount, -1) == 1) {
             (*(void (**)(char*, int))(*(void***)resolvedObj + 3))((char*)resolvedObj, 1);
         }
         ownerRef = (Struct_1404fb4c0_ownerRef*)ownerRefSaved;
@@ -629,7 +575,7 @@ bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */,
     PathBuilderFlight_AppendWaypoint((char*)*ctx, (char*)*pathState + 0x10);
     PathBuilderFlight_AppendWaypoint((char*)*ctx, (char*)*pathState + 0x58);
 
-    Struct_1404fb4c0_guardObj* guardObj = (Struct_1404fb4c0_guardObj*)guard.p;  // src: GUESS (low)
+    Actor* guardObj = (Actor*)guard.p;  // src: GUESS (low)
     if (pathMode <= 1) {
         float outPos[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (low)
         if (guardObj) {
@@ -637,9 +583,9 @@ bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */,
             if (furnObj) {
                 IMovementState_GetDirectionAngles((void**)(furnObj + 0xC0), outPos);
             } else {
-                outPos[0] = guardObj->angleX;
-                outPos[1] = guardObj->angleY;
-                outPos[2] = guardObj->angleZ;
+                outPos[0] = guardObj->data.angle.x;
+                outPos[1] = guardObj->data.angle.y;
+                outPos[2] = guardObj->data.angle.z;
             }
         }
 
@@ -658,11 +604,11 @@ bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */,
 
         PathBuilderFlight_GetFlightPositions((char**)pathState, &flightPoints, stepHeight, outPos);
 
-        Struct_1404fb4c0_ctxB* ctxB = (Struct_1404fb4c0_ctxB*)((char*)*ctx + 0x90);  // src: GUESS (low)
+        clib::BSTArray<void>* ctxB = (clib::BSTArray<void>*)((char*)*ctx + 0x90);  // src: GUESS (low)
         void* functor2[2];  // src: GUESS (low)
         functor2[0] = vtbl_1417e16e8;
         functor2[1] = ctxB;
-        BSTArrayBase_SetAllocSize((unsigned*)&ctxB->count, (void***)functor2, ctxB->capacity, flightPoints.size + 3, 0x48);
+        BSTArrayBase_SetAllocSize((unsigned*)&ctxB->size, (void***)functor2, ctxB->capacity, flightPoints.size + 3, 0x48);
 
         BSTArray_Add_f9830(*ctx, (char*)*pathState + 0x10, &NiPoint3_ZERO);
 
@@ -735,7 +681,7 @@ void PathBuilderFlight::PadSolution(void** navRef /* src: GUESS (medium) */, BSP
     float newPt[3];  // src: GUESS (medium)
     float vals[3];
     float hitZ;  // src: GUESS (medium)
-    Struct_140502030_heightObj* heightObj;  // src: GUESS (medium)
+    BSPathingSpace* heightObj;  // src: GUESS (medium)
 
     BSPathingSolution* path = *pathRef;  // src: GUESS (medium)
     unsigned pointCount = path->currentPathingNodes.size;  // src: GUESS (high)
@@ -766,19 +712,19 @@ void PathBuilderFlight::PadSolution(void** navRef /* src: GUESS (medium) */, BSP
     newPt[2] = last[2] + extend * dirZ;
 
     hitZ = kFloat_NegMax;
-    Struct_140502030_navObj* navObj = (Struct_140502030_navObj*)*(char**)((char* (*)(void* a))BSPathingLocation_GetCell)((char*)*navRef + 0x10);  // src: GUESS (medium)
+    BSPathingCell* navObj = (BSPathingCell*)*(char**)((char* (*)(void* a))BSPathingLocation_GetCell)((char*)*navRef + 0x10);  // src: GUESS (medium)
     if (navObj)
-        _InterlockedIncrement((volatile long*)&navObj->refCount);
+        _InterlockedIncrement((volatile long*)&navObj->_refCount);
 
     heightObj = 0;
-    ((BSPathingCell*)navObj)->GetSpace(&heightObj);
-    ((BSPathingSpace*)heightObj)->GetMaximumHeightAtPosition((NiPoint3*)newPt, clearance, &hitZ);
+    navObj->GetSpace(&heightObj);
+    heightObj->GetMaximumHeightAtPosition((NiPoint3*)newPt, clearance, &hitZ);
 
     if (heightObj) {
-        if (_InterlockedExchangeAdd((volatile long*)&heightObj->refCount, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&heightObj->_refCount, -1) == 1)
             (*(void (**)(void*, int))(*(char**)heightObj + 0x18))(heightObj, 1);
     }
-    if (_InterlockedExchangeAdd((volatile long*)&navObj->refCount, -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&navObj->_refCount, -1) == 1)
         ((PolymorphicObject*)navObj)->DeletingDtor(1);
 
     // Keep the point at least clearance above the sampled height.
@@ -794,11 +740,11 @@ void PathBuilderFlight::PadSolution(void** navRef /* src: GUESS (medium) */, BSP
     float recVal0 = NiPoint3_ZERO;  // src: GUESS (low)
     float recVal1 = g_HighProcessData_ctor_float;  // src: GUESS (low)
     float recVal2 = g_HighProcessData_ctor_float_2;  // src: GUESS (low)
-    Struct_140502030_arr* arr = (Struct_140502030_arr*)&pathAgain->currentPathingNodes.data;  // src: GUESS (medium)
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&pathAgain->currentPathingNodes.data;  // src: GUESS (medium)
     unsigned allocIdx;  // src: GUESS (medium)
     {
         AllocFunctor_140502030 f(((char*)arr));
-        allocIdx = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 0x48);
+        allocIdx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 0x48);
     }
     if (allocIdx != 0xFFFFFFFFu) {
         Rel handleRef;

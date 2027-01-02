@@ -2,17 +2,9 @@
 // BSTArray<smart_ptr>-style destructor: release elements, free buffer, zero size, run member/base dtors
 #include "polymorphic_object.h"
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include <stddef.h>
-
-namespace {
-// Struct_1411e9340_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411e9340_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411e9340_obj) == 0xC, "Struct_1411e9340_obj layout");
-}
 
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
@@ -41,7 +33,7 @@ extern "C" void sub_1411e9340(clib::BSTArray<void>* self /* src: GUESS (medium) 
         if (count) {
             size_t remaining = count;  // src: GUESS (medium) loop counter
             do {
-                Struct_1411e9340_obj* obj = (Struct_1411e9340_obj*)*elements;  // src: GUESS (medium) element object
+                CountedObject* obj = (CountedObject*)*elements;  // src: GUESS (medium) element object
                 // refcount lives at +8; release the object when this drops the last reference
                 if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                     ((PolymorphicObject*)obj)->DeletingDtor(1);

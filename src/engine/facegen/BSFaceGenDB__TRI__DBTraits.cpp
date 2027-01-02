@@ -3,12 +3,13 @@
 #include "mem_context.h"
 #include "record_of.h"
 #include "types/BSFaceGenDB__TRI__DBTraits.h"
+#include "types/BSResourceNiBinaryStream.h"
+#include "engine_views.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_140428120.h"
 #include <stddef.h>
 #include <intrin.h>
 #include "types/Struct_14042d8f0.h"
-struct Opaque_140427a20_ctx;
 extern "C" {
 void std_string_assign_0d1b0(void*, const void*, size_t);
 void BSResourceFaceGenBinaryFile_ctor(void*, void*);
@@ -81,7 +82,6 @@ struct Node {
 }
 namespace {
 struct Struct_140427c80_refObj;
-struct Struct_140427c80_stateObj;
 }
 namespace {
 // Struct_140427c80_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -94,20 +94,10 @@ namespace {
 // Struct_140427c80_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140427c80_refObj {
     unsigned char _pad_0[0x58];
-    Struct_140427c80_stateObj* stateObj;  // 58  src: GUESS (low)
+    CountedObject* stateObj;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140427c80_refObj) == 0x60, "Struct_140427c80_refObj layout");
 }
-namespace {
-// Struct_140427c80_stateObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140427c80_stateObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140427c80_stateObj) == 0x10, "Struct_140427c80_stateObj layout");
-}
-
 // sub_140427a20  name: BSFaceGenDB::TRI::DBTraits::Create  // src: LE_MAP (?Create@DBTraits@TRI@BSFaceGenDB@@SAXAAV?$BSTSmartPointer@VStream@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@PBDABUArgsType@123@AAV?$BSTSmartPointer@VTriData@TRI@BSFaceGenDB@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched by unique string "FRTRI003")
 // sub_140427a20 - open a FaceGen binary (.tri) resource: under allocation tags
 // 0x53/0x51 build a "FRTRI003" header-name string, construct a temporary
@@ -117,7 +107,7 @@ static_assert(sizeof(Struct_140427c80_stateObj) == 0x10, "Struct_140427c80_state
 // static
 void BSFaceGenDB__TRI__DBTraits::Create(void* arspStream__p, const char* apNameText /* name src: FO4_PDB */, Struct_140428120* arArgs /* name src: FO4_PDB */, volatile long** arspTriData /* name src: FO4_PDB */) {
     SKD_FN(140427a20);
-    Opaque_140427a20_ctx* arspStream /* name src: FO4_PDB */ = (Opaque_140427a20_ctx*)arspStream__p;
+    BSResourceNiBinaryStream* arspStream /* name src: FO4_PDB */ = (BSResourceNiBinaryStream*)arspStream__p;
     unsigned* tlsTag = &tls_memContext;  // src: GUESS (high)
     unsigned oldTag = *tlsTag;  // src: GUESS (high)
     *tlsTag = MC_FG_MESH;
@@ -163,7 +153,7 @@ bool BSFaceGenDB__TRI__DBTraits::IsReleasable(Struct_14042d8f0* self, void* ref_
     Struct_140427c80_ref* ref /* src: GUESS (high) */ = (Struct_140427c80_ref*)ref__p;
     Struct_140427c80_refObj* refObj = ref->entry;  // src: GUESS (medium) -- object the ref slot points to
     if (!refObj) return true;
-    Struct_140427c80_stateObj* stateObj = refObj->stateObj;  // src: GUESS (medium) -- sub-object at +0x58
+    CountedObject* stateObj = refObj->stateObj;  // src: GUESS (medium) -- sub-object at +0x58
     if (!stateObj) return true;
     // +0x08 holds a state field; 1 is the value this predicate tests for
     return stateObj->refCount == 1;

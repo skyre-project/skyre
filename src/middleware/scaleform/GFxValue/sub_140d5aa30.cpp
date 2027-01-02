@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d5aa30: release all refcounted slots in table *a1 via manager vtbl+0x60, then clear *a1.
 #include "types/Struct_140d5d610.h"
+#include "types/GHashSetBase__TableType.h"
+#include "engine_views.h"
 #include "types/GMemoryHeap.h"
 #include <windows.h>
 #include <intrin.h>
@@ -17,35 +19,17 @@ struct Struct_140d5aa30_cursor {
 };
 }
 
-namespace {
-// Struct_140d5aa30_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d5aa30_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d5aa30_obj) == 0xC, "Struct_140d5aa30_obj layout");
-}
-
-namespace {
-// Struct_140d5aa30_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d5aa30_result {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d5aa30_result) == 0x10, "Struct_140d5aa30_result layout");
-}
-
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" __int64 sub_140d5aa30(Struct_140d5d610* self) {
-    Struct_140d5aa30_result* result = (Struct_140d5aa30_result*)self->table;
+    GHashSetBase__TableType* result = (GHashSetBase__TableType*)self->table;
     if (result) {
         char* cursor = nullptr;
-        __int64 remaining = result->sizeMask + 1;
+        __int64 remaining = (long long)result->SizeMask + 1;
         do {
             __int64 unk00 = self->table;
             if (*(__int64*)&((Struct_140d5aa30_cursor*)((char*)cursor + unk00))->nextIndex != (__int64)0xFFFFFFFFFFFFFFFEull) {
-                Struct_140d5aa30_obj* obj = (Struct_140d5aa30_obj*)(*(__int64*)&((Struct_140d5aa30_cursor*)((char*)cursor + unk00))->name & ~(__int64)3);
+                CountedObject* obj = (CountedObject*)(*(__int64*)&((Struct_140d5aa30_cursor*)((char*)cursor + unk00))->name & ~(__int64)3);
                 if (_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, obj);
                 *(__int64*)&((Struct_140d5aa30_cursor*)((char*)cursor + unk00))->nextIndex = 0xFFFFFFFFFFFFFFFEull;
@@ -53,7 +37,7 @@ extern "C" __int64 sub_140d5aa30(Struct_140d5d610* self) {
             cursor += 0x20;
             --remaining;
         } while (remaining);
-        result = (Struct_140d5aa30_result*)(((__int64 (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)self->table));
+        result = (GHashSetBase__TableType*)(((__int64 (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)self->table));
         self->table = 0;
     }
     return (__int64)result;

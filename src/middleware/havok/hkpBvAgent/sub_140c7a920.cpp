@@ -3,6 +3,9 @@
 // Profiler-scoped collision cast dispatch via TLS buffer (hkp bv-shape query); no EH frame.
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/hkMonitorStream.h"
+#include "types/hkpShape.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 
 namespace {
 // Struct_140c7a920_dispatcher_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -19,15 +22,6 @@ struct Struct_140c7a920_startDispatcher_el {
 }
 
 namespace {
-// Struct_140c7a920_v24: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c7a920_v24 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c7a920_v24) == 0x1C, "Struct_140c7a920_v24 layout");
-}
-
-namespace {
 // Struct_140c7a920_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c7a920_v10 {
     void* timerName;                        // 00  src: GUESS (medium)
@@ -37,37 +31,6 @@ struct Struct_140c7a920_v10 {
     unsigned char nextRecord[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c7a920_v10) == 0x20, "Struct_140c7a920_v10 layout");
-}
-
-namespace {
-// Struct_140c7a920_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c7a920_v14 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c7a920_v14) == 0x1C, "Struct_140c7a920_v14 layout");
-}
-
-namespace {
-// Struct_140c7a920_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c7a920_v18 {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140c7a920_v18) == 0x18, "Struct_140c7a920_v18 layout");
-}
-
-namespace {
-// Struct_140c7a920_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c7a920_v23 {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140c7a920_v23) == 0x18, "Struct_140c7a920_v23 layout");
 }
 
 namespace {
@@ -81,17 +44,6 @@ static_assert(sizeof(Struct_140c7a920_a1) == 0x18, "Struct_140c7a920_a1 layout")
 }
 
 namespace {
-// Struct_140c7a920_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c7a920_result {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c7a920_result) == 0x20, "Struct_140c7a920_result layout");
-}
-
-namespace {
 // Struct_140c7a920_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c7a920_v13 {
     unsigned char _pad_0[0x20];
@@ -100,28 +52,6 @@ struct Struct_140c7a920_v13 {
     long long childShape;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7a920_v13) == 0x38, "Struct_140c7a920_v13 layout");
-}
-
-namespace {
-// Struct_140c7a920_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c7a920_v17 {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCommand;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c7a920_v17) == 0x20, "Struct_140c7a920_v17 layout");
-}
-
-namespace {
-// Struct_140c7a920_value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c7a920_value {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c7a920_value) == 0x20, "Struct_140c7a920_value layout");
 }
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -153,19 +83,19 @@ static_assert(sizeof(Coll) == 0x40, "hkpSimpleClosestContactCollector");
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140c7a920(Struct_140c7a920_a1* bodyA, void** bodyB, void** input, void* collector, void* startCollector) {
-    Struct_140c7a920_value* value = (Struct_140c7a920_value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c7a920_v10* unk08 = (Struct_140c7a920_v10*)value->writeCursor;
-    if ((unsigned long long)unk08 < value->bufferEnd) {
+    hkMonitorStream* value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c7a920_v10* unk08 = (Struct_140c7a920_v10*)(*(unsigned long long*)&value->end);
+    if ((unsigned long long)unk08 < (*(unsigned long long*)&value->capacityMinusPadding)) {
         unk08->timerName = str_LthkpBvAgent;
         unk08->sectionName = str_StcheckBvShape;
         unk08->timestamp = __rdtsc();
-        value->writeCursor = (unsigned long long)&unk08->nextRecord;
+        (*(unsigned long long*)&value->end) = (unsigned long long)&unk08->nextRecord;
     }
     char* dispatcher = (char*)input[0];
     Struct_140c7a920_v13* unk00 = (Struct_140c7a920_v13*)bodyA->shape;
     void* unk10 = bodyA->motion;
     void** bvAgent = (void**)bodyA;
-    Struct_140c7a920_v14* shapeB = (Struct_140c7a920_v14*)bodyB[0];
+    hkpShape* shapeB = (hkpShape*)bodyB[0];
     // splitlocal_fix: retail stack record rsp+0x30..0x3c {v24 +0x0, v25 +0x8} as ONE object (were separate locals)
     // 2026-11-17: the record is the whole child hkpCdBody (0x20 bytes): motion at +0x10 and parent at +0x18 were
     // two separate unused locals, so the child agent read them from stale stack (same defect as sub_140c7c290).
@@ -180,8 +110,8 @@ extern "C" void** sub_140c7a920(Struct_140c7a920_a1* bodyA, void** bodyB, void**
     shapeKey = 0xFFFFFFFF;
     *reinterpret_cast<void**>(slf_v24 + 0x10) = unk10;  // motion  (retail +0x7e: [rsp+0x40] = a1[2])
     *reinterpret_cast<void***>(slf_v24 + 0x18) = bvAgent;  // parent  (retail +0x86: [rsp+0x48] = a1)
-    long long unk18 = shapeB->shapeType;
-    unsigned char b = *(unsigned char*)(dispatcher + unk18 + 0x20LL * ((Struct_140c7a920_v24*)unk20)->shapeType + 0x2B0);
+    long long unk18 = (*(int*)&shapeB->type);
+    unsigned char b = *(unsigned char*)(dispatcher + unk18 + 0x20LL * (*(int*)&((hkpShape*)unk20)->type) + 0x2B0);
     Fn5 f = *(Fn5*)&((Struct_140c7a920_dispatcher_el*)dispatcher)[(b + 0x45)].collideFunc[0];
     Coll c;
     c.vt = hkpSimpleClosestContactCollector_vftable;
@@ -190,28 +120,28 @@ extern "C" void** sub_140c7a920(Struct_140c7a920_a1* bodyA, void** bodyB, void**
     c.f3c = 0x7F7FFFEE;  // retail +0xe2 mov dword [rsp+0x8c] (collector +0x3C)
     f(&unk20, bodyB, input, &c, &c);
     if (c.done) {
-        Struct_140c7a920_v17* monitorStream = (Struct_140c7a920_v17*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140c7a920_v18* timerCommand = (Struct_140c7a920_v18*)monitorStream->timerCommand;
-        if ((unsigned long long)timerCommand < monitorStream->bufferEnd) {
-            timerCommand->timerName = str_Stchild;
-            timerCommand->timestamp = __rdtsc();
-            monitorStream->timerCommand = (unsigned long long)&timerCommand->nextRecord;
+        hkMonitorStream* monitorStream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+        hkMonitorStream__TimerCommand* timerCommand = (hkMonitorStream__TimerCommand*)(*(unsigned long long*)&monitorStream->end);
+        if ((unsigned long long)timerCommand < (*(unsigned long long*)&monitorStream->capacityMinusPadding)) {
+            (*(void **)&timerCommand->name) = str_Stchild;
+            timerCommand->timeStamp = __rdtsc();
+            (*(unsigned long long*)&monitorStream->end) = (unsigned long long)&timerCommand->next;
         }
         char* startDispatcher = (char*)input[0];
         unk20 = unk00->childShape;
         shapeKey = 0;
-        unsigned char b2 = *(unsigned char*)(startDispatcher + unk18 + 0x20LL * ((Struct_140c7a920_v24*)unk20)->shapeType + 0x2B0);
+        unsigned char b2 = *(unsigned char*)(startDispatcher + unk18 + 0x20LL * (*(int*)&((hkpShape*)unk20)->type) + 0x2B0);
         Fn5 f2 = *(Fn5*)&((Struct_140c7a920_startDispatcher_el*)startDispatcher)[(b2 + 0x45)].collideFunc[0];
         f2(&unk20, bodyB, input, collector, startCollector);
     }
-    Struct_140c7a920_result* result = (Struct_140c7a920_result*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c7a920_result* resultPtr = result;
-    Struct_140c7a920_v23* object = (Struct_140c7a920_v23*)result->writeCursor;
-    if ((unsigned long long)object < result->bufferEnd) {
-        object->timerName = str_lt;
-        result = (Struct_140c7a920_result*)__rdtsc();
-        object->timestamp = (unsigned int)(unsigned long long)result;
-        resultPtr->writeCursor = (unsigned long long)&object->nextRecord;
+    hkMonitorStream* result = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream* resultPtr = result;
+    hkMonitorStream__TimerCommand* object = (hkMonitorStream__TimerCommand*)(*(unsigned long long*)&result->end);
+    if ((unsigned long long)object < (*(unsigned long long*)&result->capacityMinusPadding)) {
+        (*(void **)&object->name) = str_lt;
+        result = (hkMonitorStream*)__rdtsc();
+        object->timeStamp = (unsigned int)(unsigned long long)result;
+        (*(unsigned long long*)&resultPtr->end) = (unsigned long long)&object->next;
     }
     return (void**)result;
 }

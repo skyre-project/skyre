@@ -2,6 +2,7 @@
 // Layout: types/Explosion.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with Explosion.cpp.
 #include "types/hkMemoryAllocator.h"
+#include "types/ActorCause.h"
 #include "types/Projectile.h"
 #include "slot_call.h"
 #include "types/ahkpWorld.h"
@@ -172,8 +173,6 @@ static_assert(sizeof(Struct_1407e42b0_base) == 0xE0, "Struct_1407e42b0_base layo
 struct Explosion;
 struct TESObjectREFR;
 struct Opaque_1407e42b0_w;
-// Opaque_1407e42b0_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407e42b0_mem;
 // Opaque_1407e42b0_old: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407e42b0_old;
 namespace {
@@ -426,7 +425,7 @@ Struct_1401d36e0* Explosion::SpawnExplosion(void* d__p) {
             TESObjectREFR* actor = (TESObjectREFR*)(owner.p[0x1a] == '>' ? owner.p : 0);  // src: GUESS (low) (actor type tag check)
             Opaque_1407e42b0_w* w = 0;  // src: GUESS (medium) (owner/caster wrapper)
             if (actor) {
-                Opaque_1407e42b0_mem* mem = (Opaque_1407e42b0_mem*)MMAlloc(0x18);  // src: GUESS (medium) (0x18-byte wrapper record)
+                ActorCause* mem = (ActorCause*)MMAlloc(0x18);  // src: GUESS (medium) (0x18-byte wrapper record)
                 if (mem) w = (Opaque_1407e42b0_w*)(ActorCause_ctor(mem, actor));
             } else {
                 w = (Opaque_1407e42b0_w*)(CallSlot<void*>(&TESObjectREFR_vtbl::GetActorCause, owner.p));  // class: GUESS (confidence: medium) (read, not recorded)

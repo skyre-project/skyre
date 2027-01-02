@@ -1,21 +1,11 @@
 // name: hkpEntity::hkpEntity  // src: LE_MAP (??0hkpEntity@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched by the vtables it references: hkpEntity,hkpMaxSizeMotion,hkpMotion)
 // sub_140b4b930: hkpEntity-style ctor (base ctor, vtables, motion init, type-byte dispatch on a2)
 #include "types/hkpWorldObject.h"
+#include "types/hkpMaxSizeMotion.h"
 #include "types/hkpEntity.h"
 #include <windows.h>
 #include <string.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b4b930_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b4b930_m {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x12A];
-    short unk132;  // 132
-    unsigned char _pad_134[0x4];
-};
-static_assert(sizeof(Struct_140b4b930_m) == 0x138, "Struct_140b4b930_m layout");
-}
 
 extern "C" void hkpWorldObject_ctor_5dc00(hkpWorldObject* self, int);  // 140b5dc00
 extern "C" void hkpBoxMotion_ctor_4c020(void* m, int flag);  // 140b4c020
@@ -40,13 +30,13 @@ extern "C" hkpEntity* sub_140b4b930(hkpEntity* self, int flag /* src: GUESS (med
     self->constraintRuntime.data = 0;
     self->constraintRuntime.size = 0;
     *(unsigned int*)&self->constraintRuntime.capacityAndFlags = 0x80000000;
-    Struct_140b4b930_m* m = (Struct_140b4b930_m*)&self->motion;
-    m->vtbl = hkpMotion_vftable;
+    hkpMaxSizeMotion* m = &self->motion;
+    (*(void **)m) = hkpMotion_vftable;
     if (flag) {
         float f = kFloat_1_copy10;
-        m->unk132 = *(int*)&f >> 16;
+        m->pad132.value = *(int*)&f >> 16;
     }
-    m->vtbl = hkpMaxSizeMotion_vftable;
+    (*(void **)m) = hkpMaxSizeMotion_vftable;
     self->contactListeners.data = 0;
     *(unsigned int*)&self->contactListeners.size = 0x80000000;
     self->actions.data = 0;

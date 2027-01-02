@@ -1,18 +1,8 @@
 // name: RTDynamicCast  // src: LE_MAP (___RTDynamicCast, matched by call graph: the one unmatched callee of a matched caller)
 // sub_140452810: compare two arrays of 0x30-byte records via handle refs and fields; returns 1 if all equal.
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
 #include <intrin.h>
-
-namespace {
-// Struct_140452810_recordsA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140452810_recordsA {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140452810_recordsA) == 0x18, "Struct_140452810_recordsA layout");
-}
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 
@@ -31,9 +21,9 @@ struct RelRef {
 };
 }
 
-extern "C" char sub_140452810(Struct_140452810_recordsA* recordsA /* src: GUESS (low) */, Struct_140452810_recordsA* recordsB /* src: GUESS (low) */) {
-    unsigned count = recordsA->count;  // src: GUESS (medium)
-    if (recordsB->count != count)
+extern "C" char sub_140452810(clib::BSTArray<void>* recordsA /* src: GUESS (low) */, clib::BSTArray<void>* recordsB /* src: GUESS (low) */) {
+    unsigned count = recordsA->size;  // src: GUESS (medium)
+    if (recordsB->size != count)
         return 0;
     char ok = 1;  // src: GUESS (medium)
     unsigned index = 0;  // src: GUESS (medium)
@@ -42,8 +32,8 @@ extern "C" char sub_140452810(Struct_140452810_recordsA* recordsA /* src: GUESS 
         do {
             if (!ok)
                 break;
-            char* dataB = (char*)recordsB->entries;  // src: GUESS (medium)
-            char* dataA = (char*)recordsA->entries;  // src: GUESS (medium)
+            char* dataB = (char*)recordsB->data;  // src: GUESS (medium)
+            char* dataA = (char*)recordsA->data;  // src: GUESS (medium)
             {
                 // Resolve each record's handle to its object; both refs are held until the compare is done.
                 char* refB = 0;  // src: GUESS (low)

@@ -1,6 +1,8 @@
 // name: BSTScatterTable::Resize  // src: GUESS (confidence: medium) (rebuilds a power-of-two bucket table and rehashes live entries; a zero count clears it)
 // sub_140d84290: Scaleform hash table resize / rehash / clear
 #include "types/Struct_140d7abd0.h"
+#include "types/GHashSetBase__TableType.h"
+#include "engine_views.h"
 #include "types/GStringDH.h"
 #include <intrin.h>
 #include <math.h>
@@ -27,25 +29,7 @@ struct Struct_140d84290_newTable {
 };
 }
 
-namespace {
-// Struct_140d84290_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d84290_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d84290_unk00) == 0x10, "Struct_140d84290_unk00 layout");
-}
-
 struct GString;
-
-namespace {
-// Struct_140d84290_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d84290_ptr {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d84290_ptr) == 0x10, "Struct_140d84290_ptr layout");
-}
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" unsigned long long* GString_ctor_fc640(GString* self, void* src);  // 140cfc640
@@ -66,8 +50,8 @@ extern "C" void sub_140d84290(GStringDH* tableRef /* src: GUESS (medium) */,
             do {
                 unsigned long long* cur = (unsigned long long*)tableRef->HeapTypeBits;  // src: GUESS (medium)
                 if (((Struct_140d84290_cur*)((char*)cur + offset))->chainNext != ~1ULL) {
-                    Struct_140d84290_ptr* ptr = (Struct_140d84290_ptr*)(((Struct_140d84290_cur*)((char*)cur + offset))->key & ~3ULL);  // src: GUESS (medium)
-                    if (_InterlockedExchangeAdd((volatile long*)ptr->refCount, -1) == 1) {
+                    CountedObject* ptr = (CountedObject*)(((Struct_140d84290_cur*)((char*)cur + offset))->key & ~3ULL);  // src: GUESS (medium)
+                    if (_InterlockedExchangeAdd((volatile long*)&ptr->refCount, -1) == 1) {
                         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, ptr);
                     }
                     ((Struct_140d84290_cur*)((char*)cur + offset))->chainNext = ~1ULL;
@@ -107,7 +91,7 @@ extern "C" void sub_140d84290(GStringDH* tableRef /* src: GUESS (medium) */,
 
     if (tableRef->HeapTypeBits) {
         // rehash every live entry from the old table into newTable
-        unsigned long long count = ((Struct_140d84290_unk00*)tableRef->HeapTypeBits)->sizeMask + 1;  // src: GUESS (medium)
+        unsigned long long count = ((GHashSetBase__TableType*)tableRef->HeapTypeBits)->SizeMask + 1;  // src: GUESS (medium)
         unsigned long long offset = 0;  // src: GUESS (medium)
         do {
             unsigned long long* cur = (unsigned long long*)tableRef->HeapTypeBits;  // src: GUESS (medium)
@@ -129,7 +113,7 @@ extern "C" void sub_140d84290(GStringDH* tableRef /* src: GUESS (medium) */,
                 } else {
                     // collision: find a free slot and relocate the chain as needed
                     unsigned long long empty = bucket;  // src: GUESS (medium)
-                    u64 mask = ((Struct_140d84290_unk00*)table)->sizeMask;  // src: GUESS (medium)
+                    u64 mask = ((GHashSetBase__TableType*)table)->SizeMask;  // src: GUESS (medium)
                     do {
                         empty = (empty + 1) & mask;
                     } while (table[empty * 3 + 2] != ~1ULL);
@@ -158,8 +142,8 @@ extern "C" void sub_140d84290(GStringDH* tableRef /* src: GUESS (medium) */,
                 }
                 table[bucket * 3 + 3] = bucket;
                 // release the old entry's reference
-                Struct_140d84290_ptr* ptr = (Struct_140d84290_ptr*)(*entry & ~3ULL);  // src: GUESS (medium)
-                if (_InterlockedExchangeAdd((volatile long*)ptr->refCount, -1) == 1) {
+                CountedObject* ptr = (CountedObject*)(*entry & ~3ULL);  // src: GUESS (medium)
+                if (_InterlockedExchangeAdd((volatile long*)&ptr->refCount, -1) == 1) {
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, ptr);
                 }
                 ((Struct_140d84290_cur*)((char*)cur + offset))->chainNext = ~1ULL;

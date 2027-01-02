@@ -1,6 +1,8 @@
 // BSPlatform__BSUserContent: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPlatform__BSUserContent.h
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
+#include "types/MarketplaceContent.h"
 #include "types/BSPlatform__BSUserContent.h"
 #include "bnet_mods.h"
 #include <new>
@@ -230,27 +232,10 @@ struct Struct_140599c40_node {
 static_assert(sizeof(Struct_140599c40_node) == 0x30, "Struct_140599c40_node layout");
 
 // one content entry from the collected array; src: SHAPE (unk<offset>)
-struct Struct_140599c40_entry {
-    unsigned char _pad_0[0x8];
-    Struct_140599c40_rec rec;  // 08
-    unsigned char _pad_30[0x20];
-    unsigned char version[0x10];  // 50  // src: GUESS (confidence: low) (an id copied and compared with the lookup result); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140599c40_entry) == 0x60, "Struct_140599c40_entry layout");
-static_assert(offsetof(Struct_140599c40_entry, version) == 0x50, "Struct_140599c40_entry unk50");
 
 // the selection vector given by the caller (begin/end); src: SHAPE (unk<offset>)
 
 // local BSTArray of entry pointers: heap allocator (data, capacity) then count; src: SHAPE (unk<offset>)
-struct Struct_140599c40_array {
-    Struct_140599c40_entry** data;      // 00
-    uint32_t capacity;                  // 08
-    uint32_t _pad_0C;
-    uint32_t size;  // 10
-    uint32_t _pad_14;
-};
-static_assert(sizeof(Struct_140599c40_array) == 0x18, "Struct_140599c40_array layout");
-static_assert(offsetof(Struct_140599c40_array, size) == 0x10, "Struct_140599c40_array size");
 }
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" void sub_140586b90(void* ctx);
@@ -469,7 +454,7 @@ long long BSPlatform__BSUserContent::Destruct_140599c40() {
     }
     g_MissingContent_CancelAndClear_pNode = nullptr;
 
-    Struct_140599c40_array entries;
+    clib::BSTArray<void> entries;
     ((char* (*)(void*))BSTArrayHeapAllocator_ctor)(&entries);
     ((char* (*)(void*))BSTArrayBase_ctor)(&entries.size);
     sub_140586b90(&entries);
@@ -477,7 +462,7 @@ long long BSPlatform__BSUserContent::Destruct_140599c40() {
 
     const long long selectedCount = (*(void***)&selection->title.data) - (*(void***)selection);
     for (uint32_t i = 0; i < entries.size; ++i) {
-        Struct_140599c40_entry* entry = entries.data[i];
+        MarketplaceContent* entry = ((MarketplaceContent **)entries.data)[i];
         if (selectedCount != 0) {
             if (!sub_1405895f0(entry))
                 continue;
@@ -485,14 +470,14 @@ long long BSPlatform__BSUserContent::Destruct_140599c40() {
             continue;
         }
 
-        Struct_140599c40_rec* rec = &entry->rec;
+        Struct_140599c40_rec* rec = (Struct_140599c40_rec*)&entry->contentId;
         Struct_140599c40_rec lookupKey;
         unsigned char foundId[0x18];
         BSPlatform_ContentId_ContentId_Copy(&lookupKey, rec);
         GetInstalledContentVersion(g_Main_Init_ptr, foundId, &lookupKey);
 
         unsigned char ownId[0x18];
-        Rec_ctor_e7ac0(ownId, entry->version);
+        Rec_ctor_e7ac0(ownId, &entry->versionNumber);
         const bool same = IsVersionOlder(foundId, ownId);
         FreeBlockAndNull_Member08(ownId);
 

@@ -1,24 +1,10 @@
 // name: GFxConstShapeWithStyles::~GFxConstShapeWithStyles  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.773, 2 matched callees agree; declared GFxConstShapeWithStyles::~GFxConstShapeWithStyles(void))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GFxConstShapeWithStyles.h"
+#include "types/GFxLineStyle.h"
+#include "types/GFxFillStyle.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_GFxConstShapeWithStyles_pLineStyles_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_GFxConstShapeWithStyles_pLineStyles_el {
-    unsigned char unk00[0x20];  // 00
-};
-}
-
-namespace {
-// Struct_140e252e0_unk48_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e252e0_unk48_el {
-    unsigned char fillStyle[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_8[0x30];
-};
-static_assert(sizeof(Struct_140e252e0_unk48_el) == 0x38, "Struct_140e252e0_unk48_el layout");
-}
 
 namespace {
 // Struct_140e252e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -48,11 +34,11 @@ extern "C" void sub_140e252e0(GFxConstShapeWithStyles* constShapeWithStyles) {
     unsigned int index = 0;
     (*(void**)self) = DAT_141a3e758;
     for (; index < self->FillStylesNum; ++index)
-        GFxFillStyle_dtor(((Struct_140e252e0_unk48_el*)self->pFillStyles)[(size_t)index].fillStyle);
+        GFxFillStyle_dtor(&self->pFillStyles[(size_t)index].Type);
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->pFillStyles);
     unsigned int i = 0;
     for (; i < self->LineStylesNum; ++i) {
-        char* e = (char*)&((Struct_GFxConstShapeWithStyles_pLineStyles_el*)self->pLineStyles)[(size_t)i];
+        char* e = (char*)&self->pLineStyles[(size_t)i];
         (*(void (**)(void*, int))(*(char**)e))(e, 0);
     }
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->pLineStyles);

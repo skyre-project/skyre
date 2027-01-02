@@ -3,6 +3,7 @@
 // Part 7: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
 #include "mem_context.h"
 #include "types/IAnimationSetCallbackFunctor.h"
+#include "types/BSHandleRefObject.h"
 #include "types/InventoryChanges.h"
 #include "polymorphic_object.h"
 #include "types/WeaponAnimationLoadedCallback.h"
@@ -29,15 +30,6 @@
 #include "types/Struct_1406f5f90.h"
 #include "global_names.h"  // global names
 #include "types/_nested.h"
-
-namespace {
-// Struct_1406f9370_refOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406f9370_refOut {
-    unsigned char _pad_0[0x20];
-    unsigned char refCounter[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406f9370_refOut) == 0x28, "Struct_1406f9370_refOut layout");
-}
 
 namespace {
 // HighProcessParts: fields that types/HighProcessData.h has as parts of wider ones
@@ -1210,11 +1202,11 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             if (p10_idle->currentProcessIdle) {
                 unsigned* hndPtr = p10_idle ? (unsigned*)&p10_idle->currentIdleRefHandle : &BSUntypedPointerHandle_16_10_hNull;
                 unsigned hndVal = *hndPtr;
-                Struct_1406f9370_refOut* refOut = nullptr;
+                Actor* refOut = nullptr;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hndVal, (char**)&refOut);
                 this->SetupSpecialIdle(actor, 0x40, (TESForm*)(*(long long*)&this->high->currentProcessIdle), 1, 1, (long long)refOut);
                 if (refOut) {
-                    NiRefObject* rcBase = (NiRefObject*)&refOut->refCounter;
+                    NiRefObject* rcBase = (NiRefObject*)&static_cast<BSHandleRefObject&>(*refOut);
                     if (((_InterlockedExchangeAdd((volatile long*)&rcBase->_refCount, -1) - 1) & 0x3FF) == 0) {
                         rcBase->DeleteThis();
                     }

@@ -1,5 +1,6 @@
 // name: UIString_AppendAndReset  // src: GUESS (confidence: low) (appends src SSO string into dest when combined length under 0x32, then its destructor clears src)
 // sub_141610e50: string-append style helper; appends src into *this (SSO-aware) and resets the source string.
+#include "msvc_std.h"
 
 namespace {
 // Struct_141610e50_destStr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -13,16 +14,6 @@ struct Struct_141610e50_destStr {
 static_assert(sizeof(Struct_141610e50_destStr) == 0x38, "Struct_141610e50_destStr layout");
 }
 
-namespace {
-// Struct_141610e50_srcStr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141610e50_srcStr {
-    void* heapText;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned long long length;           // 10  src: GUESS (medium)
-    unsigned long long capacity;           // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141610e50_srcStr) == 0x20, "Struct_141610e50_srcStr layout");
-}
 typedef unsigned long long u64;
 extern "C" unsigned long long* std_string_append_14530(void* self, const char* ptr, unsigned long long count);  // 140114530
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
@@ -51,13 +42,13 @@ struct TailGuard {
 }
 
 // dest is the string appended into; src is the string consumed (reset by TailGuard).
-extern "C" u64 sub_141610e50(Struct_141610e50_destStr* dest /* src: GUESS (medium) */, Struct_141610e50_srcStr* src /* src: GUESS (medium) */) {
+extern "C" u64 sub_141610e50(Struct_141610e50_destStr* dest /* src: GUESS (medium) */, msvc::String* src /* src: GUESS (medium) */) {
     Struct_141610e50_destStr* destStr = dest;  // src: GUESS (medium)
-    Struct_141610e50_srcStr* srcStr = src;  // src: GUESS (medium)
+    msvc::String* srcStr = src;  // src: GUESS (medium)
     TailGuard g = {(char*)srcStr};
     u64 appendedLen;  // src: GUESS (medium)
     u64 destLen = destStr->length;  // src: GUESS (medium)
-    u64 srcLen = srcStr->length;  // src: GUESS (medium)
+    u64 srcLen = srcStr->size;  // src: GUESS (medium)
     appendedLen = srcLen + destLen;
     if (srcLen + destLen < 0x32 && srcLen) {
         if (destLen) {
@@ -68,9 +59,9 @@ extern "C" u64 sub_141610e50(Struct_141610e50_destStr* dest /* src: GUESS (mediu
             // dest is empty: copy from src's inline or heap buffer
             const char* srcData = (char*)srcStr;  // src: GUESS (medium)
             if ((u64)srcStr->capacity >= 0x10)
-                srcData = (const char*)srcStr->heapText;
+                srcData = (const char*)srcStr->heapChars;
             std_string_append_14530(destStr, srcData, srcLen);
-            appendedLen = srcStr->length;
+            appendedLen = srcStr->size;
             destStr->cursorPosition += (int)appendedLen;
         }
     }

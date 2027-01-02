@@ -1,17 +1,10 @@
 // name: StatsMenu::UpdateBeastSkillHolder  // src: GUESS (confidence: medium) (shows or hides beastSkillHolder and writes its perk numbers)
 // sub_14097fc80 — StatsMenu::UpdateBeastSkillHolder
 #include "types/StatsMenu.h"
+#include "types/ActorValueInfo.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14097fc80_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14097fc80_ret {
-    unsigned char _pad_0[0x118];
-    void* perkTree;  // 118  src: GUESS (low) (field of ActorValueInfo)
-};
-}
 
 extern "C" void* ActorValueList_GetActorValueName(unsigned int actorValueIndex);  // 140442fd0
 extern "C" char* ActorValueList_GetActorValueInfo(unsigned int idx);  // 1404432f0
@@ -111,7 +104,7 @@ extern "C" void sub_14097fc80(StatsMenu* self, bool show) {
                 val = _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_set_ss(val), _mm_setzero_ps()), _mm_set_ss(100.0f)));
 
                 unsigned int av2 = StatsMenu_GetTreeActorValue(self, self->selectedTree);
-                void* actorValInfo = ((Struct_14097fc80_ret*)(ActorValueList_GetActorValueInfo(av2)))->perkTree;
+                void* actorValInfo = ((ActorValueInfo*)(ActorValueList_GetActorValueInfo(av2)))->perkTree;
 
                 PerkVisitor visitor;
                 StatsMenu_perk_tree_CountAvailablePerks(actorValInfo, &visitor);

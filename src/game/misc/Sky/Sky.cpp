@@ -3,6 +3,7 @@
 #include "default_objects.h"
 #include "mem_context.h"
 #include "types/Calendar.h"
+#include "types/BSGeometry.h"
 #include "mem_context.h"
 #include "types/_nested.h"
 #include "polymorphic_object.h"
@@ -746,14 +747,6 @@ struct Struct_140416a90_blendInts {
 static_assert(sizeof(Struct_140416a90_blendInts) == 0x10, "Struct_140416a90_blendInts layout");
 }
 extern "C" long long TESWeatherList_GetWeatherOfType(void*, unsigned int);  // 14030a500
-namespace {
-// Struct_140418660_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140418660_entry {
-    unsigned char _pad_0[0x128];
-    void* shaderProperty;  // 128  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140418660_entry) == 0x130, "Struct_140418660_entry layout");
-}
 namespace {
 // Struct_140418660_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140418660_inner {
@@ -2485,7 +2478,7 @@ void Sky::StoreCloudTextures() {
     Array* arr = reinterpret_cast<Array*>(&this->storedCloudTextures);
     s64 off = 0x10;
     do {
-        Struct_140418660_entry* entry = (Struct_140418660_entry*)*reinterpret_cast<char**>((char*)sub + off);
+        BSGeometry* entry = (BSGeometry*)*reinterpret_cast<char**>((char*)sub + off);
         Struct_140418660_inner* inner = (Struct_140418660_inner*)entry->shaderProperty;
         PushBackSmartPtr(arr, (RefObj*)inner->cloudTexture);
         PushBackSmartPtr(arr, (RefObj*)inner->blendTexture);

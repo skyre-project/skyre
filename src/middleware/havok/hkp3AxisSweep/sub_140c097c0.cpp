@@ -4,6 +4,7 @@
 // overlapped the removed bounds, run both pair queries, then renumber the three endpoint arrays and the bucket
 // lists through the old-index to new-index map.
 #include "types/hkp3AxisSweep__hkpBpMarker.h"
+#include "types/hkp3AxisSweep__hkpBpEndPoint.h"
 #include "types/hkp3AxisSweep.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -79,15 +80,6 @@ struct Struct_140c097c0_seed {
     unsigned int packedMax;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c097c0_seed) == 0x8, "Struct_140c097c0_seed layout");
-}
-
-namespace {
-// Struct_140c097c0_w: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c097c0_w {
-    unsigned char _pad_0[0x2];
-    unsigned short nodeIndex;  // 02  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c097c0_w) == 0x4, "Struct_140c097c0_w layout");
 }
 
 namespace {
@@ -366,10 +358,10 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* sweep /* src: GUESS (medium) *
         char* nodes = *(char**)nodesArr;
         unsigned int* w = start;
         while (w < e) {
-            int nid = map[*(uint16_t*)&((Struct_140c097c0_w*)w)->nodeIndex];
+            int nid = map[*(uint16_t*)&((hkp3AxisSweep__hkpBpEndPoint*)w)->nodeIndex];
             if (nid >= 0) {
                 *p = *w;
-                *(uint16_t*)&((Struct_140c097c0_w*)p)->nodeIndex = (uint16_t)nid;
+                *(uint16_t*)&((hkp3AxisSweep__hkpBpEndPoint*)p)->nodeIndex = (uint16_t)nid;
                 ++p;
                 *(uint16_t*)(nodes + hkp3AxisSweep_hkpBpNode_s_memberOffsets[(*(uint16_t*)w & 1) + 2 * axis] + 0x18LL * nid) = (uint16_t)outIdx;
                 ++outIdx;

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/UIMessageQueue.h"
+#include "types/_nested.h"
 #include "types/InterfaceStrings.h"
 #include "types/MemoryManager.h"
 #include "types/DebugText.h"
@@ -36,24 +37,11 @@ struct Struct_141178610_job_list {
 static_assert(sizeof(Struct_141178610_job_list) == 0x380, "Struct_141178610_job_list layout");
 }
 
-namespace {
-// Struct_141178610_pending_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141178610_pending_ptr {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_141178610_pending_ptr) == 0x18, "Struct_141178610_pending_ptr layout");
-}
 struct InterfaceStrings;
 struct UIMessageQueue;
 
 // Opaque_141178610_init_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141178610_init_src;
-
-// Opaque_141178610_leftover: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141178610_leftover;
 
 namespace {
 // Struct_141178610_new_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -85,10 +73,10 @@ extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" long long sub_141178610(void) {
     AutoMemContext tag(MC_DEBUG_SYSTEM);  // src: GUESS (medium)
     DebugText* tls_ctx = DebugText_Instance(true);  // src: GUESS (low)
-    Struct_141178610_pending_ptr* pending_ptr = (Struct_141178610_pending_ptr*)&tls_ctx->printData;  // src: GUESS (low)
-    if (pending_ptr->entries) {
+    clib::BSTArray<void>* pending_ptr = (clib::BSTArray<void>*)&tls_ctx->printData;  // src: GUESS (low)
+    if (pending_ptr->data) {
         BSTArrayHeapAllocator_Deallocate(pending_ptr);
-        pending_ptr->count = 0;
+        pending_ptr->size = 0;
     }
     DebugText* flush_target = DebugText_Instance(true);  // src: GUESS (low)
     flush_target->DeleteAllDebugText();
@@ -130,7 +118,7 @@ extern "C" long long sub_141178610(void) {
         hook_result = (*(long long (**)(void*, void*))((*(char**)&job_list->messages) + 8))(&(*(char**)&job_list->messages), &rec_ref);
         if (!(char)hook_result) {
             // Hook declined the record: release the overflow node ourselves.
-            Opaque_141178610_leftover* leftover = (Opaque_141178610_leftover*)rec_ref;  // src: GUESS (medium)
+            clib::BSFixedString* leftover = (clib::BSFixedString*)rec_ref;  // src: GUESS (medium)
             if (leftover) {
                 BSFixedString_Release(leftover);
                 operator_delete_sized(leftover, 0x20);

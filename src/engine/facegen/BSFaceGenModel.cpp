@@ -1,6 +1,7 @@
 // BSFaceGenModel: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFaceGenModel.h
 #include "types/TESModel.h"
+#include "types/BSGeometry.h"
 #include "ref_release.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -20,14 +21,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/BSDynamicTriShape.h"
-
-namespace {
-// Struct_1404352c0_smartRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404352c0_smartRef {
-    unsigned char _pad_0[0x128];
-    char* shaderProperty;  // 128  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1404352c0_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -252,7 +245,7 @@ char BSFaceGenModel::CreateNewMesh(char** smartRef /* src: GUESS (medium) */) {
         *smartRef = (char*)clone;
         if (oldRef) RelObj(oldRef);
     }
-    BSShaderProperty* shaderProp = (BSShaderProperty*)((Struct_1404352c0_smartRef*)(*smartRef))->shaderProperty;  // src: GUESS (medium)
+    BSShaderProperty* shaderProp = (BSShaderProperty*)((BSGeometry*)(*smartRef))->shaderProperty;  // src: GUESS (medium)
     // material is the BSShaderMaterial* at 0x78 of BSShaderProperty
     if (shaderProp) shaderProp->SetMaterial(shaderProp->material, true);
     if (((BSFaceGenModelMeshData*)this->modelMeshData)->tri) {

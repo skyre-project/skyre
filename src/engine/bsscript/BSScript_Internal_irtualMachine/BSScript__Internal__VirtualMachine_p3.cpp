@@ -3,6 +3,7 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSScript__Internal__VirtualMachine.cpp.
 #include "mem_context.h"
 #include "types/BSScript__Object.h"
+#include "engine_views.h"
 #include "types/SkyrimScript__Store.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
@@ -19,14 +20,6 @@
 #include "skd_ints.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "second_base.h"
-
-namespace {
-// Struct_1414b5a10_base: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1414b5a10_base {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1414b6850_stacksToSuspend: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -447,8 +440,8 @@ void BSScript__Internal__VirtualMachine::ReleaseObjectReference(char** objRef /*
             char* entryPtr = *(char**)(base + off);
             found = (entryPtr == *objRef);
             if (entryPtr == *objRef) {
-                unsigned newRefs = ((Struct_1414b5a10_base*)((char*)base + off))->refCount - 1;
-                ((Struct_1414b5a10_base*)((char*)base + off))->refCount = newRefs;
+                unsigned newRefs = (unsigned int)((CountedObject*)((char*)base + off))->refCount - 1;
+                ((CountedObject*)((char*)base + off))->refCount = newRefs;
                 shouldCleanup = (newRefs == 0);
                 if (newRefs == 0) {
                     char* arrBase = (char*)self->queuedUnbinds.data;

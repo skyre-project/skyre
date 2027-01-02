@@ -1,6 +1,7 @@
 // name: hkpConvexVerticesConnectivityUtil_CreateFromArrays  // src: GUESS (confidence: low) (allocates an object on the thread's heap and fills it from the two arguments)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpConvexVerticesShape.h"
 #include "types/hkMemoryRouter.h"
 #include <windows.h>
 #include <intrin.h>
@@ -56,9 +57,8 @@ extern "C" void hkpConvexVerticesShape_getOriginalVertices(void* a, void* b);  /
 extern "C" void hkVector4_setTransformedPos_a71c0(void* a, void* b, void* c);  // 140aa71c0
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
-struct Opaque_1410efef0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_1410efef0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_1410efef0(Opaque_1410efef0_a1* object /* src: GUESS (low) */, Struct_1410efef0_a2* connectivity /* src: GUESS (medium) */, Opaque_1410efef0_a3* mat /* src: GUESS (medium) */) {
+extern "C" void* sub_1410efef0(hkpConvexVerticesShape* object /* src: GUESS (low) */, Struct_1410efef0_a2* connectivity /* src: GUESS (medium) */, Opaque_1410efef0_a3* mat /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* heap = tls->heap;
     Struct_1410efef0_v9* vertices = (Struct_1410efef0_v9*)heap->blockAlloc(0x20);

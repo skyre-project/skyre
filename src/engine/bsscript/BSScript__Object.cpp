@@ -3,6 +3,9 @@
 #include "mem_context.h"
 #include "array_element.h"
 #include "types/BSScript__Internal__ReadableTypeTable.h"
+#include "types/BSScript__Stack.h"
+#include "types/BSScript__Internal__WritableTypeTable.h"
+#include "tls_block.h"
 #include "types/BSScript__Internal__WritableStringTable.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
 #include <intrin.h>
@@ -100,19 +103,9 @@ struct Struct_14148e2d0_self {
 };
 static_assert(sizeof(Struct_14148e2d0_self) == 0x38, "Struct_14148e2d0_self layout");
 }
-// Opaque_14148e2d0_other: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14148e2d0_other;
 extern "C" void BSScript_Internal_WritableStringTable_AddToStringTableCI(void* a, void* b);  // 1414ab2b0
 extern "C" long long BSScript_Internal_WritableTypeTable_AddToTypeTable(void* a, void* b, BSScript__IVMSaveLoadInterface* c);  // 1414ac720
 extern "C" long long BSScript_Variable_PreSave(void* a, void* b);  // 141490ac0
-namespace {
-// Struct_14148e360_r15_val: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14148e360_r15_val {
-    unsigned char _pad_0[0x80];
-    unsigned int stackID;  // 80  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14148e360_r15_val) == 0x84, "Struct_14148e360_r15_val layout");
-}
 namespace {
 struct Stream;
 }
@@ -228,14 +221,6 @@ struct StreamReader {
 };
 }
 namespace {
-// Struct_14148f420_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14148f420_unk00 {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14148f420_unk00) == 0x2A0C, "Struct_14148f420_unk00 layout");
-}
-namespace {
 // Struct_14148f420_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148f420_self {
     unsigned char _pad_0[0x30];
@@ -246,7 +231,7 @@ static_assert(sizeof(Struct_14148f420_self) == 0x38, "Struct_14148f420_self layo
 namespace {
 // Struct_14148f420_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148f420_tlsSlot {
-    Struct_14148f420_unk00* tlsBlock;  // 00  src: GUESS (medium)
+    ModuleTlsBlock* tlsBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148f420_tlsSlot) == 0x8, "Struct_14148f420_tlsSlot layout");
 }
@@ -572,7 +557,7 @@ long long BSScript__Object::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadIn
     Struct_14148e2d0_self* self = (Struct_14148e2d0_self*)owner;
     BSScript__Internal__WritableStringTable* child = (BSScript__Internal__WritableStringTable*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)akSaveLoadInterface)->GetWritableStringTable2)(akSaveLoadInterface);  // src: GUESS (low)
     BSScript_Internal_WritableStringTable_AddToStringTableCI(child, &self->currentState);
-    Opaque_14148e2d0_other* other = (Opaque_14148e2d0_other*)akSaveLoadInterface->GetWritableTypeTable2();  // src: GUESS (low)
+    BSScript__Internal__WritableTypeTable* other = (BSScript__Internal__WritableTypeTable*)akSaveLoadInterface->GetWritableTypeTable2();  // src: GUESS (low)
     long long status = BSScript_Internal_WritableTypeTable_AddToTypeTable(other, &self->type, akSaveLoadInterface);  // src: GUESS (low)
     // Bit 0 of the owner's flag byte gates the record loop.
     if (owner->constructed & 1) {
@@ -637,7 +622,7 @@ fail1:
 
 after_basic:
     if (r15_val) {
-        if (ok && !BSStream_WriteUInt32((char*)storage, ((Struct_14148e360_r15_val*)r15_val)->stackID)) {
+        if (ok && !BSStream_WriteUInt32((char*)storage, ((BSScript__Stack*)r15_val)->stackID)) {
             ok = true;
             goto check_bit0;
         }

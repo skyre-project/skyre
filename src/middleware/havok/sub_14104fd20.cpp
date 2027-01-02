@@ -43,15 +43,6 @@ static_assert(sizeof(Struct_14104fd20_node) == 0x20, "Struct_14104fd20_node layo
 }
 
 namespace {
-// Struct_14104fd20_rb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14104fd20_rb {
-    unsigned char _pad_0[0x160];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14104fd20_rb) == 0x161, "Struct_14104fd20_rb layout");
-}
-
-namespace {
 // Struct_14104fd20_motion: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14104fd20_motion {
     unsigned char _pad_0[0x10];
@@ -202,10 +193,10 @@ extern "C" void sub_14104fd20(bhkSerializable* serialObj /* src: GUESS (medium) 
                 if (coll->ownerType == 1 &&
                     (node = (Struct_14104fd20_node*)((char*)coll + coll->ownerOffset)) != nullptr &&
                     (motion = (Struct_14104fd20_motion*)node->rigidBodyWrapper) != nullptr) {
-                    Struct_14104fd20_rb* rb = (Struct_14104fd20_rb*)motion->body;
+                    hkpEntity* rb = (hkpEntity*)motion->body;
                     int val;
                     if (rb) {
-                        val = rb->motionType;
+                        val = rb->motion.type;
                     } else {
                         val = 5;
                     }

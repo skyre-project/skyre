@@ -67,15 +67,6 @@ static_assert(sizeof(Struct_140453f60_dst) == 0x18, "Struct_140453f60_dst layout
 }
 
 namespace {
-// Struct_1404539e0_ref0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404539e0_ref0 {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404539e0_ref0) == 0x28, "Struct_1404539e0_ref0 layout");
-}
-
-namespace {
 // Struct_140453f60_recordData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140453f60_recordData {
     unsigned char _pad_0[0x10];
@@ -200,11 +191,11 @@ __int64 BGSPackageDataRef::AllocateLocation(Struct_1404539e0* refs /* src: GUESS
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
     TlsTagGuard guard((char*)tls);
 
-    Struct_1404539e0_ref0* ref0 = (Struct_1404539e0_ref0*)refs->unk00;  // src: GUESS (medium)
+    TESObjectREFR* ref0 = (TESObjectREFR*)refs->unk00;  // src: GUESS (medium)
     Opaque_1404539e0_inRef* inRef = (Opaque_1404539e0_inRef*)ref0;  // src: GUESS (low)
     if (ref0) {
         // Hold a reference on refs[0] across the lookup.
-        _InterlockedIncrement((volatile long*)&((TESObjectREFR*)ref0)->_refCount);
+        _InterlockedIncrement((volatile long*)&ref0->_refCount);
         inRef = (Opaque_1404539e0_inRef*)refs->unk00;
     }
     Opaque_1404539e0_refCtx* refCtx = (Opaque_1404539e0_refCtx*)refs->unk10;  // src: GUESS (low)
@@ -237,8 +228,8 @@ __int64 BGSPackageDataRef::AllocateLocation(Struct_1404539e0* refs /* src: GUESS
             ((BSHandleRefObject*)o)->DeleteThis();
     }
     if (ref0) {
-        char* o = (char*)&ref0->handleRefObject;
-        if ((_InterlockedDecrement((volatile long*)&((TESObjectREFR*)ref0)->_refCount) & 0x3ff) == 0)
+        char* o = (char*)&static_cast<BSHandleRefObject&>(*ref0);
+        if ((_InterlockedDecrement((volatile long*)&ref0->_refCount) & 0x3ff) == 0)
             ((BSHandleRefObject*)o)->DeleteThis();
     }
     return result;

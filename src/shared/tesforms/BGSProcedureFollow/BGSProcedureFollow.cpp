@@ -55,15 +55,6 @@ static_assert(sizeof(Struct_14046ef90_unk08) == 0xC, "Struct_14046ef90_unk08 lay
 }
 
 namespace {
-// Struct_14046ead0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14046ead0_p {
-    unsigned char _pad_0[0x28];
-    unsigned int handleRefCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14046ead0_p) == 0x2C, "Struct_14046ead0_p layout");
-}
-
-namespace {
 // Struct_14046ef90_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14046ef90_entry {
     unsigned char _pad_0[0x8];
@@ -304,7 +295,7 @@ void BGSProcedureFollow::InitExecState(void*** req /* src: GUESS (low) */) {
                 ref.reset(obj);
                 unsigned int entryFlags = entry->flags;  // src: GUESS (medium) cached slot flags
                 if (_bittest((const long*)&entryFlags, 26) && (entryFlags & 0x3F00000) == seq &&
-                    (((Struct_14046ead0_p*)ref.p)->handleRefCount >> 11) == idx) {
+                    (((Actor*)ref.p)->_refCount >> 11) == idx) {
                     goto found;
                 }
                 ref.clear();

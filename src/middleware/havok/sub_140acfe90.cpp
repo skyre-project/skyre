@@ -4,6 +4,7 @@
 // dispatch sub_140ad01b0(self, ctx, entry, ruleIndex). ctx[1] is set to a per-entry owner while the
 // predicate runs and cleared afterwards.
 #include "types/Struct_140acfc70.h"
+#include "types/hkbStateMachine.h"
 #include "types/hkbBehaviorGraph.h"
 
 namespace {
@@ -48,15 +49,6 @@ static_assert(sizeof(Struct_140acfe90_unk00) == 0x48, "Struct_140acfe90_unk00 la
 }
 
 namespace {
-// Struct_140acfe90_unk00_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140acfe90_unk00_2 {
-    unsigned char _pad_0[0xA0];
-    void* wildcardTransitions;  // A0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140acfe90_unk00_2) == 0xA8, "Struct_140acfe90_unk00_2 layout");
-}
-
-namespace {
 // Struct_140acfe90_ent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acfe90_ent {
     long long stateMachine;                    // 00  src: GUESS (medium)
@@ -91,7 +83,7 @@ extern "C" void sub_140acfe90(hkbBehaviorGraph* self, Struct_140acfc70* ctx, int
                     (ent->stateMachine != (long long)self && (int)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(self->activeNodeTemplateToIndexMap.unk00, ent->stateMachine, -1) == -1)) {
                     short idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((void*)ent->eventTransitionMap, *idp, -1);
                     if (-1 < idx) {
-                        long long* p = (long long*)((Struct_140acfe90_unk00_2*)ent->stateMachine)->wildcardTransitions;
+                        long long* p = (long long*)((hkbStateMachine*)ent->stateMachine)->wildcardTransitions;
                         if (p != 0) p = p + 2;
                         long long base = *p;
                         long long v;

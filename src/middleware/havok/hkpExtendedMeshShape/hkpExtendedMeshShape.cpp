@@ -1,6 +1,7 @@
 // hkpExtendedMeshShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpExtendedMeshShape.h
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpExtendedMeshShape__TrianglesSubpart.h"
 #include "types/hkpExtendedMeshShape.h"
 #include <windows.h>
 #include <intrin.h>
@@ -8,27 +9,11 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140c57830_v9: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c57830_v9 {
-    unsigned char _pad_0[0x4C];
-    int triangleOffset;  // 4C  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_hkpExtendedMeshShape_trianglesSubparts_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_hkpExtendedMeshShape_trianglesSubparts_data_el {
     unsigned char _pad_0[0x4C];
     int unk4C;                          // 4C
     unsigned char _pad_50[0x50];        // 50
-};
-}
-
-namespace {
-// Struct_140c57980_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c57980_base {
-    unsigned char _pad_0[0x4C];
-    int triangleOffset;  // 4C  src: GUESS (medium)
 };
 }
 
@@ -117,7 +102,7 @@ void hkpExtendedMeshShape::setWeldingInfo(int a2, short weldInfo /* src: GUESS (
             long long data = (long long)this->trianglesSubparts.data;
             long long subpartByte = 0;
             do {
-                ((Struct_140c57830_v9*)((char*)subpartByte + data))->triangleOffset = size;
+                ((hkpExtendedMeshShape__TrianglesSubpart*)((char*)subpartByte + data))->triangleOffset = size;
                 subpartByte += 0xA0;
                 data = (long long)this->trianglesSubparts.data;
                 ++index;
@@ -165,7 +150,7 @@ void hkpExtendedMeshShape::initWeldingInfo(int newType /* src: GUESS (medium) */
             int64_t off = 0;
             do {
                 char* base = (char*)this->trianglesSubparts.data;
-                ((Struct_140c57980_base*)((char*)base + off))->triangleOffset = total;
+                ((hkpExtendedMeshShape__TrianglesSubpart*)((char*)base + off))->triangleOffset = total;
                 off += 0xA0;
                 base = (char*)this->trianglesSubparts.data;
                 ++i;

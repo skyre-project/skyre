@@ -32,16 +32,6 @@ static_assert(sizeof(Struct_1403e2cf0_unk20) == 0x10, "Struct_1403e2cf0_unk20 la
 // Opaque_1403e2be0_b: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403e2be0_b;
 
-namespace {
-// Struct_1403e2be0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403e2be0_obj {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1403e2be0_obj) == 0x18, "Struct_1403e2be0_obj layout");
-}
-
 extern "C" unsigned DAT_14219e55c;
 struct BaseExtraList;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
@@ -61,11 +51,11 @@ unsigned* TESQuestTarget::GetTargetRef(unsigned* out /* src: GUESS (medium) */, 
         *out = *srcId;
     }
     if (flag) {
-        Struct_1403e2be0_obj* resolved = 0;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer(out, (TESObjectREFR**)&resolved);
+        TESObjectREFR* resolved = 0;  // src: GUESS (medium)
+        BSPointerHandleManagerInterface_GetSmartPointer(out, &resolved);
         RefGuard g;  // scope guard releasing the resolved ref on exit (src: GUESS (low))
         g.p = resolved;
-        TESObjectREFR* obj = (TESObjectREFR*)resolved;  // src: GUESS (medium)
+        TESObjectREFR* obj = resolved;  // src: GUESS (medium)
         if (obj && Bit_(obj->formFlags, 5)) {
             unsigned containerId;  // src: GUESS (low)
             ExtraDataList_GetContainerReferenceHandle((BaseExtraList*)&obj->extraList, &containerId);

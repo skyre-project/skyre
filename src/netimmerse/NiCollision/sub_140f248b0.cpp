@@ -17,15 +17,6 @@ static_assert(sizeof(Struct_140f248b0_objA) == 0x48, "Struct_140f248b0_objA layo
 }
 
 namespace {
-// Struct_140f248b0_shapeB: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f248b0_shapeB {
-    unsigned char _pad_0[0x24];
-    unsigned char worldVelocity[0x4];  // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f248b0_shapeB) == 0x28, "Struct_140f248b0_shapeB layout");
-}
-
-namespace {
 // Struct_140f248b0_shapeA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f248b0_shapeA {
     unsigned char _pad_0[0x38];
@@ -62,7 +53,7 @@ extern "C" char sub_140f248b0(
 
     __int64 boundB = shapeB->unk38;  // src: GUESS (low)
     __int64 velA = (__int64)&shapeA->worldVelocity.x;  // src: GUESS (low)
-    __int64 velB = (__int64)((Struct_140f248b0_shapeB*)shapeB)->worldVelocity;  // src: GUESS (low)
+    __int64 velB = (__int64)&((NiCollisionData*)shapeB)->worldVelocity;  // src: GUESS (low)
 
     if (shapeA->modelABV) {
         if (boundB) {

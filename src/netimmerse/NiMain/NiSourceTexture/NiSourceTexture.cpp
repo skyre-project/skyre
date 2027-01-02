@@ -103,7 +103,7 @@ __int64 NiSourceTexture::Destruct() {
     SKD_FN(140ef3cc0);
     *(char**)this = NiSourceTexture_vftable;
     if (this->rendererTexture) {
-        (*(const RendererVtbl* const*)IRendererResourceManager_pInstance)->ReleaseTexture(IRendererResourceManager_pInstance, this->rendererTexture);
+        (*(const RendererVtbl* const*)IRendererResourceManager_pInstance)->ReleaseTexture(IRendererResourceManager_pInstance, (void *)this->rendererTexture);
         this->rendererTexture = nullptr;
     }
     if (this->resourceStream)

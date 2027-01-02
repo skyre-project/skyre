@@ -1,31 +1,13 @@
 // name: hkDataWorldDict::copyClassFromWorld  // src: HAVOK_SDK (vtable slot 0x16 of hkDataWorldDict, declared by hkDataWorld: hkDataClassImpl* copyClassFromWorld(const char* name, hkDataWorld* worldFrom))
 // sub_140c5c1d0: clones/copies an object and its 0x30-byte child entries between containers
 #include "types/hkDataWorld.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/hkDataClassImpl.h"
 #include "types/hkDataWorldDict.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140c5c1d0_DAT_1420bce00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c5c1d0_DAT_1420bce00 {
-    unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140c5c1d0_DAT_1420bce00) == 0x28, "Struct_140c5c1d0_DAT_1420bce00 layout");
-}
-
-namespace {
-// Struct_140c5c1d0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c5c1d0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140c5c1d0_DAT_1420bce08) == 0x28, "Struct_140c5c1d0_DAT_1420bce08 layout");
-}
 
 namespace {
 struct ArrData {
@@ -107,7 +89,7 @@ extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140c5c1d0(hkDataWorldDict* se
         int allocCount;
         if (count) {
             int bytes = count * 0x30;
-            mem = (*(Item30 * (**)(void*, int*))((Struct_140c5c1d0_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->unk18)(&hkContainerTempAllocator_s_alloc, &bytes);
+            mem = (*(Item30 * (**)(void*, int*))&((hkMemoryAllocator_vtbl*)hkContainerTempAllocator_s_alloc)->bufAlloc)(&hkContainerTempAllocator_s_alloc, &bytes);
             allocCount = bytes / 0x30;
         } else {
             mem = nullptr;
@@ -169,7 +151,7 @@ extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140c5c1d0(hkDataWorldDict* se
         hkDataClass_dtor(&classHandle);
         memberInfos.size = 0;
         if ((int)memberInfos.cap >= 0) {
-            (*(void (**)(void*, void*, unsigned int))((Struct_140c5c1d0_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->unk20)(
+            (*(void (**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerTempAllocator_s_alloc)->bufFree)(
                 &hkContainerTempAllocator_s_alloc, memberInfos.data, (memberInfos.cap & 0x3FFFFFFFu) * 0x30u);
         }
         memberInfos.data = nullptr;
@@ -180,7 +162,7 @@ cleanup:
     hkDataClass_dtor(&parentHandle);
     v29.size = 0;
     if ((int)v29.cap >= 0) {
-        (*(void (**)(void*, void*, unsigned int))((Struct_140c5c1d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void (**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, v29.data, (v29.cap & 0x3FFFFFFFu) * 0x20u);
     }
     v29.data = nullptr;

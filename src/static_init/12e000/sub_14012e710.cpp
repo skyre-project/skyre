@@ -1,17 +1,8 @@
 // name: InsertCommaAt  // src: GUESS (confidence: medium) (MSVC std::string layout size at +0x10, capacity at +0x18; inserts ',' at pos, growing buffer if full)
 // sub_14012e710 (SkyrimSE.exe 1.7.104.0): string append-separator helper (structure from Ghidra)
 #include <stddef.h>
+#include "msvc_std.h"
 
-namespace {
-// Struct_14012e710_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14012e710_s {
-    void* chars;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned char length[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char capacity[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14012e710_s) == 0x20, "Struct_14012e710_s layout");
-}
 extern "C" {
 void* memcpy(void* d, const void* s, size_t n);
 void* memmove(void* d, const void* s, size_t n);
@@ -39,8 +30,8 @@ static inline void msvc_free_block(char* p, size_t n) {
 
 extern "C" void ThrowStringLengthError(void);  // 14010f150
 extern "C" void std_String_base_Xran(void);  // 140114ab0
-extern "C" char* sub_14012e710(Struct_14012e710_s* s, size_t pos) {
-    size_t sz = *(size_t*)&s->length;
+extern "C" char* sub_14012e710(msvc::String* s, size_t pos) {
+    size_t sz = *(size_t*)&s->size;
     if (sz < pos) std_String_base_Xran();
     size_t cap = *(size_t*)&s->capacity;
     if (cap == sz) {
@@ -48,15 +39,15 @@ extern "C" char* sub_14012e710(Struct_14012e710_s* s, size_t pos) {
         size_t ncap = (cap + 1) | 0xf;
         if (ncap >= 0x7fffffffffffffffULL) ncap = 0x7fffffffffffffffULL;
         char* d = (char*)MemoryManager_AllocAligned_0ec50(ncap + 1);
-        *(size_t*)&s->length = sz + 1;
+        *(size_t*)&s->size = sz + 1;
         *(size_t*)&s->capacity = ncap;
-        memcpy(d, s->chars, pos);
+        memcpy(d, s->heapChars, pos);
         d[pos] = ',';
-        memcpy(d + pos + 1, (char*)s->chars + pos, sz - pos + 1);
-        s->chars = d;
+        memcpy(d + pos + 1, (char*)s->heapChars + pos, sz - pos + 1);
+        s->heapChars = d;
     } else {
-        *(size_t*)&s->length = sz + 1;
-        char* p = (char*)s->chars;
+        *(size_t*)&s->size = sz + 1;
+        char* p = (char*)s->heapChars;
         memmove(p + pos + 1, p + pos, sz - pos + 1);
         p[pos] = ',';
     }

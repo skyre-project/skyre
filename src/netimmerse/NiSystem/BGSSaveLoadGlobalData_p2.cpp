@@ -2,17 +2,10 @@
 // Layout: types/BGSSaveLoadGlobalData.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSSaveLoadGlobalData.cpp.
 #include "types/BGSSaveLoadGlobalData.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include "types/BGSSaveGameBuffer.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_14061e300_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14061e300_node {
-    void* modifier;                        // 00  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14061e300_node) == 0x10, "Struct_14061e300_node layout");
-}
 namespace {
 // Struct_14061e300_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14061e300_record {
@@ -37,11 +30,11 @@ void BGSSaveLoadGlobalData::SaveEffects(BGSSaveGameBuffer* buf /* src: GUESS (me
     SKD_FN(14061e300);
     unsigned count = 0;  // src: GUESS (medium) number of emitted entries
     unsigned patchOffset = buf->StartVariableSizedValue();  // src: GUESS (low) position reserved for the count
-    Struct_14061e300_node* node = (Struct_14061e300_node*)(g_tes + 0x108);  // src: GUESS (medium) head of the entry list
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)(g_tes + 0x108);  // src: GUESS (medium) head of the entry list
     if (node) {
         do {
-            char* entry = (char*)node->modifier;  // src: GUESS (medium)
-            if (node->modifier) {
+            char* entry = (char*)node->item;  // src: GUESS (medium)
+            if (node->item) {
                 // Entries with bit 0 of byte 0x24 set are skipped.
                 if ((entry[0x24] & 1) == 0) {
                     Struct_14061e300_record* record = (Struct_14061e300_record*)(*(char* (**)(char*))(*(char**)entry + 0x138))(entry);  // src: GUESS (medium)
@@ -57,7 +50,7 @@ void BGSSaveLoadGlobalData::SaveEffects(BGSSaveGameBuffer* buf /* src: GUESS (me
                     }
                 }
             }
-            node = (Struct_14061e300_node*)node->next;
+            node = node->next;
         } while (node);
     }
     // Patch the reserved count slot now that the number of entries is known.

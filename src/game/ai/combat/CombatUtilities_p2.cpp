@@ -2,6 +2,7 @@
 // Layout: types/CombatUtilities.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatUtilities.cpp.
 #include "types/CombatUtilities.h"
+#include "types/NiPoint3.h"
 #include "types/ActorState.h"
 #include "types/hkpMotion.h"
 #include "types/IMovementQueryPathFollowing.h"
@@ -81,37 +82,6 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140866600_actorBuf: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140866600_actorBuf {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140866600_actorBuf_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140866600_actorBuf_b {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140866600_actorBuf_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140866600_actorBuf_c {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140866600_actorBuf_d: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140866600_actorBuf_d {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
-};
-}
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
@@ -192,10 +162,10 @@ float CombatUtilities::GetDistanceBetweenFacingActors(TESObjectREFR* self, Actor
                 float posBz = charB->data.location.z;  // src: GUESS (low)
                 if (bothFlagged || (useHorizontal && fAICombatSlopeDifference <= fabsf(posAz - posBz))) {
                     char actorBuf[160];  // src: GUESS (medium) scratch buffer for bound queries
-                    float xhi = posAz + ((Struct_140866600_actorBuf*)(charA->GetBoundMax(actorBuf)))->z;  // src: GUESS (low)
-                    float xlo = posAz + ((Struct_140866600_actorBuf_b*)(charA->GetBoundMin((float*)actorBuf)))->z;  // src: GUESS (low)
-                    float yhi = posBz + ((Struct_140866600_actorBuf_c*)(((TESObjectREFR*)charB)->GetBoundMax(actorBuf)))->z;  // src: GUESS (low)
-                    float ylo = posBz + ((Struct_140866600_actorBuf_d*)(((TESObjectREFR*)charB)->GetBoundMin((float*)actorBuf)))->z;  // src: GUESS (low)
+                    float xhi = posAz + ((NiPoint3*)(charA->GetBoundMax(actorBuf)))->z;  // src: GUESS (low)
+                    float xlo = posAz + ((NiPoint3*)(charA->GetBoundMin((float*)actorBuf)))->z;  // src: GUESS (low)
+                    float yhi = posBz + ((NiPoint3*)(((TESObjectREFR*)charB)->GetBoundMax(actorBuf)))->z;  // src: GUESS (low)
+                    float ylo = posBz + ((NiPoint3*)(((TESObjectREFR*)charB)->GetBoundMin((float*)actorBuf)))->z;  // src: GUESS (low)
                     if ((xhi <= yhi && ylo <= xhi) || (xlo <= yhi && ylo <= xlo)) {  // z-range overlap
                         float dx = posAx - posBx;  // src: GUESS (medium)
                         float dy = posAy - posBy;  // src: GUESS (medium)

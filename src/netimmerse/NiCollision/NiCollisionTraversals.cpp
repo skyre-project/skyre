@@ -2,6 +2,7 @@
 // Layout: types/NiCollisionTraversals.h
 #include <math.h>
 #include "types/NiCollisionTraversals.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/NiAVObject.h"
 #include "types/IRendererResourceManager.h"
@@ -31,67 +32,17 @@
 #include "types/NiCollisionContactRecord.h"
 #include "types/NiCollisionData.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_140f20440_pkObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f20440_pkObj {
-    unsigned char _pad_0[0x40];
-    void* collisionObject;  // 40  src: GUESS (low) (field of NiAVObject)
-    unsigned char _pad_48[0xD0];
-    char* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140f20440_pkObj) == 0x128, "Struct_140f20440_pkObj layout");
-}
 // Opaque_140f20440_child: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f20440_child;
 extern "C" void NiCollisionData_UpdateWorldVertices();  // 140f23910
-extern "C" void NiCollisionTraversals_UpdateWorldVertices(Struct_140f20440_pkObj* self /* src: GUESS (medium) */);
+extern "C" void NiCollisionTraversals_UpdateWorldVertices(NiNode* self /* src: GUESS (medium) */);
 struct NiCollisionData;
-namespace {
-// Struct_140f204c0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f204c0_node {
-    unsigned char _pad_0[0x118];
-    char* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140f204c0_node) == 0x128, "Struct_140f204c0_node layout");
-}
-// Opaque_140f204c0_child: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f204c0_child;
 extern "C" void NiCollisionTraversals_DestroyWorldVertices(NiAVObject* node /* src: GUESS (high) */);  // 140f204c0
 extern "C" void NiCollisionData_DestroyWorldVertices(NiCollisionData* obj /* src: GUESS (medium) */);  // 140f23920
-namespace {
-// Struct_140f20630_pkObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f20630_pkObj {
-    unsigned char _pad_0[0x40];
-    void* collisionObject;  // 40  src: GUESS (low) (field of NiAVObject)
-    unsigned char _pad_48[0xD0];
-    char* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140f20630_pkObj) == 0x128, "Struct_140f20630_pkObj layout");
-}
 // Opaque_140f20630_child: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f20630_child;
 extern "C" void NiCollisionData_UpdateWorldNormals();  // 140f239a0
-extern "C" void NiCollisionTraversals_UpdateWorldNormals(Struct_140f20630_pkObj* self /* src: GUESS (high) */);
-namespace {
-// Struct_140f206b0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f206b0_self_2 {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140f206b0_self_2) == 0x128, "Struct_140f206b0_self_2 layout");
-}
+extern "C" void NiCollisionTraversals_UpdateWorldNormals(NiNode* self /* src: GUESS (high) */);
 namespace {
 // Struct_140f206b0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f206b0_unk00 {
@@ -127,20 +78,6 @@ static_assert(sizeof(Struct_140f20730_unk00) == 0x20, "Struct_140f20730_unk00 la
 }
 // Opaque_140f20730_virtualResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f20730_virtualResult;
-namespace {
-// Struct_140f20730_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f20730_self {
-    Struct_140f20730_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x38];
-    void* collisionObject;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0xD0];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140f20730_self) == 0x128, "Struct_140f20730_self layout");
-}
 extern "C" void NiCollisionTraversals_UpdateWorldData(void* node /* src: GUESS (medium) */);  // 140f20730
 struct NiPick;
 namespace {
@@ -287,14 +224,6 @@ struct Ctx {
 }
 struct BSGeometry;
 namespace {
-// Struct_140f21d50_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f21d50_h {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f21d50_h) == 0x10, "Struct_140f21d50_h layout");
-}
-namespace {
 // Struct_140f21d50_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f21d50_obj {
     unsigned char _pad_0[0x12C];
@@ -408,17 +337,17 @@ static_assert(sizeof(Struct_140f22d50_owner) == 0x130, "Struct_140f22d50_owner l
 // static
 void NiCollisionTraversals::UpdateWorldVertices(void* pkObj__p) {
     SKD_FN(140f20440);
-    Struct_140f20440_pkObj* pkObj /* name src: FO4_PDB */ = (Struct_140f20440_pkObj*)pkObj__p;
+    NiNode* pkObj /* name src: FO4_PDB */ = (NiNode*)pkObj__p;
     if (pkObj) {
         // Non-null field at 0x40 triggers a side call before the children are visited.
         if (pkObj->collisionObject)
             NiCollisionData_UpdateWorldVertices();
         // Virtual gate at vtable slot 0x18 decides whether to walk the children.
         if ((long long)((NiAVObject*)pkObj)->AsNode()) {
-            for (unsigned int i = 0; (unsigned short)i < pkObj->childCount; i = i + 1) {  // src: GUESS (high)
-                Opaque_140f20440_child* child = (Opaque_140f20440_child*)((void**)pkObj->children)[i];  // src: GUESS (medium)
+            for (unsigned int i = 0; (unsigned short)i < pkObj->children.freeIdx; i = i + 1) {  // src: GUESS (high)
+                Opaque_140f20440_child* child = (Opaque_140f20440_child*)((void**)pkObj->children.data)[i];  // src: GUESS (medium)
                 if (child)
-                    NiCollisionTraversals_UpdateWorldVertices((Struct_140f20440_pkObj*)child);
+                    NiCollisionTraversals_UpdateWorldVertices((NiNode*)child);
             }
         }
     }
@@ -433,10 +362,10 @@ void NiCollisionTraversals::DestroyWorldVertices(NiAVObject* node /* src: FO4_PD
         if (node->collisionObject)
             NiCollisionData_DestroyWorldVertices((NiCollisionData*)node->collisionObject);
         if (node->AsNode()) {
-            for (unsigned i = 0; i < ((Struct_140f204c0_node*)node)->childCount; i++) {  // src: GUESS (high)
-                Opaque_140f204c0_child* child = (Opaque_140f204c0_child*)*(void**)(((Struct_140f204c0_node*)node)->children + 8 * i);  // src: GUESS (high)
+            for (unsigned i = 0; i < ((NiNode*)node)->children.freeIdx; i++) {  // src: GUESS (high)
+                NiAVObject* child = (NiAVObject*)*(void**)((char *)((NiNode*)node)->children.data + 8 * i);  // src: GUESS (high)
                 if (child)
-                    NiCollisionTraversals_DestroyWorldVertices((NiAVObject*)child);
+                    NiCollisionTraversals_DestroyWorldVertices(child);
             }
         }
     }
@@ -446,7 +375,7 @@ void NiCollisionTraversals::DestroyWorldVertices(NiAVObject* node /* src: FO4_PD
 // static
 void NiCollisionTraversals::UpdateWorldNormals(void* pkObj__p) {
     SKD_FN(140f20630);
-    Struct_140f20630_pkObj* pkObj /* name src: FO4_PDB */ = (Struct_140f20630_pkObj*)pkObj__p;
+    NiNode* pkObj /* name src: FO4_PDB */ = (NiNode*)pkObj__p;
     if (!pkObj)
         return;
     if (pkObj->collisionObject)
@@ -454,11 +383,11 @@ void NiCollisionTraversals::UpdateWorldNormals(void* pkObj__p) {
     // virtual check at vtable slot 3 gates the child walk
     if ((long long)((NiAVObject*)pkObj)->AsNode()) {
         unsigned i = 0;  // src: GUESS (medium)
-        while (i < pkObj->childCount) {
-            Opaque_140f20630_child* child = (Opaque_140f20630_child*)*(char**)(pkObj->children + 8 * (long long)i);  // src: GUESS (medium)
+        while (i < pkObj->children.freeIdx) {
+            Opaque_140f20630_child* child = (Opaque_140f20630_child*)*(char**)((char *)pkObj->children.data + 8 * (long long)i);  // src: GUESS (medium)
             if (child)
-                NiCollisionTraversals_UpdateWorldNormals((Struct_140f20630_pkObj*)child);
-            i = (unsigned)(pkObj->childCount) > i ? i + 1 : i + 1;
+                NiCollisionTraversals_UpdateWorldNormals((NiNode*)child);
+            i = (unsigned)(pkObj->children.freeIdx) > i ? i + 1 : i + 1;
         }
     }
 }
@@ -474,9 +403,9 @@ void NiCollisionTraversals::DestroyWorldNormals(NiAVObject* pkObj /* src: FO4_PD
         NiCollisionData_DestroyWorldNormals((NiCollisionData*)self->collisionObject);
     // vfunc slot 0x18 gates whether the child array is walked
     if (((void* (*)(void*))(*(const NiAVObject_vtbl**)self)->AsNode)(self)) {  // class: GUESS (confidence: medium) (read, not recorded)
-        for (unsigned i = 0; i < (((Struct_140f206b0_self_2*)self)->childCount); i = i + 1) {  // src: GUESS (low)
-            if (*(void**)((char*)(((Struct_140f206b0_self_2*)self)->children) + 8 * i))
-                NiCollisionTraversals_DestroyWorldNormals((NiAVObject*)(*(void**)((char*)(((Struct_140f206b0_self_2*)self)->children) + 8 * i)));
+        for (unsigned i = 0; i < (((NiNode*)self)->children.freeIdx); i = i + 1) {  // src: GUESS (low)
+            if (*(void**)((char*)(((NiNode*)self)->children.data) + 8 * i))
+                NiCollisionTraversals_DestroyWorldNormals((NiAVObject*)(*(void**)((char*)(((NiNode*)self)->children.data) + 8 * i)));
         }
     }
 }
@@ -490,7 +419,7 @@ void NiCollisionTraversals::UpdateWorldData(void* node /* src: GUESS (medium) */
         float f;
         int i;
     };
-    Struct_140f20730_self* self = (Struct_140f20730_self*)node;  // src: GUESS (high) alias of the node parameter
+    NiNode* self = (NiNode*)node;  // src: GUESS (high) alias of the node parameter
     if (!self) return;
     char* obj = (char*)self->collisionObject;  // src: GUESS (medium) child object at +0x40
     unsigned int childIndex = 0;  // src: GUESS (high) loop counter over child array
@@ -500,14 +429,14 @@ void NiCollisionTraversals::UpdateWorldData(void* node /* src: GUESS (medium) */
         out.f = 0.0f;
         (*(void (**)(void*, Out*))(*(char**)obj + 0x130))(obj, &out);
     }
-    Opaque_140f20730_virtualResult* virtualResult = (Opaque_140f20730_virtualResult*)(*(void* (**)(void*))((char*)(self->vtbl)->unk18))(self);  // src: GUESS (low) virtual check result
-    if (virtualResult && self->childCount) {
+    Opaque_140f20730_virtualResult* virtualResult = (Opaque_140f20730_virtualResult*)(*(void* (**)(void*))((char*)((*(Struct_140f20730_unk00 **)self))->unk18))(self);  // src: GUESS (low) virtual check result
+    if (virtualResult && self->children.freeIdx) {
         do {
-            void* child = *(void**)((char*)self->children + 8 * childIndex);  // src: GUESS (medium) array element
+            void* child = *(void**)((char*)self->children.data + 8 * childIndex);  // src: GUESS (medium) array element
             if (child)
                 NiCollisionTraversals_UpdateWorldData(child);
             childIndex = (unsigned int)(childIndex + 1);
-        } while (childIndex < self->childCount);
+        } while (childIndex < self->children.freeIdx);
     }
 }
 
@@ -897,9 +826,9 @@ char NiCollisionTraversals::FindIntersectionsNode(float* origin /* src: GUESS (h
             char** end = it + n;
             if (it != end) {
                 for (; it != end; ++it) {
-                    Struct_140f21d50_h* h = (Struct_140f21d50_h*)*it;
+                    CountedObject* h = (CountedObject*)*it;
                     if ((*(Accepts*)(*(char**)h + 8))(h, object)) {
-                        h = (Struct_140f21d50_h*)*it;
+                        h = (CountedObject*)*it;
                         if (h) {
                             found = (char*)h;
                             _InterlockedIncrement((volatile long*)&h->refCount);

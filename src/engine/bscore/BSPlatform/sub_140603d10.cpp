@@ -1,13 +1,12 @@
 // name: BuildRecordPairString  // src: GUESS (confidence: low) (copies two Rec temporaries from src and src+0x28, combines them via sub_140647570 into a string stor)
 // sub_140603d10: builds two temporaries from a1, calls sub_140647570 with off_1420B4CE8, stores to a2, then releases v9.
 
-// Opaque_140603d10_copyFirst: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140603d10_copyFirst;
 struct Rec;
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 #include "types/_nested.h"
+#include "types/BSPlatform__ContentId.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -29,7 +28,7 @@ extern "C" void* sub_140603d10(Struct_140603d10_srcPair* srcPair /* src: GUESS (
     char recFirst[72];  // src: GUESS (medium)
     void* volatile guard = recSecond;  // src: GUESS (low)
     void* copySecond = Rec_ctor_e7ac0(recSecond, &srcPair->version);  // src: GUESS (low)
-    Opaque_140603d10_copyFirst* copyFirst = (Opaque_140603d10_copyFirst*)BSPlatform_ContentId_ContentId_Copy(recFirst, srcPair);  // src: GUESS (low)
+    BSPlatform__ContentId* copyFirst = (BSPlatform__ContentId*)BSPlatform_ContentId_ContentId_Copy(recFirst, srcPair);  // src: GUESS (low)
     BuildManifestPath(copyFirst, copySecond, (const char*)g_pszCreations, &pairText);  // src: GUESS (low)
     BSString_Set_0d710(outStr, (const char*)pairText, 0u);
     return ((void* (*)(void*))BSFixedString_Release)(&pairText);

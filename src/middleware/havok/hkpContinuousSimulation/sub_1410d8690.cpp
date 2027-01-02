@@ -3,6 +3,7 @@
 // ones whose body pair is not yet processed, test them (sub_1410d8a10), mark and collect them in a8,
 // and partition them to the front of a3. Scratch (lifo) saves/restores 2 x 16 bytes per body of a7.
 #include "types/hkMemoryRouter.h"
+#include "types/hkpEntity.h"
 #include "types/Struct_140b89660.h"
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
@@ -71,33 +72,12 @@ static_assert(sizeof(Struct_1410d8690_unk00) == 0xC, "Struct_1410d8690_unk00 lay
 }
 
 namespace {
-struct Struct_1410d8690_first;
-}
-namespace {
 // Struct_1410d8690_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d8690_p {
     unsigned char _pad_0[0x8];
-    Struct_1410d8690_first* firstEntity;  // 08  src: GUESS (medium)
+    hkpEntity* firstEntity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d8690_p) == 0x10, "Struct_1410d8690_p layout");
-}
-
-namespace {
-// Struct_1410d8690_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d8690_first {
-    unsigned char _pad_0[0xFC];
-    unsigned short storageIndex;  // FC  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d8690_first) == 0xFE, "Struct_1410d8690_first layout");
-}
-
-namespace {
-// Struct_1410d8690_v41: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d8690_v41 {
-    unsigned char _pad_0[0xFC];
-    unsigned short storageIndex;  // FC  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d8690_v41) == 0xFE, "Struct_1410d8690_v41 layout");
 }
 
 namespace {
@@ -184,9 +164,9 @@ extern "C" void sub_1410d8690(Struct_140b89660* sim /* src: GUESS (medium) */, O
             Ent* e = (Ent*)((char*)a3data + off);
             if (minLevel <= e->a->unk38) {
                 Struct_1410d8690_p* p = (e->a)->unk60;
-                Struct_1410d8690_first* first = p->firstEntity;
+                hkpEntity* first = p->firstEntity;
                 int idx = (*(unsigned char*)(first->storageIndex + *(char**)flagBase) == 0x10);
-                Struct_1410d8690_v41* partnerNode = (Struct_1410d8690_v41*)((char**)((Struct_1410d8690_p_h*)p)->entities)[idx];
+                hkpEntity* partnerNode = (hkpEntity*)((char**)((Struct_1410d8690_p_h*)p)->entities)[idx];
                 bool doSwap = true;
                 if ((*(unsigned char*)(partnerNode->storageIndex + *(char**)flagBase) & 4) == 0) {
                     __declspec(align(16)) char velocities[0x100 * 4];

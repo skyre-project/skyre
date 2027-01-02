@@ -7,6 +7,7 @@
 #include "ref_handle.h"
 #include "global_names.h"  // global names
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/ActorState.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -78,14 +79,6 @@ namespace {
 // Struct_Actor_unk180_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_Actor_unk180_el {
     unsigned char unk00[0x4];           // 00
-};
-}
-
-namespace {
-// Struct_14077d7b0_lo: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14077d7b0_lo {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];           // 08  src: GUESS (medium)
 };
 }
 
@@ -522,14 +515,6 @@ __forceinline bool IsDeadAndValid(char* p) {
 
 }
 namespace {
-// Struct_14077d7b0_reqRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14077d7b0_reqRef {
-    unsigned char _pad_0[0x8];
-    int refCount;                          // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14077d7b0_reqRef) == 0xC, "Struct_14077d7b0_reqRef layout");
-}
-namespace {
 // Struct_14077d7b0_queueIt: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14077d7b0_queueIt {
     unsigned char _pad_0[0x8];
@@ -679,25 +664,6 @@ struct RefGuard_14077e5d0 {
 }
 struct TESForm;
 namespace {
-// Struct_14077e770_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14077e770_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14077e770_unk20) == 0x10, "Struct_14077e770_unk20 layout");
-}
-namespace {
-// Struct_14077e770_resolvedB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14077e770_resolvedB {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;                 // 14  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    Struct_14077e770_unk20* handleRefObject;                        // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14077e770_resolvedB) == 0x30, "Struct_14077e770_resolvedB layout");
-}
-namespace {
 // Struct_14077e770_handleTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14077e770_handleTable {
     void* handles;                        // 00  src: GUESS (medium)
@@ -779,25 +745,6 @@ extern "C" TESPackage* ExtraDataList_GetPackageExtra(void* self);  // 140164cc0
 extern "C" bool AIProcess_CheckforNewPackage(AIProcess* self, Actor* a, unsigned char force);  // 1406e8240
 extern "C" void AIProcess_ClearCurrentPackage(AIProcess*, Actor*);  // 1406e99e0
 extern "C" BGSSaveLoadGame* DAT_143223e18;
-namespace {
-// Struct_14077ece0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14077ece0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14077ece0_unk20) == 0x10, "Struct_14077ece0_unk20 layout");
-}
-namespace {
-// Struct_14077ece0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14077ece0_ref {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;                 // 10  src: GUESS (medium)
-    unsigned char _pad_14[0xC];
-    Struct_14077ece0_unk20* handleRefObject;                        // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14077ece0_ref) == 0x30, "Struct_14077ece0_ref layout");
-}
 namespace { struct Struct_14077ece0_list; }
 namespace {
 // Struct_14077ece0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -898,14 +845,6 @@ struct Struct_140782610_unk00 {
 };
 static_assert(sizeof(Struct_140782610_unk00) == 0x10, "Struct_140782610_unk00 layout");
 }
-namespace {
-// Struct_140782610_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140782610_node {
-    Struct_140782610_unk00* crime;                    // 00  src: GUESS (medium)
-    Struct_140782610_node* next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140782610_node) == 0x10, "Struct_140782610_node layout");
-}
 // 1402676c0
 namespace {
 struct RefGuard_140782610 {
@@ -936,24 +875,6 @@ struct Node {
 };
 }
 namespace {
-// Struct_140782740_refB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140782740_refB {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140782740_refB) == 0x2C, "Struct_140782740_refB layout");
-}
-namespace {
-// Struct_140782740_refC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140782740_refC {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140782740_refC) == 0x2C, "Struct_140782740_refC layout");
-}
-namespace {
 // Struct_140782740_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140782740_entry {
     unsigned char _pad_0[0x8];
@@ -961,14 +882,6 @@ struct Struct_140782740_entry {
     unsigned int criminalHandle;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140782740_entry) == 0x10, "Struct_140782740_entry layout");
-}
-namespace {
-// Struct_140782740_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140782740_node {
-    long long item;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140782740_node) == 0x10, "Struct_140782740_node layout");
 }
 namespace {
 // Struct_140782b50_handleArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1279,15 +1192,6 @@ struct Ref {
 };
 }
 extern "C" void Actor_NotifyActorLoaded(void*, Actor*);  // 1406ad340
-namespace {
-// Struct_140786780_hit: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140786780_hit {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;                        // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140786780_hit) == 0x30, "Struct_140786780_hit layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" float TESObjectREFR_GetDistanceSqFromPoint(TESObjectREFR* a, void* b);  // 1402f40e0
 extern "C" void AIProcess_SetDoorActivated(AIProcess* a, void* b, void* c);  // 1406f6e10
@@ -2082,7 +1986,7 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue_14077d7b0() {
                 } else if (!TES_bLoadingMenuOpen && !PlayerCharacter_IsSleepingorResting((char*)g_pPlayer)) {
                     char* reqObj = 0;  // src: GUESS (low)
                     Actor_InitPackageLocations_867e0((char*)curMover, false, &reqObj);
-                    Struct_14077d7b0_reqRef* reqRef = (Struct_14077d7b0_reqRef*)reqObj;  // src: GUESS (low)
+                    CountedObject* reqRef = (CountedObject*)reqObj;  // src: GUESS (low)
                     if (reqRef) {
                         struct {
                             char* lo;
@@ -2127,7 +2031,7 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue_14077d7b0() {
                             newEntry->flagsSave = flagsSave;
                             newEntry->request = reqPair.lo;
                             if (reqPair.lo)
-                                _InterlockedIncrement((volatile long*)&((Struct_14077d7b0_lo*)reqPair.lo)->refCount[0]);
+                                _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)reqPair.lo)->refCount)[0]);
                             newEntry->pathResult = reqPair.hi;
                             if (reqPair.hi)
                                 _InterlockedIncrement((volatile long*)reqPair.hi);
@@ -2137,7 +2041,7 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue_14077d7b0() {
                             releaseReq(hiRef);
                         if (reqPair.lo)
                             releaseObj(reqPair.lo);
-                        reqRef = (Struct_14077d7b0_reqRef*)reqObj;
+                        reqRef = (CountedObject*)reqObj;
                         curMover = (Actor*)moverOut;
                     }
                     if (reqRef) {
@@ -2279,9 +2183,9 @@ long long* ProcessLists::GetActorTargetinganObject(unsigned formId /* src: GUESS
                         }
                         unsigned handle2Val; // src: GUESS (low)
                         unsigned* handle2 = Actor_GetCurrentTarget(obj, &handle2Val); // src: GUESS (low)
-                        Struct_14077e770_resolvedB* resolvedB = 0; // src: GUESS (medium)
+                        TESObjectREFR* resolvedB = 0; // src: GUESS (medium)
                         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle2, &resolvedB);
-                        Struct_14077e770_resolvedB* resolvedBRef = resolvedB; // src: GUESS (medium)
+                        TESObjectREFR* resolvedBRef = resolvedB; // src: GUESS (medium)
                         if (resolvedB) {
                             // match on formID at +0x14 and skip the excluded object
                             if (resolvedB->formID == formId && excludeObj != (char*)obj) {
@@ -2296,8 +2200,8 @@ long long* ProcessLists::GetActorTargetinganObject(unsigned formId /* src: GUESS
                         }
                         if (resolvedBRef) {
                             // release the second resolved reference
-                            if ((_InterlockedDecrement((volatile long*)&resolvedBRef->refCount) & 0x3FF) == 0)
-                                ((NiRefObject*)&resolvedBRef->handleRefObject)->DeleteThis();
+                            if ((_InterlockedDecrement((volatile long*)&resolvedBRef->_refCount) & 0x3FF) == 0)
+                                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*resolvedBRef))->DeleteThis();
                             obj = (Actor*)resolvedA;
                         }
                     }
@@ -2428,16 +2332,16 @@ void* ProcessLists::IterateMobs(unsigned* sink /* src: GUESS (low) */) {
     if (list->size) {
         do {
             char* handles = (char*)list->handles;  // src: GUESS (medium) handle storage
-            Struct_14077ece0_ref* ref = 0;  // src: GUESS (medium) resolved object
+            TESObjectREFR* ref = 0;  // src: GUESS (medium) resolved object
             // resolve handle (BSPointerHandle::get)
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&((Struct_14077ece0_handles_el*)handles)[(size_t)index], &ref);
-            Struct_14077ece0_ref* refHeld = ref;  // src: GUESS (low) copy kept for release
+            TESObjectREFR* refHeld = ref;  // src: GUESS (low) copy kept for release
             if (ref && ((unsigned char)(ref->formFlags >> 21) & 1) == 0)
                 ((void (*)(unsigned int *, char *))(*(MobIterOperator_vtbl**)sink)->Operate)(sink, (char*)ref);
             if (refHeld) {
                 // Refcount release; frees the object when the count reaches zero.
-                if (((_InterlockedExchangeAdd((volatile long*)&refHeld->refCount, -1) - 1) & 0x3FF) == 0)
-                    ((NiRefObject*)&refHeld->handleRefObject)->DeleteThis();
+                if (((_InterlockedExchangeAdd((volatile long*)&refHeld->_refCount, -1) - 1) & 0x3FF) == 0)
+                    ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refHeld))->DeleteThis();
             }
             ++index;
             list = slot->list;
@@ -2633,7 +2537,7 @@ unsigned int ProcessLists::GetNumberofCrimes(unsigned int slot /* src: GUESS (me
     __int64 owner /* src: GUESS (medium) */ = (__int64)this;
     if (slot > 7)
         return 0;
-    Struct_140782610_node* node = (Struct_140782610_node*)*(__int64**)(owner + 8 * (__int64)(int)slot + 0xB0);  // src: GUESS (medium) per-slot list head
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)*(__int64**)(owner + 8 * (__int64)(int)slot + 0xB0);  // src: GUESS (medium) per-slot list head
     unsigned int index = 0;  // src: GUESS (medium) entries visited so far
     unsigned int matches = 0;  // src: GUESS (medium) entries matching target
     unsigned int total = 0;  // src: GUESS (medium) running count when no filter
@@ -2642,7 +2546,7 @@ unsigned int ProcessLists::GetNumberofCrimes(unsigned int slot /* src: GUESS (me
     if (!target) {
         do {
             total = index + 1;
-            if (!node->crime)
+            if (!node->item)
                 total = index;
             node = node->next;
             index = total;
@@ -2650,9 +2554,9 @@ unsigned int ProcessLists::GetNumberofCrimes(unsigned int slot /* src: GUESS (me
         return total;  // src: GUESS (low)
     }
     do {
-        if (!node->crime)
+        if (!node->item)
             break;
-        unsigned int handleBits = node->crime->unk0C;  // src: GUESS (medium) handle id from entry
+        unsigned int handleBits = ((Struct_140782610_unk00 *)node->item)->unk0C;  // src: GUESS (medium) handle id from entry
         __int64 resolved = 0;  // src: GUESS (medium) pointer returned by BSPointerHandle::get
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleBits, &resolved);
         if (resolved == target)
@@ -2688,30 +2592,30 @@ long long ProcessLists::GetCrimeinGlobalCrimeList_140782740(s64 expectedA /* src
     SKD_FN(140782740);
   if (slot > 7)
     return 0;
-  Struct_140782740_node* node = (Struct_140782740_node*)*(long long**)(((long long)this) + 8LL * (int)slot + 0xB0);  // src: GUESS (medium) list cursor
+  clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)*(long long**)(((long long)this) + 8LL * (int)slot + 0xB0);  // src: GUESS (medium) list cursor
   long long match = 0;  // src: GUESS (medium) matched entry
   while (node) {
     Struct_140782740_entry* entry = (Struct_140782740_entry*)node->item;  // src: GUESS (medium) list item
     if (!entry || match)
       break;
-    node = (Struct_140782740_node*)node->next;
+    node = node->next;
     unsigned rawC = entry->criminalHandle;  // src: GUESS (low) handle at +0xC
-    Struct_140782740_refC* refC = 0;  // src: GUESS (medium) resolved ref
+    TESObjectREFR* refC = 0;  // src: GUESS (medium) resolved ref
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&rawC, &refC);
     unsigned rawB = entry->targetHandle;  // src: GUESS (low) handle at +0x8
-    Struct_140782740_refB* refB = 0;  // src: GUESS (medium) resolved ref
+    TESObjectREFR* refB = 0;  // src: GUESS (medium) resolved ref
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&rawB, &refB);
     if ((long long)refC == expectedA && (long long)refB == expectedB)
       match = (long long)entry;
     // Drop the temporary references taken by the handle lookups; the last release calls slot 1 of the vtable.
     if (refB) {
-      char* hold = (char*)&refB->handleRefObject;  // src: GUESS (low) refcount holder
-      if (((_InterlockedExchangeAdd((volatile long*)&refB->refCount, -1) - 1) & 0x3FF) == 0)
+      char* hold = (char*)&static_cast<BSHandleRefObject&>(*refB);  // src: GUESS (low) refcount holder
+      if (((_InterlockedExchangeAdd((volatile long*)&refB->_refCount, -1) - 1) & 0x3FF) == 0)
         (*(void (**)(char*))(*(char**)hold + 8))(hold);
     }
     if (refC) {
-      char* hold = (char*)&refC->handleRefObject;  // src: GUESS (low) refcount holder
-      if (((_InterlockedExchangeAdd((volatile long*)&refC->refCount, -1) - 1) & 0x3FF) == 0)
+      char* hold = (char*)&static_cast<BSHandleRefObject&>(*refC);  // src: GUESS (low) refcount holder
+      if (((_InterlockedExchangeAdd((volatile long*)&refC->_refCount, -1) - 1) & 0x3FF) == 0)
         (*(void (**)(char*))(*(char**)hold + 8))(hold);
     }
   }
@@ -3350,7 +3254,7 @@ void ProcessLists::AlertActorsToDoorOpen(TESObjectREFR* target /* src: GUESS (lo
                 char* resolved[2];  // src: GUESS (low)
                 resolved[0] = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer(&queryId, resolved);
-                Struct_140786780_hit* hit = (Struct_140786780_hit*)resolved[0];  // src: GUESS (medium)
+                TESObjectREFR* hit = (TESObjectREFR*)resolved[0];  // src: GUESS (medium)
                 if ((char*)hit == (char*)target) {
                     float radius = fDistanceAutomaticallyActivateDoor;  // src: GUESS (low)
                     // Forward only when the object is within range of the query point.
@@ -3360,8 +3264,8 @@ void ProcessLists::AlertActorsToDoorOpen(TESObjectREFR* target /* src: GUESS (lo
                     }
                 }
                 if (hit) {
-                    if ((_InterlockedDecrement((volatile long*)&hit->refCount) & 0x3FF) == 0)
-                        ((NiRefObject*)&hit->handleRefObject)->DeleteThis();
+                    if ((_InterlockedDecrement((volatile long*)&hit->_refCount) & 0x3FF) == 0)
+                        ((NiRefObject*)&static_cast<BSHandleRefObject&>(*hit))->DeleteThis();
                     refObj = handleRef;
                 }
                 BSPathingLocation_dtor_b6ab0(pos);

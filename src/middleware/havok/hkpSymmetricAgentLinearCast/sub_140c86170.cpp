@@ -6,6 +6,9 @@
 #include "havok_simd.h"
 #include "havok_timer.h"
 #include "types/hkpCdBody.h"
+#include "types/hkpProcessCdPoint.h"
+#include "types/hkpProcessCollisionOutput.h"
+#include "types/hkpCapsuleTriangleAgent.h"
 
 using namespace hksimd;
 
@@ -63,18 +66,6 @@ struct Struct_140c86170_triangle {  // hkpTriangleShape's data
 };
 static_assert(sizeof(Struct_140c86170_triangle) == 0x60, "Struct_140c86170_triangle layout");
 
-struct Struct_140c86170_cdPoint {  // hkpProcessCdPoint
-    __m128 position;                    // 00 hkContactPoint
-    __m128 separatingNormal;            // 10 w: the distance
-    unsigned int contactPointId;        // 20
-    unsigned char _pad_24[0xC];
-};
-static_assert(sizeof(Struct_140c86170_cdPoint) == 0x30, "Struct_140c86170_cdPoint layout");
-
-struct Struct_140c86170_output {  // hkpProcessCollisionOutput
-    Struct_140c86170_cdPoint* firstFreeContactPoint;  // 00  src: HAVOK_SDK (m_firstFreeContactPoint)
-    void* constraintOwner;                            // 08  src: HAVOK_SDK (m_constraintOwner)
-};
 
 struct Struct_140c86170_input {  // hkpProcessCollisionInput
     unsigned char _pad_0[0x10];
@@ -86,28 +77,20 @@ struct Struct_140c86170_contactMgr {  // hkpContactMgr
     virtual void vf1();
     virtual void vf2();
     virtual unsigned short addContactPoint(const hkpCdBody* bodyA, const hkpCdBody* bodyB, const Struct_140c86170_input* input,
-                                           Struct_140c86170_output* output, const void* contactCache, Struct_140c86170_contact* contactPoint);  // 18
+                                           hkpProcessCollisionOutput* output, const void* contactCache, Struct_140c86170_contact* contactPoint);  // 18
     virtual void vf4();
     virtual void removeContactPoint(unsigned int id, void* constraintOwner);  // 28
 };
 
-struct Struct_140c86170_agent {  // hkpCapsuleTriangleAgent
-    unsigned char _pad_0[0x10];
-    Struct_140c86170_contactMgr* contactMgr;       // 10
-    unsigned short contactPointIds[kNumContacts];  // 18
-    unsigned char _pad_1E[0x2];
-    float trianglePlane[4];  // 20 the triangle's cached plane
-};
-static_assert(sizeof(Struct_140c86170_agent) == 0x30, "Struct_140c86170_agent layout");
 
 const unsigned short kInvalidContactPointId = 0xFFFF;  // src: HAVOK_SDK (HK_INVALID_CONTACT_POINT)
 const int kWeldReject = 0;  // src: GUESS (medium)
 const int kWeldAccept = 1;  // src: GUESS (medium)
 const int kEdgeMode = 1;  // src: GUESS (low)
 
-__forceinline void RemoveContactPoint(Struct_140c86170_agent* self, unsigned short& id, const Struct_140c86170_output* output) {
+__forceinline void RemoveContactPoint(hkpCapsuleTriangleAgent* self, unsigned short& id, const hkpProcessCollisionOutput* output) {
     if (id != kInvalidContactPointId) {
-        self->contactMgr->removeContactPoint(id, output->constraintOwner);
+        ((Struct_140c86170_contactMgr *)self->contactMgr)->removeContactPoint(id, (void *const)output->constraintOwner);
         id = kInvalidContactPointId;
     }
 }
@@ -116,8 +99,8 @@ __forceinline void RemoveContactPoint(Struct_140c86170_agent* self, unsigned sho
 extern "C" void hkCollideCapsuleUtilCapsVsTri(const __m128* capsule, float capsuleRadius, const __m128* triangle, float triangleRadius, const float* plane,
                                               float tolerance, int edgeMode, Struct_140c86170_contact* contacts, Struct_140c86170_feature* features);  // hkCollideCapsuleUtilCapsVsTri
 
-extern "C" void sub_140c86170(Struct_140c86170_agent* self /* src: GUESS (high) */, const hkpCdBody* bodyA /* src: GUESS (high) */, const hkpCdBody* bodyB /* src: GUESS (high) */,
-                              const Struct_140c86170_input* input /* src: GUESS (high) */, Struct_140c86170_output* output /* src: GUESS (high) */) {
+extern "C" void sub_140c86170(hkpCapsuleTriangleAgent* self /* src: GUESS (high) */, const hkpCdBody* bodyA /* src: GUESS (high) */, const hkpCdBody* bodyB /* src: GUESS (high) */,
+                              const Struct_140c86170_input* input /* src: GUESS (high) */, hkpProcessCollisionOutput* output /* src: GUESS (high) */) {
     havok::TimerScope timer("TtCapsuleTri");
     const Struct_140c86170_capsule* capsule = (const Struct_140c86170_capsule*)bodyA->shape;
     const Struct_140c86170_triangle* triangle = (const Struct_140c86170_triangle*)bodyB->shape;
@@ -133,11 +116,11 @@ extern "C" void sub_140c86170(Struct_140c86170_agent* self /* src: GUESS (high) 
 
     Struct_140c86170_contact contacts[kNumContacts];
     Struct_140c86170_feature features[kNumContacts];
-    hkCollideCapsuleUtilCapsVsTri(capsuleVertices, capsule->radius, triangleVertices, triangle->radius, self->trianglePlane, input->tolerance, kEdgeMode, contacts, features);
+    hkCollideCapsuleUtilCapsVsTri(capsuleVertices, capsule->radius, triangleVertices, triangle->radius, (float*)&self->triangleCache, input->tolerance, kEdgeMode, contacts, features);
 
     for (int i = 0; i < kNumContacts; ++i) {
         Struct_140c86170_contact& contact = contacts[i];
-        unsigned short& id = self->contactPointIds[i];
+        unsigned short& id = ((unsigned short*)self->contactPointId)[i];
         if (!(input->tolerance > W(contact.normal))) {
             RemoveContactPoint(self, id, output);
             continue;
@@ -156,13 +139,13 @@ extern "C" void sub_140c86170(Struct_140c86170_agent* self /* src: GUESS (high) 
                 contact.normal = WithW(weldedNormal, contact.normal);
         }
         if (id == kInvalidContactPointId) {
-            id = self->contactMgr->addContactPoint(bodyA, bodyB, input, output, nullptr, &contact);
+            id = ((Struct_140c86170_contactMgr *)self->contactMgr)->addContactPoint(bodyA, bodyB, input, output, nullptr, &contact);
             if (id == kInvalidContactPointId)
                 continue;
         }
-        Struct_140c86170_cdPoint* point = output->firstFreeContactPoint++;
-        point->position = contact.position;
-        point->separatingNormal = contact.normal;
+        hkpProcessCdPoint* point = (*&output->firstFreeContactPoint)++;
+        (*(__m128*)&point->contact.position) = contact.position;
+        (*(__m128*)&point->contact.separatingNormal) = contact.normal;
         point->contactPointId = id;
     }
 }

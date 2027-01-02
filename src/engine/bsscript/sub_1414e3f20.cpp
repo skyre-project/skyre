@@ -1,15 +1,7 @@
 // name: BSScriptHashEntry::BSScriptHashEntry  // src: GUESS (confidence: low) (copy-constructs a 0x50-byte record with unwind cleanup, called from the hash-map insert sub_1414e4c8)
 #include "types/Struct_1414e3f20.h"
+#include "engine_views.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1414e3f20_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414e3f20_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414e3f20_unk20) == 0x10, "Struct_1414e3f20_unk20 layout");
-}
 
 namespace {
 // Struct_1414e3f20_srcRecord: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -60,11 +52,11 @@ extern "C" void** sub_1414e3f20(Struct_1414e3f20_record* record /* src: GUESS (m
                 record->unk20 = srcRecord->unk18;
                 record->firstShared = srcRecord->unk20;
                 // AddRef on the copied refcounted pointer (refcount at +8)
-                if (srcRecord->unk20) _InterlockedIncrement((volatile long*)((Struct_1414e3f20_unk20*)srcRecord->unk20)->refCount);
+                if (srcRecord->unk20) _InterlockedIncrement((volatile long*)&((CountedObject*)srcRecord->unk20)->refCount);
                 try {
                     record->secondShared = srcRecord->unk28;
                     // AddRef on the second refcounted pointer (refcount at +8)
-                    if (srcRecord->unk28) _InterlockedIncrement((volatile long*)((Struct_1414e3f20_unk20*)srcRecord->unk28)->refCount);
+                    if (srcRecord->unk28) _InterlockedIncrement((volatile long*)&((CountedObject*)srcRecord->unk28)->refCount);
                     record->unk38 = srcRecord->unk30;
                     record->unk3C = srcRecord->unk34;
                     result = (void**)BSFixedString_ctor_b1040(&record->unk40, ((Struct_1414e3f20_srcRecord*)srcRecord)->unk38);

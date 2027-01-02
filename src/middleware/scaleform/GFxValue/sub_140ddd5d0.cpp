@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include <windows.h>
 #include "global_names.h"
+#include "types/GRefCountBaseGC_323.h"
 
 namespace {
 // Struct_140ddd5d0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -10,16 +11,6 @@ struct Struct_140ddd5d0_a1_2 {
     unsigned char quality[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ddd5d0_a1_2) == 0x80, "Struct_140ddd5d0_a1_2 layout");
-}
-
-namespace {
-// Struct_140ddd5d0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ddd5d0_v10 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140ddd5d0_v10) == 0x18, "Struct_140ddd5d0_v10 layout");
 }
 
 namespace {
@@ -102,11 +93,11 @@ extern "C" char* sub_140ddd5d0(Struct_140ddd5d0_a1* self, long long* stringConte
     if (prototype)
         prototype->refCount = (prototype->refCount + 1) & 0x8FFFFFFF;
     {
-        Struct_140ddd5d0_v10* unk30 = (Struct_140ddd5d0_v10*)self->pProto;
+        GRefCountBaseGC_323* unk30 = (GRefCountBaseGC_323*)self->pProto;
         if (unk30) {
-            unsigned unk10 = unk30->refCount;
+            unsigned unk10 = unk30->RefCount;
             if ((unk10 & 0x3FFFFFF) != 0) {
-                unk30->refCount = unk10 - 1;
+                unk30->RefCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
             }
         }

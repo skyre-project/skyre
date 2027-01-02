@@ -1,6 +1,7 @@
 // name: ProcessRefHandleListEntries  // src: GUESS (confidence: low) (refcount CAS on list+0x1c, iterates list entries, refcount on each entry, then queues it via a globa)
 // Refcounted array walk: acquire lock-bit refcount, visit entries, release.
 #include "types/BSMultiBound.h"
+#include "types/NiNode.h"
 #include "types/NiObject.h"
 #include "types/BSMultiBoundNode.h"
 #include <windows.h>
@@ -45,18 +46,6 @@ struct Struct_140506700_ctx {
     Struct_140506700_ctxData* ctxData;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140506700_ctx) == 0x8, "Struct_140506700_ctx layout");
-}
-
-namespace {
-// Struct_140506700_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140506700_node {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x4];
-    unsigned short childCount;  // 124  src: GUESS (medium)
-    unsigned char _pad_126[0x2];
-};
-static_assert(sizeof(Struct_140506700_node) == 0x128, "Struct_140506700_node layout");
 }
 
 namespace {
@@ -118,7 +107,7 @@ extern "C" long long sub_140506700(Struct_140506700_list* list /* src: GUESS (me
     Struct_140506700_obj* obj;  // src: GUESS (medium)
     void** ctxData;  // src: GUESS (low)
     Struct_140506700_pair* pair;  // src: GUESS (low)
-    Struct_140506700_node* node;  // src: GUESS (low)
+    NiNode* node;  // src: GUESS (low)
     NiObject* item;  // src: GUESS (low)
     BSMultiBoundNode* child;  // src: GUESS (low)
 
@@ -147,11 +136,11 @@ extern "C" long long sub_140506700(Struct_140506700_list* list /* src: GUESS (me
             ctxData = (void**)ctx->ctxData;
             pair = (Struct_140506700_pair*)obj->nodePair;
             if (pair) {
-                node = (Struct_140506700_node*)pair->childNode;
+                node = (NiNode*)pair->childNode;
                 if (BGSTerrainNode_CheckNodeIntersectsViewFrustum2D((char*)pair->terrainNode, g_BSResource_EntryDB_GetOrCreateEntry_074e0_pNode, (unsigned int)(unsigned long long)tmp, 0x40000000)) {
                     if (node) {
-                        for (j = 0; j < node->childCount; ++j) {
-                            item = (NiObject*)((char**)node->children)[j];
+                        for (j = 0; j < node->children.size; ++j) {
+                            item = (NiObject*)((char**)node->children.data)[j];
                             child = item->AsMultiBoundNode();
                             if (child) {
                                 child->multiBound->data->cullResult = 0;

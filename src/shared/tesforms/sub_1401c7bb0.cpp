@@ -2,18 +2,10 @@
 // sub_1401c7bb0 -- release a handle: under the global table lock (DAT_1421a4278), if the 16-byte slot
 // is live and its generation matches, mark it free, drop its object ref and push it on the free list.
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "mem_tag_ref20_rwlock_guards.h"
 #include "global_names.h"  // global names
 #include "types/Struct_BSPointerHandleManager_5_HandleEntries_el.h"
-
-namespace {
-// Struct_1401c7bb0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401c7bb0_unk08 {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401c7bb0_unk08) == 0xC, "Struct_1401c7bb0_unk08 layout");
-}
 
 namespace {
 // Struct_1401c7bb0_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -44,7 +36,7 @@ extern "C" void sub_1401c7bb0(unsigned* handle /* src: GUESS (high) */) {
         // live bit (bit 26) must be set and the generation bits must match the handle
         if (((slotWord >> 0x1a) & 1) != 0 && (slotWord & 0x3f00000) == (*handle & 0x3f00000)) {
             ((unsigned*)slot)[0] = slotWord & 0xfbffffffu;
-            ((Struct_1401c7bb0_unk08*)slot->refObject)->refCount &= 0x3ff;
+            (*(unsigned int*)&((CountedObject*)slot->refObject)->refCount) &= 0x3ff;
             NiRefObject* obj = (NiRefObject*)slot->refObject;  // src: GUESS (medium)
             if (obj != 0) {
                 slot->refObject = 0;

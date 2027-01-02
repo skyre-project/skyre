@@ -1,6 +1,7 @@
 // name: hkpMeshShape::addSubpart  // src: LE_MAP (?addSubpart@hkpMeshShape@@UAEXABUSubpart@1@@Z, matched by vtable slot 0xd of hkpFastMeshShape +1 more; was: hkpMeshShape::addSubpart (src: FNV_XBOX_PDB))
 // sub_140c560e0: grow-if-full array append of a 0x50-byte record (copies 5x16 bytes from a2), with default-slot fixup.
 #include "types/hkpMeshShape.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -46,16 +47,6 @@ static_assert(sizeof(Struct_140c560e0_v7) == 0x48, "Struct_140c560e0_v7 layout")
 }
 
 namespace {
-// Struct_140c560e0_rbx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c560e0_rbx {
-    void* entries;                        // 00  src: GUESS (medium)
-    int count;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140c560e0_rbx) == 0x10, "Struct_140c560e0_rbx layout");
-}
-
-namespace {
 // Struct_140c560e0_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c560e0_v4 {
     unsigned char _pad_0[0x19];
@@ -83,11 +74,11 @@ extern "C" char DAT_1419ba670[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c560e0(hkpMeshShape* self /* src: GUESS (medium) */, Struct_140c560e0_src* src) {
-    Struct_140c560e0_rbx* rbx = (Struct_140c560e0_rbx*)&self->subparts;
+    clib::hkArray* rbx = (clib::hkArray*)&self->subparts;
     if (self->subparts.size == (int)((unsigned int)self->subparts.capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)rbx, 0x50);
-    long long idx = rbx->count;
-    Struct_140c560e0_v4* newSubpart = &((Struct_140c560e0_v4*)rbx->entries)[idx];
+    long long idx = rbx->size;
+    Struct_140c560e0_v4* newSubpart = &((Struct_140c560e0_v4*)rbx->data)[idx];
     if (newSubpart) {
         newSubpart->unk19 = 1;
         newSubpart->unk30 = 0;
@@ -98,11 +89,11 @@ extern "C" void* sub_140c560e0(hkpMeshShape* self /* src: GUESS (medium) */, Str
         newSubpart->unk44 = 1;
         newSubpart->unk48 = -1;
     }
-    long long subIdx = rbx->count;
+    long long subIdx = rbx->size;
     unsigned newc = subIdx + 1;
     void* result = (void*)(uintptr_t)newc;
-    Struct_140c560e0_v7* subpartData = (Struct_140c560e0_v7*)((Struct_140c560e0_unk00_el*)rbx->entries)[subIdx].unk00;
-    rbx->count = newc;
+    Struct_140c560e0_v7* subpartData = (Struct_140c560e0_v7*)((Struct_140c560e0_unk00_el*)rbx->data)[subIdx].unk00;
+    rbx->size = newc;
     _mm_storeu_ps((float*)(subpartData), _mm_loadu_ps((const float*)(src)));
     _mm_storeu_ps((float*)&subpartData->unk10, _mm_loadu_ps(&src->unk10));
     _mm_storeu_ps((float*)&subpartData->unk20, _mm_loadu_ps(&src->unk20));

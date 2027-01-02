@@ -4,20 +4,11 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSPathing__EdgeFoundVisitor.h"
+#include "engine_views.h"
 #include "types/BSPathingCellManager.h"
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1411c43f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411c43f0_obj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411c43f0_obj) == 0x10, "Struct_1411c43f0_obj layout");
-}
 
 // Opaque_1411c43f0_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411c43f0_target;
@@ -58,7 +49,7 @@ extern "C" void sub_1411c43f0(long long ctx /* src: GUESS (low) */, Opaque_1411c
             if (count) {
                 u64 remaining = count;  // src: GUESS (medium) -- countdown for release loop
                 do {
-                    Struct_1411c43f0_obj* obj /* src: GUESS (medium) */ = (Struct_1411c43f0_obj*)*slot;
+                    CountedObject* obj /* src: GUESS (medium) */ = (CountedObject*)*slot;
                     // release one ref; the last holder frees through the vtable's slot 0
                     if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                         ((PolymorphicObject*)obj)->DeletingDtor(1);

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c8f480: copies a source transform block, calls sub_140b3a8f0, then loops over entries dispatching a vtable call per entry.
 #include <windows.h>
+#include "types/hkpShape.h"
 #include <intrin.h>
 
 namespace {
@@ -9,14 +10,6 @@ namespace {
 struct Struct_140c8f480_dispatcher_h {
     unsigned char _pad_0[0xAB8];
     unsigned char agentFunctions[0x8];  // AB8  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140c8f480_bodyB: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c8f480_bodyB {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
 };
 }
 
@@ -95,7 +88,7 @@ extern "C" __m128* sub_140c8f480(__m128** bodyA /* src: GUESS (medium) */, __int
     arg.a = bodyA;
     if (sphereShape[2].m128_i32[0] > 0) {
         __m128* cursor = sphereShape + 3;
-        long long shapeTypeB = ((Struct_140c8f480_bodyB*)(*(char**)bodyB))->shapeType;
+        long long shapeTypeB = (*(int*)&((hkpShape*)(*(char**)bodyB))->type);
         do {
             char* dispatcher = (char*)*input;
             b.v26 = _mm_add_ps(

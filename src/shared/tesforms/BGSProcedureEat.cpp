@@ -2,6 +2,7 @@
 // Layout: types/BGSProcedureEat.h
 #include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
+#include "types/TESObjectREFR.h"
 #include "types/BGSProcedureEatExecState.h"
 #include "types/NiRefObject.h"
 #include "types/TESQuest.h"
@@ -12,15 +13,6 @@
 #include <windows.h>
 #include "procedure_name.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140464650_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140464650_p {
-    unsigned char _pad_0[0x40];
-    void* baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140464650_p) == 0x48, "Struct_140464650_p layout");
-}
 
 namespace {
 // Struct_140464650_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -107,7 +99,7 @@ void BGSProcedureEat::Process(char*** params /* src: GUESS (medium) */) {
                 RefGuard guard;  // src: GUESS (low)
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &guard.p);  // src: GUESS (low)
                 if (guard.p)
-                    data->targetFoodObject = ((Struct_140464650_p*)guard.p)->baseObject;
+                    data->targetFoodObject = ((TESObjectREFR*)guard.p)->data.objectReference;
                 break;
             }
             case 1: {
@@ -134,7 +126,7 @@ void BGSProcedureEat::Process(char*** params /* src: GUESS (medium) */) {
                     RefGuard guard;  // src: GUESS (low)
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &guard.p);  // src: GUESS (low)
                     if (guard.p)
-                        data->targetFoodObject = ((Struct_140464650_p*)guard.p)->baseObject;
+                        data->targetFoodObject = ((TESObjectREFR*)guard.p)->data.objectReference;
                 }
                 break;
             }

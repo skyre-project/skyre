@@ -3,6 +3,7 @@
 // starts have started, and learns whether there was one.
 #include "script_native.h"
 #include "types/BGSKeyword.h"
+#include "types/BGSScriptEvent.h"
 #include "types/BGSLocation.h"
 #include "types/BGSStoryEventManager.h"
 #include "types/BSScript__IVirtualMachine.h"
@@ -11,10 +12,6 @@
 
 namespace {
 // BGSScriptEvent, filled by sub_1405303c0; src: SHAPE (only its size is needed here)
-struct Struct_140a16010_scriptEvent {
-    unsigned long long unk00[4];
-};
-static_assert(sizeof(Struct_140a16010_scriptEvent) == 0x20, "Struct_140a16010_scriptEvent layout");
 
 // The story teller (BGSStoryTeller); src: SHAPE
 struct Struct_140a16010_storyTeller {
@@ -29,7 +26,7 @@ extern "C" const Struct_140a16010_storyTeller* DAT_1421a36e8;  // BGSStoryTeller
 extern "C" void* DAT_1432590b0;  // the scripts that wait for a story event
 extern "C" unsigned int DAT_1420b3a6c;  // the event type "script event"
 extern "C" BGSStoryEventManager* BGSStoryEventManager_func();  // 14036dc90: BGSStoryEventManager::GetSingleton
-extern "C" void* BGSScriptEvent_ctor(Struct_140a16010_scriptEvent* event, BGSKeyword* keyword, BGSLocation* location, TESObjectREFR* reference1, TESObjectREFR* reference2, int value1, int value2);  // 1405303c0: BGSScriptEvent::BGSScriptEvent
+extern "C" void* BGSScriptEvent_ctor(BGSScriptEvent* event, BGSKeyword* keyword, BGSLocation* location, TESObjectREFR* reference1, TESObjectREFR* reference2, int value1, int value2);  // 1405303c0: BGSScriptEvent::BGSScriptEvent
 extern "C" unsigned int sub_1409c81a0(void* waiting, unsigned int eventID, unsigned int stackID, BSScript__IVirtualMachine* vm);
 
 extern "C" bool sub_140a16010(BSScript__IVirtualMachine* vm /* src: GUESS (high) */, unsigned int stackID /* src: GUESS (high) */, BGSKeyword* keyword /* src: GUESS (high) */, BGSLocation* location /* src: GUESS (high) */,
@@ -40,7 +37,7 @@ extern "C" bool sub_140a16010(BSScript__IVirtualMachine* vm /* src: GUESS (high)
         return true;
     }
     {
-        Struct_140a16010_scriptEvent event;  // src: GUESS (high)
+        BGSScriptEvent event;  // src: GUESS (high)
         BGSScriptEvent_ctor(&event, keyword, location, reference1, reference2, value1, value2);
         BGSStoryEventManager* manager = BGSStoryEventManager_func();  // src: GUESS (high)
         const unsigned int eventID = manager->AddEvent_Impl(BGSScriptEvent_uiIndex, &event);  // src: GUESS (high)

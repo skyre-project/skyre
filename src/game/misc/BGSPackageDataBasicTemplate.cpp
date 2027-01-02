@@ -1,6 +1,7 @@
 // BGSPackageDataBasicTemplate: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSPackageDataBasicTemplate.h
 #include "types/BGSPackageDataFloat.h"
+#include "types/BGSNamedPackageData.h"
 #include "types/BGSPackageDataBasicTemplate.h"
 #include "types/TESFile.h"
 #include <windows.h>
@@ -99,15 +100,6 @@ static_assert(sizeof(Struct_14044ee50_castResult) == 0x20, "Struct_14044ee50_cas
 }
 
 struct BSStringPool__Entry;
-namespace {
-// Struct_14044ee90_castA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14044ee90_castA {
-    unsigned char _pad_0[0x10];
-    unsigned long long nameAndFlags;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14044ee90_castA) == 0x18, "Struct_14044ee90_castA layout");
-}
-
 extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);  // 1415a97da
 extern "C" char DAT_1420ed770[];
 extern "C" char DAT_1420ee670[];
@@ -248,7 +240,7 @@ bool BGSPackageDataBasicTemplate::IsNotEqual(char* obj /* src: GUESS (low) */) {
     SKD_FN(14044ee90);
     const WholeObject<BGSPackageDataBasicTemplate_TwoBases, 0x8> self(this);  // called through the IPackageData part at 08
     // first cast: obj must be of the expected type, else the compare reports a difference
-    Struct_14044ee90_castA* castA = (Struct_14044ee90_castA*)RTDynamicCast_a97da(obj, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IAITarget, 0);  // src: GUESS (medium)
+    BGSNamedPackageData_TwoBases* castA = (BGSNamedPackageData_TwoBases*)RTDynamicCast_a97da(obj, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IAITarget, 0);  // src: GUESS (medium)
     bool differs = true;  // src: GUESS (medium)
     if (castA) {
         // compare the 64-bit word at +0x8 against castA+0x10, ignoring the low two bits

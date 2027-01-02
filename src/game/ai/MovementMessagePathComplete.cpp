@@ -1,18 +1,12 @@
 // MovementMessagePathComplete: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementMessagePathComplete.h
 #include "types/BSPathingRequest.h"
+#include "engine_views.h"
 #include "types/PathingRequest.h"
 #include <intrin.h>
 #include "types/MovementMessagePathComplete.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_141236eb0_requestPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141236eb0_requestPtr {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 struct MovementControllerAI;
 
 namespace {
@@ -89,7 +83,7 @@ MovementMessagePathComplete* MovementMessagePathComplete::Construct_141236eb0(vo
     *(void**)this = vtbl_141aca2f0;
     *(void**)&this->request = *requestPtr;
     if (*requestPtr)
-        _InterlockedIncrement((volatile long*)&((Struct_141236eb0_requestPtr*)(*requestPtr))->refCount[0]);
+        _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)(*requestPtr))->refCount)[0]);
     *(void**)this = vtbl_141aca328;
     *(volatile long**)&this->path = *pathPtr;
     if (*pathPtr)

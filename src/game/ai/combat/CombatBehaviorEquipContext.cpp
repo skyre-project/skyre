@@ -1,6 +1,7 @@
 // CombatBehaviorEquipContext: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorEquipContext.h
 #include "types/CombatBehaviorEquipContext.h"
+#include "types/_nested.h"
 #include "types/CombatController.h"
 #include "types/CombatBehaviorThread.h"
 #include "types/CombatBehaviorController.h"
@@ -31,14 +32,6 @@ struct Struct_14088ccf0_manager {
 };
 static_assert(sizeof(Struct_14088ccf0_manager) == 0x160, "Struct_14088ccf0_manager layout");
 }
-namespace {
-// Struct_14088ccf0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14088ccf0_tlsBlock {
-    unsigned char _pad_0[0x6A0];
-    Struct_14088ccf0_manager* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_14088ccf0_tlsBlock) == 0x6A8, "Struct_14088ccf0_tlsBlock layout");
-}
 extern "C" unsigned int DAT_14369a278;
 extern "C" CombatInventoryItem* CombatEquipment_GetItem(void* p, unsigned int bit);  // 140823510
 extern "C" bool CombatInventory_CanEquip(CombatInventory* p, int shift, CombatInventoryItem* obj);  // 140824480
@@ -52,40 +45,12 @@ struct RefObj {
 }
 extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
-struct Struct_14088ce20_owner;
-struct Struct_14088ce20_subsys;
-}
-namespace {
 // Struct_14088ce20_owner_unk20: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14088ce20_owner::unk20; class not known)
 struct Struct_14088ce20_owner_unk20 {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
 };
 static_assert(sizeof(Struct_14088ce20_owner_unk20) == 0x18, "Struct_14088ce20_owner_unk20 layout");
-}
-namespace {
-// Struct_14088ce20_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14088ce20_owner {
-    unsigned char _pad_0[0x20];
-    Struct_14088ce20_owner_unk20* combatController;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14088ce20_owner) == 0x28, "Struct_14088ce20_owner layout");
-}
-namespace {
-// Struct_14088ce20_subsys: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14088ce20_subsys {
-    unsigned char _pad_0[0x158];
-    Struct_14088ce20_owner* controller;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14088ce20_subsys) == 0x160, "Struct_14088ce20_subsys layout");
-}
-namespace {
-// Struct_14088ce20_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14088ce20_tlsBlock {
-    unsigned char _pad_0[0x6A0];
-    Struct_14088ce20_subsys* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_14088ce20_tlsBlock) == 0x6A8, "Struct_14088ce20_tlsBlock layout");
 }
 extern "C" void CombatInventory_Equip(void*, int, CombatInventoryItem*);  // 140824610
 struct BGSSaveGameBuffer;
@@ -99,35 +64,16 @@ extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuff
 // the combat context's (thread local +0x6a0) +0x158 -> +0x20 -> +0x10 -> +0xe0 array (data +0x0, count +0x10) and
 // hand a non-null entry to the node object +0x8 (vfunc 0x50); 0 when there is no object or no entry.
 // Written 2026-11-12 from the retail binary (was a PHASE1 stub returning 0).
-namespace {
-// Struct_14088ce80_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14088ce80_currentThread {
-    unsigned char _pad_0[0x158];
-    char* controller;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14088ce80_currentThread) == 0x160, "Struct_14088ce80_currentThread layout");
-}
 // Opaque_14088ce80_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14088ce80_entry;
-namespace {
-// Struct_14088ce80_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14088ce80_entries {
-    void* items;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int itemCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14088ce80_entries) == 0x18, "Struct_14088ce80_entries layout");
-}
-
 // sub_14088ccf0  name: CombatBehaviorEquipContext::CheckEquipmentChanged  // src: FO4_PDB (?CheckEquipmentChanged@CombatBehaviorEquipContext@@QEAA_NXZ, matched within its source file (tools: small pool), confidence: medium: score 11.3, gap 5.5)
 // sub_14088ccf0: TLS-resolved lookup; swaps a refcounted pointer at a1+8 and clears flag a1+0x10.
 char CombatBehaviorEquipContext::CheckEquipmentChanged() {
     SKD_FN(14088ccf0);
     CombatBehaviorEquipContext* entry /* src: GUESS (medium) */ = this;
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low) TLS array base
-    Struct_14088ccf0_tlsBlock* tlsBlock = (Struct_14088ccf0_tlsBlock*)tlsSlots[g_tls_index];  // src: GUESS (low) per-thread block
-    Struct_14088ccf0_manager* manager = tlsBlock->currentThread;  // src: GUESS (low)
+    ModuleTlsBlock* tlsBlock = tlsSlots[g_tls_index];  // src: GUESS (low) per-thread block
+    Struct_14088ccf0_manager* manager = (Struct_14088ccf0_manager *)tlsBlock->currentThread;  // src: GUESS (low)
     CombatBehaviorController* tree = manager->tree;  // src: GUESS (low)
     CombatController* node = tree->combatController;  // src: GUESS (low)
     CombatInventory* ctx = node->inventory;  // src: GUESS (low) passed to the helpers as p
@@ -174,10 +120,10 @@ char CombatBehaviorEquipContext::EquipItem() {
     SKD_FN(14088ce20);
     CombatBehaviorEquipContext* request /* src: GUESS (low) */ = this;
     // per-thread slot table indexed by the TLS index global
-    Struct_14088ce20_tlsBlock* tlsBlock /* src: GUESS (medium) */ = (Struct_14088ce20_tlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-    Struct_14088ce20_subsys* subsys /* src: GUESS (low) */ = tlsBlock->currentThread;
-    Struct_14088ce20_owner* owner /* src: GUESS (low) */ = subsys->controller;
-    CombatInventory* ctx /* src: GUESS (low) */ = (CombatInventory*)owner->combatController->unk10;
+    ModuleTlsBlock* tlsBlock /* src: GUESS (medium) */ = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
+    CombatBehaviorThread* subsys /* src: GUESS (low) */ = (CombatBehaviorThread *)tlsBlock->currentThread;
+    CombatBehaviorController* owner /* src: GUESS (low) */ = subsys->controller;
+    CombatInventory* ctx /* src: GUESS (low) */ = (CombatInventory*)((Struct_14088ce20_owner_unk20 *)owner->combatController)->unk10;
     CombatInventory_Equip(ctx, request->slot, (CombatInventoryItem*)request->item);
     request->equipped = 1;
     return 1;
@@ -221,9 +167,9 @@ int CombatBehaviorEquipContext::GetEquipmentType() {
     char* obj = (char*)node->item;  // src: GUESS (medium) (node object, vfunc 0x50 target)
     if (!obj) return 0;
     unsigned idx = node->slot;  // src: GUESS (medium) (entry index at +0x0)
-    Struct_14088ce80_entries* entries = (Struct_14088ce80_entries*)*(char**)(*(char**)(*(char**)(((Struct_14088ce80_currentThread*)tls_currentThread)->controller + 0x20) + 0x10) + 0xe0);  // src: GUESS (low) (entry array of combat context)
-    if (idx >= entries->itemCount) return 0;
-    Opaque_14088ce80_entry* entry = (Opaque_14088ce80_entry*)((void**)entries->items)[idx];  // src: GUESS (medium) (entry looked up by index)
+    clib::BSTArray<void>* entries = (clib::BSTArray<void>*)*(char**)(*(char**)(*(char**)((char *)((CombatBehaviorThread*)tls_currentThread)->controller + 0x20) + 0x10) + 0xe0);  // src: GUESS (low) (entry array of combat context)
+    if (idx >= entries->size) return 0;
+    Opaque_14088ce80_entry* entry = (Opaque_14088ce80_entry*)((void**)entries->data)[idx];  // src: GUESS (medium) (entry looked up by index)
     if (!entry) return 0;
     return (*(int (**)(char*, void*))(*(char**)obj + 0x50))(obj, entry);
 }

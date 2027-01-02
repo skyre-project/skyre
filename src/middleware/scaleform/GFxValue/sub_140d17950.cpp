@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Calls two vtable slots on the a1/a3 sub-objects, then conditionally releases two refcounted results.
 #include "types/GASStringContext.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/GVClass_141a287b8.h"
 #include "types/GASObject.h"
 
@@ -14,25 +15,6 @@ struct Struct_140d17950_unk20 {
 static_assert(sizeof(Struct_140d17950_unk20) == 0x70, "Struct_140d17950_unk20 layout");
 }
 
-namespace {
-// Struct_140d17950_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d17950_v11 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d17950_v11) == 0x18, "Struct_140d17950_v11 layout");
-}
-
-namespace {
-// Struct_140d17950_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d17950_v8 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d17950_v8) == 0x18, "Struct_140d17950_v8 layout");
-}
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" unsigned char* GASValue_ctor_0baa0(unsigned char* self, long long* src);  // 140d0baa0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
@@ -61,21 +43,21 @@ extern "C" char sub_140d17950(GASObject* self, GASStringContext* stringContext, 
         funcPair[1] = 0;
     }
     GASValue_dtor(buffer);
-    Struct_140d17950_v8* heldFunction = (Struct_140d17950_v8*)funcPair[0];
+    GRefCountBaseGC_323* heldFunction = (GRefCountBaseGC_323*)funcPair[0];
     if (heldFunction) {
         unsigned char propertyFlags = 3;
         GASValue_ctor_0baa0((unsigned char*)buffer, funcPair);
         (*(void (**)(char*, long long*, long long, char*, unsigned char*))(*(char**)objectInterface + 0x50))(
             objectInterface, (long long*)stringContext, (long long)stringContext->pContext + 0x288, buffer, &propertyFlags);
         GASValue_dtor(buffer);
-        heldFunction = (Struct_140d17950_v8*)(funcPair[0]);
+        heldFunction = (GRefCountBaseGC_323*)(funcPair[0]);
     }
     unsigned char result = reloadedFlags;
     if ((reloadedFlags & 2) == 0) {
         if (heldFunction) {
-            int unk10 = heldFunction->refCount;
+            int unk10 = heldFunction->RefCount;
             if ((unk10 & 0x3ffffff) != 0) {
-                heldFunction->refCount = unk10 - 1;
+                heldFunction->RefCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)heldFunction);
                 result = reloadedFlags;
             }
@@ -83,11 +65,11 @@ extern "C" char sub_140d17950(GASObject* self, GASStringContext* stringContext, 
     }
     funcPair[0] = 0;
     if ((result & 1) == 0) {
-        Struct_140d17950_v11* releasedFrame = (Struct_140d17950_v11*)funcPair[1];
+        GRefCountBaseGC_323* releasedFrame = (GRefCountBaseGC_323*)funcPair[1];
         if (releasedFrame) {
-            int t = releasedFrame->refCount;
+            int t = releasedFrame->RefCount;
             if ((t & 0x3ffffff) != 0) {
-                releasedFrame->refCount = t - 1;
+                releasedFrame->RefCount = t - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)releasedFrame);
             }
         }

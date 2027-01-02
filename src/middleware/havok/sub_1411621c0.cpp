@@ -3,6 +3,8 @@
 // (hkpWorldRayCastCommand), a bigger one a bundle command (up to four rays cast together); every ray gets its own
 // output, one per ray in `outputs`. Writes how many of each it made.
 #include <xmmintrin.h>
+#include "types/_nested.h"
+#include "types/hkpWorldRayCastCommand.h"
 
 namespace {
 struct Struct_1411621c0_bundle {  // the grouping step's bundle (see sub_141161920)
@@ -10,11 +12,6 @@ struct Struct_1411621c0_bundle {  // the grouping step's bundle (see sub_1411619
     int count;                          // 10
 };
 static_assert(sizeof(Struct_1411621c0_bundle) == 0x14, "Struct_1411621c0_bundle layout");
-
-struct Struct_1411621c0_bundles {  // hkLocalArray<bundle>
-    Struct_1411621c0_bundle* data;      // 00
-    int size;                           // 08
-};
 
 struct Struct_1411621c0_rayInput {  // hkpWorldRayCastInput  src: HAVOK_SDK (names only)
     __m128 from;                                // 00
@@ -30,16 +27,6 @@ struct Struct_1411621c0_output {  // hkpWorldRayCastOutput
     unsigned char _pad_0[0x60];
 };
 
-struct Struct_1411621c0_command {  // hkpWorldRayCastCommand  src: HAVOK_SDK (names only)
-    Struct_1411621c0_rayInput rayInput;  // 00
-    Struct_1411621c0_output* results;    // 30
-    int resultsCapacity;                 // 38
-    int numResultsOut;                   // 3C
-    unsigned char _pad_40;
-    unsigned char unk41;  // 41
-    unsigned char _pad_42[0xE];
-};
-static_assert(sizeof(Struct_1411621c0_command) == 0x50, "Struct_1411621c0_command layout");
 
 struct Struct_1411621c0_bundleCommand {  // the command of a bundle of up to four rays
     Struct_1411621c0_rayInput rayInputs[4];  // 00
@@ -63,22 +50,22 @@ __forceinline void SetRay(RayInput* input, const __m128* from, const __m128* to,
 }
 }  // namespace
 
-extern "C" void sub_1411621c0(const Struct_1411621c0_bundles* bundles /* src: GUESS (high) */, const __m128* rayFrom /* src: GUESS (high) */,
+extern "C" void sub_1411621c0(const clib::hkArray* bundles /* src: GUESS (high) */, const __m128* rayFrom /* src: GUESS (high) */,
                               const __m128* rayTo /* src: GUESS (high) */, Struct_1411621c0_output* outputs /* src: GUESS (high) */,
-                              Struct_1411621c0_command* commands /* src: GUESS (high) */, int* numCommandsOut /* src: GUESS (high) */,
+                              hkpWorldRayCastCommand* commands /* src: GUESS (high) */, int* numCommandsOut /* src: GUESS (high) */,
                               Struct_1411621c0_bundleCommand* bundleCommands /* src: GUESS (high) */, int* numBundleCommandsOut /* src: GUESS (high) */) {
     int numCommands = 0;
     int numBundleCommands = 0;
     for (long long i = 0; i < bundles->size; ++i) {
-        const Struct_1411621c0_bundle& bundle = bundles->data[i];
+        const Struct_1411621c0_bundle& bundle = ((Struct_1411621c0_bundle *const)bundles->data)[i];
         const int count = bundle.count;
         if (count == 1) {
             const int ray = bundle.rays[0];
-            SetRay(&commands->rayInput, rayFrom, rayTo, ray);
+            SetRay((Struct_1411621c0_rayInput*)&commands->rayInput, rayFrom, rayTo, ray);
             commands->resultsCapacity = 1;
             commands->numResultsOut = 0;
-            commands->results = &outputs[ray];
-            commands->unk41 = 0;
+            commands->results = (hkpWorldRayCastOutput *)&outputs[ray];
+            commands->stopAfterFirstHit = 0;
             ++commands;
             ++numCommands;
         } else {

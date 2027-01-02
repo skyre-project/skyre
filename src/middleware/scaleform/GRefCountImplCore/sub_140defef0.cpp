@@ -16,16 +16,6 @@ static_assert(sizeof(Struct_140defef0_s_2) == 0x20, "Struct_140defef0_s_2 layout
 }
 
 namespace {
-// Struct_140defef0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140defef0_v5 {
-    char* vtbl;                        // 00  src: GUESS (medium)
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140defef0_v5) == 0x10, "Struct_140defef0_v5 layout");
-}
-
-namespace {
 // Struct_140defef0_d: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140defef0_d {
     unsigned char unk00;  // 00
@@ -70,8 +60,8 @@ extern "C" unsigned int sub_140defef0(GFxDisplayContextFilters* self, GFxDisplay
     GTexture* filterRTT = s->pFilterRTT;
     if (filterRTT)
         _InterlockedExchangeAdd((volatile long*)&filterRTT->RefCount, 1);
-    Struct_140defef0_v5* reloadedFilterRTT = (Struct_140defef0_v5*)d->pFilterRTT;
-    if (reloadedFilterRTT && _InterlockedExchangeAdd((volatile long*)&reloadedFilterRTT->refCount, -1) == 1)
+    GTexture* reloadedFilterRTT = d->pFilterRTT;
+    if (reloadedFilterRTT && _InterlockedExchangeAdd((volatile long*)&reloadedFilterRTT->RefCount, -1) == 1)
         (*(void (**)(void*, int))(reloadedFilterRTT->vtbl))(reloadedFilterRTT, 1);
     d->pFilterRTT = s->pFilterRTT;
     d->mcWidth = s->mcWidth;

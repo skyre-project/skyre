@@ -30,14 +30,6 @@ struct Struct_140a9f6c0_MulInv_child {
 static_assert(sizeof(Struct_140a9f6c0_MulInv_child) == 0x28, "Struct_140a9f6c0_MulInv_child layout");
 }
 namespace {
-// Struct_140a9f6c0_skel: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a9f6c0_skel {
-    unsigned char _pad_0[0x18];
-    char* unk18;  // 18
-};
-static_assert(sizeof(Struct_140a9f6c0_skel) == 0x20, "Struct_140a9f6c0_skel layout");
-}
-namespace {
 // Struct_140a9f6c0_localXf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a9f6c0_localXf {
     unsigned char _pad_0[0x10];
@@ -63,7 +55,7 @@ extern "C" char DAT_1418ea7a0[];
 #include "havok_b_pose.h"
 namespace {
 struct Pose {
-    Struct_140a9f6c0_skel* skel;
+    hkaSkeleton* skel;
     char* out;
     char* pad10;
     char* local;
@@ -292,14 +284,14 @@ char* hkaPose::accessBoneLocalSpace(int bone /* src: GUESS (high) */) {
     SKD_FN(140a9f6c0);
     Pose* pose /* src: GUESS (high) */ = (Pose*)this;
     long long boneIdx = bone;  // src: GUESS (high) (widened copy of bone index)
-    long long boneCount = ((hkaSkeleton*)pose->skel)->bones.size;  // src: GUESS (high) (skeleton bone count)
+    long long boneCount = pose->skel->bones.size;  // src: GUESS (high) (skeleton bone count)
     pose->flags[bone] |= 4;  // mark the root bone visited
     long long next = (long long)bone + 1;  // src: GUESS (high) (first descendant candidate)
     long long child = next;  // src: GUESS (medium) (walking index over later bones)
     if (next < boneCount) {
         long long childOff = 0x30LL * (bone + 1);  // src: GUESS (medium) (output byte offset of child)
         do {
-            short parentIdx = ((short*)(((hkaSkeleton*)pose->skel)->parentIndices.data))[child];  // src: GUESS (high) (parent index table)
+            short parentIdx = ((short*)(pose->skel->parentIndices.data))[child];  // src: GUESS (high) (parent index table)
             if (parentIdx != -1) {
                 unsigned* flagsBase = pose->flags;  // src: GUESS (medium) (per-bone flag array)
                 if (flagsBase[parentIdx] & 4) {
@@ -329,7 +321,7 @@ char* hkaPose::accessBoneLocalSpace(int bone /* src: GUESS (high) */) {
     unsigned* flags = pose->flags;
     if (flags[boneIdx] & 1) {
         char* localBase = pose->local;  // src: GUESS (medium) (local transform array)
-        short pIdx = ((short*)pose->skel->unk18)[boneIdx];  // src: GUESS (medium) (parent of this bone)
+        short pIdx = ((short*)pose->skel->parentIndices.data)[boneIdx];  // src: GUESS (medium) (parent of this bone)
         if (pIdx == -1) {
             Struct_140a9f6c0_outXf* outXf = (Struct_140a9f6c0_outXf*)&((Struct_140a9f6c0_a2_el*)pose->out)[boneIdx];  // src: GUESS (medium) (output transform of bone)
             const Struct_140a9f6c0_localXf* localXf = (Struct_140a9f6c0_localXf*)&((Struct_140a9f6c0_a1_el*)localBase)[boneIdx];  // src: GUESS (medium) (local transform of bone)
@@ -380,14 +372,14 @@ void* hkaPose::accessUnsyncedPoseLocalSpace() {
 // sub_140aa01e0: flag-propagation pass over record arrays, then clears flag bits 2..4 (mask 0xFFFFFFE3).
 void hkaPose::enforceSkeletonConstraintsLocalSpace() {
     SKD_FN(140aa01e0);
-    long long count = ((hkaSkeleton*)this->skeleton)->bones.size;  // src: GUESS (medium) (record count)
+    long long count = this->skeleton->bones.size;  // src: GUESS (medium) (record count)
     hkaPose_syncLocalSpace(this);
     long long index = 0;  // src: GUESS (medium) (loop index over records)
     long long entryOff = 0;  // src: GUESS (medium) (stride 0x10 offset)
     long long recOff = 0;  // src: GUESS (medium) (stride 0x30 offset)
     if (count > 0) {
         do {
-            hkaSkeleton* rec = (hkaSkeleton*)this->skeleton;  // src: GUESS (medium)
+            hkaSkeleton* rec = this->skeleton;  // src: GUESS (medium)
             if (*(char*)((char*)rec->bones.data + entryOff + 8)) {
                 *(__m128*)((char*)this->localPose + recOff) = *(__m128*)((char*)rec->referencePose.data + recOff);
                 *(unsigned*)((char*)this->boneFlags + 4 * index) |= 2u;
@@ -433,7 +425,7 @@ void* hkaPose::calculateBoneModelSpace(int idx /* src: GUESS (high) */) {
     s64 bone = targetBone;  // src: GUESS (medium)
     // Walk up while the bone is dirty; stop at the root (parent == -1) and resolve it directly.
     while (boneFlags[bone] & 2) {
-        short* parentIdx = (short*)((hkaSkeleton*)self->skeleton)->parentIndices.data;  // src: GUESS (medium)
+        short* parentIdx = (short*)self->skeleton->parentIndices.data;  // src: GUESS (medium)
         short parentBone = parentIdx[bone];  // src: GUESS (medium)
         if (parentBone == -1) {
             Xf* s = &localPose[(int)bone];  // src: GUESS (low)
@@ -450,7 +442,7 @@ void* hkaPose::calculateBoneModelSpace(int idx /* src: GUESS (high) */) {
     // Compose pending bones from the topmost dirty one down to the target.
     for (long long i = (int)bone + 1; i <= targetBone; ++i) {  // src: GUESS (medium)
         if (!(boneFlags[i] & 8)) continue;
-        short* parentIdx = (short*)((hkaSkeleton*)self->skeleton)->parentIndices.data;  // src: GUESS (medium)
+        short* parentIdx = (short*)self->skeleton->parentIndices.data;  // src: GUESS (medium)
         Xf* pw = &worldPose[parentIdx[i]];  // src: GUESS (medium)
         __m128 a = localPose[i].pos;  // src: GUESS (low)
         __m128 q = pw->rot;  // src: GUESS (low)
@@ -565,14 +557,14 @@ void hkaPose::syncModelSpace() {
     // Skip the whole pass once the done flag at +0x38 is set.
     if (!this->isModelInSync) {
         s64 recordIndex = 0;  // src: GUESS (high)
-        long long recordCount = ((hkaSkeleton*)this->skeleton)->bones.size;  // src: GUESS (medium)
+        long long recordCount = this->skeleton->bones.size;  // src: GUESS (medium)
         if (recordCount > 0) {
             long long recordOffset = 0;  // src: GUESS (high)
             do {
                 // Only records with dirty bit 2 set are transformed.
                 if ((*(unsigned char*)&((Struct_140a9f4e0_unk28_el*)this->boneFlags)[recordIndex].flags & 2) != 0) {
                     __m128* srcXform = (__m128*)(recordOffset + (long long)this->localPose);  // src: GUESS (medium)
-                    short boneIdx = ((short*)(((hkaSkeleton*)this->skeleton)->parentIndices.data))[recordIndex];  // src: GUESS (medium)
+                    short boneIdx = ((short*)(this->skeleton->parentIndices.data))[recordIndex];  // src: GUESS (medium)
                     if (boneIdx == (short)0xFFFF) {
                         // 0xFFFF means no bone: copy the source transform through unchanged.
                         long long dst = (long long)this->modelSpacePose;  // src: GUESS (medium)

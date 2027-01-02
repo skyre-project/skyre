@@ -29,14 +29,6 @@ struct Struct_140613ff0_nextEntry {
 static_assert(sizeof(Struct_140613ff0_nextEntry) == 0x20, "Struct_140613ff0_nextEntry layout");
 }
 
-namespace {
-// Struct_140613ff0_prevEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140613ff0_prevEntry {
-    unsigned char _pad_0[0x18];
-    char* sentinel;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140613ff0_prevEntry) == 0x20, "Struct_140613ff0_prevEntry layout");
-}
 extern "C" void BSCRC32_CRC_4Bytes(unsigned*, int);  // 140ce2570
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
@@ -54,7 +46,7 @@ extern "C" bool sub_140613ff0(clib::BSTScatterTable* self, int* key /* src: GUES
     if (self->entries != nullptr) {
         Struct_140613ff0_entry* entry = &((Struct_140613ff0_entry*)self->entries)[(unsigned long long)((self->capacity - 1u) & hash)];  // src: GUESS (medium) bucket entry
         if (entry->next != 0) {
-            Struct_140613ff0_prevEntry* prevEntry = 0;  // src: GUESS (medium) previous entry in chain
+            clib::BSTScatterTable* prevEntry = 0;  // src: GUESS (medium) previous entry in chain
             char** nextSlot;  // src: GUESS (medium) pointer to entry's next field
             do {
                 nextSlot = (char**)&entry->next;
@@ -63,7 +55,7 @@ extern "C" bool sub_140613ff0(clib::BSTScatterTable* self, int* key /* src: GUES
                     Struct_140613ff0_nextEntry* nextEntry = (Struct_140613ff0_nextEntry*)*nextSlot;  // src: GUESS (medium) next entry in chain
                     if ((char*)nextEntry == (char*)self->sentinel) {
                         // last entry in chain: relink predecessor to the tail sentinel
-                        if (prevEntry != 0) prevEntry->sentinel = (char*)self->sentinel;
+                        if (prevEntry != 0) prevEntry->sentinel = (void *)(char*)self->sentinel;
                         *nextSlot = 0;
                     } else {
                         *nextSlot = 0;
@@ -84,7 +76,7 @@ extern "C" bool sub_140613ff0(clib::BSTScatterTable* self, int* key /* src: GUES
                     *(int*)&self->free += 1;
                     return true;
                 }
-                prevEntry = (Struct_140613ff0_prevEntry*)entry;
+                prevEntry = (clib::BSTScatterTable*)entry;
                 entry = (Struct_140613ff0_entry*)*nextSlot;
             } while (*nextSlot != (char*)self->sentinel);
         }

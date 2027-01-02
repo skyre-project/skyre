@@ -46,22 +46,11 @@ static_assert(sizeof(Struct_1404d35d0_entry) == 0x10, "Struct_1404d35d0_entry la
 }
 
 namespace {
-// Struct_1404d35d0_pendingArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d35d0_pendingArr {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404d35d0_pendingArr) == 0x18, "Struct_1404d35d0_pendingArr layout");
-}
-
-namespace {
 // Struct_1404d35d0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d35d0_ctx {
     void* list;                         // 00  src: GUESS (low)
     void* edgeRecords;                         // 08  src: GUESS (low)
-    Struct_1404d35d0_pendingArr* pendingArr;  // 10  src: GUESS (low)
+    clib::BSTArray<void>* pendingArr;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d35d0_ctx) == 0x18, "Struct_1404d35d0_ctx layout");
 }
@@ -201,13 +190,13 @@ extern "C" long long sub_1404d35d0(Struct_1404d35d0_ctx* ctx /* src: GUESS (medi
         }
     } else {
         unsigned short wordValue = ownerRec->triangleIndex;  // src: GUESS (medium)
-        Struct_1404d35d0_pendingArr* pendingArr = ctx->pendingArr;  // src: GUESS (medium)
+        clib::BSTArray<void>* pendingArr = ctx->pendingArr;  // src: GUESS (medium)
         Functor f;
         f.vtbl = vtbl_1417e16e8;
         f.arr = pendingArr;
-        unsigned newIdx = BSTArrayBase_AddUninitialized((unsigned*)&pendingArr->count, &f, pendingArr->capacity, 0x10);  // src: GUESS (medium)
+        unsigned newIdx = BSTArrayBase_AddUninitialized((unsigned*)&pendingArr->size, &f, pendingArr->capacity, 0x10);  // src: GUESS (medium)
         if (newIdx != 0xffffffffu) {
-            Struct_1404d35d0_slot* slot = &((Struct_1404d35d0_slot*)pendingArr->entries)[(unsigned long long)newIdx];  // src: GUESS (medium)
+            Struct_1404d35d0_slot* slot = &((Struct_1404d35d0_slot*)pendingArr->data)[(unsigned long long)newIdx];  // src: GUESS (medium)
             slot->navmeshInfo = owner;
             slot->wordValue = wordValue;
         }

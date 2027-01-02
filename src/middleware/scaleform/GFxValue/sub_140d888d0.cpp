@@ -2,24 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d888d0: builds a "obj = *(ptr) & mask" style expression string via cfdf30 into a 9-qword buffer, emits "=" and "&" operators, then releases refcounted temporaries.
 #include "types/GMemoryHeap.h"
+#include "types/GASStringNode.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d888d0_name: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d888d0_name {
-    unsigned char _pad_0[0x18];
-    unsigned int length;  // 18  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140d888d0_xFFFFFFFFFFFFFFFCULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d888d0_xFFFFFFFFFFFFFFFCULL {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d888d0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -67,7 +53,7 @@ extern "C" void sub_140d888d0(Struct_140d888d0_a1* self, char** name, char* valu
     Struct_140d888d0_v11* object;
     GStringBuffer_ctor_fcaa0((char*)buffer, GMemory_pGlobalHeap);
     GString_ctor_fc9d0(&nameString);
-    sub_140d1f2e0(*(char**)*name, (char*)(unsigned long long)((Struct_140d888d0_name*)(*name))->length, (char*)&nameString);
+    sub_140d1f2e0(*(char**)*name, (char*)(unsigned long long)((GASStringNode*)(*name))->Size, (char*)&nameString);
     Scaleform_StringBuffer_AppendString(buffer, (char*)(nameString & 0xFFFFFFFFFFFFFFFCULL) + 0xC, *(unsigned long long*)(nameString & 0xFFFFFFFFFFFFFFFCULL) & 0x7FFFFFFFFFFFFFFFULL);
     Scaleform_StringBuffer_AppendString(buffer, str_Char3D, 0xFFFFFFFFFFFFFFFFULL);
     GString_Clear(&nameString);
@@ -78,7 +64,7 @@ extern "C" void sub_140d888d0(Struct_140d888d0_a1* self, char** name, char* valu
     GString_assign_fd330(self->queryString, buffer);
     if (--(object->refCount) == 0)
         GASStringNode_ReleaseNode((Obj*)object);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d888d0_xFFFFFFFFFFFFFFFCULL*)(nameString & 0xFFFFFFFFFFFFFFFCULL))->refCount[0], -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(nameString & 0xFFFFFFFFFFFFFFFCULL))->refCount)[0], -1) == 1) {
         char* g = GMemory_pGlobalHeap;
         ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)(nameString & 0xFFFFFFFFFFFFFFFCULL));
     }

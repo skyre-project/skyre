@@ -79,24 +79,6 @@ struct Struct_14045f920_slot {
 // BGSPackageDataRef in sub_14045f510: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
-// Struct_14045f920_t: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14045f920_t {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x14];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x14];
-    char* baseObject;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0xC];
-    float positionX;                        // 54  src: GUESS (medium)
-    float positionY;                        // 58  src: GUESS (medium)
-    float positionZ;                        // 5C  src: GUESS (medium)
-    char* targetCell;                        // 60  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14045f920_t) == 0x68, "Struct_14045f920_t layout");
-}
-
-namespace {
 // Struct_14045f920_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14045f920_cur {
     unsigned char _pad_0[0x68];
@@ -131,25 +113,6 @@ struct Struct_14045f920_t2 {
 static_assert(sizeof(Struct_14045f920_t2) == 0x68, "Struct_14045f920_t2 layout");
 }
 
-namespace {
-// Struct_14045f920_tA: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14045f920_tA {
-    unsigned char _pad_0[0xC8];
-    unsigned int actorStateFlags;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x2C];
-    char* currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14045f920_tA) == 0x100, "Struct_14045f920_tA layout");
-}
-
-namespace {
-// Struct_14045f920_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14045f920_target {
-    unsigned char _pad_0[0x60];
-    char* parentCell;  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14045f920_target) == 0x68, "Struct_14045f920_target layout");
-}
 // Opaque_1406a58b0_loc: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a58b0_loc;
 
@@ -642,12 +605,12 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
     float radiusScale, kDeg;  // xmm10, xmm9
 
     {
-        Struct_14045f920_t* t = (Struct_14045f920_t*)f.target;
+        TESObjectREFR* t = (TESObjectREFR*)f.target;
         if (!t) goto L_15b1;
         unsigned fl = t->formFlags;
         if ((fl >> 5) & 1) goto L_15b1;
         if ((fl >> 0xb) & 1) goto L_15b1;
-        if (t->baseObject == *(char**)&this->activateObject) {
+        if ((char *)t->data.objectReference == *(char**)&this->activateObject) {
             if (((unsigned char (*)(char*, bool))((const Actor_vtbl*)(vtab((char*)t)))->IsDead)((char*)t, true)) goto L_15b1;  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
@@ -727,8 +690,8 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
                 IAIWorldLocation_Destroy(*(char**)&this->location);
                 unsigned m = actor->actorState1.lifeState & 0x1c0000;
                 float rad = (m == 0 || m == 0x140000) ? gf(fAIMarkerDestinationRadius) : gf(fAIMarkerDestinationRadius) * radiusScale;
-                Struct_14045f920_t* t = (Struct_14045f920_t*)f.target;
-                char* targetCell = t->targetCell;
+                TESObjectREFR* t = (TESObjectREFR*)f.target;
+                char* targetCell = (char *)t->parentCell;
                 float s = AIProcess_GetFurnitureEntryAngle((char*)proc);
                 char* loc = TESObjectREFR_GetWorldSpace((char*)t);
                 *(char**)&this->location = BGSAIWorldLocationPointRadius_Create_48ee0(AIProcess_GetFurnitureEntryPosition((char*)proc), targetCell, loc, rad, s);
@@ -836,10 +799,10 @@ L_8ab:
         float* here = AIProcess_GetLastSeenLocation((char*)proc);
         float dist = 0.0f;
         if (here) {
-            Struct_14045f920_t* t = (Struct_14045f920_t*)f.target;
-            float dz = here[2] - t->positionZ;
-            float dy = here[1] - t->positionY;
-            float dx = here[0] - t->positionX;
+            TESObjectREFR* t = (TESObjectREFR*)f.target;
+            float dz = here[2] - t->data.location.z;
+            float dy = here[1] - t->data.location.y;
+            float dx = here[0] - t->data.location.x;
             dist = sqrtf(dx * dx + dy * dy + dz * dz);
         }
         if (!fE8) {
@@ -850,8 +813,8 @@ L_8ab:
         }
     }
     if (TESObjectREFR_IsFurniture_ffa40(f.target)) {
-        Struct_14045f920_t* t = (Struct_14045f920_t*)f.target;
-        if (t && (t->refCount & 0x3ff) == 0)
+        TESObjectREFR* t = (TESObjectREFR*)f.target;
+        if (t && (t->_refCount & 0x3ff) == 0)
             f.hRel = *(unsigned*)BSUntypedPointerHandle_16_10_hNull;
         else
             CreateRefHandle(&f.hRel, (char*)t);
@@ -915,9 +878,9 @@ L_8ab:
     }
     {
         char* t = f.target;
-        Struct_14045f920_tA* tA = 0;
-        if (t) tA = (Struct_14045f920_tA*)((((TESObjectREFR*)t)->formType == 0x3e) ? t : 0);
-        if (tA && (tA->actorStateFlags & 0x3c000) == 0xc000) {
+        Actor* tA = 0;
+        if (t) tA = (Actor*)((((TESObjectREFR*)t)->formType == 0x3e) ? t : 0);
+        if (tA && (tA->actorState1.lifeState & 0x3c000) == 0xc000) {
             if (proc->GetCurrentFurnitureMarkerID_1407253c0() != 0xffffffffu) {
                 unsigned saved = tls_memContext;
                 tls_memContext = MC_NM_PATH;
@@ -925,7 +888,7 @@ L_8ab:
                 char* req = mem ? PathingRequest_ctor_e3260(mem) : 0;
                 BSTSmartPointer_assign_sub((char*)&this->request, req);
                 float requestRadius = gf(fAIMarkerDestinationRadius);
-                char* targetCell = ((Struct_14045f920_target*)f.target)->parentCell;
+                char* targetCell = (char *)((TESObjectREFR*)f.target)->parentCell;
                 char* loc = TESObjectREFR_GetWorldSpace(f.target);
                 float* pointOrigin = AIProcess_GetFurnitureEntryPosition((char*)proc);
                 actor->BuildRequest((char*)&this->request, pointOrigin, (TESObjectCELL*)targetCell, (TESForm*)loc, requestRadius, 0);
@@ -1037,8 +1000,8 @@ L_10df: {
     char* t = f.target;
     if (t && t == *(char**)g_pPlayer) {
         if (fD8) goto L_1388;
-        Struct_14045f920_tA* tA = (Struct_14045f920_tA*)((((TESObjectREFR*)t)->formType == 0x3e) ? t : 0);
-        if (!AIProcess_CanForceGreet(tA->currentProcess, actor)) goto L_13e3;
+        Actor* tA = (Actor*)((((TESObjectREFR*)t)->formType == 0x3e) ? t : 0);
+        if (!AIProcess_CanForceGreet((char *)tA->currentProcess, actor)) goto L_13e3;
     } else {
         if (fD8) goto L_1388;
     }
@@ -1099,7 +1062,7 @@ L_1291:
     }
     {
         char* t = f.target;
-        Struct_14045f920_tA* tA = (Struct_14045f920_tA*)((((TESObjectREFR*)t)->formType == 0x3e) ? t : 0);
+        Actor* tA = (Actor*)((((TESObjectREFR*)t)->formType == 0x3e) ? t : 0);
         if ((char*)actor == (char*)tA) {
             if (!((int (*)(char*))((const IAITarget_vtbl*)(vtab(*(char**)&this->activateItem)))->IsValidTarget)(*(char**)&this->activateItem)) {  // class: GUESS (confidence: medium) (read, not recorded)
                 --this->numToActivate;
@@ -1110,7 +1073,7 @@ L_1291:
         }
         if (tA) {
             if (Actor_IsTryingToEnterFurniture((char*)tA)) {
-                AIProcess_ProcessGetUpOneHour(tA->currentProcess, (char*)tA);
+                AIProcess_ProcessGetUpOneHour((char *)tA->currentProcess, (char*)tA);
                 goto L_13e3;
             }
         }

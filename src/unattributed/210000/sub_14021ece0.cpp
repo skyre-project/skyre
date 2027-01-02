@@ -1,17 +1,8 @@
 // name: BipedAnim::ReleaseResources  // src: GUESS (confidence: medium) (called from BipedAnim dtor; releases node at +0x70 and two refcounted members at +0x60 and +0x20)
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include <intrin.h>
-
-namespace {
-// Struct_14021ece0_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14021ece0_refA {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14021ece0_refA) == 0x10, "Struct_14021ece0_refA layout");
-}
 
 namespace {
 // Struct_14021ece0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -30,7 +21,7 @@ extern "C" void BSTDeque_Clear(void* self);  // 14021eab0
 
 extern "C" void sub_14021ece0(Struct_14021ece0_self* self) {
     BSModelDB_ReleaseEntry(self->modelEntry);
-    Struct_14021ece0_refA* refA = (Struct_14021ece0_refA*)self->refA;  // src: GUESS (low)
+    CountedObject* refA = (CountedObject*)self->refA;  // src: GUESS (low)
     if (refA) {
         // Drop one reference; release through the vtable when it was the last.
         if (_InterlockedExchangeAdd((volatile long*)&refA->refCount, -1) == 1)

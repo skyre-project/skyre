@@ -2,6 +2,7 @@
 // sub_1405c7510: recursive NiAVObject scene graph traversal updating shader property field +0x282
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/NiNode.h"
 
 namespace {
 // Struct_1405c7510_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -58,18 +59,6 @@ struct Struct_1405c7510_a1 {
     void* prop;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405c7510_a1) == 0x48, "Struct_1405c7510_a1 layout");
-}
-
-namespace {
-// Struct_1405c7510_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405c7510_node {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (low)
-    unsigned char _pad_120[0x2];
-    unsigned short count;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1405c7510_node) == 0x128, "Struct_1405c7510_node layout");
 }
 
 extern "C" char DAT_143337678[];
@@ -129,17 +118,17 @@ extern "C" unsigned int sub_1405c7510(Struct_1405c7510_a1* object /* src: GUESS 
         }
     }
 
-    Struct_1405c7510_node* node = (Struct_1405c7510_node*)(*(void* (**)(void*))(object->vtbl)->unk18)(object);
+    NiNode* node = (NiNode*)(*(void* (**)(void*))(object->vtbl)->unk18)(object);
     if (!node) {
         return 0;
     }
 
-    unsigned int count = node->count;
+    unsigned int count = node->children.freeIdx;
     for (unsigned int i = 0; i < count; ++i) {
         if (res == 1) {
             break;
         }
-        void** children = (void**)node->children;
+        void** children = (void**)node->children.data;
         res = sub_1405c7510((Struct_1405c7510_a1*)(children[i]), traversal);
     }
     return res;

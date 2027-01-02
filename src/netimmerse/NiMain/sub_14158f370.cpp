@@ -1,20 +1,12 @@
 // name: NiTableOwner::NiTableOwner  // src: GUESS (confidence: low) (zeroes header, addrefs owner at +0x20, allocates three 0xFFFF-entry zeroed tables via MemoryManager)
 // Init: zero header, addref a2, allocate+zero three MM tables; returns a1.
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include <intrin.h>
 
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-
-namespace {
-// Struct_14158f370_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14158f370_owner {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14158f370_owner) == 0xC, "Struct_14158f370_owner layout");
-}
 
 namespace {
 // Struct_14158f370_table0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -47,7 +39,7 @@ static_assert(sizeof(Struct_14158f370_self) == 0x28, "Struct_14158f370_self layo
 }
 
 
-extern "C" char* sub_14158f370(Struct_14158f370_self* self /* src: GUESS (high) */, Struct_14158f370_owner* owner /* src: GUESS (medium) */) {
+extern "C" char* sub_14158f370(Struct_14158f370_self* self /* src: GUESS (high) */, CountedObject* owner /* src: GUESS (medium) */) {
     self->vertexCount = 0;
     self->positions = 0;
     self->weights = 0;

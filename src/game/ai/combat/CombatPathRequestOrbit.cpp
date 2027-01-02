@@ -1,6 +1,7 @@
 // CombatPathRequestOrbit: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathRequestOrbit.h
 #include "types/CombatPathRequestOrbit.h"
+#include "engine_views.h"
 #include "types/CombatController.h"
 #include "types/BGSSaveGameBuffer.h"
 #include <windows.h>
@@ -23,14 +24,6 @@ struct Struct_1408daf80_unk00 {
     Struct_1408daf80_held* unk118;  // 118
 };
 static_assert(sizeof(Struct_1408daf80_unk00) == 0x120, "Struct_1408daf80_unk00 layout");
-}
-namespace {
-// Struct_1408daf80_held_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408daf80_held_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408daf80_held_2) == 0x10, "Struct_1408daf80_held_2 layout");
 }
 namespace {
 // Struct_1408daf80_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -73,10 +66,10 @@ void CombatPathRequestOrbit::SetupRequest(CombatPathT* other /* src: GUESS (medi
     CombatPathRequestOrbit* self /* src: GUESS (medium) */ = this;
     Struct_1408daf80_held* held = (((Struct_1408daf80_unk00 *)self->request))->unk118;  // src: GUESS (medium)
     if (held)
-        _InterlockedIncrement((volatile long*)((Struct_1408daf80_held_2*)held)->refCount);
+        _InterlockedIncrement((volatile long*)&((CountedObject*)held)->refCount);
     held->orbitRadius = (*(unsigned int*)&self->orbitRadius);
     held->actor = other->actor;
     // Drop the temporary reference; the last release runs the object's slot-0 virtual (destructor).
-    if (_InterlockedExchangeAdd((volatile long*)((Struct_1408daf80_held_2*)held)->refCount, -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((CountedObject*)held)->refCount, -1) == 1)
         ((PolymorphicObject*)((char*)held))->DeletingDtor(1);
 }

@@ -2,6 +2,7 @@
 // Layout: types/TESPackage.h
 // Part 6: methods whose helper headers / declarations cannot share a translation unit with TESPackage.cpp.
 #include "types/TESPackage.h"
+#include "types/TESObjectTREE.h"
 #include "types/TESFurniture.h"
 #include "types/MagicItem.h"
 #include "polymorphic_object.h"
@@ -24,14 +25,6 @@ struct Struct_TESNPC_faceNPC {
 }
 extern "C" char TESFurniture_CanSleepOn(long long*);
 extern "C" char TESFurniture_CanSitOn(long long*);
-namespace {
-// Struct_14049e030_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14049e030_this {
-    unsigned char _pad_0[0x78];
-    long long produceItem;  // 78  src: GUESS (low)
-};
-}
-
 // sub_14049dca0  name: TESPackage::FormMatchesPackageObjectType  // src: FO4_PDB (order: between 14049d7a0 and 14049e030; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 857, here 892)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // static
@@ -132,7 +125,7 @@ int TESPackage::GetObjectTypeFromForm(TESBoundObject* self) {
         case 0x21:
         case 0x31: return 8;
         case 0x26:
-            if (((Struct_14049e030_this*)self)->produceItem != 0) return 9;
+            if (((TESObjectTREE*)self)->produceItem != 0) return 9;
             break;
         case 0x27: return 9;
         case 0x28: return 0xa;

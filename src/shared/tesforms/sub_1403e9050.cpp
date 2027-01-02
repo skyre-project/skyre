@@ -1,6 +1,7 @@
 // name: TESObjectREFR::UnregisterHandlePair  // src: GUESS (confidence: low) (loops over two 64-bit keys at +0x248, looks each up in a hash table, refcounts the value, then calls)
 // sub_1403e9050: scatter-table lookup and removal over two keys at a1 + 0x248
 #include "types/AnimationClipDataSingleton.h"
+#include "types/BSTScatterTableEntry_64_64.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "skd_ints.h"
@@ -24,7 +25,6 @@ struct Struct_1403e9050_self {
 };
 static_assert(sizeof(Struct_1403e9050_self) == 0x250, "Struct_1403e9050_self layout");
 }
-
 
 extern "C" int sub_1403ea820(void*, void*);
 extern "C" void ReleaseAnimationProjectData(void* self);  // 1403ec3b0

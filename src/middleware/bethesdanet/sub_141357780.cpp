@@ -3,34 +3,8 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141357780_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141357780_c {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141357780_c) == 0xC, "Struct_141357780_c layout");
-}
-
-namespace {
-// Struct_141357780_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141357780_c2 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141357780_c2) == 0xC, "Struct_141357780_c2 layout");
-}
-
-namespace {
-// Struct_141357780_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141357780_v14 {
-    char* vtbl;                        // 00  src: GUESS (medium)
-    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141357780_v14) == 0x10, "Struct_141357780_v14 layout");
-}
+#include "types/std__Ref_count_base.h"
+#include "engine_views.h"
 
 namespace {
 // Struct_141357780_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -122,10 +96,10 @@ extern "C" void* sub_141357780(char* self, Struct_141357780_sp* sp, Struct_14135
     bnet_Request_AddStandardHeaders(self);
 
     SP2 sessionToken = {0, 0};
-    Struct_141357780_c* c = (Struct_141357780_c*)sp->controlBlock;
+    CountedObject* c = (CountedObject*)sp->controlBlock;
     if (c) {
         _InterlockedIncrement((volatile long*)&c->refCount);
-        c = (Struct_141357780_c*)sp->controlBlock;
+        c = (CountedObject*)sp->controlBlock;
     }
     sessionToken.p = sp->session;
     sessionToken.c = c;
@@ -133,22 +107,22 @@ extern "C" void* sub_141357780(char* self, Struct_141357780_sp* sp, Struct_14135
 
     if (((char*)p)[0x18]) {
         SP2 languageSession = {0, 0};
-        Struct_141357780_c2* c2 = (Struct_141357780_c2*)sp->controlBlock;
+        CountedObject* c2 = (CountedObject*)sp->controlBlock;
         if (c2) {
             _InterlockedIncrement((volatile long*)&c2->refCount);
-            c2 = (Struct_141357780_c2*)sp->controlBlock;
+            c2 = (CountedObject*)sp->controlBlock;
         }
         languageSession.p = sp->session;
         languageSession.c = c2;
         AddLanguageHeader(self, &languageSession);
     }
 
-    Struct_141357780_v14* controlBlock = (Struct_141357780_v14*)sp->controlBlock;
+    std__Ref_count_base* controlBlock = (std__Ref_count_base*)sp->controlBlock;
     if (controlBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->useCount, -1) == 1) {
             (*(void (**)(char*))(controlBlock->vtbl))((char*)controlBlock);
             if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
-                (*(void (**)(char*))(controlBlock->vtbl + 8))((char*)controlBlock);
+                (*(void (**)(char*))((char *)controlBlock->vtbl + 8))((char*)controlBlock);
         }
     }
 

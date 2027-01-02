@@ -2,14 +2,7 @@
 // sub_140d7a660: hash-table insert with conditional grow, chain probe and entry placement (copy value + object)
 #include <windows.h>
 #include "skd_ints.h"
-
-namespace {
-// Struct_140d7a660_map: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d7a660_map {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140d7a660_buckets_el: the fields this code uses; src: SHAPE (5 accesses, class not known)
@@ -18,15 +11,6 @@ struct Struct_140d7a660_buckets_el {
     unsigned long long chainNext;           // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];         // 18
 };
-}
-
-namespace {
-// Struct_140d7a660_buckets_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d7a660_buckets_2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d7a660_buckets_2) == 0x10, "Struct_140d7a660_buckets_2 layout");
 }
 
 namespace {
@@ -74,7 +58,7 @@ extern "C" void sub_140d7a660(u64* map /* src: GUESS (medium) */, unsigned long 
     }
     HashSetBase_Resize(map, key, newCapacity, key);
 L6:
-    unsigned long long bucket = (((Struct_140d7a660_map*)(*map))->sizeMask) & hash;  // src: GUESS (medium)
+    unsigned long long bucket = (((GHashSetBase__TableType*)(*map))->SizeMask) & hash;  // src: GUESS (medium)
     ++*(unsigned long long*)(*map);
     char* buckets = (char*)(*map);  // src: GUESS (medium)
     Struct_140d7a660_freeSlot* slot = (Struct_140d7a660_freeSlot*)&((Struct_140d7a660_buckets_el*)buckets)[bucket];  // src: GUESS (medium)
@@ -88,7 +72,7 @@ L6:
     } else {
         unsigned long long probe = bucket;  // src: GUESS (medium)
         do {
-            probe = ((Struct_140d7a660_buckets_2*)buckets)->sizeMask & (probe + 1);
+            probe = ((GHashSetBase__TableType*)buckets)->SizeMask & (probe + 1);
         } while (((Struct_140d7a660_buckets_el*)buckets)[probe].chainNext != 0xFFFFFFFFFFFFFFFEULL);
         unsigned long long slotHome = slot->homeBucket;  // src: GUESS (medium)
         Struct_140d7a660_freeSlot* freeSlot = (Struct_140d7a660_freeSlot*)&((Struct_140d7a660_buckets_el*)buckets)[probe];  // src: GUESS (medium)

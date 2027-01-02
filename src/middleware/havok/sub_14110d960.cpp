@@ -1,6 +1,7 @@
 // name: hkGeometryUtils::removeDuplicateTriangles  // src: LE_MAP (?removeDuplicateTriangles@hkGeometryUtils@@SAXAAUhkGeometry@@AAV?$hkArray@HUhkContainerHeapAllocator@@@@_N@Z, matched by unique string " duplicate triangles out of a total of ")
 // sub_14110d960: hkGeometryUtils::removeDuplicateTrianglesFast
 #include "types/hkError.h"
+#include "types/hkMemoryAllocator.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "types/hkOstream.h"
@@ -38,25 +39,6 @@ struct Struct_14110d960_data_el {
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_14110d960_data_el) == 0x18, "Struct_14110d960_data_el layout");
-}
-
-namespace {
-// Struct_14110d960_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14110d960_DAT_1420bce08 {
-    unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14110d960_DAT_1420bce08) == 0x28, "Struct_14110d960_DAT_1420bce08 layout");
-}
-
-namespace {
-// Struct_14110d960_DAT_1420bce00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14110d960_DAT_1420bce00 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14110d960_DAT_1420bce00) == 0x28, "Struct_14110d960_DAT_1420bce00 layout");
 }
 
 namespace {
@@ -286,13 +268,13 @@ extern "C" void sub_14110d960(Struct_14110d960_a1* meshIn /* src: GUESS (low) */
     int oldCapFlags = meshIn->capFlags;
     if ((oldCapFlags & 0x3FFFFFFF) < newTris.size) {
         if (oldCapFlags >= 0) {
-            (*(void(__fastcall**)(void**, void*, int))((Struct_14110d960_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            (*(void(__fastcall**)(void**, void*, int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 (void**)(&hkContainerHeapAllocator_s_alloc),
                 meshIn->triangles,
                 (oldCapFlags & 0x3FFFFFFF) << 4);
         }
         dupTotal = newTris.size << 4;
-        meshIn->triangles = (*(void*(__fastcall**)(void**, int*))((Struct_14110d960_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk18)(
+        meshIn->triangles = (*(void*(__fastcall**)(void**, int*))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufAlloc)(
             (void**)(&hkContainerHeapAllocator_s_alloc),
             &dupTotal);
         meshIn->capFlags = dupTotal / 16;
@@ -322,7 +304,7 @@ extern "C" void sub_14110d960(Struct_14110d960_a1* meshIn /* src: GUESS (low) */
     int veCap = vertEdges.capacityAndFlags;
     vertEdges.size = 0;
     if (veCap >= 0) {
-        (*(void(__fastcall**)(void**, void*, int))((Struct_14110d960_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void**, void*, int))&((hkMemoryAllocator_vtbl*)hkContainerTempAllocator_s_alloc)->bufFree)(
             (void**)(&hkContainerTempAllocator_s_alloc),
             vertEdges.data,
             (veCap & 0x3FFFFFFF) * 0x18);
@@ -333,7 +315,7 @@ extern "C" void sub_14110d960(Struct_14110d960_a1* meshIn /* src: GUESS (low) */
     int ntCap = newTris.capacityAndFlags;
     newTris.size = 0;
     if (ntCap >= 0) {
-        (*(void(__fastcall**)(void**, void*, int))((Struct_14110d960_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void**, void*, int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             (void**)(&hkContainerHeapAllocator_s_alloc),
             newTris.data,
             (ntCap & 0x3FFFFFFF) << 4);

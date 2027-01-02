@@ -4,15 +4,7 @@
 // 0x20-byte holder on the stack), relink the holder's node under its critical section into a1->+0x48; returns a1.
 // a2 is the (uninitialised) home slot of the caller's 2nd arg: retail passes its address to sub_141307a70.
 #include <intrin.h>
-
-namespace {
-// Struct_141308520_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141308520_c {
-    unsigned char _pad_0[0x1A70];
-    long long network;  // 1A70  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141308520_c) == 0x1A78, "Struct_141308520_c layout");
-}
+#include "types/bnet__GlobalContext.h"
 
 namespace {
 // Struct_141308520_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -71,9 +63,9 @@ extern "C" void** sub_141308520(void** object /* src: GUESS (low) */, void* a2) 
     }
     copy[0] = (unsigned long long)object[0];
     copy[1] = (unsigned long long)controlBlock;
-    Struct_141308520_c* c = (Struct_141308520_c*)bnet_GetGlobalContext();
+    bnet__GlobalContext* c = (bnet__GlobalContext*)bnet_GetGlobalContext();
     Holder h;
-    Holder* holder = (Holder*)sub_1412fae90(c->network, (long long)&h, (void**)copy);
+    Holder* holder = (Holder*)sub_1412fae90((long long)c->network, (long long)&h, (void**)copy);
     void** sessionSlot = (void**)((char*)object[0] + 0x48);
     sub_141309010(sessionSlot);
     Struct_141308520_v6* ctrl = (Struct_141308520_v6*)holder->ctrl;

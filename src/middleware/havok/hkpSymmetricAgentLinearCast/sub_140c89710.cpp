@@ -6,15 +6,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140c89710_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c89710_self {
-    unsigned char _pad_0[0x3020];
-    unsigned char toiNormal[0x8];  // 3020  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c89710_self) == 0x3028, "Struct_140c89710_self layout");
-}
-
 extern "C" char hkpMultiRayConvexAgent_processCollision(__int64, __int64, __int64, __int64, char*);  // 140c89840
 extern "C" __m128 DAT_1418ea790;
 
@@ -32,7 +23,7 @@ extern "C" char sub_140c89710(__int64 agent /* src: GUESS (medium) */, __int64 b
         } while ((char*)(cursor - 1) < (char*)self->firstFreeContactPoint);
     }
     if (time != self->toi.time) {
-        __m128* unk3020 = (__m128*)((Struct_140c89710_self*)self)->toiNormal;
+        __m128* unk3020 = (__m128*)&self->toi.contactPoint.separatingNormal;
         *unk3020 = _mm_xor_ps(*unk3020, kMask_SSS0);
         unsigned char lastVertex = self->toi.gskCache.dimA;
         ch = self->toi.gskCache.dimB;

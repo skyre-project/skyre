@@ -107,7 +107,6 @@ struct Struct_141550d20_rec4 {
 static_assert(sizeof(Struct_141550d20_rec4) == 0x164, "Struct_141550d20_rec4 layout");
 }
 struct NiCamera;
-struct Opaque_141551820_tex108Ptr;
 
 // Opaque_1415509a0_effectParam1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415509a0_effectParam1;
@@ -726,7 +725,7 @@ void ImageSpaceEffectDepthOfField::BorrowTextures(ImageSpaceEffectParam* param) 
         SetSlot(pass, 6, nullptr);
     }
 
-    Opaque_141551820_tex108Ptr* tex108Ptr = (Opaque_141551820_tex108Ptr*)(pass->tex108);  // src: GUESS (medium)
+    ImageSpaceTexture* tex108Ptr = (ImageSpaceTexture*)(pass->tex108);  // src: GUESS (medium)
     int seed = GetDepthStencilTarget_MAIN();  // src: GUESS (low)
     ImageSpaceTexture_SetTextureDepthBuffer(tex108Ptr, seed);
     SetSlot(pass, 4, tex108Ptr);

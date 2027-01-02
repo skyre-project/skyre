@@ -1,28 +1,9 @@
 // name: bnet::Callback::CopyToHeap_1412a2870  // src: EXE (RTTI: vtable slot 3 of bnet::Callback<bnet::UniquePtr<>,bnet::HttpResponseInfo>)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/Struct_1412a0270.h"
+#include "types/bnet__CallbackBase.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412a2870_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1412a2870_v4 {
-    unsigned char _pad_0[0x18];
-    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    long long unk78;                    // 78
-    long long unk80;                    // 80
-    long long unk88;                    // 88
-    long long unk90;                    // 90
-    long long unk98;                    // 98
-    unsigned char _pad_A0[0x8];
-    long long unkA8;  // A8
-    unsigned char _pad_B0[0x208];
-    long long unk2B8;  // 2B8
-    unsigned char _pad_2C0[0x200];
-    long long unk4C0;  // 4C0
-};
-static_assert(sizeof(Struct_1412a2870_v4) == 0x4C8, "Struct_1412a2870_v4 layout");
-}
 
 namespace {
 // Struct_1412a2870_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -68,7 +49,7 @@ extern "C" void** sub_1412a2870(Struct_1412a2870_a1* self /* src: GUESS (medium)
     void** movedPair;
     void* copy;
     if (unk08) {
-        movedPair = (void**)(*(void* (**)(void*, void*, void*, unsigned, int))(*(char**)unk08 + 0x10))(unk08, &t2, ((Struct_1412a2870_v4*)newCallback)->inlineStorage, 0x60, 0);
+        movedPair = (void**)(*(void* (**)(void*, void*, void*, unsigned, int))(*(char**)unk08 + 0x10))(unk08, &t2, (unsigned char*)((bnet__CallbackBase*)newCallback)->inlineStorage, 0x60, 0);
         edi = 4;
         copy = *movedPair;
     } else {

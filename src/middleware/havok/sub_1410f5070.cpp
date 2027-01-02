@@ -1,6 +1,7 @@
 // name: hkgpConvexHull::fetchPositions  // src: FO4_PDB (order: between 1410f4e80 and 1410f52b0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 323, here 298)
 // sub_1410f5070: append the positions of the node list at obj+0x28 to a hkArray<hkVector4> (a3), optionally transformed (a2 != 0).
 #include "types/Struct_1410f4540.h"
+#include "types/_nested.h"
 #include "types/hkgpConvexHull.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -36,24 +37,14 @@ struct Struct_1410f5070_p {
 static_assert(sizeof(Struct_1410f5070_p) == 0x128, "Struct_1410f5070_p layout");
 }
 
-namespace {
-// Struct_1410f5070_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410f5070_a3 {
-    Struct_1410f5070_unk00_el* positions;   // 00  src: GUESS (medium)
-    int positionCount;                          // 08  src: GUESS (medium)
-    int positionCapacityAndFlags;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410f5070_a3) == 0x10, "Struct_1410f5070_a3 layout");
-}
-
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemSize);  // 140aa36f0
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_1410f5070(hkgpConvexHull* hull /* src: GUESS (low) */, int useXform /* src: GUESS (low) */, Struct_1410f5070_a3* positions /* src: GUESS (low) */) {
+extern "C" void sub_1410f5070(hkgpConvexHull* hull /* src: GUESS (low) */, int useXform /* src: GUESS (low) */, clib::hkArray* positions /* src: GUESS (low) */) {
     Struct_1410f4540* p = (Struct_1410f4540*)hull->data;
-    long long base = positions->positionCount;
+    long long base = positions->size;
     int add = p->unk30;
-    int cap = positions->positionCapacityAndFlags & 0x3FFFFFFF;
+    int cap = positions->capacityAndFlags & 0x3FFFFFFF;
     int need = (int)base + add;
     if (!useXform) {
         if (cap < need) {
@@ -61,9 +52,9 @@ extern "C" void sub_1410f5070(hkgpConvexHull* hull /* src: GUESS (low) */, int u
             if (need < d) need = d;
             hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, positions, need, 0x10);
         }
-        positions->positionCount += add;
+        positions->size += add;
         Struct_1410f5070_node* node = (Struct_1410f5070_node*)p->unk28;
-        char* o = (char*)(positions->positions)[base].unk00;
+        char* o = (char*)(((Struct_1410f5070_unk00_el *)positions->data))[base].unk00;
         for (; node; node = (Struct_1410f5070_node*)*(char**)node) {
             char* d = o;
             o += 0x10;
@@ -75,9 +66,9 @@ extern "C" void sub_1410f5070(hkgpConvexHull* hull /* src: GUESS (low) */, int u
             if (need < d) need = d;
             hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, positions, need, 0x10);
         }
-        positions->positionCount += add;
+        positions->size += add;
         Struct_1410f5070_node* node = (Struct_1410f5070_node*)p->unk28;
-        char* o = (char*)(positions->positions)[base].unk00;
+        char* o = (char*)(((Struct_1410f5070_unk00_el *)positions->data))[base].unk00;
         for (; node; node = (Struct_1410f5070_node*)*(char**)node) {
             char* d = o;
             o += 0x10;

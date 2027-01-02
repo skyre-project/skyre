@@ -1,18 +1,9 @@
 // name: GASAsFunctionObject::Finalize_GC  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.919, 3 matched callees agree; declared void GASAsFunctionObject::Finalize_GC(void))
 // sub_140d16b30: release sub-objects at +0xC0/+0x78/+0x70 and tail-call sub_140d125c0
 #include "types/GASAsFunctionObject.h"
+#include "types/GASStringNode.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d16b30_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d16b30_v2 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d16b30_v2) == 0x18, "Struct_140d16b30_v2 layout");
-}
 
 namespace {
 // Struct_140d16b30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -37,8 +28,8 @@ extern "C" long long GASObject_Finalize_GC(void* p);  // 140d125c0
 
 extern "C" long long sub_140d16b30(GASAsFunctionObject* asFunctionObject) {
     GASAsFunctionObject* self = asFunctionObject;
-    Struct_140d16b30_v2* unkC0 = (Struct_140d16b30_v2*)self->functionName;
-    if (--unkC0->refCount == 0)
+    GASStringNode* unkC0 = (GASStringNode*)self->functionName;
+    if (--unkC0->RefCount == 0)
         GASStringNode_ReleaseNode((Obj*)unkC0);
     GArrayDataBase_dtor_16340(&(*(unsigned char(*)[32])(&self->Args)));
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->WithStack);

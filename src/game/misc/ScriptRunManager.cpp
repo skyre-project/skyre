@@ -1,6 +1,7 @@
 // ScriptRunManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ScriptRunManager.h
 #include "types/ScriptRunManager.h"
+#include "types/ScriptRunner.h"
 #include <intrin.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/ScriptLocals.h"
@@ -100,8 +101,6 @@ struct Struct_1403872e0_rec {
 };
 static_assert(sizeof(Struct_1403872e0_rec) == 0x60, "Struct_1403872e0_rec layout");
 }
-// Opaque_1403872e0_chained: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403872e0_chained;
 extern "C" void ScriptRunner_Endian(void* self, Script* arg);
 // 1403860e0
 namespace {
@@ -228,7 +227,7 @@ void ScriptRunManager::Endian(Script* arg /* src: GUESS (medium) */) {
     }
     // Field at +0x20 non-null: a chained second record is needed and is handed to sub_1415a743c.
     if (rec->unk20) {
-        Opaque_1403872e0_chained* chained = (Opaque_1403872e0_chained*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
+        ScriptRunner* chained = (ScriptRunner*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
         if (chained) {
             init_rec60((char*)chained);
         } else {

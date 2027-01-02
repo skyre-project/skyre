@@ -32,15 +32,6 @@ static_assert(sizeof(Struct_140fd9c70_node) == 0x18, "Struct_140fd9c70_node layo
 }
 
 namespace {
-// Struct_140fda930_activeItem2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fda930_activeItem2 {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;                 // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fda930_activeItem2) == 0xF8, "Struct_140fda930_activeItem2 layout");
-}
-
-namespace {
 // Struct_140fd9eb0_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fd9eb0_cursor {
     void* unk00;                        // 00
@@ -172,14 +163,6 @@ struct Rel_140fdacc0 {
 };
 }
 extern "C" void BSTArrayBase_MoveItems(void*, void*, unsigned, unsigned, unsigned, int);  // 140ce0980
-namespace {
-// Struct_140fda600_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fda600_ref {
-    unsigned char _pad_0[0xF4];
-    unsigned int nodeFlags;                 // F4  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fda600_ref) == 0xF8, "Struct_140fda600_ref layout");
-}
 // 140ce0ed0
 namespace {
 struct ArrGuard {
@@ -640,7 +623,7 @@ unsigned long BSPortalGraph::ProcessQueue() {
                         _InterlockedIncrement(activeItem2 + 2);
                         if (activeItem2 == remTarget) {
                             BSTArray_RemoveRangeReleaseRefs(&this->alwaysRenderChildren, j, 1);
-                            ((Struct_140fda930_activeItem2*)activeItem2)->flags &= ~1u;
+                            ((NiAVObject*)activeItem2)->flags &= ~1u;
                             if (_InterlockedExchangeAdd(activeItem2 + 2, -1) == 1)
                                 CallSlot<void>(&NiRefObject_vtbl::DeleteThis, (void*)activeItem2);
                             break;
@@ -781,7 +764,7 @@ void BSPortalGraph::RemoveAllAlwaysRenderChildren() {
         NiRefObject* ref = (NiRefObject*)((char**)this->alwaysRenderChildren.data)[(size_t)index];  // src: GUESS (medium)
         if (ref) {
             _InterlockedIncrement((volatile long*)&ref->_refCount);
-            ((Struct_140fda600_ref*)ref)->nodeFlags &= ~1u;
+            ((NiAVObject*)ref)->flags &= ~1u;
             if (_InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
                 ref->DeleteThis();
         }

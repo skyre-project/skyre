@@ -2,6 +2,7 @@
 // Layout: types/BSMultiStreamInstanceTriShape.h
 #include "mem_context.h"
 #include "types/IRendererResourceManager.h"
+#include "types/NiPlane.h"
 #include "types/_nested.h"
 #include "types/NiCamera.h"
 #include "types/BSMultiBoundShape.h"
@@ -55,9 +56,6 @@ struct Struct_140fe3940_blk {
 };
 static_assert(sizeof(Struct_140fe3940_blk) == 0x70, "Struct_140fe3940_blk layout");
 }
-
-// Opaque_140fe3940_planeResult: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140fe3940_planeResult;
 
 namespace {
 // Struct_140fe37a0_group: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -649,7 +647,7 @@ void* BSMultiStreamInstanceTriShape::OnVisible(NiCullingProcess* proc, unsigned 
     float pos[3];  // src: GUESS (medium)
     float dir[3];  // src: GUESS (medium)
     __declspec(align(16)) char planeOut[0x10];  // src: GUESS (medium)
-    Opaque_140fe3940_planeResult* planeResult = 0;  // src: GUESS (medium)
+    NiPlane* planeResult = 0;  // src: GUESS (medium)
 
     // Saved dword is re-stored at block+0x60 after each callee, which may clobber it.
     int savedDword = proc->planes.activePlanes;  // src: GUESS (low)
@@ -685,7 +683,7 @@ void* BSMultiStreamInstanceTriShape::OnVisible(NiCullingProcess* proc, unsigned 
         ((float*)&((Struct_140fe3940_blk*)blk)->farPlane[0])[1] = plane[1];
         ((float*)&((Struct_140fe3940_blk*)blk)->farPlane[0])[2] = plane[2];
         ((float*)&((Struct_140fe3940_blk*)blk)->farPlane[0])[3] = plane[3];
-        planeResult = (Opaque_140fe3940_planeResult*)plane;
+        planeResult = (NiPlane*)plane;
     }
 
     int hits = 0;  // src: GUESS (medium)

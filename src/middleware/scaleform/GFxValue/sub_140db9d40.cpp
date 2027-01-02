@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140db9d40: Date-field tick update (counter with table-driven wrap); falls back to sub_140d0dd80("Date").
 #include "types/Struct_140db9d40.h"
+#include "types/GASValue.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -14,14 +15,6 @@ struct Struct_140db9d40_v3 {
 static_assert(sizeof(Struct_140db9d40_v3) == 0x74, "Struct_140db9d40_v3 layout");
 }
 
-namespace {
-// Struct_140db9d40_r: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140db9d40_r {
-    unsigned char _pad_0[0x8];
-    double numberValue;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140db9d40_r) == 0x10, "Struct_140db9d40_r layout");
-}
 extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, unsigned long long, void*);  // 140d0dd80
@@ -45,29 +38,29 @@ extern "C" int sub_140db9d40(Struct_140db9d40* object /* src: GUESS (low) */) {
                     break;
                 ++index;
                 if (++innerIndex >= 12) {
-                    Struct_140db9d40_r* r = (Struct_140db9d40_r*)object->result;
+                    GASValue* r = (GASValue*)object->result;
                     if ((unsigned char)*(char*)r >= 5)
                         GASValue_DropRefs((unsigned char*)r);
-                    *(unsigned long long*)&r->numberValue = 0xBFF0000000000000ULL;
+                    *(unsigned long long*)&r->payload = 0xBFF0000000000000ULL;
                     *(char*)r = 3;
                     return 0;
                 }
             }
             long long previousOffset = (yearRemainder || (yearNumber == 100 * (yearNumber / 100) && yearNumber != 400 * (yearNumber / 400))) ? -1 : 11;
             long long idx = (long long)index + previousOffset;
-            Struct_140db9d40_r* r = (Struct_140db9d40_r*)object->result;
+            GASValue* r = (GASValue*)object->result;
             double unk08 = dayOfYear - ((int*)Table_GASDate_DateSetMonth)[idx] + 1;
             if ((unsigned char)*(char*)r >= 5)
                 GASValue_DropRefs((unsigned char*)r);
-            r->numberValue = unk08;
+            (*(double*)&r->payload) = unk08;
             *(char*)r = 3;
             return 0;
         } else {
-            Struct_140db9d40_r* r = (Struct_140db9d40_r*)object->result;
+            GASValue* r = (GASValue*)object->result;
             double unk08 = dayOfYear + 1;
             if ((unsigned char)*(char*)r >= 5)
                 GASValue_DropRefs((unsigned char*)r);
-            r->numberValue = unk08;
+            (*(double*)&r->payload) = unk08;
             *(char*)r = 3;
             return 0;
         }

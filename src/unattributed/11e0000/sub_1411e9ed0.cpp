@@ -1,18 +1,10 @@
 // name: ResizeRefcountedEntries  // src: GUESS (confidence: medium) (resize with refcount release on shrink)
 #include "polymorphic_object.h"
 #include "types/Struct_1411e9b70.h"
+#include "engine_views.h"
 #include <intrin.h>
 // Resize a 16-byte refcounted entry array (count at +0x10, capacity at +8) to a2 entries.
 #include <windows.h>
-
-namespace {
-// Struct_1411e9ed0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411e9ed0_refObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411e9ed0_refObj) == 0xC, "Struct_1411e9ed0_refObj layout");
-}
 
 namespace {
 // Struct_1411e9ed0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -41,7 +33,7 @@ extern "C" unsigned char sub_1411e9ed0(Struct_1411e9b70* arr /* src: GUESS (medi
             unsigned remaining = arr->count;  // src: GUESS (medium)
             if (remaining) {
                 do {
-                    Struct_1411e9ed0_refObj* refObj = (Struct_1411e9ed0_refObj*)*(void***)entry;  // src: GUESS (medium)
+                    CountedObject* refObj = (CountedObject*)*(void***)entry;  // src: GUESS (medium)
                     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
                         ((PolymorphicObject*)refObj)->DeletingDtor(1);
                     entry += 0x10;

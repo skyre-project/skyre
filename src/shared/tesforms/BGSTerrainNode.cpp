@@ -2,6 +2,7 @@
 // Layout: types/BGSTerrainNode.h
 #include "mem_context.h"
 #include "types/Struct_140519810.h"
+#include "types/NiAVObject.h"
 #include "types/BSGeometry.h"
 #include "types/Struct_140519350.h"
 #include "types/BGSTerrainManager.h"
@@ -111,14 +112,6 @@ struct Struct_140519350_objB {
 static_assert(sizeof(Struct_140519350_objB) == 0x10, "Struct_140519350_objB layout");
 }
 
-namespace {
-// Struct_140519350_linkC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140519350_linkC {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140519350_linkC) == 0xF8, "Struct_140519350_linkC layout");
-}
 extern "C" unsigned int DAT_143203584;
 extern "C" unsigned int DAT_143203588;
 extern "C" void BGSTerrainChunk_Attach(char* node /* src: GUESS (low) */);  // 1405111e0
@@ -271,14 +264,6 @@ extern "C" BSDistantObjectLargeRefExtraData* BSSubIndexTriShape_GetDistantObject
 extern "C" unsigned int DAT_1431df4d0[];
 extern "C" __declspec(thread) unsigned char tls_saveLoad;
 namespace {
-// Struct_140519530_unk08_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140519530_unk08_2 {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140519530_unk08_2) == 0xF8, "Struct_140519530_unk08_2 layout");
-}
-namespace {
 // Struct_140519530_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140519530_unk00 {
     unsigned char _pad_0[0x28];
@@ -364,23 +349,12 @@ struct Struct_140519810_unk00 {
 static_assert(sizeof(Struct_140519810_unk00) == 0x30, "Struct_140519810_unk00 layout");
 }
 namespace {
-struct Struct_140519810_slot2Data;
-}
-namespace {
 // Struct_140519810_slot2Target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140519810_slot2Target {
     unsigned char _pad_0[0x8];
-    Struct_140519810_slot2Data* node;  // 08  src: GUESS (low)
+    NiAVObject* node;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140519810_slot2Target) == 0x10, "Struct_140519810_slot2Target layout");
-}
-namespace {
-// Struct_140519810_slot2Data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140519810_slot2Data {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140519810_slot2Data) == 0xF8, "Struct_140519810_slot2Data layout");
 }
 namespace {
 // Struct_140519810_slot3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -587,7 +561,7 @@ long long BGSTerrainNode::Update() {
         Struct_140519350_objB* objB = (Struct_140519350_objB*)this->mapBlockHandle.unk00;  // src: GUESS (medium)
         if (objB && (((objB->stateRefCount & 0x70000000u) + 0xD0000000u & 0xEFFFFFFFu) == 0)) {
             BGSDistantObjectBlock_Attach(((Struct_140519350_unk00*)this->mapBlockHandle.unk00)->content);
-            Struct_140519350_linkC* linkC = (Struct_140519350_linkC*)*(char**)(((Struct_140519350_unk00*)this->mapBlockHandle.unk00)->content + 8);  // src: GUESS (medium)
+            NiAVObject* linkC = (NiAVObject*)*(char**)(((Struct_140519350_unk00*)this->mapBlockHandle.unk00)->content + 8);  // src: GUESS (medium)
             linkC->flags &= ~1u;
         }
     }
@@ -1391,7 +1365,7 @@ long long BGSTerrainNode::LeaveMapMode() {
             if (((((slot28->stateRefCount) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
                 Struct_140519530_slot28Again* slot28Again = (Struct_140519530_slot28Again*)this->mapBlockHandle.unk00;  // src: GUESS (low)
                 if (slot28Again != this->blockHandle.unk00) {
-                    ((Struct_140519530_unk08_2*)slot28Again->content->unk08)->flags |= 1u;
+                    ((NiAVObject*)slot28Again->content->unk08)->flags |= 1u;
                     BGSDistantObjectBlock_Detach(((Struct_140519530_unk00*)this->mapBlockHandle.unk00)->content);
                 }
             }
@@ -1505,7 +1479,7 @@ long long BGSTerrainNode::PropagateFlagToChildren(unsigned char flag /* src: GUE
             if ((((slot2->refCountAndState & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
                 Struct_140519810_slot2Target* slot2Target = (Struct_140519810_slot2Target*)((Struct_140519810_unk00*)this->blockHandle.unk00)->content;  // src: GUESS (low)
                 if (slot2Target) {
-                    Struct_140519810_slot2Data* slot2Data = slot2Target->node;  // src: GUESS (low)
+                    NiAVObject* slot2Data = slot2Target->node;  // src: GUESS (low)
                     unsigned flagsOld = slot2Data->flags;  // src: GUESS (low)
                     unsigned flagsNew;  // src: GUESS (low)
                     if (flag)

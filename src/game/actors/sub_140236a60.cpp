@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/InventoryChanges.h"
+#include "types/_nested.h"
 #include "types/TESBoundObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESContainer.h"
@@ -12,20 +13,11 @@ struct InventoryChanges;
 struct TESBoundObject;
 
 namespace {
-// Struct_140236a60_entry_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140236a60_entry::unk08; class not known)
-struct Struct_140236a60_entry_unk08 {
-    unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
-};
-static_assert(sizeof(Struct_140236a60_entry_unk08) == 0x1B, "Struct_140236a60_entry_unk08 layout");
-}
-
-namespace {
 // Struct_140236a60_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140236a60_entry {
     int entryVal;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    Struct_140236a60_entry_unk08* boundObject;  // 08  src: GUESS (low)
+    TESBoundObject* boundObject;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140236a60_entry) == 0x10, "Struct_140236a60_entry layout");
 }
@@ -50,15 +42,6 @@ struct Struct_140236a60_node_unk00 {
 static_assert(sizeof(Struct_140236a60_node_unk00) == 0x14, "Struct_140236a60_node_unk00 layout");
 }
 
-namespace {
-// Struct_140236a60_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140236a60_node {
-    Struct_140236a60_node_unk00* listItem;  // 00  src: GUESS (low)
-    void* next;                         // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140236a60_node) == 0x10, "Struct_140236a60_node layout");
-}
-
 extern "C" unsigned DAT_14369a278;
 extern "C" unsigned char TESContainer_HasItem(InventoryChanges* self, TESBoundObject* key);  // 1401e0a10
 
@@ -71,9 +54,9 @@ extern "C" void* sub_140236a60(InventoryChanges* self /* src: GUESS (medium) */)
     char** entries;  // src: GUESS (medium)
     unsigned index;  // src: GUESS (medium)
     Struct_140236a60_entry* entry;  // src: GUESS (medium)
-    Struct_140236a60_node* node;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node;  // src: GUESS (medium)
     bool searching;  // src: GUESS (medium)
-    Struct_140236a60_node* listNode;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* listNode;  // src: GUESS (medium)
     Struct_140236a60_listItem* listItem;  // src: GUESS (medium)
     InventoryChanges* ownerContainer;  // src: GUESS (low) [retyped ownerContainer -> InventoryChanges: GUESS (confidence: medium), read off the code]
     int entryVal;  // src: GUESS (low)
@@ -90,26 +73,26 @@ extern "C" void* sub_140236a60(InventoryChanges* self /* src: GUESS (medium) */)
         goto L24;
     do {
         entry = (Struct_140236a60_entry*)entries[index];
-        if (entry && entry->boundObject->unk1A == 0x1f)
-            found = (TESBoundObject*)entry->boundObject;
+        if (entry && entry->boundObject->formType == 0x1f)
+            found = entry->boundObject;
         if (!found)
             goto L22;
-        node = (Struct_140236a60_node*)*(char***)self;
+        node = (clib::BSSimpleList<void *>*)*(char***)self;
         searching = true;
         if (!node)
             goto L22;
         while (searching) {
-            if (node->listItem && *(char**)node->listItem == (char*)found)
+            if (node->item && *(char**)node->item == (char*)found)
                 searching = false;
             else
-                node = (Struct_140236a60_node*)node->next;
+                node = node->next;
             if (!node)
                 goto L22;
         }
-        if (!node || !node->listItem)
+        if (!node || !node->item)
             goto L22;
         entryVal = entry->entryVal;
-        sum = node->listItem->unk10 + entryVal;
+        sum = ((Struct_140236a60_node_unk00 *)node->item)->unk10 + entryVal;
         if (sum > 0 || entryVal < 0)
             break;
         found = 0;
@@ -119,10 +102,10 @@ extern "C" void* sub_140236a60(InventoryChanges* self /* src: GUESS (medium) */)
 
 L24:
     if (!found) {
-        listNode = (Struct_140236a60_node*)*(char***)self;
+        listNode = (clib::BSSimpleList<void *>*)*(char***)self;
         if (listNode) {
             do {
-                listItem = (Struct_140236a60_listItem*)listNode->listItem;
+                listItem = (Struct_140236a60_listItem*)listNode->item;
                 if (listItem) {
                     found = (TESBoundObject*)listItem->boundObject;
                     if (found->formType == 0x1f && found && listItem->countDelta) {
@@ -133,7 +116,7 @@ L24:
                     }
                 }
                 found = 0;
-                listNode = (Struct_140236a60_node*)listNode->next;
+                listNode = listNode->next;
             } while (listNode);
         }
     }

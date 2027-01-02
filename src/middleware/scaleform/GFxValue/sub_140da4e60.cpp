@@ -2,6 +2,7 @@
 // sub_140da4e60: vtable-init dtor; member/base dtors, then flag-gated virtual release or sized free (0xC8).
 #include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
+#include "polymorphic_object.h"
 #include "types/GVClass_141a31458.h"
 #include "global_names.h"  // global names
 
@@ -14,13 +15,6 @@ struct Struct_140da4e60_self {
 static_assert(sizeof(Struct_140da4e60_self) == 0x90, "Struct_140da4e60_self layout");
 }
 
-namespace {
-// Struct_140da4e60_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140da4e60_m {
-    void* vtbl;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140da4e60_m) == 0x8, "Struct_140da4e60_m layout");
-}
 struct Rec;
 extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
@@ -32,8 +26,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" GVClass_141a31458* sub_140da4e60(GVClass_141a31458* self, unsigned flags) {
     *(void**)self = GASPrototype_GASColorTransformObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASColorTransformObject_vftable_20;
-    Struct_140da4e60_m* m = (Struct_140da4e60_m*)((Struct_140da4e60_self*)self)->prototypeBase;
-    m->vtbl = GASPrototype_GASColorTransformObject_vftable_88;
+    PolymorphicObject* m = (PolymorphicObject*)((Struct_140da4e60_self*)self)->prototypeBase;
+    (*(void **)m) = GASPrototype_GASColorTransformObject_vftable_88;
     GASPrototypeBase_dtor((Rec*)m);
     GASObject_dtor((char*)self);
     gfx::FinishDelete((char*)self, flags, 0xC8);

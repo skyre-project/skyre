@@ -45,14 +45,6 @@ struct Struct_1401870f0_n {
 static_assert(sizeof(Struct_1401870f0_n) == 0x10, "Struct_1401870f0_n layout");
 }
 namespace {
-// Struct_1401870f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401870f0_node {
-    long long breadcrumb;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401870f0_node) == 0x10, "Struct_1401870f0_node layout");
-}
-namespace {
 // Struct_1401870f0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401870f0_rec {
     int startX;                          // 00  src: GUESS (low)
@@ -173,19 +165,19 @@ unsigned long long ExtraFollowerSwimBreadcrumbs::UpdateLeaderInfo(int newState /
             rec->endNavMeshId = newExtra;
             rec->isSwimming = (newState == 2);
 
-            Struct_1401870f0_node* tail = (Struct_1401870f0_node*)&((unsigned char*)&obj->crumbs)[0];  // src: GUESS (medium)
+            clib::BSSimpleList<void *>* tail = (clib::BSSimpleList<void *>*)&((unsigned char*)&obj->crumbs)[0];  // src: GUESS (medium)
             for (Struct_1401870f0_n* n = (Struct_1401870f0_n*)obj->crumbs.next; n != 0; n = (Struct_1401870f0_n*)n->next)  // src: GUESS (medium)
-                tail = (Struct_1401870f0_node*)n;
-            if (tail->breadcrumb == 0) {
-                tail->breadcrumb = (long long)rec;
+                tail = (clib::BSSimpleList<void *>*)n;
+            if (tail->item == 0) {
+                tail->item = (void *)(long long)rec;
             } else {
-                Struct_1401870f0_node* node = (Struct_1401870f0_node*)MMAlloc(0x10);  // src: GUESS (medium)
+                clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)MMAlloc(0x10);  // src: GUESS (medium)
                 if (node == 0) {
                     tail->next = 0;
                 } else {
-                    node->breadcrumb = (long long)rec;
+                    node->item = (void *)(long long)rec;
                     node->next = 0;
-                    tail->next = (long long)node;
+                    tail->next = node;
                 }
             }
             result = 1;

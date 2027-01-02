@@ -2,15 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1413d9a70: flag-dispatched builder over a vfunc result, returns a1
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
-namespace {
-// Struct_1413d9a70_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413d9a70_p {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413d9a70_p) == 0x1A78, "Struct_1413d9a70_p layout");
-}
 extern "C" bool bnet_Library_IsRunning();  // 1412fce70
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
@@ -54,8 +47,8 @@ extern "C" void* sub_1413d9a70(void* object /* src: GUESS (low) */, long long ca
         f.t.fn14 = bnet_DeleteObject_d7f70;
         f.t.v17 = 0;
         f.t.v18 = 0;
-        Struct_1413d9a70_p* p = (Struct_1413d9a70_p*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(p->network, object, &f.t.v13);
+        bnet__GlobalContext* p = (bnet__GlobalContext*)bnet_GetGlobalContext();
+        bnet_Network_StartRequest((char *)p->network, object, &f.t.v13);
         if (f.t.fn14)
             f.t.fn14(f.t.v13);
         f.t.v13 = 0;

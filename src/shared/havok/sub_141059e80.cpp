@@ -2,6 +2,8 @@
 // sub_141059e80: clones and attaches child objects in a node's array using a temporary BSScrapArray
 #include "mem_context.h"
 #include "types/bhkWorld.h"
+#include "types/hkpWorldObject.h"
+#include "engine_views.h"
 #include "types/bhkSerializable.h"
 #include "types/hkpWorld.h"
 #include "types/ahkpWorld.h"
@@ -9,15 +11,6 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141059e80_p10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141059e80_p10 {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141059e80_p10) == 0x28, "Struct_141059e80_p10 layout");
-}
 
 namespace {
 // Struct_141059e80_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -34,15 +27,6 @@ struct Struct_141059e80_a1 {
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_141059e80_a1) == 0x40, "Struct_141059e80_a1 layout");
-}
-
-namespace {
-// Struct_141059e80_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141059e80_elem {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141059e80_elem) == 0x10, "Struct_141059e80_elem layout");
 }
 
 namespace {
@@ -177,7 +161,7 @@ extern "C" void sub_141059e80(Struct_141059e80_a1* worldObject /* src: GUESS (me
             continue;
 
         float fval = kFloat_1_copy10;
-        Struct_141059e80_p10* shapeInfo = (Struct_141059e80_p10*)worldObject->shapeInfo;
+        hkpWorldObject* shapeInfo = (hkpWorldObject*)worldObject->shapeInfo;
         Struct_141059e80_p30* shapeRecord = (Struct_141059e80_p30*)(shapeInfo ? (char*)&shapeInfo->collidable : nullptr);
         if (shapeInfo && shapeRecord) {
             unsigned flags = shapeRecord->flags;
@@ -217,7 +201,7 @@ extern "C" void sub_141059e80(Struct_141059e80_a1* worldObject /* src: GUESS (me
         if (idx != 0xFFFFFFFF) {
             ((void**)worldObject->list)[idx] = elem;
             if (elem) {
-                _InterlockedIncrement((volatile long*)((Struct_141059e80_elem*)elem)->refCount);
+                _InterlockedIncrement((volatile long*)&((CountedObject*)elem)->refCount);
             }
         }
     }

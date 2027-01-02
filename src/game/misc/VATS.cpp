@@ -3,6 +3,7 @@
 #include <math.h>
 #include "default_objects.h"
 #include "types/VATS.h"
+#include "types/BGSProcedureUseIdleMarkerExecState.h"
 #include "types/ActorEquipManager.h"
 #include "types/Struct_1405574f0.h"
 #include "types/BGSCameraShot.h"
@@ -78,14 +79,6 @@ struct Struct_140805d50_v25 {
     long long light;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140805d50_v25) == 0x50, "Struct_140805d50_v25 layout");
-}
-namespace {
-// Struct_140805d50_v26: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140805d50_v26 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140805d50_v26) == 0x10, "Struct_140805d50_v26 layout");
 }
 namespace {
 // Struct_140805d50_newState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -247,14 +240,6 @@ struct DelHelper {
         operator_delete_sized((__int64)ptr);
     }
 };
-}
-namespace {
-// Struct_140808490_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140808490_node {
-    unsigned char _pad_0[0xC];
-    unsigned int targetHandle;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140808490_node) == 0x10, "Struct_140808490_node layout");
 }
 extern "C" float Actor_GetHeight(Actor* self);  // 140685a30
 extern "C" float DAT_14331c458;
@@ -512,11 +497,11 @@ void VATS::SetMode(int mode /* src: GUESS (high) */) {
         if (lightNode) {
             g_pMainShadowSceneNode->RemoveLight((NiPointLight*)lightNode->light);
             g_pMainShadowSceneNode->DetachChild2((NiAVObject*)(*(long long*)((long long)self->vatsLight + 0x48)));
-            Struct_140805d50_v26* lightRecord = (Struct_140805d50_v26*)self->vatsLight;
+            NiRefObject* lightRecord = (NiRefObject*)self->vatsLight;
             if (lightRecord) {
                 self->vatsLight = 0;
-                if (_InterlockedExchangeAdd((volatile long*)lightRecord->refCount, -1) == 1)
-                    ((NiRefObject*)lightRecord)->DeleteThis();
+                if (_InterlockedExchangeAdd((volatile long*)&lightRecord->_refCount, -1) == 1)
+                    lightRecord->DeleteThis();
             }
         }
     }
@@ -699,7 +684,7 @@ float* VATS::GetTargetPercentagePos(float* outPos /* src: GUESS (high) */, float
     }
 
     if (this->commandList.size != 0) {
-        Struct_140808490_node* node = (Struct_140808490_node*)*(char**)this->commandList.data;  // src: GUESS (low)
+        BGSProcedureUseIdleMarkerExecState* node = (BGSProcedureUseIdleMarkerExecState*)*(char**)this->commandList.data;  // src: GUESS (low)
         if ((node && node->targetHandle != 0) || this->target != nullptr) {
             if (node && node->targetHandle != 0) {
                 RefGuard_140808490 guard;  // src: GUESS (medium)

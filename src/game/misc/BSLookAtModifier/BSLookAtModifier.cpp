@@ -1,6 +1,7 @@
 // BSLookAtModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLookAtModifier.h
 #include "types/hkaSkeleton.h"
+#include "types/hkReferencedObject.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkbCharacterSetup.h"
 #include "types/hkbCharacter.h"
@@ -211,8 +212,6 @@ struct Struct_140bba2e0_mod {
 };
 static_assert(sizeof(Struct_140bba2e0_mod) == 0x94, "Struct_140bba2e0_mod layout");
 }
-// Opaque_140bba2e0_ro: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140bba2e0_ro;
 namespace {
 // Struct_140bba2e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bba2e0_self {
@@ -629,7 +628,7 @@ void* BSLookAtModifier::Construct_140bba2e0(BSLookAtModifier* mod /* name src: F
     self->targetOutsideLimits = mod->targetOutsideLimits;
     self->targetOutOfLimitEventId = mod->targetOutOfLimitEventId;
     self->limitEventPayload = 0;
-    Opaque_140bba2e0_ro* ro = (Opaque_140bba2e0_ro*)mod->targetOutOfLimitEventPayload;  // src: GUESS (medium) shared ref-counted object
+    hkReferencedObject* ro = (hkReferencedObject*)mod->targetOutOfLimitEventPayload;  // src: GUESS (medium) shared ref-counted object
     if (ro) hkReferencedObject_AddReference((char*)ro);
     RefObj_140bba2e0* old = (RefObj_140bba2e0*)self->limitEventPayload;  // src: GUESS (medium) previous shared object
     if (old) ((void (*)(RefObj_140bba2e0* obj))hkReferencedObject_RemoveReference)(old);

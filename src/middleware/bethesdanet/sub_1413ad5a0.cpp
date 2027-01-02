@@ -1,16 +1,8 @@
 #include "global_names.h"
+#include "types/bnet__Request.h"
 // name: GetErrorHelpText  // src: GUESS (confidence: medium) (returns the "Possible causes" text for a Bethesda.net HTTP error code; the name is ours)
 // sub_1413ad5a0: maps an HTTP-style error code to its help text. Four known codes get fixed strings; any other code
 // gets text from the object at +0x23028 (offset 0x2C0 into it) when that pointer is set, else the default text from sub_1413d67b0.
-
-namespace {
-// Struct_1413ad5a0_client: the part of the Bethesda.net client this function reads; src: SHAPE (unk<offset>)
-struct Struct_1413ad5a0_client {
-    unsigned char _pad_0[0x23028];
-    char* callback;  // 23028  // src: GUESS (confidence: medium) (pointer to a message block; text lives at +0x2C0); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413ad5a0_client) == 0x23030, "Struct_1413ad5a0_client layout");
-}
 
 extern "C" const char* bnet_Request_GetDefaultErrorMessage(void* client /* src: GUESS (high) */, int code /* src: GUESS (high) */);  // 1413d67b0
 
@@ -31,7 +23,7 @@ extern "C" const char* sub_1413ad5a0(void* client /* src: GUESS (high) */, int c
         return &str_PossibleCausesErrorVerifyingExternal;
     }
 
-    char* message = ((Struct_1413ad5a0_client*)client)->callback;
+    char* message = (char *)((bnet__Request*)client)->callback;
     if (message)
         return message + 0x2C0;
     return bnet_Request_GetDefaultErrorMessage(client, code);

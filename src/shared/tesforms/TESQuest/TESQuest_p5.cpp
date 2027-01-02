@@ -3,6 +3,7 @@
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with TESQuest.cpp.
 #include "mem_context.h"
 #include "types/Actor.h"
+#include "types/TESQuestStage.h"
 #include "types/BGSQuestInstanceText.h"
 #include "slot_call.h"
 #include "types/Struct_1403d7b90.h"
@@ -154,20 +155,6 @@ static_assert(sizeof(Struct_1403d5ef0_hit) == 0x28, "Struct_1403d5ef0_hit layout
 }
 
 namespace {
-// Struct_1403d5ef0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403d5ef0_ref {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;                 // 10  src: GUESS (medium)
-    int formID;                          // 14  src: GUESS (medium)
-    unsigned char _pad_18[0x2];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-    unsigned char _pad_1B[0x45];
-    char* parentCell;  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403d5ef0_ref) == 0x68, "Struct_1403d5ef0_ref layout");
-}
-
-namespace {
 // Struct_1403d5ef0_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d5ef0_a3 {
     unsigned char _pad_0[0x2C];
@@ -200,15 +187,6 @@ static_assert(sizeof(Struct_1403d5ef0_it) == 0x10, "Struct_1403d5ef0_it layout")
 }
 
 namespace {
-// Struct_1403d5ef0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403d5ef0_base {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403d5ef0_base) == 0x1B, "Struct_1403d5ef0_base layout");
-}
-
-namespace {
 // Struct_1403d5ef0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d5ef0_src {
     unsigned long long refType;           // 00  src: GUESS (medium)
@@ -223,14 +201,6 @@ struct PlayerCharacter;
 // Opaque_1403d5ef0_ctx2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403d5ef0_ctx2;
 
-namespace {
-// Struct_1403d5ef0_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403d5ef0_cand {
-    unsigned char _pad_0[0x14];
-    int formID;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403d5ef0_cand) == 0x18, "Struct_1403d5ef0_cand layout");
-}
 namespace {
 // Struct_1403d5ef0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403d5ef0_dst {
@@ -512,23 +482,6 @@ struct ScrapArray_1403d0780;
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
 extern "C" void* DAT_1431e0290;
-namespace {
-// Struct_1403d0bb0_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403d0bb0_cursor {
-    void* stage;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403d0bb0_cursor) == 0x10, "Struct_1403d0bb0_cursor layout");
-}
-namespace {
-// Struct_1403d0bb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403d0bb0_node {
-    unsigned short currentStage;               // 00  src: GUESS (medium)
-    char stageFlags;                         // 02  src: GUESS (medium)
-    unsigned char _pad_3[0x5];
-};
-static_assert(sizeof(Struct_1403d0bb0_node) == 0x8, "Struct_1403d0bb0_node layout");
-}
 extern "C" void TESQuestStage_SetDone(void* node, TESForm* self, int flag);  // 1403e19b0
 // sub_1403d2d10: reset of global state blocks and walk/clear of the 0x10-stride table at DAT_14209cc50
 namespace {
@@ -1135,19 +1088,6 @@ struct Struct_1403dad50_tableOwner_el {
 };
 static_assert(sizeof(Struct_1403dad50_tableOwner_el) == 0x30, "Struct_1403dad50_tableOwner_el layout");
 }
-namespace {
-// Struct_1403dad50_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403dad50_table {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;                 // 04  src: GUESS (medium)
-    unsigned int freeCount;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* sentinel;  // 10  src: GUESS (low)
-    unsigned char _pad_18[0x8];
-    void* entries;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403dad50_table) == 0x28, "Struct_1403dad50_table layout");
-}
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
@@ -1189,14 +1129,6 @@ struct ValArray : HeapAlloc, ArrayBase_1403dad50 {
 // Drains the list head at this+0xE8: frees the current node and relinks the next node in its place.
 // Opaque_1403daf90_node: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403daf90_node;
-namespace {
-// Struct_1403daf90_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403daf90_head {
-    void* stage;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403daf90_head) == 0x10, "Struct_1403daf90_head layout");
-}
 extern "C" unsigned char sub_1403df9f0(void* a);
 struct Entry {
     int key;
@@ -1238,7 +1170,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             if (TESQuest_IsFormReserved(((TESForm*)ref)->formID)) {
                 bad = true;
             } else if (((TESForm*)ref)->formFlags & 0x20) {
-                char* actor = ((Struct_1403d5ef0_ref*)ref)->formType == 0x3e ? ref : 0;
+                char* actor = ((TESObjectREFR*)ref)->formType == 0x3e ? ref : 0;
                 if (!actor || !TESObjectREFR_GetRefRespawns(actor) ||
                     !Actor_ShouldReset(actor, Calendar_GetHoursPassed(*(char**)Calendar_pInstance), 0))
                     bad = true;
@@ -1392,7 +1324,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             return outHandle;
         char* ref = 0;
         BSPointerHandleManagerInterface_GetSmartPointer(outHandle, &ref);
-        if (ref && TESQuest_IsFormReserved(((Struct_1403d5ef0_ref*)ref)->formID))
+        if (ref && TESQuest_IsFormReserved(((TESObjectREFR*)ref)->formID))
             *outHandle = INVALID_HANDLE;
         ReleaseRef(ref);
         return outHandle;
@@ -1419,7 +1351,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
         }
         char* ref = 0;
         BSPointerHandleManagerInterface_GetSmartPointer(&handle, &ref);
-        if (ref && !(((Struct_1403d5ef0_ref*)ref)->formFlags & 0x4000)) {
+        if (ref && !(((TESObjectREFR*)ref)->formFlags & 0x4000)) {
             bool search = false;
             if (aliasDef->fillType == 7)
                 search = ((Struct_1403d5ef0_a3*)aliasDef)->storyKey == 0;
@@ -1481,9 +1413,9 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 while (n) {
                     unsigned idx = BSRandom_UnsignedInt(GetSharedRandomGenerator(), n);
                     *outHandle = ((unsigned*)arr.data)[(unsigned long long)idx];
-                    Struct_1403d5ef0_cand* cand = 0;
+                    TESForm* cand = 0;
                     BSPointerHandleManagerInterface_GetSmartPointer(outHandle, (char**)&cand);
-                    if ((aliasDef->flags & 8) || (cand && !this->HasAliasWithFormID(cand->formID))) {
+                    if ((aliasDef->flags & 8) || (cand && !this->HasAliasWithFormID((int)cand->formID))) {
                         n = 0;
                     } else {
                         unsigned rem = arr.size - idx - 1;
@@ -1536,7 +1468,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
         char* ref = 0;
         BSPointerHandleManagerInterface_GetSmartPointer(&handle, &ref);
         if (ref && ok) {
-            Struct_1403d5ef0_base* base = (Struct_1403d5ef0_base*)(aliasDef->fillType == 4 ? *(char**)&aliasDef->fillData : 0);
+            TESForm* base = (TESForm*)(aliasDef->fillType == 4 ? *(char**)&aliasDef->fillData : 0);
             unsigned char ft = base->formType;
             if (ft == 0x35 || ft == 0x2c) {
                 ScrapArray sa;
@@ -1550,7 +1482,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 unsigned short lvl = Actor_GetLevel((char*)g_pPlayer);
                 TESLeveledList_CalculateCurrentFormList((char*)((Struct_1403d5ef0_base_2*)base)->leveledList, lvl, 1, &sa, 0, 1);
                 char* data = sa.data;
-                base = (Struct_1403d5ef0_base*)(sa.size ? *(char**)data : 0);
+                base = (TESForm*)(sa.size ? *(char**)data : 0);
                 if (data) {
                     BSScrapArrayAllocator_Deallocate(&sa);
                     sa.size = 0;
@@ -1688,7 +1620,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             if (ref) {
                 got = true;
                 ((Struct_1403d5ef0_f_v*)f)->isMatched = 0;
-                cell = ((Struct_1403d5ef0_ref*)ref)->parentCell;
+                cell = (char *)((TESObjectREFR*)ref)->parentCell;
                 wi = TESObjectREFR_GetWorldSpace(ref);
                 if (wi && TESWorldSpace_IsFixedRef(ref))
                     coords = TESWorldSpace_GetKeyForWorldCoord((float*)&((TESObjectREFR*)ref)->data.location);
@@ -1804,7 +1736,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
         for (unsigned i = 0; i < ((ConditionCheckParams*)f)->refHandleCount; ++i) {
             char* ref = 0;
             BSPointerHandleManagerInterface_GetSmartPointer((unsigned int*)((ConditionCheckParams*)f)->refHandles + i, &ref);
-            if (ref && ((aliasDef->flags & 8) || !this->HasAliasWithFormID(((Struct_1403d5ef0_ref*)ref)->formID))) {
+            if (ref && ((aliasDef->flags & 8) || !this->HasAliasWithFormID((int)((TESObjectREFR*)ref)->formID))) {
                 float d = TESObjectREFR_GetDistanceSqFromReference(ref, (char*)g_pPlayer, false, false);
                 if (!(d >= best)) {
                     pick = ((unsigned int*)((ConditionCheckParams*)f)->refHandles)[i];
@@ -1828,7 +1760,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             *outHandle = ((unsigned int*)((ConditionCheckParams*)f)->refHandles)[idx];
             char* ref = 0;
             BSPointerHandleManagerInterface_GetSmartPointer(outHandle, &ref);
-            if (!(ref && ((aliasDef->flags & 8) || !this->HasAliasWithFormID(((Struct_1403d5ef0_ref*)ref)->formID)))) {
+            if (!(ref && ((aliasDef->flags & 8) || !this->HasAliasWithFormID((int)((TESObjectREFR*)ref)->formID)))) {
                 sub_1403e0980((char*)&((Struct_1403d5ef0_f_v*)f)->refHandles[0], idx, 1);
                 --n;
                 *outHandle = INVALID_HANDLE;
@@ -2003,17 +1935,17 @@ void TESQuest::UpdateCurrentStage() {
     TESForm* self /* src: GUESS (high) */ = this;
     TESQuest* const quest = (TESQuest*)self;  // src: GUESS (medium) (same object, typed as quest)
     unsigned char flagged = 0;  // src: GUESS (medium) (set to 1 when any node is flagged)
-    Struct_1403d0bb0_cursor* cursor = (Struct_1403d0bb0_cursor*)&quest->executedStages;  // src: GUESS (medium) (list head at +0xE8, i.e. executedStages)
+    clib::BSSimpleList<void *>* cursor = (clib::BSSimpleList<void *>*)&quest->executedStages;  // src: GUESS (medium) (list head at +0xE8, i.e. executedStages)
     if (cursor != 0) {
         do {
-            if (!cursor->next && !cursor->stage)
+            if (!cursor->next && !cursor->item)
                 break;
-            Struct_1403d0bb0_node* node = (Struct_1403d0bb0_node*)cursor->stage;  // src: GUESS (medium) (current list node)
-            cursor = (Struct_1403d0bb0_cursor*)cursor->next;
+            TESQuestStage* node = (TESQuestStage*)cursor->item;  // src: GUESS (medium) (current list node)
+            cursor = cursor->next;
             if ((node->stageFlags & 4) != 0) {  // flag bit 0x4 in node byte 2
                 TESQuestStage_SetDone(node, self, 0);
-                if (node->currentStage > quest->currentStage)
-                    quest->currentStage = node->currentStage;
+                if (node->dataWord > quest->currentStage)
+                    quest->currentStage = node->dataWord;
                 flagged = 1;
             }
         } while (cursor);
@@ -2943,7 +2875,7 @@ void TESQuest::RemoveBranch(int tableIndex /* src: GUESS (medium) */, unsigned l
     if (!key)
         return;
 
-    Struct_1403dad50_table* table = (Struct_1403dad50_table*)((Struct_1403dad50_tableOwner_el*)this)[((__int64)tableIndex + 6)].branchMap;  // src: GUESS (medium)
+    clib::BSTScatterTableBody* table = (clib::BSTScatterTableBody*)((Struct_1403dad50_tableOwner_el*)this)[((__int64)tableIndex + 6)].branchMap;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, key);
 
@@ -2984,7 +2916,7 @@ void TESQuest::RemoveBranch(int tableIndex /* src: GUESS (medium) */, unsigned l
         next->next = nullptr;
     }
 
-    ++table->freeCount;  // src: GUESS (medium)
+    ++table->free;  // src: GUESS (medium)
     delete val;
 }
 
@@ -2993,23 +2925,23 @@ void TESQuest::RemoveBranch(int tableIndex /* src: GUESS (medium) */, unsigned l
 void TESQuest::ClearAliasArray() {
     SKD_FN(1403daf90);
     TESQuest* self /* src: GUESS (high) */ = (TESQuest*)this;
-    Struct_1403daf90_head* head = (Struct_1403daf90_head*)&self->executedStages;  // src: GUESS (medium) list head slot at +0xE8
+    clib::BSSimpleList<void *>* head = (clib::BSSimpleList<void *>*)&self->executedStages;  // src: GUESS (medium) list head slot at +0xE8
     if (head) {
         while (!sub_1403df9f0(head)) {
-            Opaque_1403daf90_node* node = (Opaque_1403daf90_node*)head->stage;  // src: GUESS (medium) current node, freed below
+            Opaque_1403daf90_node* node = (Opaque_1403daf90_node*)head->item;  // src: GUESS (medium) current node, freed below
             if (node) {
                 ((void* (*)(void* p))TESQuestStage_dtor)(node);
                 ((void (*)(void* block, unsigned long long size))operator_delete_sized)(node, 0x18);
             }
-            Struct_1403daf90_head* next = (Struct_1403daf90_head*)head->next;  // src: GUESS (medium) following node to relink
+            clib::BSSimpleList<void *>* next = head->next;  // src: GUESS (medium) following node to relink
             if (next) {
                 head->next = next->next;
-                head->stage = next->stage;
+                head->item = next->item;
                 next->next = 0;
                 ((void (*)(void* p, void*, void*))ClearLinkedList_e0760)(next, 0, 0);
                 ((void (*)(void* block, unsigned long long size))operator_delete_sized)(next, 0x10);
             } else {
-                head->stage = 0;
+                head->item = 0;
             }
         }
     }

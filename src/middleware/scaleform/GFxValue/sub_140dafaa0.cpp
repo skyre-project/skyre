@@ -27,14 +27,6 @@ struct Struct_140dafaa0_unkF0 {
 static_assert(sizeof(Struct_140dafaa0_unkF0) == 0x530, "Struct_140dafaa0_unkF0 layout");
 }
 
-namespace {
-// Struct_140dafaa0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dafaa0_v4 {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dafaa0_v4) == 0x28, "Struct_140dafaa0_v4 layout");
-}
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
@@ -72,9 +64,9 @@ extern "C" void sub_140dafaa0(GASFnCall* object /* src: GUESS (low) */) {
         memberY[0] = 4;
         void* argValue = GASFnCall_Arg(object, 0);
         GASValue_ctor_0b700(buffer, (char*)argValue);
-        Struct_140dafaa0_v4* sourcePoint = (Struct_140dafaa0_v4*)GASValue_ToObject(buffer, (long long*)unk30);
+        GASObject* sourcePoint = (GASObject*)GASValue_ToObject(buffer, (long long*)unk30);
         if (sourcePoint) {
-            char* unk20 = (char*)&sourcePoint->objectInterface;
+            char* unk20 = (char*)&sourcePoint->objectInterfaceVtable;
             (*(void (**)(void*, void*, long long, void*))(*(char**)unk20 + 0x20))(
                 unk20, unk30, (long long)unk30->StringContext_pContext + 0x418, xValue);
             (*(void (**)(void*, void*, long long, void*))(*(char**)unk20 + 0x20))(

@@ -1,9 +1,7 @@
 // name: Actor::SetOrClearSlotBit  // src: GUESS (confidence: low) (lazy 0xC8-byte bitmap at +0x4A8, set/clear one bit)
 #include "types/MemoryManager.h"
+#include "types/SlotBitmaskSet.h"
 #include <windows.h>
-
-// Opaque_1403e8410_block: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403e8410_block;
 
 namespace {
 // Struct_1403e8410_slotPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -24,7 +22,7 @@ extern "C" long long sub_1403e8410(char* base /* src: GUESS (low) */, int slot /
     Struct_1403e8410_slotPtr* slotPtr = (Struct_1403e8410_slotPtr*)(base + (long long)slot * 8);  // src: GUESS (medium)
     char* bitmap = (char*)slotPtr->bitmap;  // src: GUESS (medium)
     if (!bitmap) {
-        Opaque_1403e8410_block* block = (Opaque_1403e8410_block*)MemoryManager::Instance().Allocate(0xC8, 0, 0);  // src: GUESS (medium)
+        SlotBitmaskSet* block = (SlotBitmaskSet*)MemoryManager::Instance().Allocate(0xC8, 0, 0);  // src: GUESS (medium)
         if (block)
             bitmap = (char*)TESRace_FaceRelatedData_ctor(block);
         else

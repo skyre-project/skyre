@@ -3,6 +3,7 @@
 // Part 9: methods whose helper headers / declarations cannot share a translation unit with BaseExtraList.cpp.
 #include "mem_context.h"
 #include "types/BSExtraData.h"
+#include "types/BSFixedString.h"
 #include "types/ExtraHealthPerc.h"
 #include "types/ExtraRoomRefDataBlock.h"
 #include "types/BSHandleRefObject.h"
@@ -303,8 +304,6 @@ extern "C" void Crime_RemoveActorKnowList(long long, unsigned*);  // 1407b72f0
 extern "C" void BSSimpleList_RemoveAll_7f600(long long, long long, long long, long long);  // 14017f600
 extern "C" void BSSimpleList_delete_7bfd0(long long, int);  // 14017bfd0
 extern "C" char DAT_14219e538[];
-// Opaque_140170390_h: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140170390_h;
 extern "C" void* BSFixedString_ctor_b0f90(void*, long long);  // 140eb0f90
 extern "C" void BSFixedString_MoveAssign(long long, void*);  // 140eb1250
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
@@ -333,13 +332,6 @@ struct LockGuard_140170660 {
 };
 }
 extern "C" float DAT_141b5be28;
-namespace {
-// Struct_140171bb0_newExtra: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140171bb0_newExtra {
-    void* vtbl;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140171bb0_newExtra) == 0x8, "Struct_140171bb0_newExtra layout");
-}
 extern "C" char DAT_1417ea5b8[];
 extern "C" char DAT_1417ea5d8[];
 namespace {
@@ -393,11 +385,6 @@ struct LockGuard_1401738f0 {
 namespace {
 // Struct_140173bb0_waterHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of ExtraWaterData at the same offsets
-struct Struct_140173bb0_waterHolder {
-    unsigned char _pad_0[0x18];
-    long long water;  // 18
-};
-static_assert(sizeof(Struct_140173bb0_waterHolder) == 0x20, "Struct_140173bb0_waterHolder layout");
 }
 extern "C" char DAT_1417ea798[];
 extern "C" void hkReferencedObject_AddReference(long long);  // 140aa26b0
@@ -693,7 +680,7 @@ void BaseExtraList::SetEditorIDExtra(long long handle /* src: GUESS (low) */) {
         ExtraDataList_Add(this, arg);
     } else {
         s64 tmp;  // src: GUESS (medium)
-        Opaque_140170390_h* h = (Opaque_140170390_h*)BSFixedString_ctor_b0f90(&tmp, handle);  // src: GUESS (medium)
+        BSFixedString* h = (BSFixedString*)BSFixedString_ctor_b0f90(&tmp, handle);  // src: GUESS (medium)
         BSFixedString_MoveAssign((unsigned long long)&extraHolder->persistentCell, h);
         BSFixedString_Release(&tmp);
     }
@@ -742,11 +729,11 @@ void BaseExtraList::SetHeadTrackingWeight(float weight /* src: GUESS (medium) */
         if (weightExtra != 0) ((void (*)(BaseExtraList*, long long, int))ExtraDataList_RemoveExtra)(this, (long long)weightExtra, 1);
     } else {
         if (weightExtra == 0) {
-            Struct_140171bb0_newExtra* newExtra = (Struct_140171bb0_newExtra*)MMAlloc(0x18);  // src: GUESS (medium)
+            ExtraHeadTrackingWeight* newExtra = (ExtraHeadTrackingWeight*)MMAlloc(0x18);  // src: GUESS (medium)
             if (newExtra != 0) {
                 ((BSExtraData*)newExtra)->next = 0;  // src: GUESS (confidence: medium) (read off the code: member BSExtraData)
-                newExtra->vtbl = &ExtraHeadTrackingWeight_vftable;
-                *(unsigned*)&((ExtraHeadTrackingWeight*)newExtra)->weight = 0x3f800000;
+                (*(void **)newExtra) = &ExtraHeadTrackingWeight_vftable;
+                *(unsigned*)&newExtra->weight = 0x3f800000;
             }
             ExtraDataList_Add(this, newExtra);
             weightExtra = (char*)newExtra;
@@ -860,10 +847,10 @@ void BaseExtraList::SetRef(BGSWaterCollisionManager__bhkPlaceableWater* newRef /
     AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock(&((ExtraDataList*)this)->_lock);
 
-    Struct_140173bb0_waterHolder* waterHolder = (Struct_140173bb0_waterHolder*)this->GetExtraByType(0xaa);  // src: GUESS (medium)
+    ExtraWaterData* waterHolder = (ExtraWaterData*)this->GetExtraByType(0xaa);  // src: GUESS (medium)
     if (newRef == nullptr) {
         if (waterHolder != 0) {
-            if (waterHolder->water != 0) hkReferencedObject_RemoveReference(waterHolder->water);
+            if (waterHolder->water != 0) hkReferencedObject_RemoveReference((long long)waterHolder->water);
             waterHolder->water = 0;
         }
     } else {
@@ -878,11 +865,11 @@ void BaseExtraList::SetRef(BGSWaterCollisionManager__bhkPlaceableWater* newRef /
                 created->currentArray = 0;
             }
             ExtraDataList_Add(this, created);
-            waterHolder = (Struct_140173bb0_waterHolder*)created;
+            waterHolder = created;
         }
         hkReferencedObject_AddReference((long long)newRef);
-        if (waterHolder->water != 0) hkReferencedObject_RemoveReference(waterHolder->water);
-        waterHolder->water = (long long)newRef;
+        if (waterHolder->water != 0) hkReferencedObject_RemoveReference((long long)waterHolder->water);
+        waterHolder->water = (void *)(long long)newRef;
     }
 }
 

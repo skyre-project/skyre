@@ -2,6 +2,8 @@
 // Layout: types/BSLightingShaderProperty.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSLightingShaderProperty.cpp.
 #include "types/BSLightingShaderProperty.h"
+#include "types/NiAVObject.h"
+#include "engine_views.h"
 #include "types/NiObject.h"
 #include "types/NiRefObject.h"
 #include "types/BSLightingShaderMaterialBase.h"
@@ -9,14 +11,6 @@
 #include "types/BSShaderProperty.h"
 #include "mem_tag_handle_ref_spin_guard.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_1415195d0_oldTex: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415195d0_oldTex {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415195d0_oldTex) == 0xC, "Struct_1415195d0_oldTex layout");
-}
 namespace {
 // Struct_1415195d0_material: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415195d0_material {
@@ -33,17 +27,6 @@ struct Struct_1415195d0_material {
 };
 static_assert(sizeof(Struct_1415195d0_material) == 0x90, "Struct_1415195d0_material layout");
 }
-namespace {
-// Struct_1415195d0_top: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415195d0_top {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    void* name;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x18];
-    Struct_1415195d0_top* parent;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415195d0_top) == 0x38, "Struct_1415195d0_top layout");
-}
 extern "C" char* DAT_143336410;
 namespace {
 static __forceinline bool Any(u64 f, u64 m) { return (f & m) > 0; }
@@ -59,17 +42,17 @@ static __forceinline bool Any(u64 f, u64 m) { return (f & m) > 0; }
 void BSLightingShaderProperty::UpdateMaterialFromShaderFlags(NiObjectNET* node /* src: GUESS (medium) */) {
     SKD_FN(1415195d0);
     BSShaderProperty* self /* src: GUESS (high) */ = (BSShaderProperty*)this;
-    Struct_1415195d0_top* top = (Struct_1415195d0_top*)node;  // src: GUESS (medium) (root of the parent chain)
-    while (top->parent && !((void* (*)(char*))(*(const NiObject_vtbl**)top)->AsFadeNode)((char*)top)) top = top->parent;  // class: GUESS (confidence: medium) (read, not recorded)
+    NiAVObject* top = (NiAVObject*)node;  // src: GUESS (medium) (root of the parent chain)
+    while (top->parent && !((void* (*)(char*))(*(const NiObject_vtbl**)top)->AsFadeNode)((char*)top)) top = (NiAVObject *)top->parent;  // class: GUESS (confidence: medium) (read, not recorded)
     u64 f = self->flags;  // src: GUESS (medium) (shader flag word copied from self+0x38)
     Struct_1415195d0_material* material = ((Struct_1415195d0_material*)self->material);  // src: GUESS (medium) (shader material at self+0x78)
     bool flag0Or41 = Any(f, 1) || Any(f, 0x20000000000ull);  // src: GUESS (high) (flags 0 and 41 combined)
     ((void (*)(char*, bool, bool, bool, bool, bool, void*, void*))(*(const BSLightingShaderMaterialBase_vtbl**)material)->ReceiveValuesFromRootMaterial)(  // class: GUESS (confidence: medium) (read, not recorded)
         (char*)material, flag0Or41, Any(f, 0x400000000000000ull), Any(f, 0x200000000000000ull), Any(f, 0x800000000000000ull),
-        Any(f, 0x1000), top->name, node->name.data);
+        Any(f, 0x1000), (void *)top->name.data, node->name.data);
     if (Any(self->flags, 0x100000)) {
         char* defaultTex = g_pNiSourceTexture_5;  // src: GUESS (medium) (global default texture object)
-        Struct_1415195d0_oldTex* oldTex = (Struct_1415195d0_oldTex*)material->diffuseTexture;  // src: GUESS (medium) (previous texture at +0x48)
+        CountedObject* oldTex = (CountedObject*)material->diffuseTexture;  // src: GUESS (medium) (previous texture at +0x48)
         if ((char*)oldTex != defaultTex) {
             if (defaultTex) _InterlockedIncrement((volatile long*)&((NiRefObject*)defaultTex)->_refCount);
             material->diffuseTexture = defaultTex;

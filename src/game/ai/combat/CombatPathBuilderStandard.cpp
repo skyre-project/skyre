@@ -1,6 +1,7 @@
 // CombatPathBuilderStandard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathBuilderStandard.h
 #include "types/CombatPathBuilderStandard.h"
+#include "types/BSVirtualPathingNode.h"
 #include "types/BSPathingCellManager.h"
 #include "polymorphic_object.h"
 #include <new>
@@ -224,8 +225,6 @@ struct Struct_1408e0290_p70 {
 };
 static_assert(sizeof(Struct_1408e0290_p70) == 0x8, "Struct_1408e0290_p70 layout");
 }
-// Opaque_1408e0290_elem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408e0290_elem;
 struct ScrapArray;
 extern "C" unsigned PathBuilderFlight_AppendWaypoint(char* self, void* src);  // 1404f3a10
 extern "C" bool CombatUtils_IsWithinCylinder(void* pointA, void* pointB, float a3, float radius);  // 14086a3f0
@@ -934,7 +933,7 @@ void CombatPathBuilderStandard::BuildHighLevelPath() {
         if (count > 1) {
             while (true) {
                 char* base = arr->virtualNodeCapacity < 0 ? (char*)&arr->virtualNodes : (char*)arr->virtualNodes;
-                Opaque_1408e0290_elem* elem = (Opaque_1408e0290_elem*)&((Struct_1408e0290_a1_el*)base)[(uint64_t)candIdx];
+                BSVirtualPathingNode* elem = (BSVirtualPathingNode*)&((Struct_1408e0290_a1_el*)base)[(uint64_t)candIdx];
                 BSPathingCell* eobj = *(BSPathingCell**)BSPathingLocation_GetCell((char*)elem);
                 if (!eobj || !eobj->QAttached() || BSVirtualPathingNode_IsVirtualTeleportDoorNode((char*)elem)) {
                     lastIdx = candIdx;

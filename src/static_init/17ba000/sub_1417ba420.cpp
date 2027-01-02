@@ -1,6 +1,7 @@
 // name: ReleaseGlobalRefCountedObject  // src: GUESS (confidence: medium) (decrements strong count at +8, destroys via vtable[0] at zero, then weak count at +0xc frees via vta)
 #include "msvc_shared_ptr.h"
 #include "public_slots.h"
+#include "types/std__Ref_count_base.h"
 #include <intrin.h>
 #include <windows.h>
 

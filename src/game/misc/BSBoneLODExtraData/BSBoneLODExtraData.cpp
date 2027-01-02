@@ -139,17 +139,6 @@ struct Struct_140fff310_dstSet {
 };
 static_assert(sizeof(Struct_140fff310_dstSet) == 0x20, "Struct_140fff310_dstSet layout");
 }
-namespace {
-// Struct_140fff310_dstArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fff310_dstArr {
-    char* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140fff310_dstArr) == 0x18, "Struct_140fff310_dstArr layout");
-}
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
@@ -390,14 +379,14 @@ void BSBoneLODExtraData::MergeSortedKeyStringPairs(NiExtraData* dstSet /* src: G
     NiExtraData_CopyMembers((NiExtraData*)self, dstSet, extra);
     unsigned int i = 0;  // src: GUESS (medium) loop index over source entries
     if ((*(unsigned int*)&self->boneLODA.size) > 0) {
-        Struct_140fff310_dstArr* dstArr = (Struct_140fff310_dstArr*)((Struct_140fff310_dstSet*)dstSet)->entries;  // src: GUESS (medium) destination array field
+        clib::BSTArray<void>* dstArr = (clib::BSTArray<void>*)((Struct_140fff310_dstSet*)dstSet)->entries;  // src: GUESS (medium) destination array field
         do {
             Entry* src = (Entry*)((*(Struct_140fff310_unk18_el**)&self->boneLODA.data))[i].unk00;  // src: GUESS (medium)
             Entry tmp1(*src);  // src: GUESS (low) copy of source entry
             Entry tmp2(tmp1);  // src: GUESS (low) copy used for insertion
 
             unsigned int idx = 0xFFFFFFFF;  // src: GUESS (medium) insertion index
-            int count = dstArr->count;  // src: GUESS (medium) element count
+            int count = dstArr->size;  // src: GUESS (medium) element count
             if (!count) {
                 idx = 0;
             } else {
@@ -407,7 +396,7 @@ void BSBoneLODExtraData::MergeSortedKeyStringPairs(NiExtraData* dstSet /* src: G
                     unsigned int k = tmp2.key;  // src: GUESS (medium) search key
                     while (idx == 0xFFFFFFFF) {
                         int mid = lo + ((hi - lo) >> 1);  // src: GUESS (medium)
-                        unsigned int* elem = (unsigned int*)(dstArr->entries + 16ULL * (unsigned int)mid);  // src: GUESS (medium)
+                        unsigned int* elem = (unsigned int*)((char *)dstArr->data + 16ULL * (unsigned int)mid);  // src: GUESS (medium)
                         if (k > *elem) {
                             lo = mid + 1;
                         } else if (k < *elem) {
@@ -431,14 +420,14 @@ void BSBoneLODExtraData::MergeSortedKeyStringPairs(NiExtraData* dstSet /* src: G
         insert_elem: {
             HeapAlloc functor(((char*)dstArr));  // src: GUESS (low) allocator wrapper for the array
             bool ok = BSTArrayBase_InsertUninitialized(  // src: GUESS (medium) insert result
-                &dstArr->count,
+                &dstArr->size,
                 &functor.vt,
-                dstArr->entries,
+                dstArr->data,
                 dstArr->capacity,
                 idx,
                 0x10);
             if (ok) {
-                Struct_140fff310_slot* slot = (Struct_140fff310_slot*)(dstArr->entries + 16ULL * idx);  // src: GUESS (medium) destination slot
+                Struct_140fff310_slot* slot = (Struct_140fff310_slot*)((char *)dstArr->data + 16ULL * idx);  // src: GUESS (medium) destination slot
                 slot->key = tmp2.key;
                 BSFixedString_ctor_b1040(&slot->name, &tmp2.str.data);
             }

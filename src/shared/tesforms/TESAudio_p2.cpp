@@ -2,6 +2,7 @@
 // Layout: types/TESAudio.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESAudio.cpp.
 #include "types/TESAudio.h"
+#include "types/BGSReverbParameters.h"
 #include "types/BGSAcousticSpace.h"
 #include "types/TESBoundAnimObject.h"
 #include "types/TESSound.h"
@@ -18,13 +19,6 @@
 #include <stdint.h>
 #include "field_vcall_fixed_strings_ref.h"
 #include <string.h>
-namespace {
-// Struct_1405e99c0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e99c0_obj {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-}
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();
 extern "C" void sub_140cccf50();
@@ -47,20 +41,20 @@ extern "C" char* DAT_1431dfd80;
 // static
 void TESAudio::SetReverbOverride() {
     SKD_FN(1405e99c0);
-    Struct_1405e99c0_obj* obj = 0;  // src: GUESS (low) 0x98-byte object, only its shape is known
+    BGSReverbParameters* obj = 0;  // src: GUESS (low) 0x98-byte object, only its shape is known
     BGSAcousticSpace* globalHolder = (BGSAcousticSpace*)pCurrentSpace;  // src: GUESS (low) global whose +0x40 holds the object
     if (globalHolder)
-        obj = (Struct_1405e99c0_obj*)globalHolder->reverbType;
+        obj = globalHolder->reverbType;
     // Reuse the cached object; allocate one on first use.
     if (!obj) {
-        obj = (Struct_1405e99c0_obj*)BGSDefaultObjectManager_GetDefaultObject(0x98);
+        obj = (BGSReverbParameters*)BGSDefaultObjectManager_GetDefaultObject(0x98);
         if (!obj)
             return;
     }
     unsigned short scaledValue = BSAudioUtil_ClampFadeTimeSeconds(fReverbTransitionTime_Audio);  // src: GUESS (low) float converted to a 16-bit value
     unsigned long long audioMgr = BSAudioManager_GetSingleton_ca610();  // src: GUESS (high) result of BSAudioManager::GetSingleton
     // Hand the object's +0x20 sub-block and the scaled value to the audio manager.
-    ((void (*)(unsigned long long, char*, unsigned))sub_140cccf50)(audioMgr, (char*)&obj->unk20, scaledValue);
+    ((void (*)(unsigned long long, char*, unsigned))sub_140cccf50)(audioMgr, (char*)&obj->__vftable_BSIReverbType_, scaledValue);
 }
 
 // sub_1405e9cd0  name: TESAudio::SaveGame  // src: LE_MAP (?SaveGame@TESAudio@@YAXPAVBGSSaveGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

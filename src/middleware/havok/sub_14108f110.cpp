@@ -9,15 +9,6 @@
 #include "global_names.h"  // global names
 #include "havok_b_delete.h"
 
-namespace {
-// Struct_14108f110_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14108f110_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14108f110_DAT_1420bce08) == 0x28, "Struct_14108f110_DAT_1420bce08 layout");
-}
-
 extern "C" __int64 hkpAabbPhantom_dtor_4e440(char* self);  // 140b4e440
 extern "C" void* DAT_1420bce08;
 
@@ -41,7 +32,7 @@ extern "C" void* sub_14108f110(hkAvoidBox* self /* src: GUESS (medium) */, unsig
         if (cap >= 0) {
             unsigned int byteSize = (cap & 0x3FFFFFFF) * 4;
             void* data = (void*)self->collidableAreas;
-            (*(void (**)(void*, void*, unsigned int))((Struct_14108f110_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(&hkContainerHeapAllocator_s_alloc, data, byteSize);
+            (*(void (**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(&hkContainerHeapAllocator_s_alloc, data, byteSize);
         }
         *(void**)&self->collidableAreas = nullptr;
         *(int*)&self->areaCapacityAndFlags = 0x80000000;

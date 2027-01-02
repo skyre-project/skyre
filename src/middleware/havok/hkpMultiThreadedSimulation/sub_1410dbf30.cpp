@@ -1,6 +1,9 @@
 // name: hkpMultiThreadedSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.364, 4 matched callees agree; declared void hkpMultiThreadedSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(hkpEntity * *,int,hkpProcessCollisionInput const &,hkPointerMap<unsigned int,hkpEntity *,hkContainerHeapAllocator> &))
 // Reconstructs sub_1410dbf30: Havok island constraint collection and dispatch
 #include "types/hkpWorld.h"
+#include "types/hkpEntity.h"
+#include "types/hkpCollidable.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/hkpMultiThreadedSimulation.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkpProcessCollisionInput.h"
@@ -8,14 +11,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1410dbf30_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1410dbf30_a2 {
-    unsigned char _pad_0[0x130];
-    char* island;  // 130  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1410dbf30_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -41,24 +36,6 @@ struct Struct_1410dbf30_buf {
     unsigned char bufferEnd[0x8];  // 1F80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dbf30_buf) == 0x1F88, "Struct_1410dbf30_buf layout");
-}
-
-namespace {
-// Struct_1410dbf30_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410dbf30_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1410dbf30_DAT_1420bce08) == 0x28, "Struct_1410dbf30_DAT_1420bce08 layout");
-}
-
-namespace {
-// Struct_1410dbf30_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410dbf30_p {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410dbf30_p) == 0x21, "Struct_1410dbf30_p layout");
 }
 
 namespace {
@@ -91,17 +68,6 @@ struct Struct_1410dbf30_item {
     unsigned int uniqueId;  // 13C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dbf30_item) == 0x140, "Struct_1410dbf30_item layout");
-}
-
-namespace {
-// Struct_1410dbf30_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410dbf30_target {
-    unsigned char _pad_0[0xFC];
-    unsigned short storageIndex;  // FC  src: GUESS (medium)
-    unsigned char _pad_FE[0x32];
-    char* island;  // 130  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410dbf30_target) == 0x138, "Struct_1410dbf30_target layout");
 }
 
 namespace {
@@ -160,7 +126,7 @@ extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* sim /* src: GUESS (med
         return;
     }
 
-    Struct_1410dbf30_v8* island = (Struct_1410dbf30_v8*)((Struct_1410dbf30_a2*)(*items))->island;
+    Struct_1410dbf30_v8* island = (Struct_1410dbf30_v8*)((hkpEntity*)(*items))->simulationIsland;
     unsigned int maskBytes = island->maskBytes;
     char* cellMask;
     if (maskBytes != 0) {
@@ -222,9 +188,9 @@ extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* sim /* src: GUESS (med
                 intptr_t offset = 0;
                 for (int j = 0; j < arr38.size; ++j, offset += 0x10) {
                     char* base = arr38.data;
-                    Struct_1410dbf30_p* p = (Struct_1410dbf30_p*)((Struct_1410dbf30_base*)((char*)base + offset))->collidable;
-                    Struct_1410dbf30_target* target = (Struct_1410dbf30_target*)((char*)p + (int8_t)p->ownerOffset);
-                    if (target->island != (char*)island || cellMask[target->storageIndex] == 0) {
+                    hkpCollidable* p = (hkpCollidable*)((Struct_1410dbf30_base*)((char*)base + offset))->collidable;
+                    hkpEntity* target = (hkpEntity*)((char*)p + (int8_t)p->ownerOffset);
+                    if ((char *)target->simulationIsland != (char*)island || cellMask[target->storageIndex] == 0) {
                         Struct_1410dbf30_entry* entry = (Struct_1410dbf30_entry*)*(char**)(base + offset);
                         char* d8 = (char*)sim->world->collisionDispatcher;
                         intptr_t idx = (intptr_t)(int8_t)entry->qualityIndex << 6;
@@ -253,7 +219,7 @@ extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* sim /* src: GUESS (med
 
     arr38.size = 0;
     if ((int)arr38.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410dbf30_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, arr38.data, (arr38.capAndFlags & 0x3FFFFFFFu) << 4);
     }
     arr38.data = nullptr;
@@ -277,7 +243,7 @@ extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* sim /* src: GUESS (med
 
     arr41.size = 0;
     if ((int)arr41.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410dbf30_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, arr41.data, (arr41.capAndFlags & 0x3FFFFFFFu) << 3);
     }
     arr41.data = nullptr;
@@ -293,7 +259,7 @@ extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* sim /* src: GUESS (med
     }
 
     if ((int)maskTag >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410dbf30_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, cellMask, maskTag & 0x3FFFFFFFu);
     }
 }

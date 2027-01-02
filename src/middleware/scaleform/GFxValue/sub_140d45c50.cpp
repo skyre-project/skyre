@@ -4,6 +4,7 @@
 // build the render-context object S (sub_140def7d0), BeginDisplay-style vfunc +0x60, make the two default 4x4 matrices
 // (+0x108 / +0x100) if missing, run vfunc +0xe8 over the child list and the secondary list (+0x25e8), end display.
 #include "types/GFxDisplayContext.h"
+#include "types/GFxRenderConfig.h"
 #include "types/GFxStateBagImpl.h"
 #include "types/Struct_140d460c0.h"
 #include "types/GFxMovieRoot.h"
@@ -27,15 +28,6 @@ struct Struct_140d45c50_unk28 {
     long long unk30;  // 30
 };
 static_assert(sizeof(Struct_140d45c50_unk28) == 0x38, "Struct_140d45c50_unk28 layout");
-}
-
-namespace {
-// Struct_140d45c50_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d45c50_unk68 {
-    unsigned char _pad_0[0x18];
-    char* renderer;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d45c50_unk68) == 0x20, "Struct_140d45c50_unk68 layout");
 }
 
 namespace {
@@ -133,7 +125,7 @@ extern "C" void sub_140d45c50(GFxMovieRoot* self) {
         ((PFN_begin)vf(unk68->renderer, 0x60))(unk68->renderer, &slot40, &self->Viewport_BufferWidth, self->VisibleFrameRect,
                                             self->VisibleFrameRect_Right, self->VisibleFrameRect_Top, self->VisibleFrameRect_Bottom);
 
-        char* unk18 = ((Struct_140d45c50_unk68*)(void*)S_->pRenderConfig)->renderer;
+        char* unk18 = (char *)S_->pRenderConfig->pRenderer;
         if (!self->pViewMatrix3D || !self->pPerspectiveMatrix3D) {
             alignas(16) char m1[0x40];
             alignas(16) char m2[0x40];
@@ -199,7 +191,7 @@ extern "C" void sub_140d45c50(GFxMovieRoot* self) {
         *(void**)&S_->pParentMatrix3D = s2;
         GFxMovieRoot_DisplayFocusRect(self, S_);
         {
-            char* o = ((Struct_140d45c50_unk68*)(void*)S_->pRenderConfig)->renderer;
+            char* o = (char *)S_->pRenderConfig->pRenderer;
             ((PFN_noarg)vf(o, 0x68))(o);
         }
         GFxMeshCacheManager_EndDisplay((void*)S_->pMeshCacheManager);

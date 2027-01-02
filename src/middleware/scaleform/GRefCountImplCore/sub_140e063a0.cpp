@@ -50,27 +50,6 @@ struct Struct_GFxFillStyle_unk18_el {
 }
 
 namespace {
-// Struct_140e063a0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e063a0_v13 {
-    unsigned char _pad_0[0x12];
-    unsigned short RecordCount;  // 12  src: GUESS (low) (field of GFxGradientData)
-    unsigned char _pad_14[0xC];
-    float FocalRatio;  // 20  src: GUESS (low) (field of GFxGradientData)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140e063a0_v13) == 0x28, "Struct_140e063a0_v13 layout");
-}
-
-namespace {
-// Struct_140e063a0_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e063a0_v19 {
-    unsigned char _pad_0[0x18];
-    void* pRecords;  // 18  src: GUESS (low) (field of GFxGradientData)
-};
-static_assert(sizeof(Struct_140e063a0_v19) == 0x20, "Struct_140e063a0_v19 layout");
-}
-
-namespace {
 // Struct_140e063a0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e063a0_v10 {
     unsigned char _pad_0[0x18];
@@ -119,7 +98,7 @@ extern "C" void sub_140e063a0(GFxFillStyle* self, GFxFillStyle* fillStyle, GFxFi
             else
                 gradientData = 0;
             self->RawColor = gradientData;
-            Struct_140e063a0_v13* curGradientData = (Struct_140e063a0_v13*)gradientData;
+            GFxGradientData* curGradientData = gradientData;
             if (gradientData) {
                 unsigned int i = 0;
                 if (gradientData->RecordCount) {
@@ -130,13 +109,13 @@ extern "C" void sub_140e063a0(GFxFillStyle* self, GFxFillStyle* fillStyle, GFxFi
                             (unsigned char)(int)(float)((float)((float)((float)ARRAY_ELEMENT(Struct_140e063a0_unk18_el, toGradient->pRecords, i)->ratio - fromRatio) * value) + fromRatio + 0.5f);
                         int toColor = ARRAY_ELEMENT(Struct_140e063a0_unk18_el, toGradient->pRecords, i)->color;
                         int fromColor = ARRAY_ELEMENT(Struct_140e063a0_unk18_el_2, fromGradient->pRecords, i)->color;
-                        Struct_140e063a0_v19* ownGradient = (Struct_140e063a0_v19*)self->RawColor;
+                        GFxGradientData* ownGradient = (GFxGradientData*)self->RawColor;
                         int startColor = fromColor;
                         char* unk18 = (char*)ownGradient->pRecords;
                         ++i;
                         char buf[16];
                         ((Struct_GFxFillStyle_unk18_el*)unk18)[savedI].unk04 = *Scaleform_Render_Color_Blend(buf, &startColor, &toColor, value);
-                        curGradientData = (Struct_140e063a0_v13*)self->RawColor;
+                        curGradientData = (GFxGradientData*)self->RawColor;
                     } while (i < curGradientData->RecordCount);
                 }
             }

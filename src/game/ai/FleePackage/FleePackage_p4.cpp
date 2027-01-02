@@ -9,15 +9,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1407ba3f0_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407ba3f0_heldRef {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407ba3f0_heldRef) == 0x30, "Struct_1407ba3f0_heldRef layout");
-}
 struct TESDataHandler;
 extern "C" long long DAT_1432507a0;
 extern "C" long long DAT_143250790;
@@ -49,13 +40,13 @@ bool FleePackage::FindTeleportDoor(TESObjectREFR* ref /* src: GUESS (medium) */,
         handle = BSUntypedPointerHandle_16_10_hNull;
     }
     this->teleportDoorHandle = handle;
-    Struct_1407ba3f0_heldRef* heldRef = (Struct_1407ba3f0_heldRef*)g_spstaticTeleportDoor;  // src: GUESS (medium)
+    TESObjectREFR* heldRef = (TESObjectREFR*)g_spstaticTeleportDoor;  // src: GUESS (medium)
     bool hadRef = heldRef != 0;  // src: GUESS (medium)
     g_pcombatActor = 0;
     if (heldRef) {
         g_spstaticTeleportDoor = 0;
-        BSHandleRefObject* handleObj = (BSHandleRefObject*)&heldRef->handleRefObject;  // src: GUESS (medium)
-        long oldCount = _InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1);  // src: GUESS (medium)
+        BSHandleRefObject* handleObj = &static_cast<BSHandleRefObject&>(*heldRef);  // src: GUESS (medium)
+        long oldCount = _InterlockedExchangeAdd((volatile long*)&heldRef->_refCount, -1);  // src: GUESS (medium)
         if (((oldCount - 1) & 0x3ff) == 0)
             handleObj->DeleteThis();
     }

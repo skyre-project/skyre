@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/hkStepInfo.h"
 
 namespace {
 // Struct_140b860f0_rbx_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -97,17 +98,6 @@ struct Struct_140b860f0_a1 {
 };
 }
 
-namespace {
-// Struct_140b860f0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b860f0_a2 {
-    unsigned int startTime;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    unsigned char deltaTime[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int invDeltaTime;                 // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b860f0_a2) == 0x10, "Struct_140b860f0_a2 layout");
-}
-
 extern "C" void hkRotation_set(float* out, const float* quat);  // 140aa3f40
 extern "C" void hkVector4_setRotatedDir(__m128* out, const __m128* mat, const __m128* vec);  // 140aa7180
 extern "C" uint32_t hkVector4Util_packQuaternionIntoInt32(const void* quat);  // 140c01f50
@@ -165,7 +155,7 @@ __forceinline __m128 mulMat3Vec(const __m128* m, __m128 v) {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" uint32_t sub_140b860f0(
     uintptr_t cfgBase /* src: GUESS (low) */,
-    Struct_140b860f0_a2* stepIn /* src: GUESS (low) */,
+    hkStepInfo* stepIn /* src: GUESS (low) */,
     const __m128* srcVec /* src: GUESS (low) */,
     const uintptr_t* motionList /* src: GUESS (low) */,
     int motionCount /* src: GUESS (low) */,
@@ -234,7 +224,7 @@ extern "C" uint32_t sub_140b860f0(
             }
 
             *(__m128*)(rbx + 0x60) = *(__m128*)(rbx + 0x70);
-            *(uint32_t*)&((Struct_140b860f0_rbx*)rbx)->startTime = stepIn->startTime;
+            *(uint32_t*)&((Struct_140b860f0_rbx*)rbx)->startTime = (*(unsigned int*)&stepIn->startTime);
 
             float lenSq4 = hsum3(_mm_mul_ps(rowLin, rowLin));
             float maxLin = ((const float*)str_Empty_11)[*(uint8_t*)&((Struct_140b860f0_rbx*)rbx)->maxLinearSpeed];
@@ -246,7 +236,7 @@ extern "C" uint32_t sub_140b860f0(
             }
 
             *(__m128*)&((Struct_140b860f0_rbx*)rbx)->center[0] = _mm_add_ps(_mm_mul_ps(stepVec, rowLin), *(__m128*)&((Struct_140b860f0_rbx*)rbx)->center[0]);
-            *(uint32_t*)&((Struct_140b860f0_rbx*)rbx)->invDeltaTime = stepIn->invDeltaTime;
+            *(uint32_t*)&((Struct_140b860f0_rbx*)rbx)->invDeltaTime = (*(unsigned int*)&stepIn->invDeltaTime);
 
             __m128 q = *(__m128*)(rbx + 0x90);
             uint8_t angIdx = *(uint8_t*)&((Struct_140b860f0_rbx*)rbx)->maxAngularSpeed;

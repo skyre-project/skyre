@@ -39,29 +39,12 @@ struct BGSKeyword;
 struct TESBoundObject;
 struct TESObjectREFR;
 namespace {
-// Struct_140406d80_causeRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140406d80_causeRef {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140406d80_causeRef) == 0x2C, "Struct_140406d80_causeRef layout");
-}
-namespace {
 // Struct_140406d80_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140406d80_holder {
     unsigned char _pad_0[0xFD0];
     unsigned char unkFD0[0x8];  // FD0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140406d80_holder) == 0xFD8, "Struct_140406d80_holder layout");
-}
-namespace {
-// Struct_140406d80_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140406d80_outRef {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140406d80_outRef) == 0x2C, "Struct_140406d80_outRef layout");
 }
 namespace {
 // Struct_140406d80_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -141,10 +124,10 @@ char TriggerEntry::HandleCollidableInTrigger(hkpCollidable* refA /* src: GUESS (
         return 0;
     unsigned outValue;  // src: GUESS (low) out-param of sub_1402f60c0
     unsigned* handle = form->GetHandle(&outValue);
-    Struct_140406d80_outRef* outRef = 0;  // src: GUESS (low) out-param of sub_14017ed00
+    TESObjectREFR* outRef = 0;  // src: GUESS (low) out-param of sub_14017ed00
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &outRef);
     Struct_140406d80_holder* holder = (Struct_140406d80_holder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) ScriptEventSourceHolder singleton
-    Struct_140406d80_causeRef* causeRef = (Struct_140406d80_causeRef*)ctx->causeRef;  // src: GUESS (low)
+    TESObjectREFR* causeRef = (TESObjectREFR*)ctx->causeRef;  // src: GUESS (low)
     // ONE event object {cause, target} (retail rsp+0x28/+0x30) handed to the dispatcher: as two locals the
     // OnTrigger handler read garbage as the second field (crash in sub_1409e0000 in every interior/exterior)
     struct {
@@ -155,11 +138,11 @@ char TriggerEntry::HandleCollidableInTrigger(hkpCollidable* refA /* src: GUESS (
     char*& eventTarget = ev.b;  // src: GUESS (low)
     eventCause = (char*)causeRef;
     if (causeRef)
-        _InterlockedIncrement((volatile long*)&causeRef->refCount);
+        _InterlockedIncrement((volatile long*)&causeRef->_refCount);
     eventCause = (char*)causeRef;
     eventTarget = (char*)outRef;
     if (outRef) {
-        _InterlockedIncrement((volatile long*)&outRef->refCount);
+        _InterlockedIncrement((volatile long*)&outRef->_refCount);
     }
     eventTarget = (char*)outRef;
     BSTEventSource_Notify_09480(&holder->unkFD0, &ev);
@@ -174,8 +157,8 @@ char TriggerEntry::HandleCollidableInTrigger(hkpCollidable* refA /* src: GUESS (
             ((BSHandleRefObject*)handleObj)->DeleteThis();
     }
     if (outRef) {
-        char* handleObj = (char*)&outRef->handleRefObject;  // src: GUESS (low) object released when refcount hits zero
-        if ((_InterlockedDecrement((volatile long*)&outRef->refCount) & 0x3ff) == 0)
+        char* handleObj = (char*)&static_cast<BSHandleRefObject&>(*outRef);  // src: GUESS (low) object released when refcount hits zero
+        if ((_InterlockedDecrement((volatile long*)&outRef->_refCount) & 0x3ff) == 0)
             ((BSHandleRefObject*)handleObj)->DeleteThis();
     }
     return 1;

@@ -1,6 +1,7 @@
 // CombatTargetReservation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatTargetReservation.h
 #include "types/CombatTargetReservation.h"
+#include "types/_nested.h"
 #include <stdint.h>
 #include <math.h>
 #include <intrin.h>
@@ -263,16 +264,6 @@ struct ScrapArray_14085b750 {
         BSTArrayBase_dtor_e0ca0();
     }
 };
-}
-namespace {
-// Struct_14085b980_arrHeader: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14085b980_arrHeader {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char entryCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14085b980_arrHeader) == 0x18, "Struct_14085b980_arrHeader layout");
 }
 extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
 extern "C" void* vtbl_1417e16e8[];
@@ -715,8 +706,8 @@ check_existing:
 void CombatTargetReservation::ReserveArc(CombatTargetLocation* entry /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */) {
     SKD_FN(14085b980);
     Struct_14085b510* owner /* src: GUESS (medium) */ = (Struct_14085b510*)this;  // src: GUESS (confidence: medium) (read off the code: entry -> CombatTargetLocation)
-    Struct_14085b980_arrHeader* arrHeader = (Struct_14085b980_arrHeader*)&owner->sectors;  // BSTArray header at +8 (src: GUESS (low))
-    IntervalEntry* data = (IntervalEntry*)arrHeader->entries;  // src: GUESS (low)
+    clib::BSTArray<void>* arrHeader = (clib::BSTArray<void>*)&owner->sectors;  // BSTArray header at +8 (src: GUESS (low))
+    IntervalEntry* data = (IntervalEntry*)arrHeader->data;  // src: GUESS (low)
     float oldC = data[index].c;  // src: GUESS (medium)
     float oldD = data[index].d;  // src: GUESS (medium)
 
@@ -745,8 +736,8 @@ void CombatTargetReservation::ReserveArc(CombatTargetLocation* entry /* src: GUE
 
         unsigned int nextIdx = index + 1;  // src: GUESS (medium)
         AllocFunctor fn(((char*)arrHeader));  // src: GUESS (low)
-        if (BSTArrayBase_InsertUninitialized(&arrHeader->entryCount, &fn.vftbl, arrHeader->entries /* src: GUESS (low) */, arrHeader->capacity, nextIdx, 0x18)) {
-            ((IntervalEntry*)arrHeader->entries)[nextIdx] = ins;
+        if (BSTArrayBase_InsertUninitialized(&arrHeader->size, &fn.vftbl, arrHeader->data /* src: GUESS (low) */, arrHeader->capacity, nextIdx, 0x18)) {
+            ((IntervalEntry*)arrHeader->data)[nextIdx] = ins;
         }
     }
 
@@ -761,8 +752,8 @@ void CombatTargetReservation::ReserveArc(CombatTargetLocation* entry /* src: GUE
         ins.ptr = nullptr;
 
         AllocFunctor fn(((char*)arrHeader));  // src: GUESS (low)
-        if (BSTArrayBase_InsertUninitialized(&arrHeader->entryCount, &fn.vftbl, arrHeader->entries /* src: GUESS (low) */, arrHeader->capacity, index, 0x18)) {
-            ((IntervalEntry*)arrHeader->entries)[index] = ins;
+        if (BSTArrayBase_InsertUninitialized(&arrHeader->size, &fn.vftbl, arrHeader->data /* src: GUESS (low) */, arrHeader->capacity, index, 0x18)) {
+            ((IntervalEntry*)arrHeader->data)[index] = ins;
         }
     }
 }

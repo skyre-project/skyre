@@ -3,6 +3,7 @@
 // resolve to a non-null triangle, and that the flags dword at tri(a3)+0xc passes the filter at *(a1+8): (flags & f[0x54]) == 0 && (flags & f[0x50]) == f[0x50].
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
+#include "types/NavmeshPathPoint.h"
 
 namespace {
 // Struct_14120a420_unk28_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -45,16 +46,6 @@ static_assert(sizeof(Struct_14120a420_triA) == 0x10, "Struct_14120a420_triA layo
 }
 
 namespace {
-// Struct_14120a420_navRefA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14120a420_navRefA {
-    Struct_14120a420_unk00* navMesh;      // 00  src: GUESS (medium)
-    unsigned short triangleIndex;               // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_14120a420_navRefA) == 0x10, "Struct_14120a420_navRefA layout");
-}
-
-namespace {
 // Struct_14120a420_filter: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14120a420_filter {
     unsigned char _pad_0[0x50];
@@ -63,9 +54,9 @@ struct Struct_14120a420_filter {
 };
 static_assert(sizeof(Struct_14120a420_filter) == 0x58, "Struct_14120a420_filter layout");
 }
-extern "C" unsigned int sub_14120a420(Struct_14120a420_filterHolder* filterHolder /* src: GUESS (medium) */, Struct_14120a420_navRefA* navRefB /* src: GUESS (medium) */, Struct_14120a420_navRefA* navRefA /* src: GUESS (medium) */) {
-    Struct_14120a420_triA* triA = &((Struct_14120a420_triA*)navRefA->navMesh->unk28)[navRefA->triangleIndex];  // src: GUESS (medium)
-    Opaque_14120a420_triB* triB = (Opaque_14120a420_triB*)&((Struct_14120a420_unk28_el*)navRefB->navMesh->unk28)[navRefB->triangleIndex];  // src: GUESS (medium)
+extern "C" unsigned int sub_14120a420(Struct_14120a420_filterHolder* filterHolder /* src: GUESS (medium) */, NavmeshPathPoint* navRefB /* src: GUESS (medium) */, NavmeshPathPoint* navRefA /* src: GUESS (medium) */) {
+    Struct_14120a420_triA* triA = &((Struct_14120a420_triA*)((Struct_14120a420_unk00 *)navRefA->navmesh)->unk28)[navRefA->triangleIndex];  // src: GUESS (medium)
+    Opaque_14120a420_triB* triB = (Opaque_14120a420_triB*)&((Struct_14120a420_unk28_el*)((Struct_14120a420_unk00 *)navRefB->navmesh)->unk28)[navRefB->triangleIndex];  // src: GUESS (medium)
     if (triB && triA) {
         Struct_14120a420_filter* filter = filterHolder->filter;  // src: GUESS (medium)
         unsigned triFlags = triA->triFlags;  // src: GUESS (medium)

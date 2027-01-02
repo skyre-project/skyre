@@ -2,6 +2,7 @@
 // sub_140631970 -- two-level get-or-create map lookup: outer map (this+0x68) keyed by a2 -> node (0x30 bytes) whose
 // inner map (+0x08) is keyed by sub_14030e860(a4) -> list node (0x18 bytes); append a3 to that list int array.
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "types/TESWorldSpace.h"
 #include "types/_nested.h"
 
@@ -16,17 +17,6 @@ struct Struct_140631970_OuterNode_raw {
     long long unk28;  // 28
 };
 static_assert(sizeof(Struct_140631970_OuterNode_raw) == 0x30, "Struct_140631970_OuterNode_raw layout");
-}
-
-namespace {
-// Struct_140631970_innerNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140631970_innerNode {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140631970_innerNode) == 0x18, "Struct_140631970_innerNode layout");
 }
 
 namespace {
@@ -107,7 +97,7 @@ extern "C" void sub_140631970(Struct_140631970_self* self /* src: GUESS (medium)
     long long nodeSlot;  // src: GUESS (medium)
     void* valPair[2];  // src: GUESS (medium)
     Struct_140631970_outerNode* outerNode;  // src: GUESS (high)
-    Struct_140631970_innerNode* innerNode;  // src: GUESS (high)
+    clib::BSTArray<void>* innerNode;  // src: GUESS (high)
     BSCRC32_CRC_4Bytes(&hash, key);  // CRC32Calculator::Hash32
     char* buckets = (char*)self->outerMap.entries;  // src: GUESS (medium)
     if (buckets) {
@@ -133,19 +123,19 @@ LABEL_13:
         for (bool innerDone = innerBucket->next == nullptr; !innerDone;
              innerDone = innerBucket == outerNode->sentinel) {  // src: GUESS (low)
             if (innerBucket->key == innerKey) {
-                innerNode = (Struct_140631970_innerNode*)innerBucket->mappedNode;
+                innerNode = (clib::BSTArray<void>*)innerBucket->mappedNode;
                 goto LABEL_25;
             }
             innerBucket = (Struct_140631970_bucket*)innerBucket->next;
         }
     }
-    innerNode = (Struct_140631970_innerNode*)new InnerNode();
+    innerNode = (clib::BSTArray<void>*)new InnerNode();
     valPair[0] = innerNode;
     BSTScatterTable_unsigned_unsigned_long_long_Insert(&outerNode->innerMap, &nodeSlot, valPair, &hash);  // BSTScatterTable::Insert (overload)
 LABEL_25:
     valPair[0] = vtbl_1417e16e8;
     valPair[1] = innerNode;
-    unsigned idx = BSTArrayBase_AddUninitialized(&innerNode->count, valPair, innerNode->capacity, 4);  // src: GUESS (medium) (BSTArrayBase::ReserveSlot)
+    unsigned idx = BSTArrayBase_AddUninitialized(&innerNode->size, valPair, innerNode->capacity, 4);  // src: GUESS (medium) (BSTArrayBase::ReserveSlot)
     if (idx != 0xFFFFFFFFu)
         ((int*)(*(char**)innerNode))[idx] = value;
 }

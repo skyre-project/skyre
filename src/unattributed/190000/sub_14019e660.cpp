@@ -1,16 +1,8 @@
 // name: BSTScatterTable::EraseIterator  // src: GUESS (confidence: medium) (unlinks a bucket-chain node, bumps a count at hash_table+8, then advances the iterator to the next l)
 #include "types/_nested.h"
+#include "engine_views.h"
 #include "ref_release.h"
 #include <intrin.h>
-
-namespace {
-// Struct_14019e660_new_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14019e660_new_value {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14019e660_new_value) == 0xC, "Struct_14019e660_new_value layout");
-}
 
 namespace {
 // Struct_14019e660_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -122,7 +114,7 @@ extern "C" long long* sub_14019e660(clib::BSTScatterTableBody* hash_table /* src
             } else {
                 *(unsigned int*)node = next->key;
                 char* old_value = node->mappedRef;  // src: GUESS (medium)
-                Struct_14019e660_new_value* new_value = (Struct_14019e660_new_value*)next->mappedRef;  // src: GUESS (medium)
+                CountedObject* new_value = (CountedObject*)next->mappedRef;  // src: GUESS (medium)
                 if (old_value != (char*)new_value) {
                     if (new_value != nullptr) _InterlockedIncrement((volatile long*)&new_value->refCount);
                     node->mappedRef = (char*)new_value;

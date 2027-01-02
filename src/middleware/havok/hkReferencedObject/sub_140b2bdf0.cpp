@@ -2,6 +2,7 @@
 // Walks a 0x90-stride array filled by sub_140aef720, calls per-element hooks, then frees the buffer via vtable.
 #include <stdint.h>
 #include "types/hkMemoryAllocator.h"
+#include "types/hkbBehaviorGraph.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -10,15 +11,6 @@ struct Struct_140b2bdf0_data {
     unsigned char _pad_0[0x50];
     char* node;  // 50  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140b2bdf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b2bdf0_self {
-    unsigned char _pad_0[0x80];
-    void* rootNode;  // 80  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b2bdf0_self) == 0x88, "Struct_140b2bdf0_self layout");
 }
 
 extern "C" void hkbUtils_collectNodesLeafFirst(void* a, void* self, int n, void* out, long long z);  // 140aef720
@@ -37,13 +29,13 @@ struct ArrHdr {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140b2bdf0(Struct_140b2bdf0_self* self) {
+extern "C" long long sub_140b2bdf0(hkbBehaviorGraph* self) {
     ArrHdr arr;
     char superOut;
     arr.data = 0;
     arr.count = 0;
     arr.cap = 0x80000000u;
-    hkbUtils_collectNodesLeafFirst(self->rootNode, self, 2, &arr, 0);
+    hkbUtils_collectNodesLeafFirst(self->rootGenerator, self, 2, &arr, 0);
     long long cnt = arr.count;
     if (arr.count > 0) {
         long long off = 0;

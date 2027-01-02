@@ -2,18 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d47350: switch on out-struct kind, refcounted slot handling, then final vtable dispatch on DAT_143275ae0
 #include "types/GMemoryHeap.h"
+#include "types/GASEnvironment.h"
 #include "types/GFxSprite.h"
 #include "types/GFxPlaceObject3.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d47350_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d47350_t {
-    unsigned char _pad_0[0xF0];
-    void* globalContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d47350_t) == 0xF8, "Struct_140d47350_t layout");
-}
 
 namespace {
 // Struct_140d47350_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -97,7 +89,7 @@ struct Frame {
 
 extern "C" long long sub_140d47350(GFxPlaceObject3* self, GFxSprite* sprite) {
     Frame f;
-    Struct_140d47350_t* t;
+    GASEnvironment* t;
     Struct_140d47350_v11* unkF0;
     Struct_140d47350_v12* unk10;
     Struct_140d47350_v14* copy;
@@ -118,8 +110,8 @@ extern "C" long long sub_140d47350(GFxPlaceObject3* self, GFxSprite* sprite) {
 
     switch (f.b.v28) {
     case 0:
-        t = (Struct_140d47350_t*)((char* (*)(GFxSprite*))sprite->vtbl->vf1C)(sprite);
-        unkF0 = (Struct_140d47350_v11*)t->globalContext;
+        t = (GASEnvironment*)((char* (*)(GFxSprite*))sprite->vtbl->vf1C)(sprite);
+        unkF0 = (Struct_140d47350_v11*)t->StringContext_pContext;
         if (f.b.v27) {
             stringNode = (Struct_140d47350_v15*)GASStringManager_CreateStringNode_09c80((char*)unkF0->stringManager, f.b.v27);
             copy = (Struct_140d47350_v14*)stringNode;
@@ -153,8 +145,8 @@ extern "C" long long sub_140d47350(GFxPlaceObject3* self, GFxSprite* sprite) {
         GFxSprite_MoveDisplayObject(sprite, &f.b);
         break;
     case 2:
-        t = (Struct_140d47350_t*)((char* (*)(GFxSprite*))sprite->vtbl->vf1C)(sprite);
-        unkF0 = (Struct_140d47350_v11*)t->globalContext;
+        t = (GASEnvironment*)((char* (*)(GFxSprite*))sprite->vtbl->vf1C)(sprite);
+        unkF0 = (Struct_140d47350_v11*)t->StringContext_pContext;
         if (f.b.v27) {
             stringNode = (Struct_140d47350_v15*)GASStringManager_CreateStringNode_09c80((char*)unkF0->stringManager, f.b.v27);
             copy = (Struct_140d47350_v14*)stringNode;

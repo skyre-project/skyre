@@ -1,6 +1,7 @@
 // CombatBehaviorDynamicConditionalNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorDynamicConditionalNode.h
 #include "types/CombatBehaviorDynamicConditionalNode.h"
+#include "tls_block.h"
 #include <stdint.h>
 #include "types/CombatBehaviorTreeNodeObjectBase.h"
 #include "types/CombatBehaviorTreeValueNodeT.h"
@@ -37,14 +38,6 @@ extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
 extern "C" CombatBehaviorThread* CombatBehavior_CreateChildThread(void* a, unsigned int b, char c);  // 14086d770
 namespace {
-// Struct_140870ce0_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140870ce0_tls {
-    unsigned char _pad_0[0x6A0];
-    char* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_140870ce0_tls) == 0x6A8, "Struct_140870ce0_tls layout");
-}
-namespace {
 // Struct_140870ce0_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140870ce0_ctx {
     unsigned char _pad_0[0x138];
@@ -65,8 +58,6 @@ extern "C" unsigned int _tls_index;
 extern "C" void CombatBehaviorThread_Abort(void* self);  // 140873160
 // CombatBehaviorThread in sub_140870dd0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" __declspec(thread) char* tls_currentThread;
-namespace {
-}
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
 MADE_BY_WITH(CombatBehaviorThread, 0x198, 140872ae0, (void* controller, void* parent), "PEAX0");
 extern "C" void CombatBehaviorThread_SetCurrentNode(char* a, char* b);  // 140873020
@@ -137,8 +128,8 @@ void CombatBehaviorDynamicConditionalNode::Update() {
     CombatBehaviorThread* target = node->childThread;  // src: GUESS (low) (object pointed to by node)
     if (target->currentNode == nullptr) {
         unsigned int state = (unsigned int)target->status - 1;  // src: GUESS (low) (state code, 0 or 1 is active)
-        Struct_140870ce0_tls* tls = (Struct_140870ce0_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) (thread-local storage block)
-        char* ctx = tls->currentThread;  // src: GUESS (medium) (thread context from TLS +0x6a0)
+        ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) (thread-local storage block)
+        char* ctx = (char *)tls->currentThread;  // src: GUESS (medium) (thread context from TLS +0x6a0)
         if (state <= 1) {
             CombatBehaviorThread_SetStatus(ctx, (char*)1);
         }
@@ -148,7 +139,7 @@ void CombatBehaviorDynamicConditionalNode::Update() {
 
     float now = AITimer_fTimer;  // src: GUESS (medium) (current game time)
     if (now - node->updateTimer.startTime > node->updateTimer.targetTime) {
-        Struct_140870ce0_tls* tls = (Struct_140870ce0_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) (thread-local storage block)
+        ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) (thread-local storage block)
         Struct_140870ce0_ctx* ctx = (Struct_140870ce0_ctx*)tls->currentThread;  // src: GUESS (medium) (thread context from TLS +0x6a0)
         void* obj = ctx->currentNode;  // src: GUESS (low) (sub-object of context)
         int res = ((int (*)(void*))(*(const CombatBehaviorTreeValueNodeT_vtbl**)obj)->GetValue)(obj);  // src: GUESS (low) (query result, 0 means failed)

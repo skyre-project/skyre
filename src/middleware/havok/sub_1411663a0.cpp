@@ -3,6 +3,7 @@
 // moved into the body's local space (four from points and four to points, stored transposed), the body's shape casts the
 // bundle, and every ray that hit nearer than before (or for the first time) gets its world output filled in.
 #include "havok_simd.h"
+#include "polymorphic_object.h"
 
 namespace {
 struct Struct_1411663a0_ray {  // one world ray of the bundle  src: GUESS (confidence: medium)
@@ -18,20 +19,15 @@ struct Struct_1411663a0_transform {  // hkTransform  src: HAVOK_SDK (name only)
 };
 static_assert(sizeof(Struct_1411663a0_transform) == 0x40, "Struct_1411663a0_transform layout");
 
-struct Struct_1411663a0_body;
 struct Struct_1411663a0_shapeVtbl {  // the shape's vtable, the slot used here
     void* slot00[10];
     // 50: casts a bundle of four rays; returns a 16-byte mask through retMask
-    void* (*castRayBundle)(Struct_1411663a0_body* self, __m128* retMask, const void* input, void* results, const void* mask);
+    void* (*castRayBundle)(PolymorphicObject* self, __m128* retMask, const void* input, void* results, const void* mask);
 };
 static_assert(sizeof(Struct_1411663a0_shapeVtbl) == 0x58, "Struct_1411663a0_shapeVtbl layout");
 
-struct Struct_1411663a0_body {  // hkpShape (the first field only)  src: GUESS (confidence: medium)
-    Struct_1411663a0_shapeVtbl* vtbl;
-};
-
 struct Struct_1411663a0_collidable {  // hkpCdBody  src: HAVOK_SDK (name only)
-    Struct_1411663a0_body* shape;  // 00
+    PolymorphicObject* shape;  // 00
     unsigned char _pad_8[8];
     const Struct_1411663a0_transform* transform;  // 10 (m_motion)
 };
@@ -128,7 +124,7 @@ inline void InitShapeOutput(Struct_1411663a0_shapeOutput& out) {
 }  // namespace
 
 extern "C" void sub_1411663a0(Collector* self, const Collidable* collidable /* src: GUESS (high) */, const void* mask /* src: GUESS (high) */) {
-    Struct_1411663a0_body* shape = collidable->shape;
+    PolymorphicObject* shape = collidable->shape;
     if (!shape)
         return;
     const Transform* transform = collidable->transform;
@@ -172,7 +168,7 @@ extern "C" void sub_1411663a0(Collector* self, const Collidable* collidable /* s
         InitShapeOutput(locals.results[i]);
     for (int i = 0; i < 4; ++i)  // and their reset
         InitShapeOutput(locals.results[i]);
-    shape->vtbl->castRayBundle(shape, &locals.retMask, &self->fromX, locals.results, mask);
+    (*(Struct_1411663a0_shapeVtbl **)shape)->castRayBundle(shape, &locals.retMask, &self->fromX, locals.results, mask);
 
     for (int i = 0; i < 4; ++i) {
         const Struct_1411663a0_shapeOutput& hit = locals.results[i];

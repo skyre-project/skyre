@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/BSFixedString.h"
 #include "skd_ints.h"
 #include "types/Struct_140637950.h"
 #include "ni_stream_binary.h"
@@ -15,9 +16,6 @@
 #include <string.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-// Opaque_140637c30_tempFixed: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140637c30_tempFixed;
 
 // Opaque_140637fd0_copied: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140637fd0_copied;
@@ -170,7 +168,7 @@ void BGSLoadGameBuffer::LoadStringA_140637c30(void* out /* src: GUESS (high) */)
         strBuf[0] = 0;
     }
     FixedStr tempStr;  // src: GUESS (medium)
-    Opaque_140637c30_tempFixed* tempFixed = (Opaque_140637c30_tempFixed*)BSFixedString_ctor_b0f90((char**)&tempStr, strBuf);  // src: GUESS (medium)
+    BSFixedString* tempFixed = (BSFixedString*)BSFixedString_ctor_b0f90((char**)&tempStr, strBuf);  // src: GUESS (medium)
     BSFixedString_MoveAssign(out, tempFixed);
 }
 

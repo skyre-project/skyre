@@ -581,7 +581,7 @@ void BGSAutoWater::LoadCellFlowMap(TESObjectCELL* cellRef /* src: GUESS (low) */
             }
         }
 
-        g_pRefObj_9->rendererTexture = flowTex;
+        g_pRefObj_9->rendererTexture = (BSGraphics__Texture*)flowTex;
     }
 
     unsigned int cellY = TESObjectCELL_GetDataY((char*)cellRef);  // src: GUESS (medium)

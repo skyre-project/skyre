@@ -1,6 +1,7 @@
 // ControlMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ControlMap.h
 #include "types/ControlMap.h"
+#include "types/_nested.h"
 #include "types/NiBinaryStream.h"
 #include <stdint.h>
 #include <string.h>
@@ -199,16 +200,6 @@ struct Struct_140cefbe0_cur {
 };
 static_assert(sizeof(Struct_140cefbe0_cur) == 0x18, "Struct_140cefbe0_cur layout");
 }
-namespace {
-// Struct_140cefbe0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cefbe0_bucket {
-    Struct_140cefbe0_unk00_el* entries;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;                 // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140cefbe0_bucket) == 0x18, "Struct_140cefbe0_bucket layout");
-}
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 // 140eb11e0
@@ -223,16 +214,6 @@ struct Guard_140cefbe0 {
     Rec r;
     ~Guard_140cefbe0() { BSFixedString_Release(&r); }
 };
-}
-namespace {
-// Struct_140cf03e0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cf03e0_block {
-    long long entries;                    // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;                 // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140cf03e0_block) == 0x18, "Struct_140cf03e0_block layout");
 }
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
@@ -403,16 +384,6 @@ struct Struct_140cf1200_base {
 static_assert(sizeof(Struct_140cf1200_base) == 0x10, "Struct_140cf1200_base layout");
 }
 namespace { struct Struct_140cf1200_entry; }
-namespace {
-// Struct_140cf1200_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cf1200_entry {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;                 // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140cf1200_entry) == 0x18, "Struct_140cf1200_entry layout");
-}
 namespace {
 // Struct_140cf12f0_unk60_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cf12f0_unk60_el {
@@ -705,11 +676,11 @@ unsigned int ControlMap::IsEventDefined(s64* key /* src: GUESS (medium) */) {
                 break;
             long long table = (long long)self->controlMap[*idx];   // src: GUESS (medium) per-id handler table
             if (table) {
-                Struct_140cefbe0_bucket* bucket = &((Struct_140cefbe0_bucket*)table)[(int)level];       // src: GUESS (medium) bucket for this level
-                unsigned n = bucket->count;                // src: GUESS (medium) entry count in bucket
-                Struct_140cefbe0_cur* cur = (Struct_140cefbe0_cur*)(n ? (char*)bucket->entries : 0);                     // src: GUESS (medium) entry cursor
+                clib::BSTArray<void>* bucket = &((clib::BSTArray<void>*)table)[(int)level];       // src: GUESS (medium) bucket for this level
+                unsigned n = bucket->size;                // src: GUESS (medium) entry count in bucket
+                Struct_140cefbe0_cur* cur = (Struct_140cefbe0_cur*)(n ? (char*)bucket->data : 0);                     // src: GUESS (medium) entry cursor
                 while (1) {
-                    char* last = n ? (char*)(bucket->entries)[(long long)n].unk00 : 0; // src: GUESS (medium) end cursor
+                    char* last = n ? (char*)(((Struct_140cefbe0_unk00_el *)bucket->data))[(long long)n].unk00 : 0; // src: GUESS (medium) end cursor
                     if ((char*)cur == last)
                         break;
                     if (*(long long*)cur == *key) {
@@ -755,11 +726,11 @@ void* ControlMap::ClearControlMap() {
   void* base = &this->controlMap[0];  // src: GUESS (high)
   s64 remaining = 0x12;  // src: GUESS (high) (18 slots)
   do {
-    Struct_140cf03e0_block* slotArray = (Struct_140cf03e0_block*)*slotPtr;  // src: GUESS (medium)
+    clib::BSTArray<void>* slotArray = (clib::BSTArray<void>*)*slotPtr;  // src: GUESS (medium)
     if (slotArray) {
-      long long entry = slotArray->entries;  // src: GUESS (medium)
+      long long entry = (long long)slotArray->data;  // src: GUESS (medium)
       if (entry) {
-        unsigned int count = slotArray->count;  // src: GUESS (medium)
+        unsigned int count = slotArray->size;  // src: GUESS (medium)
         if (count) {
           u64 left = count;  // src: GUESS (low)
           do {
@@ -770,9 +741,9 @@ void* ControlMap::ClearControlMap() {
           } while (left);
         }
         BSTArrayHeapAllocator_Deallocate(slotArray);
-        slotArray->count = 0;
+        slotArray->size = 0;
       }
-      Struct_140cf03e0_block* block = (Struct_140cf03e0_block*)*slotPtr;  // src: GUESS (medium)
+      clib::BSTArray<void>* block = (clib::BSTArray<void>*)*slotPtr;  // src: GUESS (medium)
       if (block) {
         CRT_EHVectorDestructorIterator(block, 0x18, 6, sub_140cf2550);
         ((void (*)(void*, unsigned int))operator_delete_sized)(block, 0x90);
@@ -879,11 +850,11 @@ unsigned short ControlMap::GetMappings(int index /* src: GUESS (medium) */, unsi
     ControlMap* self /* src: GUESS (low) */ = this;
     unsigned short cursor = 3;  // starts after the 3-byte header (src: GUESS (low))
     *out = 2;
-    Struct_140cf1200_entry* entry = &(*(Struct_140cf1200_entry**)&self->controlMap)[index];  // src: GUESS (medium)
-    Struct_140cf1200_base* base = (Struct_140cf1200_base*)((entry->count) ? (char*)entry->entries : 0);  // src: GUESS (medium)
+    clib::BSTArray<void>* entry = &(*(clib::BSTArray<void>**)&self->controlMap)[index];  // src: GUESS (medium)
+    Struct_140cf1200_base* base = (Struct_140cf1200_base*)((entry->size) ? (char*)entry->data : 0);  // src: GUESS (medium)
     for (char* rec = (char*)&base->unk08; ; rec += 0x18) {  // src: GUESS (medium)
-        unsigned int count = entry->count;  // src: GUESS (high)
-        char* recEnd = count ? (char*)entry->entries + 0x18 * count : 0;  // src: GUESS (medium)
+        unsigned int count = entry->size;  // src: GUESS (high)
+        char* recEnd = count ? (char*)entry->data + 0x18 * count : 0;  // src: GUESS (medium)
         if (rec - 8 == recEnd || cursor >= capacity)
             break;
         if (rec[5]) {

@@ -1,6 +1,8 @@
 // name: hkpContinuousSimulation::collideIslandNarrowPhaseContinuous  // src: HAVOK_SDK (similar code, object vote 0.802; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkpContinuousSimulation::collideIslandNarrowPhaseContinuous(hkpSimulationIsland *,hkpProcessCollisionInput const &))
 // sub_1410d5280: Havok narrow-phase collision agent dispatcher (TtNarrowPhase)
 #include "types/hkpCollisionDispatcher.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkpContinuousSimulation.h"
 #include "types/hkpContactMgr.h"
 #include "types/hkpProcessCollisionInput.h"
@@ -48,28 +50,6 @@ static_assert(sizeof(Struct_1410d5280_inputSlot) == 0x14, "Struct_1410d5280_inpu
 }
 
 namespace {
-// Struct_1410d5280_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d5280_cursor {
-    char* label;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1410d5280_cursor) == 0x18, "Struct_1410d5280_cursor layout");
-}
-
-namespace {
-// Struct_1410d5280_cursorEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d5280_cursorEnd {
-    char* label;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1410d5280_cursorEnd) == 0x18, "Struct_1410d5280_cursorEnd layout");
-}
-
-namespace {
 // Struct_1410d5280_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d5280_a3 {
     long long unk00;  // 00
@@ -79,28 +59,6 @@ struct Struct_1410d5280_a3 {
     long long unk70;  // 70
 };
 static_assert(sizeof(Struct_1410d5280_a3) == 0x78, "Struct_1410d5280_a3 layout");
-}
-
-namespace {
-// Struct_1410d5280_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410d5280_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d5280_tls) == 0x20, "Struct_1410d5280_tls layout");
-}
-
-namespace {
-// Struct_1410d5280_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410d5280_tlsEnd {
-    unsigned char _pad_0[0x8];
-    unsigned long long cursorEnd;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d5280_tlsEnd) == 0x20, "Struct_1410d5280_tlsEnd layout");
 }
 
 extern "C" unsigned int DAT_14325a8e0;
@@ -134,13 +92,13 @@ struct AgentTrack {
 }  // namespace
 
 extern "C" void sub_1410d5280(hkpContinuousSimulation* sim /* src: GUESS (medium) */, hkpSimulationIsland* island /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */) {
-    Struct_1410d5280_tls* tls = (Struct_1410d5280_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d5280_cursor* cursor = (Struct_1410d5280_cursor*)tls->timerCursor;
-    if ((uint64_t)cursor < tls->timerEnd) {
-        cursor->label = "TtNarrowPhase";
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cursor = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((uint64_t)cursor < ((unsigned long long)tls->capacityMinusPadding)) {
+        cursor->name = "TtNarrowPhase";
         uint64_t tsc = __rdtsc();
-        cursor->tsc = tsc;
-        tls->timerCursor = (uint64_t)&cursor->unk10;
+        cursor->timeStamp = tsc;
+        tls->end = (char *)(uint64_t)&cursor->next;
     }
 
     float maxDist = kFloat_3p40282e38;
@@ -202,12 +160,12 @@ extern "C" void sub_1410d5280(hkpContinuousSimulation* sim /* src: GUESS (medium
     }
 
 done:
-    Struct_1410d5280_tlsEnd* tlsEnd = (Struct_1410d5280_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d5280_cursorEnd* cursorEnd = (Struct_1410d5280_cursorEnd*)tlsEnd->cursorEnd;
-    if ((uint64_t)cursorEnd < tlsEnd->timerEnd) {
-        cursorEnd->label = str_Et;
+    hkMonitorStream* tlsEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cursorEnd = (hkMonitorStream__TimerCommand*)tlsEnd->end;
+    if ((uint64_t)cursorEnd < ((unsigned long long)tlsEnd->capacityMinusPadding)) {
+        cursorEnd->name = str_Et;
         uint64_t tsc = __rdtsc();
-        cursorEnd->tsc = tsc;
-        tlsEnd->cursorEnd = (uint64_t)&cursorEnd->unk10;
+        cursorEnd->timeStamp = tsc;
+        tlsEnd->end = (char *)(uint64_t)&cursorEnd->next;
     }
 }

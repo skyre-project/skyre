@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // ControlBlock_14146f980: shared-count block of the weakly held target; src: SHAPE (uses/weaks counters, destroy/delete slots)
@@ -12,12 +13,6 @@ struct Struct_14146f980_ctrlVtbl {
     void (*destroy)(void* self);        // 00
     void (*deleteThis)(void* self);     // 08
 };
-struct Struct_14146f980_ctrl {
-    Struct_14146f980_ctrlVtbl* vtbl;    // 00
-    volatile long uses;                 // 08  // src: GUESS (confidence: high) (locked by compare-exchange when non-zero)
-    volatile long weaks;                // 0C  // src: GUESS (confidence: high)
-};
-static_assert(sizeof(Struct_14146f980_ctrl) == 0x10, "Struct_14146f980_ctrl layout");
 
 // link node with a lock owner; src: SHAPE (unk<offset>)
 struct Struct_14146f980_lock {
@@ -36,7 +31,7 @@ struct Struct_14146f980_self {
     void** vtbl;  // 000
     unsigned char _pad_8[0x10];
     void* target;                       // 018  // src: GUESS (confidence: medium) (weak pointer value)
-    Struct_14146f980_ctrl* ctrl;        // 020  // src: GUESS (confidence: medium) (weak pointer control block)
+    std__Ref_count_base* ctrl;        // 020  // src: GUESS (confidence: medium) (weak pointer control block)
     uint64_t unk28;                     // 028
     void* dataBegin;                        // 030  src: GUESS (medium)
     void* dataEnd;                        // 038  src: GUESS (medium)
@@ -119,17 +114,17 @@ static __forceinline void LeaveLock(Struct_14146f980_lock* lock) {
 
 extern "C" void sub_14146f980(Struct_14146f980_self* self /* src: GUESS (high) */) {
     void* target = nullptr;
-    Struct_14146f980_ctrl* ctrl = nullptr;
-    Struct_14146f980_ctrl* weak = self->ctrl;
+    std__Ref_count_base* ctrl = nullptr;
+    std__Ref_count_base* weak = self->ctrl;
     if (weak) {
-        long uses = weak->uses;
+        long uses = weak->useCount;
         while (uses != 0) {
-            if (_InterlockedCompareExchange(&weak->uses, uses + 1, uses) == uses) {
+            if (_InterlockedCompareExchange((long*)&weak->useCount, uses + 1, uses) == uses) {
                 target = self->target;
                 ctrl = self->ctrl;
                 break;
             }
-            uses = weak->uses;
+            uses = weak->useCount;
         }
     }
 
@@ -191,9 +186,9 @@ extern "C" void sub_14146f980(Struct_14146f980_self* self /* src: GUESS (high) *
             callback.destroy(callback.target);
     }
 
-    if (ctrl && _InterlockedExchangeAdd(&ctrl->uses, -1) == 1) {
-        ctrl->vtbl->destroy(ctrl);
-        if (_InterlockedExchangeAdd(&ctrl->weaks, -1) == 1)
-            ctrl->vtbl->deleteThis(ctrl);
+    if (ctrl && _InterlockedExchangeAdd((long*)&ctrl->useCount, -1) == 1) {
+        ((Struct_14146f980_ctrlVtbl *)ctrl->vtbl)->destroy(ctrl);
+        if (_InterlockedExchangeAdd((long*)&ctrl->weakCount, -1) == 1)
+            ((Struct_14146f980_ctrlVtbl *)ctrl->vtbl)->deleteThis(ctrl);
     }
 }

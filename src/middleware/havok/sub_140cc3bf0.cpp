@@ -8,6 +8,7 @@
 // shape container, filter it through the collision filter and dispatch the cast agent.
 // Reconstructed from the retail asm; branch conditions keep the retail NaN behaviour.
 #include "types/hkMemoryRouter.h"
+#include "types/hkpMoppCachedShapeMediator.h"
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
@@ -35,15 +36,6 @@ struct Struct_140cc3bf0_buf {
     unsigned char endMarker[0x8];  // 200  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc3bf0_buf) == 0x208, "Struct_140cc3bf0_buf layout");
-}
-
-namespace {
-// Struct_140cc3bf0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cc3bf0_owner {
-    unsigned char _pad_0[0x20];
-    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cc3bf0_owner) == 0x28, "Struct_140cc3bf0_owner layout");
 }
 
 namespace {
@@ -553,7 +545,7 @@ extern "C" void sub_140cc3bf0(Struct_140cc3bf0_a1* a1, Frame* query /* src: GUES
         unsigned key = (v + query->keyOffset) | (a1->keyMask & ((a5 >> 9) << 8));
         a5 = key;
         Struct_140cc3bf0_ci* ci = a1->castContext;
-        Struct_140cc3bf0_owner* owner = (Struct_140cc3bf0_owner*)((Struct_140cc3bf0_unk40*)(*(char**)ci->meshBody))->meshShape;
+        hkpMoppCachedShapeMediator* owner = (hkpMoppCachedShapeMediator*)((Struct_140cc3bf0_unk40*)(*(char**)ci->meshBody))->meshShape;
         char* cont;
         if (owner) {
             cont = (char*)&owner->shapeContainer;

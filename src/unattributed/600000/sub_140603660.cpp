@@ -1,5 +1,6 @@
 // name: ResetHolderSlot  // src: GUESS (confidence: low) (releases holder at +0x20 if set, else cleans +0x30, then finalizes slot; owner class unknown)
 // Conditionally releases the holder at a1+0x20 (or passes a1+0x30), then runs the cleanup on a1+0x20.
+#include "types/_nested.h"
 
 namespace {
 // Struct_140603660_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -11,16 +12,6 @@ struct Struct_140603660_self {
 static_assert(sizeof(Struct_140603660_self) == 0x38, "Struct_140603660_self layout");
 }
 
-namespace {
-// Struct_140603660_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140603660_slot {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140603660_slot) == 0x18, "Struct_140603660_slot layout");
-}
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0: BSTArrayBase::FreeBuffer
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -33,11 +24,11 @@ struct EhGuard {
 
 extern "C" void sub_140603660(Struct_140603660_self* self /* src: GUESS (medium) */) {
     EhGuard g;
-    Struct_140603660_slot* slot = (Struct_140603660_slot*)&self->entries;  // src: GUESS (medium) (pointer to the holder at +0x20)
-    if (slot->entries) {
+    clib::BSTArray<void>* slot = (clib::BSTArray<void>*)&self->entries;  // src: GUESS (medium) (pointer to the holder at +0x20)
+    if (slot->data) {
         BSTArrayHeapAllocator_Deallocate(slot);
-        slot->count = 0;
-        BSTArrayBase_dtor_e0ca0(&slot->count);
+        slot->size = 0;
+        BSTArrayBase_dtor_e0ca0(&slot->size);
     } else {
         BSTArrayBase_dtor_e0ca0(&self->count);
     }

@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/NiNode.h"
 
 namespace {
 // Struct_140506030_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -17,7 +18,6 @@ static_assert(sizeof(Struct_140506030_mgr) == 0x22C, "Struct_140506030_mgr layou
 namespace {
 struct Struct_140506030_childOwnerArr;
 struct Struct_140506030_owner;
-struct Struct_140506030_ownerData;
 }
 
 namespace {
@@ -62,21 +62,9 @@ namespace {
 // Struct_140506030_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506030_owner {
     unsigned char _pad_0[0x8];
-    Struct_140506030_ownerData* ownerData;  // 08  src: GUESS (low)
+    NiNode* ownerData;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140506030_owner) == 0x10, "Struct_140506030_owner layout");
-}
-
-namespace {
-// Struct_140506030_ownerData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140506030_ownerData {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x4];
-    unsigned short childCount;  // 124  src: GUESS (medium)
-    unsigned char _pad_126[0x2];
-};
-static_assert(sizeof(Struct_140506030_ownerData) == 0x128, "Struct_140506030_ownerData layout");
 }
 
 namespace {
@@ -123,14 +111,14 @@ extern "C" long long sub_140506030(Struct_140506030_self* self /* src: GUESS (me
         _InterlockedIncrement((volatile long*)&entry->rcVal);
         unsigned int childIdx = 0;  // src: GUESS (medium)
         Struct_140506030_owner* owner = entry->owner;  // src: GUESS (medium)
-        if (owner->ownerData->childCount) {  // src: GUESS (confidence: low) (read off the code: member Struct_140506030_ownerData (unsigned short member unk124))
+        if (owner->ownerData->children.size) {  // src: GUESS (confidence: low) (read off the code: member Struct_140506030_ownerData (unsigned short member unk124))
             do {
-                Struct_140506030_ownerData* ownerData = owner->ownerData;  // src: GUESS (low)
+                NiNode* ownerData = owner->ownerData;  // src: GUESS (low)
                 char* childFlagObj;  // src: GUESS (low)
-                if (childIdx >= ownerData->childCount) {
+                if (childIdx >= ownerData->children.size) {
                     childFlagObj = 0;
                 } else {
-                    char* child = *(char**)((char*)ownerData->children + 8 * childIdx);  // src: GUESS (low)
+                    char* child = *(char**)((char*)ownerData->children.data + 8 * childIdx);  // src: GUESS (low)
                     Struct_140506030_childBase* childBase = (Struct_140506030_childBase*)(*(char* (**)(char*))(*(char**)child + 0x18))(child);  // src: GUESS (low)
                     Struct_140506030_childOwnerArr* childOwnerArr = childBase->childOwnerArr;  // src: GUESS (low)
                     char* childOwner = (char*)childOwnerArr->childOwner;  // src: GUESS (low)
@@ -141,7 +129,7 @@ extern "C" long long sub_140506030(Struct_140506030_self* self /* src: GUESS (me
                     flagged->isFlagged = 0;
                 ++childIdx;
                 owner = entry->owner;
-            } while (childIdx < owner->ownerData->childCount);
+            } while (childIdx < owner->ownerData->children.size);
         }
         Struct_140506030_mgr* mgr = (Struct_140506030_mgr*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (medium)
         volatile long* rc = (volatile long*)&entry->rcVal;  // src: GUESS (medium)

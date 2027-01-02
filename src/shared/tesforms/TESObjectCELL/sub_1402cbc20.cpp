@@ -14,6 +14,7 @@
 // EH unwind map: ref sub_14017bca0/sub_14017b620, queued entry sub_1402d1a00,
 // functors sub_14010fca0.
 #include "types/NiObject.h"
+#include "types/TESForm.h"
 #include "types/BSMultiBound.h"
 #include "ref_release.h"
 #include "slot_call.h"
@@ -25,16 +26,6 @@
 #include <intrin.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1402cbc20_base: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_1402cbc20_base {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x6];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1402cbc20_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -168,11 +159,11 @@ extern "C" void sub_1402cbc20(TESObjectCELL* self /* src: GUESS (medium) */, voi
             TESObjectREFR_RemoveMasterParticleAddonNodes(CallSlot<void*>(&NiObject_vtbl::AsNode, obj3d));  // class: RECORDED (receiver seen in the original game)
         BGSLoadedReferenceCollection_RemoveReference(pLoadedReferenceCollection, r);
         char** base = &r->base;  // src: GUESS (medium)
-        if (((unsigned char)(((Struct_1402cbc20_base*)(*base))->formFlags >> 6) & 1) || ((Struct_1402cbc20_base*)(*base))->formType == 0x26)
+        if (((unsigned char)(((TESForm*)(*base))->formFlags >> 6) & 1) || ((TESForm*)(*base))->formType == 0x26)
             *outFlag = 1;
         if (CallSlot<bool>(&TESObjectREFR_vtbl::GetObstacle, r))  // class: RECORDED (receiver seen in the original game)
             push(arrA, ref, rc);
-        if (((Struct_1402cbc20_base*)(*base))->formType == 0x1D)
+        if (((TESForm*)(*base))->formType == 0x1D)
             push(arrB, ref, rc);
         r = ref.p;
         if (CallSlot<bool>(&TESObjectREFR_vtbl::IsWater, r))  // class: RECORDED (receiver seen in the original game)
@@ -182,7 +173,7 @@ extern "C" void sub_1402cbc20(TESObjectCELL* self /* src: GUESS (medium) */, voi
         if (TESObjectREFR_ShouldLoad3D(r))
             TESObjectREFR_AttachSound(r, 0);
         // Controller counter reset only for type 0x26 refs whose 3D matches DAT_1433d3cd8.
-        if (obj3d && ((Struct_1402cbc20_base*)(*base))->formType == 0x26 &&
+        if (obj3d && ((TESForm*)(*base))->formType == 0x26 &&
             CallSlot<void*>(&NiObject_vtbl::GetRTTI, obj3d) == BSTreeNode_ms_RTTI)  // class: RECORDED (receiver seen in the original game)
             *(unsigned*)((char *)((BSMultiBoundNode*)(BSTreeNode_GetMultiBoundNode(obj3d)))->multiBound->data + 0x10) = 0;
     }

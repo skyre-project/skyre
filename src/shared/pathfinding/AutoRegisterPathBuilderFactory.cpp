@@ -2,32 +2,13 @@
 // Layout: types/AutoRegisterPathBuilderFactory.h
 #include "polymorphic_object.h"
 #include "types/PathingRequestFlee.h"
+#include "engine_views.h"
 #include "types/BSPathingRequest.h"
 #include "types/AutoRegisterPathBuilderFactory.h"
 #include <intrin.h>
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140502bf0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140502bf0_obj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140502bf0_obj) == 0x10, "Struct_140502bf0_obj layout");
-}
-
-namespace {
-// Struct_140503940_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140503940_held {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140503940_held) == 0x10, "Struct_140503940_held layout");
-}
 
 // Opaque_140504140_held: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140504140_held;
@@ -116,7 +97,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestHide(void**
         unsigned typeId = (*(unsigned (**)(void*))(*(char**)*slotPtr + 8))(*slotPtr);  // src: GUESS (low)
         // only requests whose type id matches PathingRequestHide are handled
         if (typeId == PathingRequestHide_GetClassType()) {
-            Struct_140502bf0_obj* obj = (Struct_140502bf0_obj*)*(char**)slotPtr;  // src: GUESS (medium)
+            CountedObject* obj = (CountedObject*)*(char**)slotPtr;  // src: GUESS (medium)
             void* objRef = obj;  // src: GUESS (medium)
             if (obj)
                 _InterlockedIncrement((volatile long*)&obj->refCount);
@@ -190,7 +171,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestOptimalLoca
     unsigned char transferred;  // src: GUESS (medium)
     char* holderObj = *holder;  // src: GUESS (medium)
     if (holderObj && (*(int (**)(char*))(*(char**)holderObj + 8))(holderObj) == (int)PathingRequestOptimalLocation_GetClassType()) {
-        Struct_140503940_held* held = (Struct_140503940_held*)*holder;  // src: GUESS (medium)
+        CountedObject* held = (CountedObject*)*holder;  // src: GUESS (medium)
         char* heldRef = (char*)held;  // src: GUESS (medium)
         if (held)
             _InterlockedIncrement((volatile long*)&held->refCount);

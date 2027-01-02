@@ -1,6 +1,8 @@
 // GFxTextClipboard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GFxTextClipboard.h
 #include "types/BSTask.h"
+#include "types/Scaleform__Render__Text__StyledText.h"
+#include "types/GFxTextAllocator.h"
 #include "types/GFxStyledText.h"
 #include "types/GFxTextClipboard.h"
 #include "types/GMemoryHeap.h"
@@ -12,13 +14,8 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
-struct Opaque_140d9d270_target;
 // Opaque_140d9d270_newObjMem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d9d270_newObjMem;
-// Opaque_140d9d270_wrapper: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d9d270_wrapper;
-// Opaque_140d9d270_wrapperMem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d9d270_wrapperMem;
 extern "C" long long GRefCountNTSImpl_Release(void* p);
 extern "C" void* GFxTextAllocator_ctor(void* a, GMemoryHeap* b, bool c);
 extern "C" long long Scaleform_Render_Text_StyledText_CopyStyledText(void* a, void* b, int c, long long d);
@@ -39,16 +36,16 @@ extern "C" void GFxWStringBuffer_SetString_2e800(void* self, void* srcChars, voi
 // sub_140d9d270: swap-in new 0x48-based object at this+0x38, wrap 0x88 alloc, call sub_140e3dc20, release wrapper.
 long long GFxTextClipboard::SetStyledText(void* target__p) {
     SKD_FN(140d9d270);
-    Opaque_140d9d270_target* target /* src: GUESS (low) */ = (Opaque_140d9d270_target*)target__p;
+    Scaleform__Render__Text__StyledText* target /* src: GUESS (low) */ = (Scaleform__Render__Text__StyledText*)target__p;
     GFxStyledText* oldObj = (this->pStyledText);  // src: GUESS (medium) slot at +0x38 holds the previous object
     if (oldObj)
         GRefCountNTSImpl_Release(oldObj);
     GMemoryHeap* allocator = GMemory_pGlobalHeap;  // src: GUESS (medium) global factory object
-    Opaque_140d9d270_wrapperMem* wrapperMem = (Opaque_140d9d270_wrapperMem*)((void* (*)(void*, unsigned int, int))allocator->vtbl->Alloc_A)(allocator, 0x88, 0);  // src: GUESS (medium) 0x88-byte alloc
+    GFxTextAllocator* wrapperMem = (GFxTextAllocator*)((void* (*)(void*, unsigned int, int))allocator->vtbl->Alloc_A)(allocator, 0x88, 0);  // src: GUESS (medium) 0x88-byte alloc
     BSTask* newSlot = 0;  // src: GUESS (medium) value stored into this+0x38
-    Opaque_140d9d270_wrapper* wrapper;  // src: GUESS (medium) wrapper built around the 0x88 block
+    GFxTextAllocator* wrapper;  // src: GUESS (medium) wrapper built around the 0x88 block
     if (wrapperMem)
-        wrapper = (Opaque_140d9d270_wrapper*)GFxTextAllocator_ctor(wrapperMem, allocator, true);
+        wrapper = (GFxTextAllocator*)GFxTextAllocator_ctor(wrapperMem, allocator, true);
     else
         wrapper = 0;
     Opaque_140d9d270_newObjMem* newObjMem = (Opaque_140d9d270_newObjMem*)((void* (*)(void*, unsigned int, int))allocator->vtbl->Alloc_A)(allocator, 0x48, 0);  // src: GUESS (medium) 0x48-byte alloc

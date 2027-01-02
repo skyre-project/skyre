@@ -3,6 +3,7 @@
 // Part 6: methods whose helper headers / declarations cannot share a translation unit with PlayerCharacter.cpp.
 #include <math.h>
 #include "types/ProcessLists.h"
+#include "types/BGSDynamicPersistenceManager.h"
 #include "types/hkpShape.h"
 #include "types/hkpConstraintData.h"
 #include "types/hkMemoryAllocator.h"
@@ -43,9 +44,6 @@ struct Struct_140753580_hk;
 struct Struct_140753580_hk;
 struct Struct_14075c610_entry;
 }
-
-// Opaque_140753580_ref: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140753580_ref;
 
 namespace {
 // Struct_140753580_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -567,7 +565,7 @@ extern "C" void sub_140669480(char* self, long long a2, char a3);
 // eye + dir * distance (+30 * dir in mode 2, + actor value 0xa0 height for actors), under the world lock.
 void PlayerCharacter::UpdateMouseSprings() {
     SKD_FN(140753580);
-    Opaque_140753580_ref* ref = 0;  // src: GUESS (medium) (grabbed reference from handle +0x8d8)
+    BGSDynamicPersistenceManager* ref = 0;  // src: GUESS (medium) (grabbed reference from handle +0x8d8)
     BSPointerHandleManagerInterface_GetSmartPointer(&this->grabbedObject, &ref);
     bool ok = false;  // src: GUESS (medium)
     if (ref && Elems((char*)this)[0]) {

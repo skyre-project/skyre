@@ -19,15 +19,6 @@ static_assert(sizeof(Struct_1410c68d0_cRbB_2) == 0xB8, "Struct_1410c68d0_cRbB_2 
 }
 
 namespace {
-// Struct_1410c68d0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410c68d0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410c68d0_DAT_1420bce08) == 0x28, "Struct_1410c68d0_DAT_1420bce08 layout");
-}
-
-namespace {
 // Struct_1410c68d0_rb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410c68d0_rb {
     unsigned char _pad_0[0xB0];
@@ -40,9 +31,6 @@ namespace {
 struct Struct_1410c68d0_cRbA;
 struct Struct_1410c68d0_cRbB;
 }
-
-// Opaque_1410c68d0_result: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410c68d0_result;
 
 // Opaque_1410c68d0_s2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410c68d0_s2;
@@ -107,7 +95,7 @@ extern "C" hkaRagdollInstance* sub_1410c68d0(hkaSkeleton* skeleton, ArrData* rig
     boneToRigidBody.size = 0;
     boneToRigidBody.capAndFlags = 0x80000000;
 
-    Opaque_1410c68d0_result* result = 0;
+    hkaRagdollInstance* result = 0;
     s64 boneIdx = 0;
     __int64 numBones = skeleton->bones.size;
 
@@ -249,13 +237,13 @@ extern "C" hkaRagdollInstance* sub_1410c68d0(hkaSkeleton* skeleton, ArrData* rig
         hkMemoryAllocator* alloc = tls->heap;
         hkaRagdollInstance* mem = (hkaRagdollInstance*)(*(char*(__fastcall**)(void*, int))(*(char**)alloc + 8))(alloc, 0x48);  // src: GUESS (confidence: low) (read off the code: mem -> hkaRagdollInstance)
         mem->memSizeAndFlags = 0x48;
-        result = (Opaque_1410c68d0_result*)hkaRagdollInstance_ctor_f35c0((char*)mem, &rigidBodiesOut, &constraintsOut, skeleton, (long long*)&boneToRigidBody);
+        result = (hkaRagdollInstance*)hkaRagdollInstance_ctor_f35c0((char*)mem, &rigidBodiesOut, &constraintsOut, skeleton, (long long*)&boneToRigidBody);
     }
 
 cleanup:
     boneToRigidBody.size = 0;
     if ((int)boneToRigidBody.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410c68d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, boneToRigidBody.data, (boneToRigidBody.capAndFlags & 0x3FFFFFFF) * 4);
     }
     boneToRigidBody.data = 0;
@@ -263,7 +251,7 @@ cleanup:
 
     constraintsOut.size = 0;
     if ((int)constraintsOut.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410c68d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, constraintsOut.data, (constraintsOut.capAndFlags & 0x3FFFFFFF) * 8);
     }
     constraintsOut.data = 0;
@@ -271,9 +259,9 @@ cleanup:
 
     rigidBodiesOut.size = 0;
     if ((int)rigidBodiesOut.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410c68d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, rigidBodiesOut.data, (rigidBodiesOut.capAndFlags & 0x3FFFFFFF) * 8);
     }
 
-    return (hkaRagdollInstance*)result;
+    return result;
 }

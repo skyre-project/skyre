@@ -1,6 +1,8 @@
 // name: CombatAnimation::ExecuteOnCurrentTarget  // src: GUESS (confidence: low) (resolves a target from TLS context direct pointer or handle, then calls ConstructAndExecute with 4)
 // sub_14087ff30: resolves actor/ref from TLS +0x6A0 and calls sub_14080e4c0 with 4
 #include "types/NiRefObject.h"
+#include "tls_block.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/CombatController.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -12,28 +14,6 @@ struct Struct_14087ff30_unk158 {
     CombatController* unk20;  // 20
 };
 static_assert(sizeof(Struct_14087ff30_unk158) == 0x28, "Struct_14087ff30_unk158 layout");
-}
-
-namespace {
-struct Struct_14087ff30_tlsCtx;
-}
-
-namespace {
-// Struct_14087ff30_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14087ff30_tlsBase {
-    unsigned char _pad_0[0x6A0];
-    Struct_14087ff30_tlsCtx* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_14087ff30_tlsBase) == 0x6A8, "Struct_14087ff30_tlsBase layout");
-}
-
-namespace {
-// Struct_14087ff30_tlsCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14087ff30_tlsCtx {
-    unsigned char _pad_0[0x158];
-    Struct_14087ff30_unk158* behaviorController;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14087ff30_tlsCtx) == 0x160, "Struct_14087ff30_tlsCtx layout");
 }
 
 extern "C" unsigned int _tls_index;
@@ -65,9 +45,9 @@ struct RefPair {
 }
 
 extern "C" void sub_14087ff30() {
-    Struct_14087ff30_tlsBase* tlsBase = (Struct_14087ff30_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) per-thread data block
-    Struct_14087ff30_tlsCtx* tlsCtx = tlsBase->currentThread;  // src: GUESS (low) context stored at TLS +0x6A0
-    CombatController* subObj = (tlsCtx->behaviorController)->unk20;  // src: GUESS (low) nested object at ctx+0x158 -> +0x20
+    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) per-thread data block
+    CombatBehaviorThread* tlsCtx = (CombatBehaviorThread *)tlsBase->currentThread;  // src: GUESS (low) context stored at TLS +0x6A0
+    CombatController* subObj = (((Struct_14087ff30_unk158 *)tlsCtx->controller))->unk20;  // src: GUESS (low) nested object at ctx+0x158 -> +0x20
 
     char* target;  // src: GUESS (medium) pointer passed to sub_14080e4c0
     unsigned int handle;  // src: GUESS (medium) form handle, zero means no handle

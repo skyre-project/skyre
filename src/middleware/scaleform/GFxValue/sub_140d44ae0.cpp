@@ -5,20 +5,12 @@
 // sub_140d37170(a2, a1, &tmp) and release everything.  Kind code *(int*)a1 in {1, 4, 0x200, 0x40000} selects mode 4,
 // anything else mode 3.  (a1's name block must be non-null with length >= 1 and a non-NUL first character.)
 #include "types/GRefCountBaseGC_323.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASActionBufferData.h"
 #include "types/GFxASCharacter.h"
 #include "types/GFxSwfEvent.h"
 #include "types/GASEnvironment.h"
 #include "types/GASActionBuffer.h"
-
-namespace {
-// Struct_140d44ae0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d44ae0_unkF0 {
-    unsigned char _pad_0[0x520];
-    char* heap;  // 520  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d44ae0_unkF0) == 0x528, "Struct_140d44ae0_unkF0 layout");
-}
 
 namespace {
 // Struct_140d44ae0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -75,7 +67,7 @@ extern "C" void sub_140d44ae0(GFxSwfEvent* self, GFxASCharacter* ch) {
     if (*(char*)name->pBuffer == 0) return;
 
     GASEnvironment* actionBuffer = (GASEnvironment*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)ch)->vf1C)(ch);
-    char* heap = ((Struct_140d44ae0_unkF0*)(*(int64_t*)&actionBuffer->StringContext_pContext))->heap;
+    char* heap = (char *)actionBuffer->StringContext_pContext->pHeap;
     char* actionMem = (*(char* (**)(char*, int, int))(*(char**)heap + 0x50))(heap, 0x40, 0);
     char* actionBufRef = actionMem ? (char*)GASActionBuffer_ctor(actionMem, (void**)&actionBuffer->StringContext_pContext, (char*)self->pActionOpData) : (char*)0;
 

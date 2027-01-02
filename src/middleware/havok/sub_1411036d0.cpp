@@ -2,20 +2,12 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Copies a 0xC0-byte object state into a (possibly new) target under a TLS tag scope, scales it if a3->0x68 != 1.0, then calls sub_1410910a0.
 #include "types/hkPointToPathConstraintCinfo.h"
+#include "tls_block.h"
 #include "types/hkMemoryAllocator.h"
 #include <windows.h>
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1411036d0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411036d0_v6 {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-};
-static_assert(sizeof(Struct_1411036d0_v6) == 0x76C, "Struct_1411036d0_v6 layout");
-}
 
 namespace {
 // Struct_1411036d0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -89,7 +81,7 @@ struct TagScope {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1411036d0(hkPointToPathConstraintCinfo* self /* src: GUESS (medium) */, char* oldData /* src: GUESS (medium) */, Struct_1411036d0_a3* cloneOpts /* src: GUESS (medium) */) {
-    Struct_1411036d0_v6* tlsBlock = (Struct_1411036d0_v6*)((void**)__readgsqword(0x58))[g_tls_index];
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];
     TagScope tag((unsigned*)&tlsBlock->memContext, 0x32);
     Struct_1411036d0_v8* unk08 = (Struct_1411036d0_v8*)self->constraintData;
     Struct_1411036d0_v4* pathConstraintData = (Struct_1411036d0_v4*)oldData;

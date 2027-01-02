@@ -24,19 +24,6 @@
 #include "types/NiStream.h"
 // Opaque_140f71bc0_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f71bc0_context;
-namespace {
-// Struct_140f71bc0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f71bc0_node {
-    unsigned char _pad_0[0x18];
-    void* controllers;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0xF8];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140f71bc0_node) == 0x128, "Struct_140f71bc0_node layout");
-}
 extern "C" char DAT_14331c4a8[];
 extern "C" char DAT_14331ef00[];
 extern "C" char DAT_14331ef30[];
@@ -44,7 +31,7 @@ extern "C" char DAT_14331eed0[];
 extern "C" void NiOldAnimationConverter_ConvertRollController(void*);  // 140f722e0
 extern "C" void NiOldAnimationConverter_ConvertLookAtController(void*);  // 140f71d40
 extern "C" void NiOldAnimationConverter_ConvertPathController(void*);  // 140f72490
-extern "C" void NiOldAnimationConverter_RecurseScene(Opaque_140f71bc0_context* context /* src: GUESS (low) */, Struct_140f71bc0_node* node /* src: GUESS (medium) */);
+extern "C" void NiOldAnimationConverter_RecurseScene(Opaque_140f71bc0_context* context /* src: GUESS (low) */, NiNode* node /* src: GUESS (medium) */);
 namespace {
 // Virtual slot 0x10 on the object; result is treated as a type-list head.
 __forceinline char* vcall10(void* o /* src: GUESS (low) */) {
@@ -416,7 +403,7 @@ __forceinline bool test_bit(uint8_t v, int shift) {
 void NiOldAnimationConverter::RecurseScene(void* kStream__p, void* pkObject__p) {
     SKD_FN(140f71bc0);
     Opaque_140f71bc0_context* kStream /* name src: FO4_PDB */ = (Opaque_140f71bc0_context*)kStream__p;
-    Struct_140f71bc0_node* pkObject /* name src: FO4_PDB */ = (Struct_140f71bc0_node*)pkObject__p;
+    NiNode* pkObject /* name src: FO4_PDB */ = (NiNode*)pkObject__p;
     if (!pkObject) return;
     if (!listHas(vcall10(pkObject), NiAVObject_ms_RTTI)) return;
     NiTimeControllerRecord* child = (NiTimeControllerRecord*)pkObject->controllers;  // src: GUESS (medium)
@@ -435,8 +422,8 @@ void NiOldAnimationConverter::RecurseScene(void* kStream__p, void* pkObject__p) 
     }
     if (vcall18(pkObject)) {
         // Second pass: recurse over the child array (count at +0x122, storage at +0x118).
-        for (unsigned int index = 0; index < pkObject->childCount; ++index)  // src: GUESS (medium)
-            NiOldAnimationConverter_RecurseScene(kStream, (Struct_140f71bc0_node*)(*(void**)((char*)pkObject->children + 8 * index)));
+        for (unsigned int index = 0; index < pkObject->children.freeIdx; ++index)  // src: GUESS (medium)
+            NiOldAnimationConverter_RecurseScene(kStream, (NiNode*)(*(void**)((char*)pkObject->children.data + 8 * index)));
     }
 }
 

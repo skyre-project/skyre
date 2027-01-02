@@ -3,6 +3,7 @@
 // Part 16: methods whose helper headers / declarations cannot share a translation unit with ExtraDataList.cpp.
 #include "mem_context.h"
 #include "types/ExtraPlayerCrimeList.h"
+#include "types/ExtraRoomRefDataBlock.h"
 #include "types/NiRefObject.h"
 #include "types/ExtraLinkedRef.h"
 #include "types/BSCurrent__ActionArray.h"
@@ -115,14 +116,6 @@ struct Struct_1401680a0_activateRef {
 };
 }
 namespace {
-// Struct_1401680a0_extraData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401680a0_extraData {
-    unsigned char _pad_0[0x10];
-    long long activateRef;                    // 10  src: GUESS (low)
-    long long next;                    // 18  src: GUESS (medium)
-};
-}
-namespace {
 // Struct_1401680a0_promptList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401680a0_promptList {
     unsigned char _pad_0[0x10];
@@ -146,14 +139,6 @@ struct SNode {
     static void* operator new(size_t) { return MMAlloc(0x10); }
     static void operator delete(void*) {}
 };
-namespace {
-// Struct_140169170_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140169170_base {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-}
 namespace {
 // Struct_140169170_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140169170_holder {
@@ -187,20 +172,6 @@ namespace {
 struct Struct_14016b220_holder74 {
     unsigned char _pad_0[0x10];
     void* payload;  // 10  src: GUESS (low)
-};
-}
-namespace {
-// Struct_14016b220_linkedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14016b220_linkedRef {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
-namespace {
-// Struct_14016b220_targetRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14016b220_targetRef {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 // Opaque_14016b220_result: an object the code only passes on; src: SHAPE (class not known)
@@ -277,13 +248,6 @@ struct Table {
         ((Struct_140167450_Table_b*)b)->unk1018 = 0;
     }
     ~Table() { BSTStaticHashMap_BSPointerHandle_TESObjectREFR_bool_256_dtor(this); }
-};
-}
-namespace {
-// Struct_14016bb70_data: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14016bb70_data {
-    unsigned char _pad_0[0x28];
-    long long lightingTemplate;  // 28  src: GUESS (medium)
 };
 }
 extern "C" char DAT_1417ea558[];
@@ -452,9 +416,9 @@ void* ExtraDataList::GetActivateData(TESForm* form /* src: GUESS (high) */) {
     char* lock = (char*)&((ExtraDataList*)self)->_lock;  // src: GUESS (medium) -- lock at +0x18 of self
     BSReadWriteLock_LockForWrite(lock);
     Struct_1401680a0_activateRef* activateRef = 0;  // src: GUESS (medium) -- returned ExtraActivateRef record
-    Struct_1401680a0_extraData* extraData = 0;  // src: GUESS (medium) -- ExtraDataList entry for holder 0x52
+    ExtraActivateRef* extraData = 0;  // src: GUESS (medium) -- ExtraDataList entry for holder 0x52
     if (form != nullptr) {
-        extraData = (Struct_1401680a0_extraData*)self->GetExtraByType(0x52);
+        extraData = (ExtraActivateRef*)self->GetExtraByType(0x52);
         if (extraData != 0) {
             activateRef = (Struct_1401680a0_activateRef*)ExtraActivateRef_GetData_82fb0(extraData, (long long)form);  // src: GUESS (low)
         }
@@ -494,16 +458,16 @@ void* ExtraDataList::GetActivateData(TESForm* form /* src: GUESS (high) */) {
                                     newExtra->parents.item = 0;
                                     newExtra->parents.next = 0;
                                     newExtra->activateFlags = 0;
-                                    extraData = (Struct_1401680a0_extraData*)newExtra;
+                                    extraData = newExtra;
                                 }
                                 ((void (*)(void*, void*))ExtraDataList_Add)(self, extraData);
                             }
-                            if (extraData->activateRef != 0) {
-                                SNode* node = new SNode((void*)extraData->activateRef);  // src: GUESS (low) -- chain node for old head
-                                node->next = (void*)extraData->next;
-                                extraData->next = (long long)node;
+                            if (extraData->parents.item != 0) {
+                                SNode* node = new SNode((void*)extraData->parents.item);  // src: GUESS (low) -- chain node for old head
+                                node->next = (void*)extraData->parents.next;
+                                extraData->parents.next = (clib::BSSimpleList<REF_ACTIVATE_DATA *> *)(long long)node;
                             }
-                            extraData->activateRef = (long long)activateRef;
+                            extraData->parents.item = (REF_ACTIVATE_DATA *)(long long)activateRef;
                             break;
                         }
                         unsigned ni = (unsigned)i + 1;  // src: GUESS (low) -- loop step
@@ -527,12 +491,12 @@ void ExtraDataList::SetOpenCloseActivateRef(unsigned* handle /* src: GUESS (low)
     long long ref = 0;  // src: GUESS (medium) resolved live ref
     BSPointerHandleManagerInterface_GetSmartPointer(handle, &ref);
     if (ref != 0) {
-        Struct_140169170_base* base = (Struct_140169170_base*)(ref + 0x20);  // src: GUESS (medium) ref's refcounted control block
+        NiRefObject* base = (NiRefObject*)(ref + 0x20);  // src: GUESS (medium) ref's refcounted control block
         // drop the reference taken by the resolve call
-        long old = _InterlockedExchangeAdd((long*)&base->refCount, -1);  // src: GUESS (medium) previous refcount
+        long old = _InterlockedExchangeAdd((long*)&base->_refCount, -1);  // src: GUESS (medium) previous refcount
         if (((old - 1) & 0x3ff) == 0) {
-            void** vt = (void**)base->unk00;  // src: GUESS (medium) vtable of control block
-            ((NiRefObject*)base)->DeleteThis();
+            void** vt = (void**)(*(void **)base);  // src: GUESS (medium) vtable of control block
+            base->DeleteThis();
         }
     }
 
@@ -610,16 +574,16 @@ void ExtraDataList::SetPortalLinkedRoomRef(int slotIndex /* src: GUESS (medium) 
     Struct_14016b220_holder74* holder74 = (Struct_14016b220_holder74*)((BaseExtraList*)this)->GetExtraByType(0x74);  // src: GUESS (medium)
     if (holder74 != 0) extraSlots = (Struct_14016b220_extraSlots*)*(void***)&holder74->payload;
 
-    Struct_14016b220_linkedRef* linkedRef = 0;  // src: GUESS (medium) -- ref resolved from formValue
+    TESObjectREFR* linkedRef = 0;  // src: GUESS (medium) -- ref resolved from formValue
     BSPointerHandleManagerInterface_GetSmartPointer(formValue, (long long*)&linkedRef);
     unsigned resolved;  // src: GUESS (low)
     if (linkedRef == 0) {
         resolved = ((*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull));
     } else {
         resolved = 0;
-        BSExtraData* holder77 = ((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(&linkedRef->extraList, 0x77);  // src: GUESS (low)
+        BSExtraData* holder77 = ((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)((unsigned char(*)[8])&linkedRef->extraList, 0x77);  // src: GUESS (low)
         if (holder77 != 0) {
-            Struct_14016b220_holder* holder75 = (Struct_14016b220_holder*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(&linkedRef->extraList, 0 /*0x75?*/);  // src: GUESS (low)
+            Struct_14016b220_holder* holder75 = (Struct_14016b220_holder*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)((unsigned char(*)[8])&linkedRef->extraList, 0 /*0x75?*/);  // src: GUESS (low)
             if (holder75 != 0) {
                 Struct_14016b220_obj* obj = (Struct_14016b220_obj*)holder75->portalData;  // src: GUESS (low)
                 if (obj->isDisabled == 0 &&
@@ -647,11 +611,11 @@ void ExtraDataList::SetPortalLinkedRoomRef(int slotIndex /* src: GUESS (medium) 
     if (resolvedValue == 0) resolvedValue = *formValue;
 
     s64 holderVal = resolvedValue;
-    Struct_14016b220_targetRef* targetRef = 0;  // src: GUESS (medium) -- ref whose 0x75 holder supplies the result
+    TESObjectREFR* targetRef = 0;  // src: GUESS (medium) -- ref whose 0x75 holder supplies the result
     BSPointerHandleManagerInterface_GetSmartPointer(&holderVal, (long long*)&targetRef);
     Opaque_14016b220_result* result = 0;  // src: GUESS (medium)
     if (targetRef != 0) {
-        Struct_14016b220_holder74* holder75b = (Struct_14016b220_holder74*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(&targetRef->extraList, 0x75);  // src: GUESS (low)
+        Struct_14016b220_holder74* holder75b = (Struct_14016b220_holder74*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)((unsigned char(*)[8])&targetRef->extraList, 0x75);  // src: GUESS (low)
         if (holder75b != 0) result = (Opaque_14016b220_result*)holder75b->payload;
     }
 
@@ -773,7 +737,7 @@ BGSLightingTemplate* ExtraDataList::GetRoomLightingTemplate() {
     SKD_FN(14016bb70);
     BaseExtraList* self = (BaseExtraList*)this;
     ExtraRoomRefData* extra = (ExtraRoomRefData*)self->GetExtraByType(0x77);  // src: GUESS (medium) extra entry found by type 0x77
-    if (extra != 0 && extra->data != nullptr) return (BGSLightingTemplate*)(((Struct_14016bb70_data*)extra->data)->lightingTemplate);
+    if (extra != 0 && extra->data != nullptr) return (BGSLightingTemplate*)(((ExtraRoomRefDataBlock*)extra->data)->lightingTemplate);
     return nullptr;
 }
 

@@ -151,14 +151,6 @@ static_assert(sizeof(Struct_1402294f0_object) == 0x19E, "Struct_1402294f0_object
 }
 extern "C" int DAT_14207b1b0[];
 extern "C" float InventoryEntryData_GetMaxHealthPercent(InventoryEntryData*);  // 1402287c0
-namespace {
-// Struct_1402297b0_actorRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402297b0_actorRef {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402297b0_actorRef) == 0x20, "Struct_1402297b0_actorRef layout");
-}
 struct TESNPC;
 // Opaque_1401c9150_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401c9150_arg;
@@ -642,9 +634,9 @@ bool InventoryEntryData::IsOwnedBy(PlayerCharacter* owner /* src: GUESS (medium)
     if (!target || !owner)
         return defaultResult;  // src: GUESS (low)
     defaultResult = 0;
-    Struct_1402297b0_actorRef* actorRef = (Struct_1402297b0_actorRef*)owner->GetTemplateActorBase();  // src: GUESS (medium)
+    TESNPC* actorRef = (TESNPC*)owner->GetTemplateActorBase();  // src: GUESS (medium)
     if (!actorRef)
-        actorRef = (Struct_1402297b0_actorRef*)owner->data.objectReference;
+        actorRef = (TESNPC*)owner->data.objectReference;
     TESBoundObject* candidate = (TESBoundObject*)((*(char*)&actorRef->formType == 0x2B) ? (char*)actorRef : 0);  // src: GUESS (low)
     if ((char*)target == (char*)actorRef)
         return true;
@@ -656,7 +648,7 @@ bool InventoryEntryData::IsOwnedBy(PlayerCharacter* owner /* src: GUESS (medium)
         PlayerCharacter* globalRef = g_pPlayer;  // src: GUESS (low)
         TESNPC* globalKey = (TESNPC*)Actor_GetActorBase((char*)globalRef);  // src: GUESS (low) [retyped globalKey -> TESNPC: GUESS (confidence: low), read off the code]
         // sub_1403a4e80 = BGSRelationship::GetRelationshipLevelValue
-        int threshold = BGSRelationship_GetRelationshipFavorPointsValue(globalKey, (TESNPC*)actorRef);  // src: GUESS (low)
+        int threshold = BGSRelationship_GetRelationshipFavorPointsValue(globalKey, actorRef);  // src: GUESS (low)
         if (!(score > (float)threshold))
             return true;
         return defaultResult;  // src: GUESS (low)

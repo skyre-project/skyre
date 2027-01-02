@@ -4,6 +4,7 @@
 // packfile (magic 57E0E057/10C0C010), 3 XML packfile, 4 tagfile binary (CAB00D1E/D011FACE, either endian),
 // 5 XML tagfile), out+8 = version string, out+0x10 = extra header bytes.
 #include "types/hkBufferedStreamReader.h"
+#include "types/hkPackfileHeader.h"
 #include "types/hkStreamReader.h"
 #include <string.h>
 #include "types/hkMemoryAllocator.h"
@@ -18,19 +19,6 @@ struct Struct_140c2b6a0_v17 {
     int unk38;  // 38
 };
 static_assert(sizeof(Struct_140c2b6a0_v17) == 0x3C, "Struct_140c2b6a0_v17 layout");
-}
-
-namespace {
-// Struct_140c2b6a0_Str: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c2b6a0_Str {
-    unsigned char _pad_0[0x4];
-    unsigned int secondMagic;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned char layoutRules[0x8];  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x10];
-    unsigned char contentsVersion[0x8];  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c2b6a0_Str) == 0x30, "Struct_140c2b6a0_Str layout");
 }
 
 extern "C" void hkStringPtr_ctor_a77f0(void* dst, const char* src);  // 140aa77f0: string assign
@@ -72,7 +60,7 @@ extern "C" void sub_140c2b6a0(hkBufferedStreamReader* self /* src: GUESS (medium
     ((Struct_140c2b6a0_v17*)v17)->unk38 = 0;
     unsigned long long verStr;
     unsigned w0 = *(unsigned*)Str;
-    unsigned w1 = ((Struct_140c2b6a0_Str*)Str)->secondMagic;
+    unsigned w1 = ((hkPackfileHeader*)Str)->magic[1];
     if (numRead >= 8) {
         if (w0 == 0xCAB00D1E && w1 == 0xD011FACE) {
             *info = 4;
@@ -95,8 +83,8 @@ extern "C" void sub_140c2b6a0(hkBufferedStreamReader* self /* src: GUESS (medium
     }
     if (numRead >= 0x40 && w0 == 0x57E0E057 && w1 == 0x10C0C010) {
         *info = 2;
-        hkStringPtr_ctor_a77f0(info + 2, (char*)&((Struct_140c2b6a0_Str*)Str)->contentsVersion[0]);
-        hkMemUtil_memCpy(info + 4, (char*)&((Struct_140c2b6a0_Str*)Str)->layoutRules[0], 4);
+        hkStringPtr_ctor_a77f0(info + 2, (char*)&((unsigned char*)((hkPackfileHeader*)Str)->contentsVersion)[0]);
+        hkMemUtil_memCpy(info + 4, (char*)&((unsigned char*)((hkPackfileHeader*)Str)->layoutRules)[0], 4);
         return;
     }
     if (!hkString_strStr(Str, "<hkpackfile ") && !hkString_strStr(Str, "<hkpackfile>")) {

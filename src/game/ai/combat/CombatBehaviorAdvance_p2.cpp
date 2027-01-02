@@ -2,6 +2,7 @@
 // Layout: types/CombatBehaviorAdvance.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatBehaviorAdvance.cpp.
 #include "types/CombatBehaviorAdvance.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/CombatController.h"
 #include "types/CombatAimController.h"
 #include "types/CombatPath.h"
@@ -56,14 +57,6 @@ struct Struct_140882ab0_unk10 {
 static_assert(sizeof(Struct_140882ab0_unk10) == 0x1A4, "Struct_140882ab0_unk10 layout");
 }
 namespace {
-// Struct_140882ab0_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140882ab0_unk6A0 {
-    unsigned char _pad_0[0x128];
-    unsigned char currentContext[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140882ab0_unk6A0) == 0x130, "Struct_140882ab0_unk6A0 layout");
-}
-namespace {
 // Struct_140882ab0_actorCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140882ab0_actorCtx {
     unsigned char _pad_0[0x10];
@@ -85,14 +78,6 @@ struct Struct_140882ab0_pathState {
     unsigned int flags;  // 104  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140882ab0_pathState) == 0x108, "Struct_140882ab0_pathState layout");
-}
-namespace {
-// Struct_140882ab0_tlsObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140882ab0_tlsObj {
-    unsigned char _pad_0[0x158];
-    Struct_140882ab0_unk158* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140882ab0_tlsObj) == 0x160, "Struct_140882ab0_tlsObj layout");
 }
 extern "C" unsigned int _tls_index;
 extern "C" char vtbl_1417fffb8[];
@@ -238,8 +223,8 @@ void CombatBehaviorAdvance::Enter() {
     SKD_FN(140882ab0);
     RefObj** slots /* src: GUESS (medium) */ = (RefObj**)this;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_140882ab0_tlsObj* tlsObj = (Struct_140882ab0_tlsObj*)tlsBase->currentThread;
-    CombatController* ctxA = (CombatController*)(tlsObj->behaviorController)->unk20;  // src: GUESS (low) actor context
+    CombatBehaviorThread* tlsObj = (CombatBehaviorThread*)tlsBase->currentThread;
+    CombatController* ctxA = (CombatController*)(((Struct_140882ab0_unk158 *)tlsObj->controller))->unk20;  // src: GUESS (low) actor context
 
     HandlePair firstPair;
     if (ctxA->cacheCount) {
@@ -254,11 +239,11 @@ void CombatBehaviorAdvance::Enter() {
     if (firstPair.h) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstPair.h, &firstGuard.ref);
         firstPair.p = firstGuard.ref;
-        tlsObj = (Struct_140882ab0_tlsObj*)tlsBase->currentThread;
+        tlsObj = (CombatBehaviorThread*)tlsBase->currentThread;
     }
     firstGuard.ptr = firstPair.p;
 
-    CombatController* ctxB = (CombatController*)(tlsObj->behaviorController)->unk20;  // src: GUESS (low) second actor context
+    CombatController* ctxB = (CombatController*)(((Struct_140882ab0_unk158 *)tlsObj->controller))->unk20;  // src: GUESS (low) second actor context
     HandlePair secondPair;
     if (ctxB->cacheCount) {
         secondPair.p = (char*)ctxB->cachedTarget;
@@ -272,11 +257,11 @@ void CombatBehaviorAdvance::Enter() {
     if (secondPair.h) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&secondPair.h, &secondGuard.ref);
         secondPair.p = secondGuard.ref;
-        tlsObj = (Struct_140882ab0_tlsObj*)tlsBase->currentThread;
+        tlsObj = (CombatBehaviorThread*)tlsBase->currentThread;
     }
     secondGuard.ptr = secondPair.p;
 
-    Struct_140882ab0_actorCtx* actorCtx = (Struct_140882ab0_actorCtx*)(tlsObj->behaviorController)->unk20;  // src: GUESS (low) owner context
+    Struct_140882ab0_actorCtx* actorCtx = (Struct_140882ab0_actorCtx*)(((Struct_140882ab0_unk158 *)tlsObj->controller))->unk20;  // src: GUESS (low) owner context
     float baseValue = actorCtx->inventory->unk1A0;  // src: GUESS (low) base float
     float minDist = 0.0f;  // src: GUESS (low) output of sub_1408f1c90
     float maxDist = 0.0f;  // src: GUESS (low) output of sub_1408f1c90
@@ -328,7 +313,7 @@ void CombatBehaviorAdvance::Enter() {
         uint32_t off;
         uint32_t pad;
     };
-    Pair128 pairRef = *(Pair128*)((Struct_140882ab0_unk6A0*)tlsBase->currentThread)->currentContext;  // src: GUESS (low) target slot pair
+    Pair128 pairRef = *(Pair128*)&((CombatBehaviorThread*)tlsBase->currentThread)->currentContextPtr;  // src: GUESS (low) target slot pair
     Struct_140882ab0_pTarget* pTarget = (Struct_140882ab0_pTarget*)(pairRef.p ? (char**)(*pairRef.p + pairRef.off) : nullptr);
     CombatAimController* target = pTarget->aimController;
     (*(unsigned int*)&target->ownerID) |= 2u;

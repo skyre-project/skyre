@@ -2,6 +2,7 @@
 // Layout: types/NavMeshSearchHide.h
 #include <math.h>
 #include "types/BSNavmesh.h"
+#include "types/BSPathingAvoidNodeArray.h"
 #include "types/PathingRequestHide.h"
 #include "types/CombatNavmeshSearchCandidate.h"
 #include "types/NavMeshSearchHide.h"
@@ -70,8 +71,6 @@ static_assert(sizeof(Struct_1404eded0_nav) == 0x30, "Struct_1404eded0_nav layout
 namespace {
 struct Struct_1404eded0_finalNode;
 }
-// Opaque_1404eded0_arr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404eded0_arr;
 namespace {
 // Struct_1404eded0_chosen: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404eded0_chosen {
@@ -298,7 +297,7 @@ bool NavMeshSearchHide::BuildNodePath_1404eded0(void* triInfo__p, NavmeshPathRes
     *(unsigned int*)&self->distanceUpperBound = 0;
 
     Struct_1404eded0_ctx* ctx = (Struct_1404eded0_ctx*)self->currentHideRequest;  // src: GUESS (medium) search context
-    Opaque_1404eded0_arr* arr = (Opaque_1404eded0_arr*)ctx->avoidNodes;
+    BSPathingAvoidNodeArray* arr = (BSPathingAvoidNodeArray*)ctx->avoidNodes;
     float zero = 0.0f;  // src: GUESS (low) zero constant
     float weight = 0.0f;  // src: GUESS (medium) distance-weighted score
     if (arr) {

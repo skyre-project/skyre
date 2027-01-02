@@ -1,6 +1,7 @@
 // BGSProcedureSandbox: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureSandbox.h
 #include "types/ProcedureFactory.h"
+#include "types/BSHandleRefObject.h"
 #include "types/BGSPackageDataList.h"
 #include "types/NiRefObject.h"
 #include "types/IAIWorldLocation.h"
@@ -104,15 +105,6 @@ static_assert(sizeof(Struct_14047da90_DAT_14219e5c0) == 0x164, "Struct_14047da90
 }
 
 namespace {
-// Struct_14047da90_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14047da90_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14047da90_unk20) == 0x10, "Struct_14047da90_unk20 layout");
-}
-
-namespace {
 // Struct_14047dc00_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047dc00_handle {
     unsigned char _pad_0[0x8];
@@ -129,18 +121,6 @@ struct Struct_14047da90_tempObj_unk40 {
     unsigned char unk1A;  // 1A
 };
 static_assert(sizeof(Struct_14047da90_tempObj_unk40) == 0x1B, "Struct_14047da90_tempObj_unk40 layout");
-}
-
-namespace {
-// Struct_14047da90_tempObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14047da90_tempObj {
-    unsigned char _pad_0[0x20];
-    Struct_14047da90_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    long handleRefCount;                         // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x14];
-    Struct_14047da90_tempObj_unk40* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14047da90_tempObj) == 0x48, "Struct_14047da90_tempObj layout");
 }
 
 namespace {
@@ -377,9 +357,9 @@ long long BGSProcedureSandbox::InitActorLocation(long long* ctx /* src: GUESS (l
             return ret;  // src: GUESS (low)
         }
     }
-    Struct_14047da90_tempObj* tmpRef = 0;  // src: GUESS (medium)
+    TESObjectREFR* tmpRef = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer(&rec->currentTargetObjectHandle, (char**)&tmpRef);
-    Struct_14047da90_tempObj* tempObj = 0;  // refcounted temp, released at L14 -- src: GUESS (medium)
+    TESObjectREFR* tempObj = 0;  // refcounted temp, released at L14 -- src: GUESS (medium)
     if (((Struct_14047da90_DAT_14219e5c0*)UI_pInstance)->unk160 == 0)
         goto L10;
     if (rec->shouldPickNewProcedure || (tempObj = tmpRef) == 0) {
@@ -393,7 +373,7 @@ L10:
     if (!tempObj)
         goto L13;
 L11:
-    if (tempObj->baseForm->unk1A == 0x2F) {
+    if (((Struct_14047da90_tempObj_unk40 *)tempObj->data.objectReference)->unk1A == 0x2F) {
         unsigned formId = rec->currentTargetObjectHandle;  // src: GUESS (medium)
         ret = BGSVisitProceduresInitActorLocation_SetInitialRef((char*)outRec, &formId);  // src: GUESS (low)
         goto L14;
@@ -405,10 +385,10 @@ L13:
     outRec->preferredTrisOnly = ret;
 L14:
     if (tempObj) {
-        unsigned remaining = (unsigned)_InterlockedExchangeAdd(&tempObj->handleRefCount, -1) - 1;  // src: GUESS (medium)
+        unsigned remaining = (unsigned)_InterlockedExchangeAdd((long*)&tempObj->_refCount, -1) - 1;  // src: GUESS (medium)
         ret = remaining;
         if ((remaining & 0x3FF) == 0)
-            ((NiRefObject*)&tempObj->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*tempObj))->DeleteThis();
     }
     return ret;  // src: GUESS (low)
 }

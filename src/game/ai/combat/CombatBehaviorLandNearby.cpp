@@ -1,6 +1,10 @@
 // CombatBehaviorLandNearby: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorLandNearby.h
 #include "types/CombatBehaviorLandNearby.h"
+#include "types/CombatController.h"
+#include "types/TESObjectREFR.h"
+#include "tls_block.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/TESWorldSpace.h"
 #include <stddef.h>
 #include "types/NiRefObject.h"
@@ -9,13 +13,10 @@
 #include "types/Actor.h"
 #include "global_names.h"  // global names
 namespace {
-struct Struct_1408ab900_threadState;
-}
-namespace {
 // Struct_1408ab900_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ab900_unk158 {
     unsigned char _pad_0[0x20];
-    Struct_1408ab900_threadState* unk20;  // 20
+    CombatController* unk20;  // 20
 };
 static_assert(sizeof(Struct_1408ab900_unk158) == 0x28, "Struct_1408ab900_unk158 layout");
 }
@@ -29,49 +30,8 @@ static_assert(sizeof(Struct_1408ab900_pathRef) == 0x14, "Struct_1408ab900_pathRe
 }
 struct Pathing;
 struct ProcessLists;
-namespace {
-struct Struct_1408ab900_mgr;
-}
 // Opaque_1408ab900_gRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408ab900_gRef;
-namespace {
-// Struct_1408ab900_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ab900_item {
-    unsigned char _pad_0[0x54];
-    float posX;                        // 54  src: GUESS (medium)
-    float posY;                        // 58  src: GUESS (medium)
-    float posZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ab900_item) == 0x60, "Struct_1408ab900_item layout");
-}
-namespace {
-// Struct_1408ab900_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ab900_mgr {
-    unsigned char _pad_0[0x158];
-    Struct_1408ab900_unk158* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ab900_mgr) == 0x160, "Struct_1408ab900_mgr layout");
-}
-namespace {
-// Struct_1408ab900_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ab900_tls {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408ab900_mgr* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408ab900_tls) == 0x6A8, "Struct_1408ab900_tls layout");
-}
-namespace {
-// Struct_1408ab900_threadState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408ab900_threadState {
-    unsigned char _pad_0[0x28];
-    unsigned int targetHandle;  // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x9C];
-    unsigned int useActorPointers;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* targetRef;  // D0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408ab900_threadState) == 0xD8, "Struct_1408ab900_threadState layout");
-}
 extern "C" unsigned int _tls_index;
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" Pathing* DAT_1431df208;
@@ -215,17 +175,17 @@ struct PosWithExtra {
 void CombatBehaviorLandNearby::Enter() {
     SKD_FN(1408ab900);
     volatile long** pathRef /* src: GUESS (medium) */ = (volatile long**)this;
-    Struct_1408ab900_tls* tls = (Struct_1408ab900_tls*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_1408ab900_mgr* mgr = tls->currentThread;
-    Struct_1408ab900_threadState* threadState = (mgr->controller)->unk20;  // src: GUESS (medium) thread state block
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
+    CombatBehaviorThread* mgr = (CombatBehaviorThread *)tls->currentThread;
+    CombatController* threadState = (((Struct_1408ab900_unk158 *)mgr->controller))->unk20;  // src: GUESS (medium) thread state block
 
     char* targetRef = nullptr;  // src: GUESS (medium) current target object
     unsigned int targetHandle = 0;  // src: GUESS (medium) handle to the target
-    if (threadState->useActorPointers != 0) {
-        targetRef = (char*)threadState->targetRef;
+    if (threadState->cacheCount != 0) {
+        targetRef = (char*)threadState->cachedAttacker;
         targetHandle = 0;
     } else {
-        targetHandle = threadState->targetHandle;
+        targetHandle = threadState->attackerHandle;
         targetRef = nullptr;
     }
 
@@ -301,12 +261,12 @@ void CombatBehaviorLandNearby::Enter() {
             do {
                 char** base = arr.data();
                 if (base[idx] != targetRef) {
-                    Struct_1408ab900_item* item = (Struct_1408ab900_item*)arr.data()[idx];  // src: GUESS (medium) nearby obstacle object
+                    TESObjectREFR* item = (TESObjectREFR*)arr.data()[idx];  // src: GUESS (medium) nearby obstacle object
                     float itemRadius = Actor_GetBoundRadius(arr.data()[idx]);  // src: GUESS (medium) obstacle radius
                     ObstacleData obs;
-                    obs.x = item->posX;
-                    obs.y = item->posY;
-                    obs.z = item->posZ;
+                    obs.x = item->data.location.x;
+                    obs.y = item->data.location.y;
+                    obs.z = item->data.location.z;
                     obs.zero0 = 0;
                     obs.zero1 = 0;
                     obs.radius = itemRadius + baseRadius;
@@ -319,7 +279,7 @@ void CombatBehaviorLandNearby::Enter() {
         }
         CombatPath_Start((long long*)*pathRef);
     } else {
-        Struct_1408ab900_mgr* mgr2 = tls->currentThread;
+        CombatBehaviorThread* mgr2 = (CombatBehaviorThread *)tls->currentThread;
         CombatBehaviorThread_SetStatus((char*)mgr2, (char*)1);
         CombatBehaviorThread_Ascend((char*)mgr2);
     }

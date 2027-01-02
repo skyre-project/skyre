@@ -3,22 +3,17 @@
 // reference pose into the bone track and sets one bit per bone. It then writes the context's root transform into track 0
 // (weight 1) and, when there is a second track, a fixed transform into track 1 (weight 1). Returns the output's pose buffer.
 #include "types/hkbReferencePoseGenerator.h"
+#include "types/hkaSkeleton.h"
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
 
 namespace {
 
-// Struct_140b05310_skeleton: the part of a skeleton this function reads; src: SHAPE (a view, class not known)
-struct Struct_140b05310_skeleton {
-    unsigned char _pad_0[0x38];
-    unsigned int* referencePose;  // 38  // src: GUESS (medium) (three 16-byte vectors per bone, copied as dwords)
-};
-static_assert(sizeof(Struct_140b05310_skeleton) == 0x40, "Struct_140b05310_skeleton layout");
 
 // Struct_140b05310_setup: the part of a character's setup this function reads; src: SHAPE (class not known)
 struct Struct_140b05310_setup {
     unsigned char _pad_0[0x20];
-    Struct_140b05310_skeleton* skeleton;  // 20  // src: GUESS (medium) (the skeleton the character uses)
+    hkaSkeleton* skeleton;  // 20  // src: GUESS (medium) (the skeleton the character uses)
 };
 static_assert(sizeof(Struct_140b05310_setup) == 0x28, "Struct_140b05310_setup layout");
 
@@ -90,10 +85,10 @@ extern "C" void* sub_140b05310(hkbReferencePoseGenerator* self /* src: GUESS (hi
     if (pose->numTracks > 2) {
         const int boneCount = pose->boneCount;
         if (boneCount > 0) {
-            Struct_140b05310_skeleton* skeleton = (Struct_140b05310_skeleton*)self->skeleton;
+            hkaSkeleton* skeleton = (hkaSkeleton*)self->skeleton;
             if (!skeleton)
                 skeleton = context->character->setup->skeleton;
-            const unsigned int* refPose = skeleton->referencePose;
+            const unsigned int* refPose = (const unsigned int *)skeleton->referencePose.data;
 
             // Bone transforms: 48 bytes per bone, copied as dwords, one 16-byte vector at a time.
             unsigned int* transforms = (unsigned int*)TrackAt(pose, pose->transformOffset);

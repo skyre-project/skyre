@@ -1,5 +1,6 @@
 // name: GAS_GlobalUnescape  // src: GUESS (confidence: low) (ActionScript unescape: turns %XX back into characters and returns the new string)
 #include "types/GASStringNode.h"
+#include "types/GASGlobalContext.h"
 #include "types/GString__DataDesc.h"
 #include "types/GASValue.h"
 #include "types/GMemoryHeap.h"
@@ -7,14 +8,6 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d19530_unkF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d19530_unkF0 {
-    unsigned char _pad_0[0x4F8];
-    long long stringManager;  // 4F8  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d19530_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -101,7 +94,7 @@ extern "C" void sub_140d19530(GASFnCall* fnCall /* src: GUESS (high) */) {
         GString_AppendString_fdd30(&buf, tmp, -1);
 
         unsigned long long raw = buf & ~3ULL;
-        long long mgr = ((Struct_140d19530_unkF0*)(((Struct_140d19530_unk30*)fnCall->Env)->globalContext))->stringManager;
+        long long mgr = (long long)((GASGlobalContext*)(((Struct_140d19530_unk30*)fnCall->Env)->globalContext))->StringManager;
         GASStringNode* created = (GASStringNode*)GASStringManager_CreateStringNode_0a130(mgr, (char*)&((GString__DataDesc*)raw)->Data[0], *(unsigned long long*)raw & 0x7FFFFFFFFFFFFFFFULL);
         ++created->RefCount;
 

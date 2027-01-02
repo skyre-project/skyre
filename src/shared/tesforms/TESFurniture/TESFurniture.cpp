@@ -1,6 +1,7 @@
 // TESFurniture: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESFurniture.h
 #include "types/NiRefObject.h"
+#include "types/NiNode.h"
 #include "types/TESModelTextureSwap.h"
 #include "types/TESBoundObject.h"
 #include "types/AIProcess.h"
@@ -190,16 +191,6 @@ inline void release(char* o)  // src: GUESS (high)
         ((NiRefObject*)&((Struct_release_a0_8*)o)->unk20[0])->DeleteThis();
 }
 }
-// Opaque_14026e790_markerRoot: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14026e790_markerRoot;
-namespace {
-// Struct_14026e790_handler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14026e790_handler {
-    unsigned char _pad_0[0x20];
-    void* unk20;  // 20
-};
-static_assert(sizeof(Struct_14026e790_handler) == 0x28, "Struct_14026e790_handler layout");
-}
 namespace {
 // Struct_14026e790_markerB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14026e790_markerB {
@@ -208,17 +199,6 @@ struct Struct_14026e790_markerB {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14026e790_markerB) == 0x18, "Struct_14026e790_markerB layout");
-}
-namespace {
-// Struct_14026eca0_resolved: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14026eca0_resolved {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14026eca0_resolved) == 0x128, "Struct_14026eca0_resolved layout");
 }
 namespace {
 // Struct_14026eca0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -787,7 +767,7 @@ TESFurniture* TESFurniture::FindOccupiedEntryPoint(Struct_140303cc0* ctx) {
 // sub_14026e790: scan children of a2 for flag bits, update this+0xE4 flags, call vfunc at this+0x90 and set bit 29 from its result.
 char TESFurniture::UpdateMarkerFlags(void* markerRoot__p) {
     SKD_FN(14026e790);
-    Opaque_14026e790_markerRoot* markerRoot /* src: GUESS (high) */ = (Opaque_14026e790_markerRoot*)markerRoot__p;
+    BSFurnitureMarkerNode* markerRoot /* src: GUESS (high) */ = (BSFurnitureMarkerNode*)markerRoot__p;
     TESFurniture* const furniture = this;  // src: GUESS (medium) furniture whose furnFlags are updated
     char hasCurrentsBit = 0;  // src: GUESS (medium) set-bit 30 flag
     char hasSpecialBit = 0;  // src: GUESS (medium) set-bit 31 flag
@@ -835,9 +815,9 @@ char TESFurniture::UpdateMarkerFlags(void* markerRoot__p) {
     e = hasSpecialBit ? (e | 0x80000000u) : (e & ~0x80000000u);
     e = hasMarkerBit ? (e | 0x10000000u) : (e & ~0x10000000u);
     furniture->furnFlags = e;
-    Struct_14026e790_handler* handler = (Struct_14026e790_handler*)*(char**)&static_cast<BGSKeywordForm&>(*this);  // src: GUESS (low) virtual handler object at +0x90
+    BGSKeywordForm_vtbl* handler = (BGSKeywordForm_vtbl*)*(char**)&static_cast<BGSKeywordForm&>(*this);  // src: GUESS (low) virtual handler object at +0x90
     TESForm* arg = BGSDefaultObjectManager_GetDefaultObject(0xB3);
-    unsigned char res = ((unsigned char (*)(void*, void*))((const BGSKeywordForm_vtbl*)handler)->HasKeyword)(&static_cast<BGSKeywordForm&>(*this), arg);  // class: GUESS (confidence: medium) (read, not recorded)
+    unsigned char res = ((unsigned char (*)(void*, void*))handler->HasKeyword)(&static_cast<BGSKeywordForm&>(*this), arg);  // class: GUESS (confidence: medium) (read, not recorded)
     unsigned int d = furniture->furnFlags;
     d = res ? (d | 0x20000000u) : (d & ~0x20000000u);  // bit 29 mirrors the handler result
     furniture->furnFlags = d;
@@ -905,17 +885,17 @@ void TESFurniture::UpdateMarkerNodes(char takeKeyPath /* src: GUESS (low) */) {
     linked = resolved->GetExtraData((long long*)g_strFRN);
     if (linked != nullptr) {
         resolved = (NiObjectNET*)((void* (*)(void*))(*(const NiObjectNET_vtbl**)resolved)->AsNode)(resolved);  // src: GUESS (low) (vtbl[0x18] result); class: GUESS (confidence: medium) (read, not recorded)
-        if (resolved != nullptr && ((Struct_14026eca0_resolved*)resolved)->childCount != 0) {
+        if (resolved != nullptr && ((NiNode*)resolved)->children.freeIdx != 0) {
             unsigned long long index = 0;  // src: GUESS (medium) (loop index over child array)
             unsigned int next;  // src: GUESS (medium) (index + 1, truncated to 32 bits)
             do {
-                Struct_14026eca0_child* child = (Struct_14026eca0_child*)((void**)((Struct_14026eca0_resolved*)resolved)->children)[index];  // src: GUESS (medium) (child list at +0x118)
+                Struct_14026eca0_child* child = (Struct_14026eca0_child*)((void**)((NiNode*)resolved)->children.data)[index];  // src: GUESS (medium) (child list at +0x118)
                 if (child != nullptr && child->name == g_strFurnitureMarkerVis) {
                     ((void (*)(void*, unsigned long long))(*(void***)resolved)[0x1d0 / 8])(resolved, index);
                 }
                 next = (unsigned int)index + 1;
                 index = next;
-            } while (next < ((Struct_14026eca0_resolved*)resolved)->childCount);
+            } while (next < ((NiNode*)resolved)->children.freeIdx);
             return;
         }
     }

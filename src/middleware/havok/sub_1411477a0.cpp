@@ -1,6 +1,7 @@
 // name: hkgpMesh::buildPlaneIndices  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.400, 1 matched callees agree; declared int hkgpMesh::buildPlaneIndices(float,float,bool))
 // sub_1411477a0: clusters faces by plane normal similarity and distance threshold
 #include "types/hkgpMesh.h"
+#include "types/hkMemoryAllocator.h"
 #include <intrin.h>
 #include <math.h>
 #include <stdint.h>
@@ -21,15 +22,6 @@ struct Struct_1411477a0_data_el {
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1411477a0_data_el) == 0x10, "Struct_1411477a0_data_el layout");
-}
-
-namespace {
-// Struct_1411477a0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411477a0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1411477a0_DAT_1420bce08) == 0x28, "Struct_1411477a0_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -223,7 +215,7 @@ extern "C" unsigned int sub_1411477a0(hkgpMesh* mesh /* src: GUESS (medium) */, 
     unsigned int result = mesh->planeCount;
     stack.size = 0;
     if (stack.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1411477a0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, stack.data, (stack.capAndFlags & 0x3FFFFFFF) << 4);
     }
     stack.data = nullptr;
@@ -231,7 +223,7 @@ extern "C" unsigned int sub_1411477a0(hkgpMesh* mesh /* src: GUESS (medium) */, 
 
     faces.size = 0;
     if (faces.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1411477a0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, faces.data, (faces.capAndFlags & 0x3FFFFFFF) << 3);
     }
     return result;

@@ -1,6 +1,7 @@
 // BSScrapArray: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScrapArray.h
 #include "types/BSScrapArray.h"
+#include "engine_views.h"
 #include "types/_nested.h"
 #include "types/BGSDynamicPersistenceManager.h"
 #include <intrin.h>
@@ -15,14 +16,6 @@ namespace {
 struct Struct_1411c4740_entry_b {
     void* unk00;  // 00
 };
-}
-namespace {
-// Struct_140205860_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140205860_ptr {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140205860_ptr) == 0xC, "Struct_140205860_ptr layout");
 }
 namespace {
 // Struct_140205860_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -175,7 +168,7 @@ char* BSScrapArray::Construct_140205860(const BGSDynamicPersistenceManager* src 
             if (idx != 0xFFFFFFFFu) {
                 Struct_140205860_slot* slot = &((Struct_140205860_slot*)self->entries)[idx];  // src: GUESS (medium) - element storage slot
                 slot->task = *it;
-                Struct_140205860_ptr* ptr = (Struct_140205860_ptr*)*it;  // src: GUESS (medium) - NiPointer target
+                CountedObject* ptr = (CountedObject*)*it;  // src: GUESS (medium) - NiPointer target
                 if (ptr)
                     _InterlockedIncrement((volatile long*)&ptr->refCount);  // refcount bump
                 slot->task = ptr;

@@ -2,6 +2,7 @@
 // Layout: types/MovementPathManagerArbiter.h
 #include "static_fixed_name.h"
 #include "types/MovementAgent.h"
+#include "engine_views.h"
 #include "types/BSActorPathingMessageQueue.h"
 #include "types/MovementAgentPathFollowerVirtual.h"
 #include "types/PathingRequest.h"
@@ -47,67 +48,12 @@ struct Struct_Ptr50_c {
 }
 
 namespace {
-// Struct_1411d3920_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d3920_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411d3920_newRef) == 0xC, "Struct_1411d3920_newRef layout");
-}
-
-namespace {
-// Struct_1411d3920_oldRef2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d3920_oldRef2 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411d3920_oldRef2) == 0xC, "Struct_1411d3920_oldRef2 layout");
-}
-
-namespace {
-// Struct_1411d3da0_newVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d3da0_newVal {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411d3da0_newVal) == 0xC, "Struct_1411d3da0_newVal layout");
-}
-
-namespace {
-// Struct_1411d3da0_oldVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d3da0_oldVal {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411d3da0_oldVal) == 0x10, "Struct_1411d3da0_oldVal layout");
-}
-
-namespace {
 // Struct_1411d31c0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411d31c0_refObj {
     unsigned char _pad_0[0x20];
     unsigned char messageCount[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411d31c0_refObj) == 0x28, "Struct_1411d31c0_refObj layout");
-}
-
-namespace {
-// Struct_1411d3f30_oldPath: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411d3f30_oldPath {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411d3f30_oldPath) == 0x10, "Struct_1411d3f30_oldPath layout");
-}
-
-namespace {
-// Struct_1411d3f30_currentPath: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d3f30_currentPath {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411d3f30_currentPath) == 0xC, "Struct_1411d3f30_currentPath layout");
 }
 
 namespace {
@@ -759,13 +705,13 @@ unsigned int MovementPathManagerArbiter::SetGoal(void** srcRef /* src: GUESS (me
         }
     }
 LABEL_17: {
-    Struct_1411d3920_newRef* newRef = (Struct_1411d3920_newRef*)*srcRef;  // src: GUESS (medium)
-    Struct_1411d3920_oldRef2* oldRef2 = (Struct_1411d3920_oldRef2*)self->request;  // src: GUESS (medium)
+    PathingRequest* newRef = (PathingRequest*)*srcRef;  // src: GUESS (medium)
+    PathingRequest* oldRef2 = self->request;  // src: GUESS (medium)
     if ((char*)newRef != (char*)oldRef2) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)&newRef->refCount);
-        self->request = (PathingRequest*)newRef;
-        if (oldRef2 && _InterlockedExchangeAdd((volatile long*)&oldRef2->refCount, -1) == 1)
+            _InterlockedIncrement((volatile long*)&newRef->_refCount);
+        self->request = newRef;
+        if (oldRef2 && _InterlockedExchangeAdd((volatile long*)&oldRef2->_refCount, -1) == 1)
             ((PolymorphicObject*)oldRef2)->DeletingDtor(1);  // retail mov edx,ebp (= xadd result 1); was -1
     }
 }
@@ -930,14 +876,14 @@ long long MovementPathManagerArbiter::SetPath(long long pathRef /* src: GUESS (l
             }
         }
     }
-    Struct_1411d3da0_newVal* newVal = (Struct_1411d3da0_newVal*)*outRef;  // src: GUESS (medium) value read from out-param
-    Struct_1411d3da0_oldVal* oldVal = (Struct_1411d3da0_oldVal*)self->request;  // src: GUESS (medium) previous value of slot +0x38
+    PathingRequest* newVal = (PathingRequest*)*outRef;  // src: GUESS (medium) value read from out-param
+    PathingRequest* oldVal = self->request;  // src: GUESS (medium) previous value of slot +0x38
     if ((char*)newVal != (char*)oldVal) {
         if (newVal)
-            _InterlockedIncrement((volatile long*)&newVal->refCount);
-        self->request = (PathingRequest*)newVal;
+            _InterlockedIncrement((volatile long*)&newVal->_refCount);
+        self->request = newVal;
         // last reference dropped: release via vfunc 0
-        if (oldVal && _InterlockedExchangeAdd((volatile long*)&oldVal->refCount, -1) == 1)
+        if (oldVal && _InterlockedExchangeAdd((volatile long*)&oldVal->_refCount, -1) == 1)
             ((PolymorphicObject*)oldVal)->DeletingDtor(1);  // retail mov edx,ebp (= xadd result 1); was -1
     }
     MovementPathManagerArbiter_SetCurrentPath((char*)self, pathRef);
@@ -966,14 +912,14 @@ unsigned int MovementPathManagerArbiter::GetCurrentRequest(void** outPath /* src
     const WholeObject<MovementPathManagerArbiter, 0x20> self(this);  // called through the IMovementQueryPathingState part at 20
     // The lock guards the path slot at +0x30; the header types that slot differently, so offsets stay raw.
     LockGuard_1411d3f30 g((char*)&self->lock);
-    Struct_1411d3f30_currentPath* currentPath = (Struct_1411d3f30_currentPath*)self->request;  // src: GUESS (medium)
+    PathingRequest* currentPath = self->request;  // src: GUESS (medium)
     void* oldPath = *outPath;  // src: GUESS (medium)
     if (currentPath != oldPath) {
         if (currentPath)
-            _InterlockedIncrement((volatile long*)&currentPath->refCount);
+            _InterlockedIncrement((volatile long*)&currentPath->_refCount);
         *outPath = currentPath;
         // Release the old reference; the last one destroys it via vtable slot 0.
-        if (oldPath && _InterlockedExchangeAdd((volatile long*)((Struct_1411d3f30_oldPath*)oldPath)->refCount, -1) == 1)
+        if (oldPath && _InterlockedExchangeAdd((volatile long*)&((CountedObject*)oldPath)->refCount, -1) == 1)
             ((PolymorphicObject*)oldPath)->DeletingDtor(1);
     }
     return (unsigned int)(bool)(self->request != 0);

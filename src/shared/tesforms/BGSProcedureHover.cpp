@@ -43,16 +43,6 @@ static_assert(sizeof(Struct_140474830_a2) == 0x10, "Struct_140474830_a2 layout")
 }
 
 namespace {
-// Struct_140474aa0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140474aa0_obj {
-    unsigned char _pad_0[0xC8];
-    unsigned int actorState;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-};
-static_assert(sizeof(Struct_140474aa0_obj) == 0xD0, "Struct_140474aa0_obj layout");
-}
-
-namespace {
 // Struct_1404748b0_argRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404748b0_argRef {
     unsigned char _pad_0[0x10];
@@ -372,12 +362,12 @@ void BGSProcedureHover::InitActorLocation(Struct_1404748b0* arContext /* name sr
 // sub_140474aa0: check object via sub_140673b40, update its flags via sub_1406a4530, then release a refcounted held pointer (vtbl dtor on last ref).
 long long BGSProcedureHover::InitActorAnimPose(Struct_140474aa0* arContext /* name src: FO4_PDB */) {
     SKD_FN(140474aa0);
-    Struct_140474aa0_obj* obj = (Struct_140474aa0_obj*)*(long long*)arContext->params;  // src: GUESS (medium)
+    Actor* obj = (Actor*)*(long long*)arContext->params;  // src: GUESS (medium)
     long long checkOk = Actor_DoesFly((char*)obj);  // src: GUESS (medium)
     if ((unsigned char)checkOk) {
         Struct_140474aa0_holder* holder = (Struct_140474aa0_holder*)arContext->execState;  // src: GUESS (low)
         // flag bits 0x1C0000 == 0xC0000 select mode 3, otherwise 2
-        Actor_StartFlight((long long)obj, (obj->actorState & 0x1C0000) == 0xC0000 ? 3 : 2);
+        Actor_StartFlight((long long)obj, (obj->actorState1.lifeState & 0x1C0000) == 0xC0000 ? 3 : 2);
         long long heldRef = (long long)holder->ref;  // src: GUESS (medium)
         if (heldRef) {
             holder->ref = 0;

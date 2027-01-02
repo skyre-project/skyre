@@ -2,6 +2,7 @@
 // Layout: types/ExtraDataList.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with ExtraDataList.cpp.
 #include "types/BSExtraData.h"
+#include "types/BSHandleRefObject.h"
 #include "types/ExtraWeaponAttackSound.h"
 #include "types/ExtraSound.h"
 #include "types/ExtraCreatureAwakeSound.h"
@@ -119,13 +120,6 @@ struct UnlockGuard {
     ~UnlockGuard() {
         if (p) BSReadWriteLock_UnlockForRead(p);
     }
-};
-}
-namespace {
-// Struct_1401660c0_resolved: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401660c0_resolved {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRef[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
@@ -350,16 +344,16 @@ unsigned* ExtraDataList::GetEnableStateParent(unsigned* out /* src: GUESS (mediu
 long long ExtraDataList::GetItemDropper() {
     SKD_FN(1401660c0);
     BaseExtraList* self = (BaseExtraList*)this;
-    Struct_1401660c0_resolved* resolved = 0;  // src: GUESS (medium) (holds the handle target, returned as-is when non-null)
+    TESObjectREFR* resolved = 0;  // src: GUESS (medium) (holds the handle target, returned as-is when non-null)
     long long outRef = 0;  // src: GUESS (high) (out-parameter of GetAndInvalidate)
     ExtraItemDropper* extraEntry = (ExtraItemDropper*)self->GetExtraByType(0x38);  // src: GUESS (medium) (extra data entry of type 0x38)
     if (extraEntry) {
         BSPointerHandleManagerInterface_GetSmartPointer(&extraEntry->dropper, (char**)&outRef);  // src: GUESS (low)
-        resolved = (Struct_1401660c0_resolved*)outRef;
+        resolved = (TESObjectREFR*)outRef;
     }
     if (!resolved)
         return 0;
-    NiRefObject* refBase = (NiRefObject*)resolved->handleRef;  // src: GUESS (medium) (BSHandleRefObject base, refcount at +8)
+    NiRefObject* refBase = (NiRefObject*)&static_cast<BSHandleRefObject&>(*resolved);  // src: GUESS (medium) (BSHandleRefObject base, refcount at +8)
     // Drop one reference; free through the vtable when the count reaches a multiple of 0x400.
     if ((((_InterlockedExchangeAdd((volatile long*)&refBase->_refCount, -1) - 1) & 0x3ff)) == 0)
         refBase->DeleteThis();

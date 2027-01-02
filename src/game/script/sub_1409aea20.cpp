@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/SkyrimScript__Internal__CallbackList.h"
+#include "polymorphic_object.h"
 #include "types/BSAnimationGraphEvent.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -15,20 +16,6 @@ struct Struct_1409aea20_self {
     unsigned char callbackMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409aea20_self) == 0x28, "Struct_1409aea20_self layout");
-}
-
-namespace {
-// Struct_1409aea20_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409aea20_target {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x30];
-    int unk38;  // 38
-    unsigned char _pad_3C[0x10];
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_1409aea20_target) == 0x58, "Struct_1409aea20_target layout");
 }
 
 extern "C" bool BSTHashMap_FindAndAssignRef(void* self, void* key, void* outValue);  // 1409b16c0
@@ -57,8 +44,8 @@ extern "C" __int64 sub_1409aea20(Struct_1409aea20_self* self /* src: GUESS (low)
         // refcount at +8: drop our reference, destroy when it reaches zero
         result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&target->_refCount, -1);
         if ((unsigned int)result == 1) {
-            Struct_1409aea20_target* released = (Struct_1409aea20_target*)out;  // src: GUESS (medium) same object as target
-            return (*(__int64 (**)(void*, int))(released->vtbl))(released, 1);
+            PolymorphicObject* released = (PolymorphicObject*)out;  // src: GUESS (medium) same object as target
+            return (*(__int64 (**)(void*, int))((*(void **)released)))(released, 1);
         }
     }
     return result;

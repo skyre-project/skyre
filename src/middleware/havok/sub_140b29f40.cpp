@@ -10,6 +10,7 @@
 // character/behaviour context, then sub_140ace5d0; frees the old array, restores the
 // context, and runs post-update hooks (sub_140ad11d0, attachment vfunc 4, sub_140ad1660).
 #include "types/hkMemoryAllocator.h"
+#include "types/_hk.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -80,15 +81,6 @@ struct Struct_140b29f40_beh {
     void* saveA;  // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b29f40_beh) == 0xC0, "Struct_140b29f40_beh layout");
-}
-
-namespace {
-// Struct_140b29f40_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b29f40_m {
-    unsigned char _pad_0[0xC];
-    int hashMod;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b29f40_m) == 0x10, "Struct_140b29f40_m layout");
 }
 
 namespace {
@@ -166,7 +158,7 @@ struct Graph {
     void* behavior;  // +0x80
     char pad2[0x10];
     NodeArr* active;                    // +0x98
-    Struct_140b29f40_m* map;            // +0xa0
+    clib::hkMapOf* map;            // +0xa0
     Struct_140b29f40_list* list;        // +0xa8
     char pad3[0x7e];
     char dirty;  // +0x12e
@@ -244,7 +236,7 @@ extern "C" void sub_140b29f40(Graph* self, Ctx* ctx, Opaque_140b29f40_out* out) 
             long long off = 0;
             for (long long k = n; k; --k) {
                 char* info = (char*)old->data;
-                Struct_140b29f40_m* m = self->map;
+                clib::hkMapOf* m = self->map;
                 void* node = ((Struct_140b29f40_info*)((char*)info + off))->node;
                 if (hkMapBase_findKey(m, node) > m->hashMod) {
                     if (*(char*)&((Struct_140b29f40_info*)((char*)info + off))->isCloned) {

@@ -1,6 +1,7 @@
 // name: hkpSaveContactPointsUtil::serialize1nTrack  // src: GUESS (confidence: low) (the closest library function by callees, constants and strings (score 0.400))
 // sub_140baa910: Havok hkx/hka block stream parser and 512-byte page copier
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpProcessCollisionInput.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -53,8 +54,7 @@ extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);
 extern "C" void hkpSerializedTrack1nInfo_dtor(char* track);  // 140ba6760
 extern "C" int hkpSaveContactPointsUtil_serializeEntry(char* p, int zero, void* input, int* outStep, int* outUnused, char** outPtr, SubRecord* rec);  // 140baa520
 
-struct Opaque_140baa910_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" int sub_140baa910(ArrData* srcArr /* src: GUESS (medium) */, Opaque_140baa910_a2* input /* src: GUESS (medium) */, OutContainer* outContainer /* src: GUESS (medium) */, int a4_scratch) {
+extern "C" int sub_140baa910(ArrData* srcArr /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */, OutContainer* outContainer /* src: GUESS (medium) */, int a4_scratch) {
     int req = srcArr->size;
     int cap = outContainer->blocks.capAndFlags & 0x3FFFFFFF;
     if (cap < req) {

@@ -1,27 +1,11 @@
 // name: BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles>::operator->  // src: LE_MAP (??C?$BSAutoQueuedResourceCollection@VTESQueuedHandles@TESModelDB@@@@QAEABV?$BSTSmartPointer@VTESQueuedHandles@TESModelDB@@UBSTSmartPointerGamebryoRefCount@@@@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 #include "polymorphic_object.h"
 #include "types/BSAutoQueuedResourceCollection.h"
+#include "engine_views.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 // sub_1401b3120: lazy-create TESQueuedHandles-based model DB entry and swap into a1+8 with refcount release
 #include <windows.h>
-
-namespace {
-// Struct_1401b3120_prev: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401b3120_prev {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1401b3120_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401b3120_result {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401b3120_result) == 0xC, "Struct_1401b3120_result layout");
-}
 
 namespace {
 // Struct_1401b3120_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -78,7 +62,7 @@ extern "C" char* sub_1401b3120(BSAutoQueuedResourceCollection* self /* src: GUES
     if (self->queuedHandles)
         return (char*)&self->queuedHandles;
     Struct_1401b3120_obj* obj = (Struct_1401b3120_obj*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
-    Struct_1401b3120_result* result;  // src: GUESS (medium)
+    CountedObject* result;  // src: GUESS (medium)
     if (obj) {
         // Base-class init (BSQueuedResourceCollectionBase ctor), then set vtables and flags.
         ((void* (*)(char*, unsigned, unsigned long long))BSQueuedResourceCollectionBase_ctor_c8380)(
@@ -89,7 +73,7 @@ extern "C" char* sub_1401b3120(BSAutoQueuedResourceCollection* self /* src: GUES
         BSTArrayBase_ctor(&obj->handles);
         obj->vtbl = TESModelDB_TESQueuedHandles_vftable;
         obj->notifyVtable = TESModelDB_TESQueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
-        result = (Struct_1401b3120_result*)obj;
+        result = (CountedObject*)obj;
     } else {
         result = 0;
     }
@@ -100,7 +84,7 @@ extern "C" char* sub_1401b3120(BSAutoQueuedResourceCollection* self /* src: GUES
             _InterlockedIncrement((volatile long*)&result->refCount);
         self->queuedHandles = result;
         if (prev) {
-            if (_InterlockedExchangeAdd((volatile long*)&((Struct_1401b3120_prev*)prev)->refCount[0], -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)prev)->refCount)[0], -1) == 1)
                 ((PolymorphicObject*)prev)->DeletingDtor(1);
         }
     }

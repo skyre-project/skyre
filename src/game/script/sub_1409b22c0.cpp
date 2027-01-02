@@ -1,35 +1,9 @@
 // name: BSTHashMap::EraseAndAdvance  // src: GUESS (confidence: low) (unlinks current bucket-chain node, releases its refcounted ctrl block, then advances iterator to nex)
 // sub_1409b22c0: unlink-node/advance-iterator over a hash-bucket chain with refcounted ctrl blocks.
 #include "types/_nested.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1409b22c0_oldCtrl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409b22c0_oldCtrl {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b22c0_oldCtrl) == 0x10, "Struct_1409b22c0_oldCtrl layout");
-}
-
-namespace {
-// Struct_1409b22c0_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b22c0_ctrl {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b22c0_ctrl) == 0xC, "Struct_1409b22c0_ctrl layout");
-}
-
-namespace {
-// Struct_1409b22c0_newCtrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b22c0_newCtrl {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b22c0_newCtrl) == 0xC, "Struct_1409b22c0_newCtrl layout");
-}
 
 namespace {
 struct Struct_1409b22c0_node;
@@ -69,14 +43,14 @@ extern "C" void** sub_1409b22c0(clib::BSTScatterTableBody* self /* src: GUESS (m
                 node += 3;
             } else {
                 BSFixedString_assign_b11e0(node, next);
-                Struct_1409b22c0_newCtrl* newCtrl = (Struct_1409b22c0_newCtrl*)next[1];  // src: GUESS (medium) refcounted ctrl block of successor
+                CountedObject* newCtrl = (CountedObject*)next[1];  // src: GUESS (medium) refcounted ctrl block of successor
                 void* oldCtrl = node[1];  // src: GUESS (medium) previous ctrl block of node
                 if (newCtrl != oldCtrl) {
                     if (newCtrl)
                         _InterlockedIncrement((volatile long*)&newCtrl->refCount);
                     node[1] = newCtrl;
                     // Release old ctrl block; destroy when last reference drops.
-                    if (oldCtrl && _InterlockedExchangeAdd((volatile long*)((Struct_1409b22c0_oldCtrl*)oldCtrl)->refCount, -1) == 1)
+                    if (oldCtrl && _InterlockedExchangeAdd((volatile long*)&((CountedObject*)oldCtrl)->refCount, -1) == 1)
                         ((PolymorphicObject*)oldCtrl)->DeletingDtor(1);
                 }
                 node[2] = next[2];
@@ -84,7 +58,7 @@ extern "C" void** sub_1409b22c0(clib::BSTScatterTableBody* self /* src: GUESS (m
                     node += 3;
                 }
             }
-            Struct_1409b22c0_ctrl* ctrl = (Struct_1409b22c0_ctrl*)next[1];  // src: GUESS (medium) ctrl block of the removed node
+            CountedObject* ctrl = (CountedObject*)next[1];  // src: GUESS (medium) ctrl block of the removed node
             next[2] = 0;
             if (ctrl && _InterlockedExchangeAdd((volatile long*)&ctrl->refCount, -1) == 1)
                 ((PolymorphicObject*)ctrl)->DeletingDtor(1);

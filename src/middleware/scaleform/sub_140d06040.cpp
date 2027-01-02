@@ -2,14 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d06040 -- open-addressed hash table insert with inline handle hash resolution
 #include <intrin.h>
-
-namespace {
-// Struct_140d06040_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d06040_self {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
+#include "types/GHashSetBase__TableType.h"
+#include "types/GFxResourceKey.h"
 
 namespace {
 // Struct_140d06040_v19_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -28,33 +22,6 @@ struct Struct_140d06040_unk00 {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d06040_unk00) == 0x10, "Struct_140d06040_unk00 layout");
-}
-
-namespace {
-// Struct_140d06040_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d06040_v19 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d06040_v19) == 0x10, "Struct_140d06040_v19 layout");
-}
-
-namespace {
-// Struct_140d06040_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d06040_v11 {
-    void* keyInterface;                        // 00  src: GUESS (medium)
-    void* keyData;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d06040_v11) == 0x10, "Struct_140d06040_v11 layout");
-}
-
-namespace {
-// Struct_140d06040_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d06040_v14 {
-    unsigned long long entryCount;           // 00  src: GUESS (medium)
-    unsigned long long sizeMask;           // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d06040_v14) == 0x10, "Struct_140d06040_v14 layout");
 }
 
 namespace {
@@ -110,7 +77,7 @@ extern "C" void sub_140d06040(long long* self, void* tableArg /* src: GUESS (med
     void* unk30;
     unsigned int cleanupFlags;
     void* heldInterface;
-    Struct_140d06040_v11* chosenKey;
+    GFxResourceKey* chosenKey;
     void* unk28;
 
     if (*(int*)key) {
@@ -120,7 +87,7 @@ extern "C" void sub_140d06040(long long* self, void* tableArg /* src: GUESS (med
             unk28 = resourceNode->keyInterface;
         }
         unk30 = resourceNode->keyData;
-        chosenKey = (Struct_140d06040_v11*)heldKey;
+        chosenKey = (GFxResourceKey*)heldKey;
         heldKey[1] = unk30;
         heldInterface = unk28;
         heldKey[0] = unk28;
@@ -130,15 +97,15 @@ extern "C" void sub_140d06040(long long* self, void* tableArg /* src: GUESS (med
         unk30 = heldKey[1];
         cleanupFlags = 1;
         heldInterface = heldKey[0];
-        chosenKey = (Struct_140d06040_v11*)fileKeyResult;
+        chosenKey = (GFxResourceKey*)fileKeyResult;
         unk28 = *fileKeyResult;
     }
 
     if (unk28) {
-        (*(void(__fastcall**)(void*, void*))(*(char**)unk28 + 8))(unk28, chosenKey->keyData);
-        unk28 = chosenKey->keyInterface;
+        (*(void(__fastcall**)(void*, void*))(*(char**)unk28 + 8))(unk28, chosenKey->hKeyData);
+        unk28 = chosenKey->pKeyInterface;
     }
-    void* unk08 = chosenKey->keyData;
+    void* unk08 = chosenKey->hKeyData;
 
     if (cleanupFlags & 2) {
         cleanupFlags &= ~2u;
@@ -154,11 +121,11 @@ extern "C" void sub_140d06040(long long* self, void* tableArg /* src: GUESS (med
         (*(void(__fastcall**)(void*, void*))(*(char**)unk28 + 0x10))(unk28, unk08);
     }
 
-    Struct_140d06040_v14* tableData = (Struct_140d06040_v14*)*self;
+    GHashSetBase__TableType* tableData = (GHashSetBase__TableType*)*self;
     unsigned long long newCapacity;
     if (tableData) {
-        unsigned long long sizeMask = tableData->sizeMask;
-        if (5 * tableData->entryCount <= 4 * sizeMask + 4) {
+        unsigned long long sizeMask = tableData->SizeMask;
+        if (5 * ((unsigned long long)tableData->EntryCount) <= 4 * sizeMask + 4) {
             goto place;
         }
         newCapacity = 2 * sizeMask + 2;
@@ -168,10 +135,10 @@ extern "C" void sub_140d06040(long long* self, void* tableArg /* src: GUESS (med
     GHashSetBase_setRawCapacity_08720(self, tableArg, newCapacity);
 
 place:
-    unsigned long long hashMask = ((Struct_140d06040_self*)(*self))->sizeMask;
+    unsigned long long hashMask = ((GHashSetBase__TableType*)(*self))->SizeMask;
     ++*(unsigned long long*)*self;
     unsigned long long slotIndex = keyHash & hashMask;
-    Struct_140d06040_v19* saved = (Struct_140d06040_v19*)*self;
+    GHashSetBase__TableType* saved = (GHashSetBase__TableType*)*self;
     Struct_140d06040_v20* unk00 = (Struct_140d06040_v20*)((Struct_140d06040_v19_el*)saved)[slotIndex].unk00;
     long long unk10 = unk00->freeIndex;
     if (unk10 == -2) {
@@ -184,7 +151,7 @@ place:
 
     unsigned long long freeIndex = slotIndex;
     do {
-        freeIndex = saved->sizeMask & (freeIndex + 1);
+        freeIndex = saved->SizeMask & (freeIndex + 1);
     } while (((Struct_140d06040_v19_el*)saved)[freeIndex].nextInChain != -2);
 
     unsigned long long unk18 = unk00->slotIndex;

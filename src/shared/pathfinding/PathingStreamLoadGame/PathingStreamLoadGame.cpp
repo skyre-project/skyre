@@ -2,6 +2,7 @@
 // Layout: types/PathingStreamLoadGame.h
 #include "polymorphic_object.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "tls_block.h"
 #include <windows.h>
 #include "types/PathingStreamLoadGame.h"
 #include <stdint.h>
@@ -13,15 +14,6 @@
 #include <stddef.h>
 #include "types/NiRefObject.h"
 #include "creator_managers.h"
-
-namespace {
-// Struct_1407abe20_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407abe20_tlsBase {
-    unsigned char _pad_0[0x690];
-    void* pathingStreamScrapMaps;  // 690  // src: LE_MAP (PathingStreamScrapMaps::pInstance)
-};
-static_assert(sizeof(Struct_1407abe20_tlsBase) == 0x698, "Struct_1407abe20_tlsBase layout");
-}
 
 namespace {
 // Struct_1407ac130_cache: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -240,7 +232,7 @@ bool PathingStreamLoadGame::ReadPathString(void* outStr /* src: GUESS (medium) *
 // Looks up or loads a refcounted object from stream a1 via TLS cache at +0x690.
 unsigned int PathingStreamLoadGame::DoReadPathingRequest(void** outObj /* src: GUESS (medium) */) {
     SKD_FN(1407abe20);
-    Struct_1407abe20_tlsBase* tlsBase = (Struct_1407abe20_tlsBase*)*(uint64_t*)(__readgsqword(0x58) + 8ULL * _tls_index);  // src: GUESS (medium)
+    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(uint64_t*)(__readgsqword(0x58) + 8ULL * _tls_index);  // src: GUESS (medium)
     CacheArray* cache = (CacheArray*)tlsBase->pathingStreamScrapMaps;  // src: GUESS (medium) per-thread lookup cache
     uint8_t loadOk = 1;  // src: GUESS (low) success flag returned in al
 
@@ -313,7 +305,7 @@ not_found:
 // Looks up or loads a 0xB0-byte refcounted object from stream a1 via TLS cache at +0x690 (+0x20).
 unsigned int PathingStreamLoadGame::DoReadPathingSolution(void** outRef /* src: GUESS (medium) */) {
     SKD_FN(1407abfa0);
-    Struct_1407abe20_tlsBase* tlsBase = (Struct_1407abe20_tlsBase*)*(uint64_t*)(__readgsqword(0x58) + 8ULL * _tls_index);  // src: GUESS (medium)
+    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(uint64_t*)(__readgsqword(0x58) + 8ULL * _tls_index);  // src: GUESS (medium)
     CacheHolder* cache = (CacheHolder*)tlsBase->pathingStreamScrapMaps;  // src: GUESS (medium)
     uint8_t res = 1;  // src: GUESS (low)
 

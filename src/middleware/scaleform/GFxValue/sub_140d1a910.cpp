@@ -1,6 +1,8 @@
 // name: GASLocalFrame::ForEachChild_GC<GRefCountBaseGC<323>::MarkInCycleFunctor>  // src: GUESS (confidence: medium) (visits the frame's variables, callee, caller and previous frame; ExecuteForEachChild_GC calls it for operation 1)
 // sub_140d1a910: walk live 0x30-stride entries of list at a1+0x20 calling sub_140d0b530, release a1+0x28 (relink into a2+0x58 list), then visit a1+0x48 and a1+0x68.
 #include "types/Struct_140d1a910.h"
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GRefCountCollector_323.h"
 #include <intrin.h>
 
@@ -12,26 +14,10 @@ struct Struct_140d1a910_a0_el {
 }
 
 namespace {
-// Struct_140d1a910_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d1a910_p {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140d1a910_p_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d1a910_p_el {
     unsigned char _pad_0[0x10];
     unsigned char chainIndex[0x20];  // 10  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140d1a910_unk08: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140d1a910_unk08 {
-    unsigned char _pad_0[0x18];
-    unsigned long long nextRoot;  // 18  src: GUESS (low)
 };
 }
 
@@ -61,15 +47,6 @@ struct Struct_140d1a910_a1_2 {
     unsigned char secondValue[0x8];           // 68  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1a910_a1_2) == 0x70, "Struct_140d1a910_a1_2 layout");
-}
-
-namespace {
-// Struct_140d1a910_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1a910_c {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1a910_c) == 0x10, "Struct_140d1a910_c layout");
 }
 
 namespace {
@@ -127,11 +104,11 @@ extern "C" long long sub_140d1a910(Struct_140d1a910_a1* owner /* src: GUESS (med
     w.v = cur.v;
     unsigned long long walkIdx = w.s.i;
     while (w.s.p) {
-        Struct_140d1a910_c* c = (Struct_140d1a910_c*)*(char**)w.s.p;
-        if (!c || walkIdx > c->sizeMask)
+        GHashSetBase__TableType* c = (GHashSetBase__TableType*)*(char**)w.s.p;
+        if (!c || walkIdx > c->SizeMask)
             break;
         GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor(&((Struct_140d1a910_a0_el*)(((Struct_140d1a910_c_2*)c)->entryValues))[walkIdx], collector);
-        unsigned long long lastIdx = ((Struct_140d1a910_p*)(*(char**)w.s.p))->sizeMask;
+        unsigned long long lastIdx = ((GHashSetBase__TableType*)(*(char**)w.s.p))->SizeMask;
         if (walkIdx <= lastIdx && ++walkIdx <= lastIdx) {
             unsigned long long* p = (unsigned long long*)&((Struct_140d1a910_p_el*)(*(char**)w.s.p))[walkIdx].chainIndex[0];
             do {
@@ -147,9 +124,9 @@ extern "C" long long sub_140d1a910(Struct_140d1a910_a1* owner /* src: GUESS (med
         int v = (int)obj->refCountAndFlags - 1;
         obj->refCountAndFlags = v;
         if (((unsigned)v & 0x8000000u) == 0) {
-            *(unsigned long long*)&obj->unk18 = ((Struct_140d1a910_unk08*)(((Struct_140d1a910_unk58*)collector->pLastPtr)->lastRoot))->nextRoot;
+            *(unsigned long long*)&obj->unk18 = (unsigned long long)((GRefCountBaseGC_323*)(((Struct_140d1a910_unk58*)collector->pLastPtr)->lastRoot))->RootIndex;
             obj->unk08 = ((Struct_140d1a910_unk58*)collector->pLastPtr)->lastRoot;
-            *(char**)&((Struct_140d1a910_unk08*)(((Struct_140d1a910_unk58*)collector->pLastPtr)->lastRoot))->nextRoot = (char*)obj;
+            *(char**)&((GRefCountBaseGC_323*)(((Struct_140d1a910_unk58*)collector->pLastPtr)->lastRoot))->RootIndex = (char*)obj;
             ((Struct_140d1a910_unk58*)collector->pLastPtr)->lastRoot = (char*)obj;
             collector->pLastPtr = (GRefCountBaseGC_323*)obj;
             *(int*)&obj->refCountAndFlags |= 0x8000000;

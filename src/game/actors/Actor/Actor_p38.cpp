@@ -4,6 +4,9 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/Actor.h"
+#include "types/ahkpWorld.h"
+#include "types/ExtraFactionChanges.h"
+#include "engine_views.h"
 #include "types/ActorValueOwner.h"
 #include "types/TESRace.h"
 #include "types/BSGeometry.h"
@@ -130,14 +133,6 @@ struct ObjF8 {
 extern "C" bool AIProcess_IsRunningRunOnce(void*);  // 1407231e0
 extern "C" void sub_140701460(void*, void*);
 namespace {
-// Struct_14069c5f0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14069c5f0_found {
-    unsigned char _pad_0[0x10];
-    long long factionChanges;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14069c5f0_found) == 0x18, "Struct_14069c5f0_found layout");
-}
-namespace {
 // Struct_14069c5f0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069c5f0_list {
     unsigned char _pad_0[0x70];
@@ -197,14 +192,6 @@ struct TempArray {
         return b + size;
     }
 };
-}
-namespace {
-// Struct_14069c700_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14069c700_found {
-    unsigned char _pad_0[0x10];
-    long long factionChanges;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14069c700_found) == 0x18, "Struct_14069c700_found layout");
 }
 namespace {
 // Struct_14069c700_refData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -323,14 +310,6 @@ struct Struct_1406bcea0_vtbl {
 static_assert(sizeof(Struct_1406bcea0_vtbl) == 0x80, "Struct_1406bcea0_vtbl layout");
 }
 namespace {
-// Struct_1406bcea0_ctrlObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406bcea0_ctrlObj {
-    unsigned char _pad_0[0x430];
-    char* worldLock;  // 430  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406bcea0_ctrlObj) == 0x438, "Struct_1406bcea0_ctrlObj layout");
-}
-namespace {
 // Struct_1406bcea0_smallArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406bcea0_smallArr {
     int capacity;  // 00  src: GUESS (medium)
@@ -341,8 +320,6 @@ static_assert(sizeof(Struct_1406bcea0_smallArr) == 0x10, "Struct_1406bcea0_small
 }
 // Opaque_1406bcea0_c: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406bcea0_c;
-// Opaque_1406bcea0_ctrlObj3: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406bcea0_ctrlObj3;
 namespace {
 // Struct_1406bcea0_ctrlObj2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406bcea0_ctrlObj2 {
@@ -658,15 +635,6 @@ struct RefPtr {
 }
 struct IAnimationGraphManagerHolder;
 namespace {
-// Struct_1407dc760_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407dc760_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1407dc760_refObj) == 0x10, "Struct_1407dc760_refObj layout");
-}
-namespace {
 // Struct_1407dc760_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407dc760_owner {
     void* unk00;  // 00
@@ -864,7 +832,7 @@ unsigned int Actor::SumCollectedElementCounts() {
 
     Struct_14069c5f0_list* list = (Struct_14069c5f0_list*)(*(char**)&self->data);  // src: GUESS (low)
     typedef char* (*Fn171100)(char*);
-    Struct_14069c5f0_found* found = (Struct_14069c5f0_found*)((Fn171100)(uintptr_t)&ExtraDataList_GetFactionChangesExtra)((char*)&self->extraList);  // src: GUESS (low)
+    ExtraFactionChanges* found = (ExtraFactionChanges*)((Fn171100)(uintptr_t)&ExtraDataList_GetFactionChangesExtra)((char*)&self->extraList);  // src: GUESS (low)
     if (found) {
         FactionUtil_IntegrateFactionArrays(&arr.cap, &list->factions, &found->factionChanges);
     } else {
@@ -891,7 +859,7 @@ unsigned int Actor::GetTotalInventoryValue() {
 
     Struct_14069c700_refData* refData = (Struct_14069c700_refData*)(*(char**)&self->data);  // src: GUESS (low)
     typedef char* (*Fn171100)(char*);
-    Struct_14069c700_found* found = (Struct_14069c700_found*)((Fn171100)(uintptr_t)&ExtraDataList_GetFactionChangesExtra)((char*)&self->extraList);  // src: GUESS (low)
+    ExtraFactionChanges* found = (ExtraFactionChanges*)((Fn171100)(uintptr_t)&ExtraDataList_GetFactionChangesExtra)((char*)&self->extraList);  // src: GUESS (low)
     if (found) {
         FactionUtil_IntegrateFactionArrays(&collected.cap, &refData->factions, &found->factionChanges);
     } else {
@@ -1070,12 +1038,12 @@ void Actor::AddTrackedRef(void* ref__p) {
     char* ctrl = (*(char* (**)(RefObj*))((Struct_1406bcea0_vtbl*)ref->vtbl)->unk78)(ref);  // src: GUESS (medium) controller of ref
     InnerLockGuard innerGuard;
     innerGuard.flag = 1;
-    Struct_1406bcea0_ctrlObj* ctrlObj;  // src: GUESS (medium) object owned by the controller
+    ahkpWorld* ctrlObj;  // src: GUESS (medium) object owned by the controller
     if (ctrl) {
-        ctrlObj = (Struct_1406bcea0_ctrlObj*)(*(char* (**)(char*))(*(char**)ctrl + 0x140))(ctrl);
+        ctrlObj = (ahkpWorld*)(*(char* (**)(char*))(*(char**)ctrl + 0x140))(ctrl);
         innerGuard.obj = (char*)ctrlObj;
         if (ctrlObj) {
-            Opaque_1406bcea0_c* c = (Opaque_1406bcea0_c*)ctrlObj->worldLock;
+            Opaque_1406bcea0_c* c = (Opaque_1406bcea0_c*)ctrlObj->userData;
             if (c)
                 bhkWorld_LockForWrite((char*)c);
         }
@@ -1103,7 +1071,7 @@ void Actor::AddTrackedRef(void* ref__p) {
     }
 add_self: {
     char* ctrl3 = (*(char* (**)(RefObj*))((Struct_1406bcea0_vtbl*)ref->vtbl)->unk78)(ref);  // src: GUESS (medium) controller of ref
-    Opaque_1406bcea0_ctrlObj3* ctrlObj3 = (Opaque_1406bcea0_ctrlObj3*)(*(char* (**)(char*))(*(char**)ctrl3 + 0x140))(ctrl3);  // src: GUESS (medium) object owned by the controller
+    ahkpWorld* ctrlObj3 = (ahkpWorld*)(*(char* (**)(char*))(*(char**)ctrl3 + 0x140))(ctrl3);  // src: GUESS (medium) object owned by the controller
     hkpWorld_addWorldPostSimulationListener((char*)ctrlObj3, self);
 }
 done:;
@@ -1368,7 +1336,7 @@ unsigned long long Actor::UpdateRagdollConstraints() {
             char releaseFlag = 0;  // src: GUESS (low) passed to release helper
             IAnimationGraphManagerHolder_InitRagdoll(&static_cast<IAnimationGraphManagerHolder&>(*this), &releaseFlag);
             char walkFlag = 0;  // src: GUESS (medium) flag reused by list walk
-            Struct_1407dc760_refObj* refObj = 0;  // src: GUESS (medium) refcounted object out param
+            CountedObject* refObj = 0;  // src: GUESS (medium) refcounted object out param
             returnValue = (unsigned char)static_cast<IAnimationGraphManagerHolder&>(*this).GetAnimationGraphManagerImpl(&refObj);
             if ((unsigned char)returnValue) {
                 Struct_1407dc760_owner* owner = (Struct_1407dc760_owner*)refObj;  // src: GUESS (medium) object owning the list at +0x48

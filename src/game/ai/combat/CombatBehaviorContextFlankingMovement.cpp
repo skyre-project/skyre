@@ -1,6 +1,8 @@
 // CombatBehaviorContextFlankingMovement: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorContextFlankingMovement.h
 #include "types/CombatBehaviorContextFlankingMovement.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorController.h"
 #include "types/CombatTargetLocation.h"
 #include "types/CombatController.h"
 #include "types/NiRefObject.h"
@@ -11,31 +13,8 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
 
-namespace {
-// Struct_140896e80_unk158: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140896e80_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-}
 struct NiPoint3;
 struct TESObjectREFR;
-namespace {
-// Struct_140896e80_ref1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140896e80_ref1 {
-    unsigned char _pad_0[0x54];
-    float locationX;  // 54  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140896e80_ref1) == 0x58, "Struct_140896e80_ref1 layout");
-}
-namespace {
-// Struct_140896e80_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140896e80_unk6A0 {
-    unsigned char _pad_0[0x158];
-    char* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140896e80_unk6A0) == 0x160, "Struct_140896e80_unk6A0 layout");
-}
 struct Actor;
 extern "C" unsigned _tls_index;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
@@ -77,7 +56,7 @@ unsigned int CombatBehaviorContextFlankingMovement::CheckShouldStop(float range 
     bool result = false;  // src: GUESS (high)
     if (controllerPath->targetLocation) {
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-        CombatController* ctx = (CombatController*)((Struct_140896e80_unk158*)(((Struct_140896e80_unk6A0*)tlsBase->currentThread)->behaviorController))->combatController;  // src: GUESS (medium)
+        CombatController* ctx = (CombatController*)((CombatBehaviorThread*)tlsBase->currentThread)->controller->combatController;  // src: GUESS (medium)
 
         HandleEntry entry1;  // src: GUESS (medium)
         if (ctx->cacheCount) {
@@ -89,16 +68,16 @@ unsigned int CombatBehaviorContextFlankingMovement::CheckShouldStop(float range 
         }
 
         RefGuard guard1;  // src: GUESS (medium)
-        Struct_140896e80_ref1* ref1 = (Struct_140896e80_ref1*)entry1.ptr;  // src: GUESS (medium)
+        Actor* ref1 = (Actor*)entry1.ptr;  // src: GUESS (medium)
         if (entry1.handle) {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&entry1.handle, &guard1.ref);
-            ref1 = (Struct_140896e80_ref1*)guard1.ref;
+            ref1 = (Actor*)guard1.ref;
             guard1.ptr = (char*)ref1;
         } else {
             guard1.ptr = (char*)ref1;
         }
 
-        CombatController* ctx2 = (CombatController*)((Struct_140896e80_unk158*)(((Struct_140896e80_unk6A0*)tlsBase->currentThread)->behaviorController))->combatController;  // src: GUESS (medium)
+        CombatController* ctx2 = (CombatController*)((CombatBehaviorThread*)tlsBase->currentThread)->controller->combatController;  // src: GUESS (medium)
         HandleEntry entry2;  // src: GUESS (medium)
         if (ctx2->cacheCount) {
             entry2.ptr = (char*)ctx2->cachedTarget;
@@ -119,7 +98,7 @@ unsigned int CombatBehaviorContextFlankingMovement::CheckShouldStop(float range 
         }
 
         if (!((Actor*)ref2)->IsMoving() && CombatUtilities_CalculateDistanceSquared_6a730((const TESObjectREFR*)ref1, (const TESObjectREFR*)ref2) < range * range) {
-            if (CombatTargetLocation_CheckAngle(controllerPath->targetLocation, (const NiPoint3*)&((Actor*)ref2)->data.location.x, (const NiPoint3*)&ref1->locationX, 1.0f) ||
+            if (CombatTargetLocation_CheckAngle(controllerPath->targetLocation, (const NiPoint3*)&((Actor*)ref2)->data.location.x, (const NiPoint3*)&ref1->data.location.x, 1.0f) ||
                 CombatTargetMapUtilities_ReserveCurrentLocation((TESObjectREFR*)ref1, (TESObjectREFR*)ref2, controllerPath)) {
                 result = true;
             }

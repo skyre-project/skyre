@@ -1,6 +1,7 @@
 // name: GFxCapabilities_ServerString  // src: LE_MAP (?GFxCapabilities_ServerString@@YA?AVGASString@@PAVGASEnvironment@@@Z, matched by unique string "Scaleform Windows")
 // sub_140ddc6a0: builds Scaleform Capabilities serverString query string
 #include "types/GASStringNode.h"
+#include "types/GASGlobalContext.h"
 #include "types/GString__DataDesc.h"
 #include "types/Struct_140ddcc60.h"
 #include "types/GMemoryHeap.h"
@@ -24,48 +25,6 @@ struct Struct_140ddc6a0_movie {
     unsigned char stateBag[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddc6a0_movie) == 0x18, "Struct_140ddc6a0_movie layout");
-}
-
-namespace {
-// Struct_140ddc6a0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ddc6a0_unkF0 {
-    unsigned char _pad_0[0x4F8];
-    char* stringManager;  // 4F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ddc6a0_unkF0) == 0x500, "Struct_140ddc6a0_unkF0 layout");
-}
-
-namespace {
-// Struct_140ddc6a0_sSf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ddc6a0_sSf {
-    char* sSfStr;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140ddc6a0_sSf) == 0x18, "Struct_140ddc6a0_sSf layout");
-}
-
-namespace {
-// Struct_140ddc6a0_sWin: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ddc6a0_sWin {
-    char* sWinStr;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140ddc6a0_sWin) == 0x18, "Struct_140ddc6a0_sWin layout");
-}
-
-namespace {
-// Struct_140ddc6a0_sWin8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ddc6a0_sWin8 {
-    char* chars;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140ddc6a0_sWin8) == 0x18, "Struct_140ddc6a0_sWin8 layout");
 }
 
 namespace {
@@ -165,10 +124,10 @@ extern "C" void** sub_140ddc6a0(void** out, Struct_140ddcc60* ctx) {
     unsigned long long temp;
     GString_ctor_fc9d0(&temp);
 
-    char* mgr = ((Struct_140ddc6a0_unkF0*)ctx->globalContext)->stringManager;
-    Struct_140ddc6a0_sWin8* sWin8 = (Struct_140ddc6a0_sWin8*)GASStringManager_CreateConstStringNode(mgr, "WIN 8,0,0,0", 0xB, 0);
-    const char* sWin8Str = sWin8->chars;
-    ++sWin8->refCount;
+    char* mgr = (char *)((GASGlobalContext*)ctx->globalContext)->StringManager;
+    GASStringNode* sWin8 = (GASStringNode*)GASStringManager_CreateConstStringNode(mgr, "WIN 8,0,0,0", 0xB, 0);
+    const char* sWin8Str = (const char *)sWin8->pData;
+    ++sWin8->RefCount;
     unsigned long long gstrWin8;
     GString_ctor_fc860((void**)&gstrWin8, sWin8Str);
     ReleaseASString((unsigned long long*)sWin8);
@@ -181,10 +140,10 @@ extern "C" void** sub_140ddc6a0(void** out, Struct_140ddcc60* ctx) {
     Scaleform_StringBuffer_AppendString(sb, "&M=", ~0ULL);
     GString_Clear(&temp);
 
-    mgr = ((Struct_140ddc6a0_unkF0*)ctx->globalContext)->stringManager;
-    Struct_140ddc6a0_sSf* sSf = (Struct_140ddc6a0_sSf*)GASStringManager_CreateConstStringNode(mgr, "Scaleform Windows", 0x11, 0);
-    const char* sSfStr = sSf->sSfStr;
-    ++sSf->refCount;
+    mgr = (char *)((GASGlobalContext*)ctx->globalContext)->StringManager;
+    GASStringNode* sSf = (GASStringNode*)GASStringManager_CreateConstStringNode(mgr, "Scaleform Windows", 0x11, 0);
+    const char* sSfStr = (const char *)sSf->pData;
+    ++sSf->RefCount;
     unsigned long long gstrSf;
     GString_ctor_fc860((void**)&gstrSf, sSfStr);
     ReleaseASString((unsigned long long*)sSf);
@@ -241,10 +200,10 @@ extern "C" void** sub_140ddc6a0(void** out, Struct_140ddcc60* ctx) {
     Scaleform_StringBuffer_AppendString(sb, "&OS=", ~0ULL);
 
     GString_Clear(&temp);
-    mgr = ((Struct_140ddc6a0_unkF0*)ctx->globalContext)->stringManager;
-    Struct_140ddc6a0_sWin* sWin = (Struct_140ddc6a0_sWin*)GASStringManager_CreateConstStringNode(mgr, "Windows", 7, 0);
-    const char* sWinStr = sWin->sWinStr;
-    ++sWin->refCount;
+    mgr = (char *)((GASGlobalContext*)ctx->globalContext)->StringManager;
+    GASStringNode* sWin = (GASStringNode*)GASStringManager_CreateConstStringNode(mgr, "Windows", 7, 0);
+    const char* sWinStr = (const char *)sWin->pData;
+    ++sWin->RefCount;
     unsigned long long gstrWin;
     GString_ctor_fc860((void**)&gstrWin, sWinStr);
     ReleaseASString((unsigned long long*)sWin);
@@ -261,7 +220,7 @@ extern "C" void** sub_140ddc6a0(void** out, Struct_140ddcc60* ctx) {
     Scaleform_StringBuffer_AppendString(sb, "&WD=f", ~0ULL);
 
     char* buf = sb[0] ? (char*)sb[0] : str_Empty_19;
-    GASStringNode* res = (GASStringNode*)GASStringManager_CreateStringNode_0a130((long long)((Struct_140ddc6a0_unkF0*)ctx->globalContext)->stringManager, buf, sb[1]);
+    GASStringNode* res = (GASStringNode*)GASStringManager_CreateStringNode_0a130((long long)((GASGlobalContext*)ctx->globalContext)->StringManager, buf, sb[1]);
     *out = res;
     ++res->RefCount;
 

@@ -1,6 +1,8 @@
 // name: CombatInventory::BuildSortedItemList  // src: GUESS (confidence: medium) (filters items by score and usability, then binary-searches sorted insert into a scrap array of score)
 // sub_14082ac10: filter and sorted-insert elements into a BSScrapArray
 #include "types/CombatInventory.h"
+#include "msvc_std.h"
+#include "types/_nested.h"
 #include "types/CombatInventoryItem.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -14,14 +16,6 @@ struct Struct_14082ac10_unk08_el {
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_14082ac10_unk08_el) == 0x10, "Struct_14082ac10_unk08_el layout");
-}
-
-namespace {
-// Struct_14082ac10_ctxPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14082ac10_ctxPtr {
-    void* context;  // 00  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14082ac10_ctxPtr) == 0x8, "Struct_14082ac10_ctxPtr layout");
 }
 
 namespace {
@@ -44,17 +38,6 @@ struct Struct_14082ac10_dst {
     void* item;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082ac10_dst) == 0x10, "Struct_14082ac10_dst layout");
-}
-
-namespace {
-// Struct_14082ac10_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14082ac10_list {
-    void* items;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int reqCount;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14082ac10_list) == 0x18, "Struct_14082ac10_list layout");
 }
 
 extern "C" bool CombatInventory_IsItemEquipped(CombatInventory* combatGroup /* src: GUESS (low) */, CombatInventoryItem* handle /* src: GUESS (low) */);  // 140824770
@@ -80,15 +63,15 @@ struct Entry {
 };
 }
 
-extern "C" void sub_14082ac10(Struct_14082ac10_list* list /* src: GUESS (medium) */, Struct_14082ac10_container* container /* src: GUESS (medium) */, Struct_14082ac10_ctxPtr* ctxPtr /* src: GUESS (medium) */) {
-    unsigned int reqCount = list->reqCount;  // src: GUESS (medium)
+extern "C" void sub_14082ac10(clib::BSTArray<void>* list /* src: GUESS (medium) */, Struct_14082ac10_container* container /* src: GUESS (medium) */, msvc::String* ctxPtr /* src: GUESS (medium) */) {
+    unsigned int reqCount = list->size;  // src: GUESS (medium)
     if (!reqCount)
         return;
 
     unsigned int* countPtr = (unsigned int*)&container->entryCount;
     if (container->entries != nullptr) {
         *countPtr = 0;
-        reqCount = list->reqCount;
+        reqCount = list->size;
     }
 
     void* functor[2];
@@ -99,14 +82,14 @@ extern "C" void sub_14082ac10(Struct_14082ac10_list* list /* src: GUESS (medium)
     }
 
     unsigned int idx = 0;  // src: GUESS (medium)
-    if (list->reqCount == 0)
+    if (list->size == 0)
         return;
 
     float step = kFloat_0p0001;
     do {
-        void** srcData = (void**)list->items;
+        void** srcData = (void**)list->data;
         CombatInventoryItem* item = (CombatInventoryItem*)(srcData[idx]);
-        CombatInventory* ctx = (CombatInventory*)ctxPtr->context;
+        CombatInventory* ctx = (CombatInventory*)ctxPtr->heapChars;
         if (item->itemScore > 0.0f && CombatInventory_CheckMinimumRange(ctx, item)) {
             float score = item->itemScore;
             float bonus;
@@ -161,5 +144,5 @@ extern "C" void sub_14082ac10(Struct_14082ac10_list* list /* src: GUESS (medium)
             }
         }
         ++idx;
-    } while (idx < list->reqCount);
+    } while (idx < list->size);
 }

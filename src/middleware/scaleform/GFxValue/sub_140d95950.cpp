@@ -5,6 +5,7 @@
 // sub_140d0b700 wrote to address 0 (desktop console typing crash, boot_i258). The sub_140d92710 out-records are
 // {ptr, index} (16 bytes), not 8.
 #include "types/GFxTextDocView.h"
+#include "types/GFxTextEditorKit.h"
 #include "types/GFxMovieRoot__ActionEntry.h"
 #include "types/GFxEditTextCharacter.h"
 #include <windows.h>
@@ -17,15 +18,6 @@ struct Struct_140d95950_rbp {
     unsigned char actionQueue[0x8];  // 2510  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d95950_rbp) == 0x2518, "Struct_140d95950_rbp layout");
-}
-
-namespace {
-// Struct_140d95950_rcx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d95950_rcx {
-    unsigned char _pad_0[0x88];
-    unsigned short flags;  // 88  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d95950_rcx) == 0x8A, "Struct_140d95950_rcx layout");
 }
 
 namespace {
@@ -84,9 +76,9 @@ extern "C" char sub_140d95950(GFxEditTextCharacter* textField /* src: GUESS (low
     Struct_140d95950_rbp* rbp = (Struct_140d95950_rbp*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)textField->__vftable)->GetMovieRoot)(textField);
     if (!rbp) return 1;
     GFxTextDocView* r9 = (GFxTextDocView*)textField->textDocView;
-    Struct_140d95950_rcx* rcx = (Struct_140d95950_rcx*)r9->pEditorKit;
+    GFxTextEditorKit* rcx = r9->pEditorKit;
     if (!rcx) return 1;
-    if (((*(char*)&rcx->flags & 1) != 0) && ((rcx->flags >> 1) & 1) == 0) return 1;
+    if (((*(char*)&rcx->Flags & 1) != 0) && ((rcx->Flags >> 1) & 1) == 0) return 1;
     if (textField->focusedController != expectedSerial) return 1;
     {
         Pos startPos;

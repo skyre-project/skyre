@@ -2,28 +2,10 @@
 // Layout: types/BSResponse.h
 #include "polymorphic_object.h"
 #include "types/BSResponse.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1407c8250_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407c8250_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1407c8250_refObj) == 0x10, "Struct_1407c8250_refObj layout");
-}
-
-namespace {
-// Struct_1407c8040_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407c8040_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1407c8040_refObj) == 0x10, "Struct_1407c8040_refObj layout");
-}
 extern "C" char DAT_141937b18[];
 extern "C" char DAT_141937b08[];
 extern "C" long long BSResource_ClearEntryArray_c8140(void*);  // 1407c8140
@@ -33,7 +15,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 void** BSResponse::Destruct() {
     SKD_FN(1407c8040);
     ((void**)this)[0] = BSResponse_BSFixedStringCI_Actor_BSFixedStringCI_DoNothingUnhandledPolicy_vftable;
-    Struct_1407c8040_refObj* refObj = (Struct_1407c8040_refObj*)((void**)this)[8];  // src: GUESS (medium) refcounted object at +0x40
+    CountedObject* refObj = (CountedObject*)((void**)this)[8];  // src: GUESS (medium) refcounted object at +0x40
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     BSResource_ClearEntryArray_c8140((void**)this + 3);
@@ -48,7 +30,7 @@ BSResponse* BSResponse::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium
     BSResponse* self = this;  // src: GUESS (high)
     (*(void **)self) = BSResponse_BSFixedStringCI_Actor_BSFixedStringCI_DoNothingUnhandledPolicy_vftable;
     // refcounted object at +0x40; drop our reference, destroy it when the count hits zero
-    Struct_1407c8250_refObj* refObj = (Struct_1407c8250_refObj*)this->backupResponse;  // src: GUESS (medium)
+    CountedObject* refObj = (CountedObject*)this->backupResponse;  // src: GUESS (medium)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     BSResource_ClearEntryArray_c8140(&self->entryArray);

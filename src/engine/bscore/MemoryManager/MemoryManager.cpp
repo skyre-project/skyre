@@ -2,6 +2,7 @@
 // Layout: types/MemoryManager.h
 #include "mem_context.h"
 #include "types/BSSmallBlockAllocator.h"
+#include "tls_block.h"
 #include "try_catch_rethrow_wrapper.h"
 #include "types/ScrapHeap.h"
 #include "types/MemoryManager.h"
@@ -53,17 +54,6 @@ struct Opaque_14063b3d0_block16;
 // Opaque_14063b3d0_block8: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14063b3d0_block8;
 
-namespace {
-// Struct_140cdd7e0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cdd7e0_tls {
-    unsigned char _pad_0[0x6C0];
-    void* threadScrapHeap;  // 6C0  // src: FO4_PDB (pthreadScrapHeap)
-    unsigned char _pad_6C8[0xA0];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-    unsigned char _pad_76C[0x4];
-};
-static_assert(sizeof(Struct_140cdd7e0_tls) == 0x770, "Struct_140cdd7e0_tls layout");
-}
 extern "C" void* DAT_143281448;
 extern "C" void NiMemManager_SDMInit();  // 140eae4f0
 extern "C" {
@@ -158,16 +148,6 @@ extern "C" unsigned char CompactingStore_Store_Allocate(char* self, int z1, int 
 extern "C" unsigned int MemoryManager_ProcessMemoryProblem(MemoryManager* a, IMemoryHeap* b, unsigned int c, void* d);  // 140cdde40
 extern "C" void CompactingStore_Store_FlushBatchDeallocates(void* self);  // 140ce5450
 extern "C" void CompactingStore_Store_RequestCompactForSize(CompactingStore__Store* self, unsigned long long p);  // 140ce5840
-namespace {
-// Struct_140cdd4f0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cdd4f0_tlsBlock {
-    unsigned char _pad_0[0x6B4];
-    int inPMPCount;                         // 6B4  // src: FO4_PDB (uiinPMPCount)
-    unsigned int passNumber;                // 6B8  // src: FO4_PDB (uipassNumber)
-    unsigned char _pad_6BC[0x4];
-};
-static_assert(sizeof(Struct_140cdd4f0_tlsBlock) == 0x6C0, "Struct_140cdd4f0_tlsBlock layout");
-}
 // Opaque_140ce5570_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ce5570_a3;
 // Opaque_140ce5570_a2: an object the code only passes on; src: SHAPE (class not known)
@@ -248,7 +228,7 @@ void MemoryManager::RegisterMemoryManager() {
 // restore the tag and return the heap.
 ScrapHeap* MemoryManager::GetThreadScrapHeap(const char* name) {
     SKD_FN(140cdd7e0);
-    Struct_140cdd7e0_tls* tls = (Struct_140cdd7e0_tls*)*(char**)(__readgsqword(0x58) + 8ull * _tls_index);  // src: GUESS (medium)
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + 8ull * _tls_index);  // src: GUESS (medium)
     ScrapHeap* heap = (ScrapHeap*)tls->threadScrapHeap;  // src: GUESS (medium)
     if (!heap) {
         unsigned savedTag = tls->memContext;  // src: GUESS (medium)
@@ -519,7 +499,7 @@ __int64 MemoryManager::AllocateCompactablePinned(__int64 a2 /* src: GUESS (low) 
     if (result)
         return result;
     unsigned int tlsIndex = (*(unsigned int*)&g_tls_index);  // src: GUESS (medium)
-    Struct_140cdd4f0_tlsBlock* tlsBlock = (Struct_140cdd4f0_tlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
     do {
         IMemoryStoreBase* owner = (IMemoryStoreBase*)this->heapsByContext[2];  // src: GUESS (low)
         int token = 0;  // src: GUESS (low)

@@ -4,6 +4,8 @@
 #include <cstddef>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/std__Ref_count_base.h"
+#include "polymorphic_object.h"
 
 namespace {
 // OwnedCallback: a pointer with the function that frees it (bnet owned pointer); src: SHAPE (ptr at 00, deleter at 08)
@@ -14,12 +16,7 @@ struct Struct_1413124e0_owned {
 static_assert(sizeof(Struct_1413124e0_owned) == 0x10, "Struct_1413124e0_owned layout");
 
 // the callback object the caller hands in; slot 3 moves its payload into an owned pointer; src: SHAPE
-struct Struct_1413124e0_callback;
-typedef Struct_1413124e0_owned* (*Struct_1413124e0_takeFn)(Struct_1413124e0_callback*, Struct_1413124e0_owned*);
-struct Struct_1413124e0_callback {
-    void** vtbl;  // 00
-};
-static_assert(sizeof(Struct_1413124e0_callback) == 0x8, "Struct_1413124e0_callback layout");
+typedef Struct_1413124e0_owned* (*Struct_1413124e0_takeFn)(PolymorphicObject*, Struct_1413124e0_owned*);
 
 // the callback payload; this function only stores the client into it; src: SHAPE (unk<offset>)
 struct Struct_1413124e0_payload {
@@ -29,17 +26,11 @@ struct Struct_1413124e0_payload {
 static_assert(offsetof(Struct_1413124e0_payload, userID) == 0x4C0, "Struct_1413124e0_payload layout");
 
 // msvc std::_Ref_count_base; src: SHAPE (vtable, uses at 08, weaks at 0C)
-struct Struct_1413124e0_refCount {
-    void** vtbl;                        // 00  slot 0 destroy object, slot 1 delete self
-    volatile long uses;                 // 08
-    volatile long weaks;                // 0C
-};
-static_assert(sizeof(Struct_1413124e0_refCount) == 0x10, "Struct_1413124e0_refCount layout");
 
 // msvc std::shared_ptr; src: SHAPE
 struct Struct_1413124e0_shared {
     void* ptr;                          // 00
-    Struct_1413124e0_refCount* rep;     // 08
+    std__Ref_count_base* rep;     // 08
 };
 static_assert(sizeof(Struct_1413124e0_shared) == 0x10, "Struct_1413124e0_shared layout");
 
@@ -68,25 +59,25 @@ extern "C" void* DAT_143358030;  // the "no session" pointer value
 extern "C" void* (*DAT_143356368)(unsigned long long size);  // allocator
 
 namespace {
-__forceinline void ReleaseShared(Struct_1413124e0_refCount* rep) {
+__forceinline void ReleaseShared(std__Ref_count_base* rep) {
     if (!rep)
         return;
-    if (_InterlockedExchangeAdd(&rep->uses, -1) == 1) {
-        ((void (*)(Struct_1413124e0_refCount*))rep->vtbl[0])(rep);
-        if (_InterlockedExchangeAdd(&rep->weaks, -1) == 1)
-            ((void (*)(Struct_1413124e0_refCount*))rep->vtbl[1])(rep);
+    if (_InterlockedExchangeAdd((long*)&rep->useCount, -1) == 1) {
+        ((void (*)(std__Ref_count_base*))((void **)rep->vtbl)[0])(rep);
+        if (_InterlockedExchangeAdd((long*)&rep->weakCount, -1) == 1)
+            ((void (*)(std__Ref_count_base*))((void **)rep->vtbl)[1])(rep);
     }
 }
 
-__forceinline Struct_1413124e0_owned* TakeCallback(Struct_1413124e0_callback* callback, Struct_1413124e0_owned* out) {
-    return ((Struct_1413124e0_takeFn)callback->vtbl[3])(callback, out);
+__forceinline Struct_1413124e0_owned* TakeCallback(PolymorphicObject* callback, Struct_1413124e0_owned* out) {
+    return ((Struct_1413124e0_takeFn)(*(void ***)callback)[3])(callback, out);
 }
 }
 
 extern "C" void* sub_1413124e0(Opaque_1413124e0_operation* out /* src: GUESS (high) */,
                                unsigned long long client /* src: GUESS (medium) */,
                                Opaque_1413124e0_request* request /* src: GUESS (medium) */,
-                               Struct_1413124e0_callback* callback /* src: GUESS (high) */) {
+                               PolymorphicObject* callback /* src: GUESS (high) */) {
     if (!bnet_Library_IsRunning()) {
         Struct_1413124e0_owned owned;
         Struct_1413124e0_owned* taken = TakeCallback(callback, &owned);
@@ -114,7 +105,7 @@ extern "C" void* sub_1413124e0(Opaque_1413124e0_operation* out /* src: GUESS (hi
     void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
     Struct_1413124e0_shared sessionCopy = {};
     if (session.rep)
-        _InterlockedIncrement(&session.rep->uses);
+        _InterlockedIncrement((long*)&session.rep->useCount);
     sessionCopy = session;
 
     Struct_1413124e0_owned job;

@@ -1,17 +1,9 @@
 // name: BSScrapArray::Insert  // src: GUESS (confidence: medium) (reserves a slot via ReserveSlot, stores the pointer, then AddRefs the object)
 // Scrap-array slot insert: alloc slot via sub_140ce0a20, store *src there, AddRef the object.
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1404df180_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404df180_obj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404df180_obj) == 0x10, "Struct_1404df180_obj layout");
-}
 
 namespace {
 // Struct_1404df180_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -44,7 +36,7 @@ extern "C" unsigned sub_1404df180(clib::BSScrapArray<void>* self /* src: GUESS (
         ((void**)self->data)[(size_t)slot] = src->element;
         Opaque_1404df180_obj* obj = (Opaque_1404df180_obj*)src->element;  // src: GUESS (medium)
         if (obj)
-            _InterlockedIncrement((volatile long*)((Struct_1404df180_obj*)obj)->refCount);
+            _InterlockedIncrement((volatile long*)&((CountedObject*)obj)->refCount);
     }
     return slot;  // src: GUESS (low)
 }

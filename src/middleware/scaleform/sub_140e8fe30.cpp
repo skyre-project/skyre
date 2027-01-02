@@ -6,6 +6,7 @@
 // consecutive pair of different keys is bound with sub_140e92900 and linked with sub_140e91320 (bit 30 tags the
 // first link of a pair). Clears a3+0x14 and returns a3.
 #include "types/GTessellator__ScanChainType.h"
+#include "types/GTessellator__MonotoneType.h"
 #include "types/GTessellator.h"
 #include "types/Struct_140e900e0.h"
 
@@ -41,15 +42,6 @@ struct Struct_140e8fe30_unk220_el {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140e8fe30_unk220_el) == 0x18, "Struct_140e8fe30_unk220_el layout");
-}
-
-namespace {
-// Struct_140e8fe30_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e8fe30_unk08 {
-    unsigned char _pad_0[0x14];
-    unsigned int style;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e8fe30_unk08) == 0x18, "Struct_140e8fe30_unk08 layout");
 }
 
 namespace {
@@ -91,7 +83,7 @@ extern "C" unsigned int* sub_140e8fe30(GTessellator* self, GTessellator__ScanCha
     unsigned int endVertex = upperBase[3];
     unsigned int chainIndex = upperBase[4];
     unsigned int unk10 = ((Struct_140e8fe30_unk220_el*)self->ChainsAbove)[chainIndex].vertex;
-    unsigned int unk14 = ((Struct_140e8fe30_unk08*)(void*)chain->monotone)->style;
+    unsigned int unk14 = chain->monotone->style;
     char* newMonotone = GTessellator_startMonotone_92f80((char*)self, 0);
     Struct_140e900e0* headMonotone = (Struct_140e900e0*)(void*)chain->monotone;
     *(B32*)newMonotone = *(B32*)headMonotone;

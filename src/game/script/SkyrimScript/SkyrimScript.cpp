@@ -254,14 +254,6 @@ struct StoryArgsMid {
 static_assert(sizeof(StoryArgsMid) == 0x38, "retail size");
 
 }
-namespace {
-// Struct_1409d1a40_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409d1a40_target {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType[0x6];           // 1A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409d1a40_target) == 0x20, "Struct_1409d1a40_target layout");
-}
 extern "C" void* DAT_1431df300;
 struct TESForm;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
@@ -1669,7 +1661,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
 // static
 char SkyrimScript::CheckRegisterLOSValid(TESForm* sourceActor /* src: GUESS (high) */, void* target__p, BSScript__Internal__VirtualMachine* errorSink /* src: GUESS (high) */, unsigned stackId /* src: GUESS (high) */) {
     SKD_FN(1409d1a40);
-    Struct_1409d1a40_target* target /* src: GUESS (high) */ = (Struct_1409d1a40_target*)target__p;
+    TESForm* target /* src: GUESS (high) */ = (TESForm*)target__p;
   if (sourceActor) {
     if (!target) {
       errorSink->PostErrorToLogger_2("Cannot register for LOS for a None target", stackId, 2);

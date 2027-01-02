@@ -1,5 +1,6 @@
 // name: BSScript::Internal::`anonymous namespace'::WriteArraysFunctor::operator()  // src: LE_MAP (??RWriteArraysFunctor@?A0x961a2929@Internal@BSScript@@QAE?AW4ForEachResult@BSContainer@@ABV?$BSTSmartPointer@VArray@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, LE matcher string_inl candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 #include "types/BSScript__IVMSaveLoadInterface.h"
+#include "types/_nested.h"
 #include "types/SaveStorageWrapper.h"
 #include "types/BSMemStorage.h"
 #include <intrin.h>
@@ -22,17 +23,6 @@ static_assert(sizeof(Struct_1414c33e0_tlsSlot) == 0x8, "Struct_1414c33e0_tlsSlot
 }
 
 namespace {
-// Struct_1414c33e0_saveArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414c33e0_saveArray {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1414c33e0_saveArray) == 0x18, "Struct_1414c33e0_saveArray layout");
-}
-
-namespace {
 // Struct_1414c33e0_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c33e0_stream {
     void* storage;                        // 00  src: GUESS (medium)
@@ -52,10 +42,10 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" bool ReturnTrue_9c120(void*, void*);  // 14149c120
 
-extern "C" bool sub_1414c33e0(Struct_1414c33e0_saveArray* saveArray /* src: GUESS (medium) */, Struct_1414c33e0_stream* akArray /* name src: FO4_PDB */) {
-    unsigned int count = saveArray->count;  // src: GUESS (medium)
+extern "C" bool sub_1414c33e0(clib::BSTArray<void>* saveArray /* src: GUESS (medium) */, Struct_1414c33e0_stream* akArray /* name src: FO4_PDB */) {
+    unsigned int count = saveArray->size;  // src: GUESS (medium)
     if (count == 0) return true;
-    char** elem = (char**)saveArray->entries;  // src: GUESS (medium)
+    char** elem = (char**)saveArray->data;  // src: GUESS (medium)
     char** elemEnd = elem + count;  // src: GUESS (medium)
     if (elem == elemEnd) return true;
     Struct_1414c33e0_tlsSlot* tlsSlot = (Struct_1414c33e0_tlsSlot*)(__readgsqword(0x58) + 8 * _tls_index);  // src: GUESS (medium)

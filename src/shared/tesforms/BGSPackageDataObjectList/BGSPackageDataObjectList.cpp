@@ -4,6 +4,7 @@
 #include "polymorphic_object.h"
 #include "ref_release.h"
 #include "types/NiRefObject.h"
+#include "types/BGSNamedPackageData.h"
 #include "types/IPackageData.h"
 #include "types/BGSAIWorldLocationRefRadius.h"
 #include "types/MemoryManager.h"
@@ -45,15 +46,6 @@ struct Struct_140451b00_entries_el {
 static_assert(sizeof(Struct_140451b00_entries_el) == 0x30, "Struct_140451b00_entries_el layout");
 }
 
-namespace {
-// Struct_140451b00_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140451b00_entries {
-    unsigned char _pad_0[0x8];
-    unsigned char packageData[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140451b00_entries) == 0x10, "Struct_140451b00_entries layout");
-}
-
 // Opaque_140451950_dst: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140451950_dst;
 
@@ -63,14 +55,6 @@ struct Opaque_140451b00_context;
 // Opaque_140451cf0_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140451cf0_context;
 
-namespace {
-// Struct_140451710_matchA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140451710_matchA {
-    unsigned char _pad_0[0x10];
-    unsigned long long nameAndFlags;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140451710_matchA) == 0x18, "Struct_140451710_matchA layout");
-}
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" void BSTArray_CopyTo_52b80(void*, void*);  // 140452b80
 extern "C" char DAT_1420ee670[];
@@ -186,7 +170,7 @@ bool BGSPackageDataObjectList::Compare(void* apCompare /* name src: FO4_PDB */) 
     bool ret = true;  // src: GUESS (medium)
     char flag;  // src: GUESS (low)
     // RTTI-cast other to the first package-data type (DAT_1420ee670 is the type info)
-    Struct_140451710_matchA* matchA = (Struct_140451710_matchA*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IAITarget, 0);  // src: GUESS (medium)
+    BGSNamedPackageData_TwoBases* matchA = (BGSNamedPackageData_TwoBases*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IAITarget, 0);  // src: GUESS (medium)
     if (matchA) {
         if ((((int64_t)self->dataName.data ^ matchA->nameAndFlags) & 0xFFFFFFFFFFFFFFFCull) == 0) {
             // second RTTI check against the other package-data type
@@ -291,13 +275,13 @@ char BGSPackageDataObjectList::Validate(Opaque_140451b00_context* arContext /* n
     unsigned int count = self->unk30;  // src: GUESS (high)
     if (!count)
         return 0;
-    Struct_140451b00_entries* entries = (Struct_140451b00_entries*)self->array;  // src: GUESS (high)
+    ObjectListItem* entries = self->array;  // src: GUESS (high)
     char* entriesEnd = (char*)((Struct_140451b00_entries_el*)entries)[(unsigned long long)count].unk00;  // src: GUESS (high)
     if ((char*)entries == entriesEnd)
         return 0;
     typedef char (*fn_t)(void*, void*);
     // Sub-object lives at +8 of each 0x30-byte entry; stop as soon as one vfunc reports success.
-    for (char* entry = (char*)&entries->packageData;; entry += 0x30) {  // src: GUESS (medium)
+    for (char* entry = (char*)&static_cast<IPackageData&>(*entries);; entry += 0x30) {  // src: GUESS (medium)
         char result = ((char (*)(void*, void*))(*(const IPackageData_vtbl**)entry)->Validate)(entry, arContext);  // src: GUESS (medium)
         if (result)
             return 1;
@@ -524,7 +508,7 @@ uint32_t BGSPackageDataObjectList::IsValidTarget_140451e10() {
     SKD_FN(140451e10);
     if ((this->unk30) == 0)
         return 0xFFFFFFFFu;
-    return ((ObjectListItem*)(*(const char**)&this->array))->acquireType;
+    return this->array->acquireType;
 }
 
 // sub_140451f10  name: BGSPackageDataObjectList::GetHasFurtherTargets  // src: LE_MAP (by vtable slot, confidence: high: slot 0x8 of IAITarget; 3 of 3 other sourced functions in this slot have the name)

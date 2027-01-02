@@ -11,15 +11,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_141090bf0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141090bf0_base {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-};
-static_assert(sizeof(Struct_141090bf0_base) == 0x76C, "Struct_141090bf0_base layout");
-}
-
-namespace {
 // Struct_141090bf0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141090bf0_unk00 {
     unsigned char _pad_0[0x138];
@@ -67,7 +58,7 @@ void* bhkUnaryAction::ProcessEntity(char* target /* src: GUESS (medium) */) {
     SKD_FN(141090bf0);
     char logBuf[512];  // src: GUESS (medium) log message buffer
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) thread-local storage block
-    Struct_141090bf0_base* base = (Struct_141090bf0_base*)tls[(unsigned)g_tls_index];  // src: GUESS (medium) per-thread data base
+    ModuleTlsBlock* base = tls[(unsigned)g_tls_index];  // src: GUESS (medium) per-thread data base
     void* r = base;  // src: GUESS (low) return value, seeded from TLS base
     unsigned* slot = &base->memContext;  // src: GUESS (medium) thread-state slot holding a tag
     unsigned saved = *slot;  // src: GUESS (medium) previous tag value, restored on exit

@@ -1,6 +1,8 @@
 // BSSkyShaderTechniques: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSSkyShaderTechniques.h
 #include "types/BSSkyShaderTechniques.h"
+#include "types/NiAVObject.h"
+#include "engine_views.h"
 #include "types/NiNode.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_14055a900.h"
@@ -15,36 +17,12 @@
 #include <new>
 #include "global_names.h"  // global names
 namespace {
-// Struct_14055abc0_srcGeom: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14055abc0_srcGeom {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14055abc0_srcGeom) == 0xC, "Struct_14055abc0_srcGeom layout");
-}
-namespace {
-// Struct_14055abc0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14055abc0_p {
-    unsigned char _pad_0[0x118];
-    void* childArray;  // 118  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14055abc0_p) == 0x120, "Struct_14055abc0_p layout");
-}
-namespace {
 // Struct_14055abc0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14055abc0_p_2 {
     unsigned char _pad_0[0x11C];
     unsigned int unk11C;  // 11C
 };
 static_assert(sizeof(Struct_14055abc0_p_2) == 0x120, "Struct_14055abc0_p_2 layout");
-}
-namespace {
-// Struct_14055abc0_root2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14055abc0_root2 {
-    unsigned char _pad_0[0xF4];
-    unsigned int nodeFlags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14055abc0_root2) == 0xF8, "Struct_14055abc0_root2 layout");
 }
 namespace {
 // Struct_14055abc0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -169,8 +147,8 @@ void BSSkyShaderTechniques::GetString(Struct_14055a900* auiIndex /* name src: FO
     NiPtr<char> spGeomSrc;  // src: GUESS (medium)
 
     if (BSModelDB_Demand_c92c0(sCloudInstanceMesh_Clouds, (void**)&spStream.p, &params) == 0) {
-        void* resInner = *(void**)((Struct_14055abc0_p*)spStream.p)->childArray;  // src: GUESS (low)
-        Struct_14055abc0_srcGeom* srcGeom = (Struct_14055abc0_srcGeom*)(*(char* (**)(void*))(*(char**)resInner + 0x48))(resInner);  // src: GUESS (medium)
+        void* resInner = *(void**)((NiNode*)spStream.p)->children.data;  // src: GUESS (low)
+        CountedObject* srcGeom = (CountedObject*)(*(char* (**)(void*))(*(char**)resInner + 0x48))(resInner);  // src: GUESS (medium)
         if (srcGeom) {
             _InterlockedIncrement((volatile long*)&srcGeom->refCount);
             spGeomSrc.p = (char*)srcGeom;
@@ -231,8 +209,8 @@ void BSSkyShaderTechniques::GetString(Struct_14055a900* auiIndex /* name src: FO
         root1->AttachChild(cloudsNode, true);
 
         void* mgr2 = *(void**)((char*)g_pMainShadowSceneNode->children.data + 0x10);  // src: GUESS (low)
-        Struct_14055abc0_root2* root2 = (Struct_14055abc0_root2*)(*(char* (**)(void*))(*(char**)mgr2 + 0x18))(mgr2);  // src: GUESS (low)
-        root2->nodeFlags &= ~1u;
+        NiAVObject* root2 = (NiAVObject*)(*(char* (**)(void*))(*(char**)mgr2 + 0x18))(mgr2);  // src: GUESS (low)
+        root2->flags &= ~1u;
     }
 
     g_BSSkyShaderTechniques_GetString_float = fCloudNearFadeDistance_Clouds;

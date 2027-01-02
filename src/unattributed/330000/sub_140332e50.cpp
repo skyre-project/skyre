@@ -7,14 +7,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140332e50_threadData: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140332e50_threadData {
-    unsigned char _pad_0[0x600];
-    char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
-};
-static_assert(sizeof(Struct_140332e50_threadData) == 0x601, "Struct_140332e50_threadData layout");
-}
 struct PlayerCharacter;
 
 // Opaque_140332e50_arg1: an object the code only passes on; src: SHAPE (class not known)
@@ -33,7 +25,7 @@ extern "C" char sub_140332e50(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     *stateOut = 0.0;
     double state = ((bool (*)(void*))sub_14075dc70)(g_pPlayer) ? 1.0 : 0.0;  // src: GUESS (medium)
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    Struct_140332e50_threadData* threadData = (Struct_140332e50_threadData*)tlsSlots[g_tls_index];  // src: GUESS (medium)
+    ModuleTlsBlock* threadData = tlsSlots[g_tls_index];  // src: GUESS (medium)
     *stateOut = state;
     // Per-thread flag at +0x600 gates the logging; no flag means nothing to report.
     if (!threadData->systemOutput)

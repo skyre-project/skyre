@@ -2,16 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412be2b0: guarded call chain via vfunc, shared-ptr release, and tail vcall on a2+0x38.
 #include <windows.h>
+#include "types/std__function.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1412be2b0_self2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412be2b0_self2 {
-    unsigned char _pad_0[0x38];
-    char* function;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1412be2b0_self2) == 0x40, "Struct_1412be2b0_self2 layout");
-}
 
 namespace {
 // Struct_1412be2b0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -46,7 +38,7 @@ struct SharedRel {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long sub_1412be2b0(void* object /* src: GUESS (low) */, Struct_1412be2b0_self2* self2) {
+extern "C" unsigned long long sub_1412be2b0(void* object /* src: GUESS (low) */, std__function* self2) {
     unsigned long long unk58 = 0xFFFFFFFFFFFFFFFFULL;
     char* obj = *(char**)object;
     if (obj && obj[0xA]) {
@@ -56,7 +48,7 @@ extern "C" unsigned long long sub_1412be2b0(void* object /* src: GUESS (low) */,
         typedef volatile unsigned long long v12_ff_t;
         v12_ff_t& copy = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
         copy = 0;
-        char* unk38 = self2->function;
+        char* unk38 = (char *)self2->impl;
         if (unk38)
             copy = ((unsigned long long (*)(void*, void*))(*(void***)unk38)[0])(unk38, buffer);
         struct {
@@ -67,10 +59,10 @@ extern "C" unsigned long long sub_1412be2b0(void* object /* src: GUESS (low) */,
         unk58 = queryResult.object->requestID;
         SharedRel g = {queryResult.block};
     }
-    char* function = self2->function;
+    char* function = (char *)self2->impl;
     if (function) {
         ((void (*)(void*, bool))(*(void***)function)[4])(function, function != (char*)self2);
-        self2->function = 0;
+        self2->impl = 0;
     }
     return unk58;
 }

@@ -2,9 +2,8 @@
 // sub_1409a7f44: adjustor thunk (-0x28) to sub_1409a7f90
 #include "types/Journal_SystemTab.h"
 struct Journal_SystemTab;
-struct Opaque_1409a7f44_a1;
 extern "C" Journal_SystemTab* Journal_SystemTab_dtor_a7f90(Journal_SystemTab* self, char flags);  // 1409a7f90
 
-extern "C" Journal_SystemTab* sub_1409a7f44(Opaque_1409a7f44_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+extern "C" Journal_SystemTab* sub_1409a7f44(Journal_SystemTab* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return Journal_SystemTab_dtor_a7f90((Journal_SystemTab*)((char*)subobject - 0x28), deleteFlags);
 }

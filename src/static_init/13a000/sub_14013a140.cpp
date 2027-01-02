@@ -3,27 +3,18 @@
 // (strlen loop); builds a 256-entry membership table of its bytes (memset sub_1415a97f8) and returns the
 // index (from the string start) of the first byte at/after `pos` that is in the set, or (size_t)-1.
 // String layout: SSO buffer/pointer at +0 (inline when capacity +0x18 < 16), size +0x10.
+#include "msvc_std.h"
 
-namespace {
-// Struct_14013a140_str: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14013a140_str {
-    char* chars;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned long long size;           // 10  src: GUESS (low)
-    unsigned long long capacity;           // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14013a140_str) == 0x20, "Struct_14013a140_str layout");
-}
 typedef unsigned long long u64;
 extern "C" void* crt_memset(void*, int, u64);  // 1415a97f8: memset
 
-extern "C" long long sub_14013a140(Struct_14013a140_str* str, const unsigned char* set, u64 pos) {
+extern "C" long long sub_14013a140(msvc::String* str, const unsigned char* set, u64 pos) {
   long long n = -1;
   do {
     ++n;
   } while (set[n] != 0);
   const char* data = (char*)str;
-  if ((u64)str->capacity >= 0x10) data = (const char*)str->chars;
+  if ((u64)str->capacity >= 0x10) data = (const char*)str->heapChars;
   u64 size = (u64)str->size;
   if (n != 0 && pos < size) {
     char table[256];

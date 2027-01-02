@@ -2,15 +2,7 @@
 // sub_1412e12c0: string-keyed resolve into out-slot a1 via vtable getter on a3; returns a1.
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412e12c0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412e12c0_o {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412e12c0_o) == 0x1A78, "Struct_1412e12c0_o layout");
-}
+#include "types/bnet__GlobalContext.h"
 
 extern "C" unsigned char bnet_Library_IsRunning(void* self);  // 1412fce70
 extern "C" void bnet_MakeOperation_AndQueueCallback_da4a0(void* self, unsigned long long key, void* arg);  // 1412da4a0
@@ -51,8 +43,8 @@ extern "C" void* sub_1412e12c0(char* self /* src: GUESS (medium) */, void** quer
         p.f = (void (*)(long long))bnet_DeleteObject_d7100;
         volatile long long z1 = 0;
         volatile long long z2 = 0;
-        Struct_1412e12c0_o* o = (Struct_1412e12c0_o*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(o->network, self, &p);
+        bnet__GlobalContext* o = (bnet__GlobalContext*)bnet_GetGlobalContext();
+        bnet_Network_StartRequest((char *)o->network, self, &p);
         if (p.f)
             p.f(p.v);
         p.v = 0;

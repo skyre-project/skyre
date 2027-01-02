@@ -1,6 +1,8 @@
 // name: BSTHashMap::Resize  // src: GUESS (confidence: medium) (rehashes 0x28-byte entries into power-of-two table; newCount==0 clears and frees, refcounted keys, d)
 // sub_140d84030: hash-table resize (a3!=0) or clear+free (a3==0) of 0x28-byte entries
 #include "types/Struct_140d7a9d0.h"
+#include "types/GHashSetBase__TableType.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/GMemoryHeap.h"
@@ -21,37 +23,12 @@ struct Struct_140d84030_entries {
 }
 
 namespace {
-// Struct_140d84030_ctrl_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140d84030_ctrl_b {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140d84030_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d84030_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140d84030_ctrl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d84030_ctrl {
     unsigned char _pad_0[0xC];
     unsigned char chars[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d84030_ctrl) == 0x10, "Struct_140d84030_ctrl layout");
-}
-
-namespace {
-// Struct_140d84030_retval: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d84030_retval {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d84030_retval) == 0x10, "Struct_140d84030_retval layout");
 }
 
 namespace {
@@ -89,10 +66,10 @@ extern "C" long long sub_140d84030(Struct_140d84030_table* table /* src: GUESS (
                                    unsigned long long newCount /* src: GUESS (medium) */) {
     // a3 == 0: destroy every live entry, then free the table itself
     if (!newCount) {
-        Struct_140d84030_retval* retval = (Struct_140d84030_retval*)table->entries;  // src: GUESS (low)
+        GHashSetBase__TableType* retval = (GHashSetBase__TableType*)table->entries;  // src: GUESS (low)
         if (retval) {
             unsigned long long entryOff = 0;  // src: GUESS (high)
-            unsigned long long remaining = retval->sizeMask + 1;  // src: GUESS (medium)
+            unsigned long long remaining = retval->SizeMask + 1;  // src: GUESS (medium)
             do {
                 char* entries = (char*)table->entries;  // src: GUESS (medium)
                 if (((Struct_140d84030_entries*)((char*)entries + entryOff))->chainNext != -2) {
@@ -102,14 +79,14 @@ extern "C" long long sub_140d84030(Struct_140d84030_table* table /* src: GUESS (
                             GFxResource_Release_07fb0(owned);
                     }
                     unsigned long long ctrl = ((Struct_140d84030_entries*)((char*)entries + entryOff))->key & 0xFFFFFFFFFFFFFFFCULL;  // src: GUESS (medium)
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d84030_ctrl_b*)ctrl)->refCount[0], -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)ctrl)->refCount)[0], -1) == 1)
                         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)ctrl);
                     ((Struct_140d84030_entries*)((char*)entries + entryOff))->chainNext = -2;
                 }
                 entryOff += 0x28;
                 --remaining;
             } while (remaining);
-            retval = (Struct_140d84030_retval*)((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, table->entries);
+            retval = (GHashSetBase__TableType*)((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, table->entries);
             table->entries = 0;
         }
         return (long long)retval;  // src: GUESS (low)
@@ -142,7 +119,7 @@ extern "C" long long sub_140d84030(Struct_140d84030_table* table /* src: GUESS (
     // rehash live entries from the old table into the new one
     if (table->entries) {
         unsigned long long entryOff = 0;  // src: GUESS (high)
-        unsigned long long count = ((Struct_140d84030_unk00*)table->entries)->sizeMask + 1;  // src: GUESS (medium)
+        unsigned long long count = ((GHashSetBase__TableType*)table->entries)->SizeMask + 1;  // src: GUESS (medium)
         do {
             char* entries = (char*)table->entries;  // src: GUESS (medium)
             if (((Struct_140d84030_entries*)((char*)entries + entryOff))->chainNext != -2) {
@@ -156,7 +133,7 @@ extern "C" long long sub_140d84030(Struct_140d84030_table* table /* src: GUESS (
                     if (owned)
                         GFxResource_Release_07fb0(owned);
                 }
-                if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d84030_ctrl_b*)ctrl)->refCount[0], -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)ctrl)->refCount)[0], -1) == 1)
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, ctrl);
                 ((Struct_140d84030_entries*)((char*)entries + entryOff))->chainNext = -2;
             }

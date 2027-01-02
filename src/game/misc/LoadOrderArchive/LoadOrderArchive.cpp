@@ -11,15 +11,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1416170b0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1416170b0_unk00 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1416170b0_unk00) == 0x18, "Struct_1416170b0_unk00 layout");
-}
-
-namespace {
 // Struct_1416170b0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1416170b0_child {
     char* unk00;  // 00
@@ -308,7 +299,7 @@ unsigned __int64 LoadOrderArchive::Update() {
     (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
     UI_bottomBar* bar = this->bottomBar;  // src: GUESS (low)
     unsigned __int64 ret = (*(unsigned long long*)bar);  // src: GUESS (low)
-    unsigned __int64 (*tailFn)(void*) = *(unsigned __int64 (**)(void*))((Struct_1416170b0_unk00*)(*(unsigned long long*)bar))->unk10;  // src: GUESS (low)
+    unsigned __int64 (*tailFn)(void*) = *(unsigned __int64 (**)(void*))&((UI_bottomBar_vtbl*)(*(unsigned long long*)bar))->vf2;  // src: GUESS (low)
     if ((char*)(*(unsigned long long*)bar) != UI_bottomBar_vftable)
         return tailFn(bar);  // src: GUESS (low)
     if (!((char*)bar)[0x68]) {

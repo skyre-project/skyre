@@ -2,6 +2,8 @@
 // Layout: types/GiftMenu.h
 #include "mem_context.h"
 #include "types/GFxValue__ObjectInterface.h"
+#include "types/BSHandleRefObject.h"
+#include "engine_views.h"
 #include "types/BSUIMessageData.h"
 #include "mem_context.h"
 #include "types/GRefCountImplCore.h"
@@ -38,25 +40,6 @@
 #include "types/Struct_1409112b0.h"
 #include "types/ControlMap.h"
 #include "types/_nested.h"
-
-namespace {
-// Struct_14092ed20_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14092ed20_holder {
-    unsigned long long unk00;           // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14092ed20_holder) == 0x10, "Struct_14092ed20_holder layout");
-}
-
-namespace {
-// Struct_140930040_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140930040_refObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140930040_refObj) == 0x10, "Struct_140930040_refObj layout");
-}
 
 namespace {
 // Struct_14092ed20_eventTarget: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -195,23 +178,6 @@ struct ItemList;
 struct TESBoundObject;
 struct TESForm;
 struct TESObjectREFR;
-namespace {
-// Struct_14092fb30_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14092fb30_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14092fb30_unk20) == 0x10, "Struct_14092fb30_unk20 layout");
-}
-namespace {
-// Struct_14092fb30_pairRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14092fb30_pairRef {
-    unsigned char _pad_0[0x20];
-    Struct_14092fb30_unk20* unk20;      // 20
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14092fb30_pairRef) == 0x30, "Struct_14092fb30_pairRef layout");
-}
 extern "C" InventoryEntryData* ItemList_GetSelectedEntry(ItemList* p);  // 140905370
 extern "C" void* DisableHeavyItemsFunc_ctor(void* out, void* a, void* b);  // 14090f790
 extern "C" char DisableHeavyItemsFunc_IsItemTooHeavy(void* self, TESForm* a, int v, char f, void* p);  // 14090f7d0
@@ -462,7 +428,7 @@ __int64 GiftMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) messa
         if (g_GiftMenu_ptr) {
             (*(void(__fastcall**)(void*, uint32_t))(*(uint64_t*)g_GiftMenu_ptr + 8))(
                 g_GiftMenu_ptr, self_->totalValueTransferred);
-            Struct_14092ed20_holder* holder = (Struct_14092ed20_holder*)g_GiftMenu_ptr;  // src: GUESS (medium) refcounted holder
+            CountedObject* holder = (CountedObject*)g_GiftMenu_ptr;  // src: GUESS (medium) refcounted holder
             if (holder) {
                 g_GiftMenu_ptr = nullptr;
                 if (_InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) == 1)
@@ -634,7 +600,7 @@ long long GiftMenu::PostDisplay_14092f670() {
 // sub_140930040  name: GiftMenu::OpenMenu_Impl  // src: COMMONLIB (CommonLibSSE-po3)
 void GiftMenu::OpenMenu_Impl(TESObjectREFR* srcObj /* src: GUESS (low) */, void** refHandle /* src: GUESS (low) */, void* cbData /* src: GUESS (low) */, char flag /* src: GUESS (medium) */) {
     SKD_FN(140930040);
-    Struct_140930040_refObj* refObj = (Struct_140930040_refObj*)*refHandle;  // src: GUESS (medium)
+    CountedObject* refObj = (CountedObject*)*refHandle;  // src: GUESS (medium)
     if (g_GiftMenu_ptr) {
         // already initialised: drop the new ref via vtbl slot 1
         if (refObj)
@@ -701,7 +667,7 @@ void GiftMenu::ItemSelect(FxDelegateArgs* self /* src: GUESS (medium) */) {
     }
 
     TESObjectREFR* ctx = handle;  // src: GUESS (low) dispatch object
-    Struct_14092fb30_pairRef* pairRef = (Struct_14092fb30_pairRef*)handles[0];  // src: GUESS (low) second handle for release
+    TESObjectREFR* pairRef = (TESObjectREFR*)handles[0];  // src: GUESS (low) second handle for release
     handle->RemoveItem((unsigned int*)&resultBuf, target, flags, 4, (long long)candidate, (long long)(handles[0]), 0, 0);
     g_pPlayer->PlayPickUpSound(target, GiftMenu_hDestRef == (*(unsigned*)&hPlayer), 0);
     owner->totalValueTransferred += count * (int)flags;
@@ -715,9 +681,9 @@ void GiftMenu::ItemSelect(FxDelegateArgs* self /* src: GUESS (medium) */) {
     }
 
     if (pairRef) {
-        long old = _InterlockedExchangeAdd((volatile long*)&pairRef->refCount, -1);  // src: GUESS (low) previous refcount
+        long old = _InterlockedExchangeAdd((volatile long*)&pairRef->_refCount, -1);  // src: GUESS (low) previous refcount
         if (((old - 1) & 0x3ff) == 0)
-            ((NiRefObject*)&pairRef->unk20)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*pairRef))->DeleteThis();
         ctx = handle;
     }
     {

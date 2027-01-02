@@ -2,17 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c65cd0: builds a lookup frame, resolves a TLS-allocated object, and returns it (or 0).
 #include "types/hkMemoryRouter.h"
+#include "types/hkPackfileData.h"
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140c65cd0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c65cd0_v6 {
-    unsigned char _pad_0[0x8];
-    unsigned short allocSize;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c65cd0_v6) == 0xA, "Struct_140c65cd0_v6 layout");
-}
 struct RefObj;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern "C" unsigned int DAT_14325a844;
@@ -62,8 +55,8 @@ extern "C" long long sub_140c65cd0(Opaque_140c65cd0_a1* implPtr /* src: GUESS (m
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* o = Value->heap;
         unsigned int sz = 0x98;
-        Struct_140c65cd0_v6* packfileObj = (Struct_140c65cd0_v6*)o->blockAlloc(sz);
-        packfileObj->allocSize = 0x98;
+        hkPackfileData* packfileObj = (hkPackfileData*)o->blockAlloc(sz);
+        (*(unsigned short*)&packfileObj->unk08) = 0x98;
         long long packfileData = (long long)hkPackfileData_ctor((char*)packfileObj);
         long long savedPackfileData = packfileData;
         if (FR_Q(0x70) && FR_Q(0x70) != packfileData)

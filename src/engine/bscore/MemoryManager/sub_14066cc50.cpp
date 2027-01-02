@@ -1,5 +1,6 @@
 // name: BSScatterTable::Grow  // src: GUESS (confidence: medium) (doubles bucket count, reallocs and re-inserts entries, frees old array via MemoryManager)
 #include "hash_map.h"
+#include "types/BSTScatterTableEntry_32.h"
 
 namespace {
 // A number that is its own hash.

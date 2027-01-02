@@ -2,6 +2,7 @@
 // Layout: types/NiBlendFloatInterpolator.h
 #include "mem_context.h"
 #include "types/NiInterpolator.h"
+#include "types/NiBlendInterpolator__InterpArrayItem.h"
 #include "types/MemoryManager.h"
 #include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
@@ -14,14 +15,6 @@
 #include "types/NiFloatInterpolator.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140f68a10_keys: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140f68a10_keys {
-    unsigned char _pad_0[0xC];
-    float normalizedWeight;  // 0C  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140f68a10_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -160,7 +153,7 @@ char NiBlendFloatInterpolator::Update(float time /* src: GUESS (medium) */, NiOb
                             if (entryTime != kFloat_NegMax_copy2) {
                                 unsigned char ok = entryObj->Update5(entryTime, interpTarget, &entryValue);  // src: GUESS (medium) entry evaluation success
                                 keys = (char*)this->interpArray;
-                                weight = ((Struct_140f68a10_keys*)((char*)keys + offset))->normalizedWeight;
+                                weight = ((NiBlendInterpolator__InterpArrayItem*)((char*)keys + offset))->normalizedWeight;
                                 failed = !ok;
                             }
                         }

@@ -1,6 +1,7 @@
 // name: BSSystemMonitor::CollectSceneGeometryStats  // src: GUESS (confidence: medium) (recurses over node children, adds per-geometry vertex/triangle counters into a stats struct)
 // sub_1415958a0: recursive scene-graph geometry stats accumulator
 #include <stdint.h>
+#include "types/NiNode.h"
 
 namespace {
 // Struct_1415958a0_stats: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -33,18 +34,6 @@ struct Struct_1415958a0_dst {
 static_assert(sizeof(Struct_1415958a0_dst) == 0x128, "Struct_1415958a0_dst layout");
 }
 
-namespace {
-// Struct_1415958a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415958a0_node {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (low)
-    unsigned char _pad_120[0x2];
-    unsigned short count;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1415958a0_node) == 0x128, "Struct_1415958a0_node layout");
-}
-
 extern "C" unsigned int sub_1415958a0(void* root /* src: GUESS (medium) */, Struct_1415958a0_stats* stats /* src: GUESS (medium) */) {
     unsigned int res = 0;  // src: GUESS (medium)
     if (!root)
@@ -65,11 +54,11 @@ extern "C" unsigned int sub_1415958a0(void* root /* src: GUESS (medium) */, Stru
     }
 
     // No geometry here: recurse into the children of this node.
-    Struct_1415958a0_node* node = (Struct_1415958a0_node*)(*(char* (**)(void*))(*(char**)root + 0x18))(root);  // src: GUESS (medium)
+    NiNode* node = (NiNode*)(*(char* (**)(void*))(*(char**)root + 0x18))(root);  // src: GUESS (medium)
     if (!node)
         return 0;
 
-    unsigned int count = node->count;  // src: GUESS (medium)
+    unsigned int count = node->children.freeIdx;  // src: GUESS (medium)
     if (!count)
         return 0;
 
@@ -78,7 +67,7 @@ extern "C" unsigned int sub_1415958a0(void* root /* src: GUESS (medium) */, Stru
         // Stop early once a child reports 1 (done).
         if (res == 1)
             return 1;
-        void** children = (void**)node->children;  // src: GUESS (medium)
+        void** children = (void**)node->children.data;  // src: GUESS (medium)
         res = sub_1415958a0(children[i], stats);
     }
     return res;

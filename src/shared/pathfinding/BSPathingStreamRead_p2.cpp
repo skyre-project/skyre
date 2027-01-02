@@ -2,6 +2,7 @@
 // Layout: types/BSPathingStreamRead.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSPathingStreamRead.cpp.
 #include "types/BSPathingDoor.h"
+#include "engine_views.h"
 #include "types/IBSTCreator.h"
 #include "polymorphic_object.h"
 #include "types/PathingDoor.h"

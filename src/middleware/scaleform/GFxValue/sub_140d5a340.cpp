@@ -17,15 +17,6 @@
 #include "types/GFxMovieDefImpl__BindTaskData.h"
 
 namespace {
-// Struct_140d5a340_old: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d5a340_old {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d5a340_old) == 0x14, "Struct_140d5a340_old layout");
-}
-
-namespace {
 // Struct_140d5a340_sentinel: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5a340_sentinel {
     unsigned char _pad_0[0x8];
@@ -158,11 +149,11 @@ extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, GFxSpriteDef* spriteDef /* 
     memset(buf->items, 0, n);
     GFxValueStorage* res = (GFxValueStorage*)GASGlobalContext_GetActualPrototype(GFxASCharacter_GetGC((char*)self), ((unsigned char*)&self->ASEnvironment), 6);
     if (res) res->valueType = (res->valueType + 1) & 0x8FFFFFFFu;
-    Struct_140d5a340_old* old = (Struct_140d5a340_old*)self->pProto;
+    GASObject* old = self->pProto;
     if (old) {
-        unsigned rc = old->refCount;
+        unsigned rc = old->RefCount;
         if (rc & 0x3FFFFFF) {
-            old->refCount = rc - 1;
+            old->RefCount = rc - 1;
             GRefCountBaseGC_323_ReleaseInternal(old);
         }
     }

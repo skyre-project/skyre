@@ -4,6 +4,9 @@
 #include "auto_register_creator.h"
 #include "array_element.h"
 #include "types/BSPathingNode.h"
+#include "types/NiPoint3.h"
+#include "engine_views.h"
+#include "types/PathingRequest.h"
 #include "types/BSPathingCell.h"
 #include "types/IMovementQueryPathFollowing__INodeVisitor.h"
 #include "types/IMovementPlayIdleResult.h"
@@ -50,16 +53,6 @@ namespace {
 struct Struct_1411ce3d0_pathingRequest {
     unsigned char _pad_0[0x90];
     float unk90;  // 90
-};
-}
-
-namespace {
-// Struct_1411ce3d0_path: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1411ce3d0_path {
-    unsigned char _pad_0[0x80];
-    int virtualNodeCount;  // 80  src: GUESS (medium)
-    unsigned char _pad_84[0x8];
-    int lastLoadedNodeIndex;  // 8C  src: GUESS (medium)
 };
 }
 
@@ -139,16 +132,6 @@ static_assert(sizeof(Struct_1411cf000_p) == 0x84, "Struct_1411cf000_p layout");
 }
 
 namespace {
-// Struct_1411cf510_ownedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411cf510_ownedRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411cf510_ownedRef) == 0x10, "Struct_1411cf510_ownedRef layout");
-}
-
-namespace {
 // Struct_1411db230_p0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411db230_p0 {
     unsigned char _pad_0[0x38];
@@ -191,10 +174,6 @@ struct Struct_1411cf510_navPoint {
 static_assert(sizeof(Struct_1411cf510_navPoint) == 0x30, "Struct_1411cf510_navPoint layout");
 }
 
-namespace {
-struct Struct_1411cdfd0_cfg;
-}
-
 // Opaque_1411ce850_out: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411ce850_out;
 
@@ -222,21 +201,8 @@ struct Opaque_1411cf430_extra;
 // Opaque_1411ce120_p2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411ce120_p2;
 
-// Opaque_1411ce770_segment: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1411ce770_segment;
-
 // Opaque_1411cf2f0_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411cf2f0_entry;
-
-namespace {
-// Struct_1411cdfd0_cfg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411cdfd0_cfg {
-    unsigned char _pad_0[0xC0];
-    float radius;  // C0  src: GUESS (medium)
-    unsigned char _pad_C4[0x4];
-};
-static_assert(sizeof(Struct_1411cdfd0_cfg) == 0xC8, "Struct_1411cdfd0_cfg layout");
-}
 
 namespace {
 // Struct_1411ce120_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -246,15 +212,6 @@ struct Struct_1411ce120_target {
     unsigned char _pad_2B[0x5];
 };
 static_assert(sizeof(Struct_1411ce120_target) == 0x30, "Struct_1411ce120_target layout");
-}
-
-namespace {
-// Struct_1411ce120_vt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411ce120_vt {
-    unsigned char _pad_0[0x50];
-    void* unk50;  // 50
-};
-static_assert(sizeof(Struct_1411ce120_vt) == 0x58, "Struct_1411ce120_vt layout");
 }
 
 namespace {
@@ -294,17 +251,6 @@ struct Struct_1411cf510_pathEntry {
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_1411cf510_pathEntry) == 0x30, "Struct_1411cf510_pathEntry layout");
-}
-
-namespace {
-// Struct_1411dbca0_pt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411dbca0_pt {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411dbca0_pt) == 0x10, "Struct_1411dbca0_pt layout");
 }
 
 namespace {
@@ -973,15 +919,6 @@ struct Scope72 {
     ~Scope72() { BSPathingLocation_dtor_b6ab0(d); }
 };
 }
-namespace {
-// Struct_1411d2870_refB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d2870_refB {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411d2870_refB) == 0x10, "Struct_1411d2870_refB layout");
-}
 // Opaque_1411d8ce0_a7: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d8ce0_a7;
 // Opaque_1411d8ce0_a8: an object the code only passes on; src: SHAPE (class not known)
@@ -1131,8 +1068,8 @@ void MovementAgentPathFollowerStandard::PathManagerUpdate(void* unusedArg /* src
     if (state == 4 || state == 0xD) {
         IMovementState* owner = (IMovementState*)self->movementState;  // src: GUESS (medium)
         int mode = owner->DoGetCharacterState();  // src: GUESS (medium)
-        Struct_1411cdfd0_cfg* cfg = (Struct_1411cdfd0_cfg*)self->request;  // src: GUESS (medium)
-        float thresh = fMaxDistFromPathRadiusMult_Pathfinding * cfg->radius;  // src: GUESS (medium)
+        PathingRequest* cfg = self->request;  // src: GUESS (medium)
+        float thresh = fMaxDistFromPathRadiusMult_Pathfinding * cfg->actorAttributes.radius;  // src: GUESS (medium)
         float thresh_sq = thresh * thresh;  // src: GUESS (medium)
         float dist_sq = 0.0f;  // src: GUESS (medium)
 
@@ -1189,9 +1126,9 @@ void MovementAgentPathFollowerStandard::AddRestrictionsForRepath(void** ctx /* s
                     proceed = true;
                 } else {
                     u64* holder /* src: GUESS (low) */ = (u64*)*(void**)BSPathingLocation_GetCell(tmpObj.data);
-                    Struct_1411ce120_vt* vt /* src: GUESS (low) */ = (Struct_1411ce120_vt*)(*holder);
+                    BSPathingCell_vtbl* vt /* src: GUESS (low) */ = (BSPathingCell_vtbl*)(*holder);
                     Opaque_1411ce120_p2* targetCell /* src: GUESS (low) */ = (Opaque_1411ce120_p2*)BSPathingLocation_GetCell((char*)target);
-                    if (((bool (*)(void*, char*))((const BSPathingCell_vtbl*)vt)->IsInSameSpace)(holder, (char*)targetCell)) {
+                    if (((bool (*)(void*, char*))vt->IsInSameSpace)(holder, (char*)targetCell)) {
                         proceed = true;
                     }
                 }
@@ -1222,7 +1159,7 @@ unsigned int MovementAgentPathFollowerStandard::QLastGoalReached() {
     bool ok = true;  // src: GUESS (medium)
     int state = self->state;  // src: GUESS (medium)
     if (state) {
-        if (state != 0xC && (state != 0xA || (char*)self->request == 0 || (char*)self->path == 0 || ((Struct_1411ce3d0_pathingRequest*)self->request)->unk90 <= 0.0f || ((Struct_1411ce3d0_path*)self->path)->lastLoadedNodeIndex != ((Struct_1411ce3d0_path*)self->path)->virtualNodeCount - 1)) {
+        if (state != 0xC && (state != 0xA || (char*)self->request == 0 || (char*)self->path == 0 || ((Struct_1411ce3d0_pathingRequest*)self->request)->unk90 <= 0.0f || self->path->lastLoadedVirtualNodeIndex != self->path->virtualNodeCount - 1)) {
             ok = false;
         }
     }
@@ -1316,11 +1253,11 @@ unsigned int MovementAgentPathFollowerStandard::HasCurrentGoalAngle() {
         if (pathData) {
             int count = pathData->count;  // src: GUESS (low)
             if (count) {
-                Opaque_1411ce770_segment* segment = (Opaque_1411ce770_segment*)ARRAY_ELEMENT(Struct_1411ce770_unk90_el, pathData->nodes, (unsigned)(count - 1));  // src: GUESS (low)
+                BSPathingNode* segment = (BSPathingNode*)ARRAY_ELEMENT(Struct_1411ce770_unk90_el, pathData->nodes, (unsigned)(count - 1));  // src: GUESS (low)
                 if (segment) {
                     if (pathData->isPartial) {
                         hasSegment = true;
-                    } else if (pathData->currentIndex != pathData->totalCount - 1 && BSPathingNode_IsTeleportDoorNode((BSPathingNode*)segment)) {
+                    } else if (pathData->currentIndex != pathData->totalCount - 1 && BSPathingNode_IsTeleportDoorNode(segment)) {
                         hasSegment = true;
                     }
                 }
@@ -1664,10 +1601,10 @@ unsigned int MovementAgentPathFollowerStandard::StopMoving(int checkOnly /* src:
                     same = false;
                 if (!checkOnly || !same) {
                     self->state = 9;
-                    Struct_1411cf510_ownedRef* ownedRef = (Struct_1411cf510_ownedRef*)self->request;  // src: GUESS (low)
+                    PathingRequest* ownedRef = self->request;  // src: GUESS (low)
                     if (ownedRef) {
                         self->request = 0;
-                        if (_InterlockedExchangeAdd((volatile long*)&ownedRef->refCount, -1) == 1)
+                        if (_InterlockedExchangeAdd((volatile long*)&ownedRef->_refCount, -1) == 1)
                             ((PolymorphicObject*)ownedRef)->DeletingDtor(1);
                     }
                     MovementControllerAI* pathRef = (MovementControllerAI*)self->path;  // src: GUESS (low)
@@ -1939,7 +1876,7 @@ char MovementAgentPathFollowerStandard::AdvanceAlongPathByDistance(float* state 
             if ((int)(long long)t + 1 == (int)(long long)tn) {
                 // step crosses a control point: sample exactly on it
                 unsigned idx = (unsigned)(long long)tn;
-                Struct_1411dbca0_pt* pt = (Struct_1411dbca0_pt*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)(*(void**)&this->pathNodes))[idx];
+                NiPoint3* pt = (NiPoint3*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)(*(void**)&this->pathNodes))[idx];
                 float nx = pt->x;
                 float ny = pt->y;
                 float nz = pt->z;
@@ -2050,7 +1987,7 @@ char MovementAgentPathFollowerStandard::GetMinTurningRadius(float* minRadius /* 
             float tn = pathT + step;
             if ((int)(long long)pathT + 1 == (int)(long long)tn) {
                 unsigned idx = (unsigned)(long long)tn;
-                Struct_1411dbca0_pt* pt = (Struct_1411dbca0_pt*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)(*(void**)&this->pathNodes))[idx];
+                NiPoint3* pt = (NiPoint3*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)(*(void**)&this->pathNodes))[idx];
                 float nx = pt->x;
                 float ny = pt->y;
                 float nz = pt->z;
@@ -2298,7 +2235,7 @@ void MovementAgentPathFollowerStandard::Reset_1411d2870() {
             ((void (*)(__int64 aw1, unsigned int size))operator_delete_sized)((__int64)refA, 0xB0u);
         }
     }
-    Struct_1411d2870_refB* refB = (Struct_1411d2870_refB*)this->__vftable_IMovementPlannerAgent_;  // src: GUESS (medium) refcounted object at +0x18
+    CountedObject* refB = (CountedObject*)this->__vftable_IMovementPlannerAgent_;  // src: GUESS (medium) refcounted object at +0x18
     if (refB) {
         if (_InterlockedExchangeAdd((volatile long*)&refB->refCount, -1) == 1) {
             ((PolymorphicObject*)refB)->DeletingDtor(1u);

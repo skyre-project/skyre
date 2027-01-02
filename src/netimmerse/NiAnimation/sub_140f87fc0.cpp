@@ -1,18 +1,10 @@
 // name: NiTArray<NiPointer<NiTransformController>,NiTNewInterface<NiPointer<NiTransformController> > >::SetSize  // src: GUESS (confidence: high) (resizes the counted pointer array that NiSequence creates for its controllers)
 // Resize refcounted-pointer array at this+8 (count +0x10, cap +0x12, live +0x14) to new size a2, releasing/copying slots.
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
-
-namespace {
-// Struct_140f87fc0_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f87fc0_newPtr {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f87fc0_newPtr) == 0xC, "Struct_140f87fc0_newPtr layout");
-}
 
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr /* src: GUESS (medium) */, unsigned long long size /* src: GUESS (medium) */, unsigned long long count /* src: GUESS (medium) */, void (*dtor)(void*) /* src: GUESS (medium) */);  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
@@ -65,7 +57,7 @@ extern "C" long long sub_140f87fc0(clib::NiTArray<void>* self /* src: GUESS (med
                     long long byteOff = 8LL * i;  // src: GUESS (medium)
                     long long arr = (long long)self->data;  // src: GUESS (medium)
                     NiRefObject* oldPtr = (NiRefObject*)*(char**)(arr + byteOff);  // src: GUESS (medium)
-                    Struct_140f87fc0_newPtr* newPtr = (Struct_140f87fc0_newPtr*)*(char**)(byteOff + oldArr);  // src: GUESS (medium)
+                    CountedObject* newPtr = (CountedObject*)*(char**)(byteOff + oldArr);  // src: GUESS (medium)
                     if (((char*)oldPtr) != (char*)newPtr) {
                         if (newPtr)
                             _InterlockedIncrement((volatile long*)&newPtr->refCount);

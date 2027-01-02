@@ -11,6 +11,7 @@
 //
 // Reconstructed from the retail asm.
 #include "types/hkMemoryRouter.h"
+#include "types/hkpEntity.h"
 #include <intrin.h>
 #include <math.h>
 #include "global_names.h"  // global names
@@ -33,25 +34,6 @@ struct Struct_140c452c0_prev {
     unsigned char lastLinearVelocity[0x10];          // 20  src: GUESS (medium)
     unsigned char lastAngularVelocity[0x8];           // 30  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140c452c0_body: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpEntity, field names from there)
-struct Struct_140c452c0_body {
-    unsigned char _pad_0[0x150];
-    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only)
-    unsigned char _pad_158[0x68];
-    unsigned char centerOfMass[0x8];  // 1C0  src: GUESS (medium)
-    unsigned char _pad_1C8[0x18];
-    unsigned char orientation[0x8];  // 1E0  src: GUESS (medium)
-    unsigned char _pad_1E8[0x8];
-    unsigned char localCenter[0x8];  // 1F0  src: GUESS (medium)
-    unsigned char _pad_1F8[0x38];
-    unsigned char linearVelocity[0x8];  // 230  src: GUESS (medium)
-    unsigned char _pad_238[0x8];
-    unsigned char angularVelocity[0x8];  // 240  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c452c0_body) == 0x248, "Struct_140c452c0_body layout");
 }
 
 namespace {
@@ -187,7 +169,7 @@ extern "C" void sub_140c452c0(float dt, Struct_140c452c0_ctrl* ctrl, Bones* bone
                 continue;
         }
         const Struct_140c452c0_p* p = &((Struct_140c452c0_p*)params)[idx];
-        Struct_140c452c0_body* body = (Struct_140c452c0_body*)bones->bodies[i];
+        hkpEntity* body = (hkpEntity*)bones->bodies[i];
         float accelGain = p->accelGain;
         float velGain = p->velGain;
         float posGain = p->posGain;
@@ -209,12 +191,12 @@ extern "C" void sub_140c452c0(float dt, Struct_140c452c0_ctrl* ctrl, Bones* bone
         // ---- linear
         {
             __m128 pivot = V(rec, 0);
-            __m128 posErr = _mm_mul_ps(_mm_sub_ps(pivot, *(__m128*)&body->centerOfMass[0]), invDtV);
+            __m128 posErr = _mm_mul_ps(_mm_sub_ps(pivot, *(__m128*)&((unsigned char*)&body->motion.motionState.sweptTransform.centerOfMass1)[0]), invDtV);
             __m128 tv = _mm_mul_ps(_mm_sub_ps(pivot, V(prev, 0)), invDtV);
             V(prev, 0) = pivot;
             __m128 dv = _mm_sub_ps(tv, *(__m128*)&((Struct_140c452c0_prev*)prev)->lastLinearVelocity[0]);
             *(__m128*)&((Struct_140c452c0_prev*)prev)->lastLinearVelocity[0] = tv;
-            __m128 lv = _mm_mul_ps(*(__m128*)&body->linearVelocity[0], hier);
+            __m128 lv = _mm_mul_ps(*(__m128*)&((unsigned char*)&body->motion.linearVelocity)[0], hier);
             lv = _mm_add_ps(lv, _mm_mul_ps(dv, aG));
             lv = _mm_add_ps(lv, _mm_mul_ps(_mm_sub_ps(tv, lv), vG));
             __m128 pe = _mm_mul_ps(_mm_sub_ps(posErr, lv), pG);
@@ -225,7 +207,7 @@ extern "C" void sub_140c452c0(float dt, Struct_140c452c0_ctrl* ctrl, Bones* bone
             alignas(16) __m128 linVel = _mm_add_ps(lv, pe);
             if (snapGain != 0.0f) {
                 __m128 q = *(__m128*)&((Struct_hkLifoAllocator_cur_el_8*)rec)->unk40[0];
-                __m128 c = *(__m128*)&body->localCenter[0];
+                __m128 c = *(__m128*)&((unsigned char*)&body->motion.motionState.sweptTransform.centerOfMassLocal)[0];
                 __m128 pp = _mm_mul_ps(q, c);
                 __m128 cr = _mm_sub_ps(_mm_mul_ps(SH(q, 0xc9), SH(c, 0xd2)), _mm_mul_ps(SH(q, 0xd2), SH(c, 0xc9)));
                 __m128 w = SH(q, 0xff);
@@ -236,7 +218,7 @@ extern "C" void sub_140c452c0(float dt, Struct_140c452c0_ctrl* ctrl, Bones* bone
                 r = _mm_add_ps(cr, r);
                 r = _mm_add_ps(r, r);
                 r = _mm_add_ps(r, *(__m128*)&((Struct_hkLifoAllocator_cur_el_8*)rec)->unk30[0]);
-                r = _mm_mul_ps(_mm_sub_ps(r, *(__m128*)&body->centerOfMass[0]), invDtV);
+                r = _mm_mul_ps(_mm_sub_ps(r, *(__m128*)&((unsigned char*)&body->motion.motionState.sweptTransform.centerOfMass1)[0]), invDtV);
                 r = _mm_mul_ps(_mm_sub_ps(r, linVel), _mm_set1_ps(snapGain));
                 const float maxV = p->snapMaxLinearVelocity;
                 const float limit = invDt * p->snapMaxLinearDistance * snapGain;
@@ -252,12 +234,12 @@ extern "C" void sub_140c452c0(float dt, Struct_140c452c0_ctrl* ctrl, Bones* bone
         // ---- angular
         {
             const __m128 qt = *(__m128*)&((Struct_hkLifoAllocator_cur_el_8*)rec)->unk10[0];
-            __m128 diff = _mm_mul_ps(angDiff(*(__m128*)&body->orientation[0], qt), invDtV);
+            __m128 diff = _mm_mul_ps(angDiff(*(__m128*)&((unsigned char*)&body->motion.motionState.sweptTransform.rotation1)[0], qt), invDtV);
             __m128 tw = _mm_mul_ps(angDiff(*(__m128*)&((Struct_140c452c0_prev*)prev)->lastRotation[0], qt), invDtV);
             *(__m128*)&((Struct_140c452c0_prev*)prev)->lastRotation[0] = qt;
             __m128 dw = _mm_sub_ps(tw, *(__m128*)&((Struct_140c452c0_prev*)prev)->lastAngularVelocity[0]);
             *(__m128*)&((Struct_140c452c0_prev*)prev)->lastAngularVelocity[0] = tw;
-            __m128 av = _mm_add_ps(_mm_mul_ps(aG, dw), _mm_mul_ps(hier, *(__m128*)&body->angularVelocity[0]));
+            __m128 av = _mm_add_ps(_mm_mul_ps(aG, dw), _mm_mul_ps(hier, *(__m128*)&((unsigned char*)&body->motion.angularVelocity)[0]));
             av = _mm_add_ps(av, _mm_mul_ps(_mm_sub_ps(tw, av), vG));
             __m128 pe = _mm_mul_ps(_mm_sub_ps(diff, av), pG);
             const float maxAng = p->maxAng;
@@ -266,7 +248,7 @@ extern "C" void sub_140c452c0(float dt, Struct_140c452c0_ctrl* ctrl, Bones* bone
                 pe = _mm_mul_ps(pe, _mm_set1_ps(maxAng / sqrtf(d2)));
             alignas(16) __m128 angVel = _mm_add_ps(av, pe);
             if (snapGain != 0.0f) {
-                __m128 r = _mm_mul_ps(invDtV, angDiff(*(__m128*)&body->orientation[0], *(__m128*)&((Struct_hkLifoAllocator_cur_el_8*)rec)->unk40[0]));
+                __m128 r = _mm_mul_ps(invDtV, angDiff(*(__m128*)&((unsigned char*)&body->motion.motionState.sweptTransform.rotation1)[0], *(__m128*)&((Struct_hkLifoAllocator_cur_el_8*)rec)->unk40[0]));
                 r = _mm_mul_ps(_mm_sub_ps(r, angVel), _mm_set1_ps(snapGain));
                 const float maxV = p->snapMaxAngularVelocity;
                 const float limit = invDt * p->snapMaxAngularDistance * snapGain;

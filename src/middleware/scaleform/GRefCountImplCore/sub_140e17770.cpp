@@ -1,6 +1,7 @@
 // name: GHashSetBase<GHashNode<unsigned short, unsigned short, GIdentityHash<unsigned short> >, GHashNode<unsigned short, unsigned short, GIdentityHash<unsigned short> >::NodeHashF, GHashNode<unsigned short, unsigned short, GIdentityHash<unsigned short> >::NodeAltHashF, GAllocatorLH<unsigned short, 2>, GHashsetNodeEntry<GHashNode<unsigned short, unsigned short, GIdentityHash<unsigned short> >, GHashNode<unsigned short, unsigned short, GIdentityHash<unsigned short> >::NodeHashF> >::add<GHashNode<unsigned short, unsigned short, GIdentityHash<unsigned short> >::NodeRef>  // src: SCALEFORM_SDK (called from a matched function 0.787; declared void GHashSetBase<GHashNode<unsigned short,unsigned short,GIdentityHash<unsigned short> >,GHashNode<unsigned short,unsigned short,GIdentityHash<unsigned short> >::NodeHashF,GHashNode<unsigned short,unsigned short,GIdentityHash<unsigned short> >::NodeAltHashF,GAllocatorLH<unsigned short,2>,GHashsetNodeEntry<GHashNode<unsigned short,unsigned short,GIdentityHash<unsigned short> >,GHashNode<unsigned short,unsigned short,GIdentityHash<unsigned short> >::NodeHashF> >::add<GHashNode<unsigned short,unsigned short,GIdentityHash<unsigned short> >::NodeRef>(void *,GHashNode<unsigned short,unsigned short,GIdentityHash<unsigned short> >::NodeRef const &,unsigned __int64))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/Struct_140e1fa70.h"
+#include "types/GHashSetBase__TableType.h"
 #include <windows.h>
 #include <stdint.h>
 
@@ -20,15 +21,6 @@ struct Struct_140e17770_a3 {
     void* pairValue;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e17770_a3) == 0x10, "Struct_140e17770_a3 layout");
-}
-
-namespace {
-// Struct_140e17770_b2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e17770_b2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e17770_b2) == 0x10, "Struct_140e17770_b2 layout");
 }
 
 namespace {
@@ -82,7 +74,7 @@ L6:;
         Struct_140e1fa70* base = (Struct_140e1fa70*)*object;
         unsigned long long maskedBits = (unsigned long long)base->sizeMask & hashValue;
         ++*(unsigned long long*)&base->entryCount;
-        Struct_140e17770_b2* b2 = (Struct_140e17770_b2*)*object;
+        GHashSetBase__TableType* b2 = (GHashSetBase__TableType*)*object;
         Struct_140e17770_v12* element = &((Struct_140e17770_v12*)b2)[maskedBits + 1];
         unsigned long long unk00 = element->freeIndex;
         uint16_t* result;
@@ -92,7 +84,7 @@ L6:;
             result = (uint16_t*)((Struct_140e17770_a3*)keyValuePair)->pairValue;
             element->mappedValue = *result;
         } else {
-            unsigned long long unk08 = b2->sizeMask;
+            unsigned long long unk08 = b2->SizeMask;
             unsigned long long freeIndex = maskedBits;
             do {
                 freeIndex = unk08 & (freeIndex + 1);

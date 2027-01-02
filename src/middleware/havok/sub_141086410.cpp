@@ -6,15 +6,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141086410_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141086410_v4 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141086410_v4) == 0xC, "Struct_141086410_v4 layout");
-}
+#include "engine_views.h"
 
 namespace {
 // Struct_141086410_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -57,7 +49,7 @@ extern "C" char* sub_141086410(Struct_141086410_a1* self, Struct_141086410_a2* c
     self->vtbl = hkPackedNiTriStripsShape_vftable;
     self->hkPackedNiTriStripsShapeVtbl = hkPackedNiTriStripsShape_vftable_20;
     self->mesh = 0;
-    Struct_141086410_v4* unk08 = (Struct_141086410_v4*)cinfo->mesh;
+    CountedObject* unk08 = (CountedObject*)cinfo->mesh;
     if (unk08) {
         _InterlockedIncrement((volatile long*)&unk08->refCount);
         self->mesh = unk08;

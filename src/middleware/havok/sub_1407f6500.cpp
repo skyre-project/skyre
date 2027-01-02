@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // ProjectilePickCache ctor: init fields, compute scaled pick data, TLS-LIFO alloc, vfunc fill, release.
 #include "types/hkMemoryRouter.h"
+#include "types/ahkpWorld.h"
 #include "types/ProjectilePickCache.h"
 #include <windows.h>
 #include <intrin.h>
@@ -13,15 +14,6 @@ struct Struct_RelGuard_p {
     unsigned char _pad_0[0x430];
     char* unk430;  // 430
 };
-}
-
-namespace {
-// Struct_1407f6500_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f6500_v6 {
-    unsigned char _pad_0[0x430];
-    char* havokWorld;  // 430  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407f6500_v6) == 0x438, "Struct_1407f6500_v6 layout");
 }
 
 namespace {
@@ -95,10 +87,10 @@ extern "C" ProjectilePickCache* sub_1407f6500(ProjectilePickCache* self, Opaque_
         ComputeStridedPointsAABB(pts, count, 0xc, v);
         v[0] = _mm_mul_ps(v[0], *(__m128*)kVec4_0p0142875);
         v[1] = _mm_mul_ps(v[1], *(__m128*)kVec4_0p0142875);
-        Struct_1407f6500_v6* havokWorld = (Struct_1407f6500_v6*)(*(char* (**)(void*))(*(char**)collision + 0x140))(collision);
+        ahkpWorld* havokWorld = (ahkpWorld*)(*(char* (**)(void*))(*(char**)collision + 0x140))(collision);
         g.p = (char*)havokWorld;
         if (havokWorld) {
-            char* unk430 = havokWorld->havokWorld;
+            char* unk430 = (char *)havokWorld->userData;
             if (unk430) bhkWorld_LockForWrite(unk430);
         }
         Struct_1407f6500_v10* rigidBody = (Struct_1407f6500_v10*)(*(char* (**)(void*))(*(char**)collision + 0x138))(collision);

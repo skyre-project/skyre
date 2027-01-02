@@ -2,6 +2,7 @@
 // Layout: types/WeaponAnimationGraphManagerHolder.h
 #include "polymorphic_object.h"
 #include "types/BShkbAnimationGraph.h"
+#include "engine_views.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "types/MemoryManager.h"
 #include "types/WeaponAnimationGraphManagerHolder.h"
@@ -15,16 +16,6 @@ struct Struct_Ref_p {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
 };
-}
-
-namespace {
-// Struct_140556c70_prevObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140556c70_prevObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140556c70_prevObj) == 0x10, "Struct_140556c70_prevObj layout");
 }
 
 // Opaque_140556b50_arg: an object the code only passes on; src: SHAPE (class not known)
@@ -127,9 +118,9 @@ bool WeaponAnimationGraphManagerHolder::ConstructAnimationGraph(void* out__p /* 
     SKD_FN(140556c70);
     Struct_140556c70_out* out = (Struct_140556c70_out*)out__p;
     BShkbAnimationGraph* newObj;  // src: GUESS (medium)
-    Struct_140556c70_prevObj* prevObj;  // src: GUESS (medium)
+    CountedObject* prevObj;  // src: GUESS (medium)
     newObj = (BShkbAnimationGraph*)new made::BShkbAnimationGraph_2(0, 0);
-    prevObj = (Struct_140556c70_prevObj*)out->graph;
+    prevObj = (CountedObject*)out->graph;
     if (newObj != out->graph) {
         if (newObj)
             _InterlockedIncrement((volatile long*)&newObj->_refCount);

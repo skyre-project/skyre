@@ -1,6 +1,7 @@
 // CombatPathManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathManager.h
 #include "types/CombatPathManager.h"
+#include "engine_views.h"
 struct BSPathingRequest;
 #include "polymorphic_object.h"
 #include "types/CombatPathT.h"
@@ -32,22 +33,6 @@ struct Struct_1408dc9d0_node {
     long long elements;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408dc9d0_node) == 0x30, "Struct_1408dc9d0_node layout");
-}
-namespace {
-// Struct_1408dc9d0_key: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408dc9d0_key {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408dc9d0_key) == 0x10, "Struct_1408dc9d0_key layout");
-}
-namespace {
-// Struct_1408dc9d0_keyObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408dc9d0_keyObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408dc9d0_keyObj) == 0xC, "Struct_1408dc9d0_keyObj layout");
 }
 extern "C" char* BSTArrayBase_ctor(void* p);  // 140ce0970
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
@@ -287,7 +272,7 @@ unsigned char CombatPathManager::QueueRequest(CombatPathT* payload /* src: GUESS
             _InterlockedIncrement((volatile long*)heldNode);
             h.node = heldNode;
         }
-        Struct_1408dc9d0_keyObj* keyObj = (Struct_1408dc9d0_keyObj*)*keyPtr;  // src: GUESS (medium) (object the key points to)
+        CountedObject* keyObj = (CountedObject*)*keyPtr;  // src: GUESS (medium) (object the key points to)
         if (keyObj) {
             _InterlockedIncrement((volatile long*)&keyObj->refCount);
             h.key = (long long*)keyObj;
@@ -305,7 +290,7 @@ unsigned char CombatPathManager::QueueRequest(CombatPathT* payload /* src: GUESS
             BSPathingSolution_dtor((MovementControllerAI*)h.extra);
             operator_delete_sized((void*)h.extra, 0xb0);
         }
-        if (h.key && _InterlockedExchangeAdd((volatile long*)((Struct_1408dc9d0_key*)h.key)->refCount, -1) == 1)
+        if (h.key && _InterlockedExchangeAdd((volatile long*)&((CountedObject*)h.key)->refCount, -1) == 1)
             ((PolymorphicObject*)h.key)->DeletingDtor(1);
         if (h.node && _InterlockedExchangeAdd((volatile long*)h.node, -1) == 1) {
             volatile int* nodeToFree = h.node;  // src: GUESS (low) (last ref dropped, free it)

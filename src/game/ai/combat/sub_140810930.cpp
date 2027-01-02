@@ -1,6 +1,7 @@
 // name: HashMap::FindValueByKey  // src: GUESS (confidence: low) (bucket chain lookup returning value at +8)
 // The value of the key; null when the map does not have it.
 #include "hash_map.h"
+#include "types/BSTScatterTableEntry_32_64.h"
 
 namespace {
 // The object with the map. src: SHAPE (class not known)

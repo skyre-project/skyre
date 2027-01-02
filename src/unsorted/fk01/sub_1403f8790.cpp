@@ -3,6 +3,9 @@
 #include "shared_names.h"
 #include "mem_context.h"
 #include "types/bhkRigidBodyCinfo.h"
+#include "types/ahkpWorld.h"
+#include "types/BSFixedString.h"
+#include "types/hkpCollidable.h"
 #include "types/_nested.h"
 #include "types/bhkRigidBody.h"
 #include "types/hkMemoryAllocator.h"
@@ -32,33 +35,6 @@ struct Struct_1403f8790_hk3 {
 };
 static_assert(sizeof(Struct_1403f8790_hk3) == 0x28, "Struct_1403f8790_hk3 layout");
 }
-
-namespace {
-// Struct_1403f8790_hk3Coll: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f8790_hk3Coll {
-    unsigned char _pad_0[0x2C];
-    unsigned int filterInfo;  // 2C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403f8790_hk3Coll) == 0x30, "Struct_1403f8790_hk3Coll layout");
-}
-
-namespace {
-// Struct_1403f8790_world: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f8790_world {
-    unsigned char _pad_0[0x430];
-    void* havokWorld;  // 430  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403f8790_world) == 0x438, "Struct_1403f8790_world layout");
-}
-
-// Opaque_1403f8790_pLeft: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403f8790_pLeft;
-
-// Opaque_1403f8790_pPole: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403f8790_pPole;
-
-// Opaque_1403f8790_pRight: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403f8790_pRight;
 
 namespace {
 // Struct_1403f8790_hkBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -191,8 +167,8 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
         bhkRigidBody_AddLinkedObject((char*)horseBody, (char*)action);
         Struct_1403f8790_hkBody* hkBody = (Struct_1403f8790_hkBody*)horseBody->field10;
         if (hkBody && hkBody->world) {
-            Struct_1403f8790_world* world = (Struct_1403f8790_world*)((bhkRigidBody*)horseBody)->GetWorld1();
-            bhkWorld* worldPtr = (bhkWorld*)(world ? world->havokWorld : nullptr);
+            ahkpWorld* world = (ahkpWorld*)((bhkRigidBody*)horseBody)->GetWorld1();
+            bhkWorld* worldPtr = (bhkWorld*)(world ? ((void *)world->userData) : nullptr);
             if (worldPtr)
                 bhkRigidBody_AddActConToWorld((bhkRigidBody*)horseBody, worldPtr);
         }
@@ -234,20 +210,20 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
 
     if (frontBarCo && a3Co) {
         char* strPole = nullptr;
-        Opaque_1403f8790_pPole* pPole = (Opaque_1403f8790_pPole*)BSFixedString_ctor_b0f90(&strPole, sHarnessBoneCart_Cart);
+        BSFixedString* pPole = (BSFixedString*)BSFixedString_ctor_b0f90(&strPole, sHarnessBoneCart_Cart);
         Obj* poleObj = (Obj*)BSUtilities_GetObjectByName(frontBar, pPole, true);
         BSFixedString_Release(&strPole);
 
         char* poleNode = nullptr;
         if (poleObj && (poleNode = (char*)((NiNode*)poleObj)->AsNode()) != nullptr) {
             char* strLeft = nullptr;
-            Opaque_1403f8790_pLeft* pLeft = (Opaque_1403f8790_pLeft*)BSFixedString_ctor_b0f90(&strLeft, sHarnessBoneLeft_Cart);
+            BSFixedString* pLeft = (BSFixedString*)BSFixedString_ctor_b0f90(&strLeft, sHarnessBoneLeft_Cart);
             NiNode* leftBone = BSUtilities_GetObjectByName(cartNode, pLeft, true);
             BSFixedString_Release(&strLeft);
 
             if (leftBone) {
                 char* strRight = nullptr;
-                Opaque_1403f8790_pRight* pRight = (Opaque_1403f8790_pRight*)BSFixedString_ctor_b0f90(&strRight, sHarnessBoneRight_Cart);
+                BSFixedString* pRight = (BSFixedString*)BSFixedString_ctor_b0f90(&strRight, sHarnessBoneRight_Cart);
                 NiNode* rightBone = BSUtilities_GetObjectByName(cartNode, pRight, true);
                 BSFixedString_Release(&strRight);
 
@@ -327,10 +303,10 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
 
             Node1402fa190* cartBody = bhkCollisionObject_func(a3Co);
             Struct_1403f8790_hk3* cartHavok = (Struct_1403f8790_hk3*)cartBody->field10;
-            Struct_1403f8790_hk3Coll* hk3Coll = (Struct_1403f8790_hk3Coll*)(cartHavok ? (char*)&cartHavok->collidable : nullptr);
+            hkpCollidable* hk3Coll = (hkpCollidable*)(cartHavok ? (char*)&cartHavok->collidable : nullptr);
             uint32_t filterInfo = 0;
             if (cartHavok && hk3Coll)
-                filterInfo = hk3Coll->filterInfo;
+                filterInfo = hk3Coll->broadPhaseHandle.collisionFilterInfo;
 
             bhkWorld_SetCollisionGroup(mountNode, filterInfo >> 16, 1, 0);
             cinfo.collisionFilterInfo = (filterInfo & 0xFFFFFF80u) | 0x21u;

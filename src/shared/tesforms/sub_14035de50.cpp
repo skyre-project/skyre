@@ -1,6 +1,7 @@
 // name: StopMagicEffectVisuals_Execute  // src: EXE (script command table entry 142084670 "StopMagicEffectVisuals": its execute function)
 // sub_14035de50 — script command handler to stop/remove a visual effect from a reference
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
+#include "types/BGSReferenceEffect.h"
 #include "types/TESEffectShader.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"
@@ -14,16 +15,6 @@ struct BGSArtObject;
 struct ProcessLists;
 struct TESEffectShader;
 struct TESObjectREFR;
-
-namespace {
-// Struct_14035de50_effectBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14035de50_effectBase {
-    unsigned char _pad_0[0x20];
-    void* artObject;                        // 20  src: GUESS (medium)
-    void* effectShader;                        // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14035de50_effectBase) == 0x30, "Struct_14035de50_effectBase layout");
-}
 
 namespace {
 // Struct_14035de50_effectRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -57,9 +48,9 @@ extern "C" bool sub_14035de50(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         return false;
 
     TESObjectREFR* target = (TESObjectREFR*)(apRefObject ? ((char*)apRefObject) : g_pPlayer);  // src: GUESS (high)
-    Struct_14035de50_effectBase* effectBase = (Struct_14035de50_effectBase*)peffect->effectBase;  // src: GUESS (medium)
-    BGSArtObject* effectA = (BGSArtObject*)(effectBase ? *(char**)&effectBase->artObject : *(char**)&peffect->artObject);  // src: GUESS (low)
-    TESEffectShader* effectB = (TESEffectShader*)(effectBase ? *(char**)&effectBase->effectShader : *(char**)&peffect->effectShader);  // src: GUESS (low)
+    BGSReferenceEffect* effectBase = (BGSReferenceEffect*)peffect->effectBase;  // src: GUESS (medium)
+    BGSArtObject* effectA = (BGSArtObject*)(effectBase ? *(char**)&effectBase->data.artObject : *(char**)&peffect->artObject);  // src: GUESS (low)
+    TESEffectShader* effectB = (TESEffectShader*)(effectBase ? *(char**)&effectBase->data.effectShader : *(char**)&peffect->effectShader);  // src: GUESS (low)
 
     // remove both effect slots when present
     if (effectA)

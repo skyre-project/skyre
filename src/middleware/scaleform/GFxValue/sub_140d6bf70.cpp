@@ -2,18 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d6bf70: teardown of owner object (vtbl+0x60 calls on global mgr, per-entry release, refcount drop, tail-call sub_140d125c0)
 #include "types/GMemoryHeap.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d6bf70_uintptr_t: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d6bf70_uintptr_t {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d6bf70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -50,7 +43,7 @@ extern "C" void sub_140d6bf70(Struct_140d6bf70_a1* self) {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, ((void**)unk70)[i]);
     }
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->entries);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d6bf70_uintptr_t*)(((uintptr_t)self->joinedString) & ~(uintptr_t)3))->refCount[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(((uintptr_t)self->joinedString) & ~(uintptr_t)3))->refCount)[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(((uintptr_t)self->joinedString) & ~(uintptr_t)3));
     GASObject_Finalize_GC((char*)self);
 }

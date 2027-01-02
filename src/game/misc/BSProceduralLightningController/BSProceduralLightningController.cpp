@@ -333,8 +333,6 @@ struct RefObject {
 // 140cde250
 struct NiCloningProcess;
 struct NiObject;
-// Opaque_140ffc740_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ffc740_ctx;
 extern "C" long long NiTimeController_CopyMembers(void* a, void* b, void* c);  // 140ef7cf0
 
 // sub_140ffc5e0  name: BSProceduralLightningController::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
@@ -1030,7 +1028,7 @@ void BSProceduralLightningController::Destruct_140ffe0c0() {
 unsigned int BSProceduralLightningController::CopyMembers_140ffc740(ProceduralLightningState* dst /* src: GUESS (medium) */, void* ctx__p) {
     SKD_FN(140ffc740);
     NiTimeControllerState* src /* src: GUESS (medium) */ = (NiTimeControllerState*)this;
-    Opaque_140ffc740_ctx* ctx /* src: GUESS (low) */ = (Opaque_140ffc740_ctx*)ctx__p;
+    NiCloningProcess* ctx /* src: GUESS (low) */ = (NiCloningProcess*)ctx__p;
     NiTimeController_CopyMembers(src, dst, ctx);
     unsigned short index = 0;  // src: GUESS (medium)
     unsigned long long* slot = (unsigned long long*)&src->interpolators;  // src: GUESS (medium)
@@ -1038,7 +1036,7 @@ unsigned int BSProceduralLightningController::CopyMembers_140ffc740(ProceduralLi
         if (*slot) {
             // vtable is read before the call, as in the original order
             char* vtbl = (char*)dst->unk00;  // src: GUESS (medium)
-            NiObject* interp = ((NiObject * (*)(NiObject * a, NiCloningProcess * b)) NiObject_CreateSharedClone)((NiObject*)*slot, (NiCloningProcess*)ctx);  // src: GUESS (medium)
+            NiObject* interp = ((NiObject * (*)(NiObject * a, NiCloningProcess * b)) NiObject_CreateSharedClone)((NiObject*)*slot, ctx);  // src: GUESS (medium)
             // slot 0x34 of the vtable: SetInterpolator(self, interp, index)
             (*(void (**)(void*, void*, unsigned short))(vtbl + 0x1a0))(dst, interp, index);
         }

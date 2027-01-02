@@ -34,14 +34,6 @@ struct ActionInput;
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
-// Struct_1401f3980_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401f3980_newPtr {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401f3980_newPtr) == 0x2C, "Struct_1401f3980_newPtr layout");
-}
-namespace {
 struct RefSubObj {
     void** vtbl;
     volatile long refCount;
@@ -103,11 +95,11 @@ ActionInput* ActionInput::DeletingDtor(unsigned int deleteFlags /* src: GUESS (h
 void ActionInput::SetRef(void* newPtr__p) {
     SKD_FN(1401f3980);
     BGSActionData* self = (BGSActionData*)this;
-    Struct_1401f3980_newPtr* newPtr = (Struct_1401f3980_newPtr*)newPtr__p;
+    TESObjectREFR* newPtr = (TESObjectREFR*)newPtr__p;
     TESObjectREFR* oldPtr = self->source;
     if ((char*)oldPtr != (char*)newPtr) {
         if (newPtr) {
-            _InterlockedIncrement((volatile long*)&newPtr->refCount);
+            _InterlockedIncrement((volatile long*)&newPtr->_refCount);
         }
         *(char**)&self->source = (char*)newPtr;
         if (oldPtr) {

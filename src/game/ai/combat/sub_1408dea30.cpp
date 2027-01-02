@@ -2,26 +2,8 @@
 // sub_1408dea30: lazy init of self+0x68 via scrap-array pass; returns (self+0x68 == 1)
 #include "polymorphic_object.h"
 #include "types/BSPathManager.h"
+#include "engine_views.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1408dea30_ownerBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408dea30_ownerBase {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408dea30_ownerBase) == 0x10, "Struct_1408dea30_ownerBase layout");
-}
-
-namespace {
-// Struct_1408dea30_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408dea30_owner {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408dea30_owner) == 0xC, "Struct_1408dea30_owner layout");
-}
 
 namespace {
 // Struct_1408dea30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -65,12 +47,12 @@ extern "C" bool sub_1408dea30(Struct_1408dea30_self* self) {
         loc.data = 0;
         loc.v11 = 0;
         BSTArrayBase_ctor(&loc.cnt);
-        Struct_1408dea30_owner* owner = (Struct_1408dea30_owner*)self->request;  // src: GUESS (medium)
+        CountedObject* owner = (CountedObject*)self->request;  // src: GUESS (medium)
         if (owner)
             _InterlockedIncrement((volatile long*)&owner->refCount);
         BSPathManager* factory = BSPathManager_GetSingleton();  // src: GUESS (low)
         self->pathStatus = BSPathManager_GetRayCastPath(factory, &owner, &self->startLocation, &self->goalLocation, &loc);
-        Struct_1408dea30_ownerBase* ownerBase = (Struct_1408dea30_ownerBase*)owner;  // src: GUESS (low)
+        CountedObject* ownerBase = owner;  // src: GUESS (low)
         if (owner && _InterlockedExchangeAdd((volatile long*)&ownerBase->refCount, -1) == 1)
             ((PolymorphicObject*)ownerBase)->DeletingDtor(1);
         BSTArray_CopyTo_f3240(&loc, &self->pathPoints);

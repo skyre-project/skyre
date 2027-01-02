@@ -6,6 +6,7 @@
 #include "placeholder_slots.h"
 #include "ref_release.h"
 #include "types/MagicTarget.h"
+#include "engine_views.h"
 #include "types/BGSExplosion.h"
 #include "types/_nested.h"
 #include "types/TESObjectREFR.h"
@@ -106,15 +107,6 @@ struct Struct_1405caca0_spec_v {
     unsigned char unkA0[0x8];           // A0
 };
 static_assert(sizeof(Struct_1405caca0_spec_v) == 0xA8, "Struct_1405caca0_spec_v layout");
-}
-
-namespace {
-// Struct_1405caca0_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405caca0_h {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405caca0_h) == 0xC, "Struct_1405caca0_h layout");
 }
 
 namespace {
@@ -360,7 +352,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                     pt[2] = pos[2];
                     char out360[0x30];  // rbp+0x360
                     Pathing_MakePathingLocation_d7300(Pathing_pInstance, out360, pos, (char*)cell);
-                    Struct_1405caca0_h* h = (Struct_1405caca0_h*)*BSPathingLocation_GetCell(out360);  // rbp-0x70
+                    CountedObject* h = (CountedObject*)*BSPathingLocation_GetCell(out360);  // rbp-0x70
                     if (h)
                         _InterlockedIncrement((volatile long*)&h->refCount);
                     struct {

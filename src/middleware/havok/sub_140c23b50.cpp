@@ -1,27 +1,15 @@
 // name: hkBilateralConstraintBuildJacobian  // src: GUESS (confidence: medium) (one linear row without limits from the two bodies' pivots and an axis)
 // sub_140c23b50: builds a 0x40-byte Havok linear constraint schema entry from two body transforms
 #include <intrin.h>
+#include "types/hkpConstraintQueryIn.h"
 #include <stdint.h>
 
-namespace {
-// Struct_140c23b50_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c23b50_a2 {
-    unsigned char _pad_0[0x20];
-    float invStep;                        // 20  src: GUESS (low)
-    float tau;                        // 24  src: GUESS (low)
-    unsigned char _pad_28[0x8];
-    void* bodyA;                        // 30  src: GUESS (low)
-    void* bodyB;                        // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140c23b50_a2) == 0x40, "Struct_140c23b50_a2 layout");
-}
-
-extern "C" __m128* sub_140c23b50(__m128* input /* src: GUESS (medium) */, Struct_140c23b50_a2* ctx /* src: GUESS (medium) */, __m128** outCursor /* src: GUESS (medium) */) {
+extern "C" __m128* sub_140c23b50(__m128* input /* src: GUESS (medium) */, hkpConstraintQueryIn* ctx /* src: GUESS (medium) */, __m128** outCursor /* src: GUESS (medium) */) {
     __m128* bodyB = (__m128*)ctx->bodyB;
     __m128* bodyA = (__m128*)ctx->bodyA;
     __m128* out = *outCursor;
-    float tau = ctx->tau;
-    float invStep = ctx->invStep;
+    float tau = ctx->virtMassFactor;
+    float invStep = ctx->rhsFactor;
 
     *out = input[2];
     __m128 dir = input[2];
@@ -77,7 +65,7 @@ extern "C" __m128* sub_140c23b50(__m128* input /* src: GUESS (medium) */, Struct
     float lim0 = ((float*)&input[3])[0];
     float lim1 = ((float*)&input[3])[1];
     float* dst = (float*)*outCursor;
-    float negInvStep = -ctx->invStep;
+    float negInvStep = -ctx->rhsFactor;
     __m128* next = (__m128*)(dst + 16);
     *outCursor = next;
     dst[12] = lim0 * negInvStep;

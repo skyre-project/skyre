@@ -1,6 +1,7 @@
 // CombatBehaviorFleeToAlly: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFleeToAlly.h
 #include "types/CombatBehaviorFleeToAlly.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/Struct_140882580.h"
 #include "types/CombatThreadContext.h"
 #include "types/BGSLoadedReferenceCollection.h"
@@ -12,14 +13,6 @@
 #include "types/CombatPath.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_14089f240_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14089f240_currentThread {
-    unsigned char _pad_0[0x158];
-    char* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14089f240_currentThread) == 0x160, "Struct_14089f240_currentThread layout");
-}
 namespace {
 // Struct_14089f240_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14089f240_slot {
@@ -116,7 +109,7 @@ struct Pos {  // sub_1402f0b70 output (position + cell)
 void CombatBehaviorFleeToAlly::Enter() {
     SKD_FN(14089f240);
     s64* nodeData /* src: GUESS (high) */ = (s64*)this;
-    CombatThreadContext* combatCtl = (CombatThreadContext*)*(char**)(((Struct_14089f240_currentThread*)tls_currentThread)->behaviorController + 0x20);  // src: GUESS (medium)
+    CombatThreadContext* combatCtl = (CombatThreadContext*)*(char**)((char *)((CombatBehaviorThread*)tls_currentThread)->controller + 0x20);  // src: GUESS (medium)
     char* attacker;  // src: GUESS (high)
     unsigned attackerHandle;  // src: GUESS (medium)
     if (combatCtl->useActorPointers) {
@@ -131,7 +124,7 @@ void CombatBehaviorFleeToAlly::Enter() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&attackerHandle, &attackerRef);
         attacker = attackerRef;
     }
-    combatCtl = (CombatThreadContext*)*(char**)(((Struct_14089f240_currentThread*)tls_currentThread)->behaviorController + 0x20);
+    combatCtl = (CombatThreadContext*)*(char**)((char *)((CombatBehaviorThread*)tls_currentThread)->controller + 0x20);
     Actor* target;  // src: GUESS (high) [retyped target -> Actor: GUESS (confidence: medium), read off the code]
     unsigned targetHandle;  // src: GUESS (medium)
     if (combatCtl->useActorPointers) {
@@ -189,7 +182,7 @@ void CombatBehaviorFleeToAlly::Enter() {
                     if (distSq >= minSq * minSq && !(distSq > maxSq * maxSq)) {
                         float targetDistSq = BGSWorldLocation_GetDistanceSquared(&targetPos.x, &actorPos.x);  // src: GUESS (medium)
                         if (!(BGSWorldLocation_GetDistanceSquared(&targetPos.x, &attackerPos.x) > targetDistSq) &&
-                            CombatController_CheckMovement(*(char**)(((Struct_14089f240_currentThread*)tls_currentThread)->behaviorController + 0x20), &actorPos, 0.0f) &&
+                            CombatController_CheckMovement(*(char**)((char *)((CombatBehaviorThread*)tls_currentThread)->controller + 0x20), &actorPos, 0.0f) &&
                             (actor->IsHostileToActorWithThreshold(target, 0xff) || CombatManager_GetWanttoHelpGroup(*(void**)pCombatManager, actor, attacker)) &&
                             !actor->IsHostileToActorWithThreshold((Actor*)attacker, 0xff)) {
                             float boundPad = *(float*)fCombatFleeAllyRadius;  // src: GUESS (medium)

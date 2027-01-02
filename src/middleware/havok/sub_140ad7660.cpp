@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/hkMemoryAllocator.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 
 namespace {
 // Struct_140ad7660_base_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -23,15 +26,6 @@ static_assert(sizeof(Struct_140ad7660_it) == 0x40, "Struct_140ad7660_it layout")
 }
 
 namespace {
-// Struct_140ad7660_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ad7660_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ad7660_DAT_1420bce08) == 0x28, "Struct_140ad7660_DAT_1420bce08 layout");
-}
-
-namespace {
 // Struct_140ad7660_collidable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad7660_collidable {
     unsigned char _pad_0[0x20];
@@ -43,28 +37,6 @@ static_assert(sizeof(Struct_140ad7660_collidable) == 0x29, "Struct_140ad7660_col
 }
 
 namespace {
-// Struct_140ad7660_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ad7660_cur {
-    void* label;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ad7660_cur) == 0x18, "Struct_140ad7660_cur layout");
-}
-
-namespace {
-// Struct_140ad7660_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ad7660_curEnd {
-    void* label;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ad7660_curEnd) == 0x18, "Struct_140ad7660_curEnd layout");
-}
-
-namespace {
 // Struct_140ad7660_body: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad7660_body {
     unsigned char _pad_0[0xB8];
@@ -73,28 +45,6 @@ struct Struct_140ad7660_body {
     unsigned char _pad_C4[0x4];
 };
 static_assert(sizeof(Struct_140ad7660_body) == 0xC8, "Struct_140ad7660_body layout");
-}
-
-namespace {
-// Struct_140ad7660_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ad7660_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ad7660_tls) == 0x20, "Struct_140ad7660_tls layout");
-}
-
-namespace {
-// Struct_140ad7660_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ad7660_tlsEnd {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ad7660_tlsEnd) == 0x20, "Struct_140ad7660_tlsEnd layout");
 }
 
 namespace {
@@ -142,13 +92,13 @@ extern "C" void sub_140ad7660(
     int collisionFilterInfo /* src: GUESS (medium) */,
     bool skipMatch /* src: GUESS (medium) */,
     bool skipUnset /* src: GUESS (medium) */) {
-    Struct_140ad7660_tls* tls = (Struct_140ad7660_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ad7660_cur* cur = (Struct_140ad7660_cur*)tls->timerCursor;
-    if ((uint64_t)cur < tls->timerEnd) {
-        cur->label = str_TtgetNearbyBodies;
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((uint64_t)cur < ((unsigned long long)tls->capacityMinusPadding)) {
+        cur->name = (const char *)str_TtgetNearbyBodies;
         uint64_t tsc = __rdtsc();
-        cur->tsc = tsc;
-        tls->timerCursor = (uint64_t)&cur->unk10;
+        cur->timeStamp = tsc;
+        tls->end = (char *)(uint64_t)&cur->next;
     }
 
     CdPointCollector collector;
@@ -204,20 +154,20 @@ extern "C" void sub_140ad7660(
 
     hkpWorld_unlock((char*)world);
 
-    Struct_140ad7660_tlsEnd* tlsEnd = (Struct_140ad7660_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ad7660_curEnd* curEnd = (Struct_140ad7660_curEnd*)tlsEnd->timerCursor;
-    if ((uint64_t)curEnd < tlsEnd->timerEnd) {
-        curEnd->label = str_Et;
+    hkMonitorStream* tlsEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* curEnd = (hkMonitorStream__TimerCommand*)tlsEnd->end;
+    if ((uint64_t)curEnd < ((unsigned long long)tlsEnd->capacityMinusPadding)) {
+        curEnd->name = (const char *)str_Et;
         uint64_t tsc = __rdtsc();
-        curEnd->tsc = tsc;
-        tlsEnd->timerCursor = (uint64_t)&curEnd->unk10;
+        curEnd->timeStamp = tsc;
+        tlsEnd->end = (char *)(uint64_t)&curEnd->next;
     }
 
     int cap = collector.hitsCapAndFlags;
     collector.vftable = vtbl_141867190;
     collector.hitsSize = 0;
     if (cap >= 0) {
-        (*(void(__fastcall**)(void***, char*, unsigned int))((Struct_140ad7660_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, char*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             (void***)(&hkContainerHeapAllocator_s_alloc),
             collector.hitsData,
             (cap & 0x3FFFFFFF) << 6);

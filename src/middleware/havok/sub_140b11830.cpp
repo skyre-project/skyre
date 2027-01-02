@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "types/hkbHandIkModifier.h"
 
 namespace {
 // One hand of the modifier, 0x60 bytes; src: SHAPE (class not known)
@@ -27,18 +28,6 @@ static_assert(offsetof(Struct_140b11830_hand, elbowIndex) == 0x4C, "Struct_140b1
 static_assert(offsetof(Struct_140b11830_hand, wristIndex) == 0x50, "Struct_140b11830_hand::wristIndex");
 
 // The part of the hand IK modifier this check uses; src: SHAPE (class not known)
-struct Struct_140b11830_modifier {
-    unsigned char _pad_0[0x10];
-    void* variableBindingSet;  // 10  // src: GUESS (confidence: high) (the binding set the bone names are looked up in)
-    unsigned char _pad_18[0x38];
-    Struct_140b11830_hand* hands;       // 50  // src: GUESS (confidence: high) (handCount entries)
-    int handCount;                      // 58  // src: GUESS (confidence: high) (at most four)
-    unsigned char _pad_5C[0x4];
-};
-static_assert(sizeof(Struct_140b11830_modifier) == 0x60, "Struct_140b11830_modifier layout");
-static_assert(offsetof(Struct_140b11830_modifier, variableBindingSet) == 0x10, "Struct_140b11830_modifier::variableBindingSet");
-static_assert(offsetof(Struct_140b11830_modifier, hands) == 0x50, "Struct_140b11830_modifier::hands");
-static_assert(offsetof(Struct_140b11830_modifier, handCount) == 0x58, "Struct_140b11830_modifier::handCount");
 }
 
 extern "C" int hkString_sprintf_a5880(char* buffer, const char* format, ...);  // 140aa5880
@@ -70,7 +59,7 @@ __forceinline bool BoneIsSet(short index, void* bindings, const char* name) {
 }
 
 // Checks the bone indices and the two vectors of one hand; src: GUESS (confidence: high) (the body of the per-hand loop)
-bool CheckHand(Struct_140b11830_modifier* self, int index, void* bindings, void* error, float tolerance) {
+bool CheckHand(hkbHandIkModifier* self, int index, void* bindings, void* error, float tolerance) {
     char shoulderName[32];
     char elbowName[32];
     char wristName[32];
@@ -78,7 +67,7 @@ bool CheckHand(Struct_140b11830_modifier* self, int index, void* bindings, void*
     hkString_sprintf_a5880(elbowName, str_handsElbowIndex, index);
     hkString_sprintf_a5880(wristName, str_handsWristIndex, index);
 
-    Struct_140b11830_hand* hand = self->hands + index;
+    Struct_140b11830_hand* hand = (Struct_140b11830_hand *)self->hands.data + index;
     const bool shoulderOk = BoneIsSet(hand->shoulderIndex, bindings, shoulderName);
     const bool elbowOk = BoneIsSet(hand->elbowIndex, bindings, elbowName);
     const bool wristOk = BoneIsSet(hand->wristIndex, bindings, wristName);
@@ -104,9 +93,9 @@ bool CheckHand(Struct_140b11830_modifier* self, int index, void* bindings, void*
 
 }  // namespace
 
-extern "C" bool sub_140b11830(Struct_140b11830_modifier* self /* src: GUESS (high) */,
+extern "C" bool sub_140b11830(hkbHandIkModifier* self /* src: GUESS (high) */,
                               void* error /* src: GUESS (high) (the error string the reason is written into) */) {
-    const int handCount = self->handCount;
+    const int handCount = self->hands.size;
     if (handCount > 4)
         return Fail(error, str_YouHaveExceededTheMaximumNumberOfHands);
     if (handCount <= 0)
@@ -117,7 +106,7 @@ extern "C" bool sub_140b11830(Struct_140b11830_modifier* self /* src: GUESS (hig
     for (int i = 0;; ++i) {
         if (!CheckHand(self, i, bindings, error, tolerance))
             return false;
-        if (i + 1 >= self->handCount)
+        if (i + 1 >= self->hands.size)
             return true;
     }
 }

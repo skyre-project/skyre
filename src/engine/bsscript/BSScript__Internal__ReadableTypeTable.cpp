@@ -1,6 +1,8 @@
 // BSScript__Internal__ReadableTypeTable: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__ReadableTypeTable.h
 #include "types/BSScript__Internal__ReadableTypeTable.h"
+#include "types/_nested.h"
+#include "tls_block.h"
 #include <stdint.h>
 #include <windows.h>
 #include <intrin.h>

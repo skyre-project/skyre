@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d30470: builds a string-key record (refcounted ptrs at +0x10/+0x18/+0x20), formats key via sub_140cfc9d0/sub_140cfdd30, looks up via sub_140d0a130, then releases refs.
 #include "types/GASStringNode.h"
+#include "engine_views.h"
 #include "types/Struct_140d30470.h"
 #include "types/GFxCharacterHandle.h"
 #include "types/GMemoryHeap.h"
@@ -15,14 +16,6 @@ namespace {
 struct Struct_140d30470_xFFFFFFFFFFFFF800ULL {
     unsigned char _pad_0[0x40];
     char* emptyString;  // 40  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140d30470_xFFFFFFFFFFFFFFFCULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d30470_xFFFFFFFFFFFFFFFCULL {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -81,7 +74,7 @@ extern "C" GFxCharacterHandle* sub_140d30470(GFxCharacterHandle* self, void** na
     if (--stringNode->RefCount == 0)
         GASStringNode_ReleaseNode((Obj*)stringNode);
 
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d30470_xFFFFFFFFFFFFFFFCULL*)(ppath & 0xFFFFFFFFFFFFFFFCULL))->refCount[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(ppath & 0xFFFFFFFFFFFFFFFCULL))->refCount)[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(ppath & 0xFFFFFFFFFFFFFFFCULL));
     return self;
 }

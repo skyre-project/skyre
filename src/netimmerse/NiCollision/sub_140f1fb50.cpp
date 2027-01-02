@@ -3,54 +3,41 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/NiRefObject.h"
-
-namespace {
-// Struct_140f1fb50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f1fb50_self {
-    unsigned char _pad_0[0x28];
-    long long entries;  // 28  src: GUESS (medium)
-    unsigned char _pad_30[0x2];
-    unsigned short count;  // 32  src: GUESS (low)
-    unsigned char _pad_34[0x4];
-    unsigned int resultsCount;  // 38  src: GUESS (medium)
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140f1fb50_self) == 0x40, "Struct_140f1fb50_self layout");
-}
+#include "types/NiPick.h"
 
 extern "C" void NiBSScrapAdapter_DeallocateFromScrap(void* p);  // 14156ad00
 
-extern "C" void sub_140f1fb50(Struct_140f1fb50_self* self, char flag) {
-    self->resultsCount = 0;
+extern "C" void sub_140f1fb50(NiPick* self, char flag) {
+    self->pickResults.resultsCount = 0;
     if (flag) {
         int slotIndex = 0;  // src: GUESS (medium) loop counter over slots
-        unsigned short count = self->count;  // src: GUESS (medium) slot count at +0x32
+        unsigned short count = self->pickResults._freeIdx;  // src: GUESS (medium) slot count at +0x32
         if (count) {
             long long byteOffset = 0;  // src: GUESS (medium) byte offset into slot array
             do {
-                volatile long** slotPtr = *(volatile long***)(byteOffset + self->entries);  // src: GUESS (medium) slot pointer
+                volatile long** slotPtr = *(volatile long***)(byteOffset + (long long)self->pickResults._data);  // src: GUESS (medium) slot pointer
                 NiRefObject* refObj = (NiRefObject*)*slotPtr;  // src: GUESS (medium) first refcounted object
                 if (*slotPtr) {
                     *slotPtr = 0;
                     if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
                         refObj->DeleteThis();
                 }
-                NiRefObject* innerObj = (NiRefObject*)**(volatile long***)(byteOffset + self->entries);  // src: GUESS (medium) nested refcounted object
+                NiRefObject* innerObj = (NiRefObject*)**(volatile long***)(byteOffset + (long long)self->pickResults._data);  // src: GUESS (medium) nested refcounted object
                 if (innerObj && _InterlockedExchangeAdd((volatile long*)&innerObj->_refCount, -1) == 1)
                     innerObj->DeleteThis();
-                NiBSScrapAdapter_DeallocateFromScrap(*(void**)(self->entries + byteOffset));
+                NiBSScrapAdapter_DeallocateFromScrap(*(void**)((long long)self->pickResults._data + byteOffset));
                 ++slotIndex;
                 byteOffset += 8;
-                count = self->count;
+                count = self->pickResults._freeIdx;
             } while (slotIndex < (int)count);
         }
         unsigned short clearIndex = 0;  // src: GUESS (medium) index for zeroing slots
         if (count) {
             do {
-                *(long long*)(self->entries + 8LL * clearIndex) = 0;
+                *(long long*)((long long)self->pickResults._data + 8LL * clearIndex) = 0;
                 ++clearIndex;
-            } while (clearIndex < self->count);
+            } while (clearIndex < self->pickResults._freeIdx);
         }
-        *(unsigned int*)&self->count = 0;
+        *(unsigned int*)&self->pickResults._freeIdx = 0;
     }
 }

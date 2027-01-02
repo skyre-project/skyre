@@ -2,6 +2,10 @@
 // Layout: types/BipedAnim.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with BipedAnim.cpp.
 #include "types/NiRefObject.h"
+#include "types/NiUpdateData.h"
+#include "types/BSFixedString.h"
+#include "engine_views.h"
+#include "types/BSHandleRefObject.h"
 #include "types/TESRace.h"
 #include "types/BGSBipedObjectForm.h"
 #include "types/BSXFlags.h"
@@ -161,15 +165,6 @@ static_assert(sizeof(Struct_140218e50_slot) == 0x1428, "Struct_140218e50_slot la
 }
 
 namespace {
-// Struct_140218e50_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140218e50_out {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140218e50_out) == 0xC, "Struct_140218e50_out layout");
-}
-
-namespace {
 // Struct_140218e50_DAT_142079d78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140218e50_DAT_142079d78 {
     unsigned char _pad_0[0x8];
@@ -240,41 +235,12 @@ struct Struct_140218e50_DAT_1420ced98 {
 static_assert(sizeof(Struct_140218e50_DAT_1420ced98) == 0x24, "Struct_140218e50_DAT_1420ced98 layout");
 }
 
-// Opaque_140218e50_pn: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140218e50_pn;
-
-// Opaque_140218e50_skin: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140218e50_skin;
-
-// Opaque_140218e50_z: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140218e50_z;
-
 namespace {
 // Struct_140218e50_ch: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140218e50_ch {
     void* unk00;  // 00
 };
 static_assert(sizeof(Struct_140218e50_ch) == 0x8, "Struct_140218e50_ch layout");
-}
-
-namespace {
-// Struct_140218e50_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140218e50_cur {
-    unsigned char _pad_0[0x30];
-    void* parent;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140218e50_cur) == 0x38, "Struct_140218e50_cur layout");
-}
-
-namespace {
-// Struct_140218e50_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140218e50_m {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x1B];
-    unsigned char modelFlags;  // 23  src: GUESS (low)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140218e50_m) == 0x28, "Struct_140218e50_m layout");
 }
 
 namespace {
@@ -514,28 +480,9 @@ struct Struct_14021cc90_node {
 };
 static_assert(sizeof(Struct_14021cc90_node) == 0x130, "Struct_14021cc90_node layout");
 }
-namespace {
-// Struct_14021cc90_childHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14021cc90_childHolder {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14021cc90_childHolder) == 0x128, "Struct_14021cc90_childHolder layout");
-}
 extern "C" char DAT_1433d49d8[];
 extern "C" unsigned int sub_14021cc90(Struct_14021cc90_node* node /* src: GUESS (medium) */);
 struct TESNPC;
-namespace {
-// Struct_14021de50_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14021de50_ref {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14021de50_ref) == 0xC, "Struct_14021de50_ref layout");
-}
 namespace {
 // Struct_14021de50_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021de50_unk20 {
@@ -543,16 +490,6 @@ struct Struct_14021de50_unk20 {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14021de50_unk20) == 0x10, "Struct_14021de50_unk20 layout");
-}
-namespace {
-// Struct_14021de50_heldHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14021de50_heldHolder {
-    unsigned char _pad_0[0x20];
-    Struct_14021de50_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    void* baseForm;                        // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14021de50_heldHolder) == 0x48, "Struct_14021de50_heldHolder layout");
 }
 extern "C" void sub_1403c3ec0(TESNPC* key, void* pout);
 extern "C" char BipedAnim_HideHeadTri(BipedAnim* self, long long obj, unsigned slot);  // 14021df20
@@ -590,7 +527,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
         for (int idx = 0; idx < 0x2a; ++idx) {  // src: GUESS (high) loop over the 42 biped slots
             char* slot = (char*)&((Struct_1401944d0_unk00_el*)this)[(long long)idx];  // src: GUESS (high) slot = biped + idx*0x78
             char* model = *(char**)&((Struct_140218e50_slot*)slot)->model;
-            Struct_140218e50_cur* cur = (Struct_140218e50_cur*)(*(char**)&((Struct_140218e50_slot*)slot)->bufferedPartNode);
+            NiAVObject* cur = (NiAVObject*)(*(char**)&((Struct_140218e50_slot*)slot)->bufferedPartNode);
             if (model && cur && cur->parent && model == *(char**)&((Struct_140218e50_slot*)slot)->bufferedModel && *(char**)&((Struct_140218e50_slot*)slot)->item == *(char**)&((Struct_140218e50_slot*)slot)->bufferedItem) {
                 // unchanged slot: refresh the copy and re-attach
                 *(char**)&((Struct_140218e50_slot*)slot)->unk13D8 = *(char**)&((Struct_140218e50_slot*)slot)->unk28;
@@ -663,7 +600,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
             if (!force && (*(unsigned char*)&((Struct_140218e50_model*)model)->modelFlags & 1) && ref != *(char**)g_pPlayer && *(char*)bLoadHelmetsInBackground_BackgroundLoad &&
                 *(char*)bUseMultiThreadedFaceGen_BackgroundLoad) {
                 // queue the load instead
-                Struct_140218e50_out* out = 0;  // rbp-8
+                CountedObject* out = 0;  // rbp-8
                 if (ft == 0x1a) {
                     BipedAnim* sp = this;  // rbp-0x10
                     _InterlockedIncrement((volatile long*)this);
@@ -846,9 +783,9 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                     node->local.scale = 1.0f;
                     node->flags &= 0xfffffffeu;
                     bhkWorld::SetMotion(node, 4, 1, 1, 1);
-                    Struct_140218e50_m* m = (Struct_140218e50_m*)(*(char**)&((Struct_140218e50_slot*)slot)->model);
+                    TESModel* m = (TESModel*)(*(char**)&((Struct_140218e50_slot*)slot)->model);
                     if (m) {
-                        TESModelTextureSwap* x = (TESModelTextureSwap*)((char*)((TESModel*)m)->GetAsModelTextureSwap());
+                        TESModelTextureSwap* x = (TESModelTextureSwap*)((char*)m->GetAsModelTextureSwap());
                         if (x)
                             TESModelTextureSwap_SwapTextures((char*)x, (char*)node);
                     }
@@ -870,7 +807,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                         niAddRef((char*)node);
                         attached = node;
                         if (fp) {
-                            Opaque_140218e50_skin* skin = 0;  // rbp-0x20
+                            NiRefObject* skin = 0;  // rbp-0x20
                             BipedAnim_LoadPartFaceGenModel((char*)this, idx, (char**)&skin);
                             if (skin) {
                                 for (unsigned k = 0; k < node->children.freeIdx; ++k) {
@@ -894,7 +831,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                         }
                     }
                     char* nm[2];  // rbp+0x20 (BSFixedString)
-                    Opaque_140218e50_pn* pn = (Opaque_140218e50_pn*)BSFixedString_ctor_b0f90(nm, buf);
+                    BSFixedString* pn = (BSFixedString*)BSFixedString_ctor_b0f90(nm, buf);
                     NiObjectNET_SetName((char*)attached, (char**)pn);
                     BSFixedString_Release(nm);
                     BipedAnim* bipedHandle = this;  // rbp+0x10
@@ -914,7 +851,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                     if (*(char**)&((Struct_140218e50_slot*)slot)->item == (char*)special) {
                         NiAVObject* root = (NiAVObject*)getRoot(ref, 0);
                         if (root && !*(char**)&root->parent) {
-                            Opaque_140218e50_z* z = 0;  // rbp+8
+                            NiUpdateData* z = 0;  // rbp+8
                             NiAVObject_Update((char*)root, (char**)&z);
                         }
                         ((TESObjectREFR*)ref)->InitRagdollShapes();  // class: GUESS (confidence: low) (read, not recorded)
@@ -1095,12 +1032,12 @@ unsigned int BipedAnim::ScanChildrenForMatchFlag() {
         if (!matchNode || (((matchNode->flags) & 0x400) == 0 && ((matchNode->flags) & 0x200000) == 0))
             matchNode = 0;
     }
-    Struct_14021cc90_childHolder* childHolder = (Struct_14021cc90_childHolder*)(*(long long (**)(char*))(node->vtbl)->unk18)((char*)node);  // src: GUESS (low)
+    NiNode* childHolder = (NiNode*)(*(long long (**)(char*))(node->vtbl)->unk18)((char*)node);  // src: GUESS (low)
     unsigned int flags = matchNode != 0 ? 2u : 0u;  // src: GUESS (medium)
-    if (childHolder && childHolder->childCount) {
+    if (childHolder && childHolder->children.freeIdx) {
         do {
-            flags |= sub_14021cc90(((Struct_14021cc90_node**)childHolder->children)[childIndex++]);  // src: GUESS (low) [retyped childHolder->children -> Struct_14021cc90_node: GUESS (confidence: low), read off the code]
-        } while (childIndex < childHolder->childCount);
+            flags |= sub_14021cc90(((Struct_14021cc90_node**)childHolder->children.data)[childIndex++]);  // src: GUESS (low) [retyped childHolder->children -> Struct_14021cc90_node: GUESS (confidence: low), read off the code]
+        } while (childIndex < childHolder->children.freeIdx);
     }
     return flags;  // src: GUESS (low)
 }
@@ -1108,20 +1045,20 @@ unsigned int BipedAnim::ScanChildrenForMatchFlag() {
 // sub_14021de50  name: BipedAnim::ResolveHandleAndForwardEntry  // src: GUESS (confidence: low) (resolves handle at self+0x2770, checks entry type 0x2B, forwards to sub_14021df20, releases refs)
 char BipedAnim::ResolveHandleAndForwardEntry(unsigned flags /* src: GUESS (low) */) {
     SKD_FN(14021de50);
-    Struct_14021de50_heldHolder* holder = 0;  // src: GUESS (medium) lookup result, refcounted wrapper
+    TESObjectREFR* holder = 0;  // src: GUESS (medium) lookup result, refcounted wrapper
     char result = ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->actorRef, &holder);
-    Struct_14021de50_heldHolder* heldHolder = holder;  // src: GUESS (medium) copy of holder, released at the end
+    TESObjectREFR* heldHolder = holder;  // src: GUESS (medium) copy of holder, released at the end
     if (holder) {
-        TESForm* entry = (TESForm*)holder->baseForm;  // src: GUESS (low) object stored at holder+0x40
+        TESForm* entry = (TESForm*)holder->data.objectReference;  // src: GUESS (low) object stored at holder+0x40
         if (entry) {
             // Only entries whose type byte at +0x1A is 0x2B are forwarded.
             if (entry->formType == 0x2B) {
-                Struct_14021de50_ref* ref = 0;  // src: GUESS (medium) refcounted object handed out by sub_1403c3ec0
+                NiAVObject* ref = 0;  // src: GUESS (medium) refcounted object handed out by sub_1403c3ec0
                 sub_1403c3ec0((TESNPC*)entry, &ref);
                 result = BipedAnim_HideHeadTri(this, (long long)ref, flags);
                 char* heldRef = (char*)ref;  // src: GUESS (medium) keeps ref for the release below
                 if (ref) {
-                    long oldCount = _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1);  // src: GUESS (high) refcount before decrement
+                    long oldCount = _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1);  // src: GUESS (high) refcount before decrement
                     if (oldCount == 1)
                         result = ((char (*)(void*))(*(const NiRefObject_vtbl**)heldRef)->DeleteThis)(heldRef);
                     heldHolder = holder;
@@ -1130,7 +1067,7 @@ char BipedAnim::ResolveHandleAndForwardEntry(unsigned flags /* src: GUESS (low) 
         }
     }
     // Drop the holder's reference; free its embedded object when the count reaches zero.
-    if (heldHolder && (_InterlockedDecrement((volatile long*)&heldHolder->refCount) & 0x3FF) == 0)
-        result = ((char (*)(void*))(*(const NiRefObject_vtbl**)&heldHolder->handleRefObject)->DeleteThis)(&heldHolder->handleRefObject);
+    if (heldHolder && (_InterlockedDecrement((volatile long*)&heldHolder->_refCount) & 0x3FF) == 0)
+        result = ((char (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*heldHolder))->DeleteThis)((Struct_14021de50_unk20 **)&static_cast<BSHandleRefObject&>(*heldHolder));
     return result;
 }

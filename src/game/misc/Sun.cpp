@@ -2,6 +2,7 @@
 // Layout: types/Sun.h
 #include "mem_context.h"
 #include "types/BSSkyShaderProperty.h"
+#include "types/NiGeometryData.h"
 #include "types/BSShaderProperty.h"
 #include "types/NiRefObject.h"
 #include "types/NiShadeProperty.h"
@@ -124,9 +125,6 @@ struct Opaque_14041adf0_alloc;
 // Opaque_14041b290_boundsBuf0: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14041b290_boundsBuf0;
 
-// Opaque_14041b290_boundsBuf1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14041b290_boundsBuf1;
-
 // Opaque_14041b290_colorBuf0: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14041b290_colorBuf0;
 
@@ -141,9 +139,6 @@ struct Opaque_14041b290_uvBuf1;
 
 // Opaque_14041b290_vertBuf0: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14041b290_vertBuf0;
-
-// Opaque_14041b290_vertBuf1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14041b290_vertBuf1;
 
 namespace {
 // Struct_14041b290_glareBounds: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -524,11 +519,11 @@ void Sun::Init(NiNode* root /* src: COMMONLIB (Init parameter a_root) */) {
     this->SkyObject::Init(root);
 
     Opaque_14041b290_vertBuf0* vertBuf0;  // src: GUESS (low)
-    Opaque_14041b290_vertBuf1* vertBuf1;  // src: GUESS (low)
+    NiGeometryData* vertBuf1;  // src: GUESS (low)
     Opaque_14041b290_uvBuf0* uvBuf0;  // src: GUESS (low)
     Opaque_14041b290_boundsBuf0* boundsBuf0;  // src: GUESS (low)
     Opaque_14041b290_uvBuf1* uvBuf1;  // src: GUESS (low)
-    Opaque_14041b290_boundsBuf1* boundsBuf1;  // src: GUESS (low)
+    NiGeometryData* boundsBuf1;  // src: GUESS (low)
     Opaque_14041b290_colorBuf0* colorBuf0;  // src: GUESS (low)
     Opaque_14041b290_colorBuf1* colorBuf1;  // src: GUESS (low)
 

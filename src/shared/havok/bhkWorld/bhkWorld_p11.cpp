@@ -2,6 +2,7 @@
 // Layout: types/bhkWorld.h
 #include "mem_context.h"
 #include "types/bhkWorld.h"
+#include "types/hkpWorldObject.h"
 #include "types/hkpWorld.h"
 #include "types/ahkpWorld.h"
 #include <intrin.h>
@@ -10,15 +11,6 @@
 #include "collision_owner_write_lock.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14104e3f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14104e3f0_obj {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14104e3f0_obj) == 0x28, "Struct_14104e3f0_obj layout");
-}
 
 namespace {
 // Struct_14104e3f0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -225,7 +217,7 @@ void bhkWorld::RemoveBatchedEntitiesPartial() {
             int releaseCount = count - keepCount;  // src: GUESS (medium) entries released this pass
             if (releaseCount > 0) hkpWorld_removeEntityBatch(world, &((unsigned long long*)this)[(unsigned)keepCount + 0x130], releaseCount);
             for (unsigned i = keepCount; i < this->pendingRemoveEntityCount; ++i) {
-                Struct_14104e3f0_obj* obj = (Struct_14104e3f0_obj*)pendingArr[i];  // src: GUESS (medium)
+                hkpWorldObject* obj = (hkpWorldObject*)pendingArr[i];  // src: GUESS (medium)
                 Struct_14104e3f0_objBase* objBase = (Struct_14104e3f0_objBase*)&obj->collidable;  // src: GUESS (low)
                 if (objBase->broadPhaseType == 1) {
                     Struct_14104e3f0_link* link = (Struct_14104e3f0_link*)((char*)objBase + objBase->ownerOffset);  // src: GUESS (low)
@@ -233,7 +225,7 @@ void bhkWorld::RemoveBatchedEntitiesPartial() {
                         Struct_14104e3f0_owner* owner = link->wrapper;  // src: GUESS (low)
                         if (owner) {
                             owner->flags &= 0xffdf;
-                            obj = (Struct_14104e3f0_obj*)pendingArr[i];
+                            obj = (hkpWorldObject*)pendingArr[i];
                         }
                     }
                 }

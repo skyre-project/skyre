@@ -2,6 +2,8 @@
 // Layout: types/QueuedPromoteQuestTask.h
 #include "mem_context.h"
 #include "types/SynchronizedPriorityQueue.h"
+#include "types/BSTScatterTableEntry_64_64.h"
+#include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/TESQuest.h"
 #include "types/NiRefObject.h"
@@ -56,15 +58,6 @@ static_assert(sizeof(Struct_1403def40_entry) == 0x10, "Struct_1403def40_entry la
 }
 
 namespace {
-// Struct_1403def40_newEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403def40_newEntry {
-    long long key;                    // 00  src: GUESS (medium)
-    unsigned char values[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403def40_newEntry) == 0x10, "Struct_1403def40_newEntry layout");
-}
-
-namespace {
 // Struct_1403df6e0_slotTable_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403df6e0_slotTable_el {
     unsigned int threadID;  // 00  src: GUESS (medium)
@@ -83,17 +76,6 @@ static_assert(sizeof(Struct_1403df6e0_unk00) == 0x10, "Struct_1403df6e0_unk00 la
 }
 
 namespace {
-// Struct_1403def40_valueArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403def40_valueArr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403def40_valueArr) == 0x18, "Struct_1403def40_valueArr layout");
-}
-
-namespace {
 struct Struct_1403df6e0_tlsSlot;
 }
 namespace {
@@ -106,15 +88,6 @@ struct Struct_1403df6e0_entry {
     unsigned long queueLock;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403df6e0_entry) == 0x38, "Struct_1403df6e0_entry layout");
-}
-
-namespace {
-// Struct_1403df6e0_guardObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403df6e0_guardObj {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403df6e0_guardObj) == 0x8, "Struct_1403df6e0_guardObj layout");
 }
 
 namespace {
@@ -245,9 +218,9 @@ unsigned QueuedPromoteQuestTask::AddValueToKeyedArray(int value /* src: GUESS (m
         Functor f = {vtbl_1417e16e8, (char*)arr};
         unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, &f, arr->capacity, 0x20);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu) {
-            Struct_1403def40_newEntry* newEntry = (Struct_1403def40_newEntry*)&((Struct_1403def40_arr_el*)(*(char**)arr))[(unsigned long long)idx];  // src: GUESS (medium)
+            BSTScatterTableEntry_64_64* newEntry = (BSTScatterTableEntry_64_64*)&((Struct_1403def40_arr_el*)(*(char**)arr))[(unsigned long long)idx];  // src: GUESS (medium)
             newEntry->key = (long long)key;
-            BSTArray_unsigned_int_ctor_ddb70((char*)&newEntry->values, (char*)&tmp);
+            BSTArray_unsigned_int_ctor_ddb70((char*)&newEntry->value, (char*)&tmp);
         }
         entry = (Struct_1403def40_entry*)&((Struct_1403def40_arr_el*)(*(char**)arr))[(unsigned long long)idx];
         if (tmp.data) {
@@ -257,9 +230,9 @@ unsigned QueuedPromoteQuestTask::AddValueToKeyedArray(int value /* src: GUESS (m
         BSTArrayBase_dtor_e0ca0(&tmp.count);
         BSTArrayHeapAllocator_dtor();
     }
-    Struct_1403def40_valueArr* valueArr = (Struct_1403def40_valueArr*)&entry->values;  // src: GUESS (medium)
+    clib::BSTArray<void>* valueArr = (clib::BSTArray<void>*)&entry->values;  // src: GUESS (medium)
     Functor valueFunctor = {vtbl_1417e16e8, (char*)valueArr};
-    unsigned result = BSTArrayBase_AddUninitialized((unsigned*)&valueArr->count, &valueFunctor, valueArr->capacity, 4);  // src: GUESS (medium)
+    unsigned result = BSTArrayBase_AddUninitialized((unsigned*)&valueArr->size, &valueFunctor, valueArr->capacity, 4);  // src: GUESS (medium)
     if (result != 0xFFFFFFFFu)
         *&((int*)(*(char**)valueArr))[result] = value;
     return result;
@@ -278,7 +251,7 @@ long long QueuedPromoteQuestTask::Finish_1403df6e0() {
     int slotKey = this->priority;  // src: GUESS (medium) (key packed in task header)
     unsigned char bucket = slotKey >> 16;  // src: GUESS (medium) (high bits select bucket)
     Struct_1403df6e0_entry* entry = (Struct_1403df6e0_entry*)((void**)((SynchronizedPriorityQueue*)mgr)->queues)[bucket];  // src: GUESS (medium) (table entry for bucket)
-    Struct_1403df6e0_guardObj* guardState = 0;  // src: GUESS (medium) (output of BSAutoLock)
+    clib::BSSpinLock* guardState = 0;  // src: GUESS (medium) (output of BSAutoLock)
     BSAutoLock_BSSpinLock_ctor((void**)&guardState, &entry->queueLock);
     Struct_1403df6e0_tlsSlot* tlsSlot = entry->tlsSlot;  // src: GUESS (medium) (per-thread slot descriptor)
     void* threadValue = TlsGetValue(tlsSlot->tlsIndex);  // src: GUESS (high) (TLS slot read)
@@ -295,12 +268,12 @@ long long QueuedPromoteQuestTask::Finish_1403df6e0() {
         }
     }
     sub_14019d530(threadValue, &selfRef);
-    Struct_1403df6e0_guardObj* guardObj = guardState;  // src: GUESS (medium) (guard object to release)
+    clib::BSSpinLock* guardObj = guardState;  // src: GUESS (medium) (guard object to release)
     if (guardObj) {
         _mm_lfence();
-        if (guardObj->ownerThread == GetCurrentThreadId()) {
+        if (guardObj->owningThread == GetCurrentThreadId()) {
             if ((long)guardObj->lockCount == 1) {
-                guardObj->ownerThread = 0;
+                guardObj->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&guardObj->lockCount, 0, 1);
             } else {

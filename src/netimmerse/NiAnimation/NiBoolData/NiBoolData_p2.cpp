@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiBoolData.cpp.
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/Struct_140f75d10.h"
 #include <intrin.h>
 #include <windows.h>
@@ -16,15 +17,6 @@
 #include "global_names.h"  // global names
 #include "new_object.h"
 
-namespace {
-// Struct_140f75330_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f75330_oldRef {
-    long unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f75330_oldRef) == 0xC, "Struct_140f75330_oldRef layout");
-}
 extern "C" char DAT_141a56de8[];
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
@@ -85,7 +77,7 @@ __int64 NiBoolData::GetSequenceData(float startTime /* src: GUESS (low) */, floa
     __int64 ret;  // src: GUESS (medium)
     NiObject* sharedRef;  // src: GUESS (medium)
     unsigned keyCount;  // src: GUESS (high)
-    volatile Struct_140f75330_oldRef* oldRef;  // src: GUESS (medium)
+    volatile CountedObject* oldRef;  // src: GUESS (medium)
     NiObject* copyRefAlias;  // src: GUESS (medium)
     NiObject* copyRef;  // src: GUESS (medium)
     __int64 args[2];  // src: GUESS (low)
@@ -107,7 +99,7 @@ __int64 NiBoolData::GetSequenceData(float startTime /* src: GUESS (low) */, floa
         NiAnimationKey_CopySequence(5, this->type, this->pkKeys, keyCount, startTime, endTime, args, &argCount);
         ret = NiBoolData_ReplaceAnim(sharedRef, (void*)args[0], argCount, this->type);  // src: GUESS (low)
     }
-    oldRef = (Struct_140f75330_oldRef*)*outRef;
+    oldRef = (CountedObject*)*outRef;
     if (*outRef != (volatile long*)sharedRef) {
         if (sharedRef) {
             _InterlockedIncrement((volatile long*)&sharedRef->_refCount);

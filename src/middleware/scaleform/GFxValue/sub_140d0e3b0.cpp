@@ -2,39 +2,16 @@
 // sub_140d0e3b0: resolve a Scaleform GFx Value / GASValue to an object pointer.
 #include <stdint.h>
 #include "types/GFxValueTaggedSlot.h"
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GFxASCharacter.h"
+#include "types/GASValue.h"
 #include "types/GASEnvironment.h"
-
-namespace {
-// Struct_140d0e3b0_res: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d0e3b0_res {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0e3b0_res) == 0x14, "Struct_140d0e3b0_res layout");
-}
 
 // GASEnvironment in sub_140d0e3b0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
-// Struct_140d0e3b0_scope: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d0e3b0_scope {
-    unsigned char _pad_0[0x8];
-    int count;  // 08  src: GUESS (low)
-    unsigned char _pad_C[0x8C];
-    unsigned char objectInterface[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0e3b0_scope) == 0xA0, "Struct_140d0e3b0_scope layout");
-}
-
-namespace {
 // Struct_140d0e3b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GASValue at the same offsets
-struct Struct_140d0e3b0_a1 {
-    unsigned char T;  // 00
-    unsigned char _pad_1[0x7];
-    void* payload;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0e3b0_a1) == 0x10, "Struct_140d0e3b0_a1 layout");
 }
 
 namespace {
@@ -56,7 +33,7 @@ extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" GFxValueTaggedSlot* GASValue_ResolveFunctionName(char* self, char* valueTaggedSlot, char* environment);  // 140d0d4c0
 extern "C" void GASEnvironment_LogScriptError(char* self, const char* pfmt, ...);  // 140d2b910
-extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* self, GASEnvironment* environment);
+extern "C" char* sub_140d0e3b0(GASValue* self, GASEnvironment* environment);
 
 namespace {
 
@@ -85,7 +62,7 @@ struct GetterFrame {
 
 }  // namespace
 
-extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* self /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (medium) */) {
+extern "C" char* sub_140d0e3b0(GASValue* self /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (medium) */) {
     unsigned char tag = self->T;
     switch (tag) {
     case 6:
@@ -98,12 +75,12 @@ extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* self /* src: GUESS (medium) 
     }
     case 9:
         if (self->T == 9) {
-            Struct_140d0e3b0_scope* scope = (Struct_140d0e3b0_scope*)environment->Target;
+            GFxASCharacter* scope = environment->Target;
             if (scope) {
-                int cnt = scope->count + 1;
+                int cnt = scope->RefCount + 1;
                 GFxVal val19;
                 val19.type = 0;
-                scope->count = cnt;
+                scope->RefCount = cnt;
                 if (self->T == 9) {
                     Struct_140d0e3b0_inner* inner = (Struct_140d0e3b0_inner*)self->payload;
                     char* getter = (char*)inner->getter;
@@ -125,7 +102,7 @@ extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* self /* src: GUESS (medium) 
                         GASValue_assign(&val19.type, &val20.type);
                         if (val20.type >= 5u)
                             GASValue_DropRefs(&val20.type);
-                        char* res = sub_140d0e3b0((Struct_140d0e3b0_a1*)(&val19), environment);
+                        char* res = sub_140d0e3b0((GASValue*)(&val19), environment);
                         if (val19.type >= 5u)
                             GASValue_DropRefs(&val19.type);
                         GRefCountNTSImpl_Release((char*)scope);
@@ -144,24 +121,24 @@ extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* self /* src: GUESS (medium) 
     case 11: {
         RefPair rp;
         GASValue_ResolveFunctionName((char*)self, (char*)&rp, (char*)environment);
-        Struct_140d0e3b0_res* res = (Struct_140d0e3b0_res*)rp.a;
+        GRefCountBaseGC_323* res = (GRefCountBaseGC_323*)rp.a;
         if (res) {
             unsigned char f = rp.flags;
             if ((f & 2) == 0) {
-                int rc = res->refCount;
+                int rc = res->RefCount;
                 if ((rc & 0x3ffffff) != 0) {
-                    res->refCount = rc - 1;
+                    res->RefCount = rc - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)res);
                     f = rp.flags;
                 }
             }
             rp.a = 0;
             if ((f & 1) == 0) {
-                Struct_140d0e3b0_res* b = (Struct_140d0e3b0_res*)rp.b;
+                GRefCountBaseGC_323* b = (GRefCountBaseGC_323*)rp.b;
                 if (b) {
-                    int rc = b->refCount;
+                    int rc = b->RefCount;
                     if ((rc & 0x3ffffff) != 0) {
-                        b->refCount = rc - 1;
+                        b->RefCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)b);
                     }
                 }
@@ -170,11 +147,11 @@ extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* self /* src: GUESS (medium) 
         }
         rp.a = 0;
         if ((rp.flags & 1) == 0) {
-            Struct_140d0e3b0_res* b = (Struct_140d0e3b0_res*)rp.b;
+            GRefCountBaseGC_323* b = (GRefCountBaseGC_323*)rp.b;
             if (b) {
-                int rc = b->refCount;
+                int rc = b->RefCount;
                 if ((rc & 0x3ffffff) != 0) {
-                    b->refCount = rc - 1;
+                    b->RefCount = rc - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)b);
                     return 0;
                 }

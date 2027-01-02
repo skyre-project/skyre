@@ -2,6 +2,7 @@
 // Layout: types/Moon.h
 #include "mem_context.h"
 #include "types/Stars.h"
+#include "engine_views.h"
 #include "types/NiObject.h"
 #include "ref_release.h"
 #include "types/BSShaderProperty.h"
@@ -42,15 +43,6 @@ struct Struct_setFade_xoff {
     float unk04;                        // 04
     float unk08;                        // 08
 };
-}
-
-namespace {
-// Struct_14040e0f0_newTexture: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14040e0f0_newTexture {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14040e0f0_newTexture) == 0xC, "Struct_14040e0f0_newTexture layout");
 }
 
 namespace {
@@ -508,7 +500,7 @@ unsigned int Moon::Update_14040e0f0(Sky* sky /* src: GUESS (high) */) {
         char* texture = 0;  // src: GUESS (medium)
         BSTextureDB_Demand(pickSource((char*)this), (volatile long**)&ownedRef, true, 0, 3, 0, 1);
         BSShaderManager_GetTexture(pickSource((char*)this), 1, (void**)&texture, 0);
-        Struct_14040e0f0_newTexture* newTexture = (Struct_14040e0f0_newTexture*)texture;  // src: GUESS (medium)
+        CountedObject* newTexture = (CountedObject*)texture;  // src: GUESS (medium)
         if (newTexture) {
             char* oldTexture = shaderProp->texture;  // src: GUESS (medium)
             if (oldTexture != (char*)newTexture) {

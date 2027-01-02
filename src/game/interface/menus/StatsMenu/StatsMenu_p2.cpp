@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "array_element.h"
 #include "types/_A0xd9af04ff__GetStatsNode.h"
+#include "types/NiUpdateData.h"
 #include "types/BGSPerk.h"
 #include "types/BSTEventSink.h"
 #include "ref_release.h"
@@ -59,15 +60,6 @@ struct Struct_1409794f0_q {
     long long node;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409794f0_q) == 0x58, "Struct_1409794f0_q layout");
-}
-
-namespace {
-// Struct_1409794f0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409794f0_unk00 {
-    unsigned char _pad_0[0x48];
-    int perkNodeIndex;  // 48  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409794f0_unk00) == 0x4C, "Struct_1409794f0_unk00 layout");
 }
 
 namespace {
@@ -643,8 +635,6 @@ typedef void (*VDel)(char*);
 inline void* vfn(void* obj, int off) { return *(void**)(*(char**)obj + off); }
 inline float& F_14097bd30(char* b, int o) { return *(float*)(b + o); }
 }
-// Opaque_14097c4b0_unusedOut: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14097c4b0_unusedOut;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_CreateInstance(char* a1);  // 1402a37d0
 extern "C" void StatsMenu_SetupCamera(StatsMenu* self);  // 14097bd30
@@ -850,7 +840,7 @@ void StatsMenu::GetNodeInfo(long long* outSlot /* src: GUESS (medium) */, long l
         }
         // perkTree lives at +0x118 of the resolved ActorValueInfo.
         BGSSkillPerkTreeNode* form = ActorValueList_GetActorValueInfo(id)->perkTree;  // src: GUESS (medium)
-        int v = ((Struct_1409794f0_unk00*)recRef->statsNode)->perkNodeIndex;  // src: GUESS (low)
+        int v = ((StatsNode*)recRef->statsNode)->perkNodeIndex;  // src: GUESS (low)
         Query q;  // src: GUESS (low)
         BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor((clib::BSTScatterTable*)&q);
         q.out = 0;
@@ -1325,7 +1315,7 @@ long long StatsMenu::InitializeScene() {
 
     UI3DSceneManager_pInstance->AttachChild(this->skydomeNode, 6);
 
-    Opaque_14097c4b0_unusedOut* unusedOut = nullptr;  // src: GUESS (low)
+    NiUpdateData* unusedOut = nullptr;  // src: GUESS (low)
     NiAVObject_Update(this->skydomeNode, &unusedOut);
     StatsMenu_SetupCamera(this);
 
@@ -1535,7 +1525,7 @@ bool StatsMenu::HasUnmetPerkRequirements() {
                 valueId = *ARRAY_ELEMENT(unsigned int, this->skillTrees.data, index);
             }
             BGSSkillPerkTreeNode* perkTree = ActorValueList_GetActorValueInfo(valueId)->perkTree;
-            int rank = ((StatsNode*)this->statsNode)->perkNodeIndex;  // src: GUESS (low)
+            int rank = this->statsNode->perkNodeIndex;  // src: GUESS (low)
             Blk blk;  // src: GUESS (medium)
             ((char* (*)(void* blk /* src: GUESS (low) */))BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor)(&blk);
             long long lastNode = 0;  // src: GUESS (low)

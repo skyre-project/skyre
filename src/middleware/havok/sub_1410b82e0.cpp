@@ -1,14 +1,6 @@
 // name: hkFixedConstraintCinfo::BuildConstraint  // src: GUESS (confidence: medium) (makes a fixed constraint from two frames with the constraint construction kit)
 #include "task_msg_ref28_spin_guard.h"
-
-namespace {
-// Struct_1410b82e0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410b82e0_r {
-    unsigned char _pad_0[0x170];
-    unsigned char transform[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b82e0_r) == 0x178, "Struct_1410b82e0_r layout");
-}
+#include "types/hkpEntity.h"
 
 namespace {
 // Struct_1410b82e0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -35,7 +27,7 @@ struct Struct_1410b82e0_t {
     void* constraint;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     Struct_1410b82e0_t_unk18* bodyA;    // 18  src: GUESS (medium)
-    Struct_1410b82e0_r* bodyB;          // 20  src: GUESS (medium)
+    hkpEntity* bodyB;          // 20  src: GUESS (medium)
     int pivotIndexB;                          // 28  src: GUESS (low)
     int basisIndexB;                          // 2C  src: GUESS (low)
     char constrainAngular;                         // 30  src: GUESS (medium)
@@ -63,9 +55,9 @@ extern "C" void sub_1410b82e0(Struct_1410b82e0_t* t, Opaque_1410b82e0_a* a) {
     char L4[0x10];
     (*(void (**)(void*))(t->vtbl)->unk20)(t);
     hkpConstraintConstructionKit_begin(L0, t->constraint);
-    Struct_1410b82e0_r* r = t->bodyB;
+    hkpEntity* r = t->bodyB;
     hkTransform_setMulInverseMul_a4460(L1, &t->bodyA->unk170, a);
-    hkTransform_setMulInverseMul_a4460(L2, &r->transform, a);
+    hkTransform_setMulInverseMul_a4460(L2, &r->motion.motionState, a);
     hkpConstraintConstructionKit_setPivotA(L0, L3);
     hkpConstraintConstructionKit_setAngularBasisA(L0, L1);
     t->pivotIndexB = hkpConstraintConstructionKit_setPivotB(L0, L4);

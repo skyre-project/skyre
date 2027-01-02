@@ -5,9 +5,9 @@
 #include <cstddef>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
-
-// Opaque_140b12700_localFrame: an hkLocalFrame the code only passes on; src: SHAPE (opaque placeholder, class not known)
-struct Opaque_140b12700_localFrame;
+#include "types/_hk.h"
+#include "types/hkLocalFrame.h"
+#include "types/hkbHandIkModifier.h"
 
 namespace {
 // one entry of hkbHandIkModifier's hand array (+0x50), 0x60 bytes; src: SHAPE (fields as this function reads them)
@@ -34,7 +34,7 @@ static_assert(offsetof(Struct_140b12700_hand, wristIndex) == 0x50, "hand wrist")
 // one entry of the modifier's internal hand data (+0x68), 0x80 bytes; src: SHAPE
 struct Struct_140b12700_handData {
     unsigned char _pad_0[0x40];
-    Opaque_140b12700_localFrame* localFrame;  // 40  // src: GUESS (confidence: medium) (given to hkLocalFrame::getTransformToRoot)
+    hkLocalFrame* localFrame;  // 40  // src: GUESS (confidence: medium) (given to hkLocalFrame::getTransformToRoot)
     void* unk48;                              // 48
     void* unk50;                              // 50
     int16_t frameBoneIndex;                   // 58  // src: GUESS (confidence: medium) (bone the local frame hangs on)
@@ -44,13 +44,6 @@ static_assert(sizeof(Struct_140b12700_handData) == 0x80, "Struct_140b12700_handD
 static_assert(offsetof(Struct_140b12700_handData, frameBoneIndex) == 0x58, "handData bone");
 
 // the modifier; src: SHAPE (only the two arrays used here)
-struct Struct_140b12700_modifier {
-    unsigned char _pad_0[0x50];
-    Struct_140b12700_hand* hands;  // 50  // src: GUESS (confidence: medium)
-    unsigned char _pad_58[0x10];
-    Struct_140b12700_handData* handData;  // 68  // src: GUESS (confidence: medium)
-};
-static_assert(sizeof(Struct_140b12700_modifier) == 0x70, "Struct_140b12700_modifier layout");
 
 // hkQsTransform; src: SHAPE
 struct Struct_140b12700_qs {
@@ -61,10 +54,6 @@ struct Struct_140b12700_qs {
 static_assert(sizeof(Struct_140b12700_qs) == 0x30, "Struct_140b12700_qs layout");
 
 // hkTransform (rotation columns + translation); src: SHAPE
-struct Struct_140b12700_transform {
-    __m128 cols[4];  // 00
-};
-static_assert(sizeof(Struct_140b12700_transform) == 0x40, "Struct_140b12700_transform layout");
 
 // hkaPose, the parts used; src: SHAPE
 struct Struct_140b12700_pose {
@@ -112,8 +101,8 @@ static_assert(offsetof(Struct_140b12700_setup, endBoneRotationOffsetLS) == 0x70,
 
 extern "C" float crt_cosf(float x);  // 1415a98e8: cosf
 extern "C" Struct_140b12700_qs* hkaPose_calculateBoneModelSpace(Struct_140b12700_pose* self, int idx);  // 140aa0650: hkaPose::GetBoneModelSpace
-extern "C" void hkLocalFrame_getTransformToRoot(Opaque_140b12700_localFrame* frame, Struct_140b12700_transform* toRoot);  // 140ab50f0: hkLocalFrame::getTransformToRoot
-extern "C" void hkQsTransform_setFromTransform(Struct_140b12700_qs* self, const Struct_140b12700_transform* transform);  // 140aa82a0: hkQsTransform::setFromTransform
+extern "C" void hkLocalFrame_getTransformToRoot(hkLocalFrame* frame, clib::hkTransformf* toRoot);  // 140ab50f0: hkLocalFrame::getTransformToRoot
+extern "C" void hkQsTransform_setFromTransform(Struct_140b12700_qs* self, const clib::hkTransformf* transform);  // 140aa82a0: hkQsTransform::setFromTransform
 extern "C" bool* hkaTwoJointsIkSolver_solve(bool* result, const Struct_140b12700_setup* setup, Struct_140b12700_pose* pose);  // 140aa0a10: hkaTwoJointsIkSolver::solve
 
 extern "C" __m128 DAT_1419ba670;  // zero vector
@@ -189,11 +178,11 @@ static __forceinline const Struct_140b12700_qs* BoneModelSpace(Struct_140b12700_
 
 }  // namespace
 
-extern "C" void sub_140b12700(Struct_140b12700_modifier* self /* src: GUESS (high) */, int hand /* src: GUESS (high) */,
+extern "C" void sub_140b12700(hkbHandIkModifier* self /* src: GUESS (high) */, int hand /* src: GUESS (high) */,
                               float positionOnFraction /* src: GUESS (medium) */, float rotationOnFraction /* src: GUESS (medium) */,
                               float onFraction /* src: GUESS (medium) */, const __m128* targetMS /* src: GUESS (high) */,
                               const __m128* targetRotationMS /* src: GUESS (high) */, Struct_140b12700_pose* pose /* src: GUESS (high) */) {
-    const Struct_140b12700_hand* handInfo = &self->hands[hand];
+    const Struct_140b12700_hand* handInfo = &((Struct_140b12700_hand *)self->hands.data)[hand];
 
     Struct_140b12700_setup setup;
     _mm_store_ps(&setup.cosineMaxHingeAngle, kVec4_Neg1_1_0_1);
@@ -232,14 +221,14 @@ extern "C" void sub_140b12700(Struct_140b12700_modifier* self /* src: GUESS (hig
     setup.endBoneRotationOffsetLS = Normalize4(setup.endBoneRotationOffsetLS);
     setup.endTargetRotationMS = Normalize4(targetRotation);
 
-    const Struct_140b12700_handData* data = &self->handData[hand];
+    const Struct_140b12700_handData* data = &((Struct_140b12700_handData *)self->internalHandData.data)[hand];
     if ((data->unk48 || data->unk50) && data->unk50 && data->frameBoneIndex >= 0) {
         // Express the hand's local frame relative to the wrist and fold it into the end bone offset.
         const Struct_140b12700_qs* wrist = BoneModelSpace(pose, wristIndex);
         const __m128 wristPos = wrist->translation;
         const __m128 wristRot = wrist->rotation;
 
-        alignas(16) Struct_140b12700_transform frameToBone;
+        alignas(16) clib::hkTransformf frameToBone;
         hkLocalFrame_getTransformToRoot(data->localFrame, &frameToBone);
         alignas(16) Struct_140b12700_qs frameLocal;
         hkQsTransform_setFromTransform(&frameLocal, &frameToBone);

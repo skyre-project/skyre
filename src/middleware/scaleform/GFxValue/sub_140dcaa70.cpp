@@ -4,6 +4,7 @@
 // a1+0x20): bold, italic, underline, size (twips / 20), font, color, letterSpacing, kerning, url and (caps flag)
 // alpha; absent fields are published as undefined/null (type byte 1, copied with sub_140d0b700).
 #include "types/GASGlobalContext.h"
+#include "types/GASStringNode.h"
 #include "types/GASTextFormatObject.h"
 #include "types/GASStringContext.h"
 #include "types/GFxTextFormatRecord.h"
@@ -30,14 +31,6 @@ namespace {
 struct Struct_strProp_a2 {
     unsigned char _pad_0[0x4F8];
     long long unk4F8;  // 4F8
-};
-}
-
-namespace {
-// Struct_strProp_v33: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_strProp_v33 {
-    unsigned char _pad_0[0x10];
-    int unk10;  // 10
 };
 }
 
@@ -122,13 +115,13 @@ __forceinline void strProp(char* a1, long long* a2, bool present, unsigned long 
         unsigned long long s = *tagged & 0xfffffffffffffffcull;
         v33 = (char*)GASStringManager_CreateStringNode_0a130(((Struct_strProp_a2*)(*(char**)a2))->unk4F8, (char*)(s + 0xc),
                                                              *(unsigned long long*)s & 0x7fffffffffffffffull);
-        ++((Struct_strProp_v33*)v33)->unk10;
+        ++((GASStringNode*)v33)->RefCount;
         v74.type = 5;
         *(char**)&v74.d = v33;
-        ++((Struct_strProp_v33*)v33)->unk10;
+        ++((GASStringNode*)v33)->RefCount;
         setMember(a1, a2, name, len, &v74, flagsDw);
         GASValue_dtor(&v74);
-        if (--((Struct_strProp_v33*)v33)->unk10 == 0)
+        if (--((GASStringNode*)v33)->RefCount == 0)
             GASStringNode_ReleaseNode(v33);
     } else {
         void* v7 = GASValue_ctor_0b700(&v76, v73);

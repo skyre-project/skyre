@@ -3,6 +3,7 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with MovementAgentPathFollowerStandard.cpp.
 #include "array_element.h"
 #include "types/BSPathingNode.h"
+#include "types/BSPathingFaceTarget.h"
 #include "types/MovementAgent.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "types/IMovementQueryActorAvoidance.h"
@@ -68,14 +69,6 @@ struct Struct_1411d25d0_a0 {
 }
 
 namespace {
-// Struct_1411d1bb0_unk90_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411d1bb0_unk90_el {
-    unsigned char unk00[0x48];  // 00
-};
-static_assert(sizeof(Struct_1411d1bb0_unk90_el) == 0x48, "Struct_1411d1bb0_unk90_el layout");
-}
-
-namespace {
 // Struct_1411d11e0_state: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411d11e0_state {
     unsigned char _pad_0[0xF0];
@@ -128,9 +121,6 @@ struct Opaque_1411da7e0_query_ctx;
 
 // Opaque_1411d0ee0_nodeB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d0ee0_nodeB;
-
-// Opaque_1411d16a0_innerObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1411d16a0_innerObj;
 
 // Opaque_1411d19a0_nodes: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d19a0_nodes;
@@ -488,7 +478,7 @@ bool MovementAgentPathFollowerStandard::ShouldRotateAtGoal() {
     IMovementQueryState* lookupObj = (IMovementQueryState*)((char* (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(controller))->GetInterface_3)(controller, IMovementQueryState_TypeString);  // src: GUESS (low)
     bool innerCheck = false;  // src: GUESS (low)
     if (lookupObj) {
-        Opaque_1411d16a0_innerObj* innerObj = (Opaque_1411d16a0_innerObj*)(char*)((IMovementQueryState*)lookupObj)->QFaceTarget();  // src: GUESS (low)
+        BSPathingFaceTarget* innerObj = (BSPathingFaceTarget*)(char*)((IMovementQueryState*)lookupObj)->QFaceTarget();  // src: GUESS (low)
         if (BSPathingFaceTarget_HasFaceTarget((char*)innerObj))
             innerCheck = true;
     }
@@ -603,8 +593,8 @@ float MovementAgentPathFollowerStandard::GetPathEndThreshold() {
         if (pathData && pathData->pathNodes.size != 0) {
             uint32_t count = pathData->pathNodes.size;  // src: GUESS (low) element count
             // last node: 0x48-byte entries after the node array
-            Struct_1411d1bb0_unk90_el* last = (Struct_1411d1bb0_unk90_el*)pathData->pathNodes.data + (count - 1);
-            BSPathingNode* node = (BSPathingNode*)last;  // src: GUESS (low) 0x48-byte entries
+            BSPathingNode* last = (BSPathingNode*)pathData->pathNodes.data + (count - 1);
+            BSPathingNode* node = last;  // src: GUESS (low) 0x48-byte entries
             if (node == 0 ||
                 (!pathData->isIncomplete &&
                  pathData->lastLoadedVirtualNodeIndex == pathData->virtualNodeCount - 1 &&

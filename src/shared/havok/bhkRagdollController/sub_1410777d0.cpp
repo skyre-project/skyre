@@ -1,6 +1,7 @@
 // name: bhkRagdollController::UpdateBodyStates  // src: GUESS (confidence: low) (loops an index list, dispatches on vtbl+0x58 kind 2/7 to per-body helpers, always returns 0)
 // sub_1410777d0: iterate int index list at +0x30, dispatch per-object vtbl+0x58 kind (13/2/7) to helpers
 #include "global_names.h"  // global names
+#include "types/hkpConstraintInstance.h"
 
 namespace {
 // Struct_1410777d0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -9,15 +10,6 @@ struct Struct_1410777d0_obj {
     int unkCC;  // CC
 };
 static_assert(sizeof(Struct_1410777d0_obj) == 0xD0, "Struct_1410777d0_obj layout");
-}
-
-namespace {
-// Struct_1410777d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410777d0_entry {
-    unsigned char _pad_0[0x18];
-    void* constraintData;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410777d0_entry) == 0x20, "Struct_1410777d0_entry layout");
 }
 
 namespace {
@@ -54,10 +46,10 @@ extern "C" char sub_1410777d0(Struct_1410777d0_self* self /* src: GUESS (medium)
         long long objIndex = ((int*)self->bodyIndices)[index];  // src: GUESS (medium) 1-based slot index
         if ((int)objIndex - 1 < 0)
             continue;
-        Struct_1410777d0_entry* entry = (Struct_1410777d0_entry*)*(char**)((char*)self->constraints + objIndex * 8 - 8);  // src: GUESS (low) list entry
+        hkpConstraintInstance* entry = (hkpConstraintInstance*)*(char**)((char*)self->constraints + objIndex * 8 - 8);  // src: GUESS (low) list entry
         if (!entry)
             continue;
-        Struct_1410777d0_obj* obj = (Struct_1410777d0_obj*)entry->constraintData;  // src: GUESS (low) body object held by entry
+        Struct_1410777d0_obj* obj = (Struct_1410777d0_obj*)entry->data;  // src: GUESS (low) body object held by entry
         int kind = (*(int (**)(void*))(*(char**)obj + 0x58))(obj);  // src: GUESS (medium) object kind from vtbl+0x58
         if (kind == 0xd) {
             obj = (Struct_1410777d0_obj*)hkpMalleableConstraintData_getWrappedConstraintData(obj);

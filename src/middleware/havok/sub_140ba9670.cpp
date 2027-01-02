@@ -1,5 +1,7 @@
 // name: hkpSaveContactPointsUtil_SaveAgentsOfEntities  // src: GUESS (confidence: medium) (goes through the agents of n bodies and adds each once to the physics system; both saveContactPoints forms belong to it)
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpWorld.h"
+#include "types/hkpPhysicsSystemWithContacts.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkpSerializedAgentNnEntry.h"
 #include <windows.h>
@@ -24,19 +26,10 @@ static_assert(sizeof(Struct_140ba9670_vftable) == 0x28, "Struct_140ba9670_vftabl
 }
 
 namespace {
-// Struct_140ba9670_ctx_10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ba9670_ctx_10 {
-    unsigned char _pad_0[0xC8];
-    unsigned long long collisionInput;  // C8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ba9670_ctx_10) == 0xD0, "Struct_140ba9670_ctx_10 layout");
-}
-
-namespace {
 // Struct_140ba9670_first_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba9670_first_elem {
     unsigned char _pad_0[0x10];
-    Struct_140ba9670_ctx_10* world;  // 10  src: GUESS (medium)
+    hkpWorld* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba9670_first_elem) == 0x18, "Struct_140ba9670_first_elem layout");
 }
@@ -75,11 +68,10 @@ extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Allo
 extern "C" void hkMapBase_dtor(void* m);  // 140aa6510
 
 struct Opaque_140ba9670_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-struct Opaque_140ba9670_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140ba9670(Opaque_140ba9670_a1* a1, char** bodyPtrs /* src: GUESS (low) */, int bodyCount /* src: GUESS (low) */, Opaque_140ba9670_a4* outSys /* src: GUESS (low) */) {
+extern "C" void sub_140ba9670(Opaque_140ba9670_a1* a1, char** bodyPtrs /* src: GUESS (low) */, int bodyCount /* src: GUESS (low) */, hkpPhysicsSystemWithContacts* outSys /* src: GUESS (low) */) {
     long long count = bodyCount;
     Struct_140ba9670_first_elem* first_elem = (Struct_140ba9670_first_elem*)bodyPtrs[0];
-    Struct_140ba9670_ctx_10* ctx_10 = first_elem->world;
+    hkpWorld* ctx_10 = first_elem->world;
 
     Map map;
     map.data = 0;
@@ -114,7 +106,7 @@ extern "C" void sub_140ba9670(Opaque_140ba9670_a1* a1, char** bodyPtrs /* src: G
                         hkpSerializedAgentNnEntry* mem = (hkpSerializedAgentNnEntry*)alloc->blockAlloc(0x170);
                         mem->memSizeAndFlags = 0x170;
                         RefObj* obj = hkpSerializedAgentNnEntry_ctor(mem);
-                        if (!hkpSaveContactPointsUtil_serializeCollisionEntry(a1, *(unsigned long long*)(base + offset), ctx_10->collisionInput, obj)) {
+                        if (!hkpSaveContactPointsUtil_serializeCollisionEntry(a1, *(unsigned long long*)(base + offset), (unsigned long long)ctx_10->collisionInput, obj)) {
                             hkpPhysicsSystemWithContacts_addContact(outSys, (char*)obj);
                         }
                         hkReferencedObject_RemoveReference(obj);

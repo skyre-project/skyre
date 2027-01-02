@@ -2,6 +2,7 @@
 // sub_14086f910: TLS-indexed per-thread string table lookup (lazy init), then tail-call sub_140639b90.
 #include "singletons.h"
 #include "types/BGSSaveGameBuffer.h"
+#include "tls_block.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -42,18 +43,6 @@ struct Struct_14086f910_threadState {
 static_assert(sizeof(Struct_14086f910_threadState) == 0x140, "Struct_14086f910_threadState layout");
 }
 
-namespace {
-// Struct_14086f910_threadSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14086f910_threadSlot {
-    unsigned char _pad_0[0x6A0];
-    void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-    unsigned char _pad_6A8[0x2360];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_14086f910_threadSlot) == 0x2A10, "Struct_14086f910_threadSlot layout");
-}
-
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
@@ -67,7 +56,7 @@ extern "C" char DAT_141b58020[];
 
 extern "C" void sub_14086f910(unsigned int* index /* src: GUESS (medium) */, BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     Opaque_14086f910_tlsBlock* tlsBlock = (Opaque_14086f910_tlsBlock*)__readgsqword(0x58);  // thread-local storage block from gs:[0x58] (src: GUESS (low))
-    Struct_14086f910_threadSlot* threadSlot = (Struct_14086f910_threadSlot*)((char**)tlsBlock)[g_tls_index];  // per-thread slot indexed by TLS id (src: GUESS (low))
+    ModuleTlsBlock* threadSlot = (ModuleTlsBlock*)((char**)tlsBlock)[g_tls_index];  // per-thread slot indexed by TLS id (src: GUESS (low))
     Struct_14086f910_threadState* threadState = (Struct_14086f910_threadState*)threadSlot->currentThread;  // src: GUESS (low)
     Struct_14086f910_stringTables* stringTables = threadState->stringTables;  // src: GUESS (low)
     Opaque_14086f910_cacheEntries* cacheEntries = (Opaque_14086f910_cacheEntries*)stringTables->cacheEntries;  // src: GUESS (low)

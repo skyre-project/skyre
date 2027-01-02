@@ -2,6 +2,7 @@
 // Layout: types/hkpSimpleConstraintContactMgr.h
 #include <math.h>
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpCollidable.h"
 #include "types/hkpSimpleConstraintContactMgr__Factory.h"
 #include <windows.h>
 #include "types/hkpSimpleContactConstraintAtom.h"
@@ -19,15 +20,6 @@ struct Struct_140b7e370_copy_h {
     unsigned char friction[0x10];  // +10  src: GUESS (medium)
     unsigned char userDatas[0x8];  // 20  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140b7de60_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b7de60_a2 {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7de60_a2) == 0x21, "Struct_140b7de60_a2 layout");
 }
 
 namespace {
@@ -60,24 +52,6 @@ static_assert(sizeof(Struct_140b7e370_i) == 0x20, "Struct_140b7e370_i layout");
 }
 
 namespace {
-// Struct_140b7de60_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7de60_v7 {
-    unsigned char _pad_0[0x8];
-    unsigned short memSize;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7de60_v7) == 0xA, "Struct_140b7de60_v7 layout");
-}
-
-namespace {
-// Struct_140b7e370_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7e370_v13 {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7e370_v13) == 0x21, "Struct_140b7e370_v13 layout");
-}
-
-namespace {
 // Struct_140b7e370_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b7e370_a3 {
     unsigned char _pad_0[0x8];
@@ -97,12 +71,12 @@ extern "C" void QuantizeFloatToByte(void* p, int* out);  // 140aa4190
 __int64 hkpSimpleConstraintContactMgr::createContactMgr(__int64 collidableA /* src: GUESS (medium) */, __int64 collidableB /* src: GUESS (medium) */) {
     SKD_FN(140b7de60);
     hkpSimpleConstraintContactMgr__Factory* contactMgrFactory = (hkpSimpleConstraintContactMgr__Factory*)this;
-    char* bodyA = (char*)collidableA + ((Struct_140b7de60_a2*)collidableA)->ownerOffset;
-    char* bodyB = (char*)collidableB + ((Struct_140b7de60_a2*)collidableB)->ownerOffset;
+    char* bodyA = (char*)collidableA + ((hkpCollidable*)collidableA)->ownerOffset;
+    char* bodyB = (char*)collidableB + ((hkpCollidable*)collidableB)->ownerOffset;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
-    Struct_140b7de60_v7* agentMem = (Struct_140b7de60_v7*)mm->blockAlloc(0xF0);
-    agentMem->memSize = 0xF0;
+    hkpSimpleConstraintContactMgr* agentMem = (hkpSimpleConstraintContactMgr*)mm->blockAlloc(0xF0);
+    agentMem->memSizeAndFlags = 0xF0;
     return hkpSimpleConstraintContactMgr_ctor(agentMem, contactMgrFactory->world, bodyA, bodyB);
 }
 
@@ -128,11 +102,11 @@ long long hkpSimpleConstraintContactMgr::setContactPointProperties(char* collida
     float combinedFriction = sqrtf(entity->material.friction * otherEntity->material.friction);
     QuantizeFloatToByte((char*)&((Struct_140b7e370_copy_h*)copy)->friction[0], (int*)&combinedFriction);
     float restitutionProduct = entity->material.restitution * otherEntity->material.restitution;
-    Struct_140b7e370_v13* topCollidable = (Struct_140b7e370_v13*)collidableA;
+    hkpCollidable* topCollidable = (hkpCollidable*)collidableA;
     copy[0x12] = 0;
     copy[0x11] = (char)(int)(sqrtf(restitutionProduct) * 128.0f);
     for (Struct_140b7e370_i* i = (Struct_140b7e370_i*)((Struct_140b7e370_a2*)collidableA)->parent; i; i = (Struct_140b7e370_i*)i->parent)
-        topCollidable = (Struct_140b7e370_v13*)i;
+        topCollidable = (hkpCollidable*)i;
     hkpSimpleContactConstraintAtom* atom = this->contactConstraintData.atom;
     long long result = (long long)topCollidable + topCollidable->ownerOffset;
     int numUserDatasForBodyA = atom->numUserDatasForBodyA;

@@ -1,6 +1,7 @@
 // CombatBehaviorFlank: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFlank.h
 #include "types/CombatBehaviorFlank.h"
+#include "types/CombatBehaviorController.h"
 #include "types/CombatInventory.h"
 #include "types/CombatBehaviorContextFlankingMovement.h"
 #include <float.h>
@@ -38,14 +39,6 @@ struct Struct_140897870_unk30 {
     unsigned char _pad_0[0x2C];
     unsigned char flags;  // 2C  src: GUESS (medium)
 };
-}
-namespace {
-// Struct_140897130_CurrentController_behaviorController: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140897130_CurrentController_behaviorController {
-    unsigned char _pad_0[0x20];
-    void* unk20;  // 20
-};
-static_assert(sizeof(Struct_140897130_CurrentController_behaviorController) == 0x28, "Struct_140897130_CurrentController_behaviorController layout");
 }
 namespace {
 // Struct_140897130_CurrentController_currentThread: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -106,8 +99,8 @@ struct Controller {  // CombatController; src: COMMONLIB
 static_assert(offsetof(Controller, cachedTarget) == 0xD8, "CombatController layout");
 
 __forceinline Controller* CurrentController() {
-    Struct_140897130_CurrentController_behaviorController* const behaviorController = (Struct_140897130_CurrentController_behaviorController*)((Struct_140897130_CurrentController_currentThread*)tls_currentThread)->unk158;
-    return (Controller*)behaviorController->unk20;
+    CombatBehaviorController* const behaviorController = (CombatBehaviorController*)((Struct_140897130_CurrentController_currentThread*)tls_currentThread)->unk158;
+    return (Controller*)behaviorController->combatController;
 }
 
 // One of the two fighters: looked up by the handle, unless the controller has the pointer at hand.

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BSSystemMonitor.h"
+#include "types/BSFixedString.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stddef.h>
@@ -56,14 +57,6 @@ __forceinline void ReleaseGuard(char* recursiveLock /* src: GUESS (medium) */) {
         }
     }
 }
-}
-namespace {
-// Struct_1415945b0_lockGuard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415945b0_lockGuard {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415945b0_lockGuard) == 0x8, "Struct_1415945b0_lockGuard layout");
 }
 namespace {
 // Struct_1415945b0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -675,8 +668,6 @@ struct Struct_141596460_base {
 static_assert(sizeof(Struct_141596460_base) == 0x148, "Struct_141596460_base layout");
 }
 // sub_141594560: calls sub_140eb0f90 on a2 into a local, stores sub_140eb1250(this+0x90, result), then returns sub_140eb1100(&local).
-// Opaque_141594560_initResult: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141594560_initResult;
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" char* BSFixedString_MoveAssign(void* a, void* b);  // 140eb1250
 
@@ -747,19 +738,19 @@ unsigned long BSSystemMonitor::SendClientMessage(void* request__p) {
     BSSystemMonitor* self /* src: GUESS (medium) */ = this;
     Struct_1415945b0_request* request /* src: GUESS (low) */ = (Struct_1415945b0_request*)request__p;
     char outBuf;  // src: GUESS (low) - out buffer passed to the vfunc
-    Struct_1415945b0_lockGuard* lockGuard;  // src: GUESS (medium) - BSAutoLock output, owner record at end
+    clib::BSSpinLock* lockGuard;  // src: GUESS (medium) - BSAutoLock output, owner record at end
     BSAutoLock_BSSpinLock_ctor(&lockGuard, &self->socketSendLock);
     // vfunc at self+0x70 is called with the request's length field at +4
     DWORD result = (*(DWORD(**)(void*, void*, void*, DWORD))(self->socket))(
         &self->socket, &outBuf, request, request->length);
-    Struct_1415945b0_lockGuard* lockOwner = lockGuard;  // src: GUESS (medium) - owner thread id at +0, recursion count at +4
+    clib::BSSpinLock* lockOwner = lockGuard;  // src: GUESS (medium) - owner thread id at +0, recursion count at +4
     if (lockOwner) {
         _mm_lfence();
         result = ((DWORD(*)())GetCurrentThreadId)();
-        if ((DWORD)lockOwner->ownerThread == result) {
+        if ((DWORD)lockOwner->owningThread == result) {
             if ((DWORD)lockOwner->lockCount == 1) {
                 // last recursion level: clear owner and release the lock
-                lockOwner->ownerThread = 0;
+                lockOwner->owningThread = 0;
                 _mm_mfence();
                 return _InterlockedCompareExchange(&lockOwner->lockCount, 0, 1);
             } else {
@@ -1253,8 +1244,8 @@ long long BSSystemMonitor::SetVersionString(const char* str /* src: GUESS (mediu
     SKD_FN(141594560);
     BSSystemMonitor* self = (BSSystemMonitor*)this;
     char* fixedString;  // src: GUESS (medium)
-    Opaque_141594560_initResult* initResult;  // src: GUESS (low)
-    initResult = (Opaque_141594560_initResult*)BSFixedString_ctor_b0f90(&fixedString, str);
+    BSFixedString* initResult;  // src: GUESS (low)
+    initResult = (BSFixedString*)BSFixedString_ctor_b0f90(&fixedString, str);
     BSFixedString_MoveAssign(&self->versionString, initResult);
     return ((long long (*)(void*))BSFixedString_Release)(&fixedString);
 }

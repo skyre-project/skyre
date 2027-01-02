@@ -1,6 +1,7 @@
 // BSTestObjects: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTestObjects.h
 #include "types/BSTestObjects.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "types/MemoryManager.h"
@@ -24,23 +25,12 @@ struct Struct_140ff1ba0_unk00_2 {
 static_assert(sizeof(Struct_140ff1ba0_unk00_2) == 0x10, "Struct_140ff1ba0_unk00_2 layout");
 }
 namespace {
-struct Struct_140ff1ba0_oldProp;
-}
-namespace {
 // Struct_140ff1ba0_geom: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff1ba0_geom {
     unsigned char _pad_0[0x128];
-    Struct_140ff1ba0_oldProp* prop;  // 128  src: GUESS (medium)
+    CountedObject* prop;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff1ba0_geom) == 0x130, "Struct_140ff1ba0_geom layout");
-}
-namespace {
-// Struct_140ff1ba0_oldProp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ff1ba0_oldProp {
-    void* unk00;                        // 00
-    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ff1ba0_oldProp) == 0x10, "Struct_140ff1ba0_oldProp layout");
 }
 extern "C" extern float DAT_1420cf900;
 extern "C" extern float DAT_1420cf904;
@@ -224,13 +214,13 @@ void* BSTestObjects::CreateBox(const float* scale /* src: GUESS (medium) */, voi
 
     typedef void*(__fastcall * CreatePropFn)(void*, uint32_t);
     mgr = IRendererResourceManager_pInstance;
-    Struct_140ff1ba0_oldProp* prop = (Struct_140ff1ba0_oldProp*)(*(CreatePropFn*)(*(char**)mgr + 0x100))(mgr, 0);
+    CountedObject* prop = (CountedObject*)(*(CreatePropFn*)(*(char**)mgr + 0x100))(mgr, 0);
     if (prop) {
         typedef void(__fastcall * SetupPropFn)(void*, void*);
-        (*(SetupPropFn*)((Struct_140ff1ba0_unk00*)prop->unk00)->unk138)(prop, geom);
+        (*(SetupPropFn*)((Struct_140ff1ba0_unk00*)prop->vtable)->unk138)(prop, geom);
     }
 
-    Struct_140ff1ba0_oldProp* oldProp = geom->prop;
+    CountedObject* oldProp = geom->prop;
     if (oldProp != prop) {
         if (prop) {
             _InterlockedIncrement((volatile long*)&prop->refCount);

@@ -2,6 +2,7 @@
 // Layout: types/CombatManager.h
 #include "mem_context.h"
 #include "types/CombatManager.h"
+#include "types/CombatTarget.h"
 #include "types/NiTPrimitiveArray.h"
 #include <windows.h>
 #include <stdint.h>
@@ -40,15 +41,6 @@
 #include "types/CombatState.h"
 extern "C" void CombatManager_AddLocalActor(char* self, TESObjectREFR* obj);  // 140853180
 extern "C" void SpectatorPackage_AddThreatFromActorToCombatTarget(char* self, Actor* actor);  // 1407c1530
-namespace {
-// Struct_140851200_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140851200_base_2 {
-    unsigned char _pad_0[0x4C];
-    unsigned char combatMusicStopTimer[0x8];           // 4C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char combatMusicUpdateTimer[0x4];           // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140851200_base_2) == 0x58, "Struct_140851200_base_2 layout");
-}
 namespace {
 // Struct_140851200_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140851200_base {
@@ -101,29 +93,12 @@ extern "C" float DAT_1420a5060;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" char** DAT_1431a57a0;
 namespace {
-// Struct_140851c70_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140851c70_v {
-    unsigned char _pad_0[0x28];
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140851c70_v) == 0x2C, "Struct_140851c70_v layout");
-}
-namespace {
 // Struct_140851c70_timerObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140851c70_timerObj {
     unsigned char _pad_0[0x4C];
     float deltaTime;                        // 4C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140851c70_timerObj) == 0x50, "Struct_140851c70_timerObj layout");
-}
-namespace {
-// Struct_140851c70_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140851c70_r {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x138];         // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    char* timerObj;                       // 160  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140851c70_r) == 0x168, "Struct_140851c70_r layout");
 }
 namespace {
 // Struct_140851c70_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -212,14 +187,6 @@ struct MemoryManager;
 extern "C" bool CombatGroup_SplitGroup(void* key, void* cur);  // 1408198e0
 extern "C" void CombatGroup_RemoveAllMembers(void* cur);  // 140819730
 extern "C" void CombatGroup_RemoveTarget_18bd0(CombatGroup*, TESObjectREFR*);  // 140818bd0
-namespace {
-// Struct_140852560_items_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140852560_items_el {
-    unsigned int targetHandle;                 // 00  src: GUESS (medium)
-    unsigned char _pad_4[0xA4];
-};
-static_assert(sizeof(Struct_140852560_items_el) == 0xA8, "Struct_140852560_items_el layout");
-}
 namespace {
 // Struct_140852560_owner_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140852560_owner_el {
@@ -340,19 +307,6 @@ struct RefGuard_140852df0 {
 
 }
 struct TESObjectREFR;
-namespace {
-// Struct_140853270_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140853270_tbl {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;                 // 0C  src: GUESS (medium)
-    unsigned int freeCount;                 // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    void* sentinel;                        // 18  src: GUESS (low)
-    unsigned char _pad_20[0x8];
-    void* buckets;                        // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140853270_tbl) == 0x30, "Struct_140853270_tbl layout");
-}
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* outHandle, TESObjectREFR* ref);  // 14017e4b0
@@ -771,8 +725,8 @@ NiTPrimitiveArray* CombatManager::Construct_140851200() {
     BSReadWriteLock_ctor(&base->localActorLock);  // init embedded member at +0x18
     base->unk40 = 0;
     base->combatMusicStartedTimeStamp = 0xFF7FFFFF;  // -FLT_MAX sentinel
-    *(long long*)((Struct_140851200_base_2*)base)->combatMusicStopTimer = 0;
-    *(long long*)((Struct_140851200_base_2*)base)->combatMusicUpdateTimer = 0;
+    *(long long*)&((CombatManager*)base)->combatMusicStopTimer = 0;
+    *(long long*)&((CombatManager*)base)->combatMusicUpdateTimer = 0;
     base->combatantCount = 0;
     base->nextGroupID = 1;
     CombatManager_InitializeData(self);  // post-init hook
@@ -909,12 +863,12 @@ void CombatManager::UpdateLowMovement() {
             unsigned handle = *(unsigned*)((char*)bucket->members + off);  // src: GUESS (medium) (ref handle)
             RefGuard ref = { nullptr };
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &ref.p);
-            Struct_140851c70_r* r = (Struct_140851c70_r*)ref.p;  // src: GUESS (medium) (resolved ref)
+            Actor* r = (Actor*)ref.p;  // src: GUESS (medium) (resolved ref)
             if (r) {
-                Struct_140851c70_timerObj* timerObj = (Struct_140851c70_timerObj*)r->timerObj;  // src: GUESS (medium) (per-ref timer owner)
+                Struct_140851c70_timerObj* timerObj = (Struct_140851c70_timerObj*)r->combatController;  // src: GUESS (medium) (per-ref timer owner)
                 if (timerObj && timerObj->deltaTime > 0.0f) {
                     RefGuard tmp = { (char*)r };
-                    _InterlockedIncrement((volatile long*)&r->refCount);
+                    _InterlockedIncrement((volatile long*)&r->_refCount);
                     tmp.p = ref.p;
 
                     IAllocatorFunctor func;
@@ -924,13 +878,13 @@ void CombatManager::UpdateLowMovement() {
                     func.vt = vtbl_1417e1408;
 
                     if (idx != 0xFFFFFFFFu) {
-                        Struct_140851c70_v* v = (Struct_140851c70_v*)tmp.p;  // src: GUESS (medium) (ref being stored)
+                        Actor* v = (Actor*)tmp.p;  // src: GUESS (medium) (ref being stored)
                         if (v)
-                            _InterlockedIncrement((volatile long*)&v->refCount);
+                            _InterlockedIncrement((volatile long*)&v->_refCount);
                         char** d = arr.data();  // src: GUESS (medium) (array storage)
                         d[idx] = (char*)v;
                         if (v)
-                            _InterlockedIncrement((volatile long*)&v->refCount);
+                            _InterlockedIncrement((volatile long*)&v->_refCount);
                         d[idx] = (char*)v;
                         ReleaseRef((char*)v);
                     }
@@ -1041,7 +995,7 @@ bool CombatManager::GetWanttoHelpGroup(Actor* actor /* src: GUESS (medium) */, A
 
     unsigned count1 = subObj->count;
     for (unsigned i = 0; i < count1; ++i) {
-        unsigned handle = ((Struct_140852560_items_el*)subObj->items)[(uintptr_t)i].targetHandle;
+        unsigned handle = ((CombatTarget*)subObj->items)[(uintptr_t)i].targetHandle.value;
         char* out = nullptr;
         RefGuard_140852560 g{nullptr};
         ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handle, &out);
@@ -1275,10 +1229,10 @@ void CombatManager::RemoveLocalActor(TESObjectREFR* refr /* src: GUESS (medium) 
         key = BSUntypedPointerHandle_16_10_hNull;
     }
 
-    Struct_140853270_tbl* tbl = (Struct_140853270_tbl*)table->localActorTargetingMap;  // src: GUESS (medium) (bucket table object pointed to by +0x20)
+    clib::BSTScatterTable* tbl = (clib::BSTScatterTable*)table->localActorTargetingMap;  // src: GUESS (medium) (bucket table object pointed to by +0x20)
     BSCRC32_CRC_4Bytes(&tmp, key);
 
-    Entry* buckets = (Entry*)tbl->buckets;  // src: GUESS (medium) (bucket array)
+    Entry* buckets = (Entry*)tbl->entries;  // src: GUESS (medium) (bucket array)
     if (buckets) {
         uint32_t mask = tbl->capacity - 1;  // src: GUESS (medium) (bucket count minus one)
         Entry* cur = &buckets[tmp & mask];  // src: GUESS (medium) (bucket head for hash)
@@ -1310,7 +1264,7 @@ void CombatManager::RemoveLocalActor(TESObjectREFR* refr /* src: GUESS (medium) 
                 }
                 next->next = nullptr;
             }
-            ++tbl->freeCount;
+            ++tbl->free;
         }
     }
 }

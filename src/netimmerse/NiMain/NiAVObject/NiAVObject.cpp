@@ -250,9 +250,6 @@ static_assert(sizeof(Struct_1410527f0_rtti) == 0x10, "Struct_1410527f0_rtti layo
 
 namespace { struct Struct_1406b8cb0_root; struct Struct_141052e20_v10; }
 
-// Opaque_1401900a0_runtimeType: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401900a0_runtimeType;
-
 // Opaque_1402f7090_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402f7090_p;
 
@@ -273,16 +270,6 @@ struct Opaque_141052e20_v29;
 
 // Opaque_141052e20_v30: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141052e20_v30;
-
-namespace {
-// Struct_1402d55d0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402d55d0_tlsBlock {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;                // 768  // src: LE_MAP (etMemContextS)
-    unsigned char _pad_76C[0x4];
-};
-static_assert(sizeof(Struct_1402d55d0_tlsBlock) == 0x770, "Struct_1402d55d0_tlsBlock layout");
-}
 
 namespace {
 // Struct_1406b8cb0_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -728,8 +715,8 @@ bhkNiCollisionObject* NiAVObject::GetBhkCollisionObject() {
     void** collision = (void**)this->collisionObject;  // src: GUESS (medium) attached collision object (+0x40)
     if (collision == 0) return nullptr;
     typedef char* (*Fn)(void*);
-    Opaque_1401900a0_runtimeType* runtimeType = (Opaque_1401900a0_runtimeType*)(char *)((NiObject*)collision)->GetRTTI();  // src: GUESS (medium) first RTTI link from vtbl slot 2; class: RECORDED (receiver seen in the original game)
-    return (bhkNiCollisionObject*)(Derives((RttiLink*)runtimeType) ? collision : 0);
+    RttiLink* runtimeType = (RttiLink*)(char *)((NiObject*)collision)->GetRTTI();  // src: GUESS (medium) first RTTI link from vtbl slot 2; class: RECORDED (receiver seen in the original game)
+    return (bhkNiCollisionObject*)(Derives(runtimeType) ? collision : 0);
 }
 
 // sub_14021e870  name: BSVisit::TraverseScenegraphGeometries<`anonymous namespace'::RemoveDecalsFunctor>  // src: LE_MAP (??$TraverseScenegraphGeometries@VRemoveDecalsFunctor@?A0xab9ca015@@@BSVisit@@YA?AW4BSVisitControl@0@PAVNiAVObject@@AAVRemoveDecalsFunctor@?A0xab9ca015@@@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: NiAVObject::RemoveDecals)
@@ -839,7 +826,7 @@ int NiAVObject::QueueParticleUpdate() {
     SKD_FN(1402d55d0);
     BSRecursiveLock_Lock((unsigned*)&g_ProcessDeferredDispatch_lock, 0);
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
-    Struct_1402d55d0_tlsBlock* tlsBlock = (Struct_1402d55d0_tlsBlock*)tlsSlots[g_tls_index];  // src: GUESS (medium) (per-thread block from TLS index)
+    ModuleTlsBlock* tlsBlock = tlsSlots[g_tls_index];  // src: GUESS (medium) (per-thread block from TLS index)
     unsigned savedTls = tlsBlock->memContext;  // src: GUESS (low) (per-thread guard word)
     tlsBlock->memContext = savedTls;
     unsigned count = g_ClearFormCaches_BSTArrayBase;  // src: GUESS (medium) (array element count)

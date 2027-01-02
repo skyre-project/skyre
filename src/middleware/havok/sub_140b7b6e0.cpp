@@ -1,6 +1,8 @@
 // name: hkpSimulationIsland::calcContentStatistics  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x2 of hkReferencedObject; Havok's name for it; CommonLib: CalcContentStatistics)
 // sub_140b7b6e0: hkpSimulationIsland::calcContentStatistics
 #include "types/hkpSimulationIsland.h"
+#include "types/hkpConstraintInstance.h"
+#include "types/hkReferencedObject.h"
 #include <stdint.h>
 #include "types/hkpWorld.h"
 
@@ -18,32 +20,6 @@ struct Struct_140b7b6e0_unk100_el {
     char* constraint;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];         // 08
 };
-}
-
-namespace {
-// Struct_140b7b6e0_unk100: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140b7b6e0_unk100 {
-    unsigned char _pad_0[0x18];
-    char* constraintData;  // 18  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140b7b6e0_conData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7b6e0_conData {
-    unsigned char _pad_0[0x8];
-    unsigned short memSizeAndFlags;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7b6e0_conData) == 0xA, "Struct_140b7b6e0_conData layout");
-}
-
-namespace {
-// Struct_140b7b6e0_conInst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7b6e0_conInst {
-    unsigned char _pad_0[0x8];
-    unsigned short memSizeAndFlags;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7b6e0_conInst) == 0xA, "Struct_140b7b6e0_conInst layout");
 }
 
 namespace {
@@ -109,11 +85,11 @@ extern "C" void sub_140b7b6e0(hkpSimulationIsland* self, hkStatisticsCollector* 
         }
 
         for (int j = 0; j < (int)entity->constraintCount; ++j) {
-            Struct_140b7b6e0_conInst* conInst = (Struct_140b7b6e0_conInst*)((Struct_140b7b6e0_unk100_el*)entity->constraints)[(int64_t)j].constraint;
+            hkReferencedObject* conInst = (hkReferencedObject*)((Struct_140b7b6e0_unk100_el*)entity->constraints)[(int64_t)j].constraint;
             if ((conInst->memSizeAndFlags & 0x7FFF) != 0) {
                 collector->vfptr->addObject(collector, "ConInstance", conInst, 0);
             }
-            Struct_140b7b6e0_conData* conData = (Struct_140b7b6e0_conData*)((Struct_140b7b6e0_unk100*)(((Struct_140b7b6e0_unk100_el_b*)entity->constraints)[(int64_t)j].constraint))->constraintData;
+            hkReferencedObject* conData = (hkReferencedObject*)((hkpConstraintInstance*)(((Struct_140b7b6e0_unk100_el_b*)entity->constraints)[(int64_t)j].constraint))->data;
             if ((conData->memSizeAndFlags & 0x7FFF) != 0) {
                 collector->vfptr->addObject(collector, "ConData", conData, 0);
             }

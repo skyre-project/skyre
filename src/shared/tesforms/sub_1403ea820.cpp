@@ -1,5 +1,6 @@
 // name: TESIdleForm::ResolveAnimationRecords  // src: GUESS (confidence: low) (iterates 0x18-byte records at self+0x20, probes objects via FixedStrings offsets, branches on "paire)
 #include "types/NiObjectNET.h"
+#include "types/BoundAnimationData.h"
 #include "types/FixedStrings.h"
 #include <string.h>
 // Scans 0x18-byte records at self+0x20 and runs per-record config probes via sub_14053ff20; returns 1.
@@ -14,9 +15,6 @@ struct Struct_1403ea820_cursor {
 };
 static_assert(sizeof(Struct_1403ea820_cursor) == 0x18, "Struct_1403ea820_cursor layout");
 }
-
-// Opaque_1403ea820_probeObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403ea820_probeObj;
 
 namespace {
 // Struct_1403ea820_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -62,7 +60,7 @@ extern "C" int sub_1403ea820(Struct_1403ea820_self* self /* src: GUESS (high) */
         loopEnd = records + 0x18ull * self->capacity;
     }
     while ((char*)cursor != loopEnd) {
-        Opaque_1403ea820_probeObj* probeObj = (Opaque_1403ea820_probeObj*)cursor->probeObj;  // src: GUESS (medium)
+        BoundAnimationData* probeObj = (BoundAnimationData*)cursor->probeObj;  // src: GUESS (medium)
         if (probeObj) {
             outFlag = 0;
             outCount = 0;

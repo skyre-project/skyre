@@ -2,6 +2,8 @@
 // Layout: types/CombatInventory.h
 #include "mem_context.h"
 #include "types/CombatInventoryItemMagicT.h"
+#include "types/BSHandleRefObject.h"
+#include "types/_nested.h"
 #include "types/TESCombatStyle.h"
 #include "types/CombatInventory.h"
 #include "mem_tag_field_ref_release.h"
@@ -784,17 +786,6 @@ struct GatherSpells {
 
 }
 struct BGSEquipSlot;
-namespace {
-// Struct_1408269a0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408269a0_bucket {
-    void* items;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1408269a0_bucket) == 0x18, "Struct_1408269a0_bucket layout");
-}
 extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
 extern "C" int CompareCombatInventoryItems(void* pp, void* elem);  // 14082a100
 extern "C" char DAT_1417e16e8[];
@@ -870,26 +861,9 @@ struct Rel {
     }
 };
 }
-namespace {
-// Struct_1408279c0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408279c0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408279c0_unk20) == 0x10, "Struct_1408279c0_unk20 layout");
-}
 // Opaque_1408279c0_actor: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408279c0_actor;
 struct TESObjectARMO;
-namespace {
-// Struct_1408279c0_tempRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408279c0_tempRef {
-    unsigned char _pad_0[0x20];
-    Struct_1408279c0_unk20* refObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408279c0_tempRef) == 0x30, "Struct_1408279c0_tempRef layout");
-}
 extern "C" unsigned char BGSBipedObjectForm_FillsBipedSlot_AtOffset_0x1b0(TESObjectARMO*, int);  // 14027ed40
 struct TESObjectLIGH;
 namespace {
@@ -952,14 +926,6 @@ struct RefHold_140827fb0 {
 }
 struct CombatInventoryItemMagic;
 struct CombatMagicItemData;
-namespace {
-// Struct_140828180_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140828180_helper {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140828180_helper) == 0xC0, "Struct_140828180_helper layout");
-}
 extern "C" int MagicUtilities_GetAssociatedResource(const MagicItem* o, int flag);  // 1405d51c0
 extern "C" CombatMagicItemData* CombatMagicItemData_ctor(CombatMagicItemData* self, const MagicItem* apMagic, CombatController* apCombatController);  // 140832a90
 extern "C" bool CombatMagicItemData_GatherData(CombatMagicItemData* self);  // 140832b20
@@ -1008,24 +974,6 @@ struct Struct_1408283a0_bucket_2 {
     unsigned int itemCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408283a0_bucket_2) == 0x1C, "Struct_1408283a0_bucket_2 layout");
-}
-namespace {
-// Struct_1408283a0_ref1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408283a0_ref1 {
-    unsigned char _pad_0[0x20];
-    unsigned char refObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408283a0_ref1) == 0x2C, "Struct_1408283a0_ref1 layout");
-}
-namespace {
-// Struct_1408283a0_ref2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408283a0_ref2 {
-    unsigned char _pad_0[0x20];
-    unsigned char refObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408283a0_ref2) == 0x2C, "Struct_1408283a0_ref2 layout");
 }
 namespace {
 // Struct_1408283a0_bucket: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -2506,9 +2454,9 @@ bool CombatInventory::AddItem(volatile int* obj /* src: GUESS (medium) */, BGSEq
         return result;
     *(Pair*)&((CombatInventoryItem*)ref)->itemSlot = entry;
     long long key = ((int (*)(volatile int*))(*(const CombatInventoryItem_vtbl**)ref)->GetCategory)(ref);  // src: GUESS (medium) bucket key
-    Struct_1408269a0_bucket* bucket = (Struct_1408269a0_bucket*)(self + key * 0x18 + 8);  // src: GUESS (medium) sorted table for key
+    clib::BSTArray<void>* bucket = (clib::BSTArray<void>*)(self + key * 0x18 + 8);  // src: GUESS (medium) sorted table for key
     unsigned pos = 0xFFFFFFFFu;  // src: GUESS (medium) insert position, 0xFFFFFFFF = not found
-    int count = bucket->count;  // src: GUESS (medium) element count
+    int count = bucket->size;  // src: GUESS (medium) element count
     int lo = 0;  // src: GUESS (medium) binary search low bound
     if (count) {
         int hi = count - 1;  // src: GUESS (medium) binary search high bound
@@ -2517,7 +2465,7 @@ bool CombatInventory::AddItem(volatile int* obj /* src: GUESS (medium) */, BGSEq
         } else {
             while (pos == 0xFFFFFFFFu) {
                 int mid = lo + ((hi - lo) >> 1);  // src: GUESS (medium) midpoint
-                int cmp = CompareCombatInventoryItems(&ref, &((void**)bucket->items)[(long long)mid]);  // src: GUESS (medium) comparison result
+                int cmp = CompareCombatInventoryItems(&ref, &((void**)bucket->data)[(long long)mid]);  // src: GUESS (medium) comparison result
                 if (cmp <= 0) {
                     if (cmp >= 0)
                         pos = lo + ((hi - lo) >> 1);
@@ -2542,8 +2490,8 @@ bool CombatInventory::AddItem(volatile int* obj /* src: GUESS (medium) */, BGSEq
     void* allocArgs[2];  // src: GUESS (medium) args for growth call
     allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocArgs[1] = bucket;
-    if (BSTArrayBase_InsertUninitialized(&bucket->count, allocArgs, bucket->items, bucket->capacity, pos, 8)) {
-        volatile int** slot = (volatile int**)(&((void**)bucket->items)[(long long)pos]);  // src: GUESS (medium) destination slot
+    if (BSTArrayBase_InsertUninitialized(&bucket->size, allocArgs, bucket->data, bucket->capacity, pos, 8)) {
+        volatile int** slot = (volatile int**)(&((void**)bucket->data)[(long long)pos]);  // src: GUESS (medium) destination slot
         *slot = ref;
         volatile int* cur = ref;  // src: GUESS (medium) slot value being stored
         if (cur)
@@ -2719,7 +2667,7 @@ __int64 CombatInventory::AddArmor(TESObjectARMO* target /* src: GUESS (medium) *
     volatile CombatInventoryItemShield* handleObj = 0;  // src: GUESS (low) (result of sub_14082dc20)
     char* refObj;  // src: GUESS (medium) (ref resolved from owner)
     unsigned handleId;  // src: GUESS (medium) (id used for handle lookup)
-    Struct_1408279c0_tempRef* tempRef = 0;  // src: GUESS (medium) (refcounted temp, released at end)
+    TESObjectREFR* tempRef = 0;  // src: GUESS (medium) (refcounted temp, released at end)
     Opaque_1408279c0_actor* actor;  // src: GUESS (low) (ref paired with tempRef)
     BGSEquipSlot* targetCtx;  // src: GUESS (low) (result of sub_1401d7470)
     char* holder[2];  // src: GUESS (low)
@@ -2737,7 +2685,7 @@ __int64 CombatInventory::AddArmor(TESObjectARMO* target /* src: GUESS (medium) *
     holder[0] = 0;
     if (handleIdCopy) {
         ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handleId, holder);  // src: GUESS (low)
-        tempRef = (Struct_1408279c0_tempRef*)holder[0];
+        tempRef = (TESObjectREFR*)holder[0];
         refObj = holder[0];
     }
     holder[1] = refObj;
@@ -2753,8 +2701,8 @@ __int64 CombatInventory::AddArmor(TESObjectARMO* target /* src: GUESS (medium) *
         }
     }
     // release refcounted temp: drop ref, free when it hits zero
-    if (tempRef && (_InterlockedDecrement((volatile long*)&tempRef->refCount) & 0x3FF) == 0)
-        ((NiRefObject*)&tempRef->refObject)->DeleteThis();
+    if (tempRef && (_InterlockedDecrement((volatile long*)&tempRef->_refCount) & 0x3FF) == 0)
+        ((NiRefObject*)&static_cast<BSHandleRefObject&>(*tempRef))->DeleteThis();
     return result;
 }
 
@@ -2925,14 +2873,14 @@ float* CombatInventory::CreateMagicInventoryItem(unsigned clipFlags /* src: GUES
     float outA;  // src: GUESS (low) (first output of sub_14086aca0)
     float outB;  // src: GUESS (low) (second output of sub_14086aca0)
     unsigned handle;  // src: GUESS (low) (form handle, resolved via BSPointerHandle::get)
-    Struct_140828180_helper* helper;  // src: GUESS (medium) (helper object whose vtbl slot +0x10 gives a weight)
+    Actor* helper;  // src: GUESS (medium) (helper object whose vtbl slot +0x10 gives a weight)
     char* ref = nullptr;  // src: GUESS (low) (resolved reference from handle)
 
     CombatMagicItemData_ctor((CombatMagicItemData*)rec.head, owner, (CombatController*)*((char**)this));
     if (CombatMagicItemData_GatherData((CombatMagicItemData*)rec.head)) {
         Struct_140827b50* actor = (Struct_140827b50*)*((char**)this);  // src: GUESS (medium) (actor object accessed by offset)
         if (actor->isAttackerCached) {
-            helper = (Struct_140828180_helper*)actor->cachedAttacker;
+            helper = (Actor*)actor->cachedAttacker;
             handle = 0;
         } else {
             handle = actor->attackerHandle;
@@ -2940,11 +2888,11 @@ float* CombatInventory::CreateMagicInventoryItem(unsigned clipFlags /* src: GUES
         }
         if (handle) {
             ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handle, &ref);
-            helper = (Struct_140828180_helper*)ref;
+            helper = (Actor*)ref;
         }
         unsigned slot = MagicUtilities_GetAssociatedResource(owner, 0);  // src: GUESS (low) (slot index from owner)
         float effectiveValue = CombatMagicItemData_CalculateCost((CombatMagicItemData*)rec.head);  // src: GUESS (medium) (value from MagicItem::CalculateEffectiveValue)
-        if (!(effectiveValue > 0.0f) || slot == 0xFFFFFFFFu || slot == 0x40u || slot == 0x52u || ((ActorValueOwner*)&helper->actorValueOwner)->GetPermanentActorValue(slot) >= effectiveValue) {
+        if (!(effectiveValue > 0.0f) || slot == 0xFFFFFFFFu || slot == 0x40u || slot == 0x52u || (&static_cast<ActorValueOwner&>(*helper))->GetPermanentActorValue(slot) >= effectiveValue) {
             float w = rec.w;  // src: GUESS (low) (weight copied from the record)
             CombatUtilities_CalculateItemRanges((TESObjectREFR*)helper, owner, &outA, &outB, nullptr);
             float clipWeight = CombatInventoryItemMagic_CalculateScoreMult(*((char**)this), owner, clipFlags, outB);  // src: GUESS (medium) (per-clip weight)
@@ -2977,7 +2925,7 @@ void CombatInventory::DetermineEquipment() {
         refA = nullptr;
     }
     HandleLookup lookup1 = {handleA, 0, refA};
-    Struct_1408283a0_ref1* ref1 = nullptr;
+    Actor* ref1 = nullptr;
     if (handleA) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&lookup1.handle, (char**)&ref1);
         refA = (char*)ref1;
@@ -2995,7 +2943,7 @@ void CombatInventory::DetermineEquipment() {
         refB = nullptr;
     }
     HandleLookup lookup2 = {handleB, 0, refB};
-    Struct_1408283a0_ref2* ref2 = nullptr;
+    Actor* ref2 = nullptr;
     if (handleB) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&lookup2.handle, (char**)&ref2);
         refB = (char*)ref2;
@@ -3393,15 +3341,15 @@ void CombatInventory::DetermineEquipment() {
     ((void (*)())BSTArrayBase_dtor_e0ca0)();
 
     if (ref2) {
-        char* unk20 = (char*)&ref2->refObject;
-        if ((_InterlockedExchangeAdd((volatile long*)&ref2->refCount, -1) - 1) & 0x3FF) {
+        char* unk20 = (char*)&static_cast<BSHandleRefObject&>(*ref2);
+        if ((_InterlockedExchangeAdd((volatile long*)&ref2->_refCount, -1) - 1) & 0x3FF) {
         } else {
             ((void (*)(char*))(*(const NiRefObject_vtbl**)unk20)->DeleteThis)(unk20);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
     if (ref1) {
-        char* unk20 = (char*)&ref1->refObject;
-        if ((_InterlockedExchangeAdd((volatile long*)&ref1->refCount, -1) - 1) & 0x3FF) {
+        char* unk20 = (char*)&static_cast<BSHandleRefObject&>(*ref1);
+        if ((_InterlockedExchangeAdd((volatile long*)&ref1->_refCount, -1) - 1) & 0x3FF) {
         } else {
             ((void (*)(char*))(*(const NiRefObject_vtbl**)unk20)->DeleteThis)(unk20);  // class: GUESS (confidence: medium) (read, not recorded)
         }

@@ -5,20 +5,15 @@
 #include <cstddef>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // the reference-count block of the shared socket pointer; src: SHAPE (unk<offset>)
-struct Struct_14145eda0_control {
-    void** vtbl;                        // 00  slot 0 = destroy object, slot 1 = delete block
-    volatile long uses;                 // 08  src: GUESS (confidence: medium) (strong count)
-    volatile long weaks;                // 0C  src: GUESS (confidence: medium) (weak count)
-};
-static_assert(sizeof(Struct_14145eda0_control) == 0x10, "Struct_14145eda0_control layout");
 
 // a shared pointer to the socket; src: SHAPE
 struct Struct_14145eda0_socketRef {
     void* object;                       // 00
-    Struct_14145eda0_control* control;  // 08
+    std__Ref_count_base* control;  // 08
 };
 static_assert(sizeof(Struct_14145eda0_socketRef) == 0x10, "Struct_14145eda0_socketRef layout");
 
@@ -75,7 +70,7 @@ struct Struct_14145eda0_operation {
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
     void* socket;                       // 18
-    Struct_14145eda0_control* control;  // 20
+    std__Ref_count_base* control;  // 20
     Struct_14145eda0_span room;         // 28
     unsigned long long flags;           // 38
     unsigned char firstCallable[0x10];          // 40  first job callable  src: GUESS (medium)
@@ -135,9 +130,9 @@ extern "C" void* sub_14145eda0(Struct_14145eda0_socketRef* socket /* src: GUESS 
     Struct_14145eda0_span roomCopy = *room;
 
     Struct_14145eda0_socketRef localSocket = {};
-    Struct_14145eda0_control* control = socket->control;
+    std__Ref_count_base* control = socket->control;
     if (control) {
-        _InterlockedIncrement(&control->uses);
+        _InterlockedIncrement((long*)&control->useCount);
         control = socket->control;
     }
     localSocket.object = socket->object;
@@ -149,7 +144,7 @@ extern "C" void* sub_14145eda0(Struct_14145eda0_socketRef* socket /* src: GUESS 
     op->socket = nullptr;
     op->control = nullptr;
     if (localSocket.control)
-        _InterlockedIncrement(&localSocket.control->uses);
+        _InterlockedIncrement((long*)&localSocket.control->useCount);
     op->socket = localSocket.object;
     op->control = localSocket.control;
     op->room = roomCopy;
@@ -160,11 +155,11 @@ extern "C" void* sub_14145eda0(Struct_14145eda0_socketRef* socket /* src: GUESS 
     bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(op->proxy);
     op->unk88 = 0;
 
-    Struct_14145eda0_control* release = localSocket.control;
-    if (release && _InterlockedExchangeAdd(&release->uses, -1) == 1) {
-        ((void (*)(Struct_14145eda0_control*))release->vtbl[0])(release);
-        if (_InterlockedExchangeAdd(&release->weaks, -1) == 1)
-            ((void (*)(Struct_14145eda0_control*))release->vtbl[1])(release);
+    std__Ref_count_base* release = localSocket.control;
+    if (release && _InterlockedExchangeAdd((long*)&release->useCount, -1) == 1) {
+        ((void (*)(std__Ref_count_base*))((void **)release->vtbl)[0])(release);
+        if (_InterlockedExchangeAdd((long*)&release->weakCount, -1) == 1)
+            ((void (*)(std__Ref_count_base*))((void **)release->vtbl)[1])(release);
     }
 
     if (functor.bufferBegin) {

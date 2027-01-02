@@ -4,16 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"
-
-namespace {
-// Struct_141463900_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141463900_v5 {
-    char* vtbl;                        // 00  src: GUESS (medium)
-    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141463900_v5) == 0x10, "Struct_141463900_v5 layout");
-}
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_141463900_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -52,12 +43,12 @@ extern "C" char* sub_141463900(Struct_141463900_a1* self, unsigned flags) noexce
     if (function)
         function(self->callback);
     self->callback = 0;
-    Struct_141463900_v5* unk48 = (Struct_141463900_v5*)self->controlBlock;
+    std__Ref_count_base* unk48 = (std__Ref_count_base*)self->controlBlock;
     if (unk48) {
         if (_InterlockedExchangeAdd((volatile long*)&unk48->useCount, -1) == 1) {
             (*(void (**)(void*))(unk48->vtbl))(unk48);
             if (_InterlockedExchangeAdd((volatile long*)&unk48->weakCount, -1) == 1)
-                (*(void (**)(void*))(unk48->vtbl + 8))(unk48);
+                (*(void (**)(void*))((char *)unk48->vtbl + 8))(unk48);
         }
     }
     self->observable = bnet_impl_Observable_AsyncOperation_vftable;

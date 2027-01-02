@@ -2,6 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // StBuildJacobians: profiler-tagged Jacobian build over record list, then tail-call sub_140bf9980.
 #include "types/Struct_14110afd0.h"
+#include "types/hkJobQueue.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/Struct_1410db0c0.h"
 #include <windows.h>
 #include <intrin.h>
@@ -51,17 +54,6 @@ static_assert(sizeof(Struct_14110afd0_v21) == 0x10, "Struct_14110afd0_v21 layout
 }
 
 namespace {
-// Struct_14110afd0_v31: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14110afd0_v31 {
-    char* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14110afd0_v31) == 0x18, "Struct_14110afd0_v31 layout");
-}
-
-namespace {
 // Struct_14110afd0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14110afd0_v7 {
     char* name;                        // 00  src: GUESS (medium)
@@ -71,17 +63,6 @@ struct Struct_14110afd0_v7 {
     unsigned char next[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110afd0_v7) == 0x20, "Struct_14110afd0_v7 layout");
-}
-
-namespace {
-// Struct_14110afd0_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14110afd0_Value {
-    unsigned char _pad_0[0x8];
-    unsigned long long current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14110afd0_Value) == 0x20, "Struct_14110afd0_Value layout");
 }
 
 namespace {
@@ -99,33 +80,21 @@ struct Struct_14110afd0_p {
 static_assert(sizeof(Struct_14110afd0_p) == 0x30, "Struct_14110afd0_p layout");
 }
 
-namespace {
-// Struct_14110afd0_v30: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14110afd0_v30 {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCommand;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14110afd0_v30) == 0x20, "Struct_14110afd0_v30 layout");
-}
-
 extern "C" unsigned int DAT_14325a8e0;
 
 extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* a, void* b, void* c, void* d);  // 140bf9980
 extern "C" void hkSimpleContactConstraintDataBuildJacobian(void* p, void* arg, bool flag, void* out);  // 140c243c0
 extern "C" void hkpConstraintAtoms_BuildJacobian(void* p, unsigned int n, void* arg, void* out);  // 140c1f070
 
-struct Opaque_14110afd0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_14110afd0(__m128i* solverIn /* src: GUESS (low) */, Opaque_14110afd0_a2* object /* src: GUESS (low) */, Struct_1410db0c0* oldJob) {
-    Struct_14110afd0_Value* Value = (Struct_14110afd0_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14110afd0_v7* unk08 = (Struct_14110afd0_v7*)Value->current;
-    if ((unsigned long long)unk08 < Value->end) {
+extern "C" long long sub_14110afd0(__m128i* solverIn /* src: GUESS (low) */, hkJobQueue* object /* src: GUESS (low) */, Struct_1410db0c0* oldJob) {
+    hkMonitorStream* Value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_14110afd0_v7* unk08 = (Struct_14110afd0_v7*)Value->end;
+    if ((unsigned long long)unk08 < ((unsigned long long)Value->capacityMinusPadding)) {
         unk08->name = "LtIntegrate";
         unk08->sectionName = "StBuildJacobians";
         unk08->timestamp = __rdtsc();
-        Value->current = (unsigned long long)&unk08->next;
+        Value->end = (char *)(unsigned long long)&unk08->next;
     }
     bool writesEndMark = oldJob->unk40 != 0;
     // splitlocal_fix: retail stack record rsp+0x20..0xc0 {v34 +0x0, seedVec +0x30, v36 +0x40, v37 +0x50, v38 +0x60, v39 +0x70, v40 +0x80, v41 +0x90} as ONE object (were separate locals)
@@ -203,12 +172,12 @@ extern "C" long long sub_14110afd0(__m128i* solverIn /* src: GUESS (low) */, Opa
     } else {
         *(unsigned int*)savedUnk18 = 0u;
     }
-    Struct_14110afd0_v30* monitorStream = (Struct_14110afd0_v30*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14110afd0_v31* timerCommand = (Struct_14110afd0_v31*)monitorStream->timerCommand;
-    if ((unsigned long long)timerCommand < monitorStream->end) {
+    hkMonitorStream* monitorStream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* timerCommand = (hkMonitorStream__TimerCommand*)monitorStream->end;
+    if ((unsigned long long)timerCommand < ((unsigned long long)monitorStream->capacityMinusPadding)) {
         timerCommand->name = "lt";
-        timerCommand->timestamp = __rdtsc();
-        monitorStream->timerCommand = (unsigned long long)&timerCommand->next;
+        timerCommand->timeStamp = __rdtsc();
+        monitorStream->end = (char *)(unsigned long long)&timerCommand->next;
     }
     return hkJobQueue_finishJobAndGetNextJob(object, oldJob, oldJob, nullptr);
 }

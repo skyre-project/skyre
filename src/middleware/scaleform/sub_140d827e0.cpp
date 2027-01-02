@@ -5,16 +5,6 @@
 #include <windows.h>
 
 namespace {
-// Struct_140d827e0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d827e0_rec {
-    unsigned long long pTagPtrList;           // 00  src: GUESS (medium)
-    unsigned int tagCount;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140d827e0_rec) == 0x10, "Struct_140d827e0_rec layout");
-}
-
-namespace {
 // Struct_140d827e0_self_unk1B8: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d827e0_self::unk1B8; class not known)
 struct Struct_140d827e0_self_unk1B8 {
     unsigned char _pad_0[0x10];
@@ -52,9 +42,9 @@ extern "C" void sub_140d827e0(GFxMovieDataDef__LoadTaskData* loadTask /* src: GU
     GFxMovieDataDef__LoadTaskData* self = loadTask;
     GFxTimelineDef__Frame* src = frameSrc;
     EnterCriticalSection((LPCRITICAL_SECTION) & (*(unsigned char(*)[64])(&self->PlaylistLock)));
-    Struct_140d827e0_rec* rec = &((Struct_140d827e0_rec*)(*(Struct_140d827e0_self_unk1B8**)&self->InitActionList))[self->LoadingFrame];
-    rec->pTagPtrList = (unsigned long long)src->pTagPtrList;
-    rec->tagCount = src->TagCount;
+    GFxTimelineDef__Frame* rec = &((GFxTimelineDef__Frame*)(*(Struct_140d827e0_self_unk1B8**)&self->InitActionList))[self->LoadingFrame];
+    rec->pTagPtrList = (void *)(unsigned long long)src->pTagPtrList;
+    rec->TagCount = src->TagCount;
     ++*(unsigned int*)&self->InitActionsCnt;
     LeaveCriticalSection((LPCRITICAL_SECTION) & (*(unsigned char(*)[64])(&self->PlaylistLock)));
 }

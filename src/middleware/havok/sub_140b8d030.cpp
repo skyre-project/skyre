@@ -1,21 +1,13 @@
 // name: hkpSimpleContactConstraintData::collisionResponseEndCallback  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x14 of hkpSimpleContactConstraintData; Havok's name for it; CommonLib: CollisionResponseEndCallback)
 // sub_140b8d030: traverses parent chain while type >= 0x1A and dispatches in reverse order
 #include "types/hkpConstraintInstance.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/hkpSimpleConstraintInfoInitInput.h"
 #include "types/hkpBodyVelocity.h"
 #include "types/hkContactPoint.h"
 #include "types/hkpSimpleContactConstraintData.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b8d030_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b8d030_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b8d030_DAT_1420bce08) == 0x28, "Struct_140b8d030_DAT_1420bce08 layout");
-}
 
 namespace {
 struct Node {
@@ -80,7 +72,7 @@ extern "C" void sub_140b8d030(hkpSimpleContactConstraintData* self, hkContactPoi
 
     arr.size = 0;
     if ((int)arr.capAndFlags >= 0) {
-        (*(void (**)(void***, void*, unsigned int))((char*)((Struct_140b8d030_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20))(
+        (*(void (**)(void***, void*, unsigned int))((char*)&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree))(
             &hkContainerHeapAllocator_s_alloc,
             arr.data,
             (arr.capAndFlags & 0x3FFFFFFFu) << 3);

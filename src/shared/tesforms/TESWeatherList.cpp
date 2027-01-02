@@ -1,6 +1,7 @@
 // TESWeatherList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESWeatherList.h
 #include "types/TESWeatherList.h"
+#include "types/_nested.h"
 #include "types/TESRegionDataWeather.h"
 #include <new>
 #include <windows.h>
@@ -34,13 +35,6 @@ namespace {
 struct Struct_14030a1c0_srcRec {
     unsigned char _pad_0[0x10];
     unsigned long long unk10;  // 10
-};
-}
-namespace {
-// Struct_14030a1c0_newLink: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14030a1c0_newLink {
-    void* weatherEntry;                        // 00  src: GUESS (medium)
-    unsigned long long next;           // 08  src: GUESS (medium)
 };
 }
 namespace {
@@ -304,9 +298,9 @@ void TESWeatherList::CopyComponent(Struct_14030a1c0* srcList /* src: GUESS (medi
                     walk = walk->next;
                 }
                 if (tail->weatherEntry) {
-                    Struct_14030a1c0_newLink* newLink = (Struct_14030a1c0_newLink*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
+                    clib::BSSimpleList<void *>* newLink = (clib::BSSimpleList<void *>*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                     if (newLink) {
-                        newLink->weatherEntry = newRec;
+                        newLink->item = newRec;
                         newLink->next = 0;
                         tail->next = newLink;
                     } else {

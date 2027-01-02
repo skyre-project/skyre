@@ -2,9 +2,8 @@
 // sub_1409ef928: adjustor thunk (-0xe8) to scalar deleting destructor sub_1409f0d90
 #include "types/SkyrimVM.h"
 struct SkyrimVM;
-struct Opaque_1409ef928_a1;
 extern "C" SkyrimVM* SkyrimVM_dtor_f0d90(void* self, char deleteFlags);  // 1409f0d90
 
-extern "C" SkyrimVM* sub_1409ef928(Opaque_1409ef928_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+extern "C" SkyrimVM* sub_1409ef928(SkyrimVM* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return SkyrimVM_dtor_f0d90((char*)subobject - 0xe8, deleteFlags);
 }

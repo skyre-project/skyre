@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d4c0a0: resolves or creates a Scaleform display object, updates its time fields, and dispatches a string/action.
 #include "types/GString.h"
+#include "types/GASEnvironment.h"
 #include "types/GFxLoadStates.h"
 #include "types/GFxSprite.h"
 #include "types/GFxLoadQueueEntry.h"
@@ -27,15 +28,6 @@ struct Struct_140d4c0a0_unkF0 {
     long long unk4F8;  // 4F8
 };
 static_assert(sizeof(Struct_140d4c0a0_unkF0) == 0x500, "Struct_140d4c0a0_unkF0 layout");
-}
-
-namespace {
-// Struct_140d4c0a0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d4c0a0_v10 {
-    unsigned char _pad_0[0xF0];
-    Struct_140d4c0a0_unkF0* globalContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d4c0a0_v10) == 0xF8, "Struct_140d4c0a0_v10 layout");
 }
 
 namespace {
@@ -75,12 +67,12 @@ extern "C" void sub_140d4c0a0(GFxMovieRoot* self, GFxLoadQueueEntry* pentry, GFx
     if (GASValue_ToObject((char*)&pentry->LoadVarsHolder, nullptr)) {
         GASLoadVarsObject* object = (GASLoadVarsObject*)GASValue_ToObject((char*)&pentry->LoadVarsHolder, nullptr);
         void* obj58 = self->pLevel0Movie;
-        Struct_140d4c0a0_v10* environment = (Struct_140d4c0a0_v10*)((char* (*)(GFxSprite*))((GFxSprite*)obj58)->vtbl->vf1C)((GFxSprite*)obj58);
+        GASEnvironment* environment = (GASEnvironment*)((char* (*)(GFxSprite*))((GFxSprite*)obj58)->vtbl->vf1C)((GFxSprite*)obj58);
 
         uint64_t raw = data->_dataDesc.unk00 & ~3ULL;
         unsigned long long len = *(uint64_t*)raw & 0x7FFFFFFFFFFFFFFFULL;
         char* strData = (char*)&((GString__DataDesc*)raw)->Data[0];
-        long long mgr = environment->globalContext->unk4F8;
+        long long mgr = ((Struct_140d4c0a0_unkF0 *)environment->StringContext_pContext)->unk4F8;
 
         Obj* stringNode = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, strData, len);
         double unk68 = fileLen;

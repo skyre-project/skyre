@@ -151,8 +151,6 @@ struct alignas(16) bhkPickData {
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);
 struct TESObjectREFR;
-// Opaque_1408671b0_ret: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408671b0_ret;
 extern "C" float* CombatUtilities_GetTargetAttackLocation(void*, TESObjectREFR*, int);
 extern "C" void* CombatUtilities_GetProjectedPointForTarget_672d0(void*, const void*, const void*, const void*, float, float, char);
 
@@ -208,7 +206,7 @@ bool CombatUtilities::IsActorUsingUnarmed(Actor* self) {
 // static
 void* CombatUtilities::GetProjectedPointForTarget_1408671b0(void* ret__p, float* srcVec /* src: GUESS (low) */, TESObjectREFR* obj /* src: GUESS (low) */, float scaleA /* src: GUESS (low) */, float scaleB /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1408671b0);
-    Opaque_1408671b0_ret* ret = (Opaque_1408671b0_ret*)ret__p;
+    Actor* ret = (Actor*)ret__p;
     float vecA[3];  // src: GUESS (medium)
     float vecB[3];  // src: GUESS (medium)
     float vecC[3];  // src: GUESS (medium)

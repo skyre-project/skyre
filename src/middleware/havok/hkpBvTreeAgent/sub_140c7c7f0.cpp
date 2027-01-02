@@ -7,29 +7,24 @@
 // in place, or by building a new sorted list.
 #include <emmintrin.h>
 #include "havok_simd.h"
+#include "types/hkpBvTreeAgent.h"
+#include "types/hkpProcessCollisionData.h"
+#include "types/hkpCollisionQualityInfo.h"
+#include "types/hkMotionState.h"
+#include "types/_nested.h"
 #include "havok_object.h"
 #include "havok_stack_memory.h"
 #include "havok_timer_lists.h"
 
 namespace {
 // Names src: HAVOK_SDK (names only; the layouts are what this function reads)
-struct Struct_140c7c7f0_motion {  // hkMotionState
-    __m128 transform[4];                // 00 rotation columns, translation at 30
-    __m128 centerOfMass0;               // 40 sweptTransform
-    __m128 centerOfMass1;               // 50 w: the inverse of the step's time
-    __m128 rotation[2];                 // 60
-    __m128 centerOfMassLocal;           // 80
-    __m128 deltaAngle;                  // 90
-    float objectRadius;                 // A0
-};
-static_assert(offsetof(Struct_140c7c7f0_motion, objectRadius) == 0xA0, "Struct_140c7c7f0_motion layout");
 
 struct Struct_140c7c7f0_shape;
 struct Struct_140c7c7f0_cdBody {  // hkpCdBody
     Struct_140c7c7f0_shape* shape;          // 00
     unsigned int shapeKey;                  // 08
     unsigned int pad0C;                     // 0C
-    const Struct_140c7c7f0_motion* motion;  // 10
+    const hkMotionState* motion;  // 10
     const Struct_140c7c7f0_cdBody* parent;  // 18
 };
 static_assert(sizeof(Struct_140c7c7f0_cdBody) == 0x20, "Struct_140c7c7f0_cdBody layout");
@@ -40,12 +35,6 @@ struct Struct_140c7c7f0_aabb {  // hkAabb
 };
 static_assert(sizeof(Struct_140c7c7f0_aabb) == 0x20, "Struct_140c7c7f0_aabb layout");
 
-struct Struct_140c7c7f0_hitArray {  // hkArray<hkpShapeKey>
-    unsigned int* data;                 // 00
-    int size;                           // 08
-    int capacityAndFlags;               // 0C
-};
-static_assert(sizeof(Struct_140c7c7f0_hitArray) == 0x10, "Struct_140c7c7f0_hitArray layout");
 
 struct Struct_140c7c7f0_container;
 struct Struct_140c7c7f0_shape {  // hkpShape / hkpBvTreeShape
@@ -60,7 +49,7 @@ struct Struct_140c7c7f0_shape {  // hkpShape / hkpBvTreeShape
     virtual void vf40();
     virtual void vf48();
     virtual void vf50();
-    virtual void queryAabb(const Struct_140c7c7f0_aabb* aabb, Struct_140c7c7f0_hitArray* hits);  // 58
+    virtual void queryAabb(const Struct_140c7c7f0_aabb* aabb, clib::hkArray* hits);  // 58
     unsigned char unk08[0x8];           // 08 reference count
     unsigned long long userData;        // 10
     int type;                           // 18 hkpShapeType
@@ -78,10 +67,6 @@ struct Struct_140c7c7f0_container {  // hkpShapeContainer
 
 struct Struct_140c7c7f0_constraintOwner;
 struct Struct_140c7c7f0_processInput;
-struct Struct_140c7c7f0_processOutput {  // hkpProcessCollisionOutput
-    void* firstFreeContactPoint;                        // 00
-    Struct_140c7c7f0_constraintOwner* constraintOwner;  // 08
-};
 
 struct Struct_140c7c7f0_agent {  // hkpCollisionAgent
     virtual void vf00();
@@ -91,7 +76,7 @@ struct Struct_140c7c7f0_agent {  // hkpCollisionAgent
     virtual void vf20();
     virtual void vf28();
     virtual void processCollision(const Struct_140c7c7f0_cdBody* bodyA, const Struct_140c7c7f0_cdBody* bodyB,
-                                  const Struct_140c7c7f0_processInput* input, Struct_140c7c7f0_processOutput* output);  // 30
+                                  const Struct_140c7c7f0_processInput* input, hkpProcessCollisionData* output);  // 30
     virtual void cleanup(Struct_140c7c7f0_constraintOwner* owner);  // 38
 };
 
@@ -122,11 +107,6 @@ struct Struct_140c7c7f0_dispatcher {  // hkpCollisionDispatcher
 };
 static_assert(offsetof(Struct_140c7c7f0_dispatcher, agent2Func) == 0xAB0, "Struct_140c7c7f0_dispatcher layout");
 
-struct Struct_140c7c7f0_qualityInfo {  // hkpCollisionQualityInfo
-    unsigned char unk00[0x10];          // 00
-    int useContinuousPhysics;           // 10
-};
-
 struct Struct_140c7c7f0_processInput {  // hkpProcessCollisionInput
     Struct_140c7c7f0_dispatcher* dispatcher;             // 00
     unsigned char unk08[0x8];                            // 08
@@ -138,7 +118,7 @@ struct Struct_140c7c7f0_processInput {  // hkpProcessCollisionInput
     unsigned char unk2C[0x3C];                           // 2C
     float deltaTime;                                     // 68 stepInfo
     unsigned int pad6C;                                  // 6C
-    Struct_140c7c7f0_qualityInfo* collisionQualityInfo;  // 70
+    hkpCollisionQualityInfo* collisionQualityInfo;  // 70
 };
 static_assert(offsetof(Struct_140c7c7f0_processInput, collisionQualityInfo) == 0x70, "Struct_140c7c7f0_processInput layout");
 
@@ -156,14 +136,6 @@ struct Struct_140c7c7f0_entryArray {  // hkArray<hkpBvAgentEntryInfo>
 };
 static_assert(sizeof(Struct_140c7c7f0_entryArray) == 0x10, "Struct_140c7c7f0_entryArray layout");
 
-struct Struct_140c7c7f0_bvTreeAgent {  // hkpBvTreeAgent
-    unsigned char unk00[0x10];                      // 00 vtable, reference count
-    void* contactMgr;                               // 10
-    Struct_140c7c7f0_entryArray collisionPartners;  // 18
-    unsigned char unk28[0x8];                       // 28
-    Struct_140c7c7f0_aabb cachedAabb;               // 30
-};
-static_assert(offsetof(Struct_140c7c7f0_bvTreeAgent, cachedAabb) == 0x30, "Struct_140c7c7f0_bvTreeAgent layout");
 
 typedef Struct_140c7c7f0_cdBody CdBody;
 typedef Struct_140c7c7f0_entry Entry;
@@ -200,65 +172,65 @@ __forceinline Struct_140c7c7f0_agent* CreateAgent(const unsigned int* key, CdBod
 }
 
 // ~hkArray of the hits
-__forceinline void FreeHits(Struct_140c7c7f0_hitArray& hits) {
+__forceinline void FreeHits(clib::hkArray& hits) {
     hits.size = 0;
     if (hits.capacityAndFlags >= 0)
         havok::ContainerHeap()->bufFree(hits.data, (hits.capacityAndFlags & havok::kArrayCapacityMask) * (int)sizeof(unsigned int));
 }
 }  // namespace
 
-extern "C" void sub_140c7c7f0(Struct_140c7c7f0_bvTreeAgent* self /* src: GUESS (high) */, const CdBody* bodyA /* src: HAVOK_SDK */,
+extern "C" void sub_140c7c7f0(hkpBvTreeAgent* self /* src: GUESS (high) */, const CdBody* bodyA /* src: HAVOK_SDK */,
                               const CdBody* bodyB /* src: HAVOK_SDK */, const ProcessInput* input /* src: HAVOK_SDK */,
-                              Struct_140c7c7f0_processOutput* output /* src: HAVOK_SDK */) {
+                              hkpProcessCollisionData* output /* src: HAVOK_SDK */) {
     using namespace hksimd;
     havok::MarkTimeList("LtBvTree", "StQueryTree");
 
     // hkInplaceArray<hkpShapeKey, 128>
     unsigned int hitStorage[kInlineHits];
-    Struct_140c7c7f0_hitArray hits;
-    hits.data = hitStorage;
-    Struct_140c7c7f0_constraintOwner* const constraintOwner = output->constraintOwner;
+    clib::hkArray hits;
+    hits.data = (void *)hitStorage;
+    Struct_140c7c7f0_constraintOwner* const constraintOwner = (Struct_140c7c7f0_constraintOwner *const)output->constraintOwner;
     hits.size = 0;
     hits.capacityAndFlags = havok::kArrayDontFree | kInlineHits;
 
     alignas(16) __m128 bTa[4];
-    hkTransform_setMulInverseMul_a4460(bTa, bodyB->motion->transform, bodyA->motion->transform);
+    hkTransform_setMulInverseMul_a4460(bTa, (__m128*)&bodyB->motion->transform, (__m128*)&bodyA->motion->transform);
 
     // how far the bodies move in this step, in the tree's space
-    const Struct_140c7c7f0_motion* motionA = bodyA->motion;
-    const Struct_140c7c7f0_motion* motionB = bodyB->motion;
-    const float scaleA = input->deltaTime * W(motionA->centerOfMass1);
-    const float scaleB = input->deltaTime * W(motionB->centerOfMass1);
-    const __m128 movedA = _mm_mul_ps(_mm_sub_ps(motionA->centerOfMass0, motionA->centerOfMass1), _mm_set1_ps(scaleA));
-    const __m128 movedB = _mm_mul_ps(_mm_sub_ps(motionB->centerOfMass1, motionB->centerOfMass0), _mm_set1_ps(scaleB));
-    const float turned = scaleB * W(motionB->deltaAngle) * motionB->objectRadius + scaleA * W(motionA->deltaAngle) * motionA->objectRadius;
+    const hkMotionState* motionA = bodyA->motion;
+    const hkMotionState* motionB = bodyB->motion;
+    const float scaleA = input->deltaTime * W((*(__m128*)&motionA->sweptTransform.centerOfMass1));
+    const float scaleB = input->deltaTime * W((*(__m128*)&motionB->sweptTransform.centerOfMass1));
+    const __m128 movedA = _mm_mul_ps(_mm_sub_ps((*(__m128*)&motionA->sweptTransform.centerOfMass0), (*(__m128*)&motionA->sweptTransform.centerOfMass1)), _mm_set1_ps(scaleA));
+    const __m128 movedB = _mm_mul_ps(_mm_sub_ps((*(__m128*)&motionB->sweptTransform.centerOfMass1), (*(__m128*)&motionB->sweptTransform.centerOfMass0)), _mm_set1_ps(scaleB));
+    const float turned = scaleB * W((*(__m128*)&motionB->deltaAngle)) * motionB->objectRadius + scaleA * W((*(__m128*)&motionA->deltaAngle)) * motionA->objectRadius;
     alignas(16) float timInfo[4];
     _mm_store_ps(timInfo, _mm_add_ps(movedA, movedB));
     timInfo[3] = turned;
 
-    Struct_140c7c7f0_aabb* const cache = DAT_1420c8c00[0] ? &self->cachedAabb : nullptr;
-    __m128 linear = RotateInverse(motionB->transform, _mm_load_ps(timInfo));
+    Struct_140c7c7f0_aabb* const cache = DAT_1420c8c00[0] ? (Struct_140c7c7f0_aabb*)&self->cachedAabb : nullptr;
+    __m128 linear = RotateInverse((__m128*)&motionB->transform, _mm_load_ps(timInfo));
     const float halfTolerance = 0.5f;
     alignas(16) Struct_140c7c7f0_aabb aabb;
     __m128 extent;
     if (input->collisionQualityInfo->useContinuousPhysics) {
-        const float swingB = W(motionB->deltaAngle) * W(motionB->deltaAngle) * motionB->objectRadius;
+        const float swingB = W((*(__m128*)&motionB->deltaAngle)) * W((*(__m128*)&motionB->deltaAngle)) * motionB->objectRadius;
         bodyA->shape->getAabb(bTa,
-                              (W(motionB->deltaAngle) + W(motionA->deltaAngle)) * motionA->objectRadius + swingB +
+                              (W((*(__m128*)&motionB->deltaAngle)) + W((*(__m128*)&motionA->deltaAngle))) * motionA->objectRadius + swingB +
                                   input->tolerance * halfTolerance,
                               &aabb);
-        const Struct_140c7c7f0_motion* treeMotion = bodyB->motion;
+        const hkMotionState* treeMotion = bodyB->motion;
         const __m128 radius = _mm_set1_ps(input->tolerance * halfTolerance + motionA->objectRadius + swingB);
-        const __m128 center = RotateInverse(treeMotion->transform, _mm_sub_ps(motionA->centerOfMass1, treeMotion->transform[3]));
+        const __m128 center = RotateInverse((__m128*)&treeMotion->transform, _mm_sub_ps((*(__m128*)&motionA->sweptTransform.centerOfMass1), ((__m128*)&treeMotion->transform)[3]));
         __m128 low = _mm_max_ps(aabb.min, _mm_sub_ps(center, radius));
         __m128 high = _mm_min_ps(aabb.max, _mm_add_ps(center, radius));
         aabb.min = low;
         aabb.max = high;
         extent = _mm_sub_ps(high, low);
-        if (!(0.0f >= W(motionB->deltaAngle))) {
-            const __m128 arm = _mm_sub_ps(center, motionB->centerOfMassLocal);
-            linear = _mm_add_ps(linear, _mm_mul_ps(Cross(arm, motionB->deltaAngle),
-                                                   _mm_set1_ps(W(motionB->centerOfMass1) * input->deltaTime)));
+        if (!(0.0f >= W((*(__m128*)&motionB->deltaAngle)))) {
+            const __m128 arm = _mm_sub_ps(center, (*(__m128*)&motionB->sweptTransform.centerOfMassLocal));
+            linear = _mm_add_ps(linear, _mm_mul_ps(Cross(arm, (*(__m128*)&motionB->deltaAngle)),
+                                                   _mm_set1_ps(W((*(__m128*)&motionB->sweptTransform.centerOfMass1)) * input->deltaTime)));
         }
         aabb.min = _mm_add_ps(low, _mm_min_ps(_mm_setzero_ps(), linear));
         aabb.max = _mm_add_ps(high, _mm_max_ps(_mm_setzero_ps(), linear));
@@ -295,21 +267,21 @@ extern "C" void sub_140c7c7f0(Struct_140c7c7f0_bvTreeAgent* self /* src: GUESS (
         child.motion = bodyB->motion;
         child.parent = bodyB;
         alignas(16) unsigned char shapeBuffer[0x200];  // hkpShapeBuffer
-        EntryArray& partners = self->collisionPartners;
+        EntryArray& partners = (*(Struct_140c7c7f0_entryArray*)&self->collisionPartners);
 
         if (DAT_1432738fd[0]) {
             // in place: drop the agents of children that are gone ...
             void* const contactMgr = self->contactMgr;
             Entry* entry = partners.data;
             Entry* end = entry + partners.size;
-            const unsigned int* hit = hits.data;
-            const unsigned int* hitsEnd = hits.data + hits.size;
+            const unsigned int* hit = (const unsigned int *)hits.data;
+            const unsigned int* hitsEnd = (unsigned int *)hits.data + hits.size;
             for (; entry != end; ++entry) {
                 if (hit != hitsEnd && entry->key == *hit) {
                     ++hit;
                     continue;
                 }
-                hit = hits.data;
+                hit = (const unsigned int *)hits.data;
                 while (hit != hitsEnd && *hit != entry->key)
                     ++hit;
                 if (hit != hitsEnd) {
@@ -331,14 +303,14 @@ extern "C" void sub_140c7c7f0(Struct_140c7c7f0_bvTreeAgent* self /* src: GUESS (
             if (hits.size != partners.size) {
                 Entry* place = partners.data;
                 Entry* placesEnd = place + partners.size;
-                const unsigned int* newHit = hits.data;
-                const unsigned int* newHitsEnd = hits.data + hits.size;
+                const unsigned int* newHit = (const unsigned int *)hits.data;
+                const unsigned int* newHitsEnd = (unsigned int *)hits.data + hits.size;
                 for (; newHit != newHitsEnd; ++newHit, ++place) {
                     if (place != placesEnd && place->key == *newHit)
                         continue;
                     const int count = partners.size;
                     const int newSize = count + 1;
-                    const int index = (int)(newHit - hits.data);
+                    const int index = (int)(newHit - (unsigned int *)hits.data);
                     const int capacity = partners.capacityAndFlags & havok::kArrayCapacityMask;
                     if (newSize > capacity)
                         hkArrayUtil_reserve(havok::ContainerHeap(), &partners, newSize < 2 * capacity ? 2 * capacity : newSize, sizeof(Entry));
@@ -353,13 +325,13 @@ extern "C" void sub_140c7c7f0(Struct_140c7c7f0_bvTreeAgent* self /* src: GUESS (
         } else {
             // a new list from the sorted hits: keep the agents of children still touched, in the order of the keys
             if (hits.size > 1)
-                hkAlgorithm_quickSortRecursive_354b0(hits.data, 0, hits.size - 1, 0);
+                hkAlgorithm_quickSortRecursive_354b0((unsigned int *)hits.data, 0, hits.size - 1, 0);
             const int count = hits.size;
             void* const contactMgr = self->contactMgr;
             Entry* entry = partners.data;
             Entry* const end = entry + partners.size;
-            const unsigned int* hit = hits.data;
-            const unsigned int* const hitsEnd = hits.data + count;
+            const unsigned int* hit = (const unsigned int *)hits.data;
+            const unsigned int* const hitsEnd = (unsigned int *)hits.data + count;
 
             // hkLocalArray<hkpBvAgentEntryInfo> newList(count); newList.setSize(count)
             EntryArray newList;
@@ -433,8 +405,8 @@ extern "C" void sub_140c7c7f0(Struct_140c7c7f0_bvTreeAgent* self /* src: GUESS (
     FreeHits(hits);
 
     // every child agent processes its collision
-    const Entry* entry = self->collisionPartners.data;
-    const Entry* const end = entry + self->collisionPartners.size;
+    const Entry* entry = (*(Struct_140c7c7f0_entryArray*)&self->collisionPartners).data;
+    const Entry* const end = entry + (*(Struct_140c7c7f0_entryArray*)&self->collisionPartners).size;
     CdBody child;
     child.parent = bodyB;
     child.motion = bodyB->motion;

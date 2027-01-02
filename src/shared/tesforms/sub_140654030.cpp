@@ -2,6 +2,7 @@
 // sub_140654030: leave-targeting/placement mode: drop the held placed reference (if any) at the cursor trace
 // position, pop the top of a stack and restore its saved camera angles, then refresh the HUD/UI state.
 #include "types/NiNode.h"
+#include "types/_nested.h"
 #include "types/TESObjectCELL.h"
 #include "types/PlayerCamera.h"
 #include "types/UI.h"
@@ -24,17 +25,6 @@ struct Struct_140654030_ret {
     unsigned char _pad_0[0x8];
     unsigned char unk08;  // 08
 };
-}
-
-namespace {
-// Struct_140654030_stack: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140654030_stack {
-    long long entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    int stackCount;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140654030_stack) == 0x18, "Struct_140654030_stack layout");
 }
 
 struct PlaceRequest {
@@ -175,10 +165,10 @@ extern "C" int sub_140654030(char popStack /* src: GUESS (medium) */) {
             heldRefRaw = 0xFFFFFFFFLL;
             BGSSaveLoadManager_WriteSaveFile(pSaveLoadManager, (int*)&heldRefRaw);
         }
-        Struct_140654030_stack* stack = (Struct_140654030_stack*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);  // src: GUESS (medium) stack object
-        int stackCount = stack->stackCount;  // src: GUESS (medium) entry count
+        clib::BSTArray<void>* stack = (clib::BSTArray<void>*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);  // src: GUESS (medium) stack object
+        int stackCount = stack->size;  // src: GUESS (medium) entry count
         if (stackCount) {
-            BGSSaveLoadFileEntry* savedRef = (BGSSaveLoadFileEntry*)((char**)stack->entries)[(unsigned)(stackCount - 1)];  // src: GUESS (medium) top entry
+            BGSSaveLoadFileEntry* savedRef = (BGSSaveLoadFileEntry*)((char**)stack->data)[(unsigned)(stackCount - 1)];  // src: GUESS (medium) top entry
             if (savedRef) {
                 if (!BGSSaveLoadFileEntry_IsCorrupt((char*)savedRef)) {
                     AppResourceCaching_Pause();

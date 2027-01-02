@@ -2,6 +2,7 @@
 // sub_1409cf2b0: swap a1's refcounted ref to the global slot+0x210 object, read dword from a2 via vfn+0x20, optional bswap; returns success.
 #include "polymorphic_object.h"
 #include "types/BSScript__IVirtualMachine.h"
+#include "engine_views.h"
 #include "types/SkyrimVM.h"
 #include <windows.h>
 #include <intrin.h>
@@ -17,16 +18,6 @@ static_assert(sizeof(Struct_1409cf2b0_newRef) == 0xC, "Struct_1409cf2b0_newRef l
 }
 
 namespace {
-// Struct_1409cf2b0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409cf2b0_oldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1409cf2b0_oldRef) == 0x10, "Struct_1409cf2b0_oldRef layout");
-}
-
-namespace {
 // Struct_1409cf2b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409cf2b0_a1 {
     int unk00;  // 00
@@ -39,7 +30,7 @@ static_assert(sizeof(Struct_1409cf2b0_a1) == 0x10, "Struct_1409cf2b0_a1 layout")
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 extern "C" char sub_1409cf2b0(Struct_1409cf2b0_a1* holder /* src: GUESS (low) */, char* stream /* src: GUESS (low) */) {
-    Struct_1409cf2b0_oldRef* oldRef = (Struct_1409cf2b0_oldRef*)holder->ref;  // src: GUESS (medium) refcounted object currently held in holder
+    CountedObject* oldRef = (CountedObject*)holder->ref;  // src: GUESS (medium) refcounted object currently held in holder
     BSScript__IVirtualMachine* newRef = GameVM_pInstance->impl;  // src: GUESS (medium) global slot object
     if ((char*)newRef != (char*)oldRef) {
         if (newRef)

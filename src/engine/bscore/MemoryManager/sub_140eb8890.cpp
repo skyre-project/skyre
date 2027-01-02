@@ -1,11 +1,9 @@
 // name: Archive::GetFileByFileEntry  // src: LE_MAP (?GetFileByFileEntry@Archive@@QAEPAVArchiveFile@@PAVBSFileEntry@@IPBD@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140eb8890: validate record flags, allocate 0x190/0x1b0 object via MM, dispatch to matching ctor (9840/9f70).
 #include "types/Archive.h"
+#include "types/ArchiveFile.h"
 #include "types/MemoryManager.h"
 #include "types/CompressedArchiveFile.h"
-
-// Opaque_140eb8890_result: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140eb8890_result;
 
 namespace {
 // Struct_140eb8890_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -37,7 +35,7 @@ struct Archive;
 
 
 extern "C" void* sub_140eb8890(Archive* archive /* src: GUESS (low) */, Struct_140eb8890_record* record /* src: GUESS (medium) */, int nameMode /* src: GUESS (medium) */, char* name /* src: GUESS (medium) */) {
-    Opaque_140eb8890_result* result = 0;  // src: GUESS (medium)
+    ArchiveFile* result = 0;  // src: GUESS (medium)
     if (record) {
         int sizeFlags = record->sizeFlags;  // src: GUESS (medium)
         int signBit = (unsigned)sizeFlags >> 31;  // src: GUESS (medium)
@@ -55,7 +53,7 @@ extern "C" void* sub_140eb8890(Archive* archive /* src: GUESS (low) */, Struct_1
                 if (allocated) {
                     unsigned size = record->sizeFlags & 0x7fffffff;  // src: GUESS (medium)
                     unsigned offset = record->dataOffset & 0x3fffffff;  // src: GUESS (medium)
-                    result = (Opaque_140eb8890_result*)allocated->Construct(name, archive, size, offset, nameMode);
+                    result = (ArchiveFile*)allocated->Construct(name, archive, size, offset, nameMode);
                     return result;
                 }
             }

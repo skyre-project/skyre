@@ -3,17 +3,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1401118b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401118b0_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401118b0_a1) == 0x18, "Struct_1401118b0_a1 layout");
-}
+#include "types/_nested.h"
 
 namespace {
 // Struct_1401118b0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -58,12 +48,12 @@ struct FunctorObj {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned sub_1401118b0(Struct_1401118b0_a1* stringArray /* src: GUESS (medium) */, Struct_1401118b0_a2* source /* src: GUESS (medium) */) throw(...) {
+extern "C" unsigned sub_1401118b0(clib::BSTArray<void>* stringArray /* src: GUESS (medium) */, Struct_1401118b0_a2* source /* src: GUESS (medium) */) throw(...) {
     FunctorObj f;
     unsigned slotIndex;
     f.vt = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.owner = (char*)stringArray;
-    slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&stringArray->count, (IAllocatorFunctor*)&f,
+    slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&stringArray->size, (IAllocatorFunctor*)&f,
                        stringArray->capacity, 0x28);
     f.vt = (void*)BSTArrayBase_IAllocatorFunctor_vftable;
     if (slotIndex != 0xFFFFFFFFu) {

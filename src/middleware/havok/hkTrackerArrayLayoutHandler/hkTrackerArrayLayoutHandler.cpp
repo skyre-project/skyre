@@ -3,11 +3,10 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/hkTrackerArrayLayoutHandler.h"
+#include "types/hkTrackerLayoutCalculator.h"
 namespace {
 struct Struct_140ac5f00_memberInfo;
 }
-// Opaque_140ac5f00_a3: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ac5f00_a3;
 // Opaque_140ac5f00_a4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ac5f00_a4;
 namespace {
@@ -72,7 +71,7 @@ static_assert(sizeof(Struct_140ac6020_a4) == 0x10, "Struct_140ac6020_a4 layout")
 void hkTrackerArrayLayoutHandler::calcReferencedTypes_140ac5f00(void* a2__p, void* a3__p, void* a4__p, void* a5__p, void* a6__p) {
     SKD_FN(140ac5f00);
     Struct_140ac5f00_a2* a2 = (Struct_140ac5f00_a2*)a2__p;
-    Opaque_140ac5f00_a3* calculator = (Opaque_140ac5f00_a3*)a3__p;
+    hkTrackerLayoutCalculator* calculator = (hkTrackerLayoutCalculator*)a3__p;
     Opaque_140ac5f00_a4* snapshot = (Opaque_140ac5f00_a4*)a4__p;
     HkArrayHeader* a5 = (HkArrayHeader*)a5__p;
     ArrData* refs = (ArrData*)a6__p;

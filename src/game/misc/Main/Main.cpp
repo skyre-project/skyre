@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "module_tls.h"
 #include "types/ImageSpaceModifierInstance.h"
+#include "tls_block.h"
 #include "types/BSAudioManager.h"
 #include "types/_nested.h"
 #include "types/BSImagespaceShader.h"
@@ -281,16 +282,6 @@ struct Opaque_140ebac00_arg9;
 
 // Opaque_1406514e0_sub140: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406514e0_sub140;
-
-namespace {
-// Struct_140656d10_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140656d10_tls {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-    unsigned char _pad_76C[0x4];
-};
-static_assert(sizeof(Struct_140656d10_tls) == 0x770, "Struct_140656d10_tls layout");
-}
 
 namespace {
 // Struct_14065c910_roomData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1340,7 +1331,7 @@ unsigned int Main::Init(Opaque_140655580_a2* sceneRoot /* src: GUESS (medium) */
 long long Main::DrawWorld(unsigned flags /* src: GUESS (low) */, unsigned unused, int extra /* src: GUESS (low) */) {
     SKD_FN(140656d10);
     unsigned idx /* src: GUESS (medium) */ = g_tls_index;
-    Struct_140656d10_tls* tls /* src: GUESS (medium) */ = (Struct_140656d10_tls*)((char**)__readgsqword(0x58))[idx];
+    ModuleTlsBlock* tls /* src: GUESS (medium) */ = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];
     unsigned old /* src: GUESS (medium) */ = tls->memContext;
     TagScope_140656d10 g{(char*)tls, old};
     tls->memContext = 0x1A;

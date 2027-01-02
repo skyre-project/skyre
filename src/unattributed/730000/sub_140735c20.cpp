@@ -1,6 +1,7 @@
 // name: `anonymous namespace'::DoGetUp  // src: FO4_PDB (?DoGetUp@?A0x55b126f2@@YAXAEAVActor@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // sub_140735c20: Actor fall/landing state update, Havok contact collector check, and landing action dispatch
 #include "types/hkpWorld.h"
+#include "types/hkpCollidable.h"
 #include "types/bhkWorld.h"
 #include "types/bhkCharacterController.h"
 #include "types/NiObjectNET.h"
@@ -28,15 +29,6 @@ static_assert(sizeof(Struct_140735c20_shape) == 0x28, "Struct_140735c20_shape la
 
 // Opaque_140735c20_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140735c20_target;
-
-namespace {
-// Struct_140735c20_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140735c20_body {
-    unsigned char _pad_0[0x2C];
-    unsigned int filterInfo;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140735c20_body) == 0x30, "Struct_140735c20_body layout");
-}
 
 namespace {
 // Struct_140735c20_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -257,9 +249,9 @@ extern "C" void sub_140735c20(Actor* actor /* src: GUESS (high) */, bool doActio
                             do {
                                 if (found)
                                     break;
-                                Struct_140735c20_body* body = (Struct_140735c20_body*)*(char**)((char*)collector.data + offset + 0x30);
+                                hkpCollidable* body = (hkpCollidable*)*(char**)((char*)collector.data + offset + 0x30);
                                 if (body) {
-                                    unsigned int layer = body->filterInfo & 0x7f;
+                                    unsigned int layer = body->broadPhaseHandle.collisionFilterInfo & 0x7f;
                                     FilterArg filterArg;
                                     filterArg.flags = 0x1010000;
                                     filterArg.byte4 = 0;

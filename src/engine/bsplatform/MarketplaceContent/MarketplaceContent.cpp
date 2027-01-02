@@ -1,6 +1,7 @@
 // MarketplaceContent: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MarketplaceContent.h
 #include "types/MemoryManager.h"
+#include "msvc_std.h"
 #include "types/MarketplaceContent.h"
 #include <windows.h>
 #include <intrin.h>
@@ -21,15 +22,6 @@ struct Struct_14058d370_unkE0_el {
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_14058d370_unkE0_el) == 0x28, "Struct_14058d370_unkE0_el layout");
-}
-
-namespace {
-// Struct_140589260_d: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140589260_d {
-    unsigned char _pad_0[0x18];
-    unsigned long long capacity;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140589260_d) == 0x20, "Struct_140589260_d layout");
 }
 
 // Opaque_140589260_arg3: an object the code only passes on; src: SHAPE (class not known)
@@ -755,7 +747,7 @@ void MarketplaceContent::AssignStringField(clib::BSString* dest /* src: GUESS (m
     MarketplaceContent_ctor_bde20(g.d, &bstr, arg3, arg4);
     if (MarketplaceContent_RefreshFromLookup(g.d)) {
         data = g.d;
-        if (((Struct_140589260_d*)g.d)->capacity >= 0x10u)
+        if (((msvc::String*)g.d)->capacity >= 0x10u)
             data = *(char**)g.d;
         BSString_Set_0d710(dest, data, 0);
         return;

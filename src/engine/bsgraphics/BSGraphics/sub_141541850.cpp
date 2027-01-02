@@ -2,19 +2,9 @@
 // sub_141541850 -- init of an object holding (a2,a3), a flag copied from DAT_1420d86b0, and a pointer array at +0x18
 // whose capacity is pre-grown to 8 entries.
 #include "types/BSImagespaceShaderReflectionsDebugSpecMask.h"
+#include "types/_nested.h"
 #include "types/BSImagespaceShaderReflectionsRayTracing.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141541850_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141541850_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141541850_arr) == 0x18, "Struct_141541850_arr layout");
-}
 
 namespace {
 // Struct_141541850_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -49,9 +39,9 @@ struct Functor {
 }
 
 extern "C" char* sub_141541850(Struct_141541850_self* self /* src: GUESS (high) */, BSImagespaceShaderReflectionsRayTracing* value0 /* src: GUESS (low) */, BSImagespaceShaderReflectionsDebugSpecMask* value8 /* src: GUESS (low) */) {
-    Struct_141541850_arr* arr = (Struct_141541850_arr*)&self->entries;  // src: GUESS (medium) pointer array at +0x18
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&self->entries;  // src: GUESS (medium) pointer array at +0x18
     BSTArrayHeapAllocator_ctor(arr);
-    BSTArrayBase_ctor(&arr->count);
+    BSTArrayBase_ctor(&arr->size);
     self->rayTracingShader = value0;
     self->debugSpecMaskShader = value8;
     self->isEnabled = bScreenSpaceReflectionEnabled_Display;
@@ -61,7 +51,7 @@ extern "C" char* sub_141541850(Struct_141541850_self* self /* src: GUESS (high) 
     {
         // pre-grow the pointer array to 8 entries
         Functor f(((char*)arr));
-        BSTArrayBase_SetAllocSize(&arr->count, &f, arr->capacity, 8, 8);
+        BSTArrayBase_SetAllocSize(&arr->size, &f, arr->capacity, 8, 8);
     }
     self->unk34 = 0;
     return (char*)self;  // src: GUESS (low)

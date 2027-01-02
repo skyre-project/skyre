@@ -28,17 +28,9 @@ struct Struct_140ed7f90_newDrive {
 static_assert(sizeof(Struct_140ed7f90_newDrive) == 0x54, "Struct_140ed7f90_newDrive layout");
 }
 namespace {
-// Struct_140ed7f90_source_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140ed7f90_source::unk00; class not known)
-struct Struct_140ed7f90_source_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ed7f90_source_unk00) == 0x10, "Struct_140ed7f90_source_unk00 layout");
-}
-namespace {
 // Struct_140ed7f90_source: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed7f90_source {
-    Struct_140ed7f90_source_unk00* task;  // 00  src: GUESS (medium)
+    BSResource__CacheDrive__Task* task;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed7f90_source) == 0x8, "Struct_140ed7f90_source layout");
 }
@@ -209,9 +201,9 @@ unsigned long long BSResource__CacheDrive::RegisterTask(void* source__p, int mod
             *(void**)impl = BSResource_CacheDrive_Impl_vftable;
             impl->owner = this;
             impl->exitSema = CreateSemaphoreA(nullptr, 0, 1, nullptr);
-            impl->task = (BSResource__CacheDrive__Task*)source->task;
+            impl->task = source->task;
             if (source->task)
-                _InterlockedIncrement((volatile long*)&source->task->unk08);
+                _InterlockedIncrement((volatile long*)&source->task->_refCount);
             impl->state = 0;
             impl->initialTargetPriority = mode;
             impl->currentPriority = 0;

@@ -1,6 +1,7 @@
 // BSDismemberSkinInstance: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSDismemberSkinInstance.h
 #include "types/DismemberPartitionEntry.h"
+#include "types/BSTScatterTableEntry_64_64.h"
 #include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
@@ -241,7 +242,6 @@ struct Struct_14021fe10_entry {
 };
 static_assert(sizeof(Struct_14021fe10_entry) == 0x8, "Struct_14021fe10_entry layout");
 }
-
 // sub_140ef5e20  name: BSDismemberSkinInstance::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // Makes one BSDismemberSkinInstance.
 NiObject* BSDismemberSkinInstance::CreateClone(void* cloning__p /* src: GUESS (high) */) {

@@ -1,6 +1,7 @@
 // name: TESForm::InsertFormEntriesIntoTable  // src: GUESS (confidence: low) (queries a vtable+0x60 entry list, keys 0x1A0-byte records by name and flag, inserts each into a hash)
 // sub_14062ac20: walks 0x1A0-byte entries from a vtable +0x60 query, keys each by name/flag and inserts into the table at *outTable.
 #include "types/BSSaveDataSystemUtility.h"
+#include "types/BSFixedString.h"
 #include "skd_ints.h"
 #include "types/BSWin32SaveDataSystemUtility.h"
 #include "types/BSSaveDataSystemUtility__Entry.h"
@@ -14,9 +15,6 @@ struct Struct_14062ac20_node;
 
 // Opaque_14062ac20_form: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14062ac20_form;
-
-// Opaque_14062ac20_inserted: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14062ac20_inserted;
 
 // BSSaveDataSystemUtility::Entry in sub_14062ac20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
@@ -135,7 +133,7 @@ extern "C" long long sub_14062ac20(Opaque_14062ac20_form* form /* src: GUESS (lo
                 L12:
                     if (key.d[1] & 1)
                         TranslatePlayerIDToPlayerNameSuffix(nameStr);
-                    Opaque_14062ac20_inserted* inserted = (Opaque_14062ac20_inserted*)BSFixedString_ctor_b1040((void**)keyHolder, (void* const*)nameStr);  // src: GUESS (medium)
+                    BSFixedString* inserted = (BSFixedString*)BSFixedString_ctor_b1040((void**)keyHolder, (void* const*)nameStr);  // src: GUESS (medium)
                     BSTScatterTable_InsertOrAssign_2b390(&outTable->name->unk78, &key, inserted, tmp);
                     BSFixedString_Release((clib::BSFixedString*)keyHolder);
                 }

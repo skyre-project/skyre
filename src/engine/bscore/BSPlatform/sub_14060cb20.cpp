@@ -21,29 +21,19 @@ struct Struct_14060cb20_query {
 static_assert(sizeof(Struct_14060cb20_query) == 0x10, "Struct_14060cb20_query layout");
 }
 
-namespace {
-// Struct_14060cb20_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14060cb20_list {
-    void* entries;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14060cb20_list) == 0x18, "Struct_14060cb20_list layout");
-}
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 #include "types/_nested.h"
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
-extern "C" long long sub_14060cb20(Struct_14060cb20_query* query /* src: GUESS (low) */, Struct_14060cb20_list* list /* src: GUESS (high) */) {
-    unsigned int count = list->count;  // src: GUESS (high) element count of the array
-    int* countField = (int*)&list->count;  // src: GUESS (medium) same field as count, written back on removal
+extern "C" long long sub_14060cb20(Struct_14060cb20_query* query /* src: GUESS (low) */, clib::BSTArray<void>* list /* src: GUESS (high) */) {
+    unsigned int count = list->size;  // src: GUESS (high) element count of the array
+    int* countField = (int*)&list->size;  // src: GUESS (medium) same field as count, written back on removal
     unsigned int entryIndex = 0;  // src: GUESS (high) scan position in the array
     s64 result;
     if (count) {
-        char* entries = (char*)list->entries;  // src: GUESS (high) pointer array storage
+        char* entries = (char*)list->data;  // src: GUESS (high) pointer array storage
         long long queryKey = query->queryKey;  // src: GUESS (medium) key compared against entry +8
         Struct_14060cb20_entry* entry;  // src: GUESS (high) matched element
         for (;;) {

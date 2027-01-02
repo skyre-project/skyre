@@ -1,6 +1,8 @@
 // CombatBehaviorContextCloseMovement: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorContextCloseMovement.h
 #include "types/CombatBehaviorContextCloseMovement.h"
+#include "types/CombatController.h"
+#include "tls_block.h"
 #include "types/CombatBehaviorThread.h"
 #include "types/CombatBehaviorController.h"
 #include "types/MemoryManager.h"
@@ -18,17 +20,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
-// Opaque_140882270_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140882270_ctx;
 struct MemoryManager;
-namespace {
-// Struct_140882270_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140882270_tlsBlock {
-    unsigned char _pad_0[0x6A0];
-    CombatBehaviorThread* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_140882270_tlsBlock) == 0x6A8, "Struct_140882270_tlsBlock layout");
-}
 extern "C" unsigned int DAT_14369a278;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool CombatTargetLocation_CheckAngle(char* self, float* from, float* to, float scale);  // 140858be0
@@ -125,13 +117,13 @@ void* CombatBehaviorContextCloseMovement::Enter() {
     CombatTrackTargetAimController* obj = (CombatTrackTargetAimController*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     if (obj) {
         // Walk TLS -> per-thread block -> sub-objects to fetch the context for init.
-        Struct_140882270_tlsBlock* tlsBlock = (Struct_140882270_tlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-        CombatBehaviorThread* mgr = tlsBlock->currentThread;  // src: GUESS (low)
+        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
+        CombatBehaviorThread* mgr = (CombatBehaviorThread *)tlsBlock->currentThread;  // src: GUESS (low)
         CombatBehaviorController* subObj = mgr->controller;  // src: GUESS (low)
-        Opaque_140882270_ctx* ctx = (Opaque_140882270_ctx*)subObj->combatController;  // src: GUESS (low)
+        CombatController* ctx = subObj->combatController;  // src: GUESS (low)
         unsigned fbits = 0x7F7FFFFF;  // src: GUESS (medium) FLT_MAX bit pattern
         float maxVal = *(float*)&fbits;  // src: GUESS (medium)
-        obj = obj->Construct((CombatController*)ctx, 2, maxVal, true);
+        obj = obj->Construct(ctx, 2, maxVal, true);
     }
     CombatTrackTargetAimController* old = *slot;  // src: GUESS (medium)
     if (((void*)old) != (void*)obj) {

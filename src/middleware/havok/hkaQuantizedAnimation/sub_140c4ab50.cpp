@@ -3,6 +3,7 @@
 // chunk 1 the transform data of the frame (only with transform tracks), then the float data (chunk 2, or chunk 1 when there are
 // no transform tracks). Each chunk is a data pointer and a byte count. The return value is the last count computed, left in rax.
 #include "types/hkaInterleavedUncompressedAnimation.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_140c4ab50_anim: the fields of the animation this function reads (unk<offset>), size is the known prefix; src: SHAPE (a view, class not known)
@@ -17,13 +18,6 @@ struct Struct_140c4ab50_anim {
 };
 static_assert(sizeof(Struct_140c4ab50_anim) == 0x50, "Struct_140c4ab50_anim layout");
 
-// Struct_140c4ab50_chunk: one data chunk the caller passes in; src: SHAPE (the hkaAnimation DataChunk named by the mangled name; layout from the stores here)
-struct Struct_140c4ab50_chunk {
-    void* data;                         // 00
-    unsigned int size;                  // 08  // bytes
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140c4ab50_chunk) == 0x10, "Struct_140c4ab50_chunk layout");
 
 // Byte size of the animation header chunk; src: GUESS (medium) (the retail constant)
 constexpr unsigned int kAnimationChunkBytes = 0x58;
@@ -39,7 +33,7 @@ extern "C" unsigned long long sub_140c4ab50(
     hkaInterleavedUncompressedAnimation* self /* src: GUESS (high) */,
     unsigned int frame /* src: GUESS (high) */,
     float time /* src: GUESS (low) (not read here) */,
-    Struct_140c4ab50_chunk* chunks /* src: GUESS (high) */,
+    clib::hkArray* chunks /* src: GUESS (high) */,
     int unusedStackArg /* src: GUESS (low) (not read here) */) {
     chunks[kChunkAnimation].data = self;
     chunks[kChunkAnimation].size = kAnimationChunkBytes;

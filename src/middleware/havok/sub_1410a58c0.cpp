@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410a58c0: copies the 0xC8 state block into a local, walks two record lists calling sub_140c05c10, then calls sub_140b57f70 if a1+0x1c is zero.
 #include "types/hkpSimulationIsland.h"
+#include "types/hkpProcessCollisionInput.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "types/hkpSuspendInactiveAgentsUtil.h"
@@ -37,25 +38,6 @@ struct Struct_1410a58c0_a1_unk10 {
 static_assert(sizeof(Struct_1410a58c0_a1_unk10) == 0xD0, "Struct_1410a58c0_a1_unk10 layout");
 }
 
-namespace {
-// Struct_1410a58c0_r8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410a58c0_r8 {
-    long long unk00;                    // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    float unk10;                        // 10
-    unsigned char _pad_14[0x4];
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    int unk28;                          // 28
-    unsigned char _pad_2C[0x4];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1410a58c0_r8) == 0x58, "Struct_1410a58c0_r8 layout");
-}
-
 extern "C" void hkpWorld_findInitialContactPoints(char* self, void* p2, void* p3);  // 140b57f70
 extern "C" void hkAgentNnMachine_UpdateShapeCollectionFilter(unsigned char* a, long long* b, void* c);  // 140c05c10
 
@@ -78,18 +60,18 @@ extern "C" void sub_1410a58c0(void* basePart, hkpSimulationIsland* island) {
     const WholeObject<hkpSuspendInactiveAgentsUtil, 0x10> self(basePart);  // called through the hkpIslandActivationListener part at 10
     int unk18 = self->mode;
     if (unk18 != 2) {
-        Struct_1410a58c0_r8* r8 = (Struct_1410a58c0_r8*)((Struct_1410a58c0_a1_unk10*)self->world)->unkC8;
+        hkpProcessCollisionInput* r8 = (hkpProcessCollisionInput*)((Struct_1410a58c0_a1_unk10*)self->world)->unkC8;
         Blob v;
-        v.q0 = r8->unk00;
-        v.i8 = r8->unk08;
-        v.i0c = r8->unk0C;
-        v.f10 = r8->unk10;
-        v.q18 = r8->unk18;
-        v.q20 = r8->unk20;
-        v.i28 = r8->unk28;
-        v.x30 = *(__m128*)&r8->unk30;
-        v.x40 = *(__m128*)&r8->unk40;
-        v.x50 = *(__m128*)&r8->unk50;
+        v.q0 = (long long)r8->dispatcher;
+        v.i8 = r8->weldClosestPoints;
+        v.i0c = r8->forceAcceptContactPoints;
+        v.f10 = r8->tolerance;
+        v.q18 = (long long)r8->filter;
+        v.q20 = (long long)r8->convexListFilter;
+        v.i28 = r8->createPredictiveAgents;
+        v.x30 = *(__m128*)&r8->aabb32Info;
+        v.x40 = *(__m128*)&r8->aabb32Info.bitOffsetHigh;
+        v.x50 = *(__m128*)&r8->aabb32Info.bitScale;
         if (unk18 == 1) {
             long long index = 0;
             char* agentTracks[2];

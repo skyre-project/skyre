@@ -18,16 +18,6 @@
 #include "types/BGSQueuedObjectInitialLoad.h"
 #include "global_names.h"  // global names
 struct TES;
-namespace {
-// Struct_14051b560_vtbl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14051b560_vtbl {
-    unsigned char _pad_0[0x8];
-    void* unk08;  // 08
-    unsigned char _pad_10[0x10];
-    void* unk20;  // 20
-};
-static_assert(sizeof(Struct_14051b560_vtbl) == 0x28, "Struct_14051b560_vtbl layout");
-}
 extern "C" void TES_InitDistantTextureBlending(TES* self);  // 1401aa1a0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" char* DAT_1432303b8;
@@ -333,7 +323,7 @@ void BGSTerrainUpdateManager::ProcessUpdates() {
             size_t byteOffset = 8 * (size_t)index;  // src: GUESS (medium) element pointer slot offset
             BGSQueuedTerrainUpdate* elem = (BGSQueuedTerrainUpdate*)*(char**)((char*)this->pendingUpdates.data + byteOffset);  // src: GUESS (medium) element object
             char probeResult = ((char (*)(char*))(*(BGSQueuedTerrainUpdate_vtbl**)elem)->CheckValid)((char*)elem);  // src: GUESS (low) virtual probe
-            Struct_14051b560_vtbl* vtbl = (Struct_14051b560_vtbl*)*(char**)elem;  // src: GUESS (low) element vtable
+            BGSQueuedTerrainUpdate_vtbl* vtbl = (BGSQueuedTerrainUpdate_vtbl*)*(char**)elem;  // src: GUESS (low) element vtable
             if (probeResult) {
                 if (!((char (*)(char*))(*(const BGSQueuedTerrainUpdate_vtbl**)((char*)elem))->QReady)((char*)elem)) {
                     ++index;

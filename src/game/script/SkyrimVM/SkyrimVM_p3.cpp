@@ -5,6 +5,7 @@
 #include "module_tls.h"
 #include "polymorphic_object.h"
 #include "types/SkyrimVM.h"
+#include "types/TaskQueueInterface.h"
 #include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/BSStorage.h"
 #include <windows.h>
@@ -107,9 +108,6 @@ struct Opaque_1409d8e40_noneVariable;
 
 // Opaque_1409d9120_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409d9120_ctx;
-
-// Opaque_1409d92a0_found: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409d92a0_found;
 
 // Opaque_1409d92a0_sinkField: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409d92a0_sinkField;
@@ -726,14 +724,6 @@ struct SingleActorArg : BaseArg {
     __forceinline SingleActorArg(const ActorPtr& a, void* m) : BaseArg(vtbl_141991b58), actor(a), vm(m) {}
 };
 }
-namespace {
-// Struct_1409e1720_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409e1720_form {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1409e1720_form) == 0x1B, "Struct_1409e1720_form layout");
-}
 extern "C" char vtbl_1419922b8[];
 extern "C" void BSFixedString_Release_On_adce0();  // 1417adce0
 // 1417adce0
@@ -1017,15 +1007,6 @@ struct Struct_1409e6b70_vm {
     unsigned char allocator[0x7];  // 8979  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409e6b70_vm) == 0x8980, "Struct_1409e6b70_vm layout");
-}
-namespace {
-// Struct_1409e6b70_set1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409e6b70_set1 {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;                 // 04  src: GUESS (medium)
-    unsigned int freeCount;                 // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409e6b70_set1) == 0xC, "Struct_1409e6b70_set1 layout");
 }
 extern "C" bool SkyrimScript_ReadFormIDFromSave(BSMemStorage* a1, int* a2);  // 1409cfa00
 extern "C" void* sub_1409f1130(void* a1, unsigned int count);
@@ -1392,7 +1373,7 @@ unsigned int SkyrimVM::RegisterQueuedWait(float timeoutSec /* src: GUESS (medium
                 break;
             }
         }
-        Opaque_1409d92a0_found* found = (Opaque_1409d92a0_found*)arr->data[matchIdx];  // src: GUESS (medium)
+        TaskQueueInterface* found = (TaskQueueInterface*)arr->data[matchIdx];  // src: GUESS (medium)
         if (found) {
             entry = (Struct_1409d92a0_entry*)found;
             _InterlockedIncrement((volatile long*)found);
@@ -1962,7 +1943,7 @@ void SkyrimVM::SendVampireFeedEvent(BGSScene* form /* src: GUESS (medium) */, ch
 // sub_1409e1720: dispatches OnVampirismStateChanged Papyrus event with SingleSimpleArgument<bool>
 void SkyrimVM::DispatchVampirismStateChanged(void* form__p, bool isVampire /* src: GUESS (low) */) {
     SKD_FN(1409e1720);
-    Struct_1409e1720_form* form /* src: GUESS (medium) */ = (Struct_1409e1720_form*)form__p;
+    TESForm* form /* src: GUESS (medium) */ = (TESForm*)form__p;
     static StaticFixedName onVampirismStateChanged("OnVampirismStateChanged");
 
     AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low) scoped TLS alloc tag for the event dispatch
@@ -2482,8 +2463,8 @@ bool SkyrimVM::LoadEntryMap(BSScript__IHandleReaderWriter* loader /* src: GUESS 
                             if (!ok)
                                 break;
                         }
-                        if (ok && (((Struct_1409e6b70_set1*)raw->set1)->capacity != ((Struct_1409e6b70_set1*)raw->set1)->freeCount ||
-                                   ((Struct_1409e6b70_set1*)raw->set2)->capacity != ((Struct_1409e6b70_set1*)raw->set2)->freeCount)) {
+                        if (ok && (((clib::BSTScatterTableBody*)raw->set1)->capacity != ((clib::BSTScatterTableBody*)raw->set1)->free ||
+                                   ((clib::BSTScatterTableBody*)raw->set2)->capacity != ((clib::BSTScatterTableBody*)raw->set2)->free)) {
                             BSScatterTable_Insert_ebc00((char*)SCATTER_BODY(&this->InventoryEventFilterMap), &key, (volatile long**)&node.ptr);
                         }
                     }

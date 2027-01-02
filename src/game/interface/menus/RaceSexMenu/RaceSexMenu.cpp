@@ -2315,7 +2315,7 @@ long long RaceSexMenu::OnTintingDataChanged() {
                             }
                             BSFixedString_Release((clib::BSFixedString*)&texName);
                             NiSourceTexture* slotTex = faceRec->tintTexture;  // src: GUESS (medium)
-                            slotTex->rendererTexture = (void *)(unsigned long long)sub_14100dd60(BSGraphics_gRenderer, 0xf);
+                            slotTex->rendererTexture = (BSGraphics__Texture*)(void *)(unsigned long long)sub_14100dd60(BSGraphics_gRenderer, 0xf);
                         }
                     }
                 }

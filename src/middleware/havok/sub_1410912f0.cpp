@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
+#include "types/hkMemoryRouter.h"
 #include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
@@ -9,15 +10,6 @@
 // sub_1410912f0: TLS-tagged dispatch on a stream read result; allocates a 0x28/0x30 object and runs the matching init pair.
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1410912f0_tv: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410912f0_tv {
-    unsigned char _pad_0[0x58];
-    char* heapAllocator;  // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410912f0_tv) == 0x60, "Struct_1410912f0_tv layout");
-}
 
 namespace {
 // Struct_1410912f0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -58,8 +50,8 @@ extern "C" void* sub_1410912f0(void* unusedArg /* src: GUESS (low) */, NiStream*
     NiStreamLoadBinary(*stream, motorType);
     switch (motorType) {
     case 1: {
-        Struct_1410912f0_tv* tv = (Struct_1410912f0_tv*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        char* mm = tv->heapAllocator;
+        hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        char* mm = (char *)tv->heap;
         Struct_1410912f0_p* p = (Struct_1410912f0_p*)((hkMemoryAllocator*)mm)->blockAlloc(0x30);
         p->memSizeAndFlags = 0x30;
         curP = (long long)p;
@@ -68,8 +60,8 @@ extern "C" void* sub_1410912f0(void* unusedArg /* src: GUESS (low) */, NiStream*
         break;
     }
     case 2: {
-        Struct_1410912f0_tv* tv = (Struct_1410912f0_tv*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        char* mm = tv->heapAllocator;
+        hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        char* mm = (char *)tv->heap;
         Struct_1410912f0_p* p = (Struct_1410912f0_p*)((hkMemoryAllocator*)mm)->blockAlloc(0x30);
         p->memSizeAndFlags = 0x30;
         curP = (long long)p;
@@ -78,8 +70,8 @@ extern "C" void* sub_1410912f0(void* unusedArg /* src: GUESS (low) */, NiStream*
         break;
     }
     case 3: {
-        Struct_1410912f0_tv* tv = (Struct_1410912f0_tv*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        char* mm = tv->heapAllocator;
+        hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        char* mm = (char *)tv->heap;
         Struct_1410912f0_p* p = (Struct_1410912f0_p*)((hkMemoryAllocator*)mm)->blockAlloc(0x28);
         p->memSizeAndFlags = 0x28;
         curP = (long long)p;

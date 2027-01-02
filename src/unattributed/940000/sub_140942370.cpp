@@ -1,17 +1,8 @@
 // name: ItemMenu::InvokeSelectCategory  // src: GUESS (confidence: medium) (invokes GFx "SelectCategory" with a double index, returns whether the result is a valid payload; sha)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140942370: SelectCategory query; returns whether result flags match 2 with non-null payload, after conditional releases.
+#include "types/_nested.h"
 
-namespace {
-// Struct_140942370_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140942370_a1 {
-    void* objectInterface;                        // 00  src: GUESS (medium)
-    int valueType;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* valueHandle;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140942370_a1) == 0x18, "Struct_140942370_a1 layout");
-}
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 
@@ -30,7 +21,7 @@ struct CatRec {
 };
 }
 
-extern "C" __declspec(safebuffers) bool sub_140942370(Struct_140942370_a1* object /* src: GUESS (low) */, double category /* src: GUESS (medium) */) throw(...) {
+extern "C" __declspec(safebuffers) bool sub_140942370(clib::GFxValue* object /* src: GUESS (low) */, double category /* src: GUESS (medium) */) throw(...) {
     CatRec r;
     OutRec o;
     r.p = 0;
@@ -39,8 +30,8 @@ extern "C" __declspec(safebuffers) bool sub_140942370(Struct_140942370_a1* objec
     r.flags = 3;
     r.d = category;
     bool succeeded;
-    GFxValue_ObjectInterface_Invoke(object->objectInterface, object->valueHandle, (long long)&o, "SelectCategory",
-                                    &r, 1, (object->valueType & 0x8f) == 8);
+    GFxValue_ObjectInterface_Invoke(object->objectInterface, (void *)object->value, (long long)&o, "SelectCategory",
+                                    &r, 1, (object->type & 0x8f) == 8);
     succeeded = (o.flags & 0x8f) == 2 && (char)o.q;
     if ((o.flags & 0x40) != 0) {
         GFxValue_ObjectInterface_ObjectRelease((void*)o.p, &o.p, (int*)o.q);

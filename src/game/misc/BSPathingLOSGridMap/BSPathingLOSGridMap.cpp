@@ -2,6 +2,7 @@
 // Layout: types/BSPathingLOSGridMap.h
 #include "polymorphic_object.h"
 #include "types/Struct_1412010e0.h"
+#include "engine_views.h"
 #include "types/BSPathingCellManager.h"
 #include "types/BSNavmesh.h"
 #include "types/MemoryManager.h"
@@ -23,16 +24,6 @@ struct Struct_1412010e0_entryData {
     unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412010e0_entryData) == 0x18, "Struct_1412010e0_entryData layout");
-}
-
-namespace {
-// Struct_1412002f0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412002f0_v8 {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1412002f0_v8) == 0x10, "Struct_1412002f0_v8 layout");
 }
 
 namespace {
@@ -222,7 +213,7 @@ void BSPathingLOSGridMap::Initialize(Opaque_1412002f0_a2* sourceLocation /* src:
         if (navmeshCount[0]) {
             int remainingNavmeshes = navmeshCount[0];
             do {
-                Struct_1412002f0_v8* navmeshRef = (Struct_1412002f0_v8*)*navmeshCursor;
+                CountedObject* navmeshRef = (CountedObject*)*navmeshCursor;
                 if (navmeshRef && _InterlockedExchangeAdd((volatile long*)&navmeshRef->refCount, -1) == 1)
                     ((PolymorphicObject*)navmeshRef)->DeletingDtor(1);
                 ++navmeshCursor;

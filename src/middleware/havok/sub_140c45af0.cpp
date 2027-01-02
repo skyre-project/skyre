@@ -11,6 +11,7 @@
 //
 // Reconstructed from the retail asm.
 #include <intrin.h>
+#include "types/hkpEntity.h"
 
 namespace {
 // Struct_140c45af0_weights_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -25,16 +26,6 @@ namespace {
 struct Struct_140c45af0_a1_el {
     unsigned char localTransform[0x30];  // 00  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140c45af0_bone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c45af0_bone {
-    unsigned char _pad_0[0x1A0];
-    unsigned char translation[0x40];         // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char rotation[0x8];          // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c45af0_bone) == 0x1E8, "Struct_140c45af0_bone layout");
 }
 
 namespace {
@@ -124,10 +115,10 @@ extern "C" void sub_140c45af0(char* local /* src: GUESS (low) */, Bones* b, char
         if (b->weightScale)
             w *= b->weightScale[i];
         if (w > 0.0f && parent >= 0) {
-            const Struct_140c45af0_bone* bone = (Struct_140c45af0_bone*)b->bones[parent];
-            const __m128 bq = *(const __m128*)&bone->rotation[0];
+            const hkpEntity* bone = (hkpEntity*)b->bones[parent];
+            const __m128 bq = *(const __m128*)&((unsigned char*)&bone->motion.motionState.sweptTransform.rotation1)[0];
             QsT B;
-            B.t = rotateAdd(bq, L.t, *(const __m128*)&bone->translation[0]);
+            B.t = rotateAdd(bq, L.t, *(const __m128*)&((unsigned char*)&bone->motion.motionState.transform.translation)[0]);
             B.q = quatMul(bq, L.q);
             B.s = _mm_mul_ps(L.s, _mm_set1_ps(1.0f));
             hkQuaternion_setSlerp(&rot, &rot, &B.q, w);

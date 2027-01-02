@@ -3,15 +3,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141136a90_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141136a90_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141136a90_DAT_1420bce08) == 0x28, "Struct_141136a90_DAT_1420bce08 layout");
-}
+#include "types/hkMemoryAllocator.h"
 
 namespace {
 // Struct_141136a90_a1_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_141136a90_a1::unk10; class not known)
@@ -168,7 +160,7 @@ extern "C" void sub_141136a90(Struct_141136a90_a1* tree /* src: GUESS (medium) *
 
         arr1.size = 0;
         if (arr1.capAndFlags >= 0) {
-            (*(void (**)(void***, void*, unsigned int))((Struct_141136a90_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            (*(void (**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 &hkContainerHeapAllocator_s_alloc, arr1.data, (arr1.capAndFlags & 0x3fffffff) << 3);
         }
         arr1.data = nullptr;
@@ -176,7 +168,7 @@ extern "C" void sub_141136a90(Struct_141136a90_a1* tree /* src: GUESS (medium) *
 
         arr2.size = 0;
         if (arr2.capAndFlags >= 0) {
-            (*(void (**)(void***, void*, unsigned int))((Struct_141136a90_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            (*(void (**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 &hkContainerHeapAllocator_s_alloc, arr2.data, (arr2.capAndFlags & 0x3fffffff) << 5);
         }
         arr2.data = nullptr;
@@ -185,7 +177,7 @@ extern "C" void sub_141136a90(Struct_141136a90_a1* tree /* src: GUESS (medium) *
 
     arr3.size = 0;
     if (arr3.capAndFlags >= 0) {
-        (*(void (**)(void***, void*, unsigned int))((Struct_141136a90_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void (**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, arr3.data, (arr3.capAndFlags & 0x3fffffff) * 2);
     }
     arr3.data = nullptr;
@@ -193,7 +185,7 @@ extern "C" void sub_141136a90(Struct_141136a90_a1* tree /* src: GUESS (medium) *
 
     arr4.size = 0;
     if (arr4.capAndFlags >= 0) {
-        (*(void (**)(void***, void*, unsigned int))((Struct_141136a90_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void (**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, arr4.data, (arr4.capAndFlags & 0x3fffffff) * 2);
     }
 }

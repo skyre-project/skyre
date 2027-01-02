@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "types/NiQuatTransform.h"
 struct NiQuaternion;
 
 namespace {
@@ -13,20 +14,6 @@ struct Struct_140f5fa80_outRec_2 {
     unsigned char rotation[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5fa80_outRec_2) == 0x10, "Struct_140f5fa80_outRec_2 layout");
-}
-
-namespace {
-// Struct_140f5fa80_inRec: a record only this function uses, as far as it is known; src: SHAPE (the class is NiQuatTransform, field names from there)
-struct Struct_140f5fa80_inRec {
-    float translate;                        // 00
-    float translateY;                        // 04  src: GUESS (medium)
-    float translateZ;                        // 08  src: GUESS (medium)
-    unsigned char rotate[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    float rotateX;                        // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x8];
-    float scale;  // 1C
-};
-static_assert(sizeof(Struct_140f5fa80_inRec) == 0x20, "Struct_140f5fa80_inRec layout");
 }
 
 namespace {
@@ -50,7 +37,7 @@ extern "C" float DAT_1417f4248;
 extern "C" float DAT_141b5be28;
 extern "C" NiQuaternion* NiQuaternion_multiply_f96e0(void* a, void* out, void* b);  // 140ef96e0
 
-extern "C" char* sub_140f5fa80(Struct_140f5fa80_inRec* inRec /* src: GUESS (medium) */, Struct_140f5fa80_outRec* outRec /* src: GUESS (medium) */, float* bounds /* src: GUESS (medium) */) {
+extern "C" char* sub_140f5fa80(NiQuatTransform* inRec /* src: GUESS (medium) */, Struct_140f5fa80_outRec* outRec /* src: GUESS (medium) */, float* bounds /* src: GUESS (medium) */) {
     outRec->translateX = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
     outRec->translateY = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
     outRec->baseZ = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
@@ -66,7 +53,7 @@ extern "C" char* sub_140f5fa80(Struct_140f5fa80_inRec* inRec /* src: GUESS (medi
     else
         scaled = bounds[7] * scale;
     outRec->scaled = scaled;
-    if (inRec->rotateX == sentinel || bounds[4] == sentinel) {
+    if ((*(float*)&inRec->unk10) == sentinel || bounds[4] == sentinel) {
         outRec->rotateX = 0xFF7FFFFF;
     } else {
         __m128 axis;  // src: GUESS (low)
@@ -81,8 +68,8 @@ extern "C" char* sub_140f5fa80(Struct_140f5fa80_inRec* inRec /* src: GUESS (medi
     if (baseX == sentinel || bounds[0] == sentinel) {
         *(unsigned*)outRec = 0xFF7FFFFF;
     } else {
-        float baseZ = inRec->translateZ + bounds[2];  // src: GUESS (low)
-        outRec->translateY = inRec->translateY + bounds[1];
+        float baseZ = inRec->unk08 + bounds[2];  // src: GUESS (low)
+        outRec->translateY = inRec->unk04 + bounds[1];
         outRec->baseZ = baseZ;
         outRec->translateX = baseX + bounds[0];
     }

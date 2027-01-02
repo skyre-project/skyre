@@ -2,6 +2,7 @@
 // sub_141064810 -- toggle a widget's enabled byte (+0x320) and, for a type-9 node, run
 // the per-child enable/disable pass under a context lock + a scoped object guard.
 #include "types/bhkRefObject.h"
+#include "types/hkpShape.h"
 #include "types/hkpListShape.h"
 #include "types/bhkCharRigidBodyController.h"
 #include "global_names.h"  // global names
@@ -57,15 +58,6 @@ struct Struct_141064810_e {
     char* userObject;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141064810_e) == 0x18, "Struct_141064810_e layout");
-}
-
-namespace {
-// Struct_141064810_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141064810_info {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141064810_info) == 0x1C, "Struct_141064810_info layout");
 }
 
 namespace {
@@ -145,8 +137,8 @@ extern "C" void sub_141064810(bhkCharRigidBodyController* self, unsigned char en
     ((char*)self)[0x320] = enable;
     bhkRefObject* node = (bhkRefObject*)bhkCharacterController_GetCurrentShape(self);
     if (!node) return;
-    Struct_141064810_info* info = (Struct_141064810_info*)node->referencedObject;
-    if (!info || info->shapeType != 9) return;
+    hkpShape* info = (hkpShape*)node->referencedObject;
+    if (!info || info->type != 9) return;
     void* owner = vcall(self, 0x78);
     void* ctx = owner ? vcall(owner, 0x140) : 0;
     CtxLock lock(ctx);

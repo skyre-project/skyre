@@ -1,6 +1,8 @@
 // bhkBvTreeShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkBvTreeShape.h
 #include "types/hkpShape.h"
+#include "types/hkpSingleShapeContainer.h"
+#include "engine_views.h"
 #include "types/bhkBvTreeShape.h"
 #include "types/NiStream.h"
 #include "types/BSStream.h"
@@ -29,24 +31,6 @@ struct Struct_14108a390_innerObj2 {
     void* childShape;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
-}
-
-namespace {
-// Struct_14108a390_sharedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14108a390_sharedRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14108a390_sharedRef) == 0xC, "Struct_14108a390_sharedRef layout");
-}
-
-namespace {
-// Struct_1403fb8d0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403fb8d0_cur {
-    unsigned char _pad_0[0x10];
-    void* referencedObject;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403fb8d0_cur) == 0x18, "Struct_1403fb8d0_cur layout");
 }
 
 namespace {
@@ -79,14 +63,6 @@ struct Struct_14108a0e0_child {
 static_assert(sizeof(Struct_14108a0e0_child) == 0x18, "Struct_14108a0e0_child layout");
 }
 
-namespace {
-// Struct_14108a0e0_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14108a0e0_info {
-    unsigned char _pad_0[0x8];
-    long long childShape;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14108a0e0_info) == 0x10, "Struct_14108a0e0_info layout");
-}
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 extern "C" void* NiStream_GetObjectFromLinkID(void* s);  // 140ee5390
@@ -120,9 +96,9 @@ void* bhkBvTreeShape::GetChildShape() {
     hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (low)
     if (refObj) {
         // vtable slot 0x20 is called with the object itself as `this`
-        Struct_1403fb8d0_cur* cur = (Struct_1403fb8d0_cur*)((hkpShape*)refObj)->getContainer();  // src: GUESS (low) (virtual result pointer)
+        bhkRefObject* cur = (bhkRefObject*)((hkpShape*)refObj)->getContainer();  // src: GUESS (low) (virtual result pointer)
         if (cur) {
-            cur = (Struct_1403fb8d0_cur*)((char*)cur - 0x20);  // step back to the enclosing object header
+            cur = (bhkRefObject*)((char*)cur - 0x20);  // step back to the enclosing object header
             if (cur)
                 return cur->referencedObject;
         }
@@ -206,13 +182,13 @@ void** bhkBvTreeShape::Destruct() noexcept {
 __int64 bhkBvTreeShape::CopyMembers(bhkMoppBvTreeShape* moppShape /* src: GUESS (low) */, __int64 context /* src: GUESS (low) */) {
     SKD_FN(14108a0e0);
     char outFlag;  // src: GUESS (low)
-    Struct_14108a0e0_info* info = (Struct_14108a0e0_info*)this->CreateCinfo((bool*)&outFlag);  // src: GUESS (low)
+    hkpSingleShapeContainer* info = (hkpSingleShapeContainer*)this->CreateCinfo((bool*)&outFlag);  // src: GUESS (low)
     Struct_14108a0e0_child* child = (Struct_14108a0e0_child*)info->childShape;  // src: GUESS (low)
     if (child) {
         bhkShape* grandChild = (bhkShape*)child->grandChild;  // src: GUESS (low)
         if (grandChild) {
             if (!((unsigned char (*)(__int64, __int64))(*(bhkShape_vtbl**)grandChild)->CanShare)((__int64)grandChild, context)) {
-                info->childShape = (long long)((bhkRefObject*)(grandChild->CreateClone((void*)context)))->referencedObject;
+                info->childShape = (hkpShape *)(long long)((bhkRefObject*)(grandChild->CreateClone((void*)context)))->referencedObject;
             }
         }
     }
@@ -247,7 +223,7 @@ void bhkBvTreeShape::AddOrReleaseReference(char addRef /* src: GUESS (medium) */
             if (innerObj) {
                 Struct_14108a390_owner* owner = (Struct_14108a390_owner*)(innerObj - 0x20);  // src: GUESS (low) (base adjust by 0x20)
                 if (owner) {
-                    Struct_14108a390_sharedRef* sharedRef = (Struct_14108a390_sharedRef*)owner->sharedRef;  // src: GUESS (low) (refcounted at +0x10)
+                    CountedObject* sharedRef = (CountedObject*)owner->sharedRef;  // src: GUESS (low) (refcounted at +0x10)
                     if (sharedRef)
                         _InterlockedIncrement((volatile long*)&sharedRef->refCount);
                 }

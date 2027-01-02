@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "module_tls.h"
 #include "types/bhkWorld.h"
+#include "types/hkpCollidable.h"
 #include "types/hkpWorldObject.h"
 #include "types/ahkpWorld.h"
 #include "types/bhkEntityListener.h"
@@ -82,15 +83,6 @@ static_assert(sizeof(Struct_1410dd460_cur) == 0x50, "Struct_1410dd460_cur layout
 }
 
 namespace {
-// Struct_1410dd8a0_refr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410dd8a0_refr {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410dd8a0_refr) == 0x21, "Struct_1410dd8a0_refr layout");
-}
-
-namespace {
 // Struct_1410ddad0_elem: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1410ddad0_elem {
     unsigned char _pad_0[0x18];
@@ -98,15 +90,6 @@ struct Struct_1410ddad0_elem {
     unsigned char _pad_1C[0x24];
 };
 static_assert(sizeof(Struct_1410ddad0_elem) == 0x40, "Struct_1410ddad0_elem layout");
-}
-
-namespace {
-// Struct_1410dd460_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410dd460_o {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410dd460_o) == 0x21, "Struct_1410dd460_o layout");
 }
 
 namespace {
@@ -237,7 +220,7 @@ void* bhkCharacterPointCollector::Destruct() {
         unsigned cnt = arr->size;  // src: GUESS (low) (current entry count)
         char* end = cnt ? (char*)(((Struct_1410dd460_unk00_el *)arr->data))[cnt].unk00 : 0;  // src: GUESS (low) (one past last entry)
         if ((char*)cur == end) break;
-        Struct_1410dd460_o* o = (Struct_1410dd460_o*)cur->refr;  // src: GUESS (medium) (referenced object of this entry)
+        hkpCollidable* o = (hkpCollidable*)cur->refr;  // src: GUESS (medium) (referenced object of this entry)
         hkReferencedObject_RemoveReference((char*)o + o->ownerOffset);  // release reference
         ++cur;
     }
@@ -274,7 +257,7 @@ long long bhkCharacterPointCollector::ProcessContactEvents() {
             // First pass: dispatch each entry to its handler by type (0 or 1).
             Struct_1410dd460_cur* entry = (Struct_1410dd460_cur*)entries;  // src: GUESS (medium)
             do {
-                Struct_1410dd8a0_refr* refr = (Struct_1410dd8a0_refr*)entry->refr;  // src: GUESS (medium)
+                hkpCollidable* refr = (hkpCollidable*)entry->refr;  // src: GUESS (medium)
                 hkpWorldObject* holder = (hkpWorldObject*)((char*)refr + refr->ownerOffset);  // src: GUESS (medium)
                 ahkpWorld* cell = 0;  // src: GUESS (medium)
                 if (holder)
@@ -312,7 +295,7 @@ long long bhkCharacterPointCollector::ProcessContactEvents() {
         if ((long long)cursor == result)
             break;
         if (*(int*)cursor == 1) {
-            Struct_1410dd8a0_refr* refr = (Struct_1410dd8a0_refr*)cursor->refr;  // src: GUESS (medium)
+            hkpCollidable* refr = (hkpCollidable*)cursor->refr;  // src: GUESS (medium)
             hkReferencedObject_RemoveReference((char*)refr + refr->ownerOffset);
             char* base = *(char**)&this->collisions;  // src: GUESS (medium)
             long long index = ((char*)cursor - base) / 0x50;  // src: GUESS (medium)

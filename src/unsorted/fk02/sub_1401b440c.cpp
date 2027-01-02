@@ -2,9 +2,8 @@
 // sub_1401b440c: adjustor thunk (-0x68) to scalar deleting destructor sub_1401b4660
 #include "types/TES.h"
 struct TES;
-struct Opaque_1401b440c_self;
 extern "C" TES* TES_dtor_b4660(TES* self, char flag);  // 1401b4660
 
-extern "C" TES* sub_1401b440c(Opaque_1401b440c_self* self, char flag) {
+extern "C" TES* sub_1401b440c(TES* self, char flag) {
     return TES_dtor_b4660((TES*)((char*)self - 0x68), flag);
 }

@@ -2,20 +2,12 @@
 // Layout: types/TESRegionObject.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESRegionObject.cpp.
 #include "types/TESRegionObjectList.h"
+#include "types/_nested.h"
 #include "types/TESRegionObject.h"
 #include "global_names.h"  // global names
 
 extern "C" char DAT_14180a2e0[];
 extern "C" char DAT_141809f40[];
-namespace {
-// Struct_140258070_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140258070_child {
-    void* regionObject;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140258070_child) == 0x10, "Struct_140258070_child layout");
-}
-
 // sub_140257bf0  name: TESRegionObject::~TESRegionObject  // src: EXE (RTTI TESRegionObject; destructor stores vtbl_14180a2e0)
 // TESRegionObject::~TESRegionObject: reset vptr, release member at +0x40 via vslot 0(1), set base vptr.
 void* TESRegionObject::Destruct() {
@@ -70,7 +62,7 @@ char TESRegionObject::SetMinimumZ(float afMinimumZ /* name src: FO4_PDB */) {
 long long TESRegionObject::ConstrainData() {
     SKD_FN(140258070);
     TESRegionObjectList* childList = this->children;  // src: GUESS (medium)
-    Struct_140258070_child* child = (Struct_140258070_child*)(childList ? (char*)&childList->item : (char*)0);  // src: GUESS (medium)  // first list entry; +8 skips the header
+    clib::BSSimpleList<void *>* child = (clib::BSSimpleList<void *>*)(childList ? (char*)&childList->item : (char*)0);  // src: GUESS (medium)  // first list entry; +8 skips the header
     TESRegionObject* result = this->parent;
     if (result) {
         unsigned char parentData15 = result->data.minSlopeDegrees;  // src: GUESS (low)  // parent's data[5]
@@ -80,10 +72,10 @@ long long TESRegionObject::ConstrainData() {
         if (this->data.maxSlopeDegrees > (unsigned char)(long long)result)
             this->data.maxSlopeDegrees = (unsigned char)(long long)result;
     }
-    for (; child; child = (Struct_140258070_child*)child->next) {
-        if (!child->regionObject)
+    for (; child; child = child->next) {
+        if (!child->item)
             break;
-        result = (TESRegionObject*)((TESRegionObject*)child->regionObject)->ConstrainData();
+        result = (TESRegionObject*)((TESRegionObject*)child->item)->ConstrainData();
     }
     return (long long)result;
 }

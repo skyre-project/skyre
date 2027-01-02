@@ -1,6 +1,7 @@
 // name: GFxAmpSourceFileList::Read  // src: GUESS (confidence: low) (from version 9 on reads an array and a table from the stream)
 // sub_140e5f040: stream deserializer for array at +0x10 and hash map at +0x28
 #include "types/GString__DataDesc.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GMemoryHeap.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -20,15 +21,6 @@ struct Struct_140e5f040_ktmp_el {
     unsigned char unk00[0x10];          // 00
     unsigned char nextInChain[0x10];          // 10  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140e5f040_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e5f040_tbl {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e5f040_tbl) == 0x10, "Struct_140e5f040_tbl layout");
 }
 
 namespace {
@@ -133,11 +125,11 @@ extern "C" void sub_140e5f040(Struct_140e5f040_a1* stats /* src: GUESS (low) */,
             uint64_t h3 = h2 * 0x1003FULL + (uint64_t)kb[4] * 0x00FC5D1543EC5F01ULL + (uint64_t)kb[5] * 0x9B302C28162C613FULL + (uint64_t)kb[7] * 0xD7C3E496A311B1BFULL + (uint64_t)kb[6] * 0x5D02F409D62AEE81ULL;
             uint64_t hash = 0xAEB265043C16CB05ULL + h3 + (uint64_t)(unsigned char)k;
 
-            Struct_140e5f040_tbl* tbl = (Struct_140e5f040_tbl*)stats->table;
+            GHashSetBase__TableType* tbl = (GHashSetBase__TableType*)stats->table;
             if (!tbl)
                 goto insert_new;
             {
-                uint64_t idx = tbl->sizeMask & hash;
+                uint64_t idx = tbl->SizeMask & hash;
                 int64_t cur = idx;
                 Struct_140e5f040_node* node = (Struct_140e5f040_node*)&((Struct_140e5f040_ktmp_el*)tbl)[idx].nextInChain[0];
                 if (node->nextInChain == 0xFFFFFFFFFFFFFFFEULL || node->hashValue != idx)

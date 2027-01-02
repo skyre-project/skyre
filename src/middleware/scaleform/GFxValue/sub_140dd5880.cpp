@@ -2,6 +2,7 @@
 // sub_140dd5880: if this->+0x30 is set, resolve a handle, call sub_140d0ead0/sub_140dd2390, then drop refcount at +0x10 and destroy on zero.
 #include "gfx_fn_call.h"
 #include "types/GASFnCall.h"
+#include "types/GASStringNode.h"
 #include "types/GASEnvironment.h"
 
 extern "C" void GASValue_ToStringImpl(const gfx::Value* value, gfx::ActionStringNode** text, void* environment, int precision,

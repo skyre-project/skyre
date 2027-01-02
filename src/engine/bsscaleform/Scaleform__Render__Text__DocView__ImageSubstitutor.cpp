@@ -1,6 +1,7 @@
 // Scaleform__Render__Text__DocView__ImageSubstitutor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Scaleform__Render__Text__DocView__ImageSubstitutor.h
 #include "types/Scaleform__Render__Text__DocView__ImageSubstitutor.h"
+#include "engine_views.h"
 #include "types/Struct_140d90780.h"
 #include <stdint.h>
 #include <string.h>
@@ -12,14 +13,6 @@ struct Struct_140e48480_probe {
     unsigned char nameLength[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e48480_probe) == 0x38, "Struct_140e48480_probe layout");
-}
-namespace {
-// Struct_140e48480_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e48480_refObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e48480_refObj) == 0xC, "Struct_140e48480_refObj layout");
 }
 namespace {
 // Struct_140e48480_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -96,10 +89,10 @@ long long Scaleform__Render__Text__DocView__ImageSubstitutor::AddImageDesc(void*
         Struct_140e48480_dst* dst = (Struct_140e48480_dst*)((long long)arr->imageDescs + 0x38 * low);
         memcpy(dst, entry, 0x28);
         // Entry holds a refcounted object at +0x28; the copy takes its own reference.
-        Struct_140e48480_refObj* refObj = (Struct_140e48480_refObj*)entry->image;
+        CountedObject* refObj = (CountedObject*)entry->image;
         if (refObj) {
             ++refObj->refCount;
-            refObj = (Struct_140e48480_refObj*)entry->image;
+            refObj = (CountedObject*)entry->image;
         }
         dst->image = (long long)refObj;
         ret = entry->nameLength;

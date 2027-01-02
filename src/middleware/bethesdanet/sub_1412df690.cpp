@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <new>
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
 namespace {
 // Struct_1412df690_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -22,15 +23,6 @@ struct Struct_1412df690_ptr {
     unsigned long long userId;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412df690_ptr) == 0x500, "Struct_1412df690_ptr layout");
-}
-
-namespace {
-// Struct_1412df690_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412df690_mgr {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412df690_mgr) == 0x1A78, "Struct_1412df690_mgr layout");
 }
 
 namespace {
@@ -156,8 +148,8 @@ extern "C" void* sub_1412df690(void* self /* src: GUESS (medium) */, unsigned lo
                 tp.del = &bnet_DeleteObject_d7580;
                 tp.pad0 = 0;
                 tp.pad1 = 0;
-                Struct_1412df690_mgr* mgr = (Struct_1412df690_mgr*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(mgr->network, self, &tp);
+                bnet__GlobalContext* mgr = (bnet__GlobalContext*)bnet_GetGlobalContext();
+                bnet_Network_StartRequest((char *)mgr->network, self, &tp);
                 if (tp.del)
                     tp.del(tp.ptr);
                 tp.ptr = 0;

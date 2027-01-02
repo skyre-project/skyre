@@ -3,6 +3,8 @@
 // Part 7: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
 #include "mem_context.h"
 #include "types/bhkRigidBody.h"
+#include "types/_nested.h"
+#include "engine_views.h"
 #include "types/NiObject.h"
 #include "types/hkpWorldObject.h"
 #include "types/MenuTopicManager.h"
@@ -83,14 +85,6 @@ namespace {
 struct Struct_140721520_handle {
     unsigned char _pad_0[0x8];
     void* rootNode;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140721850_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140721850_p {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -198,15 +192,6 @@ struct Struct_1407170b0_p_3 {
     int landingMode;  // 138  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407170b0_p_3) == 0x13C, "Struct_1407170b0_p_3 layout");
-}
-namespace {
-// Struct_1407170b0_p_4: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407170b0_p_4 {
-    unsigned char _pad_0[0x54];
-    float positionX;                        // 54  src: GUESS (medium)
-    float positionY;                        // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407170b0_p_4) == 0x5C, "Struct_1407170b0_p_4 layout");
 }
 namespace {
 // Struct_1407170b0_p_5: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -442,27 +427,11 @@ struct Obj;
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" NiNode* BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
 namespace {
-// Struct_1407217e0_oldRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407217e0_oldRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407217e0_oldRef) == 0x10, "Struct_1407217e0_oldRef layout");
-}
-namespace {
 // Struct_1407217e0_refSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407217e0_refSlot {
     void* ref;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407217e0_refSlot) == 0x8, "Struct_1407217e0_refSlot layout");
-}
-namespace {
-// Struct_140721850_newHeld: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140721850_newHeld {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140721850_newHeld) == 0xC, "Struct_140721850_newHeld layout");
 }
 namespace {
 // Struct_140721850_target_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140721850_target::unk00; class not known)
@@ -496,14 +465,6 @@ struct LockH {
     LockH(char* p) : l(p) { BSRecursiveLock_Lock(p, 0); }
     ~LockH() { LockRel(l); }
 };
-}
-namespace {
-// Struct_140722210_oldObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140722210_oldObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140722210_oldObj) == 0x10, "Struct_140722210_oldObj layout");
 }
 namespace {
 // Struct_140722210_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -567,22 +528,6 @@ struct RefGuard {
     }
 };
 }
-namespace {
-// Struct_1407276d0_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407276d0_refA {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407276d0_refA) == 0xC, "Struct_1407276d0_refA layout");
-}
-namespace {
-// Struct_1407276d0_refB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407276d0_refB {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407276d0_refB) == 0xC, "Struct_1407276d0_refB layout");
-}
 // MiddleHighProcessData in sub_1407276d0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1407276d0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -599,8 +544,6 @@ static_assert(sizeof(Struct_1407276d0_rec) == 0x28, "Struct_1407276d0_rec layout
 }
 // Opaque_1406cb840_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406cb840_arg;
-// Opaque_140727990_helper: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140727990_helper;
 extern "C" void* HitData_ctor(void*, void*);  // 1407ef890
 extern "C" void HitData_Copy(void*, void*);  // 1407f08a0
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
@@ -719,8 +662,6 @@ struct ListNode {
 extern "C" void Actor_HandleFailedInteractionPackage(Actor* target);  // 1406d3ad0
 extern "C" void Actor_StopInteractingQuick(Actor* target, int flag);  // 1406d2a40
 // bhkWorldObject in sub_14072b3f0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-// Opaque_14072b3f0_null13: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14072b3f0_null13;
 namespace {
 // Struct_14072b3f0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14072b3f0_e {
@@ -779,14 +720,6 @@ struct Struct_14072fee0_entry {
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_14072fee0_entry) == 0x18, "Struct_14072fee0_entry layout");
-}
-namespace {
-// Struct_14072fee0_entryNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14072fee0_entryNode {
-    void* crime;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14072fee0_entryNode) == 0x10, "Struct_14072fee0_entryNode layout");
 }
 extern "C" void* PackageTarget_GetTargReference(void*, void*);  // 1404a6610
 extern "C" void TESDataHandler_EnumReferencesCloseToPoint(void*, void*, void*, float, void*, float, void*, void*);  // 1401ba6c0
@@ -921,16 +854,6 @@ __forceinline void Forget(AIProcess* process) {
     AIProcess_ClearTarget(process);
     process->acquireObject = nullptr;
 }
-}
-namespace {
-// Struct_140732460_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140732460_p {
-    unsigned char _pad_0[0x54];
-    float posX;                        // 54  src: GUESS (medium)
-    float posY;                        // 58  src: GUESS (medium)
-    float posZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140732460_p) == 0x60, "Struct_140732460_p layout");
 }
 extern "C" long long DialoguePackage_GetTargetOfConversation(long long, void*);  // 1407b9450
 extern "C" long long DialoguePackage_GetActorStartedConversation(long long, void*);  // 1407b9430
@@ -1212,8 +1135,8 @@ void AIProcess::UpdateMountPathPackage(Actor* actor /* src: GUESS (high) */) {
                                 RefPtr cachedRef;  // src: GUESS (low)
                                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&cachedHandle, &cachedRef.p);
                                 if (cachedRef.p &&
-                                    fabsf(loc.x - ((Struct_1407170b0_p_4*)cachedRef.p)->positionX) < 6144.0f &&
-                                    fabsf(loc.y - ((Struct_1407170b0_p_4*)cachedRef.p)->positionY) < 6144.0f) {
+                                    fabsf(loc.x - ((TESObjectREFR*)cachedRef.p)->data.location.x) < 6144.0f &&
+                                    fabsf(loc.y - ((TESObjectREFR*)cachedRef.p)->data.location.y) < 6144.0f) {
                                     BSPathingLocation_SetLocation((char*)&loc, cachedRef.p + 0x54);
                                     found = true;
                                 }
@@ -1399,7 +1322,7 @@ bool AIProcess::GetAnimationGraphManager(void* refSlot__p) {
         refSlot->ref = 0;
     }
     // release old ref; vtbl slot 0 is the destroy call
-    if (oldRef && _InterlockedExchangeAdd((volatile long*)((Struct_1407217e0_oldRef*)oldRef)->refCount, -1) == 1)
+    if (oldRef && _InterlockedExchangeAdd((volatile long*)&((CountedObject*)oldRef)->refCount, -1) == 1)
         ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     return refSlot->ref != 0;
 }
@@ -1414,9 +1337,9 @@ bool AIProcess::SetAnimationGraphManager(void* target__p) {
     if (!owner) return false;
     RP keep;  // src: GUESS (medium) holds a reference to the previous held pointer
     keep.p = (char*)owner->animationGraphManager;
-    if (keep.p) _InterlockedIncrement((volatile long*)&((Struct_140721850_p*)keep.p)->refCount[0]);
+    if (keep.p) _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)keep.p)->refCount)[0]);
     owner = this->middleHigh;
-    Struct_140721850_newHeld* newHeld = (Struct_140721850_newHeld*)target->ptr;  // src: GUESS (medium)
+    CountedObject* newHeld = (CountedObject*)target->ptr;  // src: GUESS (medium)
     BSAnimationGraphManager* oldHeld = owner->animationGraphManager;  // src: GUESS (medium)
     if ((char*)newHeld != (char*)oldHeld) {
         if (newHeld) _InterlockedIncrement((volatile long*)&newHeld->refCount);
@@ -1504,7 +1427,7 @@ bool AIProcess::GetRagdollPenetrationUtil(void* slot__p) {
         slot->penetrationUtil = target;
         // Release the old object; destroy it when its refcount drops to zero.
         // Vtable slot 0 is taken to be the deleting destructor (flag 1 frees the object).
-        if (oldObj && _InterlockedExchangeAdd((volatile long*)((Struct_140722210_oldObj*)oldObj)->refCount, -1) == 1)
+        if (oldObj && _InterlockedExchangeAdd((volatile long*)&((CountedObject*)oldObj)->refCount, -1) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
     }
     return slot->penetrationUtil != 0;
@@ -1626,8 +1549,8 @@ void* AIProcess::TryReserveProjectileClones() {
 void AIProcess::DeferHideDismemberedLimb(int recordKind /* src: GUESS (low) */, void* refA__p, void* refB__p, char flag /* src: GUESS (low) */) {
     SKD_FN(1407276d0);
     AIProcess* ownerHolder /* src: GUESS (low) */ = this;
-    Struct_1407276d0_refA* refA /* src: GUESS (low) */ = (Struct_1407276d0_refA*)refA__p;
-    Struct_1407276d0_refB* refB /* src: GUESS (low) */ = (Struct_1407276d0_refB*)refB__p;
+    CountedObject* refA /* src: GUESS (low) */ = (CountedObject*)refA__p;
+    CountedObject* refB /* src: GUESS (low) */ = (CountedObject*)refB__p;
     if (ownerHolder->middleHigh) {
         void* rawMem = MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
         Struct_1407276d0_rec* rec = (Struct_1407276d0_rec*)rawMem;  // src: GUESS (medium)
@@ -1674,14 +1597,14 @@ void AIProcess::SetLastHitData(void* ctorArg__p) {
     SKD_FN(140727990);
     Opaque_1406cb840_arg* ctorArg /* src: GUESS (low) */ = (Opaque_1406cb840_arg*)ctorArg__p;
     if (this->middleHigh != 0) {
-        HitData* existing = (HitData*)(*(void**)&this->middleHigh->lastHitData);  // src: GUESS (medium)
+        HitData* existing = this->middleHigh->lastHitData;  // src: GUESS (medium)
         if (existing == 0) {
             HitData* mem = (HitData*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium)
-            Opaque_140727990_helper* helper;  // src: GUESS (medium)
+            HitData* helper;  // src: GUESS (medium)
             if (mem == 0)
                 helper = 0;
             else
-                helper = (Opaque_140727990_helper*)HitData_ctor(mem, ctorArg);  // src: GUESS (low)
+                helper = (HitData*)HitData_ctor(mem, ctorArg);  // src: GUESS (low)
             *(void**)&this->middleHigh->lastHitData = helper;
             return;
         }
@@ -1926,7 +1849,7 @@ void AIProcess::UpdateAnimGraphEventTimeout(Actor* target /* src: GUESS (medium)
 void AIProcess::SetupCharacterControllerForSitSleep(TESObjectREFR* obj /* src: GUESS (medium) */, TESForm* form /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(14072b3f0);
     if (this->middleHigh == nullptr) return;
-    Opaque_14072b3f0_null13* null13 = 0;
+    BSFadeNode* null13 = 0;
     unsigned baseKey = 0;
     unsigned char wornFlag;  // src: GUESS (low) -- form is an actor character with bit 1 set
     bool targetOk;  // src: GUESS (low) -- form present and sub_1407361e0 accepts obj
@@ -2040,7 +1963,7 @@ L45d:
 L70e:
     TaskQueueInterface_QueueHavokAdd(TaskQueueInterface_pInstance, node, cellWorld, 0);  // src: GUESS (low)
     if (Actor_IsLimbGone(obj, 1) != 0) {
-        BSFadeNode* limbNode = (BSFadeNode*)null13;  // src: GUESS (confidence: medium) (read off the code: limbNode -> BSFadeNode)
+        BSFadeNode* limbNode = null13;  // src: GUESS (confidence: medium) (read off the code: limbNode -> BSFadeNode)
         if (this->middleHigh != nullptr) limbNode = (BSFadeNode*)this->middleHigh->damageRootNode[1];
         TaskQueueInterface_QueueHavokMotionChange(TaskQueueInterface_pInstance, limbNode, 1, 1);
         TaskQueueInterface_QueueReferenceTask_0x23(TaskQueueInterface_pInstance, limbNode, 0x20);
@@ -2070,10 +1993,10 @@ int AIProcess::ProcessAlarm_MiddleHigh(Actor* actor /* src: GUESS (high) */) {
     if ((unsigned char)(actor->boolBits >> 30) & 1) {
         cancelMode = 1;
     } else {
-        Struct_14072fee0_entryNode* entryNode = (Struct_14072fee0_entryNode*)&(*(unsigned char(*)[8])((Struct_14072fee0_pkg_2*)pkg)->crimeList);  // src: GUESS (medium) -- head of pending-entry list
+        clib::BSSimpleList<void *>* entryNode = (clib::BSSimpleList<void *>*)&(*(unsigned char(*)[8])((Struct_14072fee0_pkg_2*)pkg)->crimeList);  // src: GUESS (medium) -- head of pending-entry list
         if (entryNode) {
             do {
-                Struct_14072fee0_entry* entry = (Struct_14072fee0_entry*)entryNode->crime;  // src: GUESS (medium) -- current pending entry
+                Struct_14072fee0_entry* entry = (Struct_14072fee0_entry*)entryNode->item;  // src: GUESS (medium) -- current pending entry
                 if (!entry) break;
                 char* matchedRef = 0;  // src: GUESS (low)
                 int key = entry->criminalHandle;  // src: GUESS (low) -- handle key for the lookup
@@ -2093,7 +2016,7 @@ int AIProcess::ProcessAlarm_MiddleHigh(Actor* actor /* src: GUESS (high) */) {
                         reacted = actor->IsHostileToActorWithThreshold(target, 0xFF) != 0;
                     }
                 }
-                entryNode = (Struct_14072fee0_entryNode*)entryNode->next;
+                entryNode = entryNode->next;
                 if (ref) target = found;
             } while (entryNode);
             if (reacted) return AIProcess_EnterCombat(this, actor, target, 0);
@@ -2160,9 +2083,9 @@ void AIProcess::ProcessDialogue_MiddleHigh(Actor* actor /* src: GUESS (medium) *
         } else if (Actor_CanRotate(actor)) {
             if (trackedRef.p) {
                 float pos[3];  // src: GUESS (medium) - tracked position copy
-                pos[0] = ((Struct_140732460_p*)trackedRef.p)->posX;
-                pos[1] = ((Struct_140732460_p*)trackedRef.p)->posY;
-                pos[2] = ((Struct_140732460_p*)trackedRef.p)->posZ;
+                pos[0] = ((TESObjectREFR*)trackedRef.p)->data.location.x;
+                pos[1] = ((TESObjectREFR*)trackedRef.p)->data.location.y;
+                pos[2] = ((TESObjectREFR*)trackedRef.p)->data.location.z;
                 Actor_RequestRotate_a5bf0(actor, pos, kFloat_Neg1);
             }
         }

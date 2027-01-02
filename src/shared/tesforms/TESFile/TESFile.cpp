@@ -2,6 +2,7 @@
 // Layout: types/TESFile.h
 #include "mem_context.h"
 #include "types/Struct_1401d00f0.h"
+#include "types/_nested.h"
 #include "types/Struct_1401cba10.h"
 #include "types/Struct_1401cbaf0.h"
 #include "types/BGSTypedItem.h"
@@ -69,14 +70,6 @@ struct Struct_1401d0240_walk {
 static_assert(sizeof(Struct_1401d0240_walk) == 0x18, "Struct_1401d0240_walk layout");
 }
 
-namespace {
-// Struct_1401cc730_list_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401cc730_list_head {
-    long long file;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401cc730_list_head) == 0x10, "Struct_1401cc730_list_head layout");
-}
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" char DAT_1417f7594[];
 extern "C" char DAT_1417f7598[];
@@ -594,31 +587,31 @@ bool TESFile::ResolveChildGraph() {
 void TESFile::AddToDataHandler() {
     SKD_FN(1401cc730);
     AutoMemContext tg(MC_GAME_SYSTEM);  // src: GUESS (medium)
-    Struct_1401cc730_list_head* list_head = (Struct_1401cc730_list_head*)((char*)(*(void**)&g_pTESDataHandler) + 0xd60);  // src: GUESS (medium)
-    Struct_1401cc730_list_head* node = list_head;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* list_head = (clib::BSSimpleList<void *>*)((char*)(*(void**)&g_pTESDataHandler) + 0xd60);  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node = list_head;  // src: GUESS (medium)
     if (list_head == 0) goto L4;
-    while (node->file != (long long)this) {
-        node = (Struct_1401cc730_list_head*)node->next;
+    while ((long long)node->item != (long long)this) {
+        node = node->next;
         if (!node) goto L4;
     }
     goto tail;
 L4:
     if (this) {
-        Struct_1401cc730_list_head* cursor;  // src: GUESS (medium)
+        clib::BSSimpleList<void *>* cursor;  // src: GUESS (medium)
         // walk to the last node in the list
-        for (cursor = (Struct_1401cc730_list_head*)list_head->next; cursor; cursor = (Struct_1401cc730_list_head*)cursor->next)
+        for (cursor = list_head->next; cursor; cursor = cursor->next)
             list_head = cursor;
-        if (list_head->file) {
+        if (list_head->item) {
             long long* new_node = (long long*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
             if (new_node) {
                 *new_node = (long long)this;
                 new_node[1] = 0;
-                list_head->next = (long long)new_node;
+                list_head->next = (clib::BSSimpleList<void *> *)(long long)new_node;
             } else {
                 list_head->next = 0;
             }
         } else {
-            list_head->file = (long long)this;
+            list_head->item = (void *)(long long)this;
         }
     }
 tail:

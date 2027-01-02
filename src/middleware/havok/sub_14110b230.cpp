@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Profiler-tagged integrate/solve step: zeroes a buffer, runs solver calls with a 0x61-byte export record, then tail-calls sub_140bf9980.
 #include "types/hkJobQueue.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -28,28 +30,6 @@ static_assert(sizeof(Struct_14110b230_a3) == 0x50, "Struct_14110b230_a3 layout")
 }
 
 namespace {
-// Struct_14110b230_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14110b230_v18 {
-    char* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14110b230_v18) == 0x18, "Struct_14110b230_v18 layout");
-}
-
-namespace {
-// Struct_14110b230_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14110b230_v21 {
-    char* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14110b230_v21) == 0x18, "Struct_14110b230_v21 layout");
-}
-
-namespace {
 // Struct_14110b230_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14110b230_v7 {
     char* name;                        // 00  src: GUESS (medium)
@@ -59,17 +39,6 @@ struct Struct_14110b230_v7 {
     unsigned char nextCommand[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14110b230_v7) == 0x20, "Struct_14110b230_v7 layout");
-}
-
-namespace {
-// Struct_14110b230_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14110b230_Value {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCurrent;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14110b230_Value) == 0x20, "Struct_14110b230_Value layout");
 }
 
 namespace {
@@ -88,28 +57,6 @@ struct Struct_14110b230_v15 {
     long long unkB8;  // B8
 };
 static_assert(sizeof(Struct_14110b230_v15) == 0xC0, "Struct_14110b230_v15 layout");
-}
-
-namespace {
-// Struct_14110b230_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14110b230_v17 {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCommand;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14110b230_v17) == 0x20, "Struct_14110b230_v17 layout");
-}
-
-namespace {
-// Struct_14110b230_v20: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14110b230_v20 {
-    unsigned char _pad_0[0x8];
-    unsigned long long endCommand;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14110b230_v20) == 0x20, "Struct_14110b230_v20 layout");
 }
 
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
@@ -150,13 +97,13 @@ static_assert(offsetof(ExportRec, q50) == 0x50 && offsetof(ExportRec, b60) == 0x
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_14110b230(char** solverCtx /* src: GUESS (medium) */, hkJobQueue* jobQueue, Struct_14110b230_a3* oldJob) {
-    Struct_14110b230_Value* Value = (Struct_14110b230_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14110b230_v7* unk08 = (Struct_14110b230_v7*)Value->streamCurrent;
-    if ((unsigned long long)unk08 < Value->streamEnd) {
+    hkMonitorStream* Value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_14110b230_v7* unk08 = (Struct_14110b230_v7*)Value->end;
+    if ((unsigned long long)unk08 < ((unsigned long long)Value->capacityMinusPadding)) {
         unk08->name = str_LtIntegrate;
         unk08->firstStageName = str_StSolve;
         unk08->timestamp = __rdtsc();
-        Value->streamCurrent = (unsigned long long)&unk08->nextCommand;
+        Value->end = (char *)(unsigned long long)&unk08->nextCommand;
     }
     char* unk30 = oldJob->buffer;
     char* accums = unk30 + oldJob->accumulatorsOffset;
@@ -189,21 +136,21 @@ extern "C" __int64 sub_14110b230(char** solverCtx /* src: GUESS (medium) */, hkJ
     arg.b60 = 0;
     hkJobQueue_addJob_f9700(jobQueue, &arg, 0, 0);
 
-    Struct_14110b230_v17* monitorStream = (Struct_14110b230_v17*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14110b230_v18* timerCommand = (Struct_14110b230_v18*)monitorStream->timerCommand;
-    if ((unsigned long long)timerCommand < monitorStream->streamEnd) {
+    hkMonitorStream* monitorStream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* timerCommand = (hkMonitorStream__TimerCommand*)monitorStream->end;
+    if ((unsigned long long)timerCommand < ((unsigned long long)monitorStream->capacityMinusPadding)) {
         timerCommand->name = str_StSolverExport;
-        timerCommand->timestamp = __rdtsc();
-        monitorStream->timerCommand = (unsigned long long)&timerCommand->nextCommand;
+        timerCommand->timeStamp = __rdtsc();
+        monitorStream->end = (char *)(unsigned long long)&timerCommand->next;
     }
     ((void (*)(void*, void*, void*, void*))hkExportImpulsesAndRhs_Thunk)(*solverCtx + 0x2C0, unk20->unk60, unk20->unk58, unk20->unk40);
 
-    Struct_14110b230_v20* endStream = (Struct_14110b230_v20*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14110b230_v21* endCommand = (Struct_14110b230_v21*)endStream->endCommand;
-    if ((unsigned long long)endCommand < endStream->streamEnd) {
+    hkMonitorStream* endStream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* endCommand = (hkMonitorStream__TimerCommand*)endStream->end;
+    if ((unsigned long long)endCommand < ((unsigned long long)endStream->capacityMinusPadding)) {
         endCommand->name = str_lt;
-        endCommand->timestamp = __rdtsc();
-        endStream->endCommand = (unsigned long long)&endCommand->nextCommand;
+        endCommand->timeStamp = __rdtsc();
+        endStream->end = (char *)(unsigned long long)&endCommand->next;
     }
     return hkJobQueue_finishJobAndGetNextJob(jobQueue, oldJob, oldJob, 0);
 }

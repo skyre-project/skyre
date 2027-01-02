@@ -5,6 +5,9 @@
 // sub_140d10c40), refuses entries flagged 0x2 in byte +0x21, relinks the chain, destroys the entry (sub_140d12190) and
 // decrements the element count.  Returns 1 on success.  (Verified against the retail asm; draft kept.)
 #include "types/GASObject.h"
+#include "types/GHashSetBase__TableType.h"
+#include "types/GASStringNode.h"
+#include "types/GASStringContext.h"
 #include "types/Struct_140d12190.h"
 #include "types/Struct_140d10e80.h"
 
@@ -38,40 +41,12 @@ static_assert(sizeof(Struct_140d12240_v9_el) == 0x30, "Struct_140d12240_v9_el la
 }
 
 namespace {
-// Struct_140d12240_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d12240_v9 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d12240_v9) == 0x10, "Struct_140d12240_v9 layout");
-}
-
-namespace {
-// Struct_140d12240_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d12240_v7 {
-    unsigned char _pad_0[0x8];
-    unsigned long long lowercaseName;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d12240_v7) == 0x10, "Struct_140d12240_v7 layout");
-}
-
-namespace {
 // Struct_140d12240_a2_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d12240_a2::unk00; class not known)
 struct Struct_140d12240_a2_unk00 {
     unsigned char _pad_0[0x340];
     unsigned long long unk340;  // 340
 };
 static_assert(sizeof(Struct_140d12240_a2_unk00) == 0x348, "Struct_140d12240_a2_unk00 layout");
-}
-
-namespace {
-// Struct_140d12240_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d12240_a2 {
-    Struct_140d12240_a2_unk00* globalContext;   // 00  src: GUESS (medium)
-    char swfVersion;                         // 08  src: GUESS (medium)
-    unsigned char _pad_9[0x7];
-};
-static_assert(sizeof(Struct_140d12240_a2) == 0x10, "Struct_140d12240_a2 layout");
 }
 
 extern "C" long long GHashSetBase_GHashNode_GASString_GASMember_findIndex(void* self, void* key);  // 140d10dc0
@@ -82,15 +57,15 @@ extern "C" void sub_140d2b1f0(char* a);
 extern "C" void GHashsetNodeEntry_GHashNode_GASString_GASMember_Clear(Struct_140d12190* node);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_140d12240(GASObject* self, Struct_140d12240_a2* stringContext, unsigned long long* name) {
+extern "C" char sub_140d12240(GASObject* self, GASStringContext* stringContext, unsigned long long* name) {
     Struct_140d12190* unk18 = (Struct_140d12190*)&self->members;
     long long index;
-    if ((unsigned char)stringContext->swfVersion > 6) {
+    if ((unsigned char)stringContext->SWFVersion > 6) {
         index = GHashSetBase_GHashNode_GASString_GASMember_findIndex(unk18, name);
     } else {
-        Struct_140d12240_v7* nameNode = (Struct_140d12240_v7*)*name;
+        GASStringNode* nameNode = (GASStringNode*)*name;
         unsigned long long* namePtr = name;
-        if (!nameNode->lowercaseName)
+        if (!nameNode->pLower)
             GASString_ResolveLowercase_Impl((unsigned long long*)nameNode);
         index = GHashSetBase_GHashNode_GASString_GASMember_findIndex_NoCase(unk18, &namePtr);
     }
@@ -108,12 +83,12 @@ extern "C" char sub_140d12240(GASObject* self, Struct_140d12240_a2* stringContex
     if (!tableData || (long long)hi > (long long)tableData->name ||
         (((Struct_140d12190_unk00_el*)tableData)[hi].unk21 & 2) != 0)
         return 0;
-    if (*name == stringContext->globalContext->unk340)
+    if (*name == ((Struct_140d12240_a2_unk00 *)stringContext->pContext)->unk340)
         sub_140d2b1f0((char*)stringContext);
-    Struct_140d12240_v9* unk00 = (Struct_140d12240_v9*)unk18->nextInChain;
+    GHashSetBase__TableType* unk00 = (GHashSetBase__TableType*)unk18->nextInChain;
     if (unk00) {
         Struct_140d10e80* searchedNode = (Struct_140d10e80*)*name;
-        unsigned long long unk08 = unk00->sizeMask;
+        unsigned long long unk08 = unk00->SizeMask;
         unsigned long long slotIndex = (unsigned int)unk08 & searchedNode->hashFlags;
         Struct_140d12190* unk10 = (Struct_140d12190*)&((Struct_140d12190_unk00_el*)unk00)[slotIndex].unk10[0];
         if ((unsigned long long)unk10->nextInChain != 0xFFFFFFFFFFFFFFFEULL &&

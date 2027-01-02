@@ -1,20 +1,12 @@
 // name: QueueAsyncLoadRequest  // src: GUESS (confidence: low) (allocates refcounted 0x180-byte request via pool, fills name/kind/payload, pushes obj,rc pair into o)
 // Builds a refcounted 0x180-byte request object, pushes (obj,rc) pair into a1+0x48 via sub_1405f7ea0, then releases its local ref.
 #include "types/MemoryManager.h"
+#include "types/BNETRequester.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-
-namespace {
-// Struct_1405f9d00_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f9d00_owner {
-    unsigned char _pad_0[0x48];
-    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f9d00_owner) == 0x50, "Struct_1405f9d00_owner layout");
-}
 
 // Opaque_1405f9d00_payload: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405f9d00_payload;
@@ -82,7 +74,7 @@ extern "C" void BNETRequester_QueueResponse(void* self, void* pair);  // 1405f7e
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418fff60[];
 
-extern "C" void sub_1405f9d00(Struct_1405f9d00_owner* owner /* src: GUESS (low) */, int kind /* src: GUESS (low) */, Struct_1405f9d00_desc* desc /* src: GUESS (low) */, Opaque_1405f9d00_payload* payload /* src: GUESS (low) */) {
+extern "C" void sub_1405f9d00(BNETRequester* owner /* src: GUESS (low) */, int kind /* src: GUESS (low) */, Struct_1405f9d00_desc* desc /* src: GUESS (low) */, Opaque_1405f9d00_payload* payload /* src: GUESS (low) */) {
     ReqRelease releaser;  // src: GUESS (medium) -- drops the local ref on exit
     releaser.p = 0;
     const char* defaultName = str_Empty_19;  // src: GUESS (low)

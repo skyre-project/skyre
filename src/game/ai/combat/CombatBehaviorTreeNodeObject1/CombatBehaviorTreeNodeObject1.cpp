@@ -45,15 +45,6 @@ static_assert(sizeof(Struct_140879080_state) == 0x130, "Struct_140879080_state l
 }
 
 namespace {
-// Struct_1408cf200_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408cf200_ctx {
-    unsigned char _pad_0[0x128];
-    unsigned char currentNodeRef[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408cf200_ctx) == 0x130, "Struct_1408cf200_ctx layout");
-}
-
-namespace {
 // Struct_14055f3e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14055f3e0_this {
     unsigned char _pad_0[0x28];
@@ -169,15 +160,6 @@ struct Opaque_140879080_resPtr;
 
 // Opaque_1408b0230_childThread: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408b0230_childThread;
-
-namespace {
-// Struct_140879080_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140879080_tls {
-    unsigned char _pad_0[0x6A0];
-    void* currentThread;  // 6A0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140879080_tls) == 0x6A8, "Struct_140879080_tls layout");
-}
 
 namespace {
 // Struct_1408cf200_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -365,7 +347,7 @@ __int64 CombatBehaviorTreeNodeObject1::FillCombatTargetRecord(char* src /* src: 
     Struct_140879080_dst* dst = (Struct_140879080_dst*)(*(char**)src + *(unsigned int*)((char*)&tmp + 8));  // src: GUESS (medium)
 
     // Per-thread block lookup via TLS index.
-    Struct_140879080_tls* tls = (Struct_140879080_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     Struct_140879080_state* state = (Struct_140879080_state*)tls->currentThread;  // src: GUESS (low)
     tmp = _mm_loadu_si128((const __m128i*)&state->contextRef);
     char* target;  // src: GUESS (low)
@@ -414,7 +396,7 @@ void CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorRepeat(void** apThread /
     entry->flags = 3;
     entry->unk08 = 0;
     // thread-local block, then the per-slot pointer at +0x6a0
-    Struct_140879080_tls* tlsBlock /* src: GUESS (medium) */ = (Struct_140879080_tls*)((char**)__readgsqword(0x58))[g_tls_index];
+    ModuleTlsBlock* tlsBlock /* src: GUESS (medium) */ = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
     CombatBehaviorThread_Descend((char*)tlsBlock->currentThread, 0);
 }
 
@@ -537,7 +519,7 @@ void CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorDynamicSelector(char* ap
     ((Struct_1408b0230_p_2*)p)->duration = f;
     CombatChildThreadSlot* slot = (CombatChildThreadSlot*)(*(char**)apThread + ((Struct_140879080_src*)apThread)->stackPos);  // src: GUESS (low)
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    Struct_140879080_tls* perThread = (Struct_140879080_tls*)tls[(g_tls_index)];  // src: GUESS (medium)
+    ModuleTlsBlock* perThread = tls[(g_tls_index)];  // src: GUESS (medium)
     unsigned r = ConditionalChildSelector_SelectChild((char*)((Struct_1408b0230_slot*)slot)->selectorState, ((Struct_1408b0230_unk6A0*)perThread->currentThread)->childList, 0xFFFFFFFF);  // src: GUESS (low)
     slot->selectedChildIndex = r;
     if (r == 0xFFFFFFFF) {
@@ -722,9 +704,9 @@ __int64 CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorSearchCenter(void* pa
     ByteBuffer_ReserveAdvance((void**)pair, (clib::CombatBehaviorStack__ObjectPtr*)&pairBuf, 8);
     u64* slotPtr = (u64*)(*(char**)pair + ((unsigned*)&pairBuf)[2]);  // src: GUESS (medium) slot to zero
     int srcValue = ((Struct_1408cf200_this*)this)->searchPriority;  // src: GUESS (medium) value copied into target
-    Struct_140879080_tls* tlsBlock = (Struct_140879080_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread block
-    Struct_1408cf200_ctx* ctx = (Struct_1408cf200_ctx*)tlsBlock->currentThread;  // src: GUESS (low) context pointer
-    pairBuf = _mm_loadu_si128((__m128i*)&ctx->currentNodeRef);
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread block
+    CombatBehaviorThread* ctx = (CombatBehaviorThread*)tlsBlock->currentThread;  // src: GUESS (low) context pointer
+    pairBuf = _mm_loadu_si128((__m128i*)&ctx->currentContextPtr);
     Struct_1408cf200_pairTarget* pairTarget = (Struct_1408cf200_pairTarget*)((void**)&pairBuf)[0];  // src: GUESS (medium) pair target
     Struct_1408cf200_target* target;  // src: GUESS (medium) destination record
     if (pairTarget)
@@ -756,7 +738,7 @@ __int64 CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorSearchWander(char* ha
     unsigned value = ((Struct_1408cf1b0_this*)this)->searchPriority;  // src: GUESS (medium)
     char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (low)
     // per-thread block is indexed by the TLS slot stored in DAT_14369a278
-    Struct_140879080_tls* threadBlock = (Struct_140879080_tls*)((char**)tlsBase)[(uint64_t)g_tls_index];  // src: GUESS (medium)
+    ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)tlsBase)[(uint64_t)g_tls_index];  // src: GUESS (medium)
     CombatBehaviorThread* blockData = (CombatBehaviorThread*)threadBlock->currentThread;  // src: GUESS (medium)
     pair = _mm_loadu_si128((const __m128i*)&blockData->currentContextPtr);
     Struct_1408cf2e0_record* record;  // src: GUESS (medium)

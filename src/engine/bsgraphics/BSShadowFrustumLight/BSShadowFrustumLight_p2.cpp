@@ -3,6 +3,8 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSShadowFrustumLight.cpp.
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/NiUpdateData.h"
+#include "types/BSShaderAccumulator.h"
 #include "types/NiLight.h"
 #include "types/MemoryManager.h"
 #include "types/BSLight.h"
@@ -12,17 +14,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_141587bc0_unk48: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_141587bc0_unk48 {
-    unsigned char _pad_0[0x12C];
-    unsigned char unk12C;               // 12C
-    unsigned char unk12D;               // 12D
-    unsigned char _pad_12E[0x1A];
-    unsigned long long shadowSceneNode;          // 148  src: GUESS (medium)
-    unsigned int renderMode;                // 150  src: GUESS (medium)
-};
-}
 struct BSShaderAccumulator;
 struct MemoryManager;
 struct NiAVObject;
@@ -72,9 +63,6 @@ struct Struct_141587bc0_vftable {
 };
 static_assert(sizeof(Struct_141587bc0_vftable) == 0x10, "Struct_141587bc0_vftable layout");
 }
-
-// Opaque_141587bc0_updateArg: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141587bc0_updateArg;
 
 namespace {
 // Struct_141587bc0_shadowNode: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of NiAVObject, field names from there)
@@ -150,7 +138,7 @@ bool BSShadowFrustumLight::UpdateCamera(NiCamera* viewCamera /* src: GUESS (high
             fd.f[4] = this->nearDistance;
             NiCamera_SetViewFrustum(shadowNode, &fd);
 
-            Opaque_141587bc0_updateArg* updateArg = nullptr;  // src: GUESS (low)
+            NiUpdateData* updateArg = nullptr;  // src: GUESS (low)
             NiAVObject_Update((NiAVObject*)shadowNode, (NiUpdateData*)&updateArg);
         }
 
@@ -168,12 +156,12 @@ bool BSShadowFrustumLight::UpdateCamera(NiCamera* viewCamera /* src: GUESS (high
                     ((NiRefObject*)oldShadowObj)->DeleteThis();
                 }
             }
-            ((Struct_141587bc0_unk48*)(((Struct_141587bc0_data*)this->shadowMapDataList.data)->accumulator))->renderMode = 0xD;
-            ((Struct_141587bc0_unk48*)(((Struct_141587bc0_data*)this->shadowMapDataList.data)->accumulator))->unk12C = 0;
-            ((Struct_141587bc0_unk48*)(((Struct_141587bc0_data*)this->shadowMapDataList.data)->accumulator))->unk12D = 1;
+            ((BSShaderAccumulator*)(((Struct_141587bc0_data*)this->shadowMapDataList.data)->accumulator))->renderMode = 0xD;
+            ((BSShaderAccumulator*)(((Struct_141587bc0_data*)this->shadowMapDataList.data)->accumulator))->drawDecals = 0;
+            ((BSShaderAccumulator*)(((Struct_141587bc0_data*)this->shadowMapDataList.data)->accumulator))->drawBlendedDecals = 1;
         }
 
-        ((Struct_141587bc0_unk48*)(((Struct_141587bc0_data*)this->shadowMapDataList.data)->accumulator))->shadowSceneNode = g_pMainShadowSceneNode;
+        ((BSShaderAccumulator*)(((Struct_141587bc0_data*)this->shadowMapDataList.data)->accumulator))->activeShadowSceneNode = (ShadowSceneNode *)g_pMainShadowSceneNode;
         ((Struct_141587bc0_data*)this->shadowMapDataList.data)->unkD4 = g_BSShadowFrustumLight_UpdateCamerasI_short;
         ((Struct_141587bc0_data*)this->shadowMapDataList.data)->unkD8 = g_BSShadowFrustumLight_UpdateCamerasI_short;
 

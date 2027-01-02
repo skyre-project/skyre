@@ -7,6 +7,7 @@
 // asks the loader's vfunc +0x18 (id 0x17) for a handler; if there is one the request is dispatched with sub_140d42390
 // (tail call), otherwise it is stamped with the next sequence number (+0x2bd0) and appended to the pending list (+0x2bc8).
 #include "types/GString__DataDesc.h"
+#include "engine_views.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxLoadQueueEntry.h"
@@ -27,15 +28,6 @@ struct Struct_140d42820_prefixData {
     unsigned char _pad_0[0xC];
     unsigned char chars;  // 0C  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140d42820_blk: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d42820_blk {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d42820_blk) == 0x10, "Struct_140d42820_blk layout");
 }
 
 namespace {
@@ -96,17 +88,17 @@ extern "C" long long sub_140d42820(GFxMovieRoot* self, GFxLoadQueueEntry* pentry
         }
         if ((cleanupFlags & 2) != 0) {
             cleanupFlags &= ~2;
-            Struct_140d42820_blk* blk = (Struct_140d42820_blk*)(longPrefix & ~3ULL);
-            if (_InterlockedExchangeAdd((volatile long*)blk->refCount, -1) == 1) HFree(blk);
+            CountedObject* blk = (CountedObject*)(longPrefix & ~3ULL);
+            if (_InterlockedExchangeAdd((volatile long*)&blk->refCount, -1) == 1) HFree(blk);
         }
         remainingFlags = cleanupFlags & 0xfe;
         {
-            Struct_140d42820_blk* blk = (Struct_140d42820_blk*)(shortPrefix & ~3ULL);
-            if (_InterlockedExchangeAdd((volatile long*)blk->refCount, -1) == 1) HFree(blk);
+            CountedObject* blk = (CountedObject*)(shortPrefix & ~3ULL);
+            if (_InterlockedExchangeAdd((volatile long*)&blk->refCount, -1) == 1) HFree(blk);
         }
         {
-            Struct_140d42820_blk* blk = (Struct_140d42820_blk*)(lowerStr & ~3ULL);
-            if (_InterlockedExchangeAdd((volatile long*)blk->refCount, -1) == 1) HFree(blk);
+            CountedObject* blk = (CountedObject*)(lowerStr & ~3ULL);
+            if (_InterlockedExchangeAdd((volatile long*)&blk->refCount, -1) == 1) HFree(blk);
         }
     }
 

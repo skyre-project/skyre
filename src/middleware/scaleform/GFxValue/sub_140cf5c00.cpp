@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140cf5c00: dispatch on obj type 4 (refcounted temp + sub_140cf3700) else fallback to sub_140cf5a40 with "text"/"htmlText".
 #include "types/GFxSprite.h"
+#include "types/GASStringNode.h"
 #include "types/GFxMovieRoot.h"
 #include <windows.h>
 #include "global_names.h"
@@ -13,15 +14,6 @@ struct Struct_140cf5c00_v17 {
     int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf5c00_v17) == 0x14, "Struct_140cf5c00_v17 layout");
-}
-
-namespace {
-// Struct_140cf5c00_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cf5c00_v12 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cf5c00_v12) == 0x14, "Struct_140cf5c00_v12 layout");
 }
 
 struct VObj;
@@ -61,8 +53,8 @@ extern "C" char sub_140cf5c00(void** self, void* pdata /* src: GUESS (medium) */
     ++textNode->refCount;
     GFxMovieRoot_ASValue2GFxValue(*self, environment, stringValue.tag, pval);
     GASValue_dtor(stringValue.tag);
-    Struct_140cf5c00_v12* stringRef = (Struct_140cf5c00_v12*)textNode;
-    if (--stringRef->refCount == 0)
+    GASStringNode* stringRef = (GASStringNode*)textNode;
+    if (--stringRef->RefCount == 0)
         GASStringNode_ReleaseNode((Obj*)stringRef);
     return 1;
 }

@@ -1,6 +1,7 @@
 // name: hkDataWorldCloner::findDestClass  // src: FO4_PDB (hkDataWorldCloner::findDestClass, grow rv6 G1)
 // sub_140cbe460: recursively builds and registers hierarchy items from node descriptors
 #include "types/hkDataClassImpl.h"
+#include "types/hkMemoryAllocator.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
@@ -18,15 +19,6 @@ struct Struct_140cbe460_data_el {
     unsigned char _pad_0[0x24];
     unsigned char memberCapacityAndFlags[0x4];  // 24  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140cbe460_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cbe460_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140cbe460_DAT_1420bce08) == 0x28, "Struct_140cbe460_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -189,7 +181,7 @@ extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140cbe460(Struct_140cbe460_a1
             if (c >= 0) {
                 void* buf = *(void**)(pCap - 3);
                 unsigned int byteSz = (c & 0x3FFFFFFF) << 5;
-                (*(void (**)(void***, void*, unsigned int))((Struct_140cbe460_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                (*(void (**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                     &hkContainerHeapAllocator_s_alloc, buf, byteSz);
             }
             *(void**)(pCap - 3) = nullptr;
@@ -203,7 +195,7 @@ extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140cbe460(Struct_140cbe460_a1
     int topCap = arr.cap;
     if (topCap >= 0) {
         unsigned int byteSz = (topCap & 0x3FFFFFFF) * 0x28;
-        (*(void (**)(void***, void*, unsigned int))((Struct_140cbe460_DAT_1420bce08*)hkContainerTempAllocator_s_alloc)->unk20)(
+        (*(void (**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerTempAllocator_s_alloc)->bufFree)(
             &hkContainerTempAllocator_s_alloc, arr.data, byteSz);
     }
 

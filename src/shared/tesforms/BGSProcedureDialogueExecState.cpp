@@ -1,6 +1,7 @@
 // BGSProcedureDialogueExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureDialogueExecState.h
 #include "types/BGSProcedureDialogueExecState.h"
+#include "types/BSHandleRefObject.h"
 #include "types/BGSSaveGameBuffer.h"
 #include <windows.h>
 #include "types/BGSLoadGameBuffer.h"
@@ -65,24 +66,6 @@ struct RefGuard {
 };
 }
 struct Actor;
-namespace {
-// Struct_140462340_childC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140462340_childC {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;                        // 20  src: GUESS (medium)
-    unsigned char handleRefCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140462340_childC) == 0x30, "Struct_140462340_childC layout");
-}
-namespace {
-// Struct_140462340_childD: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140462340_childD {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;                        // 20  src: GUESS (medium)
-    unsigned char handleRefCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140462340_childD) == 0x30, "Struct_140462340_childD layout");
-}
 extern "C" void Actor_EndInterruptPackage(Actor* self, char quick);  // 140687080
 
 // sub_140458cc0  name: BGSProcedureDialogueExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureDialogueExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureDialogueExecState)
@@ -218,26 +201,26 @@ void BGSProcedureDialogueExecState::ProcessLow(BGSProcessContext* ctx /* src: GU
     if (vtbl->currentProcess) {
         char* rawC = 0;  // src: GUESS (medium) out-param of GetSmartPointer for +0xC handle
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->initiatingActorHandle, &rawC);
-        Struct_140462340_childC* childC = (Struct_140462340_childC*)rawC;  // src: GUESS (medium)
+        Actor* childC = (Actor*)rawC;  // src: GUESS (medium)
         if (childC)
-            Actor_EndInterruptPackage((Actor*)childC, 0);
+            Actor_EndInterruptPackage(childC, 0);
         char* rawD = 0;  // src: GUESS (medium) out-param of GetSmartPointer for +0x10 handle
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->targetActorHandle, &rawD);
-        Struct_140462340_childD* childD = (Struct_140462340_childD*)rawD;  // src: GUESS (medium)
+        Actor* childD = (Actor*)rawD;  // src: GUESS (medium)
         if (childD)
-            Actor_EndInterruptPackage((Actor*)childD, 0);
+            Actor_EndInterruptPackage(childD, 0);
         self->completed = 1;
         BGSProcessContext_SetNodeSucceeded(ctx);
         if (childD) {
-            long refsD = _InterlockedExchangeAdd((volatile long*)&childD->handleRefCount, -1) - 1;  // src: GUESS (medium) remaining refcount
+            long refsD = _InterlockedExchangeAdd((volatile long*)&childD->_refCount, -1) - 1;  // src: GUESS (medium) remaining refcount
             if ((refsD & 0x3ff) == 0)  // Release the child's controller only when its count hits a 1024 boundary
-                ((NiRefObject*)&childD->handleRefObject)->DeleteThis();
-            childC = (Struct_140462340_childC*)rawC;
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*childD))->DeleteThis();
+            childC = (Actor*)rawC;
         }
         if (childC) {
-            long refsC = _InterlockedExchangeAdd((volatile long*)&childC->handleRefCount, -1) - 1;  // src: GUESS (medium) remaining refcount
+            long refsC = _InterlockedExchangeAdd((volatile long*)&childC->_refCount, -1) - 1;  // src: GUESS (medium) remaining refcount
             if ((refsC & 0x3ff) == 0)  // Same masked release check for the first child
-                ((NiRefObject*)&childC->handleRefObject)->DeleteThis();
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*childC))->DeleteThis();
         }
     }
 }

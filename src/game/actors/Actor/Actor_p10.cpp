@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 10: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "types/FixedStrings.h"
+#include "types/NiPoint3.h"
 #include "types/hkpWorldObject.h"
 #include "types/_nested.h"
 #include "mem_context.h"
@@ -245,14 +246,6 @@ static_assert(sizeof(Struct_140684450_linkedData) == 0x38, "Struct_140684450_lin
 extern "C" void* ExtraDataList_GetFactionChangesExtra(void* p);  // 140171100
 extern "C" unsigned char TESFaction_IsPlayerResistingArrest(void* a);  // 1403b5590
 namespace {
-// Struct_140684520_heldRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140684520_heldRef {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140684520_heldRef) == 0x1B, "Struct_140684520_heldRef layout");
-}
-namespace {
 // Struct_140684520_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140684520_target {
     unsigned char _pad_0[0xF8];
@@ -378,14 +371,6 @@ struct Struct_140685290_itemList {
 };
 static_assert(sizeof(Struct_140685290_itemList) == 0x20, "Struct_140685290_itemList layout");
 }
-namespace {
-// Struct_140685a30_posA: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140685a30_posA {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140685a30_posA) == 0xC, "Struct_140685a30_posA layout");
-}
 extern "C" float AIProcess_GetActorHeight(AIProcess* aux);  // 140702370
 extern "C" void AIProcess_SetBaseScale(void* aux, float v);  // 1407023a0
 typedef char* (*GetFn)(void* self, void* buf);
@@ -408,25 +393,8 @@ static_assert(sizeof(Struct_140685bc0_objectManager) == 0xC00, "Struct_140685bc0
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" bool sub_1403b92a0(void*, Actor*, long long);
 extern "C" void* DAT_1421a05f0;
-namespace {
-// Struct_140685c00_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140685c00_src {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140685c00_src) == 0x10, "Struct_140685c00_src layout");
-}
 extern "C" float Actor_IsPointDeepUnderWater(TESObjectREFR* a, float b, TESObjectCELL*);  // 140685c30
 extern "C" float TESObjectCELL_GetExteriorWaterHeight(TESObjectCELL* p);  // 1402bee00
-namespace {
-// Struct_140686260_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140686260_p {
-    unsigned char _pad_0[0xF8];
-    void* currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140686260_p) == 0x100, "Struct_140686260_p layout");
-}
 struct PlayerCharacter;
 extern "C" float DAT_141b5be90;
 extern "C" float* AIProcess_GetActorMountEntryPosition(void* self);  // 140725be0
@@ -932,7 +900,7 @@ __forceinline void TellWitnesses(Actor* victim, Actor* attacker, CrimeRecord* cr
 __forceinline void AccusePlayer(Actor* victim, CrimeRecord* crime) {
     Actor_SetAngryAtPlayer((char*)victim, 1);
     unsigned int handle[2];
-    Crime_AddtoActorKnowList((char*)crime, ((Actor*)victim)->GetActorHandle(handle));
+    Crime_AddtoActorKnowList((char*)crime, victim->GetActorHandle(handle));
     ExtraDataList_AddToPlayerCrimeList((char*)&victim->extraList, crime, Calendar_GetHour(Calendar_pInstance));
     if (TESFaction* const faction = crime->faction) {
         TESFaction_SetPCAnEnemy((char*)faction, 1);
@@ -1039,7 +1007,7 @@ unsigned char Actor::IsArrestingActor() {
                 Opaque_140684520_smartPtr* smartPtr = (Opaque_140684520_smartPtr*)AIProcess_GetTarget((char*)process, handleStorage);  // src: GUESS (low) smart pointer handle
                 char* outPtr = 0;  // src: GUESS (low) out param of GetSmartPointer
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)smartPtr, &outPtr);
-                Struct_140684520_heldRef* heldRef = (Struct_140684520_heldRef*)outPtr;  // src: GUESS (medium) ref held by guard
+                TESForm* heldRef = (TESForm*)outPtr;  // src: GUESS (medium) ref held by guard
                 guard.p = (char*)heldRef;
                 Struct_140684520_target* target = 0;  // src: GUESS (medium) ref whose type is 0x3E
                 if (heldRef && heldRef->formType == 0x3e)
@@ -1213,16 +1181,16 @@ float Actor::GetHeight() {
     if (aux && (char)aux->processLevel == 0) {
         float ret = AIProcess_GetActorHeight(aux);  // src: GUESS (low) cached delta from aux
         if (ret == 0.0f) {
-            Struct_140685a30_posA* posA = (Struct_140685a30_posA*)((char* (*)(void*, void*))((const Actor_vtbl*)vt)->GetBoundMax)(this, outBuf12);  // src: GUESS (low)
-            Struct_140685a30_posA* posB = (Struct_140685a30_posA*)((char* (*)(void*, void*))((const Actor_vtbl*)vt)->GetBoundMin)(this, outBuf52);  // src: GUESS (low)
+            NiPoint3* posA = (NiPoint3*)((char* (*)(void*, void*))((const Actor_vtbl*)vt)->GetBoundMax)(this, outBuf12);  // src: GUESS (low)
+            NiPoint3* posB = (NiPoint3*)((char* (*)(void*, void*))((const Actor_vtbl*)vt)->GetBoundMin)(this, outBuf52);  // src: GUESS (low)
             float heightDelta = posA->z - posB->z;  // src: GUESS (medium)
             ret = this->GetScale() * heightDelta;  // src: GUESS (low)
             AIProcess_SetBaseScale(this->currentProcess, ret);  // src: GUESS (low)
         }
         return ret;  // src: GUESS (low)
     }
-    Struct_140685a30_posA* posA = (Struct_140685a30_posA*)(char*)this->GetBoundMax((void*)outBuf52);  // src: GUESS (low)
-    Struct_140685a30_posA* posB = (Struct_140685a30_posA*)((char* (*)(void*, void*))((const Actor_vtbl*)vt)->GetBoundMin)(this, outBuf12);  // src: GUESS (low)
+    NiPoint3* posA = (NiPoint3*)(char*)this->GetBoundMax((void*)outBuf52);  // src: GUESS (low)
+    NiPoint3* posB = (NiPoint3*)((char* (*)(void*, void*))((const Actor_vtbl*)vt)->GetBoundMin)(this, outBuf12);  // src: GUESS (low)
     float heightDelta = posA->z - posB->z;  // src: GUESS (medium)
     return this->GetScale() * heightDelta;
 }
@@ -1269,7 +1237,7 @@ bool Actor::CanSneak() {
 // sub_140685c00: Says whether the actor is under water at that height by at least the given fraction.
 bool Actor::IsPointSubmergedMoreThan(void* src__p, TESObjectCELL* extra /* src: GUESS (low) */, float threshold /* src: GUESS (medium) */) {
     SKD_FN(140685c00);
-    Struct_140685c00_src* src /* src: GUESS (low) */ = (Struct_140685c00_src*)src__p;
+    NiPoint3* src /* src: GUESS (low) */ = (NiPoint3*)src__p;
     float value = Actor_IsPointDeepUnderWater(this, src->z, extra);  // src: GUESS (low)
     return value >= threshold;
 }
@@ -1302,9 +1270,9 @@ void Actor::CalculateMountPointClear() {
     SKD_FN(140686260);
     HandleGuard guard;  // src: GUESS (medium) -- out-param holder for the mounting actor
     if (this->GetMountedBy(&guard.p) && this->Get3D2()) {
-        float* targetPos = AIProcess_GetActorMountEntryPosition(((Struct_140686260_p*)guard.p)->currentProcess);  // src: GUESS (medium)
+        float* targetPos = AIProcess_GetActorMountEntryPosition(((Actor*)guard.p)->currentProcess);  // src: GUESS (medium)
         Vec3 pt = {targetPos[0], targetPos[1], targetPos[2]};  // src: GUESS (medium) -- probe point copied from targetPos
-        Actor* navHandle = (Actor*)AIProcess_GetCharController(((Struct_140686260_p*)guard.p)->currentProcess);  // src: GUESS (low)
+        Actor* navHandle = (Actor*)AIProcess_GetCharController(((Actor*)guard.p)->currentProcess);  // src: GUESS (low)
         if (navHandle) {
             Flags flags;  // src: GUESS (medium)
             *(uint32_t*)flags.rest = 0;
@@ -1328,7 +1296,7 @@ void Actor::CalculateMountPointClear() {
             pt.x = newX;
             pt.y = newY;
             pt.z = newZ;
-            Actor* navHandle2 = (Actor*)AIProcess_GetCharController(((Struct_140686260_p*)guard.p)->currentProcess);  // src: GUESS (low)
+            Actor* navHandle2 = (Actor*)AIProcess_GetCharController(((Actor*)guard.p)->currentProcess);  // src: GUESS (low)
             if (!bhkCharacterController_CheckGoodPos(navHandle2, &pt, (const char*)&flags, false)) {
                 this->boolFlags &= ~4u;
                 return;

@@ -1,6 +1,9 @@
 // name: GHashSetBase<GHashNode<GASString, GASGlobalContext::ClassRegEntry, GASStringHashFunctor>, GHashNode<GASString, GASGlobalContext::ClassRegEntry, GASStringHashFunctor>::NodeHashF, GHashNode<GASString, GASGlobalContext::ClassRegEntry, GASStringHashFunctor>::NodeAltHashF, GAllocatorLH<GASString, 323>, GHashsetNodeEntry<GHashNode<GASString, GASGlobalContext::ClassRegEntry, GASStringHashFunctor>, GHashNode<GASString, GASGlobalContext::ClassRegEntry, GASStringHashFunctor>::NodeHashF> >::Clear  // src: SCALEFORM_SDK (called from a matched function 0.773, 1 matched callees agree; declared void GHashSetBase<GHashNode<GASString,GASGlobalContext::ClassRegEntry,GASStringHashFunctor>,GHashNode<GASString,GASGlobalContext::ClassRegEntry,GASStringHashFunctor>::NodeHashF,GHashNode<GASString,GASGlobalContext::ClassRegEntry,GASStringHashFunctor>::NodeAltHashF,GAllocatorLH<GASString,323>,GHashsetNodeEntry<GHashNode<GASString,GASGlobalContext::ClassRegEntry,GASStringHashFunctor>,GHashNode<GASString,GASGlobalContext::ClassRegEntry,GASStringHashFunctor>::NodeHashF> >::Clear(void))
 // Releases each 0x20-byte slot (refcount at +0x28, refcount at +0x18 freed via sub_140d0a7e0), then vcall slot 0x60 on global and clears *a1.
 #include "types/GMemoryHeap.h"
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GHashSetBase__TableType.h"
+#include "types/GASStringNode.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -15,57 +18,30 @@ struct Struct_140d1eaa0_b {
 };
 }
 
-namespace {
-// Struct_140d1eaa0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1eaa0_o {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1eaa0_o) == 0x14, "Struct_140d1eaa0_o layout");
-}
-
-namespace {
-// Struct_140d1eaa0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1eaa0_p {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1eaa0_p) == 0x10, "Struct_140d1eaa0_p layout");
-}
-
-namespace {
-// Struct_140d1eaa0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1eaa0_r {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1eaa0_r) == 0x14, "Struct_140d1eaa0_r layout");
-}
-
 struct Obj;
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140d1eaa0(void** tableRef /* src: GUESS (high) */) {
-    Struct_140d1eaa0_p* p = (Struct_140d1eaa0_p*)*tableRef;
+    GHashSetBase__TableType* p = (GHashSetBase__TableType*)*tableRef;
     long long result = (long long)p;
     if (p) {
         long long off = 0;
-        long long n = p->sizeMask + 1;
+        long long n = (long long)p->SizeMask + 1;
         do {
             char* b = (char*)*tableRef;
             if (((Struct_140d1eaa0_b*)((char*)b + off))->nextIndex != -2LL) {
-                Struct_140d1eaa0_o* o = (Struct_140d1eaa0_o*)((Struct_140d1eaa0_b*)((char*)b + off))->target;
+                GRefCountBaseGC_323* o = (GRefCountBaseGC_323*)((Struct_140d1eaa0_b*)((char*)b + off))->target;
                 if (o) {
-                    int v = o->refCount;
+                    int v = o->RefCount;
                     if (v & 0x3ffffff) {
-                        o->refCount = v - 1;
+                        o->RefCount = v - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)o);
                     }
                 }
-                Struct_140d1eaa0_r* r = (Struct_140d1eaa0_r*)((Struct_140d1eaa0_b*)((char*)b + off))->name;
-                if (--r->refCount == 0)
+                GASStringNode* r = (GASStringNode*)((Struct_140d1eaa0_b*)((char*)b + off))->name;
+                if (--r->RefCount == 0)
                     GASStringNode_ReleaseNode((Obj*)r);
                 ((Struct_140d1eaa0_b*)((char*)b + off))->nextIndex = -2LL;
             }

@@ -1,21 +1,13 @@
 // name: GString::operator=  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.732; declared void GString::operator=(GStringBuffer const &))
 // Copies a source string into a new refcounted buffer, swaps the tagged pointer in *a1, and releases the old buffer.
 #include "types/GStringBuffer.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140cfd330_oldBuf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cfd330_oldBuf {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cfd330_oldBuf) == 0xC, "Struct_140cfd330_oldBuf layout");
-}
 
 namespace {
 // Struct_140cfd330_newBuf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -37,7 +29,7 @@ extern "C" __int64 sub_140cfd330(__int64* handle /* src: GUESS (medium) */, GStr
     __int64 oldBits = *handle;  // src: GUESS (medium)
     const char* srcChars = (int64_t)source->pData ? (const char*)(int64_t)source->pData : str_Empty_19;  // src: GUESS (medium)
     size_t srcLen = source->Size;  // src: GUESS (medium)
-    Struct_140cfd330_oldBuf* oldBuf = (Struct_140cfd330_oldBuf*)(oldBits & -4);  // src: GUESS (medium)
+    CountedObject* oldBuf = (CountedObject*)(oldBits & -4);  // src: GUESS (medium)
     char* heap = nullptr;  // src: GUESS (medium)
     // Low two bits of the handle select which allocator owns the buffer.
     int tag = oldBits & 3;  // src: GUESS (medium)

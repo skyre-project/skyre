@@ -2,19 +2,17 @@
 // sub_140d6a0a0: sorts the pairs in [first, last) by their value with the compare functor (quick sort with insertion sort for
 // short slices); returns false when an inconsistent compare makes the scan run out of the range, true otherwise.
 #include <cstddef>
+#include "types/GASValue.h"
 #include <emmintrin.h>
 
 // Opaque_140d6a0a0_functor: the compare functor, only passed on; src: SHAPE (opaque placeholder, class not known)
 struct Opaque_140d6a0a0_functor;
 
-// Opaque_140d6a0a0_value: the value a pair points to, only passed on; src: SHAPE (opaque placeholder, class not known)
-struct Opaque_140d6a0a0_value;
-
 namespace {
 // one 16-byte entry of the array being sorted; src: SHAPE (unk<offset>)
 struct Struct_140d6a0a0_pair {
     void* unk00;                          // 00
-    const Opaque_140d6a0a0_value* value;  // 08  // src: GUESS (confidence: high) (the only part given to the compare)
+    const GASValue* value;  // 08  // src: GUESS (confidence: high) (the only part given to the compare)
 };
 static_assert(sizeof(Struct_140d6a0a0_pair) == 0x10, "Struct_140d6a0a0_pair layout");
 static_assert(offsetof(Struct_140d6a0a0_pair, value) == 0x8, "Struct_140d6a0a0_pair value");
@@ -26,13 +24,13 @@ struct Struct_140d6a0a0_pairs {
 static_assert(sizeof(Struct_140d6a0a0_pairs) == 0x8, "Struct_140d6a0a0_pairs layout");
 }
 
-extern "C" int GASArraySortOnFunctor_Compare(const Opaque_140d6a0a0_functor* self, const Opaque_140d6a0a0_value* left, const Opaque_140d6a0a0_value* right);  // 140d6b8e0
+extern "C" int GASArraySortOnFunctor_Compare(const Opaque_140d6a0a0_functor* self, const GASValue* left, const GASValue* right);  // 140d6b8e0
 
 namespace {
 
 static __forceinline bool Less(Struct_140d6a0a0_pairs* pairs, const Opaque_140d6a0a0_functor* functor, ptrdiff_t a, ptrdiff_t b) {
-    const Opaque_140d6a0a0_value* left = pairs->data[a].value;
-    const Opaque_140d6a0a0_value* right = pairs->data[b].value;
+    const GASValue* left = pairs->data[a].value;
+    const GASValue* right = pairs->data[b].value;
     return GASArraySortOnFunctor_Compare(functor, left, right) < 0;
 }
 

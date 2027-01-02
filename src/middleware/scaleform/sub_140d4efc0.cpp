@@ -5,6 +5,8 @@
 // (sub_140d48ea0), notifies the listeners / hover state, then runs sub_140d451a0 / sub_140d4f710 and returns
 // sub_140dd75b0's result (after releasing the entity).
 #include "types/GFxMovieRoot.h"
+#include "types/GASGlobalContext.h"
+#include "engine_views.h"
 #include "types/GASEnvironment.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
@@ -67,15 +69,6 @@ static_assert(sizeof(Struct_140d4efc0_unk00) == 0x1E8, "Struct_140d4efc0_unk00 l
 }
 
 namespace {
-// Struct_140d4efc0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d4efc0_unkF0 {
-    unsigned char _pad_0[0x558];
-    char gfxExtensions;  // 558  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d4efc0_unkF0) == 0x559, "Struct_140d4efc0_unkF0 layout");
-}
-
-namespace {
 // Struct_140d4efc0_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4efc0_v19 {
     unsigned char _pad_0[0x8];
@@ -106,24 +99,12 @@ static_assert(sizeof(Struct_140d4efc0_v42) == 0xC, "Struct_140d4efc0_v42 layout"
 }
 
 namespace {
-struct Struct_140d4efc0_v55;
-}
-namespace {
 // Struct_140d4efc0_v54: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4efc0_v54 {
     unsigned char _pad_0[0x8];
-    Struct_140d4efc0_v55* character;  // 08  src: GUESS (medium)
+    CountedObject* character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4efc0_v54) == 0x10, "Struct_140d4efc0_v54 layout");
-}
-
-namespace {
-// Struct_140d4efc0_v55: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d4efc0_v55 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d4efc0_v55) == 0xC, "Struct_140d4efc0_v55 layout");
 }
 
 namespace {
@@ -340,7 +321,7 @@ extern "C" long long sub_140d4efc0(GFxMovieRoot* self, GASEnvironment* environme
         if (!(*(unsigned char (**)(char*))(*(char**)pASMouseListener + 0x28))(pASMouseListener)) {
             unsigned char hasMoved = ((Struct_140d4efc0_self*)((char*)self + stateOffset))->stateFlags & 8;
             if (hasMoved || savedObject->buttonMask || (savedObject->eventFlags & 0x20) != 0) {
-                char unk558 = ((Struct_140d4efc0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->gfxExtensions;
+                char unk558 = environment->StringContext_pContext->GFxExtensions[0];
                 if (hasMoved)
                     (*(void (**)(char*, char*, unsigned))(*(char**)self->pASMouseListener + 8))(
                         (char*)self->pASMouseListener, (char*)environment, controllerIdx);
@@ -392,7 +373,7 @@ extern "C" long long sub_140d4efc0(GFxMovieRoot* self, GASEnvironment* environme
             char* base = (char*)((Struct_140d4efc0_a1_el_2*)self)[focusSlotIndex].focusSlot;
             Struct_140d4efc0_v54* focusSlot = (Struct_140d4efc0_v54*)*(char**)base;
             if (focusSlot) {
-                Struct_140d4efc0_v55* unk08 = focusSlot->character;
+                CountedObject* unk08 = focusSlot->character;
                 if (unk08) {
                     focusHolder = (char*)unk08;
                     ++unk08->refCount;
@@ -424,7 +405,7 @@ extern "C" long long sub_140d4efc0(GFxMovieRoot* self, GASEnvironment* environme
         }
     }
     unsigned generateFlags = 1;
-    if (((Struct_140d4efc0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->gfxExtensions == 1)
+    if (environment->StringContext_pContext->GFxExtensions[0] == 1)
         generateFlags = 0x10;
     long long result = GFx_GenerateMouseButtonEvents(controllerIdx, mouseState, generateFlags);
     if (pch)

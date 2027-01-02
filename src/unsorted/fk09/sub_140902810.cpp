@@ -1,6 +1,7 @@
 // name: ContainerMenu::RefreshItemList  // src: GUESS (confidence: medium) (iterates pending item list at self+0x80, filters entries by ownership and extra data, rebuilds UI li)
 // sub_140902810: processes container inventory entries and refreshes UI list
 #include "types/BaseExtraList.h"
+#include "types/Actor.h"
 #include "types/PlayerCharacter.h"
 #include "types/TESForm.h"
 #include "types/TESObjectREFR.h"
@@ -17,15 +18,6 @@ namespace {
 struct Struct_140902810_f168;
 }
 namespace {
-// Struct_140902810_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140902810_p {
-    unsigned char _pad_0[0x168];
-    Struct_140902810_f168* vendorFaction;  // 168  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140902810_p) == 0x170, "Struct_140902810_p layout");
-}
-
-namespace {
 // Struct_140902810_f168: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140902810_f168 {
     unsigned char _pad_0[0xB0];
@@ -33,9 +25,6 @@ struct Struct_140902810_f168 {
 };
 static_assert(sizeof(Struct_140902810_f168) == 0xB1, "Struct_140902810_f168 layout");
 }
-
-// Opaque_140902810_pRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140902810_pRef;
 
 namespace {
 // Struct_140902810_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -155,7 +144,7 @@ extern "C" void sub_140902810(BarterMenu* menuState /* src: GUESS (low) */) {
 
     FilterCtx ctx;
     unsigned int hTmp = BarterMenu_hVendorRef;
-    Opaque_140902810_pRef* pRef = (Opaque_140902810_pRef*)&ctx.ref.p;
+    Actor* pRef = (Actor*)&ctx.ref.p;
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&hTmp, (char**)pRef);
     ctx.flag0 = 0;
 
@@ -209,7 +198,7 @@ extern "C" void sub_140902810(BarterMenu* menuState /* src: GUESS (low) */) {
                 TESForm* itemObj = (TESForm*)(entry->obj);
                 if (ok && !ItemChange_IsQuestObject((char*)entry) &&
                     Actor_CalculateSellsBuysObject(ctx.ref.p, itemObj, ctx.flag0 == 0, 0, 1, ctx.flag2)) {
-                    Struct_140902810_f168* extraBlock = ((Struct_140902810_p*)ctx.ref.p)->vendorFaction;
+                    Struct_140902810_f168* extraBlock = (Struct_140902810_f168 *)((Actor*)ctx.ref.p)->vendorFaction;
                     if (!extraBlock || extraBlock->unkB0 != 0 || ctx.flag1) {
                         char* res = Menu_AddListEntry((char*)sub30, *cur, &pRef);
                         ItemList_WriteSoulLevel((long long*)*cur, res + 0x18);

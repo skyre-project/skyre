@@ -62,15 +62,6 @@ struct Struct_1404634d0_mgr {
 static_assert(sizeof(Struct_1404634d0_mgr) == 0x1A8, "Struct_1404634d0_mgr layout");
 }
 
-namespace {
-// Struct_140462fe0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140462fe0_held {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;                        // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140462fe0_held) == 0x30, "Struct_140462fe0_held layout");
-}
 struct PlayerCharacter;
 // Opaque_1406a58b0_loc: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a58b0_loc;
@@ -186,14 +177,6 @@ struct Struct_140463800_c38 {
     float topicData;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140463800_c38) == 0x1C, "Struct_140463800_c38 layout");
-}
-namespace {
-// Struct_140463800_req: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140463800_req {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140463800_req) == 0x10, "Struct_140463800_req layout");
 }
 // Opaque_140463800_mgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140463800_mgr;
@@ -317,7 +300,7 @@ int BGSProcedureDialogueActivateExecState::RecycleChildren() {
     SKD_FN(140462fe0);
     char* resolved = 0;  // src: GUESS (medium)
     char ret = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actorToSpeakToHandle, &resolved);  // src: GUESS (medium)
-    Struct_140462fe0_held* held = (Struct_140462fe0_held*)resolved;  // src: GUESS (medium)
+    Actor* held = (Actor*)resolved;  // src: GUESS (medium)
     if (held) {
         TESPackage* pkg = (TESPackage*)Actor_GetCurrentPackage_a15c0((char*)held);  // src: GUESS (medium)
         if (pkg && ((pkg->packData.packFlags >> 5) & 1))
@@ -357,10 +340,10 @@ int BGSProcedureDialogueActivateExecState::RecycleChildren() {
     this->targetTriggerLocation = 0;
     this->dialogueExecState = 0;
     if (held) {
-        long refs = _InterlockedDecrement((volatile long*)&held->refCount);  // src: GUESS (medium)
+        long refs = _InterlockedDecrement((volatile long*)&held->_refCount);  // src: GUESS (medium)
         ret = refs;
         if ((refs & 0x3ff) == 0)
-            ((NiRefObject*)&held->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*held))->DeleteThis();
     }
     return ret;
 }
@@ -724,7 +707,7 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
                 ReqRef newRequest;
                 newRequest.p = (char*)req;
                 if (req) {
-                    _InterlockedIncrement((volatile long*)((Struct_140463800_req*)req)->refCount);
+                    _InterlockedIncrement((volatile long*)&((BSPathingRequest*)req)->_refCount);
                 }
                 Pathing* pathing = Pathing_pInstance;
                 char* waitSpot = (char*)this->waitLocation;

@@ -60,18 +60,6 @@ extern "C" NiAVObject* FindAttachNode(LightEffect* a, NiAVObject* b);  // 1405c9
 extern "C" void* NiPointer_NiRefObject_assign_c9ab0(void* a, void* b);  // 1405c9ab0
 extern "C" int DAT_1420ab150;
 extern "C" int DAT_143211450;
-// Opaque_1405c9810_formPtr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405c9810_formPtr;
-namespace {
-// Struct_1405c9810_hit: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405c9810_hit {
-    unsigned char _pad_0[0x50];
-    void* formPtr;  // 50  src: GUESS (low)
-    unsigned char _pad_58[0x38];
-    void* light;  // 90  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405c9810_hit) == 0x98, "Struct_1405c9810_hit layout");
-}
 namespace {
 struct AttachVis {
     void* vt;
@@ -249,12 +237,12 @@ void LightEffect::AttachBestLightEffect(MagicTarget* effect /* src: GUESS (mediu
     visitor.self = (char*)effect;
     visitor.result = 0;
     effect->VisitEffects((SkyrimVM__EffectEventRelayFunctor*)&visitor);
-    Struct_1405c9810_hit* hit = (Struct_1405c9810_hit*)visitor.result;  // src: GUESS (low)
+    LightEffect* hit = (LightEffect*)visitor.result;  // src: GUESS (low)
     if (hit) {
         Actor* target = 0;  // src: GUESS (low)
-        Opaque_1405c9810_formPtr* formPtr = (Opaque_1405c9810_formPtr*)hit->formPtr;  // src: GUESS (low)
+        MagicTarget* formPtr = hit->target;  // src: GUESS (low)
         if (formPtr)
-            target = MagicTarget_GetTargetAsActor((MagicTarget*)formPtr);
+            target = MagicTarget_GetTargetAsActor(formPtr);
         if (!hit->light) {
             if (target) {
                 if (!((long long (*)(char*))sub_1402e76f0)((char*)target) && LightEffect_iLightCount <= iMagicLightMaxCount) {
@@ -263,7 +251,7 @@ void LightEffect::AttachBestLightEffect(MagicTarget* effect /* src: GUESS (mediu
                         if (((char*)lightForm)[0x1a] == 0x1f) {
                             // target is an Actor (MagicTarget::AsActor result); slot 070 = Get3D2
                             NiAVObject* niNode = (*(const Actor_vtbl**)target)->Get3D2(target);  // src: GUESS (low)
-                            NiNode* attachNode = (NiNode*)FindAttachNode((LightEffect*)hit, niNode);  // src: GUESS (low)
+                            NiNode* attachNode = (NiNode*)FindAttachNode(hit, niNode);  // src: GUESS (low)
                             if (attachNode) {
                                 NiPointLight* lightObj = (NiPointLight*)lightForm->GenDynamic((long long*)target, (long long*)attachNode, 1, 1, 0);  // src: GUESS (medium)
                                 NiPointer_NiRefObject_assign_c9ab0(&hit->light, lightObj);

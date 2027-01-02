@@ -2,21 +2,14 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds and fills a per-actor array of 0x98-byte records, then tears down the temporary list.
 #include "types/GASStringNode.h"
+#include "types/GHashSetBase__TableType.h"
+#include "types/GFxMovieRoot.h"
 #include "types/GMemoryHeap.h"
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
 #include "types/GASArrayObject.h"
 #include "types/GASGlobalContext.h"
 #include "global_names.h"
-
-namespace {
-// Struct_140d88e50_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d88e50_v2 {
-    unsigned char _pad_0[0x10];
-    unsigned char stateBag[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d88e50_v2) == 0x18, "Struct_140d88e50_v2 layout");
-}
 
 namespace {
 // Struct_140d88e50_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -27,15 +20,6 @@ struct Struct_140d88e50_unk00_el {
     unsigned char _pad_18[0x8];
 };
 static_assert(sizeof(Struct_140d88e50_unk00_el) == 0x20, "Struct_140d88e50_unk00_el layout");
-}
-
-namespace {
-// Struct_140d88e50_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d88e50_unk00 {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d88e50_unk00) == 0x10, "Struct_140d88e50_unk00 layout");
 }
 
 namespace {
@@ -81,8 +65,8 @@ extern "C" long long GHash_GString_GString_Destructor(void* p);  // 140d8dff0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d88e50(GASFnCall* fnCall) {
-    Struct_140d88e50_v2* movieRoot = (Struct_140d88e50_v2*)GASEnvironment_GetMovieRoot((char*)fnCall->Env);
-    char* stateBag = (char*)&movieRoot->stateBag;
+    GFxMovieRoot* movieRoot = (GFxMovieRoot*)GASEnvironment_GetMovieRoot((char*)fnCall->Env);
+    char* stateBag = (char*)&movieRoot->unk10;
     char* movieDefinition = (char*)(*(void* (**)(void*))(*(char**)movieRoot + 8))(movieRoot);
     void* arr[2];
     Struct_140d88e50_v26* fontnames = 0;
@@ -121,7 +105,7 @@ extern "C" long long sub_140d88e50(GASFnCall* fnCall) {
         } while (index <= fontnames->sizeMask);
         nameSet = (Struct_140d88e50_v5*)&fontnames;
     }
-    while (nameSet && nameSet->hashTable && (long long)index <= ((Struct_140d88e50_unk00*)nameSet->hashTable)->sizeMask) {
+    while (nameSet && nameSet->hashTable && (long long)index <= ((long long)((GHashSetBase__TableType*)nameSet->hashTable)->SizeMask)) {
         unsigned long long stringData = ((Struct_140d88e50_unk00_el*)nameSet->hashTable)[index + 1].fontName & ~3ULL;
         GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(
             *(long long*)&fnCall->Env->StringContext_pContext->StringManager,
@@ -139,7 +123,7 @@ extern "C" long long sub_140d88e50(GASFnCall* fnCall) {
             GASStringNode_ReleaseNode((Obj*)stringNode);
         GASArrayObject_PushBack_6cd40((char*)arrayObject, tmp);
         GASValue_dtor(tmp);
-        unsigned long long sizeMask = ((Struct_140d88e50_unk00*)nameSet->hashTable)->sizeMask;
+        unsigned long long sizeMask = ((GHashSetBase__TableType*)nameSet->hashTable)->SizeMask;
         if ((long long)index <= (long long)sizeMask && ++index <= sizeMask) {
             char* unk10 = (char*)((Struct_140d88e50_unk00_el*)nameSet->hashTable)[index].nextInChain;
             do {

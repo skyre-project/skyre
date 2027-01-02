@@ -8,6 +8,7 @@
 // stepped over in 9 launches of the cellfix3 runs).
 #include "mem_context.h"
 #include "types/hkStiffSpringConstraintCinfo.h"
+#include "types/hkpStiffSpringConstraintData.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include <xmmintrin.h>
@@ -34,15 +35,6 @@ static_assert(sizeof(Struct_1410ba920_info) == 0x6C, "Struct_1410ba920_info layo
 }
 
 namespace {
-// Struct_1410ba920_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410ba920_mem {
-    unsigned char _pad_0[0x8];
-    unsigned short memSize;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410ba920_mem) == 0xA, "Struct_1410ba920_mem layout");
-}
-
-namespace {
 // Struct_1410ba920_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ba920_src {
     unsigned char _pad_0[0x30];
@@ -65,8 +57,8 @@ extern "C" void sub_1410ba920(hkStiffSpringConstraintCinfo* self, Struct_1410ba9
     if (!data) {
         hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* heap = router->heap;
-        Struct_1410ba920_mem* mem = (Struct_1410ba920_mem*)(char*)heap->blockAlloc(0x60);
-        mem->memSize = 0x60;
+        hkpStiffSpringConstraintData* mem = (hkpStiffSpringConstraintData*)(char*)heap->blockAlloc(0x60);
+        mem->memSizeAndFlags = 0x60;
         data = (Struct_1410ba920_data*)hkpStiffSpringConstraintData_ctor(mem);
     }
     __m128 pivotVec = _mm_loadu_ps((const float*)&src->pivotA);

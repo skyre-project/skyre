@@ -1,14 +1,6 @@
 #include "types/Struct_140383dd0.h"
+#include "engine_views.h"
 #include <intrin.h>
-
-namespace {
-// Struct_141496290_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141496290_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141496290_unk20) == 0x10, "Struct_141496290_unk20 layout");
-}
 
 namespace {
 // Struct_141496290_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -43,11 +35,11 @@ extern "C" Struct_140383dd0* sub_141496290(Struct_140383dd0* self /* src: GUESS 
             self->accessFlags = src->accessFlags;
             self->getFunction = src->getFunction;
             // refcount bump on the copied pointer at +0x20
-            if (src->getFunction) _InterlockedIncrement((volatile long*)((Struct_141496290_unk20*)src->getFunction)->refCount);
+            if (src->getFunction) _InterlockedIncrement((volatile long*)&((CountedObject*)src->getFunction)->refCount);
             try {
                 self->setFunction = src->setFunction;
                 // refcount bump on the copied pointer at +0x28
-                if (src->setFunction) _InterlockedIncrement((volatile long*)((Struct_141496290_unk20*)src->setFunction)->refCount);
+                if (src->setFunction) _InterlockedIncrement((volatile long*)&((CountedObject*)src->setFunction)->refCount);
                 try {
                     self->autoVarIndex = src->autoVarIndex;
                     self->unk34 = src->unk34;

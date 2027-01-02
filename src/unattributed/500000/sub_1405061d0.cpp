@@ -2,6 +2,7 @@
 // sub_1405061d0: lock-guarded walk over a1's pointer array; bumps refcounts, flags child nodes, and registers qualifying entries via sub_140509820.
 #include <intrin.h>
 #include "skd_ints.h"
+#include "types/NiNode.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -25,16 +26,6 @@ static_assert(sizeof(Struct_1405061d0_node) == 0x10, "Struct_1405061d0_node layo
 
 namespace {
 struct Struct_1405061d0_owner;
-struct Struct_1405061d0_ownerData;
-}
-
-namespace {
-// Struct_1405061d0_childBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405061d0_childBase {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405061d0_childBase) == 0x120, "Struct_1405061d0_childBase layout");
 }
 
 namespace {
@@ -52,21 +43,9 @@ namespace {
 // Struct_1405061d0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405061d0_owner {
     unsigned char _pad_0[0x8];
-    Struct_1405061d0_ownerData* ownerData;  // 08  src: GUESS (low)
+    NiNode* ownerData;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405061d0_owner) == 0x10, "Struct_1405061d0_owner layout");
-}
-
-namespace {
-// Struct_1405061d0_ownerData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405061d0_ownerData {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x4];
-    unsigned short childCount;  // 124  src: GUESS (medium)
-    unsigned char _pad_126[0x2];
-};
-static_assert(sizeof(Struct_1405061d0_ownerData) == 0x128, "Struct_1405061d0_ownerData layout");
 }
 
 namespace {
@@ -128,16 +107,16 @@ extern "C" long long sub_1405061d0(Struct_1405061d0_self* self /* src: GUESS (me
         _InterlockedIncrement((volatile long*)&entry->refCount);
         unsigned int k = 0;  // src: GUESS (low) child index
         Struct_1405061d0_owner* owner = entry->owner;  // src: GUESS (low) owner of the child list
-        if (owner->ownerData->childCount) {  // src: GUESS (confidence: low) (read off the code: member unsigned short (member `unk124` of Struct_1405061d0_ownerData))
+        if (owner->ownerData->children.size) {  // src: GUESS (confidence: low) (read off the code: member unsigned short (member `unk124` of Struct_1405061d0_ownerData))
             do {
-                Struct_1405061d0_ownerData* ownerData = owner->ownerData;  // src: GUESS (low) owner data block
+                NiNode* ownerData = owner->ownerData;  // src: GUESS (low) owner data block
                 char* flagged;  // src: GUESS (low) child result
-                if (k >= ownerData->childCount) {
+                if (k >= ownerData->children.size) {
                     flagged = 0;
                 } else {
-                    char* childSlot = ((char**)ownerData->children)[(unsigned long long)k];  // src: GUESS (low) child slot
-                    Struct_1405061d0_childBase* childBase = (Struct_1405061d0_childBase*)(*(char* (**)(char*))(*(char**)childSlot + 0x18))(childSlot);  // src: GUESS (low) child base
-                    char* obj = *(char**)(childBase->children);  // src: GUESS (low) child object
+                    char* childSlot = ((char**)ownerData->children.data)[(unsigned long long)k];  // src: GUESS (low) child slot
+                    NiNode* childBase = (NiNode*)(*(char* (**)(char*))(*(char**)childSlot + 0x18))(childSlot);  // src: GUESS (low) child base
+                    char* obj = *(char**)(childBase->children.data);  // src: GUESS (low) child object
                     flagged = (*(char* (**)(char*))(*(char**)obj + 0x58))(obj);
                 }
                 Struct_1405061d0_target* target = (Struct_1405061d0_target*)(*(char* (**)(char*))(*(char**)flagged + 0x58))(flagged);  // src: GUESS (low) node to flag
@@ -145,7 +124,7 @@ extern "C" long long sub_1405061d0(Struct_1405061d0_self* self /* src: GUESS (me
                     target->isFlagged = 1;
                 ++k;
                 owner = entry->owner;
-            } while (k < owner->ownerData->childCount);
+            } while (k < owner->ownerData->children.size);
         }
         Struct_1405061d0_mm* mm = (Struct_1405061d0_mm*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (medium) manager singleton
         unsigned int res = entry->refCount;  // src: GUESS (medium) refcount word

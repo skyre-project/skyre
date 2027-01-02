@@ -5,6 +5,8 @@
 #include <cstddef>
 #include <intrin.h>
 #include "global_names.h"
+#include "types/std__function.h"
+#include "polymorphic_object.h"
 
 namespace {
 // the list this function walks; src: SHAPE (unk<offset>)
@@ -50,15 +52,6 @@ struct Struct_1412c05e0_shared {
 static_assert(sizeof(Struct_1412c05e0_shared) == 0x10, "Struct_1412c05e0_shared layout");
 
 // std::function storage: inline buffer, impl pointer at +0x38; src: SHAPE
-struct Struct_1412c05e0_impl {
-    void** vtbl;  // [0] copy into buffer, [4] destroy(bool deallocate)
-};
-struct Struct_1412c05e0_function {
-    unsigned char storage[0x38];
-    Struct_1412c05e0_impl* impl;  // 38
-};
-static_assert(sizeof(Struct_1412c05e0_function) == 0x40, "Struct_1412c05e0_function layout");
-static_assert(offsetof(Struct_1412c05e0_function, impl) == 0x38, "impl");
 
 // std::function holding the per-query lambda (captures the shared request); src: SHAPE
 struct Struct_1412c05e0_callback {
@@ -78,7 +71,7 @@ struct Struct_1412c05e0_allocFunctor {
 static_assert(sizeof(Struct_1412c05e0_allocFunctor) == 0x10, "Struct_1412c05e0_allocFunctor layout");
 }
 
-extern "C" uint64_t* BSPlatform_BNet_ContentQuery_Make(Struct_1412c05e0_shared* out, Struct_1412c05e0_function* fn, int a3, ...);  // 1412c0f10
+extern "C" uint64_t* BSPlatform_BNet_ContentQuery_Make(Struct_1412c05e0_shared* out, std__function* fn, int a3, ...);  // 1412c0f10
 extern "C" long long BSPlatform_StartAuthoredQuery(void* entry, Struct_1412c05e0_callback* callback);  // 14132b110
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 
@@ -89,13 +82,13 @@ extern "C" void* vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
 
 extern "C" Struct_1412c05e0_shared* sub_1412c05e0(Struct_1412c05e0_self* self /* src: GUESS (high) */,
                                                   Struct_1412c05e0_shared* out /* src: GUESS (high) */,
-                                                  Struct_1412c05e0_function* callback /* src: GUESS (high) */) {
+                                                  std__function* callback /* src: GUESS (high) */) {
     // copy of the by-value callback; the builder takes it over
-    Struct_1412c05e0_function callbackCopy;
+    std__function callbackCopy;
     callbackCopy.impl = nullptr;
     if (callback->impl)
-        callbackCopy.impl = ((Struct_1412c05e0_impl * (*)(Struct_1412c05e0_impl*, Struct_1412c05e0_function*)) callback->impl->vtbl[0])(
-            callback->impl, &callbackCopy);
+        callbackCopy.impl = (void *)((PolymorphicObject * (*)(PolymorphicObject*, std__function*)) (*(void ***)((PolymorphicObject *)callback->impl))[0])(
+            (PolymorphicObject *)callback->impl, &callbackCopy);
     BSPlatform_BNet_ContentQuery_Make(out, &callbackCopy, 1, 0, str_Authored);
 
     for (unsigned int i = 0; i < self->count; ++i) {
@@ -122,9 +115,9 @@ extern "C" Struct_1412c05e0_shared* sub_1412c05e0(Struct_1412c05e0_self* self /*
     }
 
     // destroy the by-value callback parameter
-    Struct_1412c05e0_impl* impl = callback->impl;
+    PolymorphicObject* impl = (PolymorphicObject *)callback->impl;
     if (impl) {
-        ((void (*)(Struct_1412c05e0_impl*, bool))impl->vtbl[4])(impl, (void*)impl != (void*)callback);
+        ((void (*)(PolymorphicObject*, bool))(*(void ***)impl)[4])(impl, (void*)impl != (void*)callback);
         callback->impl = nullptr;
     }
     return out;

@@ -2,17 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412a8280: clone bnet CallbackImpl<1,UniquePtr<Balance>,HttpResponseInfo> from a2 into new 0x4D0 object, return via a1
 #include "types/Struct_14127e770.h"
+#include "types/bnet__CallbackBase.h"
 #include "types/Struct_1412847d0.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1412a8280_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1412a8280_v4 {
-    unsigned char _pad_0[0x18];
-    unsigned char inlineStorage[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412a8280_v4) == 0x20, "Struct_1412a8280_v4 layout");
-}
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char DAT_141ad83d0[];
 extern "C" char DAT_141ad83f0[];
@@ -40,7 +33,7 @@ extern "C" void** sub_1412a8280(void** out /* src: GUESS (medium) */, Struct_141
         void* sourceCallable = *unk08;
         if (sourceCallable && sourceCallable == (char*)&object->inlineStorage) {
             Tmp t;
-            void* ret = (*(void* (**)(void*, void*, void*, unsigned int))(*(char**)sourceCallable + 0x18))(sourceCallable, &t, ((Struct_1412a8280_v4*)newCallback)->inlineStorage, 0x60);
+            void* ret = (*(void* (**)(void*, void*, void*, unsigned int))(*(char**)sourceCallable + 0x18))(sourceCallable, &t, (unsigned char*)((bnet__CallbackBase*)newCallback)->inlineStorage, 0x60);
             bnet_std_Functional_assign_acc60((long long*)&newCallback->callable, (long long*)ret);
             if (t.fn)
                 t.fn(t.obj);

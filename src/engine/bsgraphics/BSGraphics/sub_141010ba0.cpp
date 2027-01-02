@@ -3,6 +3,7 @@
 #include "skd_ints.h"
 #include "types/_nested.h"
 #include "hash_map.h"
+#include "types/BSTScatterTableEntry_64_64.h"
 #include "global_names.h"  // global names
 
 // Opaque_141010ba0_a1: an object the code only passes on; src: SHAPE (class not known)
@@ -26,7 +27,6 @@ struct Struct_141010ba0_valueNode {
 };
 static_assert(sizeof(Struct_141010ba0_valueNode) == 0x20, "Struct_141010ba0_valueNode layout");
 }
-
 
 extern "C" void BSGraphics_CollectGPUTimerResults(void* slot);  // 141015100
 extern "C" char DAT_143334780[];

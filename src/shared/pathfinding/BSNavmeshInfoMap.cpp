@@ -58,8 +58,6 @@ static_assert(sizeof(Struct_1411ef920_seed) == 0x42, "Struct_1411ef920_seed layo
 }
 // Opaque_1411ef920_ref: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411ef920_ref;
-// Opaque_1411ef920_ref2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1411ef920_ref2;
 typedef unsigned long long u64;
 extern "C" char AppendToCircularList(u64** listHead, u64* value);  // 1411f0270
 extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);  // 140cdfc60
@@ -240,7 +238,7 @@ void BSNavmeshInfoMap::TraverseConnectedNavmeshInfos(void* seed__p, void* visito
                     } while (j < objIdx);
                 }
                 if (!matched) {
-                    Opaque_1411ef920_ref2* ref2 = nullptr;  // src: GUESS (medium) (second ref from vfn[0x78])
+                    NiRefObject* ref2 = nullptr;  // src: GUESS (medium) (second ref from vfn[0x78])
                     char navLoc[0x38];  // src: GUESS (medium) (nav location buffer)
                     BSPathingLocation_ctor_b65c0(navLoc);
                     bool ok = false;
@@ -260,7 +258,7 @@ void BSNavmeshInfoMap::TraverseConnectedNavmeshInfos(void* seed__p, void* visito
                     }
                     BSPathingLocation_dtor_b6ab0(navLoc);
                     if (ref2)
-                        releaseObj1((NiRefObject*)ref2);
+                        releaseObj1(ref2);
                 } else {
                     BSNavmeshInfo_PrintDebugText((int*)record, buf41, 0x104);
                     nameOf(obj, bufName3);

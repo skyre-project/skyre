@@ -47,18 +47,9 @@ static_assert(sizeof(Struct_1405510d0_arr) == 0x20, "Struct_1405510d0_arr layout
 struct Opaque_1405510d0_res;
 
 namespace {
-// Struct_14054b7b0_rtti_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14054b7b0_rtti::unk00; class not known)
-struct Struct_14054b7b0_rtti_unk00 {
-    unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14054b7b0_rtti_unk00) == 0xC8, "Struct_14054b7b0_rtti_unk00 layout");
-}
-
-namespace {
 // Struct_14054b7b0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054b7b0_rtti {
-    Struct_14054b7b0_rtti_unk00* typeName;  // 00  src: GUESS (medium)
+    BShkbAnimationGraph* typeName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054b7b0_rtti) == 0x8, "Struct_14054b7b0_rtti layout");
 }
@@ -548,7 +539,7 @@ void BSAnimationGraphManager::UpdateChildFlagsFromTable(uint64_t** scatterCtx /*
         if (slot->typeName) {
             Struct_14054b7b0_rtti* rtti = (Struct_14054b7b0_rtti*)BShkbAnimationGraph_GetClassID();  // src: GUESS (medium) child RTTI
             if (rtti->typeName == BShkbAnimationGraph_GraphTypeName) {
-                char* key = (char*)&slot->typeName->unkC0;  // src: GUESS (medium) scatter key
+                char* key = (char*)&slot->typeName->characterInstance;  // src: GUESS (medium) scatter key
                 Struct_14054b7b0_tblCtx* tblCtx = (Struct_14054b7b0_tblCtx*)*scatterCtx;  // src: GUESS (medium) table context
                 ScatterTable* tbl = (ScatterTable*)tblCtx->table;
                 unsigned hash = 0;  // src: GUESS (low) key hash
@@ -597,7 +588,7 @@ void BSAnimationGraphManager::CollectSynchronizedClipGenerators(char** ctxRef /*
                 typedef void* (*GetTypeFn)(char*);
                 Struct_14054b7b0_rtti* typeInfo = (Struct_14054b7b0_rtti*)((GetTypeFn)BShkbAnimationGraph_GetClassID)((char*)slot->typeName);  // src: GUESS (medium)
                 if (typeInfo->typeName == BShkbAnimationGraph_GraphTypeName) {
-                    BShkbAnimationGraph* item = (BShkbAnimationGraph*)(slot->typeName);  // src: GUESS (medium)
+                    BShkbAnimationGraph* item = slot->typeName;  // src: GUESS (medium)
                     Struct_1405510d0_ctx* ctx = (Struct_1405510d0_ctx*)*ctxRef;  // src: GUESS (low)
                     Visitor vis(((void* const*)ctx->unk00));  // src: GUESS (high)
                     sub_140bca0d0(item, &vis);

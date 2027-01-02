@@ -7,15 +7,6 @@
 #include <stdint.h>
 
 namespace {
-// Struct_140d7f5e0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d7f5e0_a2 {
-    unsigned char _pad_0[0x48];
-    unsigned char stream[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d7f5e0_a2) == 0x50, "Struct_140d7f5e0_a2 layout");
-}
-
-namespace {
 // Struct_140d7f5e0_unkF8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d7f5e0_unkF8 {
     unsigned char _pad_0[0x30];
@@ -54,7 +45,7 @@ extern "C" unsigned char sub_140d7f5e0(GFxMovieDataDef__LoadTaskData* self, GFxL
         *frameBindData = (int32_t)self->LoadingFrame;
         unk3E8 = (Struct_140d7f5e0_v8*)plp->pAltStream;
         if (!unk3E8)
-            unk3E8 = (Struct_140d7f5e0_v8*)((Struct_140d7f5e0_a2*)plp)->stream;
+            unk3E8 = (Struct_140d7f5e0_v8*)&plp->ProcessInfo;
         frameBindData[1] = ((unk3E8->dataSize - unk3E8->position) - plp->ProcessInfo.FileStartPos) + unk3E8->filePos;
     }
     unkE8 = (GFxLoadUpdateSync*)(void*)self->pFrameUpdate;

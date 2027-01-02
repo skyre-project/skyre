@@ -8,15 +8,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140b8ca60_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b8ca60_vt {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b8ca60_vt) == 0x10, "Struct_140b8ca60_vt layout");
-}
-
-namespace {
 // Struct_140b8ca60_result: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b8ca60_result {
     unsigned char _pad_0[0x1C];
@@ -38,9 +29,9 @@ extern "C" Struct_140b7d010* sub_140b8ca60(int numReserved /* src: GUESS (medium
     unsigned int requested = (numReserved * (4 * (numUserDatasForBodyA + numUserDatasForBodyB) + 0x40) + 0x3F) & 0xFFFFFFF0;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* heap = tls->heap;
-    Struct_140b8ca60_vt* vt = (Struct_140b8ca60_vt*)*(void***)heap;
+    hkMemoryAllocator_vtbl* vt = (hkMemoryAllocator_vtbl*)*(void***)heap;
     unsigned int allocationBucketSize = GetAllocationBucketSize(requested);
-    Struct_140b7d010* result = (Struct_140b7d010*)(*(char* (**)(void*, unsigned int))vt->unk08)(heap, allocationBucketSize);
+    Struct_140b7d010* result = (Struct_140b7d010*)(*(char* (**)(void*, unsigned int))&vt->blockAlloc)(heap, allocationBucketSize);
     result->unk02 = requested;
     result->unk06 = unk06;
     result->unk08 = unk08;

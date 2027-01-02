@@ -3,18 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b4f8c0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkpPrismaticConstraintData, field names from there)
-struct Struct_140b4f8c0_a1 {
-    unsigned char _pad_0[0x30];
-    unsigned char atoms_transforms_transformA[0x30];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char translationA[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char atoms_transforms_transformB[0x30];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char translationB[0x8];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b4f8c0_a1) == 0xA8, "Struct_140b4f8c0_a1 layout");
-}
+#include "types/hkpPrismaticConstraintData.h"
 
 extern "C" __m128 DAT_1419ba680;
 extern "C" __m128 DAT_1419ba7e0;
@@ -41,7 +30,7 @@ __forceinline __m128 cross3(__m128 a, __m128 b_d2, __m128 b_c9) {
 
 }  // namespace
 
-extern "C" void sub_140b4f8c0(Struct_140b4f8c0_a1* frames /* src: GUESS (medium) */, const __m128* bodyA /* src: GUESS (low) */, const __m128* bodyB /* src: GUESS (low) */, const __m128* pivot /* src: GUESS (low) */, const __m128* axis /* src: GUESS (low) */) {
+extern "C" void sub_140b4f8c0(hkpPrismaticConstraintData* frames /* src: GUESS (medium) */, const __m128* bodyA /* src: GUESS (low) */, const __m128* bodyB /* src: GUESS (low) */, const __m128* pivot /* src: GUESS (low) */, const __m128* axis /* src: GUESS (low) */) {
     __m128 v_in = *axis;
     __m128 len_sq = dot3_splat(v_in);
     __m128 zero = _mm_setzero_ps();
@@ -92,7 +81,7 @@ extern "C" void sub_140b4f8c0(Struct_140b4f8c0_a1* frames /* src: GUESS (medium)
         __m128 col1 = _mm_shuffle_ps(_mm_movehl_ps(col0, lo), r2, 0xD4);
         __m128 col2 = _mm_shuffle_ps(hi, r2, 0xE4);
 
-        __m128* dst1 = reinterpret_cast<__m128*>((char*)&frames->atoms_transforms_transformA);
+        __m128* dst1 = reinterpret_cast<__m128*>((char*)&frames->atoms.transforms.transformA);
         for (int i = 0; i < 3; ++i) {
             __m128 v = basis[i];
             __m128 x = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), col0);
@@ -112,7 +101,7 @@ extern "C" void sub_140b4f8c0(Struct_140b4f8c0_a1* frames /* src: GUESS (medium)
         __m128 col1 = _mm_shuffle_ps(_mm_movehl_ps(col0, lo), r2, 0xD4);
         __m128 col2 = _mm_shuffle_ps(hi, r2, 0xE4);
 
-        __m128* dst2 = reinterpret_cast<__m128*>((char*)&frames->atoms_transforms_transformB);
+        __m128* dst2 = reinterpret_cast<__m128*>((char*)&frames->atoms.transforms.transformB);
         for (int i = 0; i < 3; ++i) {
             __m128 v = basis[i];
             __m128 x = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), col0);
@@ -122,6 +111,6 @@ extern "C" void sub_140b4f8c0(Struct_140b4f8c0_a1* frames /* src: GUESS (medium)
         }
     }
 
-    hkVector4_setTransformedInversePos(reinterpret_cast<__m128*>((char*)&frames->translationA), bodyA, pivot);
-    hkVector4_setTransformedInversePos(reinterpret_cast<__m128*>((char*)&frames->translationB), bodyB, pivot);
+    hkVector4_setTransformedInversePos(reinterpret_cast<__m128*>((char*)&frames->atoms.transforms.transformA.translation), bodyA, pivot);
+    hkVector4_setTransformedInversePos(reinterpret_cast<__m128*>((char*)&frames->atoms.transforms.transformB.translation), bodyB, pivot);
 }

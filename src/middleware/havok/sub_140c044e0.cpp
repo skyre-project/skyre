@@ -2,6 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // TtRayCstGrpSim: TLS bump-alloc + AABB reduction over 0x30-byte blocks, per-entry sub_140c046f0 dispatch
 #include "types/hkMemoryRouter.h"
+#include "types/hkpSimpleWorldRayCaster.h"
+#include "types/bhkCollisionFilter.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -23,50 +27,6 @@ struct Struct_140c044e0_a3 {
     unsigned char _pad_18[0x18];
 };
 static_assert(sizeof(Struct_140c044e0_a3) == 0x30, "Struct_140c044e0_a3 layout");
-}
-
-namespace {
-// Struct_140c044e0_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c044e0_c2 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c044e0_c2) == 0x18, "Struct_140c044e0_c2 layout");
-}
-
-namespace {
-// Struct_140c044e0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c044e0_cur {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c044e0_cur) == 0x18, "Struct_140c044e0_cur layout");
-}
-
-namespace {
-// Struct_140c044e0_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c044e0_Value {
-    unsigned char _pad_0[0x8];
-    void* streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c044e0_Value) == 0x20, "Struct_140c044e0_Value layout");
-}
-
-namespace {
-// Struct_140c044e0_r2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c044e0_r2 {
-    unsigned char _pad_0[0x8];
-    void* streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c044e0_r2) == 0x20, "Struct_140c044e0_r2 layout");
 }
 
 namespace {
@@ -103,19 +63,17 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_1419c09c0[];
 
-struct Opaque_140c044e0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-struct Opaque_140c044e0_a5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_140c044e0(Opaque_140c044e0_a1* self, char* broadphase, Struct_140c044e0_a3* inputArray, int numRays, Opaque_140c044e0_a5* filter, char* outputs) {
-    Struct_140c044e0_Value* Value = (Struct_140c044e0_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c044e0_cur* cur = (Struct_140c044e0_cur*)Value->streamCursor;
+extern "C" void* sub_140c044e0(hkpSimpleWorldRayCaster* self, char* broadphase, Struct_140c044e0_a3* inputArray, int numRays, bhkCollisionFilter* filter, char* outputs) {
+    hkMonitorStream* Value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)Value->end;
     unsigned long long timeStamp = 0;
-    if ((char*)cur < (char*)Value->streamEnd) {
-        cur->timerName = "TtRayCstGrpSim";
+    if ((char*)cur < (char*)Value->capacityMinusPadding) {
+        cur->name = "TtRayCstGrpSim";
         unsigned long long t = __rdtsc();
         timeStamp = t & 0xFFFFFFFF00000000ULL;
         cur->timeStamp = t;
-        Value->streamCursor = &cur->nextCommand;
+        Value->end = (char *)&cur->next;
     }
     int remaining = numRays - 2;
     Struct_140c044e0_a3* unk30 = (Struct_140c044e0_a3*)((Struct_140c044e0_a3_2*)inputArray)->nextRay;
@@ -155,14 +113,14 @@ extern "C" void* sub_140c044e0(Opaque_140c044e0_a1* self, char* broadphase, Stru
         hkLifoAllocator_slowBlockFree(object, current, size);
     else
         object->stack.cur = current;
-    Struct_140c044e0_r2* r2 = (Struct_140c044e0_r2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c044e0_c2* c2 = (Struct_140c044e0_c2*)r2->streamCursor;
+    hkMonitorStream* r2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* c2 = (hkMonitorStream__TimerCommand*)r2->end;
     void* result = r2;
-    if ((char*)c2 < (char*)r2->streamEnd) {
-        c2->timerName = str_Et;
+    if ((char*)c2 < (char*)r2->capacityMinusPadding) {
+        c2->name = str_Et;
         unsigned long long t2 = __rdtsc();
         c2->timeStamp = t2;
-        r2->streamCursor = &c2->nextCommand;
+        r2->end = (char *)&c2->next;
         result = (void*)t2;
     }
     return result;

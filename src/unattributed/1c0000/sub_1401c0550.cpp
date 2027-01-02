@@ -1,6 +1,7 @@
 // name: WritePluginsFile  // src: GUESS (confidence: medium) (writes Plugins.txt with header comment)
 // sub_1401c0550 -- write the plugin list file Plugins.txt: clears the read-only attribute, rewrites it with the standard header comment
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -22,17 +23,6 @@ struct Opaque_1401c0550_reserved2;
 
 // Opaque_1401c0550_reserved3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401c0550_reserved3;
-
-namespace {
-// Struct_1401c0550_pluginList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401c0550_pluginList {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1401c0550_pluginList) == 0x18, "Struct_1401c0550_pluginList layout");
-}
 
 namespace {
 struct BSStr {
@@ -78,7 +68,7 @@ struct FixedStrBuf {
 };
 }
 
-extern "C" bool sub_1401c0550(Struct_1401c0550_pluginList* pluginList /* src: GUESS (medium) */, Opaque_1401c0550_reserved2* reserved2 /* src: GUESS (low) */, Opaque_1401c0550_reserved3* reserved3 /* src: GUESS (low) */, u64 written_slot) {
+extern "C" bool sub_1401c0550(clib::BSTArray<void>* pluginList /* src: GUESS (medium) */, Opaque_1401c0550_reserved2* reserved2 /* src: GUESS (low) */, Opaque_1401c0550_reserved3* reserved3 /* src: GUESS (low) */, u64 written_slot) {
     bool ret = true;  // src: GUESS (medium)
     FixedStrBuf pathBuf;  // src: GUESS (medium)
     pathBuf.str.data = nullptr;
@@ -174,9 +164,9 @@ extern "C" bool sub_1401c0550(Struct_1401c0550_pluginList* pluginList /* src: GU
             f[0] = (f[0] & 0xa0000000u) | (unsigned)res;
         }
 
-        uint32_t count = pluginList->count;  // src: GUESS (medium)
+        uint32_t count = pluginList->size;  // src: GUESS (medium)
         if (count != 0) {
-            char** cur = (char**)pluginList->entries;  // src: GUESS (medium)
+            char** cur = (char**)pluginList->data;  // src: GUESS (medium)
             char** end = cur + count;  // src: GUESS (medium)
             for (; cur != end; ++cur) {
                 Struct_1401c0550_item* item = (Struct_1401c0550_item*)*cur;  // src: GUESS (medium)

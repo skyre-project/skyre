@@ -90,14 +90,6 @@ struct NiAVObject;
 #include "new_object.h"
 
 namespace {
-// Struct_1402bd290_TimerUpdateMultibound: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402bd290_TimerUpdateMultibound {
-    unsigned char _pad_0[0x118];
-    char* children;  // 118  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_RefGuard_1402bf490_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_RefGuard_1402bf490_p {
     unsigned char _pad_0[0x4];
@@ -241,17 +233,6 @@ static_assert(sizeof(Struct_1402cb870_singleton) == 0x1C0, "Struct_1402cb870_sin
 }
 
 namespace {
-// Struct_1402db280_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402db280_refObj {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char handleRef[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402db280_refObj) == 0x2C, "Struct_1402db280_refObj layout");
-}
-
-namespace {
 // Struct_1402ba8b0_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402ba8b0_arr {
     unsigned char _pad_0[0x8];
@@ -264,27 +245,12 @@ static_assert(sizeof(Struct_1402ba8b0_arr) == 0x20, "Struct_1402ba8b0_arr layout
 }
 
 namespace {
-struct Struct_1402bd290_innerTable;
-}
-namespace {
 // Struct_1402bd290_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402bd290_unk118 {
     unsigned char _pad_0[0x10];
-    Struct_1402bd290_innerTable* unk10;  // 10
+    NiNode* unk10;  // 10
 };
 static_assert(sizeof(Struct_1402bd290_unk118) == 0x18, "Struct_1402bd290_unk118 layout");
-}
-
-namespace {
-// Struct_1402bd290_slotTable: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402bd290_slotTable {
-    unsigned char _pad_0[0x118];
-    char* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x4];
-    unsigned short childCount;  // 124  src: GUESS (medium)
-    unsigned char _pad_126[0x2];
-};
-static_assert(sizeof(Struct_1402bd290_slotTable) == 0x128, "Struct_1402bd290_slotTable layout");
 }
 
 namespace {
@@ -355,25 +321,6 @@ struct Struct_1402cb870_arr {
 static_assert(sizeof(Struct_1402cb870_arr) == 0x18, "Struct_1402cb870_arr layout");
 }
 
-namespace {
-// Struct_1402db380_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402db380_found {
-    unsigned char _pad_0[0x20];
-    char* handleRef;                        // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402db380_found) == 0x30, "Struct_1402db380_found layout");
-}
-
-namespace {
-// Struct_1402db430_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402db430_obj {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRef[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402db430_obj) == 0x2C, "Struct_1402db430_obj layout");
-}
 // Opaque_14017f760_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14017f760_arg;
 
@@ -399,12 +346,6 @@ struct Opaque_1402b9750_owner;
 
 // Opaque_1402b9750_v18: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402b9750_v18;
-
-// Opaque_1402bcdf0_heldRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402bcdf0_heldRef;
-
-// Opaque_1402bcdf0_targetRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402bcdf0_targetRef;
 
 // Opaque_1402c1be0_kind: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402c1be0_kind;
@@ -440,24 +381,6 @@ static_assert(sizeof(Struct_1402b9750_arr) == 0x28, "Struct_1402b9750_arr layout
 }
 
 namespace {
-// Struct_1402bd290_innerTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402bd290_innerTable {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402bd290_innerTable) == 0x120, "Struct_1402bd290_innerTable layout");
-}
-
-namespace {
-// Struct_1402c1be0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402c1be0_p {
-    unsigned char _pad_0[0x40];
-    void* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402c1be0_p) == 0x48, "Struct_1402c1be0_p layout");
-}
-
-namespace {
 // Struct_1402cbf50_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cbf50_slot {
     void* reference;  // 00  src: GUESS (medium)
@@ -483,19 +406,6 @@ struct Struct_1402c24e0_cur {
     void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c24e0_cur) == 0x10, "Struct_1402c24e0_cur layout");
-}
-
-namespace {
-// Struct_1402b9750_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402b9750_p {
-    unsigned char _pad_0[0x40];
-    void* baseObject;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0xC];
-    float positionX;                        // 54  src: GUESS (medium)
-    float positionY;                        // 58  src: GUESS (medium)
-    float positionZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402b9750_p) == 0x60, "Struct_1402b9750_p layout");
 }
 
 namespace {
@@ -2172,12 +2082,12 @@ void TESObjectCELL::UpdateLightingAndProximity(float deltaTime /* src: GUESS (me
                 unsigned* handles = (unsigned int*)sub->flickeringLightRefs.data;  // src: GUESS (medium) (handle array)
                 RefGuard ref;
                 BSPointerHandleManagerInterface_GetSmartPointer(&handles[i], &ref.p);
-                Struct_1402b9750_p* p = (Struct_1402b9750_p*)ref.p;
+                TESObjectREFR* p = (TESObjectREFR*)ref.p;
                 if (p) {
-                    Opaque_1402b9750_owner* owner = (Opaque_1402b9750_owner*)p->baseObject;  // src: GUESS (low) (owner pointer)
-                    float dx = p->positionX - playerPos[0x15];  // src: GUESS (medium) (offset delta)
-                    float dy = p->positionY - playerPos[0x16];  // src: GUESS (medium) (offset delta)
-                    float dz = p->positionZ - playerPos[0x17];  // src: GUESS (medium) (offset delta)
+                    Opaque_1402b9750_owner* owner = (Opaque_1402b9750_owner*)p->data.objectReference;  // src: GUESS (low) (owner pointer)
+                    float dx = p->data.location.x - playerPos[0x15];  // src: GUESS (medium) (offset delta)
+                    float dy = p->data.location.y - playerPos[0x16];  // src: GUESS (medium) (offset delta)
+                    float dz = p->data.location.z - playerPos[0x17];  // src: GUESS (medium) (offset delta)
                     if ((dy * dy + dx * dx + dz * dz) < radiusSq) {
                         auto fn = (char* (*)(char*))sub_1402e7560;
                         Opaque_1402b9750_v18* proximityNode = (Opaque_1402b9750_v18*)fn((char*)p);  // src: GUESS (low) (helper result)
@@ -2471,13 +2381,13 @@ bool TESObjectCELL::ReplaceNavmesh(void** formRef /* src: GUESS (low) */, void**
     BSRecursiveLock_Lock(lockWord, 0);  // BSRecursiveLock::Lock
     if ((*(clib::BSTScatterTable*)&this->navMeshes).pad00) {
         if ((TESForm_GetFile((TESForm*)*formRef, -1) && !((bool (*)(char* a))TESFile_GetMaster)((char*)TESForm_GetFile((TESForm*)*formRef, -1))) || (*(char*)&this->cellFlags & 0x10)) {
-            Opaque_1402bcdf0_heldRef* heldRef = (Opaque_1402bcdf0_heldRef*)*newRef;  // src: GUESS (medium)
+            NavMesh* heldRef = (NavMesh*)*newRef;  // src: GUESS (medium)
             if (heldRef)
-                _InterlockedIncrement((volatile long*)&((NavMesh*)heldRef)->_refCount);
+                _InterlockedIncrement((volatile long*)&heldRef->_refCount);
             NavMeshArray_AddNavMesh((void**)*(void**)&(*(clib::BSTScatterTable*)&this->navMeshes).pad00, (char**)&heldRef);
-            Opaque_1402bcdf0_targetRef* targetRef = (Opaque_1402bcdf0_targetRef*)*formRef;  // src: GUESS (medium)
+            NavMesh* targetRef = (NavMesh*)*formRef;  // src: GUESS (medium)
             if (targetRef)
-                _InterlockedIncrement((volatile long*)&((NavMesh*)targetRef)->_refCount);
+                _InterlockedIncrement((volatile long*)&targetRef->_refCount);
             sub_1404c1e80((void*)(*(clib::BSTScatterTable*)&this->navMeshes).pad00, (void**)&targetRef);
             acquired = true;
         }
@@ -2671,7 +2581,7 @@ void TESObjectCELL::AttachToPortalGraph() {
 
     slotObj = nullptr;
     if (((Struct_UI3DSceneManager_shadowSceneNode*)(*(void**)&g_pMainShadowSceneNode))->unk122 > 5)
-        slotObj = (Struct_1402bd290_slotObj*)((Struct_1402bd290_x118*)(((Struct_1402bd290_TimerUpdateMultibound*)(*(void**)&g_pMainShadowSceneNode))->children))->unk28;
+        slotObj = (Struct_1402bd290_slotObj*)((Struct_1402bd290_x118*)(((NiNode*)(*(void**)&g_pMainShadowSceneNode))->children.data))->unk28;
     owner->AddAlwaysRenderChild((NiNode*)slotObj);
 
     if (!(*(unsigned char*)&this->cellFlags & 1) && this->worldSpace &&
@@ -2682,9 +2592,9 @@ void TESObjectCELL::AttachToPortalGraph() {
             if (wp) {
                 Struct_1401d3420* ownerTable = (Struct_1401d3420*)*(char**)&wp->sourceFiles.array;  // src: GUESS (low) (table of the template)
                 if (ownerTable && ownerTable->childCount > 2) {
-                    Struct_1402bd290_innerTable* innerTable = ((Struct_1402bd290_unk118*)ownerTable->unk118)->unk10;  // src: GUESS (low) (nested slot table)
+                    NiNode* innerTable = ((Struct_1402bd290_unk118*)ownerTable->unk118)->unk10;  // src: GUESS (low) (nested slot table)
                     if (innerTable)
-                        slotEntry = (NiNode*)((char**)innerTable->children)[(size_t)slotIndex];
+                        slotEntry = (NiNode*)((char**)innerTable->children.data)[(size_t)slotIndex];
                 }
             }
             owner->AddAlwaysRenderChild(slotEntry);
@@ -2703,9 +2613,9 @@ void TESObjectCELL::AttachToPortalGraph() {
     if (*(unsigned char*)&this->cellFlags & 1) {
         slotObj = nullptr;
         if (tmpl) {
-            Struct_1402bd290_slotTable* slotTable = (Struct_1402bd290_slotTable*)*(char**)&tmpl->sourceFiles.array;  // src: GUESS (low) (slot table of the template)
-            if (slotTable && slotTable->childCount > 6)
-                slotObj = (Struct_1402bd290_slotObj*)((Struct_1402bd290_unk118_2*)slotTable->children)->unk30;
+            NiNode* slotTable = (NiNode*)*(char**)&tmpl->sourceFiles.array;  // src: GUESS (low) (slot table of the template)
+            if (slotTable && slotTable->children.size > 6)
+                slotObj = (Struct_1402bd290_slotObj*)((Struct_1402bd290_unk118_2*)slotTable->children.data)->unk30;
         }
         ((NiNode*)slotObj)->AttachChild((NiAVObject*)owner->portalSharedNode, true);  // class: RECORDED (receiver seen in the original game)
     }
@@ -3785,9 +3695,9 @@ void TESObjectCELL::UpdateReferences3DandProcess() {
         while (cur != stop) {
             {
                 SmartPtr sp(cur->val);
-                Struct_1402c1be0_p* p = (Struct_1402c1be0_p*)sp.p;  // src: GUESS (medium)
+                TESObjectREFR* p = (TESObjectREFR*)sp.p;  // src: GUESS (medium)
                 if (p) {
-                    Opaque_1402c1be0_kind* kind = (Opaque_1402c1be0_kind*)p->baseForm;  // src: GUESS (low)
+                    Opaque_1402c1be0_kind* kind = (Opaque_1402c1be0_kind*)p->data.objectReference;  // src: GUESS (low)
                     if (kind == pRoomMarker || kind == pBoundMarker || kind == pPortalMarker) {
                         TESObjectREFR_UpdateReference3D((char*)p);
                     }
@@ -5183,7 +5093,7 @@ unsigned int TESObjectCELL::AddAnimatedRef(int* key /* src: GUESS (low) */) {
     if (obj) {
         long prevRefs = _InterlockedExchangeAdd((long*)&obj->_refCount, -1);  // src: GUESS (medium) refcount before release
         if (((prevRefs - 1) & 0x3FF) == 0)
-            ((BSHandleRefObject*)&(static_cast<BSHandleRefObject&>(*(obj))))->DeleteThis();
+            (&(static_cast<BSHandleRefObject&>(*(obj))))->DeleteThis();
     }
     return tag.iOldMemContext;
 }
@@ -5319,10 +5229,10 @@ void* TESObjectCELL::FindFirstReferenceOfBaseByName(const char* name /* src: GUE
     argList[0] = argPack;
     TESObjectCELL_FindFirstReferenceOfBase((char*)SCATTER_BODY(&this->references), (char***)argList);  // TESObjectCELL_FindFirstReferenceOfBase
     BSRecursiveLock_Unlock_cbef0(this);  // BSRecursiveLock::Unlock
-    Struct_1402db280_refObj* refObj = (Struct_1402db280_refObj*)resultObj;  // src: GUESS (low)
+    TESObjectREFR* refObj = (TESObjectREFR*)resultObj;  // src: GUESS (low)
     if (refObj) {
-        NiRefObject* obj = (NiRefObject*)&refObj->handleRef;  // src: GUESS (low)
-        volatile long* refCount = (volatile long*)&refObj->refCount;  // src: GUESS (medium)
+        NiRefObject* obj = (NiRefObject*)&static_cast<BSHandleRefObject&>(*refObj);  // src: GUESS (low)
+        volatile long* refCount = (volatile long*)&refObj->_refCount;  // src: GUESS (medium)
         long oldCount = _InterlockedExchangeAdd(refCount, -1);  // src: GUESS (medium)
         if (((oldCount - 1) & 0x3FF) == 0)
             ((NiRefObject*)obj)->DeleteThis();
@@ -5336,7 +5246,7 @@ char* TESObjectCELL::GetFirstReferenceOfBase(void* form /* src: GUESS (low) */, 
     void* result = 0;  // src: GUESS (medium)
     void* argSlots[3];  // src: GUESS (low)
     void* argRef[2];  // src: GUESS (low)
-    Struct_1402db380_found* found = 0;  // src: GUESS (medium)
+    TESObjectREFR* found = 0;  // src: GUESS (medium)
     argRef[1] = (void*)(long long)-2;
     result = 0;
     if (form) {
@@ -5347,12 +5257,12 @@ char* TESObjectCELL::GetFirstReferenceOfBase(void* form /* src: GUESS (low) */, 
         argRef[0] = argSlots;
         TESObjectCELL_FindFirstReferenceOfBase((char*)SCATTER_BODY(&this->references), (char***)argRef);
         BSRecursiveLock_Unlock_cbef0(this);
-        found = (Struct_1402db380_found*)result;
+        found = (TESObjectREFR*)result;
     }
     if (found) {
-        int prevCount = _InterlockedExchangeAdd((volatile long*)&found->refCount, -1);  // src: GUESS (low)
+        int prevCount = _InterlockedExchangeAdd((volatile long*)&found->_refCount, -1);  // src: GUESS (low)
         if (((prevCount - 1) & 0x3ff) == 0)
-            ((NiRefObject*)&found->handleRef)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*found))->DeleteThis();
     }
     return (char*)found;  // src: GUESS (low)
 }
@@ -5378,11 +5288,11 @@ long long TESObjectCELL::GetLockedChildRef(char valueA /* src: GUESS (low) */, c
     sub_1402dbd40((char*)SCATTER_BODY(&this->references), &argTablePtr);
     // BSRecursiveLock::Unlock
     BSRecursiveLock_Unlock_cbef0(this);
-    Struct_1402db430_obj* obj = (Struct_1402db430_obj*)refObj;  // src: GUESS (medium) (returned refcounted object)
+    TESObjectREFR* obj = (TESObjectREFR*)refObj;  // src: GUESS (medium) (returned refcounted object)
     if (obj) {
         // Release: refcount at +0x28, object base at +0x20; free via vtable slot 1 when it hits zero.
-        NiRefObject* base = (NiRefObject*)&obj->handleRef;  // src: GUESS (medium)
-        unsigned oldRefCount = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);  // src: GUESS (medium)
+        NiRefObject* base = (NiRefObject*)&static_cast<BSHandleRefObject&>(*obj);  // src: GUESS (medium)
+        unsigned oldRefCount = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);  // src: GUESS (medium)
         if (((oldRefCount - 1) & 0x3FF) == 0)
             ((NiRefObject*)base)->DeleteThis();
     }

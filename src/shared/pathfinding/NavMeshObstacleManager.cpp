@@ -2,6 +2,7 @@
 // Layout: types/NavMeshObstacleManager.h
 #include "mem_context.h"
 #include "types/_nested.h"
+#include "types/NavMeshArray.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
@@ -45,15 +46,6 @@ struct Struct_1404d0ad0_got {
 static_assert(sizeof(Struct_1404d0ad0_got) == 0x8, "Struct_1404d0ad0_got layout");
 }
 
-namespace {
-// Struct_1404d0ad0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d0ad0_list {
-    unsigned char _pad_0[0x10];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1404d0ad0_list) == 0x18, "Struct_1404d0ad0_list layout");
-}
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* obj /* src: GUESS (low) */);  // 140ce0cb0
 extern "C" void* BSTaskletManager_QInstance(void);  // 140ec3870
@@ -320,7 +312,7 @@ BSEventNotifyControl NavMeshObstacleManager::ProcessEvent(char* evt__p /* src: G
     SKD_FN(1404d0ad0);
     LockGuard lg(UpdateLock);
     if (evt->capacity == 2) {
-        Struct_1404d0ad0_list* list = (Struct_1404d0ad0_list*)TESObjectCELL_GetNavMeshArray((char*)evt->data);  // src: GUESS (low)
+        NavMeshArray* list = (NavMeshArray*)TESObjectCELL_GetNavMeshArray((char*)evt->data);  // src: GUESS (low)
         if (list) {
             ScrapArray arr;
             BSTArrayBase_ctor((char*)&arr.size);
@@ -329,7 +321,7 @@ BSEventNotifyControl NavMeshObstacleManager::ProcessEvent(char* evt__p /* src: G
                 BSTArrayBase_InitialReserve(&arr.size, (void***)&fg.f, 0x20, 0x18);
             }
             unsigned listIdx = 0;  // src: GUESS (high)
-            if (list->count > 0) {
+            if (list->navMeshes.size > 0) {
                 unsigned* countPtr = &this->pendingEdgeUpdates.size;  // src: GUESS (medium)
                 do {
                     uint64_t key;  // src: GUESS (medium)
@@ -373,7 +365,7 @@ BSEventNotifyControl NavMeshObstacleManager::ProcessEvent(char* evt__p /* src: G
                         } while (j < cnt);
                     }
                     ++listIdx;
-                } while (listIdx < list->count);
+                } while (listIdx < list->navMeshes.size);
             }
             unsigned k = 0;  // src: GUESS (high)
             unsigned n = arr.size;

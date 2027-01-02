@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Recursive pointer-keyed 24-byte-entry array insert/refcount with temp buffer release.
 #include "types/hkMemoryAllocator.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -14,15 +15,6 @@ struct Struct_141102ea0_unk00_el {
 static_assert(sizeof(Struct_141102ea0_unk00_el) == 0x18, "Struct_141102ea0_unk00_el layout");
 }
 
-namespace {
-// Struct_141102ea0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141102ea0_a1 {
-    Struct_141102ea0_unk00_el* entries;   // 00  src: GUESS (medium)
-    int size;                          // 08  src: GUESS (medium)
-    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141102ea0_a1) == 0x10, "Struct_141102ea0_a1 layout");
-}
 struct ArrData;
 struct EntSlot {
     char* key;
@@ -39,9 +31,9 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" long long crt_getShapeChildren(char* a, void* out);  // 141103010
-extern "C" long long sub_141102ea0(Struct_141102ea0_a1* self, char* a2);
+extern "C" long long sub_141102ea0(clib::hkArray* self, char* a2);
 
-extern "C" long long sub_141102ea0(Struct_141102ea0_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */) {
+extern "C" long long sub_141102ea0(clib::hkArray* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */) {
     long long unk08 = self->size;
     int index = 0;
     long long result = 0;
@@ -54,7 +46,7 @@ extern "C" long long sub_141102ea0(Struct_141102ea0_a1* self /* src: GUESS (medi
 
     if ((int)unk08 > 0) {
         long long searchIndex = 0;
-        char* cursor = (char*)self->entries;
+        char* cursor = (char*)self->data;
         while (*(char**)cursor != object) {
             ++index;
             ++searchIndex;
@@ -62,7 +54,7 @@ extern "C" long long sub_141102ea0(Struct_141102ea0_a1* self /* src: GUESS (medi
             if (searchIndex >= unk08)
                 goto LABEL_5;
         }
-        ++self->entries[index].unk10;
+        ++((Struct_141102ea0_unk00_el *)self->data)[index].unk10;
         return index;
     }
 LABEL_5:
@@ -72,7 +64,7 @@ LABEL_5:
     ent.flag = 1;
     if ((int)unk08 == (int)capacity)
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)self, 0x18);
-    unk00 = (char*)(self->entries)[self->size].unk00;
+    unk00 = (char*)(((Struct_141102ea0_unk00_el *)self->data))[self->size].unk00;
     if (unk00)
         *(EntSlot*)unk00 = ent;
     ++self->size;

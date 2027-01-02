@@ -17,14 +17,6 @@ extern "C" unsigned DAT_1431ee968;
 extern "C" char DAT_1418df5a0[];
 extern "C" void PathingRequest_dtor(PathingRequest* a);  // 1404e3290
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-namespace {
-// Struct_1404f5b40_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404f5b40_v4 {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404f5b40_v4) == 0x18, "Struct_1404f5b40_v4 layout");
-}
 // Opaque_1404f5b40_v11: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404f5b40_v11;
 // Opaque_1404f5b40_v6: an object the code only passes on; src: SHAPE (class not known)
@@ -207,7 +199,7 @@ void PathingRequestFlyAction::Write_1404f5b40(void* object__p) {
     char* out = nullptr;
     RefGuard g;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->targetHandle, &out);
-    Struct_1404f5b40_v4* savedOut = (Struct_1404f5b40_v4*)out;
+    TESForm* savedOut = (TESForm*)out;
     g.p = (char*)savedOut;
 
     object->vtbl->writeBool(object, savedOut != nullptr);

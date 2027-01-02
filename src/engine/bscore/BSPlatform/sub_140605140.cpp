@@ -1,6 +1,7 @@
 // name: DeferredCallbackRegistry::Flush  // src: GUESS (confidence: low) (decrements a pending counter, then under a CS invokes and clears the 0x40-byte registry entries)
 // Flushes the 0x40-byte callback registry under the global CS (invokes/clears entries), then tail-calls sub_14125ad10(a4).
 #include "public_slots.h"
+#include "types/std__function.h"
 #include <windows.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -36,15 +37,6 @@ struct Struct_140605140_DAT_1431e0138 {
     int platformType;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140605140_DAT_1431e0138) == 0x14, "Struct_140605140_DAT_1431e0138 layout");
-}
-
-namespace {
-// Struct_140605140_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140605140_cur {
-    unsigned char _pad_0[0x38];
-    char* callbackImpl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140605140_cur) == 0x40, "Struct_140605140_cur layout");
 }
 
 // Opaque_140605140_unusedArg: an object the code only passes on; src: SHAPE (class not known)
@@ -120,14 +112,14 @@ L10:
         }
         ((void (*)(void*, unsigned char*))(*(StdFunctionImpl_vtbl**)handler)->DoCall)(handler, &flagByte);
         unsigned int count = g_DeferredCallbackRegistry_Flush_BSTArrayBase;  // src: GUESS (medium)
-        Struct_140605140_cur* cur = (Struct_140605140_cur*)g_DeferredCallbackRegistry_Flush_BSTArrayHeapAllocator;  // src: GUESS (medium)
+        std__function* cur = (std__function*)g_DeferredCallbackRegistry_Flush_BSTArrayHeapAllocator;  // src: GUESS (medium)
         if (count) {
             char* end = (char*)&((Struct_g_DeferredCallbackRegistry_Flush_BSTArrayHeapAllocator_el*)g_DeferredCallbackRegistry_Flush_BSTArrayHeapAllocator)[(unsigned long long)count];  // src: GUESS (medium)
             if ((char*)cur != end) {
                 do {
                     char* obj = nullptr;  // src: GUESS (low)
                     owned = nullptr;
-                    char* subObj = cur->callbackImpl;  // src: GUESS (low)
+                    char* subObj = (char *)cur->impl;  // src: GUESS (low)
                     if (subObj) {
                         obj = (char*)((void* (*)(void*, char*))((const StdFunctionImpl_vtbl*)(*(char**)subObj))->Copy)(subObj, ctx);  // class: GUESS (confidence: medium) (read, not recorded)
                         owned = obj;
@@ -143,12 +135,12 @@ L10:
                     ++cur;
                 } while ((char*)cur != end);
                 count = g_DeferredCallbackRegistry_Flush_BSTArrayBase;
-                cur = (Struct_140605140_cur*)g_DeferredCallbackRegistry_Flush_BSTArrayHeapAllocator;
+                cur = (std__function*)g_DeferredCallbackRegistry_Flush_BSTArrayHeapAllocator;
             }
         }
         if (cur) {
             if (count) {
-                char* slotPtr = (char*)&cur->callbackImpl;  // src: GUESS (low)
+                char* slotPtr = (char*)&cur->impl;  // src: GUESS (low)
                 u64 remaining = count;  // src: GUESS (low)
                 do {
                     char* item = *(char**)slotPtr;  // src: GUESS (low)

@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/MemoryManager.h"
+#include "tls_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -13,15 +14,6 @@ struct Struct_1410508e0_self_b {
     unsigned char _pad_2C[0x4];
     void* thread;  // 30  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_1410508e0_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410508e0_blk {
-    unsigned char _pad_0[0x768];
-    int memContext;  // 768  // src: LE_MAP (etMemContextS)
-};
-static_assert(sizeof(Struct_1410508e0_blk) == 0x76C, "Struct_1410508e0_blk layout");
 }
 
 namespace {
@@ -53,7 +45,7 @@ extern "C" void sub_1410508e0(Struct_1410508e0_self* memMgr /* src: GUESS (low) 
     EnterCriticalSection((LPCRITICAL_SECTION)self);
     if (self->threadCount < 0x10) {
         char** tls = (char**)__readgsqword(0x58);
-        Struct_1410508e0_blk* blk = (Struct_1410508e0_blk*)tls[g_tls_index];
+        ModuleTlsBlock* blk = (ModuleTlsBlock*)tls[g_tls_index];
         TagScope tag((int*)&blk->memContext, 0x2F);
         long long r14 = 2LL * self->threadCount;
         void* p = MemoryManager::Instance().Allocate(0x258, 0, false);

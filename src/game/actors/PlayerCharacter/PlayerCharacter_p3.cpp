@@ -2,6 +2,7 @@
 // Layout: types/PlayerCharacter.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with PlayerCharacter.cpp.
 #include "types/Actor.h"
+#include "types/ActorState.h"
 #include "types/PlayerCharacter.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -42,14 +43,6 @@ extern "C" float crt_fmodf(float x, float y);  // 1415a988e
 extern "C" MenuTopicManager* DAT_1431df408;
 extern "C" char DAT_1420b763c[];
 extern "C" PlayerCamera* DAT_1431a5478;
-namespace {
-// Struct_140756950_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140756950_self {
-    unsigned char _pad_0[0xC0];
-    unsigned char actorState[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140756950_self) == 0xC8, "Struct_140756950_self layout");
-}
 struct PlayerCharacter;
 extern "C" extern void* DAT_143254a78;
 extern "C" extern ProcessLists* DAT_14219e570;
@@ -214,7 +207,7 @@ void PlayerCharacter::ShowStealthMeter(float scale /* src: GUESS (medium) */) {
         amount = v;
         skip = !Actor_IsMoving(self);
     }
-    char* flags = (char*)((Struct_140756950_self*)self)->actorState;  // src: GUESS (medium) -- flag word block of self
+    char* flags = (char*)&static_cast<ActorState&>(*((PlayerCharacter*)self));  // src: GUESS (medium) -- flag word block of self
     bool b;  // src: GUESS (medium) -- visibility/state result passed to sub_140935340
     if (!ActorState_DoGetMoveModeBits(flags, 0x200) || ActorState_DoGetMoveModeBits(flags, 0x400) || Actor_IsOnHorse(self))
         b = false;

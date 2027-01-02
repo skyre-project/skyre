@@ -5,40 +5,18 @@
 // instance name, creates the 0x1d0-byte AS-side object through sub_140e474a0 and wires it up from the
 // placement record a2 (flags word at +0x70). Returns a1.
 #include "types/GASStringNode.h"
+#include "types/GASEnvironment.h"
+#include "engine_views.h"
+#include "types/GFxTextEditorKit.h"
+#include "types/GFxTextDocView__DocumentText.h"
+#include "types/GFxMovieRoot.h"
+#include "types/GASObject.h"
 #include "types/GFxMovieDefImpl.h"
 #include "types/GFxTextDocView.h"
 #include "types/GFxValueStorage.h"
 #include "types/Struct_140d8d660.h"
 #include "types/GFxEditTextCharacter.h"
 #include <intrin.h>
-
-namespace {
-// Struct_140d8d660_unk118_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d8d660_unk118_b {
-    unsigned char _pad_0[0x10];
-    long long pDocument;  // 10  src: GUESS (low) (field of GFxTextDocView)
-};
-}
-
-namespace {
-// Struct_140d8d660_x10: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d8d660_x10 {
-    unsigned char _pad_0[0x40];
-    unsigned char documentFlags;  // 40  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140d8d660_unk118: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_140d8d660_unk118 {
-    unsigned char _pad_0[0x10];
-    long long pDocument;  // 10  src: GUESS (low) (field of GFxTextDocView)
-    unsigned char _pad_18[0x168];
-    long long pEditorKit;  // 180  src: GUESS (low) (field of GFxTextDocView)
-    unsigned char _pad_188[0x3E];
-    unsigned char Flags;  // 1C6  src: GUESS (low) (field of GFxTextDocView)
-};
-}
 
 namespace {
 // Struct_GFxEditTextCharacter_unk110: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -87,15 +65,6 @@ static_assert(sizeof(Struct_140d8d660_a2) == 0x38, "Struct_140d8d660_a2 layout")
 }
 
 namespace {
-// Struct_140d8d660_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d8d660_v10 {
-    unsigned char _pad_0[0xF0];
-    Struct_140d8d660_unkF0* StringContext_pContext;  // F0  src: GUESS (low) (field of GASEnvironment)
-};
-static_assert(sizeof(Struct_140d8d660_v10) == 0xF8, "Struct_140d8d660_v10 layout");
-}
-
-namespace {
 // Struct_140d8d660_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8d660_v12 {
     unsigned char _pad_0[0x10];
@@ -111,42 +80,6 @@ struct Struct_140d8d660_v13 {
     int unk18;  // 18
 };
 static_assert(sizeof(Struct_140d8d660_v13) == 0x1C, "Struct_140d8d660_v13 layout");
-}
-
-namespace {
-// Struct_140d8d660_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d8d660_v20 {
-    unsigned char _pad_0[0x38];
-    long long heap;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d8d660_v20) == 0x40, "Struct_140d8d660_v20 layout");
-}
-
-namespace {
-// Struct_140d8d660_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d8d660_v23 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d8d660_v23) == 0x14, "Struct_140d8d660_v23 layout");
-}
-
-namespace {
-// Struct_140d8d660_v30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d8d660_v30 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d8d660_v30) == 0xC, "Struct_140d8d660_v30 layout");
-}
-
-namespace {
-// Struct_140d8d660_v41: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d8d660_v41 {
-    unsigned char _pad_0[0x88];
-    unsigned char editorFlags;  // 88  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d8d660_v41) == 0x89, "Struct_140d8d660_v41 layout");
 }
 
 extern "C" {
@@ -192,9 +125,9 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
     self->__vftable_GFxLogBase = vtbl_141a300d0;
     self->unk98 = vtbl_141a300e0;
     self->textDocView = 0;
-    Struct_140d8d660_v10* parentEnvironment = (Struct_140d8d660_v10*)(*(VFn0*)(*(char**)pparent + 0xE0))(pparent);
+    GASEnvironment* parentEnvironment = (GASEnvironment*)(*(VFn0*)(*(char**)pparent + 0xE0))(pparent);
     unsigned long long nameRec = object->unk68 & 0xFFFFFFFFFFFFFFFCull;
-    GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(parentEnvironment->StringContext_pContext->unk4F8, (const char*)(nameRec + 0xC),
+    GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(((Struct_140d8d660_unkF0 *)parentEnvironment->StringContext_pContext)->unk4F8, (const char*)(nameRec + 0xC),
                                                                                         *(unsigned long long*)nameRec & 0x7FFFFFFFFFFFFFFFll);
     self->variableName = stringNode;
     ++stringNode->RefCount;
@@ -237,13 +170,13 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
         ((Struct_140d8d660_a1*)self)->backgroundAlpha = 0xFF;
         ((Struct_140d8d660_a1*)self)->borderAlpha = 0xFF;
     }
-    Struct_140d8d660_v20* parentCharacter = (Struct_140d8d660_v20*)(*(VFn0*)(*(char**)pparent + 0xA8))(pparent);
+    GFxMovieRoot* parentCharacter = (GFxMovieRoot*)(*(VFn0*)(*(char**)pparent + 0xA8))(pparent);
     long long asEnvironment = GFxCharacter_GetASEnvironment((char*)self);
     long long globalContext = GFxASCharacter_GetGC((char*)self);
-    Struct_140d8d660_v23* actualPrototype = (Struct_140d8d660_v23*)GASGlobalContext_GetActualPrototype(globalContext, asEnvironment, 0xA);
+    GASObject* actualPrototype = (GASObject*)GASGlobalContext_GetActualPrototype(globalContext, asEnvironment, 0xA);
     long long savedActualPrototype = (long long)actualPrototype;
     if (actualPrototype)
-        actualPrototype->refCount = (actualPrototype->refCount + 1) & 0x8FFFFFFF;
+        actualPrototype->RefCount = (actualPrototype->RefCount + 1) & 0x8FFFFFFF;
     GFxValueStorage* unkA8 = (GFxValueStorage*)self->prototype;
     if (unkA8) {
         int valueType = unkA8->valueType;
@@ -257,17 +190,17 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
     GASAsBroadcaster_InitializeInstance_b96b0(ownerEnvironment + 0xF0, (char*)&self->unk98);
     long long environment = (*(VFn0*)(*(char**)pparent + 0xE0))(pparent);
     GASAsBroadcaster_AddListener(environment, (char*)&self->unk98, (char*)&self->unk98);
-    Struct_140d8d660_v30* pallocator = (Struct_140d8d660_v30*)sub_140d48da0((long long)parentCharacter);
+    CountedObject* pallocator = (CountedObject*)sub_140d48da0((long long)parentCharacter);
     if (pallocator)
         ++pallocator->refCount;
-    long long heap = parentCharacter->heap;
+    long long heap = (long long)parentCharacter->pHeap;
     long long docViewMem = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x1D0, 0);
     if (docViewMem) {
         long long cachedLog = GFxMovieRoot_GetCachedLog((char*)self);
         long long pfontMgr = (*(VFn0*)(*(char**)pparent + 0xC0))(pparent);
         textDocView = (GFxTextDocView*)GFxTextDocView_ctor(docViewMem, (long long)pallocator, pfontMgr, cachedLog);
     }
-    GFxTextDocView* unk118 = (GFxTextDocView*)self->textDocView;
+    GFxTextDocView* unk118 = self->textDocView;
     if (unk118)
         GRefCountNTSImpl_Release(unk118);
     self->textDocView = textDocView;
@@ -277,7 +210,7 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
     if (documentListener)
         GRefCountNTSImpl_Release((void*)documentListener);
     *(void**)&textDocView->pDocumentListener = &self->documentListener;
-    ((Struct_140d8d660_x10*)(((Struct_140d8d660_unk118_b*)self->textDocView)->pDocument))->documentFlags |= 2;
+    self->textDocView->pDocument->RTFlags |= 2;
     GFxEditTextCharacter_SetInitialFormatsAsDefault((char*)self);
     int unk4C = object->unk4C;
     if (unk4C > 0)
@@ -285,11 +218,11 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
     Scaleform_Render_Text_DocView_SetViewRect((long long)self->textDocView, (char*)((Struct_140d8d660_a2*)object)->textRect, 1);
     short definitionFlags = object->textFieldFlags;
     if ((definitionFlags & 0x100) != 0) {
-        ((Struct_140d8d660_unk118*)self->textDocView)->Flags |= 0x20;
-        ((Struct_140d8d660_unk118*)self->textDocView)->Flags |= 0x40;
+        self->textDocView->Flags |= 0x20;
+        self->textDocView->Flags |= 0x40;
         definitionFlags = object->textFieldFlags;
     }
-    GFxTextDocView* documentView = (GFxTextDocView*)self->textDocView;
+    GFxTextDocView* documentView = self->textDocView;
     if ((definitionFlags & 2) != 0)
         documentView->Flags |= 4;
     else
@@ -306,10 +239,10 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
         *(unsigned char*)((long long)self->textDocView + 0x1C6) |= 0x10;
     if ((((Struct_GFxEditTextCharacter_unk110*)self->textDefinition)->unk70 & 0x400) != 0)
         *(unsigned char*)((long long)self->textDocView + 0x1C6) |= 0x40;
-    Struct_140d8d660_v41* documentText = (Struct_140d8d660_v41*)((Struct_140d8d660_unk118*)self->textDocView)->pEditorKit;
+    GFxTextEditorKit* documentText = self->textDocView->pEditorKit;
     short unk88;
     if (documentText)
-        unk88 = documentText->editorFlags;
+        unk88 = (*(unsigned char*)&documentText->Flags);
     else
         unk88 = ((Struct_GFxEditTextCharacter_unk110*)self->textDefinition)->unk70 >> 3;
     if ((unk88 & 1) == 0 || (*(unsigned char*)&((Struct_GFxEditTextCharacter_unk110*)self->textDefinition)->unk70 & 0x20) != 0)

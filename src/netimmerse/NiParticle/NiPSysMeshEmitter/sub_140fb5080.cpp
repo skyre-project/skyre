@@ -2,20 +2,12 @@
 // sub_140fb5080: ref-counted slot swap in a per-thread table, with TLS-guarded one-time init and count bookkeeping.
 #include "ni_pointer.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/NiTObjectArray.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct NiTObjectArray;
-
-namespace {
-// Struct_140fb5080_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fb5080_newObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fb5080_newObj) == 0xC, "Struct_140fb5080_newObj layout");
-}
 
 namespace {
 // Struct_140fb5080_newObjPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -53,7 +45,7 @@ extern "C" unsigned int sub_140fb5080(NiTObjectArray* table /* src: GUESS (low) 
             ++table->_size;
         slotTable = (char**)table->_data;
     }
-    Struct_140fb5080_newObj* newObj = (Struct_140fb5080_newObj*)newObjPtr->refObject;  // src: GUESS (medium)
+    CountedObject* newObj = (CountedObject*)newObjPtr->refObject;  // src: GUESS (medium)
     Struct_140fb5080_newObjPtr* slotPtr = (Struct_140fb5080_newObjPtr*)&slotTable[slotIdx];  // src: GUESS (medium)
     NiRefObject* oldObj = (NiRefObject*)slotPtr->refObject;  // src: GUESS (medium)
     if (((char*)oldObj) != (char*)newObjPtr->refObject) {

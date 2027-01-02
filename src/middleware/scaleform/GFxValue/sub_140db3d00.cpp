@@ -32,15 +32,6 @@ struct Struct_MakeStr_root {
 }
 
 namespace {
-// Struct_140db3d00_root0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140db3d00_root0 {
-    unsigned char _pad_0[0x20];
-    unsigned char arrayName[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140db3d00_root0) == 0x28, "Struct_140db3d00_root0 layout");
-}
-
-namespace {
 // Struct_140db3d00_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db3d00_node {
     void* chars;  // 00  src: GUESS (medium)
@@ -85,7 +76,7 @@ inline void PushStr(long long arr, char* s) {
 
 // Interned string for text[0..len) (len <= 0 -> the env root's empty string node at +0x10).
 inline char* MakeStr(char* env, const char* text, int len) {
-    char* root = *(char**)&(GASGlobalContext*)((GASEnvironment*)env)->StringContext_pContext;
+    char* root = *(char**)&((GASEnvironment*)env)->StringContext_pContext;
     if (len <= 0) return ((Struct_MakeStr_root*)root)->unk10;
     return (char*)GASStringManager_CreateStringNode_0a130(((Struct_MakeStr_root*)root)->unk4F8, (char*)text, (unsigned long long)(long long)len);
 }
@@ -93,7 +84,7 @@ inline char* MakeStr(char* env, const char* text, int len) {
 
 extern "C" long long* sub_140db3d00(Struct_140d18dc0* self /* src: GUESS (medium) */, GASEnvironment* object /* src: GUESS (low) */, long long* str /* src: GUESS (low) */, const char* delim /* src: GUESS (low) */, int maxn /* src: GUESS (low) */) {
     GASGlobalContext* root0 = object->StringContext_pContext;
-    self->arrayObject = (long long)GASEnvironment_OperatorNew_2c5e0(object, (char*)(void*)root0->pGlobal, ((Struct_140db3d00_root0*)root0)->arrayName, 0, 0xffffffffu);
+    self->arrayObject = (long long)GASEnvironment_OperatorNew_2c5e0(object, (char*)(void*)root0->pGlobal, &root0->Builtins[16], 0, 0xffffffffu);
     int limit = 0;
     if (maxn >= 0) limit = maxn;
     Struct_140db3d00_node* node = (Struct_140db3d00_node*)*str;

@@ -1,6 +1,7 @@
 // hkaSkeletonUtils: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkaSkeletonUtils.h
 #include "types/hkaSkeletonUtils.h"
+#include "types/Script.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkaSkeleton.h"
 #include <xmmintrin.h>
@@ -68,8 +69,6 @@ struct Struct_140bf27d0_DAT_1420bce08 {
 };
 static_assert(sizeof(Struct_140bf27d0_DAT_1420bce08) == 0x28, "Struct_140bf27d0_DAT_1420bce08 layout");
 }
-// Opaque_140bf27d0_zeroStart: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140bf27d0_zeroStart;
 namespace {
 
 struct Lifo {
@@ -266,7 +265,7 @@ void hkaSkeletonUtils::getDescendants(hkaSkeleton* skel, int16_t startBone, void
     }
 
     int countToZero = targetSize - curSize;
-    Opaque_140bf27d0_zeroStart* zeroStart = (Opaque_140bf27d0_zeroStart*)(mem + curSize);
+    Script* zeroStart = (Script*)(mem + curSize);
     if (countToZero > 0) {
         memset(zeroStart, 0, countToZero);
         mem = visited.data;

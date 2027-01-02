@@ -11,14 +11,6 @@ struct Struct_140c89310_bodyA {
 };
 }
 
-namespace {
-// Struct_140c89310_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c89310_a1 {
-    unsigned char _pad_0[0x28];
-    unsigned char inplaceContacts[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c89310_a1) == 0x30, "Struct_140c89310_a1 layout");
-}
 struct ArrData;
 extern "C" char DAT_141a1a928[];
 extern "C" char DAT_1420bce08[];
@@ -31,7 +23,7 @@ extern "C" hkpMultiRayConvexAgent* sub_140c89310(hkpMultiRayConvexAgent* self, v
     *(int*)&self->memSizeAndFlags = 0x1FFFF;
     *(void**)self = hkpMultiRayConvexAgent_vftable;
     self->contactInfo.size = 0;
-    *(char**)&self->contactInfo = (char*)((Struct_140c89310_a1*)self)->inplaceContacts;
+    *(char**)&self->contactInfo = (char*)self->contactInfo.storage;
     self->contactInfo.capacityAndFlags = 0x80000004;
     int numRays = ((Struct_140c89310_bodyA*)(*(char**)bodyA))->numRays;
     int capacity = self->contactInfo.capacityAndFlags & 0x3FFFFFFF;
