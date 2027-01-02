@@ -31,7 +31,7 @@ extern "C" void GRefCountNTSImpl_Release(char* p);  // 140cf3270
 extern "C" void GFxDrawingContext_CurveTo(char* p, float a, float b, float c, float d);  // 140e06e80
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140d59430(GASFnCall* fnCall /* src: GUESS (medium) */) {
+extern "C" int sub_140d59430(GASFnCall* fnCall /* src: GUESS (medium) */) {
     long long result = GFx_SpriteGetTarget((char*)fnCall);
     Struct_140d59430_v3* ownSprite = (Struct_140d59430_v3*)result;
     if (result && fnCall->NArgs >= 4) {

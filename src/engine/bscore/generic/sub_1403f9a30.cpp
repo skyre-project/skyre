@@ -3,38 +3,35 @@
 #include "mem_context.h"
 #include "types/bhkSerializable.h"
 #include "types/MemoryManager.h"
-#include "types/_A0x57720bd5__bhkTiltPreventAction.h"
+#include "types/_A0x57720bd5__bhkWheelAction.h"
+#include <windows.h>
 #include <intrin.h>
-
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/_A0x57720bd5__bhkTiltPreventAction.h"
 struct MemoryManager;
+
+
+
 namespace {
-// Struct_1403f9a30_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403f9a30_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-};
-static_assert(sizeof(Struct_1403f9a30_node) == 0x10, "Struct_1403f9a30_node layout");
-}
-extern "C" void* sub_1403f9a30(_A0x57720bd5__bhkTiltPreventAction* self /* src: GUESS (medium) */, bool* wasNull /* src: GUESS (high) */) {
-    AutoMemContext tg(MC_HAVOK_RIGIDBODY);  // src: GUESS (low) (scoped TLS tag guard)
-    Struct_1403f9a30_node* node;  // src: GUESS (medium) (result node, cached or new)
-    bhkSerializable* cur = self->serializable;  // src: GUESS (medium) (cached node slot)
-    *wasNull = (cur == 0);
-    if (cur) {
-        node = (Struct_1403f9a30_node*)self->serializable;
-    } else {
-        // one-time init of the allocator before first use
-        node = (Struct_1403f9a30_node*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (low)
-        if (node) {
-            node->unk00 = 0;
-            node->unk08 = 0;
-            *(void**)&self->serializable = node;
-        } else {
-            // allocation failed: slot is written back as null (no separate path needed)
-            *(void**)&self->serializable = node;
-        }
+// the data of the wheel action, allocated by the game's memory manager
+struct WheelCinfo {
+    void* unk00;
+    void* unk08;
+    WheelCinfo() : unk00(nullptr), unk08(nullptr) {}
+    static void operator delete(void* block);
+    static __forceinline void* operator new(size_t bytes) {
+        return MemoryManager::Instance().Allocate(bytes, 0, 0);
     }
-    return node;  // src: GUESS (low)
+};
+}
+
+// body: MUDCRAB (bshavok/bhkWheelAction_3f9b00.cpp)
+extern "C" void* sub_1403f9a30(_A0x57720bd5__bhkWheelAction* self, bool* wasNull /* src: GUESS (medium) */) throw(...) {
+    AutoMemContext tagScope(MC_HAVOK_RIGIDBODY);  // src: GUESS (low)
+    const bool isNew = self->serializable == nullptr;
+    *wasNull = isNew;
+    if (isNew)
+        self->serializable = (bhkSerializable*)new WheelCinfo();
+    return self->serializable;
 }

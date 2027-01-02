@@ -3,7 +3,7 @@
 #include "types/basic_filebuf.h"
 extern "C" __declspec(dllimport) int fflush(void* stream);
 
-extern "C" long long sub_140a75450(basic_filebuf* self /* src: GUESS (medium) */) {
+extern "C" int sub_140a75450(basic_filebuf* self /* src: GUESS (medium) */) {
     // +0x80 holds the FILE* of the stream; no header member at this offset yet.
     if (!self->unk80)
         return 0;

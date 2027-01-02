@@ -4,7 +4,7 @@
 #include "types/_nested.h"
 
 extern "C" char DAT_142076650[];
-extern "C" __int64 sub_14014d510() {
+extern "C" void sub_14014d510() {
     clib::BSSimpleList<void *>* rbx = (clib::BSSimpleList<void *>*)DAT_142076650;
     __int64 result;
     do {
@@ -14,5 +14,4 @@ extern "C" __int64 sub_14014d510() {
         result = ((long long (*)(void *))(*(const TESForm_vtbl**)obj)->InitItemImpl)(obj);
         rbx = rbx->next;
     } while (rbx);
-    return result;
 }

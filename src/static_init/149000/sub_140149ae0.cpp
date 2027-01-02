@@ -13,8 +13,8 @@ struct BSStr {
 extern "C" unsigned long long sub_140149ae0(const BSStr* s) {
     unsigned short n = s->len;
     if (n == 0xFFFF) {
-        const char* d = s->data;
         unsigned long long i = (unsigned long long)-1;
+        const char* d = s->data;
         do
             ++i;
         while (*(d + i));

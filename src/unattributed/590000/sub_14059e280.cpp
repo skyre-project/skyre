@@ -5,9 +5,9 @@
 #include "types/SynchronizedMapEntry.h"
 #include "types/SynchronizedMap.h"
 #include <windows.h>
-#include "types/SynchronizedQueue.h"
 #include <intrin.h>
 #include "skd_ints.h"
+#include "types/SynchronizedQueue.h"
 
 namespace {
 // Struct_14059e280_unk08_el: the part of an object this function uses; src: SHAPE (a view, class not known)

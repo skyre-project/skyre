@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1413952c0_a1) == 0x80, "Struct_1413952c0_a1 layout")
 
 extern "C" void bnet_AsyncOperationProxy_Cancel(void* p);  // 1412ed610
 
-extern "C" int sub_1413952c0(Struct_1413952c0_a1* self /* src: GUESS (medium) */) {
+extern "C" char sub_1413952c0(Struct_1413952c0_a1* self /* src: GUESS (medium) */) {
     bnet_AsyncOperationProxy_Cancel(&self->operation);
     return _InterlockedExchange8((char volatile*)&self->isCancelled, 1);
 }

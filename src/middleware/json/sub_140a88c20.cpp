@@ -19,7 +19,7 @@ extern "C" long long Json_Reader_parse_88ca0(void* self, const char* first, cons
 
 extern "C" long long sub_140a88c20(Struct_140a88c20_a1* self /* src: GUESS (medium) */, msvc::String* object /* src: GUESS (low) */, long long root /* src: GUESS (medium) */, bool collectComments /* src: GUESS (medium) */) {
     msvc::String* unk50 = (msvc::String*)&self->document;
-    if ((char*)object != (char*)unk50) {
+    if ((char*)unk50 != (char*)object) {
         const void* unk00 = object;
         if (object->capacity >= 0x10)
             unk00 = (const void*)object->heapChars;

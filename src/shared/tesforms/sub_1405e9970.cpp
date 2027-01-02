@@ -18,7 +18,9 @@ extern "C" float DAT_1420b4af0;
 extern "C" void sub_1405e9970(Struct_1405e9970_target* target /* src: GUESS (low) */) {
     if (target) {
         unsigned value = (unsigned short)BSAudioUtil_ClampFadeTimeSeconds(fReverbTransitionTime_Audio);  // src: GUESS (low)
-        unsigned long long audioManager = BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium) (BSAudioManager::GetSingleton per known names)
-        ((void (*)(unsigned long long, char*, unsigned))sub_140cccf50)(audioManager, (char*)&target->soundDescriptor, value);
+        ((void (*)(unsigned long long, char*, unsigned))sub_140cccf50)(
+            (unsigned long long)BSAudioManager_GetSingleton_ca610(),
+            (char*)&target->soundDescriptor,
+            value);
     }
 }

@@ -46,14 +46,18 @@ extern "C" void sub_1403e16c0(Struct_1403e16c0_owner* owner /* src: GUESS (mediu
             Struct_1403e16c0_node* node = (Struct_1403e16c0_node*)cursor->item;  // src: GUESS (medium) list node
             if (node) {
                 TESCondition_InitItem(node, ctx);
-                uint32_t nodeKey = node->nodeKey;  // src: GUESS (medium) key stored at node+8
                 node->context = (char*)ctx;
                 node->owner = (char*)owner;
+                uint32_t nodeKey = node->nodeKey;  // src: GUESS (medium) key stored at node+8
                 if (nodeKey) {
                     TESFile* ctxObj = TESForm_GetFile(ctx, -1);  // src: GUESS (low)
                     TESForm_AddCompileIndex((TESForm*)&nodeKey, ctxObj);
-                    TESForm* form = TESForm_GetFormByNumericID(nodeKey);  // src: GUESS (medium) form looked up by key
-                    *(void**)&node->nodeKey = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESQuest_TypeDescriptor, 0);
+                    *(void**)&node->nodeKey = RTDynamicCast_a97da(
+                        (TESForm*)TESForm_GetFormByNumericID(nodeKey),
+                        0,
+                        TESForm_TypeDescriptor,
+                        TESQuest_TypeDescriptor,
+                        0);
                 }
             }
             cursor = cursor->next;

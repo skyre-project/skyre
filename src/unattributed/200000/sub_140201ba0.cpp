@@ -2,29 +2,33 @@
 // sub_140201ba0 -- BSTArray<NiPointer>::push-like: ask allocator functor for a slot, store pointer, addref
 #include "types/BSTempEffectSimpleDecal.h"
 #include "types/_nested.h"
+#include <windows.h>
 #include <intrin.h>
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
-extern "C" char vtbl_1417e16e8[];
+#include "global_names.h"  // global names
+
+struct IAllocatorFunctor;
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
+extern "C" char DAT_1417e16e8[];
 
 namespace {
-struct AllocFunctor {
+struct FunctorLocal {
     void* vt;
-    void* arr;
-    ~AllocFunctor() { vt = 0; }
+    void* self;
 };
 }
 
-extern "C" void sub_140201ba0(clib::BSTArray<void>* self, BSTempEffectSimpleDecal* obj /* src: GUESS (medium) */) {
-    unsigned idx;  // src: GUESS (medium) slot index returned by allocator
-    {
-        AllocFunctor f;  // src: GUESS (medium) allocator callback object, destructor clears vt
-        f.vt = vtbl_1417e16e8;
-        f.arr = self;
-        idx = BSTArrayBase_AddUninitialized(&self->size, &f, self->capacity, 8);
+extern "C" unsigned sub_140201ba0(clib::BSTArray<void>* array /* src: GUESS (medium) */, BSTempEffectSimpleDecal* obj /* src: GUESS (medium) */) noexcept {
+    unsigned result;  // src: GUESS (high)
+    FunctorLocal functor;  // src: GUESS (medium)
+    functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    functor.self = array;
+    // Reserve a slot; the allocator functor is passed by address.
+    result = BSTArrayBase_AddUninitialized(&array->size, &functor, array->capacity, 8);
+    if (result != 0xFFFFFFFFu) {
+        ((char**)(*(char**)&array->data))[result] = (char*)obj;
+        // Object stored in the array takes a reference (refCount at 0x08).
+        if (obj)
+            _InterlockedIncrement((volatile long*)&obj->_refCount);
     }
-    if (idx != 0xFFFFFFFFu) {  // allocator returns -1 on failure
-        BSTempEffectSimpleDecal** slots = (BSTempEffectSimpleDecal**)self->data;  // src: GUESS (medium) backing store of the array
-        slots[idx] = obj;
-        if (obj) _InterlockedIncrement((volatile long*)&obj->_refCount);  // addref the stored pointer
-    }
+    return result;
 }

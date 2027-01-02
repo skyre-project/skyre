@@ -5,14 +5,14 @@
 #include "global_names.h"  // global names
 
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" long long sub_140d1cc90(GASExecutionContext__WithStackHolder* self) {
+extern "C" void sub_140d1cc90(GASExecutionContext__WithStackHolder* self) {
     char* unk08 = (char*)self->withStack;
     long long result;
     if (unk08) {
         GMemoryHeap* g = GMemory_pGlobalHeap;
         g->vtbl->Free(g, *(void**)unk08);
         g = GMemory_pGlobalHeap;
-        return ((long long (*)(GMemoryHeap*, void*))g->vtbl->Free)(g, unk08);
+        ((long long (*)(GMemoryHeap*, void*))g->vtbl->Free)(g, unk08);
+        return;
     }
-    return result;
 }

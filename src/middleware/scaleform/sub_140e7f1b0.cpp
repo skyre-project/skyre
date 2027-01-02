@@ -53,7 +53,6 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" unsigned long long sub_140e7f1b0(Struct_140e7f1b0_a1* self, char* name /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */, unsigned int nominalSize /* src: GUESS (medium) */,
                                             unsigned int ascent /* src: GUESS (medium) */, unsigned int descent /* src: GUESS (medium) */, unsigned int leading /* src: GUESS (medium) */) {
     char ch = *name;
-    char* i = name;
     while (ch) {
         Struct_140e7f1b0* unk10 = (Struct_140e7f1b0*)self->fontStream;
         unsigned long long unk00 = unk10->size;
@@ -62,10 +61,10 @@ extern "C" unsigned long long sub_140e7f1b0(Struct_140e7f1b0_a1* self, char* nam
             GArrayPagedBase_allocatePage_81170(self->fontStream, unk00 >> 0xC);
             unk00 = unk10->size;
         }
-        ++i;
+        ++name;
         *(char*)((unk00 & 0xFFF) + ((unsigned long long*)unk10->pages)[pageIndex]) = ch;
         ++unk10->size;
-        ch = *i;
+        ch = *name;
     }
     Struct_140e7f1b0* nameData = (Struct_140e7f1b0*)self->fontStream;
     unsigned long long nameSize = nameData->size;

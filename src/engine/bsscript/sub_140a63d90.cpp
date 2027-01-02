@@ -9,6 +9,5 @@ extern "C" Sky* Sky_GetInstance(void*, void*);  // 1401c7d00
 extern "C" void Sky_SetWeather(Sky*, __int64, char, char);  // 140415440
 
 extern "C" void sub_140a63d90(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, s64 handle_id /* src: GUESS (low) */, TESWeather* weather_arg /* src: GUESS (low) */, char flag_a /* src: GUESS (low) */, char flag_b /* src: GUESS (low) */) {
-    Sky* handle = (Sky*)(((__int64 (*)(__int64, __int64))Sky_GetInstance)((__int64)self, handle_id));  // src: GUESS (medium)
-    Sky_SetWeather(handle, (__int64)weather_arg, flag_a, flag_b);
+    Sky_SetWeather((Sky*)(((__int64 (*)(__int64, __int64))Sky_GetInstance)((__int64)self, handle_id)), (__int64)weather_arg, flag_a, flag_b);
 }

@@ -21,7 +21,7 @@ extern "C" char* DAT_143245540;
 extern "C" void AIProcess_SetBumped(void* a, void* b);  // 1406fde10
 extern "C" __int64 Actor_UpdateMovement(char* a, float b);  // 14067bac0
 
-extern "C" __int64 sub_140789380(unsigned int index /* src: GUESS (medium) */) {
+extern "C" void sub_140789380(unsigned int index /* src: GUESS (medium) */) {
     s64 result;
     Struct_140789380_cacheEntry* cacheEntry = &((Struct_140789380_cacheEntry*)g_ProcessLists_RunActorUpdates_data)[(unsigned __int64)index];  // src: GUESS (medium)
     if (cacheEntry->actor) {
@@ -29,9 +29,9 @@ extern "C" __int64 sub_140789380(unsigned int index /* src: GUESS (medium) */) {
         if (ownerObj) {
             if (cacheEntry->needsUpdate) {
                 AIProcess_SetBumped(ownerObj, (char*)(uintptr_t)0xFFFFFFFFu);
-                return Actor_UpdateMovement((char*)cacheEntry->actor, cacheEntry->updateDelta);
+                Actor_UpdateMovement((char*)cacheEntry->actor, cacheEntry->updateDelta);
+                return;
             }
         }
     }
-    return result;
 }

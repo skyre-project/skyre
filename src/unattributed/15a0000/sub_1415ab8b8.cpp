@@ -1,14 +1,23 @@
 // name: swprintf_with_options  // src: GUESS (confidence: medium) (forwards varargs to a formatter that takes an options word from a global-state pointer)
-#include <windows.h>
+#include <stdarg.h>
+#include <stddef.h>
 #include "skd_ints.h"
+#include <windows.h>
 
-extern "C" void* crt_local_stdio_scanf_options();  // 1402d6b10
-extern "C" int crt_stdio_common_vswscanf(unsigned __int64 opts, wchar_t* buf, size_t count, const wchar_t* fmt, void* locale, va_list ap);  // 1415a9bca
+extern "C" unsigned long long* crt_local_stdio_scanf_options();  // 1402d6b10
+extern "C" int crt_stdio_common_vswscanf(unsigned long long opts, const char* buf, size_t count, const char* fmt, void* locale, va_list ap);  // 1415a9bca
+#pragma optimize("s", on)  // the original built this one for size
 
-extern "C" int sub_1415ab8b8(wchar_t* Buffer, size_t BufferCount, const wchar_t* Format, ...) {
-    va_list va;  // src: GUESS (medium)
-    va_start(va, Format);
-    // The options word is read through a pointer returned by sub_1402d6b10.
-    u64* opts_ptr = (u64*)crt_local_stdio_scanf_options();  // src: GUESS (medium)
-    return crt_stdio_common_vswscanf(*opts_ptr, Buffer, BufferCount, Format, nullptr, va);
+// The inline list version the wrappers sit on: the options word, then the CRT core.
+static inline int vsscanf_options_list(const char* text, size_t count, const char* format, void* locale, va_list list) {
+    return crt_stdio_common_vswscanf(*crt_local_stdio_scanf_options(), text, count, format, locale, list);
+}
+
+// body: MUDCRAB (unmapped/support/StdioScanNarrowTextCounted_15ad048.cpp)
+extern "C" int sub_1415ab8b8(const char* buf /* src: GUESS (high) */, size_t count /* src: GUESS (high) */, const char* fmt /* src: GUESS (high) */, ...) {
+    va_list args;
+    va_start(args, fmt);
+    const int result = vsscanf_options_list(buf, count, fmt, nullptr, args);
+    va_end(args);
+    return result;
 }

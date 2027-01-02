@@ -25,7 +25,7 @@ struct Struct_140ad1660_Value {
 };
 static_assert(sizeof(Struct_140ad1660_Value) == 0x58, "Struct_140ad1660_Value layout");
 }
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long long);
 extern "C" unsigned int DAT_14325a844;
 extern "C" long long hkMemoryAllocator_SizedHeaderFree(long long, long long);  // 140aa3a70
 

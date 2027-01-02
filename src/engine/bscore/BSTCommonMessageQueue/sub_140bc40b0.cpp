@@ -7,7 +7,7 @@
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 // Removes a run of refcounted entries starting at startIdx, then shifts the tail down.
-extern "C" void sub_140bc40b0(clib::BSTArray<void>* self, int startIdx /* src: GUESS (medium) */, unsigned int removeCount /* src: GUESS (medium) */) {
+extern "C" void sub_140bc40b0(clib::BSTArray<void>* self, unsigned int startIdx /* src: GUESS (medium) */, unsigned int removeCount /* src: GUESS (medium) */) {
     unsigned int size = self->size;  // src: GUESS (medium)
     long long* items = (long long*)self->data;  // src: GUESS (medium)
     if (removeCount == size) {

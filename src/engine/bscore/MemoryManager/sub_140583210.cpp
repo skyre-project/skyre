@@ -2,6 +2,7 @@
 // sub_140583210: cloned from sub_14011d870 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140583210 -- std::vector<8-byte element>::_Emplace_reallocate(where, val): grow x1.5 (max(size+1, cap*1.5)), memmove head/tail,
 // sized-free the old block (big-block aligned header check), return &new[where]. size()==max_size throws via sub_1405833e0.
+#include <memory>
 #include <stdlib.h>
 #include "skd_ints.h"
 
@@ -29,49 +30,47 @@ struct Vec14011d870 {
     unsigned long long* end;
 };
 
+// body: MUDCRAB (unmapped/support/Obj5847f0.cpp)
 extern "C" long long sub_140583210(long long* v /* src: GUESS (medium) */, Opaque_140583210_where* where /* src: GUESS (medium) */, u64* val /* src: GUESS (medium) */) {
-    long long first = *v;  // src: GUESS (medium)
-    long long where_idx = ((long long)where - first) >> 3;  // src: GUESS (medium)
-    long long size = (v[1] - first) >> 3;  // src: GUESS (medium)
-    if (size == 0x1fffffffffffffffLL) {
+    void**& myFirst = *(void***)&v[0];
+    void**& myLast = *(void***)&v[1];
+    void**& myEnd = *(void***)&v[2];
+    void** const at = (void**)where;
+    const size_t maxSize = static_cast<size_t>(-1) / sizeof(void*);
+    const size_t whereOff = static_cast<size_t>(at - myFirst);
+    const size_t oldSize = static_cast<size_t>(myLast - myFirst);
+    if (oldSize == maxSize)
         crt_Xlength_error_833e0();
-    }
-    unsigned long long cap = (v[2] - first) >> 3;  // src: GUESS (medium)
-    u64 need = size + 1;  // src: GUESS (medium)
-    unsigned long long newcap;  // src: GUESS (medium)
-    if (cap > 0x1fffffffffffffffULL - (cap >> 1)) {
-        newcap = need;
+    const size_t newSize = oldSize + 1;
+    const size_t oldCapacity = static_cast<size_t>(myEnd - myFirst);
+    size_t newCapacity;
+    if (oldCapacity > maxSize - oldCapacity / 2) {
+        newCapacity = newSize;
     } else {
-        newcap = (cap >> 1) + cap;
-        if (newcap < need) newcap = need;
+        newCapacity = oldCapacity + oldCapacity / 2;
+        if (newCapacity < newSize)
+            newCapacity = newSize;
     }
-    s64 bytes = newcap * 8;  // src: GUESS (medium)
-    if (0x1fffffffffffffffULL < newcap) bytes = -1;
-    void* dst = MemoryManager_AllocAligned_0ec50(bytes);  // src: GUESS (medium)
-    ((unsigned long long*)dst)[where_idx] = *val;
-    void* src = (void*)*v;  // src: GUESS (medium)
-    void* tailDst;  // src: GUESS (medium)
-    void* tailSrc = where;  // src: GUESS (medium)
-    unsigned long long tailBytes;  // src: GUESS (medium)
-    if (where == (void*)v[1]) {
-        tailBytes = v[1] - (long long)src;
-        tailDst = dst;
-        tailSrc = src;
+    size_t bytes = newCapacity * sizeof(void*);
+    if (newCapacity > maxSize)
+        bytes = static_cast<size_t>(-1);  // the allocator then fails the request
+    void** const newVec = static_cast<void**>(MemoryManager_AllocAligned_0ec50(bytes));
+    newVec[whereOff] = *(void**)val;
+    if (at == myLast) {
+        std::uninitialized_copy(myFirst, myLast, newVec);
     } else {
-        crt_memmove(dst, src, (long long)where - (long long)src);
-        tailBytes = v[1] - (long long)where;
-        tailDst = &((unsigned long long*)dst)[where_idx + 1];
+        std::uninitialized_copy(myFirst, at, newVec);
+        std::uninitialized_copy(at, myLast, newVec + whereOff + 1);
     }
-    crt_memmove(tailDst, tailSrc, tailBytes);
-    long long old = *v;  // src: GUESS (medium)
-    if (old != 0) {
-        unsigned long long freeBytes = (v[2] - old) & 0xfffffffffffffff8ULL;  // src: GUESS (medium)
-        void* base = (void*)old;  // src: GUESS (medium)
-        if (freeBytes >= 0x1000) AdjustAligned(base, freeBytes);
-        operator_delete_sized(base, freeBytes);
+    if (myFirst) {
+        void* block = myFirst;
+        unsigned long long blockBytes = static_cast<size_t>(myEnd - myFirst) * sizeof(void*);
+        if (blockBytes >= 0x1000)
+            AdjustAligned(block, blockBytes);
+        operator_delete_sized(block, blockBytes);
     }
-    *v = (long long)dst;
-    v[1] = (long long)dst + need * 8;
-    v[2] = newcap * 8 + (long long)dst;
-    return *v + where_idx * 8;
+    myFirst = newVec;
+    myLast = newVec + newSize;
+    myEnd = newVec + newCapacity;
+    return (long long)(myFirst + whereOff);
 }

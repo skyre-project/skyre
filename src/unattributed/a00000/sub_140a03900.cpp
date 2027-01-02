@@ -20,8 +20,13 @@ extern "C" void sub_140a03900(BSScript__Internal__VirtualMachine* ctx /* src: GU
     // cell flag bit 0 (interior) gates the door unlock
     if (cell && (((char*)cell)[0x40] & 1) != 0) {
         Opaque_1402c2e60_extraData* refNodeA = (Opaque_1402c2e60_extraData*)self->GetLocationOnActor();  // src: GUESS (low)
-        Opaque_1402c2e60_extraData* refNodeB = (Opaque_1402c2e60_extraData*)self->GetLocationOnActor();  // src: GUESS (low)
-        cell->EnumReferencesCloseToPoint(refNodeB, kFloat_Max, refNodeA, kFloat_Max, (void*)AIProcessUtils_UnLockDoorsatLocation, self);  // src: GUESS (low)
+        cell->EnumReferencesCloseToPoint(
+            (Opaque_1402c2e60_extraData*)self->GetLocationOnActor(),
+            kFloat_Max,
+            refNodeA,
+            kFloat_Max,
+            (void*)AIProcessUtils_UnLockDoorsatLocation,
+            self);  // src: GUESS (low)
     } else {
         SkyrimScript_LogFormError((const TESForm*)self,
                                   "has no parentcell or parentcell is not an interior so can not unlock any doors",

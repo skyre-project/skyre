@@ -8,7 +8,7 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" long long GFx_SpriteGetTarget(GASFnCall* self);  // 140d606c0
 extern "C" unsigned GFxCharacter_GetVersion(void* p);  // 140d35710
 
-extern "C" char sub_140d581c0(GASFnCall* fnCall) {
+extern "C" void sub_140d581c0(GASFnCall* fnCall) {
     char* result = (char*)GFx_SpriteGetTarget(fnCall);
     if (result) {
         unsigned version = GFxCharacter_GetVersion(result);
@@ -19,5 +19,4 @@ extern "C" char sub_140d581c0(GASFnCall* fnCall) {
         resultValue->T = 4;
         result = (char*)(version);
     }
-    return (char)result;
 }

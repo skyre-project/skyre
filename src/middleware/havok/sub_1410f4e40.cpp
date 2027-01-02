@@ -15,9 +15,6 @@ extern "C" long long ClassifyVertexListAgainstPlane(void* self, void* plane, flo
 struct Opaque_1410f4e40_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_1410f4e40(Struct_1410f4e40_a1* self, Opaque_1410f4e40_a2* plane /* src: GUESS (medium) */, float thickness /* src: GUESS (medium) */, long long bounds /* src: GUESS (medium) */) {
-    union {
-        char scratchSlot;
-        char v5_room[0x10];
-    };  // stackobj: retail rsp0+0x8 next 0x20 room 0x20; sub_1410f7640 touches 0x8 through it
+    unsigned long long scratchSlot;  // filled by the callee
     return ClassifyVertexListAgainstPlane(self->vertexList, plane, thickness, &scratchSlot, bounds);
 }

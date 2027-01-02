@@ -1,35 +1,49 @@
 // name: BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>,2>::DoGetBusyHandleCount  // src: LE_MAP (by vtable slot, confidence: high: slot 0x11 of BSQueuedResourceCollectionBase; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
-#include "skd_ints.h"
 #include "types/BSQueuedResourceCollection.h"
+#include <stdint.h>
+#include "skd_ints.h"
 
 namespace {
-// Struct_140434be0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140434be0_entry {
-    unsigned char _pad_0[0xC];
-    unsigned int flags;  // 0C  src: GUESS (medium)
+// an entry: bits 28 to 30 of the flags are its state
+struct Entry_140434be0 {
+    unsigned char unk00[0xC];  // 00
+    // volatile: the loading threads change the state while others read it
+    volatile uint32_t flags;  // 0C
+
+    // Tells whether the entry is in state 1 or 2.
+    bool IsInProgress() const {
+        const uint32_t state = flags & 0x70000000u;
+        return state == 0x10000000u || state == 0x20000000u;
+    }
 };
-static_assert(sizeof(Struct_140434be0_entry) == 0x10, "Struct_140434be0_entry layout");
+
+// a handle: pointer to the entry, then 8 more bytes
+struct Handle_140434be0 {
+    Entry_140434be0* entry;  // 00
+    uint64_t unk08;          // 08
+};
+static_assert(sizeof(Handle_140434be0) == 0x10, "Handle_140434be0 layout");
+
+// the handle at index i; the array keeps its items in place when the capacity word is negative
+const Handle_140434be0* HandleAt_140434be0(const BSQueuedResourceCollection* self, uint32_t i) {
+    const Handle_140434be0* items = self->entryCapacity < 0
+                                        ? (const Handle_140434be0*)&self->entryData
+                                        : *(const Handle_140434be0* const*)&self->entryData;
+    return items + i;
+}
 }
 
-extern "C" unsigned sub_140434be0(BSQueuedResourceCollection* self /* src: GUESS (medium) */) {
-    unsigned listSize = self->entryCount;  // src: GUESS (medium)
-    unsigned matchCount = 0;  // src: GUESS (medium)
-    if (listSize) {
-        u64 byteOffset = 0;  // src: GUESS (medium)
-        u64 remaining = listSize;  // src: GUESS (high)
-        do {
-            char* arrayBase = (char*)&self->entryData;  // src: GUESS (low)
-            if (self->entryCapacity >= 0)
-                arrayBase = (char*)self->entryData;
-            Struct_140434be0_entry* entry = (Struct_140434be0_entry*)*(char**)(arrayBase + byteOffset);  // src: GUESS (medium)
-            unsigned isMatch = 0;  // src: GUESS (low)
-            // Flag bits 28-30 of entry+0xC must be 1 or 2 for a match.
-            if (entry)
-                isMatch = (((entry->flags & 0x70000000u) + 0xf0000000u) & 0xefffffffu) == 0;
-            matchCount += isMatch;
-            byteOffset += 0x10;
-            --remaining;
-        } while (remaining);
+// body: MUDCRAB (bssystem/BSQueuedResourceCollection_152ad0.cpp)
+extern "C" int sub_140434be0(BSQueuedResourceCollection* self) {
+    int inProgress = 0;  // src: GUESS (medium)
+    const uint32_t handleCount = self->entryCount;  // src: GUESS (medium)
+    for (uint32_t i = 0; i < handleCount; ++i) {  // src: GUESS (high)
+        bool counted = false;
+        const Entry_140434be0* entry = HandleAt_140434be0(self, i)->entry;
+        if (entry) {
+            counted = entry->IsInProgress();
+        }
+        inProgress += counted;
     }
-    return matchCount;  // src: GUESS (low)
+    return inProgress;
 }

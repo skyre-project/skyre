@@ -1,36 +1,36 @@
 // name: BSTArray_NiPointer_PushBack  // src: GUESS (confidence: medium) (reserves slot via ReserveSlot, stores obj at index, interlocked increments refcount at +8)
 // sub_140789c50 -- BSTArray<NiPointer<T>>::push_back(obj): reserve a slot via the shared grow routine
 // (allocator functor on the stack), store the pointer and bump its refcount (+8).
+#include "types/BSTempEffectSimpleDecal.h"
 #include "types/_nested.h"
-#include "types/BSTempEffect.h"
+#include <windows.h>
 #include <intrin.h>
+#include "global_names.h"  // global names
+#include "types/BSTempEffect.h"
+
+struct IAllocatorFunctor;
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
+extern "C" char DAT_1417e16e8[];
 
 namespace {
-// Struct_140789c50_arr: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140789c50_arr {
-    unsigned char _pad_0[0x8];
-    long long capacity;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140789c50_arr) == 0x10, "Struct_140789c50_arr layout");
-}
-
-extern "C" char vtbl_1417e16e8[];
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
-namespace {
-struct AF {
+struct FunctorLocal {
     void* vt;
-    void* arr;
+    void* self;
 };
 }
-extern "C" void sub_140789c50(clib::BSTArray<void>* arr /* src: GUESS (medium) */, BSTempEffect* obj /* src: GUESS (medium) */) throw(...) {
-    AF f;  // src: GUESS (medium)
-    f.vt = vtbl_1417e16e8;
-    f.arr = arr;
-    unsigned idx;  // src: GUESS (medium)
-    idx = BSTArrayBase_AddUninitialized(&arr->size, &f, (int)((Struct_140789c50_arr*)arr)->capacity, 8);
-    if (idx != 0xffffffff) {
-        ((long long*)arr->data)[(unsigned long long)idx] = (long long)obj;
-        // NiPointer semantics: the array holds a reference, so bump the refcount
-        if (obj != nullptr) _InterlockedIncrement((volatile long*)&obj->_refCount);
+
+extern "C" unsigned sub_140789c50(clib::BSTArray<void>* array /* src: GUESS (medium) */, BSTempEffectSimpleDecal* obj /* src: GUESS (medium) */) noexcept {
+    unsigned result;  // src: GUESS (high)
+    FunctorLocal functor;  // src: GUESS (medium)
+    functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    functor.self = array;
+    // Reserve a slot; the allocator functor is passed by address.
+    result = BSTArrayBase_AddUninitialized(&array->size, &functor, array->capacity, 8);
+    if (result != 0xFFFFFFFFu) {
+        ((char**)(*(char**)&array->data))[result] = (char*)obj;
+        // Object stored in the array takes a reference (refCount at 0x08).
+        if (obj)
+            _InterlockedIncrement((volatile long*)&obj->_refCount);
     }
+    return result;
 }

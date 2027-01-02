@@ -13,6 +13,7 @@ struct ObjectEntry {
     void* object;                       // 18
 };
 }  // namespace
+
 extern "C" void RefCountImpl_Release(void* object);  // 140cf3250: Release
 
 extern "C" void sub_140de7330(void** table) {

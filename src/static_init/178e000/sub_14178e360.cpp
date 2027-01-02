@@ -2,9 +2,9 @@
 // Release the refcounted global DAT_143203540; if last ref, call vtable slot 1 on it.
 #include "types/NiRefObject.h"
 #include <windows.h>
-#include "engine_views.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "engine_views.h"
 
 extern "C" void* DAT_143203540;
 

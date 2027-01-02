@@ -3,4 +3,8 @@
 
 extern "C" void EmptyFunction_449f0(void* key, void* value) throw(...);  // 140c449f0
 
-extern "C" void sub_140c43610(hash_map::ScrapTable<uint64_t, uint64_t>* map) noexcept { map->Clear<EmptyFunction_449f0>(true); }
+typedef hash_map::ScrapTable<uint64_t, uint64_t> Map;
+
+extern "C" void sub_140c43610(Map* map) noexcept {
+    map->Clear<EmptyFunction_449f0>(true);
+}

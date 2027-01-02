@@ -2,13 +2,18 @@
 #include "hash_map.h"
 
 extern "C" void EmptyFunction_da3a0(void* key, void* value) throw(...);  // 140bda3a0
-extern "C" void TwoScrapArrays0x40_dtor(void* arrays);  // 140bd91d0
+extern "C" void TwoScrapArrays0x40_dtor(void* value);  // 140bd91d0
 
 namespace {
-struct TwoArrays {
-    char bytes[0x40];  // 00
-    __forceinline ~TwoArrays() { TwoScrapArrays0x40_dtor(this); }
+// The value of the map. src: SHAPE (class not known)
+struct Value {
+    uint64_t unk00[8];
+    __forceinline ~Value() { TwoScrapArrays0x40_dtor(this); }
 };
-}
+}  // namespace
 
-extern "C" void sub_140bd8150(hash_map::ScrapTable<hash_map::StringKey, TwoArrays>* map) noexcept { map->Clear<EmptyFunction_da3a0>(true); }
+typedef hash_map::ScrapTable<hash_map::StringKey, Value> Map;
+
+extern "C" void sub_140bd8150(Map* map) noexcept {
+    map->Clear<EmptyFunction_da3a0>(true);
+}

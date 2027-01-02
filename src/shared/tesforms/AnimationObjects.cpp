@@ -581,8 +581,12 @@ void AnimationObjects::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
         doSecondDispatch = 0;
         formIdKey = 0;
         stream->ReadTag3(&formIdKey);
-        TESForm* form = TESForm_GetFormByNumericID(formIdKey);  // src: GUESS (low)
-        TESObjectREFR* refr = (TESObjectREFR*)RTDynamicCast_a97da(form, 0, (void*)TESForm_TypeDescriptor, (void*)TESObjectREFR_TypeDescriptor, 0);  // src: GUESS (low)
+        TESObjectREFR* refr = (TESObjectREFR*)RTDynamicCast_a97da(
+            (TESForm*)TESForm_GetFormByNumericID(formIdKey),
+            0,
+            (void*)TESForm_TypeDescriptor,
+            (void*)TESObjectREFR_TypeDescriptor,
+            0);  // src: GUESS (low)
         int refKey;  // src: GUESS (low)
         if (!refr || (refr->_refCount & 0x3ff) != 0) {
             CreateRefHandle(&refHandle, refr);  // src: GUESS (low)
@@ -593,8 +597,12 @@ void AnimationObjects::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
         }
         formIdKey = 0;
         stream->ReadTag3(&formIdKey);
-        TESForm* ctxForm = TESForm_GetFormByNumericID(formIdKey);  // src: GUESS (low)
-        TESObjectANIO* anioObj = (TESObjectANIO*)RTDynamicCast_a97da(ctxForm, 0, (void*)TESForm_TypeDescriptor, (void*)TESObjectANIO_TypeDescriptor, 0);  // src: GUESS (medium)
+        TESObjectANIO* anioObj = (TESObjectANIO*)RTDynamicCast_a97da(
+            (TESForm*)TESForm_GetFormByNumericID(formIdKey),
+            0,
+            (void*)TESForm_TypeDescriptor,
+            (void*)TESObjectANIO_TypeDescriptor,
+            0);  // src: GUESS (medium)
         stream->LoadDataEndian(&doSecondDispatch, 1u);
         if (anioObj) {
             dispatchKey1 = refKey;

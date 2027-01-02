@@ -1,9 +1,9 @@
 // name: StaticInit_ReleaseGlobalRef  // src: GUESS (confidence: low) (decrements refcount at p+8 via InterlockedExchangeAdd, destroys object via vtable[1] on last ref)
 #include "types/NiRefObject.h"
 #include <windows.h>
-#include "engine_views.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "engine_views.h"
 
 extern "C" void* DAT_143211b58;
 

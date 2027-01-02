@@ -1,9 +1,9 @@
 // name: ReleaseGlobalRefCounted  // src: GUESS (confidence: low) (decrements refcount at offset 8 of a global object, calls vtable slot 1 delete when it hits zero)
 #include "types/NiRefObject.h"
 #include <windows.h>
-#include "engine_views.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "engine_views.h"
 
 extern "C" void* DAT_143230758;
 

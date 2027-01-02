@@ -1,29 +1,37 @@
 // name: CombatMagicCasterParalyze::CombatMagicCasterParalyze  // src: GUESS (confidence: high) (Sets vtable pointers in base-chain order, addrefs the stored ref, returns this; the comment names th)
 #include "types/CombatInventoryItemMagic.h"
 #include "types/CombatMagicCaster.h"
-#include "types/CombatMagicCaster.h"
 #include <intrin.h>
+// sub_14084caf0: ctor for CombatMagicCasterTargetEffect (NiRefObject base, refcounted target at +0x10, cached vfunc+0xB0 result at +0x18)
+#include <windows.h>
 #include "global_names.h"  // global names
-// CombatMagicCasterParalyze ctor(this, refobj): builds NiRefObject/CombatMagicCaster base chain, stores ref + vfunc result.
+
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_141953718[];
 extern "C" char DAT_14194c200[];
 extern "C" volatile long DAT_14331c620;
 
-extern "C" long long sub_14084caf0(CombatMagicCaster* ctorThis /* src: GUESS (medium) ctor this */, CombatInventoryItemMagic* refObj /* src: GUESS (medium) refobj from ctor comment */) {
-    CombatMagicCaster* self = ctorThis;  // src: GUESS (medium) object under construction
-    (*(void**)self) = NiRefObject_vftable;
+
+
+// body: MUDCRAB (leaves/RefCasterCtor.cpp)
+extern "C" CombatMagicCaster* sub_14084caf0(CombatMagicCaster* self /* src: GUESS (high) */, volatile long* target /* src: GUESS (medium) */) throw(...) {
+    // The vtable is set to the base class first, then overwritten with the derived one.
+    *(void**)self = NiRefObject_vftable;
     self->_refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    (*(void**)self) = CombatMagicCaster_vftable;
-    self->inventoryItem = refObj;
-    if (refObj) {
-        // addref the stored ref object
-        _InterlockedIncrement((volatile long*)&refObj->_refCount);
-        refObj = self->inventoryItem;
+    *(void**)self = CombatMagicCaster_vftable;
+    *(volatile long**)&self->inventoryItem = target;
+    if (target)
+        _InterlockedIncrement(target + 2);
+    try {
+        // Cache the target's vfunc+0xB0 result at +0x18.
+        self->magicItem = self->inventoryItem->GetMagic();
+    } catch (...) {
+        // the caster did not keep the reference: drop it again, then pass the exception on
+        if (self->inventoryItem)
+            _InterlockedDecrement((volatile long*)self->inventoryItem + 2);
+        throw;
     }
-    self->magicItem =
-        refObj->GetMagic();
-    (*(void**)self) = CombatMagicCasterParalyze_vftable;
-    return (long long)ctorThis;
+    *(void**)self = CombatMagicCasterParalyze_vftable;
+    return self;  // src: GUESS (low)
 }

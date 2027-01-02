@@ -11,8 +11,7 @@ extern "C" void* sub_140990200(void* object /* src: GUESS (low) */, unsigned int
     void* saveEntry = 0;
     if (listIndex < *(unsigned int*)(BGSSaveLoadManager_GetSaveFileList((*(char**)pSaveLoadManager)) + 0x10)) {
         unsigned int saveCount = *(unsigned int*)(BGSSaveLoadManager_GetSaveFileList((*(char**)pSaveLoadManager)) + 0x10);
-        char* arr = *(char**)BGSSaveLoadManager_GetSaveFileList((*(char**)pSaveLoadManager));
-        saveEntry = ((void**)arr)[saveCount - listIndex - 1];
+        saveEntry = ((void**)((char*)(*(char**)BGSSaveLoadManager_GetSaveFileList((*(char**)pSaveLoadManager)))))[saveCount - listIndex - 1];
     }
     return UISaveLoadManager_LoadEntry(object, saveEntry);
 }

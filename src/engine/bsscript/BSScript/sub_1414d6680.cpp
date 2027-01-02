@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1414d6680_holder) == 0x10, "Struct_1414d6680_holder 
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" long long sub_1414d6680(Struct_1414d6680_holder* holder /* src: GUESS (medium) */, volatile long** dest /* src: GUESS (medium) */) {
+extern "C" void sub_1414d6680(Struct_1414d6680_holder* holder /* src: GUESS (medium) */, volatile long** dest /* src: GUESS (medium) */) {
     long long newPtr = holder->typeInfo;  // src: GUESS (medium) pointer value held by holder
     volatile long* oldPtr = *dest;  // src: GUESS (medium) previous pointer held by dest
     if ((volatile long*)newPtr != oldPtr) {
@@ -27,9 +27,9 @@ extern "C" long long sub_1414d6680(Struct_1414d6680_holder* holder /* src: GUESS
             if ((int)newPtr == 1) {
                 // last reference released: destroy, then free with size 0x38
                 BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)oldPtr);
-                return ((long long (*)(void*, unsigned))operator_delete_sized)((void*)oldPtr, 0x38);
+                ((long long (*)(void*, unsigned))operator_delete_sized)((void*)oldPtr, 0x38);
+                return;
             }
         }
     }
-    return newPtr;  // src: GUESS (low)
 }

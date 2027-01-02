@@ -710,8 +710,9 @@ void ExtraDataList::FinishLoadGame(char* apLoadGameBuffer /* name src: FO4_PDB *
             if (target == 0) return;
             char* actor = (target->formType == FormType::kActorCharacter) ? ((char*)target) : 0;  // src: GUESS (medium)
             if (actor != 0) {
-                bool setFlag = (listener->interaction != 0 && ExtraSayToTopicInfo_GetTopic((char*)listener) != 0);  // src: GUESS (low)
-                Actor_SayToCallBack((void*)(uintptr_t)target->formID, setFlag);
+                Actor_SayToCallBack(
+                    (void*)(uintptr_t)target->formID,
+                    (bool)((listener->interaction != 0 && ExtraSayToTopicInfo_GetTopic((char*)listener) != 0)));
             }
         }
     }

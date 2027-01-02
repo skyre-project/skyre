@@ -1,10 +1,10 @@
 // name: InsertRefCountedIntoArray  // src: GUESS (confidence: low) (Reserves a slot via ReserveSlot, stores obj at index, interlocked-increments obj+8 refcount)
 #include "types/BSTempEffectSimpleDecal.h"
 #include "types/_nested.h"
-#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "engine_views.h"
 
 struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20

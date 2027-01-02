@@ -12,7 +12,7 @@ struct Struct_14133dc80_self {
 };
 static_assert(sizeof(Struct_14133dc80_self) == 0x20, "Struct_14133dc80_self layout");
 }
-extern "C" unsigned int sub_1412e28b0();
+extern "C" unsigned long long sub_1412e28b0();
 extern "C" char DAT_141adfc00[];
 
 extern "C" void* sub_14133dc80(Struct_14133dc80_self* self) {

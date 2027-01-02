@@ -1,7 +1,7 @@
 // name: BSRecursiveLock::Unlock  // src: GUESS (confidence: medium) (owner tid at +0 and recursion count at +4; decrements or clears on release, mfence, returns caller t)
 // Recursive spin-lock release: owner tid at +0, recursion count at +4.
-#include "types/_nested.h"
 #include <intrin.h>
+#include "types/_nested.h"
 #include <windows.h>
 // sub_140517560 -- release a recursive owner/count lock: if the calling thread owns it, drop one level (clear the owner at depth 1).
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);

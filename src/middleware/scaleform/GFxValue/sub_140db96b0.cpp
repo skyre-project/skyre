@@ -33,8 +33,12 @@ extern "C" char sub_140db96b0(GASAsBroadcaster* stringContext, GASStringContext*
     char* context = (char*)pobj->pContext;
     unsigned char buffer[32];
     char propertyFlags = 1;
-    unsigned char* arrayValue = GASValue_ctor_0bb00(buffer, (char*)arrayObject);
-    (*(void (**)(char*, char*, char*, unsigned char*, char*))(context + 0x50))((char*)pobj, (char*)stringContext, (char*)&globalContext->listenersName, arrayValue, &propertyFlags);
+    (*(void (**)(char*, char*, char*, unsigned char*, char*))(context + 0x50))(
+        (char*)pobj,
+        (char*)stringContext,
+        (char*)&globalContext->listenersName,
+        (unsigned char*)GASValue_ctor_0bb00(buffer, (char*)arrayObject),
+        &propertyFlags);
     GASValue_dtor((char*)buffer);
     if (arrayObject) {
         int unk10 = arrayObject->refCount;
