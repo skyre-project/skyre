@@ -9,9 +9,9 @@ struct Struct_14011cbc0_p {
 };
 static_assert(sizeof(Struct_14011cbc0_p) == 0x10, "Struct_14011cbc0_p layout");
 }
-extern "C" void* sub_14011e4b0(void* self, const void* source);  // copy constructor: MarketplaceContent
+extern "C" void* MarketplaceContent_ctor(void* self, const void* source);  // 14011e4b0: copy constructor: MarketplaceContent
 
 extern "C" void sub_14011cbc0(Struct_14011cbc0_p* p, const void* source /* src: GUESS (medium) */) {
-  sub_14011e4b0(p->last, source);
+  MarketplaceContent_ctor(p->last, source);
   *(unsigned long long*)&p->last += 0x170;
 }

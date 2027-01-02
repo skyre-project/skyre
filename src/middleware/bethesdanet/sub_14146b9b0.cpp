@@ -12,11 +12,11 @@ struct Struct_14146b9b0_a1 {
 static_assert(sizeof(Struct_14146b9b0_a1) == 0x18, "Struct_14146b9b0_a1 layout");
 }
 
-extern "C" void sub_141486f30(void* self, __int64 result, void* values, long long a4, __int64 a5, __int64 a6);
+extern "C" void bnet_SecureSocketHandle_StartTask(void* self, __int64 result, void* values, long long a4, __int64 a5, __int64 a6);  // 141486f30
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_14146b9b0(Struct_14146b9b0_a1* self /* src: GUESS (medium) */, __int64 out /* src: GUESS (medium) */, const float* a3, long long extraA /* src: GUESS (medium) */, __int64 extraB /* src: GUESS (medium) */, __int64 extraC /* src: GUESS (medium) */) {
     __m128 valuesCopy = _mm_loadu_ps(a3);
-    sub_141486f30(&self->unk10, out, &valuesCopy, extraA, extraB, extraC);
+    bnet_SecureSocketHandle_StartTask(&self->unk10, out, &valuesCopy, extraA, extraB, extraC);
     return out;
 }

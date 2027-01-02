@@ -9,9 +9,9 @@ struct Struct_14010ca20_p {
 };
 static_assert(sizeof(Struct_14010ca20_p) == 0x10, "Struct_14010ca20_p layout");
 }
-extern "C" void* sub_14010cbc0(void* self, const void* source);  // copy constructor: std::string
+extern "C" void* std_string_ctor_0cbc0(void* self, const void* source);  // 14010cbc0: copy constructor: std::string
 
 extern "C" void sub_14010ca20(Struct_14010ca20_p* p, const void* source /* src: GUESS (medium) */) {
-  sub_14010cbc0(p->last, source);
+  std_string_ctor_0cbc0(p->last, source);
   *(unsigned long long*)&p->last += 0x20;
 }

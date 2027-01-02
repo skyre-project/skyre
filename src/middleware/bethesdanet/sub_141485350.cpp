@@ -8,8 +8,8 @@ struct Callable {
     char lambda[8];                     // 08
 };
 
-extern "C" void sub_14147cf00(void* lambda, bnet::MessageResult result) throw(...);  // frees the text of its parameter
+extern "C" void SSPIChannelHandler_Complete(void* lambda, bnet::MessageResult result) throw(...);  // 14147cf00: frees the text of its parameter
 
 extern "C" void sub_141485350(Callable* self, const bnet::MessageResult* result) throw(...) {
-    sub_14147cf00(self->lambda, bnet::MessageResult(*result, FixedString_FixedString_Move_60320));
+    SSPIChannelHandler_Complete(self->lambda, bnet::MessageResult(*result, FixedString_FixedString_Move_60320));
 }
