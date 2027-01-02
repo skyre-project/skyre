@@ -82,14 +82,17 @@ jobs:
           if [ -n "$BASE_BRANCH" ]; then git fetch -q --depth=1 origin "refs/heads/$BASE_BRANCH"; base=$(git rev-parse FETCH_HEAD)
           else base=$(git rev-parse HEAD^1); git checkout -q "$base" -- tools; fi
           echo "BASE=$base" >> "$GITHUB_ENV"
-      - name: Install Visual C++ 2017 (toolset 14.16)
+      - name: Install Visual C++ 2017 (toolset 14.16) and Visual C++ 2015
         shell: pwsh
         run: |
           $installer = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer"
           $vs = & "$installer\vswhere.exe" -latest -products * -property installationPath
-          $p = Start-Process "$installer\setup.exe" -Wait -PassThru -ArgumentList "modify --installPath `"$vs`" --add Microsoft.VisualStudio.Component.VC.v141.x86.x64 --quiet --norestart --nocache"
+          $p = Start-Process "$installer\setup.exe" -Wait -PassThru -ArgumentList "modify --installPath `"$vs`" --add Microsoft.VisualStudio.Component.VC.v141.x86.x64 --add Microsoft.VisualStudio.Component.VC.140 --quiet --norestart --nocache"
           if ($p.ExitCode -notin 0, 3010) { throw "the Visual Studio installer ended with exit code $($p.ExitCode)" }
           if (-not (Test-Path "$vs\VC\Tools\MSVC\14.16.*")) { throw "toolset 14.16 is not there after the installation" }
+          $old = "${env:ProgramFiles(x86)}\Microsoft Visual Studio 14.0\VC"
+          if (-not (Test-Path "$old\bin\amd64\cl.exe") -or -not (Test-Path "$old\include\vcruntime.h")) { throw "Visual C++ 2015 is not there after the installation" }
+          (Get-Item "$old\bin\amd64\cl.exe").VersionInfo.FileVersion
       - name: Compile this part, before and after the change
         shell: bash
         run: |

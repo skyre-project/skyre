@@ -53,6 +53,7 @@ compiles to the original code, and open a pull request.
   (`tools/score.py --fn <address>`): it shows both sides, instruction by instruction.
 - A matching change may change only the functions it matches (and their own declarations). The check reports any
   other function whose code changed.
+- If a library function refuses to match, [the compiler may be another one](docs/compilers.md).
 - Keep the source readable while matching. A trick that only exists to get the compiler to produce the same code
   gets a short comment saying so.
 
