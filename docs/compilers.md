@@ -1,6 +1,6 @@
 # The compilers behind the executable
 
-The game's own code was built with Visual C++ 2017 (toolset 14.16), and that is what SkyRE uses for everything. The
+The game's own code was built with Visual C++ 2017 (toolset 14.16), and that is what SkyRE is built with. The
 executable also contains libraries that were built earlier, with other versions. That matters when a function refuses
 to match: for some library files the source can be right and the compiler is not.
 
@@ -35,7 +35,7 @@ only match with the other setting, "lost" those that only match with ours.
 | Bethesda.net | Visual C++ 2015 Update 3 | 346 | 0 | 17 |
 | Bethesda.net | `/GS` | 350 | 1 | 1 |
 
-- Some Havok files are 2015 code, most are not, so the compiler would have to be set for each file. Switching the whole
+- Some Havok files are 2015 code, most are not, so the compiler is set for each file (below). Switching the whole
   library would lose matches too.
 - A sign of Visual C++ 2015: a field is set to all ones by an OR with -1, where 2017 stores the constant. Of
   41 functions with only this difference, 18 match with 2015.
@@ -43,6 +43,22 @@ only match with the other setting, "lost" those that only match with ours.
 - The original mixes `/O2` and `/O1` for its own files. `#pragma optimize("s", on)` in a source file gives the second.
 - Some functions of the original check the stack with a cookie (`/GS`): 1,240 that don't match yet, most of them in
   Bethesda.net and Scaleform, none in the game's own code.
+
+## Files for Visual C++ 2015
+
+A source file whose functions only match with Visual C++ 2015 says so in a line at its top:
+
+```cpp
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
+```
+
+- `tools/check.py` and the score compile such a file with Visual C++ 2015 and compare that with the original. The same
+  Windows SDK is used for both compilers.
+- **The game is still built with Visual C++ 2017 only.** The line changes nothing for people who build it. The code does the
+  same with both compilers; only the instructions differ.
+- Add the line only when the file gains a match with it and loses none. So far only Havok files need it.
+- To check such a file yourself, install the component "MSVC v140 - VS 2015 C++ build tools (v14.00)" in the Visual
+  Studio installer. Without it, `check.py` lists how many files it left out, and the check on GitHub covers them.
 
 ## Related games
 

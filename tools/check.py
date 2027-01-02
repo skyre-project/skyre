@@ -13,7 +13,8 @@ What it does
      other headers) a changed header under include/ or src/.
   2. Builds them twice in ONE scratch folder, so file paths (and everything derived from them) are the same both
      times: first with your version of the changed files, then with the base version. Visual C++ 2017, toolset
-     14.16, the project's flags (FLAGS below).
+     14.16, the project's flags (FLAGS below). A source with the line `// compiler: Visual C++ 2015` is compiled with
+     that compiler instead, because the original's was (docs/compilers.md). The game itself is built with 2017 only.
   3. Compares function by function. A function is identified by its original address: `sub_<va>`, or the
      `/alternatename:sub_<va>=...` a class-file method's SKD_FN(<va>) emits. For each one it compares the code bytes,
      the relocations (by symbol, with method names mapped back to sub_<va> and anonymous-namespace hashes masked; the names functions are called by, src/names/function_names.cpp, too) and
@@ -31,6 +32,8 @@ Exit code 0 = identical (or nothing to build), 1 = differences or units/units.cs
 With --match: 0 = no function stopped being like the original, 1 = at least one did, or units/units.csv is out of step.
 A change only to comments / whitespace still builds (cheap); `--list` shows the scope first.
 The toolset: `cl` 19.16 on PATH, or vcvars64.bat found through vswhere (or SKYRE_VCVARS=<path to vcvars64.bat>).
+Visual C++ 2015 is the optional component "MSVC v140 - VS 2015 C++ build tools" of the Visual Studio installer (or
+SKYRE_VC2015=<its folder VC>). Without it the sources that ask for it are left out here; the check on GitHub has it.
 """
 import argparse, collections, concurrent.futures as cf, csv, glob, gzip, hashlib, json, os, re, shutil, struct, subprocess, sys, tempfile
 
@@ -43,6 +46,7 @@ ALT_RE = re.compile(r"/alternatename:(sub_[0-9a-f]+)=(\S+)", re.I)
 DATA_RE = re.compile(r"^(?:DAT|str|off|unk|byte|dword|qword|flt|dbl|PTR)_(14[0-9a-f]{7})$", re.I)   # data known by its address: the prefix says nothing
 CALL_RE = re.compile(rb'"/alternatename:(\w+(?:@@\d+)?)=(sub_14[0-9a-f]{7}(?:@@\d+)?)"')      # src/names/function_names.cpp
 FLAGS_RE = re.compile(r"^FLAGS = \[(.*?)\]", re.M | re.S)
+VC2015_RE = re.compile(rb"^// compiler: Visual C\+\+ 2015\b", re.M)         # a source that the original compiled with it
 ANON_RE = re.compile(r"(?<=\?A0x)[0-9a-f]{8}|(?<=<lambda_)[0-9a-f]{32}")   # the compiler makes these from the path or the text of the source
 
 
@@ -80,6 +84,23 @@ def msvc_env():
         sys.exit("check: vcvars64 -vcvars_ver=14.16 did not set up the toolset")
     json.dump({"key": key, "env": env}, open(cache, "w"))
     return env
+
+
+def vc2015(env):
+    """(cl, environment) of Visual C++ 2015: the environment of 2017 with the other compiler and its own headers, so that
+    both use the same Windows SDK. None if it is not installed"""
+    vc = os.environ.get("SKYRE_VC2015") or os.path.join(os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)"),
+                                                        "Microsoft Visual Studio 14.0", "VC")
+    cl = os.path.join(vc, "bin", "amd64", "cl.exe")
+    if not os.path.exists(cl) or not os.path.exists(os.path.join(vc, "include", "vcruntime.h")):
+        return None
+    new = dict(env)
+    for k in env:
+        if k.upper() == "INCLUDE":
+            new[k] = ";".join([os.path.join(vc, "include")] + [p for p in env[k].split(";") if p and "\\msvc\\14." not in p.lower()])
+        elif k.upper() == "PATH":
+            new[k] = os.path.dirname(cl) + ";" + env[k]
+    return cl, new
 
 
 def glob_1416(inst):
@@ -610,6 +631,13 @@ def main():
         print("units/units.csv does not match the sources; run `python tools/units.py`:\n  " + "\n  ".join(step.stdout.strip().split("\n")[-6:]))
     env = msvc_env()
     cl = shutil.which("cl", path=next((v for k, v in env.items() if k.upper() == "PATH"), None)) or "cl"
+    old = {rel for rel in units if any(VC2015_RE.search(read(rel) or b"") for read in (head_read, base.read))} if changed else set()
+    cl15 = vc2015(env) if old else None
+    if old and not cl15:
+        if shard:
+            sys.exit("check: Visual C++ 2015 is not installed, and %d units need it" % len(old))
+        print("NOT CHECKED: %d unit(s) that need Visual C++ 2015, which is not installed (see --help)" % len(old))
+        units = [u for u in units if u not in old]
     if shard:                                   # the same path on every machine: it ends up in the objects (__FILE__)
         scratch = os.path.join(os.path.splitdrive(tempfile.gettempdir())[0] + os.sep, "skyre_part")
         os.mkdir(scratch)
@@ -650,8 +678,9 @@ def main():
                 if not os.path.exists(src):
                     return rel, None, ""
                 obj = os.path.join(objdir, rel.replace("/", "__") + ".obj")
-                r = subprocess.run([cl] + (FLAGS if side == "head" else base_flags) + ["/I" + os.path.join(scratch, "include"), "/Fo" + obj, src],
-                                   env=env, capture_output=True, text=True, cwd=scratch)
+                exe, e = cl15 if rel in old and VC2015_RE.search(open(src, "rb").read()) else (cl, env)
+                r = subprocess.run([exe] + (FLAGS if side == "head" else base_flags) + ["/I" + os.path.join(scratch, "include"), "/Fo" + obj, src],
+                                   env=e, capture_output=True, text=True, cwd=scratch)
                 return rel, (obj if r.returncode == 0 and os.path.exists(obj) else False), r.stdout + r.stderr
 
             fns, failed, objs = {}, [], []

@@ -61,7 +61,8 @@ Every pull request is checked on GitHub's machines (`.github/workflows/checks.ym
 
 - **Files, names and units:** `tools/pr_files.py` (no game files, binary data or long tables of numbers),
   `tools/units.py --check` and `tools/names.py --check`.
-- **Compiled code:** `tools/check.py --match` with Visual C++ 2017. It lists every function that compiles to different
+- **Compiled code:** `tools/check.py --match` with Visual C++ 2017, and 2015 for the files that
+  [ask for it](compilers.md#files-for-visual-c-2015). It lists every function that compiles to different
   code than the base branch. That alone is no error: a fix or a new match has to change code, and a readability change
   may, if the pull request says why the function still does the same. The check **fails** when a unit does not compile,
   or when a function that was identical to the original no longer is, or no longer refers to the same things.
