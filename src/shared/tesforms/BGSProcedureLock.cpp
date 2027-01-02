@@ -144,6 +144,6 @@ BGSProcedureLock* BGSProcedureLock::DeletingDtor(unsigned int flags /* src: GUES
 // static
 void BGSProcedureLock::InitSDM() {
     SKD_FN(140476bd0);
-    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedureLockParamTypes_ProcedureTypeName, "Lock");
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedureLockParamTypes_ProcedureTypeName, "LockDoors");
     static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureLockParamTypes_ProcedureTypeName, vtbl_1418cdfb8);
 }
