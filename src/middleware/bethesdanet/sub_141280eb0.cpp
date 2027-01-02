@@ -5,8 +5,6 @@
 #include "global_names.h"
 extern "C" char vtbl_141ad1af8[];
 
-extern "C" void* BSPlatform_ContentVersion_delete(void* object, bool freeMemory);  // 14129a4c0: the object's deleting destructor
-
 extern "C" void sub_141280eb0(msvc::SharedPointer* self, void* object) {
     try {
         msvc::RefCount* count = (msvc::RefCount*)game::Allocate(sizeof(msvc::RefCount));
@@ -19,8 +17,7 @@ extern "C" void sub_141280eb0(msvc::SharedPointer* self, void* object) {
         self->object = object;
         self->count = count;
     } catch (...) {
-        if (object)
-            BSPlatform_ContentVersion_delete(object, true);
+        game::Free(object);  // the object has no destructor
         throw;
     }
 }
