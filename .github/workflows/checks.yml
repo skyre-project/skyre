@@ -48,6 +48,9 @@ jobs:
       - name: Names (tools/names.py --check)
         if: always()
         run: python tools/names.py --check
+      - name: Mistakes that compile (tools/source_checks.py)
+        if: always()
+        run: if [ -f tools/source_checks.py ]; then python tools/source_checks.py --base "$BASE"; fi
       - name: How much has to be compiled?
         id: size
         if: always()
