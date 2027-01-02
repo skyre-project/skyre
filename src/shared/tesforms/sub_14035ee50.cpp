@@ -15,7 +15,6 @@ extern "C" char IsBeingRidden_Condition(TESObjectREFR* a, void* b, void* c, void
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431dfb70;
-extern "C" char DAT_14183e7c8[];
 // thread-local byte at +0x600 of the module TLS block: enables the debug log for this thread
 extern "C" __declspec(thread) unsigned char tls_systemOutput;
 // Sets the whole return value, not just its low byte, as the original does:

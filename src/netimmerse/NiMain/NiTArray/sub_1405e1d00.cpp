@@ -6,14 +6,14 @@
 
 // Opaque_1405e1d00_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405e1d00_data;
-extern "C" void* vtbl_1418fb570[];
+extern "C" void* NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_vftable[];
 extern "C" long long ReleaseRefCountedPtr_473f0(void* smartPtr) throw(...);  // 1401473f0
 extern "C" void CRT_EHVectorDestructorIterator(void*, unsigned long long, unsigned long long, void*) throw(...);  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void*, unsigned long long) throw(...);  // 1415a7f50
 extern "C" void operator_delete_sized(void*, unsigned long long) throw(...);  // 1415a743c
 
 extern "C" void* sub_1405e1d00(clib::NiTArray<void>* self, unsigned flags) noexcept {
-    self->__vftable = vtbl_1418fb570;
+    self->__vftable = NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_vftable;
     Opaque_1405e1d00_data* data = (Opaque_1405e1d00_data*)self->data;  // src: GUESS (medium) element block pointer held at self+8
     if (data) {
         u64* hdr = (u64*)data - 1;  // src: GUESS (medium) count header qword just before data [retyped hdr -> u64*: GUESS (confidence: low), read off the code]

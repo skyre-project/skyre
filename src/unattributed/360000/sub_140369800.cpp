@@ -18,7 +18,6 @@ extern "C" char GetCombatState_Condition(TESObjectREFR* a, void* b, void* c, voi
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431dfb70;
-extern "C" char DAT_14183ef70[];
 // thread-local byte at +0x600 of the module TLS block: enables the debug log for this thread
 extern "C" __declspec(thread) unsigned char tls_systemOutput;
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its

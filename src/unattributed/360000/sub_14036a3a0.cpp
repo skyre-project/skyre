@@ -14,7 +14,6 @@ extern "C" unsigned char sub_14033f8b0(TESObjectREFR* a, void* b, void* c, void*
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" void* DAT_1431dfb70;
 extern "C" unsigned int DAT_14369a278;
-extern "C" char DAT_14183f200[];
 
 extern "C" __declspec(thread) char tls_systemOutput;  // "executing console script" flag
 

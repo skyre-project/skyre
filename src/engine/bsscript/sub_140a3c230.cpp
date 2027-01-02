@@ -11,7 +11,6 @@ struct BSScript__IVirtualMachine;
 struct TESForm;
 struct TESLeveledList;
 struct VObj;
-extern "C" char DAT_1419a64c8[];
 extern "C" char DAT_1419a5f38[];
 extern "C" void TESLeveledList_AddScriptAddedLeveledObject(TESLeveledList* a, TESForm* b, unsigned short c, unsigned short d, TESForm* e);  // 1401ea230
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0
