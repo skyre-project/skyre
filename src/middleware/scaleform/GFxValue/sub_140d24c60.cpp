@@ -15,10 +15,10 @@ extern "C" void GASFunctionRefBase_Assign(long long* dest, long long* other);  /
 extern "C" char sub_140d24c60(Struct_140d24c60_self* self, char* stringContext /* src: GUESS (medium) */, long long className /* src: GUESS (medium) */, long long* pctorFunction /* src: GUESS (medium) */) {
     bool flag = (unsigned char)stringContext[8] > 6;
     long long* v = (long long*)GASStringHashBase_GetCaseCheck(&self->registeredClasses, className, flag);
-    if (v) {
-        if (pctorFunction)
-            GASFunctionRefBase_Assign(pctorFunction, v);
-        return 1;
+    if (!v) {
+        return 0;
     }
-    return 0;
+    if (pctorFunction)
+        GASFunctionRefBase_Assign(pctorFunction, v);
+    return 1;
 }

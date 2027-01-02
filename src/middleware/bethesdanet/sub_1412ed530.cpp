@@ -14,9 +14,9 @@ extern "C" Proxy* sub_1412ed530(Proxy* self, void* p) {
     bnet_AsyncOperation_ctor(self);
     self->vtbl = vtbl_141ad9230;
     self->f10 = 0;
-    self->f18 = 0;
     Proxy* r = self;
     _ReadWriteBarrier();
+    self->f18 = 0;
     r->f20 = p;
     return r;
 }

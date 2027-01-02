@@ -27,7 +27,7 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void sub_140cf8160(char* a, char* b, char* c, char* d);
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" char sub_140d117b0(GASObjectInterface* self) {
+extern "C" void sub_140d117b0(GASObjectInterface* self) {
     Struct_140d117b0_p* p = (Struct_140d117b0_p*)(*(void**)&self->pUserDataHolder);
     char r = 0;
     *(char**)self = DAT_141a27e60;
@@ -48,5 +48,4 @@ extern "C" char sub_140d117b0(GASObjectInterface* self) {
             GRefCountBaseGC_323_ReleaseInternal((char*)q);
         }
     }
-    return r;
 }

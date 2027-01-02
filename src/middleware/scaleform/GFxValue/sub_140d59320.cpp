@@ -17,8 +17,7 @@ extern "C" void sub_140d59320(const gfx::FunctionCall* call) {
     GFxDrawingContext* context = gfx::DrawingContextOf(sprite);
     if (!context) {
         GFxMovieRoot* movieRoot = sprite->pRoot;
-        auto getMovieHeap = *(GMemoryHeap * (**)(void*))(*(char**)movieRoot + 0x1E8);
-        context = gfx::MakeDrawingContext(sprite, getMovieHeap(movieRoot));
+        context = gfx::MakeDrawingContext(sprite, (*(GMemoryHeap * (**)(void*))(*(char**)movieRoot + 0x1E8))(movieRoot));
     }
     GFxDrawingContext_LineTo(context, x * gfx::kTwipsPerPixel, y * gfx::kTwipsPerPixel);
     sub_140d35d50(sprite);

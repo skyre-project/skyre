@@ -12,13 +12,13 @@ extern "C" char DAT_141840898[];
 extern "C" char DAT_14184089c[];
 
 extern "C" char sub_14037d5b0() {
-    const char* stateLabel = str_OFF;  // src: GUESS (medium)
+    const char* stateLabel = str_ON;  // src: GUESS (medium)
     BSImagespaceShader* flagBlock = ImageSpaceManager_pInstance->BSImagespaceShaderApplyReflections;  // src: GUESS (low)
     (*(char*)&flagBlock->_refCount) = ((*(char*)&flagBlock->_refCount) == 0);
     flagBlock = ImageSpaceManager_pInstance->BSImagespaceShaderApplyReflections;
-    // Pick the ON label when the flag is now non-zero.
-    if ((*(char*)&flagBlock->_refCount) != 0)
-        stateLabel = str_ON;
+    // The OFF label when the flag is now zero.
+    if ((*(char*)&flagBlock->_refCount) == 0)
+        stateLabel = str_OFF;
     ConsoleLog_PrintLine(g_pConsoleLog, str_ApplyReflectionsIsNowS, stateLabel);
     return 1;
 }

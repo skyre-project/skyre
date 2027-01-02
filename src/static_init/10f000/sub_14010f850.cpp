@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_14010f850_self) == 0x10, "Struct_14010f850_self layo
 extern "C" void sub_14010f850(Struct_14010f850_self* self, unsigned int index, unsigned int count) {
     if (count) {
         char* slot = self->entries + ((unsigned long long)index << 4);
-        unsigned int n = count;
+        unsigned long long n = count;
         do {
             void** p = (void**)slot;
             void* v = *p;

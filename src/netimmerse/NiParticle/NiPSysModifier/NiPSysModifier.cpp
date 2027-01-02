@@ -91,10 +91,10 @@ void NiPSysModifier::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fa0f40);
     char activeByte;  // src: GUESS (medium)
     NiObject_LoadBinary();
-    if (stream->nifMaxVersion >= 0x14010001u)
-        stream->LoadFixedString((long long*)&this->name);
-    else
+    if (stream->nifMaxVersion < 0x14010001u)
         stream->LoadCStringAsFixedString(&this->name);
+    else
+        stream->LoadFixedString((long long*)&this->name);
     NiStreamLoadBinary(*stream, this->order);
     NiStream_ReadLinkID(stream);
     NiStreamLoadBinary(*stream, activeByte);

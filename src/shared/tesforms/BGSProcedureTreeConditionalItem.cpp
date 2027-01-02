@@ -58,8 +58,7 @@ void BGSProcedureTreeConditionalItem::Load(TESFile* mod /* src: COMMONLIB (vtabl
 unsigned long long BGSProcedureTreeConditionalItem::CreateExecState() {
     SKD_FN(14048a370);
     u64* keyPtr = (u64*)((void* (*)(char*))(*(const BGSProcedureTreeConditionalItem_vtbl**)(this))->QType)((char*)this);  // src: GUESS (medium)
-    Opaque_14048a370_manager* manager = (Opaque_14048a370_manager*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
-    u64 lookupResult = BSTScatterTable_Lookup_5d070(manager, keyPtr);  // src: GUESS (medium)
+    u64 lookupResult = BSTScatterTable_Lookup_5d070((Opaque_14048a370_manager*)BGSProcedureTreeExecStateFactory_QInstance(), keyPtr);  // src: GUESS (medium)
     // A nonzero lookup hit is dispatched through vtable slot 1 of the result.
     if (lookupResult)
         return (unsigned long long)((IBSTCreator*)lookupResult)->CreateImpl();

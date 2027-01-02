@@ -42,6 +42,6 @@ extern "C" void sub_141347c00(Struct_141347c00_self* self) {
             if (g_bnet_ModDetails_dtor_ptr) ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(arr);
         }
     }
-    *(size_t*)&self->threadCount = 0;
     self->threads = nullptr;
+    *(size_t*)&self->threadCount = 0;
 }

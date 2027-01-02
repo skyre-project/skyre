@@ -40,8 +40,8 @@ extern "C" Struct_140e03710* sub_140e03710(Struct_140e03710* self /* src: GUESS 
     self->handleType = 0;
     self->resource = 0;
     GFxMatrix2D_SetIdentity(&self->unk20);
-    unk00 = 0;
     self->typeFlags = 0;
+    unk00 = 0;
     if ((object->typeFlags & 0x10) != 0) {
         Opaque_140e03710_v5* unk08 = (Opaque_140e03710_v5*)(object->gradient);
         if (unk08) {

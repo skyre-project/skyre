@@ -4,7 +4,7 @@
 extern "C" void REFREventCallbacks_IEventCallback_dtor(void* a);  // 1402fe850
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" _A0x01a9fa1f__SceneResultsCallBack* sub_1403a5e00(_A0x01a9fa1f__SceneResultsCallBack* self /* src: GUESS (high) */, char freeMemory /* src: GUESS (medium) */) {
+extern "C" _A0x01a9fa1f__SceneResultsCallBack* sub_1403a5e00(_A0x01a9fa1f__SceneResultsCallBack* self /* src: GUESS (high) */, int freeMemory /* src: GUESS (medium) */) {
     REFREventCallbacks_IEventCallback_dtor(self);  // src: GUESS (low)
     if ((freeMemory & 1) != 0)
         operator_delete_sized(self, 0x18);

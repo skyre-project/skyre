@@ -6,8 +6,8 @@
 #include <intrin.h>
 
 extern "C" void* sub_140a3ed60(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, long long extra /* src: GUESS (low) */, TESObjectCELL* ref /* src: GUESS (medium) */) {
-    TESForm* result = 0;  // src: GUESS (high)
     _ReadWriteBarrier();
+    TESForm* result = 0;  // src: GUESS (high)
     TESForm* candidate = (TESForm*)ref->GetOwner();  // src: GUESS (medium) [retyped candidate -> TESForm: GUESS (confidence: medium), read off the code]
     // Only accept the candidate when its type byte at +0x1a is 0xB.
     if (candidate && candidate->formType == 0xB)

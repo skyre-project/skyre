@@ -558,7 +558,7 @@ void BSPathingRequest::SetActorAvoidanceParametersIgnoreOneActor(int aiActorID /
 bool BSPathingRequest::IsValid() {
     SKD_FN(1411cc0a0);
     BSPathingLocation_GetCell(&this->start);
-    if ((this->goal.location.flags & 2) != 0 ||
+    if ((this->goal.location.flags & 2) > 0 ||
         *(long long*)BSPathingLocation_GetCell(&this->goal.location) != 0) {
         return (*(unsigned char*)&this->actorAttributes.data & 0x70) != 0;
     }

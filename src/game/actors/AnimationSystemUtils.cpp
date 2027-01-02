@@ -839,7 +839,7 @@ bool AnimationSystemUtils::GetEventTimeFromClipData_481b0(MovementWeightedPoseTr
     float bestValue = *(const float*)&kMaxBits;  // src: GUESS (medium) running minimum, starts at FLT_MAX
     float entryValue = *(const float*)&kMaxBits;  // src: GUESS (medium) per-entry result written by sub_14053ff20
     unsigned index = 0;  // src: GUESS (high) loop index over entries
-    if (self->clipCount != 0) {
+    if (self->clipCount > 0) {
         do {
             Opaque_1405481b0_entry* entry = (Opaque_1405481b0_entry*)((Struct_MovementWeightedPoseTrack_poseData_el*)self->poseData)[(unsigned long long)index].unk00;  // src: GUESS (medium) 32-byte entry
             if (entry != 0 && BoundAnimationData_GetBoundAnimationEvent(entry, query, &entryValue) != 0) {

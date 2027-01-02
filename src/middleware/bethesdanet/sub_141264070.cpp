@@ -5,7 +5,7 @@
 
 extern "C" void* std_Uninitialized_copy_0x380(void* owner, char* sourceFirst, char* sourceLast, char* destBegin);  // 141268c20
 extern "C" void bnet_Catalog_Price_dtor_6ef60(char* a1) noexcept;  // 14126ef60
-extern "C" char std_vector_Buy_736f0(long long* a1, unsigned long long a2, long long a3);  // 1412736f0
+extern "C" char std_vector_Buy_736f0(long long* a1, unsigned long long a2);  // 1412736f0
 extern "C" void std_copy_645d0(char* first, char* last, char* dest, void* tag);  // 1412645d0
 extern "C" __declspec(noreturn) void std_vector_Xlen_742a0();
 
@@ -47,7 +47,7 @@ extern "C" void sub_141264070(long long* self /* src: GUESS (medium) */, char* n
                 }
             }
         }
-        std_vector_Buy_736f0(self, new_cap, old_size);
+        std_vector_Buy_736f0(self, new_cap);
         self[1] = (long long)std_Uninitialized_copy_0x380(self, newFirst, newLast, (char*)self[0]);
     } else if (new_size > old_size) {
         char* mid = newFirst + old_size * 0x380;

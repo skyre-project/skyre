@@ -10,13 +10,12 @@ struct Struct_14133c040_a1 {
 };
 static_assert(sizeof(Struct_14133c040_a1) == 0x18, "Struct_14133c040_a1 layout");
 }
-extern "C" void BSTArray_assign(void* a, void* b, unsigned long long, void*);  // 141330e30
+extern "C" void BSTArray_assign(void* a, void* b);  // 141330e30
 
 extern "C" void sub_14133c040(Struct_14133c040_a1* self /* src: GUESS (medium) */, unsigned* flagCode /* src: GUESS (low) */, void* unusedArg /* src: GUESS (low) */, void* object /* src: GUESS (low) */) {
     unsigned v = *flagCode;
-    if (!v) {
-        BSTArray_assign(object, self->destArray, 0, object);
-    }
+    if (!v)
+        BSTArray_assign(object, self->destArray);
     int* r = (int*)self->resultCode;
     *r = v;
 }

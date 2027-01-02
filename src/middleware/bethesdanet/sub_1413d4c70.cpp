@@ -2,14 +2,13 @@
 // Adds a text to a fixed string of 100 bytes; without a text there is only a warning.
 #include "bnet_fixed_string.h"
 
-using String = bnet::FixedString<100>;
-
 extern "C" size_t bnet_StringLength(const char* text);  // 14128eb90: strlen
-extern "C" void FixedString_Append_d4d20(String* self, const char* text, size_t length);  // 1413d4d20: Append
+extern "C" void FixedString_Append_d4d20(void* self, const char* text, size_t length);  // 1413d4d20: Append
 
-extern "C" void sub_1413d4c70(String* self, const char* text) {
-    if (text)
-        FixedString_Append_d4d20(self, text, bnet_StringLength(text));
-    else
+extern "C" void sub_1413d4c70(void* self, const char* text) {
+    if (!text) {
         bnet::WarnFixedString("Appending FixedString with nullptr");
+        return;
+    }
+    FixedString_Append_d4d20(self, text, bnet_StringLength(text));
 }

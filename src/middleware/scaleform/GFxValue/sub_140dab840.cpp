@@ -13,10 +13,9 @@ static_assert(sizeof(Struct_140dab840_a1) == 0x10, "Struct_140dab840_a1 layout")
 
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
-extern "C" char sub_140dab840(Struct_140dab840_a1* fnCall /* src: GUESS (medium) */) {
+extern "C" void sub_140dab840(Struct_140dab840_a1* fnCall /* src: GUESS (medium) */) {
     char result;
     unsigned char* unk08 = (unsigned char*)fnCall->result;
     GASValue_DropRefs(unk08);
     *unk08 = 0;
-    return result;
 }

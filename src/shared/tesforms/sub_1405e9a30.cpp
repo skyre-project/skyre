@@ -32,7 +32,6 @@ extern "C" void sub_1405e9a30(Struct_1405e9a30_self* self /* src: GUESS (medium)
     Struct_1405e9a30_cachedPtr* cachedPtr = (Struct_1405e9a30_cachedPtr*)self->noActivationSound;  // src: GUESS (medium) field at +0x30, stored to global below
     pNoActivationSound = cachedPtr;  // global keeps the sub-object for later lookups
     if (cachedPtr) {
-        BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium) BSAudioManager::GetSingleton
-        audioManager->PrecacheDescriptor((void**)&cachedPtr->soundDescriptor, 0x10);  // src: GUESS (medium) BSAudioManager::PrecacheDescriptor
+        ((BSAudioManager*)BSAudioManager_GetSingleton_ca610())->PrecacheDescriptor((void**)&cachedPtr->soundDescriptor, 0x10);  // src: GUESS (medium) BSAudioManager::PrecacheDescriptor
     }
 }

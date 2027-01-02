@@ -27,8 +27,8 @@ extern "C" char** sub_140eb0f90(char** out /* src: GUESS (high) */, const char* 
             unsigned c = ch;  // src: GUESS (medium) unsigned view of the char
             unsigned folded = (c - 0x61 <= 0x19) ? c - 0x20 : c;  // src: GUESS (high) ASCII upper-case fold
             ++p;
-            ++len;
             hash = (hash >> 8) ^ Table_TokenizeAndHash[(folded ^ hash) & 0xff];
+            ++len;
             ch = *p;
         }
         Struct_140eb0f90_entry* entry = 0;  // src: GUESS (high) pool entry returned by the intern helper

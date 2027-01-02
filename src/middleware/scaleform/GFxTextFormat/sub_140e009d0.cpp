@@ -7,15 +7,14 @@ extern "C" void GString_AppendString_fdd30(unsigned long long* self, const char*
 extern "C" void GString_Clear(unsigned long long* s);  // 140cfe280
 
 extern "C" int sub_140e009d0(GFxTextFormatRecord* self /* src: GUESS (medium) */, const char* str /* src: GUESS (medium) */, u64 maxLen /* src: GUESS (medium) */) {
-    s64 len = maxLen;  // src: GUESS (medium)
     if (maxLen == 0xFFFFFFFFFFFFFFFFULL) {
         // -1 means "length unknown": measure the NUL-terminated string
         do
-            ++len;
-        while (str[len]);
+            ++maxLen;
+        while (str[maxLen]);
     }
     GString_Clear((unsigned long long*)&(*(void**)&self->url));
-    GString_AppendString_fdd30((unsigned long long*)&(*(void**)&self->url), str, len);
+    GString_AppendString_fdd30((unsigned long long*)&(*(void**)&self->url), str, maxLen);
     self->presentMask |= 0x100;
     return 0x100;
 }

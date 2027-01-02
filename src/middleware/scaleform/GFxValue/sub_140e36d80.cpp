@@ -12,8 +12,7 @@ extern "C" bool GFxTextStyleManager_ParseCSSImpl_wchar_t(void* self, void* buf, 
 
 extern "C" bool sub_140e36d80(Opaque_140e36d80_a1* self, const char* buffer, s64 length) {
     unsigned short* pbuff = (unsigned short*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 2 * length + 2, 0);
-    int decodedLength = GUTF8Util_DecodeString(pbuff, buffer, length);
-    bool r = GFxTextStyleManager_ParseCSSImpl_wchar_t(self, pbuff, decodedLength);
+    bool r = GFxTextStyleManager_ParseCSSImpl_wchar_t(self, pbuff, GUTF8Util_DecodeString(pbuff, buffer, length));
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, pbuff);
     return r;
 }

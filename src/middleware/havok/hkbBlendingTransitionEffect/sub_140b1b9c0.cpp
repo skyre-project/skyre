@@ -7,6 +7,5 @@ extern "C" void* TthkbBlendingTransitionEffectUtils_generateInternal(void* self,
 struct Opaque_140b1b9c0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140b1b9c0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void* sub_140b1b9c0(hkbBlendingTransitionEffect* self, void** contextPtr /* src: GUESS (medium) */, Opaque_140b1b9c0_a3* childOutputs /* src: GUESS (medium) */, Opaque_140b1b9c0_a4* outputPair /* src: GUESS (medium) */, float timeOffset /* src: GUESS (medium) */) {
-    void* r = hkbCharacter_accessPoseLocal((char*)*contextPtr);
-    return TthkbBlendingTransitionEffectUtils_generateInternal(self, timeOffset, r, childOutputs, outputPair);
+    return TthkbBlendingTransitionEffectUtils_generateInternal(self, timeOffset, (void*)hkbCharacter_accessPoseLocal((char*)*contextPtr), childOutputs, outputPair);
 }

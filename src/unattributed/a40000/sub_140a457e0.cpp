@@ -10,8 +10,8 @@ struct Opaque_140a457e0_unusedArg2;
 extern "C" TESForm* ExtraDataList_GetOwner(void* self);  // 140164570
 
 extern "C" TESForm* sub_140a457e0(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, Opaque_140a457e0_unusedArg2* unusedArg2 /* src: GUESS (low) */, TESObjectREFR* owner /* src: GUESS (low) */) {
-    TESForm* result = 0;  // src: GUESS (high)
     _ReadWriteBarrier();
+    TESForm* result = 0;  // src: GUESS (high)
     TESForm* child = ExtraDataList_GetOwner(&owner->extraList);  // src: GUESS (medium)
     if (child && child->formType == 0x2b) result = child;
     return result;

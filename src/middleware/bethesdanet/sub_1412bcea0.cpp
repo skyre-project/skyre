@@ -1,21 +1,21 @@
 // name: bnet_std::Functional::CopyableCallable::Call_1412bcea0  // src: EXE (RTTI: vtable slot 1 of bnet_std::detail::FunctionImpl<>::CopyableCallable<> and 1 more)
 // sub_1412bcea0: copies a 0x30-byte header into a stack frame, initialises two 528-byte sub-objects, then forwards to sub_1412bd630.
 extern "C" char* FixedString_511_FixedString_Move(char* self, char* other);  // 1412811d0
-extern "C" long long BSPlatform_OnRequestDone_Bool(long long, long long, unsigned int*);  // 1412bd630
+extern "C" bool BSPlatform_OnRequestDone_Bool(unsigned long long a1, unsigned long long a2, void* a3);  // 1412bd630
 
 namespace {
 struct Frame {
     long long v4;
-    char gap0[0x10];
+    char pad0[8];
     long long v5;
     unsigned int v6[2];
-    char v7[0x210];
-    char v8[0x210];
-    volatile long long v9;
+    char v7[528];
+    char v8[528];
+    long long v9;
 };
 }
 
-extern "C" long long sub_1412bcea0(char* a1, long long* source /* src: GUESS (medium) */) {
+extern "C" bool sub_1412bcea0(char* a1, long long* source /* src: GUESS (medium) */) {
     Frame f;
     f.v4 = source[0];
     f.v5 = source[2];

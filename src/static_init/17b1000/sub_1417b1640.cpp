@@ -5,7 +5,7 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" char DAT_1432766d0[];
 
 extern "C" void sub_1417b1640() {
-    int n = 2;
+    long long n = 2;
     char* p = g_uiNextAmpViewStatsId;
     do {
         p -= 0x20;

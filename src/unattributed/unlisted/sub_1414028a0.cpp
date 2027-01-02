@@ -3,18 +3,8 @@
 // also passes a1 in r8 -- the allocator -- which sub_1413f42c0 ignores). asm2cpp left it as a residual trap stub.
 // (The caller sub_1413f5260.cpp spells it sub_1414028A0 -- upper case -- and so still links the closure stub.)
 
-// Opaque_1414028a0_allocator: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414028a0_allocator;
+extern "C" void std_Destroy_range_0xAC78(char* first /* src: GUESS (high) */, char* last /* src: GUESS (high) */, char** v /* src: GUESS (high) */);  // 1413f42c0
 
-// Opaque_1414028a0_begin: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414028a0_begin;
-
-// Opaque_1414028a0_end: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414028a0_end;
-extern "C" void std_Destroy_range_0xAC78(__int64 a1, __int64 last);  // 1413f42c0
-
-extern "C" void sub_1414028a0(Opaque_1414028a0_allocator* allocator /* src: GUESS (medium) */,
-                              Opaque_1414028a0_begin* begin /* src: GUESS (medium) */,
-                              Opaque_1414028a0_end* end /* src: GUESS (medium) */) {
-    std_Destroy_range_0xAC78((__int64)begin, (__int64)end);
+extern "C" void sub_1414028a0(char** v /* src: GUESS (high) */, char* first /* src: GUESS (high) */, char* last /* src: GUESS (high) */) {
+    std_Destroy_range_0xAC78(first, last, v);
 }

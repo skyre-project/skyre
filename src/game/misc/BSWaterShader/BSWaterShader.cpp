@@ -393,10 +393,10 @@ int BSWaterShader::RestoreGeometry() {
     }
     if (g_BSGraphics_RenderLocalMap_index != 3) {
         g_BSGraphics_RenderLocalMap_index = 3;
-        if (g_BSWaterShader_SetupGeometry_int == 3)
-            stateBits &= ~4u;
-        else
+        if (g_BSWaterShader_SetupGeometry_int != 3)
             stateBits |= 4;
+        else
+            stateBits &= ~4u;
         g_BSGraphics_RenderLocalMap_pStateCache = stateBits;
     }
     if (shaderFlags & 4) {

@@ -16,6 +16,6 @@ extern "C" void sub_140e06d90(GFxDrawingContext* self) {
     void* shape = memory ? GFxShapeWithStyles_ctor_249e0(memory, kPageSize) : nullptr;
     if ((void*)self->Shapes)
         GFxResource_Release_2b2b0((void*)self->Shapes);
-    *(void**)&self->Shapes = shape;
     self->NewShapeFlag = 0;
+    *(void**)&self->Shapes = shape;
 }

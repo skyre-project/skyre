@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ac9010: choose a scale (per flag) and forward a param_2*0x30-byte copy and a scaled call to sub_140bf06e0.
 #include "global_names.h"  // global names
-extern "C" void hkString_memCpy(void*, void*, unsigned long long);  // 140aa5f70
+extern "C" void hkString_memCpy(void*, void*, unsigned int);  // 140aa5f70
 extern "C" void hkaSampleAndCombineUtils_scaleTranslations(float, void*, int);  // 140bf06e0
 extern "C" float DAT_14325bb84;
 extern "C" float DAT_1420be160;

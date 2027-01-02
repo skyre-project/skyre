@@ -4,7 +4,7 @@
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void sub_1415a743c_args(void* p, unsigned int size);
 
-extern "C" void* sub_140120ca0(GRefCountImplCore* refCore /* src: GUESS (medium) */, char freeFlag /* src: GUESS (medium) */) {
+extern "C" void* sub_140120ca0(GRefCountImplCore* refCore /* src: GUESS (medium) */, int freeFlag /* src: GUESS (medium) */) {
     GRefCountImplCore_dtor_f3100((void**)refCore);
     if ((freeFlag & 1) != 0)
         sub_1415a743c_args(refCore, 0x10);

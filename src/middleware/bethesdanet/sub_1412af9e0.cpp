@@ -14,7 +14,7 @@ extern "C" void* bnet_CallbackParams_ctor_ab8f0(void* buf, void* other);  // 141
 extern "C" void* BSPlatform_OnEntitlementsListed(void* self, void* p);  // 1412a6de0
 
 extern "C" void* sub_1412af9e0(Struct_1412af9e0_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
-    char paramsStorage[1112];
+    char paramsStorage[0x450];
     void* callbackParams = bnet_CallbackParams_ctor_ab8f0(paramsStorage, other);
     return BSPlatform_OnEntitlementsListed(&self->capturedState, callbackParams);
 }

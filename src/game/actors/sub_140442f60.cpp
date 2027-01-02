@@ -18,7 +18,7 @@ extern "C" void* DAT_14219dec8;
 
 extern "C" void sub_140442f60(Struct_140442f60_self* self /* src: GUESS (high) */) {
     void** entry = (void**)&self->actorValues;  // src: GUESS (medium) walks the table at this+8
-    unsigned int remaining = 0xA4;  // src: GUESS (high) table entry count
+    unsigned long long remaining = 0xA4;  // src: GUESS (high) table entry count
     do {
         if (*entry) {
             void* obj = *entry;  // src: GUESS (medium) entry object

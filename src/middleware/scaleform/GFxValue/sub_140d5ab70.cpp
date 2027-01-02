@@ -21,7 +21,7 @@ extern "C" void* sub_140d5ab70(GASEnvironment* self) {
     GASPagedStack_GPtr_GASFunctionObject_32_dtor(&self->CallStack);
     char* localRegister = (char*)&self->LocalRegister;
     GASEnvironment_dtor_5a9b0(localRegister);
-    int remaining = 4;
+    long long remaining = 4;
     do {
         localRegister -= 0x20;
         GASValue_dtor(localRegister);

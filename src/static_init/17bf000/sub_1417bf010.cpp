@@ -1,17 +1,16 @@
 // name: ReleaseGlobalRefCountedSingleton  // src: GUESS (confidence: low) (decrements refcount at obj+8 on global, calls virtual dtor and free when zero)
+#include "msvc_shared_ptr.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
+
 extern "C" void* DAT_14335a328;
-extern "C" __int64 sub_1417bf010() {
-  NiRefObject* obj = (NiRefObject*)DAT_14335a328;
-  unsigned int result = 0;
-  if (obj) {
-    result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);
-    if (result == 1) {
-      ((void (*)(void*))(*(NiRefObject_vtbl**)obj)->__vecDelDtor)((char*)obj);
-      if (_InterlockedExchangeAdd((volatile long*)&obj->unk0C, -1) == 1)  // src: GUESS (confidence: low) (read off the code: member none)
-        obj->DeleteThis();
+
+extern "C" void sub_1417bf010() {
+    msvc::RefCount* count = (msvc::RefCount*)DAT_14335a328;
+    if (count && _InterlockedExchangeAdd(&count->uses, -1) == 1) {
+        const msvc::RefCountVtbl* const* table = (const msvc::RefCountVtbl* const*)&count->vtbl;
+        (*table)->destroy(count);
+        if (_InterlockedExchangeAdd(&count->weaks, -1) == 1)
+            (*table)->deleteThis(count);
     }
-  }
-  return result;
 }

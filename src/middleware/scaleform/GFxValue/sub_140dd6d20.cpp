@@ -26,8 +26,8 @@ extern "C" void* sub_140dd6d20(void* self, unsigned flags /* src: GUESS (medium)
     GFxButtonCharacter* p = (GFxButtonCharacter*)self;
     *(char**)p = DAT_141a39110;
     void* rd = p->scaleGrid;
-    p->unk98 = DAT_141a393f0;
     p->__vftable_GFxLogBase = DAT_141a393e0;
+    p->unk98 = DAT_141a393f0;
     {
         void* mm = GMemory_pGlobalHeap;
         ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, rd);

@@ -18,8 +18,7 @@ struct Opaque_140bf3ed0_arg;  // src: SHAPE (opaque placeholder: the pointer is 
 extern "C" void sub_140bf3ed0(hkaRagdollInstance* self, Opaque_140bf3ed0_arg* arg) {
     Struct_140bf3ed0_head* head = (Struct_140bf3ed0_head*)*(char**)self->rigidBodies.data;
     if (head && head->world) {
-        float f = hkpWorld_getCurrentPsiTime(head->world);
-        hkaRagdollInstance_getApproxPoseWorldSpaceAt(self, f, arg);
+        hkaRagdollInstance_getApproxPoseWorldSpaceAt(self, (float)hkpWorld_getCurrentPsiTime(head->world), arg);
         return;
     }
     sub_140bf3c40(self, arg);

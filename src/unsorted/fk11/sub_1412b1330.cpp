@@ -6,18 +6,15 @@ namespace {
 // Struct_1412b1330_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b1330_dst {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    float unk08;  // 08
 };
-static_assert(sizeof(Struct_1412b1330_dst) == 0x10, "Struct_1412b1330_dst layout");
+static_assert(sizeof(Struct_1412b1330_dst) == 0xC, "Struct_1412b1330_dst layout");
 }
-
-// Opaque_1412b1330_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1412b1330_self;
 
 extern "C" char vtbl_141ad8698[];
 
-extern "C" void* sub_1412b1330(const Opaque_1412b1330_self* self, Struct_1412b1330_dst* dst) {
+extern "C" void* sub_1412b1330(const char* self, Struct_1412b1330_dst* dst) {
     *(void**)dst = vtbl_141ad8698;
-    _mm_storeu_si128((__m128i*)&dst->unk08, _mm_loadu_si128((const __m128i*)((const char*)self + 8)));
+    _mm_storeu_ps(&dst->unk08, _mm_loadu_ps((const float*)(self + 8)));
     return dst;
 }

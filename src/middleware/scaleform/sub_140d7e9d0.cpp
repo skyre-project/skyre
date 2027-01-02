@@ -1,17 +1,18 @@
 // name: GHashSetBase_CheckExpand_140d7e9d0  // src: GUESS (confidence: medium) (makes the table when there is none and larger when it is more than 4/5 full)
 // Hash table capacity check and reserve/grow wrapper
+#include "gfx_hash.h"
 #include "types/Struct_140d7e9d0.h"
 #include <stdint.h>
 
-extern "C" long long BSTHashMap_Resize_84030(Struct_140d7e9d0* table, void* a2, unsigned long long newCount);  // 140d84030
+extern "C" void BSTHashMap_Resize_84030(void** tableMember, void* heapAddress, unsigned long long newSize);  // 140d84030: GHashSetBase::SetRawCapacity
 
-extern "C" long long sub_140d7e9d0(Struct_140d7e9d0* table /* src: GUESS (medium) */, void* heapHint /* src: GUESS (medium) */) {
-    long long* tbl = (long long*)table->table;
-    if (!tbl)
-        return BSTHashMap_Resize_84030(table, heapHint, 8);
-    unsigned long long cap = tbl[1];
-    unsigned long long count = tbl[0];
-    if (5 * count > 4 * cap + 4)
-        return BSTHashMap_Resize_84030(table, heapHint, 2 * cap + 2);
-    return count;
+extern "C" void sub_140d7e9d0(void** tableMember /* src: GUESS (high) */, void* heapAddress /* src: GUESS (medium) (passed on unchanged) */) {
+    constexpr unsigned long long kMinCapacity = 8;
+    const auto* table = (const gfx::HashTable*)*tableMember;
+    if (!table) {
+        BSTHashMap_Resize_84030(tableMember, heapAddress, kMinCapacity);
+        return;
+    }
+    if (table->entryCount * 5 > (table->sizeMask + 1) * 4)
+        BSTHashMap_Resize_84030(tableMember, heapAddress, (table->sizeMask + 1) * 2);
 }

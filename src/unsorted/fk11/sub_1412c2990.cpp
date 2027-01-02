@@ -3,27 +3,35 @@
 #include <intrin.h>
 
 namespace {
-// Struct_1412c2990_rep: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1412c2990_rep: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c2990_rep {
     unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;  // 08  src: GUESS (medium)
 };
-static_assert(sizeof(Struct_1412c2990_rep) == 0x10, "Struct_1412c2990_rep layout");
+static_assert(sizeof(Struct_1412c2990_rep) == 0xC, "Struct_1412c2990_rep layout");
 }
 
-// Opaque_1412c2990_rep: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1412c2990_rep;
+namespace {
+// Struct_1412c2990_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412c2990_self {
+    unsigned char _pad_0[0x8];
+    void* sharedObject;                        // 08  src: GUESS (low)
+    void* rep;                        // 10  src: GUESS (low)
+};
+static_assert(sizeof(Struct_1412c2990_self) == 0x18, "Struct_1412c2990_self layout");
+}
 
 extern "C" char vtbl_141adebe0[];
 
-extern "C" void** sub_1412c2990(void** self, void** dst) {
+extern "C" void* sub_1412c2990(Struct_1412c2990_self* self, void** dst) {
     dst[0] = vtbl_141adebe0;
     dst[1] = 0;
     dst[2] = 0;
-    Opaque_1412c2990_rep* rep = (Opaque_1412c2990_rep*)self[2];
-    if (rep)
-        _InterlockedIncrement((volatile long*)((Struct_1412c2990_rep*)rep)->refCount);
-    dst[1] = self[1];
-    dst[2] = self[2];
+    Struct_1412c2990_rep* rep = (Struct_1412c2990_rep*)self->rep;
+    if (rep) {
+        _InterlockedIncrement((volatile long*)&rep->refCount);
+    }
+    dst[1] = self->sharedObject;
+    dst[2] = self->rep;
     return dst;
 }

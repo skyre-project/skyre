@@ -76,7 +76,7 @@ struct Sentry : SentryBase {
 };
 }  // namespace
 
-extern "C" long long sub_140382b80(long long stream /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */) {
+extern "C" long long sub_140382b80(long long stream /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */) throw(...) {
     int state = 0;
     long long len = -1;
     do {

@@ -52,6 +52,16 @@ __forceinline void LogJsonMessage(const void* request) {
     }
 }
 
+// The same for a converter's context: the message is read from the context again for each of the two outputs.
+__forceinline void LogJsonMessage(const JsonReadContext* context) {
+    if (!bnet_Logger_IsMuted(DAT_1420d5040, 1)) {
+        if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(DAT_1420d5040) <= 1)
+            bnet_Log_BDK_Internal(1, "JSON response error in %s", RequestMessage(context->request));
+        if (bnet_Logger_GoesToReport(1, DAT_1420d5040))
+            bnet_ReportLog_bdk_internal(1, "JSON response error in %s", RequestMessage(context->request));
+    }
+}
+
 // The three ways a member can be wrong. They return false, the result of a failed conversion.
 __forceinline bool FailMissing(const JsonReadContext* context, const char* name) {
     FixedText512_Format(context->request, "%s: \"%s\" not found in JSON", context->converter, name);
@@ -68,14 +78,14 @@ __forceinline bool FailMissing(const JsonReadContext* context, const char* name)
 __forceinline bool FailNull(const JsonReadContext* context, const char* name) {
     FixedText512_Format(context->request, "%s: \"%s\" was null in JSON", context->converter, name);
     *context->error = kJsonErrorInvalid;
-    LogJsonMessage(context->request);
+    LogJsonMessage(context);
     return false;
 }
 
 __forceinline bool FailInvalid(const JsonReadContext* context, const char* name) {
     FixedText512_Format(context->request, "%s: \"%s\" was invalid in JSON", context->converter, name);
     *context->error = kJsonErrorInvalid;
-    LogJsonMessage(context->request);
+    LogJsonMessage(context);
     return false;
 }
 
@@ -112,10 +122,11 @@ __forceinline bool ReadText(const JsonReadContext* context, const char* name, vo
                             void (*convert)(const JsonText* text, void* out)) {
     JsonText text;
     const int lookup = lookUp(context->json, name, &text);
-    if (lookup != kJsonFound)
-        return FailLookup(context, name, lookup, optional, nullable);
-    convert(&text, out);
-    return true;
+    if (lookup == kJsonFound) {
+        convert(&text, out);
+        return true;
+    }
+    return FailLookup(context, name, lookup, optional, nullable);
 }
 
 // Reads a member whose lookup function already delivers the value that is wanted.
@@ -123,7 +134,9 @@ template <class T>
 __forceinline bool ReadValue(const JsonReadContext* context, const char* name, T* out, bool optional, bool nullable,
                              int (*lookUp)(const void* json, const char* name, T* value)) {
     const int lookup = lookUp(context->json, name, out);
-    return lookup == kJsonFound || FailLookup(context, name, lookup, optional, nullable);
+    if (lookup == kJsonFound)
+        return true;
+    return FailLookup(context, name, lookup, optional, nullable);
 }
 
 // Reads a member that is a text and stands for a value of an enumeration.

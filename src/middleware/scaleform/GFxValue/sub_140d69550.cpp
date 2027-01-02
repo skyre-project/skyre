@@ -45,8 +45,8 @@ extern "C" void sub_140d69550(GASFnCall* fnCall) {
             } while (index < fnCall->NArgs);
         }
     }
+    unsigned long long unk78 = thisArray->elementCount;
     GASValue* result = fnCall->Result;
-    unsigned int unk78 = thisArray->elementCount;
     if (result->T >= 5) GASValue_DropRefs((unsigned char*)result);
     *(unsigned int*)&result->payload = unk78;
     result->T = 4;

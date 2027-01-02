@@ -95,7 +95,7 @@ extern "C" void* sub_140ad0d70(hkbBehaviorGraph* self, Struct_140ad0d70_a2* ctx 
     if (self->variableValueSet.unk00) {
         long long n = self->activeNodes->size;
         if (n > 0) {
-            long long off = 0;
+            int off = 0;
             do {
                 char* base = *(char**)(self->activeNodes);
                 char* obj = ((Struct_140ad0d70_base*)((char*)base + off))->node;

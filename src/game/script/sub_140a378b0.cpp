@@ -17,12 +17,12 @@ extern "C" SkyrimVM* DAT_1421a36e0;
 
 extern "C" char sub_140a378b0(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, unsigned int mode /* src: GUESS (low) */, TESForm* form /* src: GUESS (low) */, Actor* ownerForm /* src: GUESS (low) */, TESObjectREFR* targetForm /* src: GUESS (low) */) {
     char result = SkyrimScript_CheckRegisterLOSValid(ownerForm, targetForm, self, mode);  // src: GUESS (low)
-    if (result) {
-        // Vcall slot 0x168 on self yields the owner object used for the lookup.
-        void* target = self->GetObjectHandlePolicy1();  // src: GUESS (low)
-        // Slot 0x20 of target resolves a lookup key from form's type byte.
-        long long lookupResult = (*(long long (**)(void*, unsigned int, void*))(*(char**)target + 0x20))(target, form->formType, form);  // retail mov rdx, rax: the 64-bit handle (cellfix5)  // src: GUESS (low)
-        return SkyrimVM_RegisterForSingleLOSGain(GameVM_pInstance, lookupResult, ownerForm->formID, targetForm->formID);
+    if (!result) {
+        return result;
     }
-    return result;
+    // Vcall slot 0x168 on self yields the owner object used for the lookup.
+    void* target = self->GetObjectHandlePolicy1();  // src: GUESS (low)
+    // Slot 0x20 of target resolves a lookup key from form's type byte.
+    long long lookupResult = (*(long long (**)(void*, unsigned int, void*))(*(char**)target + 0x20))(target, form->formType, form);  // retail mov rdx, rax: the 64-bit handle (cellfix5)  // src: GUESS (low)
+    return SkyrimVM_RegisterForSingleLOSGain(GameVM_pInstance, lookupResult, ownerForm->formID, targetForm->formID);
 }

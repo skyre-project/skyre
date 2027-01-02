@@ -27,8 +27,8 @@ extern "C" void* sub_1412ffec0(Struct_1412ffec0_self* self) {
     self->count = 0;
     self->inlineBuffer = 0;
     _ReadWriteBarrier();
-    self->end = self->begin;
     _ReadWriteBarrier();
+    self->end = self->begin;
     self->unk1020 = 0;
     self->unk1028 = 0;
     self->unk1030 = 0;

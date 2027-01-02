@@ -18,8 +18,7 @@ extern "C" long long sub_141562270(Struct_141560a30* ctx /* src: GUESS (low) */,
     if (((char*)shader) != g_pBSSkyShader) {
         // flag bit 2 gates a notify unless the helper says otherwise
         if ((flags & 4) != 0 && !sub_141521170((char*)(unsigned long long)ctx->unk18)) {
-            NiAlphaProperty* resolved /* src: GUESS (low) */ = (NiAlphaProperty*)BSRenderPass_GetAlphaProperty((BSRenderPass*)ctx);
-            BSShader_ApplyAlphaPropertyState(shader, (char*)resolved, (char*)ctx->unk08, notify);
+            BSShader_ApplyAlphaPropertyState(shader, (char*)((NiAlphaProperty*)BSRenderPass_GetAlphaProperty((BSRenderPass*)ctx)), (char*)ctx->unk08, notify);
         }
         if (notify && BSRenderPass_GetAlphaProperty((BSRenderPass*)ctx)) {
             NiAlphaProperty* resolved2 /* src: GUESS (low) */ = (NiAlphaProperty*)BSRenderPass_GetAlphaProperty((BSRenderPass*)ctx);

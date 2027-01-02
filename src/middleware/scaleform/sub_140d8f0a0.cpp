@@ -78,8 +78,8 @@ extern "C" void sub_140d8f0a0(GFxEditTextCharacter* self, bool forceUpdate /* sr
     unsigned short unk160 = self->textFieldFlags;
     *(unsigned int*)&self->stateFlags &= 0xfffcffff;
     if ((unsigned char)(unk160 >> 14) & 1) {
-        char* characterVtable = *(char**)self;
         self->textFieldFlags = unk160 & 0xbfff;
+        char* characterVtable = *(char**)self;
         char* proot = (char*)(*(void* (**)(void*))(characterVtable + 0xa8))(self);
         GFxASCharacter_ModifyOptimizedPlayListLocal((char*)self, proot);
     }

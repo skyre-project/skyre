@@ -31,9 +31,9 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void sub_140da56e0(GASFnCall* fnCall) {
     GASObjectInterface* thisPtr = (GASObjectInterface*)fnCall->ThisPtr;
     if (thisPtr && ((unsigned (*)(GASObjectInterface*))thisPtr->vtbl->GASObjectInterface_02)(thisPtr) == 0x12) {
-        Struct_140da56e0_v4* object = (Struct_140da56e0_v4*)((char*)fnCall->ThisPtr - 0x20);
-        if (!fnCall->ThisPtr)
-            object = 0;
+        Struct_140da56e0_v4* object = 0;
+        if (fnCall->ThisPtr)
+            object = (Struct_140da56e0_v4*)((char*)fnCall->ThisPtr - 0x20);
         if (object)
             object->refCount = (object->refCount + 1) & 0x8FFFFFFF;
         GASValue_SetAsObject((char*)fnCall->Result, (char*)object);

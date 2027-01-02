@@ -19,10 +19,10 @@ extern "C" long long sub_1406061a0(int code /* src: GUESS (low) */, s64 param /*
     ++((Struct_1406061a0_DAT_143220818*)g_pDownloadAll)->completedCount;
     long long owner = (long long)g_pDownloadAll;  // src: GUESS (medium) global object, returned when no callback
     char* handler = ((Struct_1406061a0_DAT_143220818*)g_pDownloadAll)->callable;  // src: GUESS (low) object at +0x80
-    if (handler) {
-        long long paramCopy = param;  // src: GUESS (medium) passed by pointer to the callee
-        int codeCopy = code;  // src: GUESS (medium) passed by pointer to the callee
-        return (*(long long (**)(void*, int*, long long*))(*(char**)handler + 0x10))(handler, &codeCopy, &paramCopy);
+    if (!handler) {
+        return owner;  // src: GUESS (low)
     }
-    return owner;  // src: GUESS (low)
+    long long paramCopy = param;  // src: GUESS (medium) passed by pointer to the callee
+    int codeCopy = code;  // src: GUESS (medium) passed by pointer to the callee
+    return (*(long long (**)(void*, int*, long long*))(*(char**)handler + 0x10))(handler, &codeCopy, &paramCopy);
 }

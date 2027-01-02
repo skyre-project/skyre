@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 
 extern "C" unsigned long long* bnet_RecordC0_delete(unsigned long long* self, char flags);  // 14126ff30
-extern "C" char std_vector_Buy_73760(unsigned long long* a1, unsigned long long a2, void* a3);  // 141273760
+extern "C" char std_vector_Buy_73760(unsigned long long* a1, unsigned long long a2);  // 141273760
 extern "C" void* std_Uninitialized_copy_0xC0(void* owner, char* sourceFirst, char* sourceLast, char* destBegin);  // 141268ca0
 extern "C" void std_Uninitialized_copy_64d00(char* first, char* last, char* dest);  // 141264d00
 extern "C" __declspec(noreturn) void std_vector_Xlen_742e0();
@@ -47,7 +47,7 @@ extern "C" void sub_141264230(unsigned long long* self /* src: GUESS (medium) */
                 }
             }
         }
-        std_vector_Buy_73760(self, new_cap, (void*)old_size);
+        std_vector_Buy_73760(self, new_cap);
         self[1] = (unsigned long long)std_Uninitialized_copy_0xC0(self, newFirst, newLast, (char*)self[0]);
     } else if (new_size > old_size) {
         char* mid = newFirst + old_size * 0xC0;

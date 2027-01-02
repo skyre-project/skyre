@@ -1244,12 +1244,12 @@ bool BSImagespaceShader::SetupTechnique() {
     bool result = this->FindShaderPair(0, 0, 0);
     if (result) {
         unsigned int v;
-        if (g_BSGraphics_RenderLocalMap_int == g_Main_Swap_int_2) {
-            v = g_BSGraphics_RenderLocalMap_pStateCache;
-        } else {
+        if (g_BSGraphics_RenderLocalMap_int != g_Main_Swap_int_2) {
             g_BSGraphics_RenderLocalMap_int = g_Main_Swap_int_2;
             v = g_BSGraphics_RenderLocalMap_pStateCache | 0x80u;
             g_BSGraphics_RenderLocalMap_pStateCache = v;
+        } else {
+            v = g_BSGraphics_RenderLocalMap_pStateCache;
         }
         if (g_BSShaderAccumulator_RenderBatches_1ef40_flag) {
             v |= 0x100u;

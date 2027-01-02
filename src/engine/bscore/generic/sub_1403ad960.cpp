@@ -5,7 +5,7 @@ extern "C" void REFREventCallbacks_IEventCallback_dtor(void* a);  // 1402fe850
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // Base teardown runs first; bit0 of the flag requests a sized free of the object.
-extern "C" _A0xa86607c4__ScenePhaseResultsCallBack* sub_1403ad960(_A0xa86607c4__ScenePhaseResultsCallBack* self /* src: GUESS (medium) */, char releaseFlags /* src: GUESS (medium) */) {
+extern "C" _A0xa86607c4__ScenePhaseResultsCallBack* sub_1403ad960(_A0xa86607c4__ScenePhaseResultsCallBack* self /* src: GUESS (medium) */, int releaseFlags /* src: GUESS (medium) */) {
     REFREventCallbacks_IEventCallback_dtor(self);  // src: GUESS (low)
     if ((releaseFlags & 1) != 0)
         operator_delete_sized(self, 0x18);

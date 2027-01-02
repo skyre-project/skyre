@@ -6,7 +6,7 @@ extern "C" char DAT_141b5a000[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void UI_element_dtor(long long* self);  // 1415e7980
 
-extern "C" long long* sub_14012d210(long long* self /* src: GUESS (medium) */, char freeFlag /* src: GUESS (medium) */) {
+extern "C" long long* sub_14012d210(long long* self /* src: GUESS (medium) */, int freeFlag /* src: GUESS (medium) */) {
   *(void**)self = (void*)UI_image_vftable;
   UI_element_dtor(self);
   if ((freeFlag & 1) != 0)

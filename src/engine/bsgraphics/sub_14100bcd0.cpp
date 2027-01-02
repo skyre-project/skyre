@@ -14,12 +14,12 @@ extern "C" long long sub_14100bcd0(s64 reserved /* src: GUESS (low) */, Struct_1
     unsigned stateFlags;  // src: GUESS (medium)
     int bitOffset;  // src: GUESS (low)
     int zero;  // src: GUESS (medium)
-    if (g_BSGraphics_SetupRenderPass_qword == ref->vertexDesc) {
-        stateFlags = g_BSGraphics_RenderLocalMap_pStateCache;
-    } else {
+    if (g_BSGraphics_SetupRenderPass_qword != ref->vertexDesc) {
         g_BSGraphics_SetupRenderPass_qword = ref->vertexDesc;
         stateFlags = g_BSGraphics_RenderLocalMap_pStateCache | 0x400;
         g_BSGraphics_RenderLocalMap_pStateCache = stateFlags;
+    } else {
+        stateFlags = g_BSGraphics_RenderLocalMap_pStateCache;
     }
     if (g_BSGraphics_SetupRenderPass_int != 4) {
         g_BSGraphics_SetupRenderPass_int = 4;

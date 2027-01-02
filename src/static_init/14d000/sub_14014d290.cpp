@@ -18,7 +18,7 @@ struct Node {
   Node(void* i) : item(i), next(0) {}
 };
 }
-extern "C" void sub_14014d290(EffectSetting* self) {
+extern "C" void sub_14014d290(EffectSetting* self) throw(...) {
   if (!self) return;
   if (DAT_142076650) {
     Node* n = new Node(DAT_142076650);

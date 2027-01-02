@@ -25,12 +25,12 @@ extern "C" long long sub_14100bdd0(Opaque_14100bdd0_ctx* ctx /* src: GUESS (low)
     unsigned int flags;  // src: GUESS (medium)
     int bitOffset;  // src: GUESS (low)
     int resultCount;  // src: GUESS (low)
-    if (g_BSGraphics_SetupRenderPass_qword == keySource->vertexDesc) {
-        flags = g_BSGraphics_RenderLocalMap_pStateCache;
-    } else {
+    if (g_BSGraphics_SetupRenderPass_qword != keySource->vertexDesc) {
         g_BSGraphics_SetupRenderPass_qword = keySource->vertexDesc;
         flags = g_BSGraphics_RenderLocalMap_pStateCache | 0x400;
         g_BSGraphics_RenderLocalMap_pStateCache |= 0x400u;
+    } else {
+        flags = g_BSGraphics_RenderLocalMap_pStateCache;
     }
     if (g_BSGraphics_SetupRenderPass_int != 4) {
         g_BSGraphics_SetupRenderPass_int = 4;

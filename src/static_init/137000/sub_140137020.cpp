@@ -5,7 +5,7 @@
 
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" void* sub_140137020(LoadOrderEntry* self /* src: GUESS (medium) */, char freeFlag /* src: GUESS (medium) */) {
+extern "C" void* sub_140137020(LoadOrderEntry* self /* src: GUESS (medium) */, int freeFlag /* src: GUESS (medium) */) {
     self->Destruct_141600d50();
     if ((freeFlag & 1) != 0)
         operator_delete_sized((void*)self, 0xe0);

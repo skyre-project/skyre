@@ -27,8 +27,8 @@ extern "C" char sub_140e774e0(GFxTextHighlighter* self /* src: GUESS (medium) */
         }
         if (entryKey < limit) return 1;
     next:
-        ++entry;
         ++index;
+        ++entry;
         if (index >= count) return 0;
     }
 }

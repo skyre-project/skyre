@@ -6,11 +6,10 @@
 #include "types/Script.h"
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/TESObjectREFR.h"
+#include <windows.h>
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-
-extern "C" bool sub_140381fb0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* flags /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unusedArg /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
-    unsigned paramBuf[6];  // src: GUESS (medium) zeroed scratch passed as the trailing argument
-    paramBuf[0] = 0;
-    return Script_ParseParameters(self, (char*)data, offset, flags, secondRef, scriptObj, ctx, paramBuf) != 0;
+extern "C" bool sub_140381fb0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */ /* src: GUESS (low) */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */ /* src: GUESS (high) */, int* auiOffset /* name src: FO4_PDB */) {
+    int extra = 0;  // src: GUESS (low) zero-init vararg slot passed to the callee
+    return Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &extra) != 0;
 }

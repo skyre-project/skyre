@@ -39,8 +39,7 @@ extern "C" unsigned int sub_140c2b500(Opaque_140c2b500_a1* object /* name src: F
     L.flags = 0x1FFFF;
     L.a4 = userListener;
     L.buf = worldBuf;
-    void* contents = hkDataWorldNative_getContents(worldBuf, &contentsRef);
-    unsigned int res = crt_saveTagfile(contents, writer, &L, &options);
+    unsigned int res = crt_saveTagfile((void*)hkDataWorldNative_getContents(worldBuf, &contentsRef), writer, &L, &options);
     hkRefPtr_Release(&contentsRef);
     L.vt = (void**)hkBaseObject_vftable;
     hkDataWorldNative_dtor_64040(worldBuf);

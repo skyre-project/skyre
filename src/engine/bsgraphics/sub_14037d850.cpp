@@ -14,10 +14,10 @@ extern "C" char DAT_1418430b8[];
 extern "C" char sub_14037d850() {
     Struct_14037bca0* snowSettings = (Struct_14037bca0*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISDebugSnow);  // src: GUESS (medium) holder of the DebugSnow flag at +8
     snowSettings->isEnabled = (snowSettings->isEnabled == 0);
-    const char* stateText = str_OFF;  // src: GUESS (medium) "off" label by default
+    const char* stateText = str_ON;  // src: GUESS (medium) "off" label by default
     char* snowSettingsAgain = ((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISDebugSnow);  // src: GUESS (low) reloaded pointer, kept to match codegen
-    if (snowSettingsAgain[8])
-        stateText = str_ON;
+    if (!snowSettingsAgain[8])
+        stateText = str_OFF;
     ConsoleLog_PrintLine(g_pConsoleLog, str_DebugSnowIsNowS, stateText);
     return 1;
 }

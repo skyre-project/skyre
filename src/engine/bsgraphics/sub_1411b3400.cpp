@@ -121,10 +121,10 @@ extern "C" void sub_1411b3400(GridObj* self) {
 
     if (g_BSGraphics_RenderLocalMap_index != 2) {
         g_BSGraphics_RenderLocalMap_index = 2;
-        if (g_BSWaterShader_SetupGeometry_int == 2)
-            g_BSGraphics_RenderLocalMap_pStateCache &= ~4u;
-        else
+        if (g_BSWaterShader_SetupGeometry_int != 2)
             g_BSGraphics_RenderLocalMap_pStateCache |= 4u;
+        else
+            g_BSGraphics_RenderLocalMap_pStateCache &= ~4u;
     }
 
     if (g_BSGraphics_Renderer_Init_07b70_ptr != nullptr) {

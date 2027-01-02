@@ -15,9 +15,10 @@ struct RoomPointer {
 };
 }
 
-extern "C" void sub_141512470(bst_array::HeapArray<RoomPointer>* rooms, BSMultiBoundRoom* room) throw(...) {
+extern "C" unsigned sub_141512470(bst_array::HeapArray<RoomPointer>* rooms, BSMultiBoundRoom* room) noexcept {
     bst_array::AppendScope scope;
     const unsigned index = rooms->AddUninitialized();  // src: GUESS (high)
     if (index != bst_array::kNoRoom)
         new (&((RoomPointer*)rooms->data)[index]) RoomPointer(room);
+    return index;
 }

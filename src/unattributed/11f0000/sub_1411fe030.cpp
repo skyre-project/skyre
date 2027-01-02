@@ -12,7 +12,7 @@ struct Struct_1411fe030_items {
 static_assert(sizeof(Struct_1411fe030_items) == 0x10, "Struct_1411fe030_items layout");
 }
 extern "C" long long sub_1411fe030(Struct_1411fe030_items* items /* src: GUESS (low) */, PathingStreamMasterFileRead* visitor /* src: GUESS (low) */) {
-    int remaining1 = 3;  // src: GUESS (medium)
+    long long remaining1 = 3;  // src: GUESS (medium)
     char* p = (char*)items;  // src: GUESS (medium)
     do {
         ((void (*)(void*, void*))(*(PathingStreamMasterFileRead_vtbl**)(visitor))->DoRead_6)(visitor, p);
@@ -20,7 +20,7 @@ extern "C" long long sub_1411fe030(Struct_1411fe030_items* items /* src: GUESS (
         --remaining1;
     } while (remaining1 != 0);
 
-    int remaining2 = 3;  // src: GUESS (medium)
+    long long remaining2 = 3;  // src: GUESS (medium)
     char* q = (char*)&items->unk06;  // src: GUESS (medium)
     do {
         ((void (*)(void*, void*))(*(PathingStreamMasterFileRead_vtbl**)(visitor))->DoRead_6)(visitor, q);

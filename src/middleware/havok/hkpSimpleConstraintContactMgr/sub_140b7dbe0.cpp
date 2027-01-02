@@ -69,10 +69,10 @@ struct Frame {
 
 extern "C" bool* sub_140b7dbe0(hkpSimpleConstraintContactMgr* self, bool* out /* src: GUESS (medium) */, Struct_140b7dbe0_a3* toiEvent /* src: GUESS (medium) */, __int64 a4) {
     Frame f;
-    f.v14 = toiEvent->secondEntity;
     f.tag = 2;
-    f.v13 = toiEvent->entity;
+    f.v14 = toiEvent->secondEntity;
     f.v15 = (__int64)self;
+    f.v13 = toiEvent->entity;
     f.v16 = 0;
     f.v17 = (__int64)toiEvent + 0x70;
     f.v18 = (__int64)toiEvent + 0x28;

@@ -6,7 +6,7 @@
 extern "C" const char DAT_141b13948[];  // the vtable of the base class
 extern "C" void operator_delete_sized(void* memory, size_t size) throw(...);  // 1415a743c: operator delete
 
-extern "C" void* sub_141424790(bnet::Request* self, char flags) noexcept {
+extern "C" void* sub_141424790(bnet::Request* self, int flags) noexcept {
     bnet::DestroyJsonRequest(self, bnet_Legal_ListDocumentsRequest_Base_vftable);
     if (flags & 1)
         operator_delete_sized(self, bnet::kRequestSize);

@@ -2,7 +2,7 @@
 #include "hash_map.h"
 
 extern "C" void EmptyFunction_da3a0(void* key, void* value) throw(...);  // 140bda3a0
-extern "C" void TwoScrapArrays0x40_dtor(void*) throw(...);
+extern "C" void TwoScrapArrays0x40_dtor(void* arrays);  // 140bd91d0
 
 namespace {
 struct TwoArrays {

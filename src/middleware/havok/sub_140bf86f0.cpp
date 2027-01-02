@@ -53,12 +53,12 @@ extern "C" void* DAT_1420bce08;
 extern "C" void sub_140bf86f0(Struct_140bf86f0_a1* self) {
     Struct_140bf86f0_v2* unk28 = (Struct_140bf86f0_v2*)self->jobQueueState;
     if (unk28) {
-        int remaining = 0x1a;
+        long long remaining = 0x1a;
         char* unk2B0 = (char*)&unk28->entriesEnd;
         do {
             unk2B0 -= 0x18;
-            hkQueue_hkJobQueue_JobQueueEntry_releaseMemory(unk2B0);
             --remaining;
+            hkQueue_hkJobQueue_JobQueueEntry_releaseMemory(unk2B0);
         } while (remaining);
         void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* obj = tls[11];

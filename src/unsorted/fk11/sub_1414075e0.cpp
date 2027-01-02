@@ -41,7 +41,7 @@ struct DeleterScope {
 };
 }  // namespace
 
-extern "C" char sub_1414075e0(const char* node /* src: GUESS (low) */, Struct_1414075e0_a2* record /* src: GUESS (low) */, const char* errorOut /* src: GUESS (low) */, const char* extra /* src: GUESS (low) */) {
+extern "C" void sub_1414075e0(const char* node /* src: GUESS (low) */, Struct_1414075e0_a2* record /* src: GUESS (low) */, const char* errorOut /* src: GUESS (low) */, const char* extra /* src: GUESS (low) */) {
     const char* ctx1[4];
     const char* ctx2[4];
 
@@ -58,7 +58,7 @@ extern "C" char sub_1414075e0(const char* node /* src: GUESS (low) */, Struct_14
     *(uint64_t*)errorOut = 0;
 
     if (!ReadJsonString_06510(ctx1, "mtx_transaction_id", (unsigned long long)((int64_t*)record + 2), 0, 0)) {
-        return 0;
+        return;
     }
 
     Struct_1414075e0_mem* mem = (Struct_1414075e0_mem*)g_bnet_ModDetails_dtor_pItem(0x780);
@@ -78,7 +78,7 @@ extern "C" char sub_1414075e0(const char* node /* src: GUESS (low) */, Struct_14
         }
     }
 
-    return bnet_Json_ReadArray_Entitlements(
+    bnet_Json_ReadArray_Entitlements(
         (char**)ctx2,
         "entitlement_mappings",
         (void (*)(void*, void*, char*, char*))&bnet_Entitlements_Converter_ConvertMapping,

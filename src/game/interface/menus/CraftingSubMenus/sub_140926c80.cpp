@@ -49,17 +49,17 @@ static_assert(sizeof(Struct_140926c80_menu) == 0x210, "Struct_140926c80_menu lay
 extern "C" Inventory3DManager* DAT_1432309f8;  // Inventory3DManager (callee dir)
 
 extern "C" void sub_140926c80(Struct_140926c80_params* params /* src: GUESS (medium) */) {
-    if (params->argCount == 0)
-        return;
-    Struct_140926c80_menu* menu = (Struct_140926c80_menu*)params->menu;  // src: GUESS (medium)
-    if (menu->unk1A0 && menu->unk20C != 0)
-        return;
-    unsigned sel = menu->sel;  // src: GUESS (medium)
-    if (sel < menu->count) {
-        char* e = ((char**)menu->entries)[sel];  // src: GUESS (medium)
-        unsigned char flag = params->args->unk10;  // src: GUESS (low)
-        (*(void (**)(char*, unsigned))(*(char**)e + 0x10))(e, flag);
-        return;
+    if (params->argCount > 0) {
+        Struct_140926c80_menu* menu = (Struct_140926c80_menu*)params->menu;  // src: GUESS (medium)
+        if (menu->unk1A0 && menu->unk20C != 0)
+            return;
+        unsigned sel = menu->sel;  // src: GUESS (medium)
+        if (sel < menu->count) {
+            char* e = ((char**)menu->entries)[sel];  // src: GUESS (medium)
+            unsigned char flag = params->args->unk10;  // src: GUESS (low)
+            (*(void (**)(char*, unsigned))(*(char**)e + 0x10))(e, flag);
+            return;
+        }
+        g_pInventory3DManager->UnloadInventoryItem();
     }
-    g_pInventory3DManager->UnloadInventoryItem();
 }

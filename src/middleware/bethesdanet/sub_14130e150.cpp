@@ -1,43 +1,25 @@
 // name: bnet::Telemetry::EventOperation::CreateCallback  // src: GUESS (confidence: low) (copies the operation into a new callable)
 // locals: src: GUESS (confidence: medium) (named from their use)
+#include "bnet_shared_operation.h"
 #include <windows.h>
 
-namespace {
-// Struct_14130e150_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14130e150_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char operation[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14130e150_a1) == 0x18, "Struct_14130e150_a1 layout");
-}
-extern "C" void bnet_Operation_dtor_03f90(void** self);  // 141303f90
-extern "C" void bnet_Operation_Operation_Copy(void* out, void* in);  // 14130c790
-extern "C" void* bnet_std_Functional_ctor_0b9e0(void* out, void* key, void* buffer, unsigned long long room);  // 14130b9e0
+extern "C" bnet::SharedOperation* bnet_Operation_Operation_Copy(bnet::SharedOperation* self, const bnet::SharedOperation* other) throw(...);  // 14130c790: copy constructor
+extern "C" void bnet_Operation_dtor_03f90(bnet::SharedOperation* self);  // 141303f90: destructor
+extern "C" bnet::OwnedPointer* bnet_std_Functional_ctor_0b9e0(bnet::OwnedPointer* result, bnet::SharedOperationLambda* lambda, void* buffer, size_t room) throw(...);  // 14130b9e0
 
 namespace {
-struct Owned {
-    void* obj;
-    void (*del)(void*);
+struct LambdaCopy : bnet::SharedOperationLambda {
+    explicit __forceinline LambdaCopy(const bnet::SharedOperationLambda& other) {
+        target = other.target;
+        bnet_Operation_Operation_Copy(&operation, &other.operation);
+    }
+    __forceinline ~LambdaCopy() { bnet_Operation_dtor_03f90(&operation); }
 };
-struct Pack6 {
-    void* d[6];
-    ~Pack6() { bnet_Operation_dtor_03f90(d); }
-};
-}
+}  // namespace
 
-extern "C" void** sub_14130e150(Struct_14130e150_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
-    unsigned long long unk08 = self->unk08;
-    Pack6 pack;
-    bnet_Operation_Operation_Copy(pack.d, &self->operation);
-    Owned o;
-    void** functional = (void**)bnet_std_Functional_ctor_0b9e0(&o, &unk08, buffer, room);
-    out[0] = functional[0];
-    out[1] = functional[1];
-    functional[0] = 0;
-    functional[1] = 0;
-    if (o.del)
-        o.del(o.obj);
-    o.obj = 0;
-    return out;
+extern "C" bnet::OwnedPointer* sub_14130e150(const bnet::SharedOperationCallable* self, bnet::OwnedPointer* result, void* buffer, size_t room) throw(...) {
+    LambdaCopy lambda(self->lambda);
+    bnet::TemporaryFunctional temporary;
+    bnet_std_Functional_ctor_0b9e0(&temporary, &lambda, buffer, room)->MoveTo(result);
+    return result;
 }

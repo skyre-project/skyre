@@ -1990,27 +1990,27 @@ bool TESNPC::HasFamilyRelationship() {
     SKD_FN(1403bed50);
     TESNPC* self = this;
     Array* arr = (Array*)self->relationships;
-    if (!arr)
-        return false;
-
-    uint32_t count = arr->size;
-    bool res = false;
-    if (count) {
-        Elem** it = arr->data;
-        Elem** end = it + count;
-        while (it != end) {
-            Elem* e = *it;
-            if (e) {
-                Child* c = e->child;
-                if (c && (c->flags & 1)) {
-                    res = true;
-                    break;
+    if (arr) {
+        uint32_t count = arr->size;
+        bool res = false;
+        if (count) {
+            Elem** it = arr->data;
+            Elem** end = it + count;
+            while (it != end) {
+                Elem* e = *it;
+                if (e) {
+                    Child* c = e->child;
+                    if (c && (c->flags & 1)) {
+                        res = true;
+                        break;
+                    }
                 }
+                ++it;
             }
-            ++it;
         }
+        return res;
     }
-    return res;
+    return false;
 }
 
 // sub_1403beed0  name: TESNPC::ProcessEvent  // src: COMMONLIB (vtable slot 0x1: BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent* a_event, BSTEventSource<MenuOpenCloseEvent>* a_eventSource) override)

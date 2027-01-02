@@ -27,12 +27,12 @@ extern "C" char vtbl_141a98ab0[];
 extern "C" void* sub_141129510(Struct_141129510_p* self) {
     Struct_141129510_p* p = self;
     p->unk08 = 0x1FFFF;
+    _ReadWriteBarrier();
     p->vtbl = vtbl_141a98ab0;
     p->freeInternalNodes = 0;
     p->freeInternalNodeCount = 0;
     p->freeTerminals = 0;
     p->freeTerminalCount = 0;
-    _ReadWriteBarrier();
     p->splitSettings = 0;
     p->unk18 = 0;
     return self;

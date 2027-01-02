@@ -75,9 +75,9 @@ extern "C" void* sub_140b36ce0(hkpBvShape* shape /* src: GUESS (medium) */, void
         v->timerCursor = (unsigned long long)&cur->unk10;
     }
     CallArgs args;
-    args.obj = shape->childShape.childShape;
-    args.p = body->motion;
     args.q = body;
+    args.p = body->motion;
+    args.obj = shape->childShape.childShape;
     args.zero = 0;
     ((hkpShape*)args.obj)->castRayWithCollectorImpl(rayIn, &args, collector);
 

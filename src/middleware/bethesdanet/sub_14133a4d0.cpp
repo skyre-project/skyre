@@ -11,10 +11,10 @@ struct Struct_14133a4d0_a1 {
 static_assert(sizeof(Struct_14133a4d0_a1) == 0x10, "Struct_14133a4d0_a1 layout");
 }
 extern "C" void* bnet_CallbackParams_ctor_34b20(void* buf, void* other);  // 141334b20
-extern "C" void* BSPlatform_OnContentIdsListed(void* self, void* rec);  // 14132f5d0
+extern "C" void* BSPlatform_OnContentIdsListed(void* self, void* p);  // 14132f5d0
 
 extern "C" void* sub_14133a4d0(Struct_14133a4d0_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
-    char buf[1112];
-    void* callbackParams = bnet_CallbackParams_ctor_34b20(buf, other);
+    char paramsStorage[0x450];
+    void* callbackParams = bnet_CallbackParams_ctor_34b20(paramsStorage, other);
     return BSPlatform_OnContentIdsListed(&self->capturedState, callbackParams);
 }

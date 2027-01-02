@@ -11,10 +11,10 @@ struct Struct_1412842f0_a1 {
 static_assert(sizeof(Struct_1412842f0_a1) == 0x10, "Struct_1412842f0_a1 layout");
 }
 extern "C" void* bnet_CallbackParams_ctor_81040(void* buf, void* other);  // 141281040
-extern "C" void* sub_14127da60(void* self, void* v);
+extern "C" void* sub_14127da60(void* self, void* rec);  // 14127da60
 
 extern "C" void* sub_1412842f0(Struct_1412842f0_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
-    char buffer[1112];
+    char buffer[0x450];
     void* callbackParams = bnet_CallbackParams_ctor_81040(buffer, other);
     return sub_14127da60(&self->capturedState, callbackParams);
 }

@@ -1,19 +1,16 @@
 // name: ReleaseGlobalRefCountedObject  // src: GUESS (confidence: medium) (atomically decrements strong count at +8, runs virtual dtor at zero, then weak count at +0xc frees t)
+#include "msvc_shared_ptr.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
-extern "C" char DAT_143359580[];
 
-extern "C" long long sub_1417babf0() {
-  NiRefObject* obj = (NiRefObject*)*(char**)DAT_143359580;
-  long long result = 0;
-  if (obj) {
-    long old = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);
-    result = (unsigned int)old;
-    if (old == 1) {
-      ((void (*)(void*, int))(*(NiRefObject_vtbl**)obj)->__vecDelDtor)((char*)obj, 1);
-      if (_InterlockedExchangeAdd((volatile long*)&obj->unk0C, -1) == 1)  // src: GUESS (confidence: low) (read off the code: member none)
-        obj->DeleteThis();
+extern "C" void* DAT_143359580;
+
+extern "C" void sub_1417babf0() {
+    msvc::RefCount* count = (msvc::RefCount*)DAT_143359580;
+    if (count && _InterlockedExchangeAdd(&count->uses, -1) == 1) {
+        const msvc::RefCountVtbl* const* table = (const msvc::RefCountVtbl* const*)&count->vtbl;
+        (*table)->destroy(count);
+        if (_InterlockedExchangeAdd(&count->weaks, -1) == 1)
+            (*table)->deleteThis(count);
     }
-  }
-  return result;
 }

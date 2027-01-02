@@ -241,7 +241,7 @@ void BGSPerkRankArray::ForEachPerk(void** arVisitor /* name src: FO4_PDB */) {
     if (this->perks != nullptr) {
         int result = 1;  // src: GUESS (medium) (return of visitor; loop continues only while 1)
         unsigned int index = 0;  // src: GUESS (medium) (loop counter over 0x10-byte entries)
-        if (this->perkCount != 0) {
+        if (this->perkCount > 0) {
             do {
                 // stop as soon as a callback reports anything other than 1
                 if (result != 1) return;

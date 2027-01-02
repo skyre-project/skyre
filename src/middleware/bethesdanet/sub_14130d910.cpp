@@ -3,7 +3,7 @@
 extern "C" void sub_14130ca20(void* p);
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_14130d910(void* p, char f) {
+extern "C" void* sub_14130d910(void* p, int f) {
     sub_14130ca20(p);
     if (f & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(p, 0x508);

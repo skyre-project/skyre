@@ -58,7 +58,7 @@ static_assert(sizeof(Struct_140b7c220_tv2) == 0x20, "Struct_140b7c220_tv2 layout
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long sub_140b7c220(ahkpWorld* self) {
+extern "C" void sub_140b7c220(ahkpWorld* self) {
     unsigned long long result = hkpWorld_GetMemoryWatchDog((char*)self);
     if (result) {
         char* obj = (char*)hkpWorld_GetMemoryWatchDog((char*)self);
@@ -88,5 +88,4 @@ extern "C" unsigned long long sub_140b7c220(ahkpWorld* self) {
         if (hkOutOfMemoryState)
             SetHkOutOfMemoryState(0);
     }
-    return result;
 }

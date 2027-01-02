@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" char DAT_1417e1430[];
 extern "C" char DAT_1417df548[];
 
-extern "C" void* sub_14014c810(TESFullName* self, char freeFlag /* src: GUESS (medium) */) {
+extern "C" void* sub_14014c810(TESFullName* self, int freeFlag /* src: GUESS (medium) */) {
   *(void**)self = (void*)TESFullName_vftable;
   BSFixedString_Release((clib::BSFixedString*)&self->fullName);
   *(void**)self = (void*)BaseFormComponent_vftable;

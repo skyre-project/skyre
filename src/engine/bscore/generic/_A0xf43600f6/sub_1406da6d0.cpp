@@ -15,7 +15,7 @@ struct Struct_1406da6d0_listData {
 };
 static_assert(sizeof(Struct_1406da6d0_listData) == 0x18, "Struct_1406da6d0_listData layout");
 }
-extern "C" long long PermanentMagicFunctor_func(void* functor /* src: GUESS (low) */, TESForm* element /* src: GUESS (low) */);  // 1405cfde0
+extern "C" int PermanentMagicFunctor_func(void* functor /* src: GUESS (low) */, TESForm* element /* src: GUESS (low) */);  // 1405cfde0
 extern "C" long long sub_1406da6d0(_A0xf43600f6__CastAliasSpellVisitor* self /* src: GUESS (low) */, BGSRefAlias* arg /* src: GUESS (low) */) {
     if (!arg->Find())
         return 1;

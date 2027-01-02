@@ -30,9 +30,9 @@ static_assert(sizeof(Struct_14151e890_list) == 0x30, "Struct_14151e890_list layo
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-// Sets the whole return value, not just its low byte, as the original does:
+// The whole return register is set, not just its low byte, as in the original:
 // its address is used as a function pointer, so a caller may test all of it.
-extern "C" unsigned int sub_14151e890(Struct_14151e890_list* list /* src: GUESS (medium) */, Opaque_14151e890_node* node /* src: GUESS (high) */) {
+extern "C" unsigned char sub_14151e890(Struct_14151e890_list* list /* src: GUESS (medium) */, Opaque_14151e890_node* node /* src: GUESS (high) */) {
     Struct_14151e890_newNode* newNode;  // src: GUESS (medium)
     Struct_14151e890_newNode* tail;  // src: GUESS (high)
     newNode = (Struct_14151e890_newNode*)MemoryManager::Instance().Allocate(0x18, 0, false);

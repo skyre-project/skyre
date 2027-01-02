@@ -1,45 +1,45 @@
 // name: bhkAction::Create  // src: GUESS (confidence: low) (0x20-byte MM alloc, TLS tag 0x31, vtable chain)
 #include "mem_context.h"
 #include "mem_context.h"
-#include "types/bhkAngularDashpotAction.h"
+#include "types/bhkAction.h"
+#include "types/bhkMouseSpringAction.h"
 #include "types/MemoryManager.h"
 #include "types/bhkRefObject.h"
 #include <windows.h>
 #include <intrin.h>
 
-// Opaque_1410bcf80_allocated: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410bcf80_allocated;
-
-extern "C" int DAT_14369a278;
-extern "C" int DAT_143337a98;
-extern "C" int DAT_14333ace0;
-extern "C" int DAT_143338a40;
+extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141865328[];
 extern "C" char DAT_141a90450[];
+extern "C" char DAT_141a90608[];
+extern "C" int DAT_143337a98;
+extern "C" int DAT_14333ace0;
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
+#include "types/bhkAngularDashpotAction.h"
 struct MemoryManager;
-extern "C" char DAT_141a90608[];
+extern "C" int DAT_143338a40;
 
-extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self /* src: GUESS (medium) */);  // 141082510
-
-// bhkAction-family allocation: TLS tag scope + MM alloc + vtable chain
-extern "C" bhkAngularDashpotAction* sub_1410bcf80() {
-    AutoMemContext ts(MC_HAVOK_ACTION);  // src: GUESS (medium)
-    void** result;  // src: GUESS (medium)
-    Opaque_1410bcf80_allocated* allocated = (Opaque_1410bcf80_allocated*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-    result = (void**)allocated;
-    if (allocated) {
-        bhkRefObject_ctor((bhkRefObject*)result);
-        result[3] = 0;
-        *result = bhkAction_vftable;
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkMouseSpringAction : bhkRefObject {
+    __forceinline bhkMouseSpringAction() {
+        bhkAction* action = (bhkAction*)this;
+        ((void**)action)[3] = 0;
+        *(void**)action = bhkAction_vftable;
         ++bhkAction_iCount;
-        *result = bhkBinaryAction_vftable;
+        *(void**)action = bhkBinaryAction_vftable;
         ++g_bhkAngularDashpotAction_ctor_count;
-        *result = bhkAngularDashpotAction_vftable;
+        *(void**)action = bhkAngularDashpotAction_vftable;
         ++g_bhkAngularDashpotAction_count;
-    } else {
-        result = nullptr;
     }
-    return (bhkAngularDashpotAction*)result;
+};
+}
+}  // namespace made
+
+extern "C" bhkMouseSpringAction* sub_1410bcf80() throw(...) {
+    AutoMemContext context(MC_HAVOK_ACTION);
+    return (bhkMouseSpringAction*)new made::bhkMouseSpringAction;
 }

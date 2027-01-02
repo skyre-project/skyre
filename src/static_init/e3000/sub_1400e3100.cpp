@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 extern "C" long long hkClass_ctor(char* a1, const char* a2, char* a3, int a4,
-                                    long long a5, long long a6, long long a7,
+                                    long long a5, int a6, long long a7,
                                     unsigned int a8, void* a9, unsigned int a10,
                                     long long a11, long long a12,
                                     unsigned int a13, unsigned int a14);

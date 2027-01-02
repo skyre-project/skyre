@@ -27,12 +27,12 @@ extern "C" long long sub_14100d0f0(Opaque_14100d0f0_ctx* ctx /* src: GUESS (low)
     int startValue;  // src: GUESS (low)
     Struct_14100d0f0_srcBytes* srcBytes = sourceData;  // src: GUESS (low)
     // Cached key at +0x10 of the source; flags are only rebuilt when it changes.
-    if (g_BSGraphics_SetupRenderPass_qword == srcBytes->vertexDesc) {
-        flags = g_BSGraphics_RenderLocalMap_pStateCache;
-    } else {
+    if (g_BSGraphics_SetupRenderPass_qword != srcBytes->vertexDesc) {
         g_BSGraphics_SetupRenderPass_qword = srcBytes->vertexDesc;
         flags = g_BSGraphics_RenderLocalMap_pStateCache | 0x400;
         g_BSGraphics_RenderLocalMap_pStateCache = flags;
+    } else {
+        flags = g_BSGraphics_RenderLocalMap_pStateCache;
     }
     if (g_BSGraphics_SetupRenderPass_int != 2) {
         g_BSGraphics_SetupRenderPass_int = 2;

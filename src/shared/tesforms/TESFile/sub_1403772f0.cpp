@@ -19,8 +19,7 @@ extern "C" char sub_1403772f0(SCRIPT_PARAMETER* unkArg1 /* src: GUESS (low) */, 
         dupFile->FindForm(owner);
         owner->ClearData();
         owner->Load(dupFile);
-        Sky* sky = Sky::GetInstance();  // src: GUESS (low)
-        sky->SetCurrentClimate(owner, true);
+        ((Sky*)Sky::GetInstance())->SetCurrentClimate(owner, true);
     }
     return 1;
 }

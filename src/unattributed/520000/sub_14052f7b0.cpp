@@ -28,8 +28,8 @@ extern "C" bool sub_14052f7b0(void** self, unsigned* key, s64* out) {
     Struct_14052f7b0_node* node = (Struct_14052f7b0_node*)((long long**)((Struct_14052f7b0_a0*)self)->buckets)[bucket];  // src: GUESS (medium) first node in chain
     while (node) {
         unsigned node_key = node->key;  // src: GUESS (medium) key stored in node
-        unsigned lookup_key = *key;  // src: GUESS (medium) key being searched
         probe = node_key;
+        unsigned lookup_key = *key;  // src: GUESS (medium) key being searched
         if (((char (*)(void*, void*, void*))(*(NiTMapBase_vtbl**)self)->IsKeysEqual)(self, &lookup_key, &probe)) {
             *out = node->mappedItem;
             return true;

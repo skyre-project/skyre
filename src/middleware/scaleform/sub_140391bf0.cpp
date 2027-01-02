@@ -12,7 +12,6 @@ extern "C" void BGSQuestInstanceText_ParseString(void* a, void* p, int n);  // 1
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140391bf0(clib::BGSInstancedQuestObjective* self /* src: GUESS (medium) */, void* object /* src: GUESS (low) */) {
-    char* skippedText = SkipIDTagPrefix((char**)self->Objective);
-    BSString_Set_0d710((BSStr*)object, skippedText, 0);
+    BSString_Set_0d710((BSStr*)object, (char*)SkipIDTagPrefix((char**)self->Objective), 0);
     BGSQuestInstanceText_ParseString(object, self->Objective->ownerQuest, self->instanceID);
 }

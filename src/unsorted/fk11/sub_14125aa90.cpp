@@ -3,21 +3,18 @@
 #include <intrin.h>
 
 namespace {
-// Struct_14125aa90_where: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14125aa90_where {
+// Struct_14125aa90_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14125aa90_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    float unk08;  // 08
 };
-static_assert(sizeof(Struct_14125aa90_where) == 0x10, "Struct_14125aa90_where layout");
+static_assert(sizeof(Struct_14125aa90_a2) == 0xC, "Struct_14125aa90_a2 layout");
 }
-
-// Opaque_14125aa90_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14125aa90_self;
 
 extern "C" char vtbl_141acd788[];
 
-extern "C" void* sub_14125aa90(const Opaque_14125aa90_self* self, Struct_14125aa90_where* where) {
-    *(void**)where = vtbl_141acd788;
-    _mm_storeu_si128((__m128i*)&where->unk08, _mm_loadu_si128((const __m128i*)((const char*)self + 8)));
-    return where;
+extern "C" void* sub_14125aa90(const char* source /* src: GUESS (medium) */, Struct_14125aa90_a2* dest /* src: GUESS (medium) */) {
+    *(void**)dest = vtbl_141acd788;
+    _mm_storeu_ps(&dest->unk08, _mm_loadu_ps((const float*)(source + 8)));
+    return dest;
 }

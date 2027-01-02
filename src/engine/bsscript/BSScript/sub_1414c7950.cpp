@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1414c7950_refObj) == 0x10, "Struct_1414c7950_refObj 
 extern "C" void BSScript_Stack_Dtor(BSScript__Stack* self);  // 14149e350
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" long long sub_1414c7950(Struct_1414c7950* self /* src: GUESS (medium) */) {
+extern "C" void sub_1414c7950(Struct_1414c7950* self /* src: GUESS (medium) */) {
     long long ret = 0;  // src: GUESS (low)
     Struct_1414c7950_refObj* refObj = (Struct_1414c7950_refObj*)*(char**)&self->unk10;  // src: GUESS (low)
     if (refObj) {
@@ -31,8 +31,8 @@ extern "C" long long sub_1414c7950(Struct_1414c7950* self /* src: GUESS (medium)
         // Last reference dropped: run the stack dtor, then free the block.
         if (_InterlockedExchangeAdd(obj, -1) == 1) {
             BSScript_Stack_Dtor((BSScript__Stack*)obj);
-            return ((long long (*)(volatile long*, unsigned int))operator_delete_sized)(obj, 0xa0);
+            ((long long (*)(volatile long*, unsigned int))operator_delete_sized)(obj, 0xa0);
+            return;
         }
     }
-    return ret;  // src: GUESS (low)
 }

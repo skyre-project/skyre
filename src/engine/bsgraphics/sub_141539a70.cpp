@@ -22,10 +22,10 @@ extern "C" void sub_141539a70(unsigned char updateMode /* src: GUESS (low) */) {
     NiCamera* cameraState = (NiCamera*)(*(char**)&g_pSceneGraph_2->camera);  // src: GUESS (medium) (loaded from global +0x128)
     if (g_BSGraphics_State_UpdateCameraData_flag || g_ShadowSceneNode_UpdateShadowLights_int > 0) {
         float fadeValue;  // src: GUESS (low) (0.0 or 1.0 chosen by a flag)
-        if (g_BSShaderManager_RenderShadowAndFirstPersonPass_flag)
-            fadeValue = 0.0f;
-        else
+        if (!g_BSShaderManager_RenderShadowAndFirstPersonPass_flag)
             fadeValue = 1.0f;
+        else
+            fadeValue = 0.0f;
         BSGraphics_Renderer_SetClearColor(BSGraphics_gRenderer, fadeValue, 0.0f, 0.0f, 0.0f);
         BSGraphics_State_SetCameraData((BSGraphics__State*)g_BSGraphics_State, cameraState, updateMode);  // BSGraphics::State::SetCameraData (known name)
         g_pNiCamera = cameraState;

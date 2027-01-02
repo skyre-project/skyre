@@ -19,10 +19,10 @@ static_assert(sizeof(Struct_141251440_self) == 0x30, "Struct_141251440_self layo
 extern "C" void sub_141251ae0(void* a, void* b);
 
 extern "C" __int64 sub_141251440(Struct_141251440_self* self, BSPathingStreamRead* obj) {
-    if ((unsigned)obj->GetDynamicDataVersionNumber() < 0x1a)
-        self->unk18 = 0x40000000u;
-    else
+    if ((unsigned)obj->GetDynamicDataVersionNumber() >= 0x1a)
         (*(void (**)(void*, void*))(*(char**)obj + 8))(obj, &self->unk18);
+    else
+        self->unk18 = 0x40000000u;
     sub_141251ae0(obj, self);
     (*(void (**)(void*, void*))(*(char**)obj + 8))(obj, &self->unk1C);
     (*(void (**)(void*, void*))(*(char**)obj + 8))(obj, &self->unk20);

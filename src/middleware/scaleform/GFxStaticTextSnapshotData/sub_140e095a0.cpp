@@ -16,12 +16,12 @@ extern "C" long long* sub_140e095a0(GFxStaticTextSnapshotData* textSource /* src
             unsigned int ch = Scaleform_UTF8Util_DecodeNextChar_Advance0(&cursor);  // src: GUESS (medium)
             if (!ch)
                 break;
-            if (ch == 0xA) {
-                if (gateLF)
-                    GString_AppendChar(output, 0xA);  // src: GUESS (low)
-            } else {
+            if (ch != 0xA) {
                 GString_AppendChar(output, ch);  // src: GUESS (low)
                 ++pos;
+            } else {
+                if (gateLF)
+                    GString_AppendChar(output, 0xA);  // src: GUESS (low)
             }
         } while (pos < end);
     }

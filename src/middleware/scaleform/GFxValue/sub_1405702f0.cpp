@@ -19,6 +19,5 @@ extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, voi
 extern "C" bool sub_1405702f0(Struct_1405702f0_p* movieObject /* src: GUESS (medium) */, Opaque_1405702f0_a2* key /* src: GUESS (medium) */, ItemCard* replacement /* src: GUESS (medium) */) {
     Struct_1405702f0_p* p = movieObject;
     unsigned flags = p->flags;
-    char resolve = ((unsigned char)flags & 0x8f) == 8;
-    return GFxValue_ObjectInterface_SetMember((void**)p->objectInterface, (char*)p->displayObject, key, replacement, resolve);
+    return GFxValue_ObjectInterface_SetMember((void**)p->objectInterface, (char*)p->displayObject, key, replacement, (char)(((unsigned char)flags & 0x8f) == 8));
 }
